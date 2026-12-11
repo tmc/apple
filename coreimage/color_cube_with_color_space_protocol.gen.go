@@ -106,8 +106,8 @@ func (o CIColorCubeWithColorSpaceObject) SetColorSpace(value coregraphics.CGColo
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIColorCubeWithColorSpace/cubeData
 func (o CIColorCubeWithColorSpaceObject) CubeData() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("cubeData"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("cubeData"))
+	return foundation.NSData(rv)
 }
 
 func (o CIColorCubeWithColorSpaceObject) SetCubeData(value foundation.NSData) {

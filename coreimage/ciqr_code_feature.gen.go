@@ -139,12 +139,8 @@ func NewCIQRCodeFeature() CIQRCodeFeature {
 	return rv
 }
 
-// Deprecated: Use [NewCIQRCodeFeature] instead.
-//
-//go:fix inline
-func NewQRCodeFeature() CIQRCodeFeature {
-	return NewCIQRCodeFeature()
-}
+// Deprecated: use NewCIQRCodeFeature instead.
+var NewQRCodeFeature = NewCIQRCodeFeature
 
 // See: https://developer.apple.com/documentation/CoreImage/CIQRCodeFeature/init(coder:)
 func NewCIQRCodeFeatureWithCoder(coder foundation.INSCoder) CIQRCodeFeature {
@@ -153,12 +149,8 @@ func NewCIQRCodeFeatureWithCoder(coder foundation.INSCoder) CIQRCodeFeature {
 	return CIQRCodeFeatureFromID(rv)
 }
 
-// Deprecated: Use [NewCIQRCodeFeatureWithCoder] instead.
-//
-//go:fix inline
-func NewQRCodeFeatureWithCoder(coder foundation.INSCoder) CIQRCodeFeature {
-	return NewCIQRCodeFeatureWithCoder(coder)
-}
+// Deprecated: use NewCIQRCodeFeatureWithCoder instead.
+var NewQRCodeFeatureWithCoder = NewCIQRCodeFeatureWithCoder
 
 // The string decoded from the detected barcode.
 //

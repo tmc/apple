@@ -210,12 +210,8 @@ func NewMTLInstanceAccelerationStructureDescriptor() MTLInstanceAccelerationStru
 	return rv
 }
 
-// Deprecated: Use [NewMTLInstanceAccelerationStructureDescriptor] instead.
-//
-//go:fix inline
-func NewInstanceAccelerationStructureDescriptor() MTLInstanceAccelerationStructureDescriptor {
-	return NewMTLInstanceAccelerationStructureDescriptor()
-}
+// Deprecated: use NewMTLInstanceAccelerationStructureDescriptor instead.
+var NewInstanceAccelerationStructureDescriptor = NewMTLInstanceAccelerationStructureDescriptor
 
 // Creates an instance descriptor.
 //

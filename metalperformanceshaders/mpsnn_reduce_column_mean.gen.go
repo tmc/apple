@@ -86,12 +86,8 @@ func NewMPSNNReduceColumnMean() MPSNNReduceColumnMean {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReduceColumnMean] instead.
-//
-//go:fix inline
-func NewReduceColumnMean() MPSNNReduceColumnMean {
-	return NewMPSNNReduceColumnMean()
-}
+// Deprecated: use NewMPSNNReduceColumnMean instead.
+var NewReduceColumnMean = NewMPSNNReduceColumnMean
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMean {
@@ -100,12 +96,8 @@ func NewMPSNNReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduce
 	return MPSNNReduceColumnMeanFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceColumnMeanWithCoder] instead.
-//
-//go:fix inline
-func NewReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMean {
-	return NewMPSNNReduceColumnMeanWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNReduceColumnMeanWithCoder instead.
+var NewReduceColumnMeanWithCoder = NewMPSNNReduceColumnMeanWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMean/init(coder:device:)
 func NewMPSNNReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMean {
@@ -114,12 +106,8 @@ func NewMPSNNReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSNNReduceColumnMeanFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceColumnMeanWithCoderDevice] instead.
-//
-//go:fix inline
-func NewReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMean {
-	return NewMPSNNReduceColumnMeanWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNReduceColumnMeanWithCoderDevice instead.
+var NewReduceColumnMeanWithCoderDevice = NewMPSNNReduceColumnMeanWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMean/init(device:)
 func NewMPSNNReduceColumnMeanWithDevice(device metal.MTLDevice) MPSNNReduceColumnMean {
@@ -128,9 +116,5 @@ func NewMPSNNReduceColumnMeanWithDevice(device metal.MTLDevice) MPSNNReduceColum
 	return MPSNNReduceColumnMeanFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceColumnMeanWithDevice] instead.
-//
-//go:fix inline
-func NewReduceColumnMeanWithDevice(device metal.MTLDevice) MPSNNReduceColumnMean {
-	return NewMPSNNReduceColumnMeanWithDevice(device)
-}
+// Deprecated: use NewMPSNNReduceColumnMeanWithDevice instead.
+var NewReduceColumnMeanWithDevice = NewMPSNNReduceColumnMeanWithDevice

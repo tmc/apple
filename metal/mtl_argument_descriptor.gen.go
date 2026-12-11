@@ -150,12 +150,8 @@ func NewMTLArgumentDescriptor() MTLArgumentDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLArgumentDescriptor] instead.
-//
-//go:fix inline
-func NewArgumentDescriptor() MTLArgumentDescriptor {
-	return NewMTLArgumentDescriptor()
-}
+// Deprecated: use NewMTLArgumentDescriptor instead.
+var NewArgumentDescriptor = NewMTLArgumentDescriptor
 
 // The data type of the argument.
 //

@@ -210,12 +210,8 @@ func NewMTLArgument() MTLArgument {
 	return rv
 }
 
-// Deprecated: Use [NewMTLArgument] instead.
-//
-//go:fix inline
-func NewArgument() MTLArgument {
-	return NewMTLArgument()
-}
+// Deprecated: use NewMTLArgument instead.
+var NewArgument = NewMTLArgument
 
 // The name of the argument.
 //

@@ -96,12 +96,8 @@ func NewMPSTemporaryNDArray() MPSTemporaryNDArray {
 	return rv
 }
 
-// Deprecated: Use [NewMPSTemporaryNDArray] instead.
-//
-//go:fix inline
-func NewTemporaryNDArray() MPSTemporaryNDArray {
-	return NewMPSTemporaryNDArray()
-}
+// Deprecated: use NewMPSTemporaryNDArray instead.
+var NewTemporaryNDArray = NewMPSTemporaryNDArray
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(buffer:offset:descriptor:)
 func NewMPSTemporaryNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSNDArrayDescriptor) MPSTemporaryNDArray {
@@ -110,12 +106,8 @@ func NewMPSTemporaryNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, of
 	return MPSTemporaryNDArrayFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporaryNDArrayWithBufferOffsetDescriptor] instead.
-//
-//go:fix inline
-func NewTemporaryNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSNDArrayDescriptor) MPSTemporaryNDArray {
-	return NewMPSTemporaryNDArrayWithBufferOffsetDescriptor(buffer, offset, descriptor)
-}
+// Deprecated: use NewMPSTemporaryNDArrayWithBufferOffsetDescriptor instead.
+var NewTemporaryNDArrayWithBufferOffsetDescriptor = NewMPSTemporaryNDArrayWithBufferOffsetDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryNDArray/init(commandBuffer:descriptor:)
 func NewMPSTemporaryNDArrayWithCommandBufferDescriptor(commandBuffer metal.MTLCommandBuffer, descriptor IMPSNDArrayDescriptor) MPSTemporaryNDArray {
@@ -123,12 +115,8 @@ func NewMPSTemporaryNDArrayWithCommandBufferDescriptor(commandBuffer metal.MTLCo
 	return MPSTemporaryNDArrayFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporaryNDArrayWithCommandBufferDescriptor] instead.
-//
-//go:fix inline
-func NewTemporaryNDArrayWithCommandBufferDescriptor(commandBuffer metal.MTLCommandBuffer, descriptor IMPSNDArrayDescriptor) MPSTemporaryNDArray {
-	return NewMPSTemporaryNDArrayWithCommandBufferDescriptor(commandBuffer, descriptor)
-}
+// Deprecated: use NewMPSTemporaryNDArrayWithCommandBufferDescriptor instead.
+var NewTemporaryNDArrayWithCommandBufferDescriptor = NewMPSTemporaryNDArrayWithCommandBufferDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(device:descriptor:)
 func NewMPSTemporaryNDArrayWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSNDArrayDescriptor) MPSTemporaryNDArray {
@@ -137,12 +125,8 @@ func NewMPSTemporaryNDArrayWithDeviceDescriptor(device metal.MTLDevice, descript
 	return MPSTemporaryNDArrayFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporaryNDArrayWithDeviceDescriptor] instead.
-//
-//go:fix inline
-func NewTemporaryNDArrayWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSNDArrayDescriptor) MPSTemporaryNDArray {
-	return NewMPSTemporaryNDArrayWithDeviceDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSTemporaryNDArrayWithDeviceDescriptor instead.
+var NewTemporaryNDArrayWithDeviceDescriptor = NewMPSTemporaryNDArrayWithDeviceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(device:scalar:)
 func NewMPSTemporaryNDArrayWithDeviceScalar(device metal.MTLDevice, value float64) MPSTemporaryNDArray {
@@ -151,12 +135,8 @@ func NewMPSTemporaryNDArrayWithDeviceScalar(device metal.MTLDevice, value float6
 	return MPSTemporaryNDArrayFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporaryNDArrayWithDeviceScalar] instead.
-//
-//go:fix inline
-func NewTemporaryNDArrayWithDeviceScalar(device metal.MTLDevice, value float64) MPSTemporaryNDArray {
-	return NewMPSTemporaryNDArrayWithDeviceScalar(device, value)
-}
+// Deprecated: use NewMPSTemporaryNDArrayWithDeviceScalar instead.
+var NewTemporaryNDArrayWithDeviceScalar = NewMPSTemporaryNDArrayWithDeviceScalar
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryNDArray/readCount
 func (t MPSTemporaryNDArray) ReadCount() uint {

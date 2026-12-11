@@ -240,12 +240,9 @@ type NSURLConnectionDelegateConfig struct {
 
 // NewNSURLConnectionDelegate creates an Objective-C object implementing the [NSURLConnectionDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSURLConnectionDelegateObject] satisfies the [NSURLConnectionDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -254,173 +251,169 @@ type NSURLConnectionDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurlconnectiondelegate
 func NewNSURLConnectionDelegate(config NSURLConnectionDelegateConfig) NSURLConnectionDelegateObject {
-	instance, err := delegateClassNSURLConnectionDelegate.New(&config, []bool{
-		config.ConnectionWillSendRequestForAuthenticationChallenge != nil,
-		config.ConnectionCanAuthenticateAgainstProtectionSpace != nil,
-		config.ConnectionDidCancelAuthenticationChallenge != nil,
-		config.ConnectionDidReceiveAuthenticationChallenge != nil,
-		config.ConnectionShouldUseCredentialStorage != nil,
-		config.ConnectionDidFailWithError != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSURLConnectionDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSURLConnectionDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ConnectionWillSendRequestForAuthenticationChallenge != nil {
+		fn := config.ConnectionWillSendRequestForAuthenticationChallenge
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connection:willSendRequestForAuthenticationChallenge:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, challengeID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:willSendRequestForAuthenticationChallenge:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				challenge := NSURLAuthenticationChallengeFromID(challengeID)
+				fn(connection, challenge)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.ConnectionCanAuthenticateAgainstProtectionSpace != nil {
+		fn := config.ConnectionCanAuthenticateAgainstProtectionSpace
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connection:canAuthenticateAgainstProtectionSpace:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, protectionSpaceID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:canAuthenticateAgainstProtectionSpace:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				protectionSpace := NSURLProtectionSpaceFromID(protectionSpaceID)
+				_delegateResult := fn(connection, protectionSpace)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ConnectionDidCancelAuthenticationChallenge != nil {
+		fn := config.ConnectionDidCancelAuthenticationChallenge
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connection:didCancelAuthenticationChallenge:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, challengeID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:didCancelAuthenticationChallenge:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				challenge := NSURLAuthenticationChallengeFromID(challengeID)
+				fn(connection, challenge)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ConnectionDidReceiveAuthenticationChallenge != nil {
+		fn := config.ConnectionDidReceiveAuthenticationChallenge
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connection:didReceiveAuthenticationChallenge:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, challengeID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:didReceiveAuthenticationChallenge:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				challenge := NSURLAuthenticationChallengeFromID(challengeID)
+				fn(connection, challenge)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ConnectionShouldUseCredentialStorage != nil {
+		fn := config.ConnectionShouldUseCredentialStorage
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connectionShouldUseCredentialStorage:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDelegate", "connectionShouldUseCredentialStorage:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				_delegateResult := fn(connection)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ConnectionDidFailWithError != nil {
+		fn := config.ConnectionDidFailWithError
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connection:didFailWithError:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, error_ID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:didFailWithError:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				error_ := objectivec.ObjectFromID(error_ID)
+				fn(connection, error_)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSURLConnectionDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSURLConnectionDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLConnectionDelegateObjectFromID(instance)
 }
-
-// delegateClassNSURLConnectionDelegate holds the Objective-C classes behind
-// [NewNSURLConnectionDelegate]. Its methods are shared by every object and find the
-// object's [NSURLConnectionDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSURLConnectionDelegate = objc.NewDelegateClass("NSURLConnectionDelegate",
-	objc.DelegateMethod{
-		Selector: "connection:willSendRequestForAuthenticationChallenge:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, challengeID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionWillSendRequestForAuthenticationChallenge == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionWillSendRequestForAuthenticationChallenge
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:willSendRequestForAuthenticationChallenge:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			challenge := NSURLAuthenticationChallengeFromID(challengeID)
-			fn(connection, challenge)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "connection:canAuthenticateAgainstProtectionSpace:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, protectionSpaceID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionCanAuthenticateAgainstProtectionSpace == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionCanAuthenticateAgainstProtectionSpace
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:canAuthenticateAgainstProtectionSpace:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			protectionSpace := NSURLProtectionSpaceFromID(protectionSpaceID)
-			_delegateResult = fn(connection, protectionSpace)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "connection:didCancelAuthenticationChallenge:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, challengeID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionDidCancelAuthenticationChallenge == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionDidCancelAuthenticationChallenge
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:didCancelAuthenticationChallenge:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			challenge := NSURLAuthenticationChallengeFromID(challengeID)
-			fn(connection, challenge)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "connection:didReceiveAuthenticationChallenge:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, challengeID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionDidReceiveAuthenticationChallenge == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionDidReceiveAuthenticationChallenge
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:didReceiveAuthenticationChallenge:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			challenge := NSURLAuthenticationChallengeFromID(challengeID)
-			fn(connection, challenge)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "connectionShouldUseCredentialStorage:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionShouldUseCredentialStorage == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionShouldUseCredentialStorage
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDelegate", "connectionShouldUseCredentialStorage:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			_delegateResult = fn(connection)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "connection:didFailWithError:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, error_ID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionDidFailWithError == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionDidFailWithError
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDelegate", "connection:didFailWithError:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			error_ := objectivec.ObjectFromID(error_ID)
-			fn(connection, error_)
-			_delegateDone = true
-		},
-	},
-)

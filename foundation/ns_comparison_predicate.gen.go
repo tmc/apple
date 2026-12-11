@@ -143,12 +143,8 @@ func NewNSComparisonPredicate() NSComparisonPredicate {
 	return rv
 }
 
-// Deprecated: Use [NewNSComparisonPredicate] instead.
-//
-//go:fix inline
-func NewComparisonPredicate() NSComparisonPredicate {
-	return NewNSComparisonPredicate()
-}
+// Deprecated: use NewNSComparisonPredicate instead.
+var NewComparisonPredicate = NewNSComparisonPredicate
 
 // Creates a predicate by decoding from the coder you specify.
 //
@@ -161,12 +157,8 @@ func NewNSComparisonPredicateWithCoder(coder INSCoder) NSComparisonPredicate {
 	return NSComparisonPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSComparisonPredicateWithCoder] instead.
-//
-//go:fix inline
-func NewComparisonPredicateWithCoder(coder INSCoder) NSComparisonPredicate {
-	return NewNSComparisonPredicateWithCoder(coder)
-}
+// Deprecated: use NewNSComparisonPredicateWithCoder instead.
+var NewComparisonPredicateWithCoder = NewNSComparisonPredicateWithCoder
 
 // Creates a predicate that you form by combining specified left and right
 // expressions using a specified selector.
@@ -190,12 +182,8 @@ func NewNSComparisonPredicateWithLeftExpressionRightExpressionCustomSelector(lhs
 	return NSComparisonPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSComparisonPredicateWithLeftExpressionRightExpressionCustomSelector] instead.
-//
-//go:fix inline
-func NewComparisonPredicateWithLeftExpressionRightExpressionCustomSelector(lhs INSExpression, rhs INSExpression, selector objc.SEL) NSComparisonPredicate {
-	return NewNSComparisonPredicateWithLeftExpressionRightExpressionCustomSelector(lhs, rhs, selector)
-}
+// Deprecated: use NewNSComparisonPredicateWithLeftExpressionRightExpressionCustomSelector instead.
+var NewComparisonPredicateWithLeftExpressionRightExpressionCustomSelector = NewNSComparisonPredicateWithLeftExpressionRightExpressionCustomSelector
 
 // Creates a predicate to a specified type that you form by combining
 // specified left and right expressions using a specified modifier and
@@ -226,12 +214,8 @@ func NewNSComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOption
 	return NSComparisonPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions] instead.
-//
-//go:fix inline
-func NewComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions(lhs INSExpression, rhs INSExpression, modifier NSComparisonPredicateModifier, type_ NSPredicateOperatorType, options NSComparisonPredicateOptions) NSComparisonPredicate {
-	return NewNSComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions(lhs, rhs, modifier, type_, options)
-}
+// Deprecated: use NewNSComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions instead.
+var NewComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions = NewNSComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions
 
 // Creates a predicate that you form by combining specified left and right
 // expressions using a specified selector.

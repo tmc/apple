@@ -209,12 +209,8 @@ func NewAVURLAsset() AVURLAsset {
 	return rv
 }
 
-// Deprecated: Use [NewAVURLAsset] instead.
-//
-//go:fix inline
-func NewURLAsset() AVURLAsset {
-	return NewAVURLAsset()
-}
+// Deprecated: use NewAVURLAsset instead.
+var NewURLAsset = NewAVURLAsset
 
 // Creates an asset that models the media at the specified URL.
 //
@@ -226,12 +222,8 @@ func NewAVURLAssetWithURL(URL foundation.NSURL) AVURLAsset {
 	return AVURLAssetFromID(rv)
 }
 
-// Deprecated: Use [NewAVURLAssetWithURL] instead.
-//
-//go:fix inline
-func NewURLAssetWithURL(URL foundation.NSURL) AVURLAsset {
-	return NewAVURLAssetWithURL(URL)
-}
+// Deprecated: use NewAVURLAssetWithURL instead.
+var NewURLAssetWithURL = NewAVURLAssetWithURL
 
 // Creates an asset that models the media resource at the specified URL.
 //
@@ -255,12 +247,8 @@ func NewAVURLAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDic
 	return AVURLAssetFromID(rv)
 }
 
-// Deprecated: Use [NewAVURLAssetWithURLOptions] instead.
-//
-//go:fix inline
-func NewURLAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVURLAsset {
-	return NewAVURLAssetWithURLOptions(URL, options)
-}
+// Deprecated: use NewAVURLAssetWithURLOptions instead.
+var NewURLAssetWithURLOptions = NewAVURLAssetWithURLOptions
 
 // Creates an asset that models the media resource at the specified URL.
 //
@@ -302,7 +290,8 @@ func (u AVURLAsset) InitWithURLOptions(URL foundation.NSURL, options foundation.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/findCompatibleTrack(for:completionHandler:)
 func (u AVURLAsset) FindCompatibleTrackForCompositionTrackCompletionHandler(compositionTrack IAVCompositionTrack, completionHandler AVAssetTrackErrorHandler) {
-	_block1, _ := NewAVAssetTrackErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVAssetTrackErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("findCompatibleTrackForCompositionTrack:completionHandler:"), compositionTrack, _block1)
 }
 
@@ -414,8 +403,8 @@ func (u AVURLAsset) AssetCache() IAVAssetCache {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/url
 func (u AVURLAsset) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](u.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }
 
 // An array of variants that an asset contains.
@@ -437,8 +426,8 @@ func (u AVURLAsset) Variants() []AVAssetVariant {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/httpSessionIdentifier
 func (u AVURLAsset) HttpSessionIdentifier() foundation.NSUUID {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("httpSessionIdentifier"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSUUID](u.ID, objc.Sel("httpSessionIdentifier"))
+	return foundation.NSUUID(rv)
 }
 
 // The properties of the media extension format reader that decodes the asset.
@@ -465,8 +454,8 @@ func (u AVURLAsset) MediaExtensionProperties() IAVMediaExtensionProperties {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/sidecarURL
 func (u AVURLAsset) SidecarURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("sidecarURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](u.ID, objc.Sel("sidecarURL"))
+	return foundation.NSURL(rv)
 }
 
 // Provides the content types the AVURLAsset class understands.

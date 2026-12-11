@@ -297,12 +297,8 @@ func NewMTLComputePipelineDescriptor() MTLComputePipelineDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLComputePipelineDescriptor] instead.
-//
-//go:fix inline
-func NewComputePipelineDescriptor() MTLComputePipelineDescriptor {
-	return NewMTLComputePipelineDescriptor()
-}
+// Deprecated: use NewMTLComputePipelineDescriptor instead.
+var NewComputePipelineDescriptor = NewMTLComputePipelineDescriptor
 
 // Resets all compute pipeline descriptor properties to their default values.
 //

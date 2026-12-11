@@ -303,7 +303,7 @@ type INSBezierPath interface {
 	// Appends a rounded rectangular path to the path.
 	AppendBezierPathWithRoundedRectXRadiusYRadius(rect corefoundation.CGRect, xRadius float64, yRadius float64)
 	// Appends an outline of the specified glyph to the path.
-	AppendBezierPathWithCGGlyphInFont(glyph coregraphics.CGGlyph, font INSFont)
+	AppendBezierPathWithCGGlyphInFont(glyph unsafe.Pointer, font INSFont)
 	// Appends the outlines of the specified glyphs to the path.
 	AppendBezierPathWithCGGlyphsCountInFont(glyphs []coregraphics.CGGlyph, count int, font INSFont)
 
@@ -874,7 +874,7 @@ func (b NSBezierPath) AppendBezierPathWithRoundedRectXRadiusYRadius(rect corefou
 // Appends an outline of the specified glyph to the path.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/append(withCGGlyph:in:)
-func (b NSBezierPath) AppendBezierPathWithCGGlyphInFont(glyph coregraphics.CGGlyph, font INSFont) {
+func (b NSBezierPath) AppendBezierPathWithCGGlyphInFont(glyph unsafe.Pointer, font INSFont) {
 	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithCGGlyph:inFont:"), glyph, font)
 }
 

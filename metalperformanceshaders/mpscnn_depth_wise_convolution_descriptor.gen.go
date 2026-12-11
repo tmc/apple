@@ -97,12 +97,8 @@ func NewMPSCNNDepthWiseConvolutionDescriptor() MPSCNNDepthWiseConvolutionDescrip
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNDepthWiseConvolutionDescriptor] instead.
-//
-//go:fix inline
-func NewCNNDepthWiseConvolutionDescriptor() MPSCNNDepthWiseConvolutionDescriptor {
-	return NewMPSCNNDepthWiseConvolutionDescriptor()
-}
+// Deprecated: use NewMPSCNNDepthWiseConvolutionDescriptor instead.
+var NewCNNDepthWiseConvolutionDescriptor = NewMPSCNNDepthWiseConvolutionDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/init(kernelWidth:kernelHeight:inputFeatureChannels:outputFeatureChannels:)
 func NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint) MPSCNNDepthWiseConvolutionDescriptor {
@@ -110,12 +106,8 @@ func NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWi
 	return MPSCNNDepthWiseConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels] instead.
-//
-//go:fix inline
-func NewCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint) MPSCNNDepthWiseConvolutionDescriptor {
-	return NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth, kernelHeight, inputFeatureChannels, outputFeatureChannels)
-}
+// Deprecated: use NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels instead.
+var NewCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels = NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels
 
 // Creates a convolution descriptor with an optional neuron filter.
 //
@@ -148,12 +140,8 @@ func NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWi
 	return MPSCNNDepthWiseConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter] instead.
-//
-//go:fix inline
-func NewCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint, neuronFilter IMPSCNNNeuron) MPSCNNDepthWiseConvolutionDescriptor {
-	return NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter(kernelWidth, kernelHeight, inputFeatureChannels, outputFeatureChannels, neuronFilter)
-}
+// Deprecated: use NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter instead.
+var NewCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter = NewMPSCNNDepthWiseConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/init(coder:)
 func NewMPSCNNDepthWiseConvolutionDescriptorWithCoder(aDecoder foundation.INSCoder) MPSCNNDepthWiseConvolutionDescriptor {
@@ -162,12 +150,8 @@ func NewMPSCNNDepthWiseConvolutionDescriptorWithCoder(aDecoder foundation.INSCod
 	return MPSCNNDepthWiseConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDepthWiseConvolutionDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewCNNDepthWiseConvolutionDescriptorWithCoder(aDecoder foundation.INSCoder) MPSCNNDepthWiseConvolutionDescriptor {
-	return NewMPSCNNDepthWiseConvolutionDescriptorWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNDepthWiseConvolutionDescriptorWithCoder instead.
+var NewCNNDepthWiseConvolutionDescriptorWithCoder = NewMPSCNNDepthWiseConvolutionDescriptorWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDepthWiseConvolutionDescriptor/channelMultiplier
 func (c MPSCNNDepthWiseConvolutionDescriptor) ChannelMultiplier() uint {

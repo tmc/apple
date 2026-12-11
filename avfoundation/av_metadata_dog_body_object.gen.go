@@ -89,9 +89,5 @@ func NewAVMetadataDogBodyObject() AVMetadataDogBodyObject {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetadataDogBodyObject] instead.
-//
-//go:fix inline
-func NewMetadataDogBodyObject() AVMetadataDogBodyObject {
-	return NewAVMetadataDogBodyObject()
-}
+// Deprecated: use NewAVMetadataDogBodyObject instead.
+var NewMetadataDogBodyObject = NewAVMetadataDogBodyObject

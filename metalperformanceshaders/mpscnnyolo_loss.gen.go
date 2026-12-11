@@ -175,12 +175,8 @@ func NewMPSCNNYOLOLoss() MPSCNNYOLOLoss {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNYOLOLoss] instead.
-//
-//go:fix inline
-func NewCNNYOLOLoss() MPSCNNYOLOLoss {
-	return NewMPSCNNYOLOLoss()
-}
+// Deprecated: use NewMPSCNNYOLOLoss instead.
+var NewCNNYOLOLoss = NewMPSCNNYOLOLoss
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNYOLOLossWithCoder(aDecoder foundation.INSCoder) MPSCNNYOLOLoss {
@@ -189,12 +185,8 @@ func NewMPSCNNYOLOLossWithCoder(aDecoder foundation.INSCoder) MPSCNNYOLOLoss {
 	return MPSCNNYOLOLossFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNYOLOLossWithCoder] instead.
-//
-//go:fix inline
-func NewCNNYOLOLossWithCoder(aDecoder foundation.INSCoder) MPSCNNYOLOLoss {
-	return NewMPSCNNYOLOLossWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNYOLOLossWithCoder instead.
+var NewCNNYOLOLossWithCoder = NewMPSCNNYOLOLossWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/init(coder:device:)
 func NewMPSCNNYOLOLossWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNYOLOLoss {
@@ -203,12 +195,8 @@ func NewMPSCNNYOLOLossWithCoderDevice(aDecoder foundation.INSCoder, device metal
 	return MPSCNNYOLOLossFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNYOLOLossWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNYOLOLossWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNYOLOLoss {
-	return NewMPSCNNYOLOLossWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNYOLOLossWithCoderDevice instead.
+var NewCNNYOLOLossWithCoderDevice = NewMPSCNNYOLOLossWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNYOLOLossWithDevice(device metal.MTLDevice) MPSCNNYOLOLoss {
@@ -217,12 +205,8 @@ func NewMPSCNNYOLOLossWithDevice(device metal.MTLDevice) MPSCNNYOLOLoss {
 	return MPSCNNYOLOLossFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNYOLOLossWithDevice] instead.
-//
-//go:fix inline
-func NewCNNYOLOLossWithDevice(device metal.MTLDevice) MPSCNNYOLOLoss {
-	return NewMPSCNNYOLOLossWithDevice(device)
-}
+// Deprecated: use NewMPSCNNYOLOLossWithDevice instead.
+var NewCNNYOLOLossWithDevice = NewMPSCNNYOLOLossWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/init(device:lossDescriptor:)
 func NewMPSCNNYOLOLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNYOLOLossDescriptor) MPSCNNYOLOLoss {
@@ -231,12 +215,8 @@ func NewMPSCNNYOLOLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDescr
 	return MPSCNNYOLOLossFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNYOLOLossWithDeviceLossDescriptor] instead.
-//
-//go:fix inline
-func NewCNNYOLOLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNYOLOLossDescriptor) MPSCNNYOLOLoss {
-	return NewMPSCNNYOLOLossWithDeviceLossDescriptor(device, lossDescriptor)
-}
+// Deprecated: use NewMPSCNNYOLOLossWithDeviceLossDescriptor instead.
+var NewCNNYOLOLossWithDeviceLossDescriptor = NewMPSCNNYOLOLossWithDeviceLossDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/init(device:lossDescriptor:)
 func (c MPSCNNYOLOLoss) InitWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNYOLOLossDescriptor) MPSCNNYOLOLoss {
@@ -268,8 +248,8 @@ func (c MPSCNNYOLOLoss) EncodeBatchToCommandBufferSourceImagesLabelsDestinationI
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/anchorBoxes
 func (c MPSCNNYOLOLoss) AnchorBoxes() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("anchorBoxes"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("anchorBoxes"))
+	return foundation.NSData(rv)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/lossClasses

@@ -132,12 +132,8 @@ func NewAVPlayerMediaSelectionCriteria() AVPlayerMediaSelectionCriteria {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerMediaSelectionCriteria] instead.
-//
-//go:fix inline
-func NewPlayerMediaSelectionCriteria() AVPlayerMediaSelectionCriteria {
-	return NewAVPlayerMediaSelectionCriteria()
-}
+// Deprecated: use NewAVPlayerMediaSelectionCriteria instead.
+var NewPlayerMediaSelectionCriteria = NewAVPlayerMediaSelectionCriteria
 
 // Creates media selection criteria with the preferred languages and media
 // characteristics.
@@ -155,12 +151,8 @@ func NewAVPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharac
 	return AVPlayerMediaSelectionCriteriaFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics] instead.
-//
-//go:fix inline
-func NewPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics(preferredLanguages []string, preferredMediaCharacteristics []string) AVPlayerMediaSelectionCriteria {
-	return NewAVPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics(preferredLanguages, preferredMediaCharacteristics)
-}
+// Deprecated: use NewAVPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics instead.
+var NewPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics = NewAVPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics
 
 // Creates media selection criteria with the principal media characteristics,
 // and preferred languages and media characteristics.
@@ -189,12 +181,8 @@ func NewAVPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferred
 	return AVPlayerMediaSelectionCriteriaFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics] instead.
-//
-//go:fix inline
-func NewPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics(principalMediaCharacteristics []string, preferredLanguages []string, preferredMediaCharacteristics []string) AVPlayerMediaSelectionCriteria {
-	return NewAVPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics(principalMediaCharacteristics, preferredLanguages, preferredMediaCharacteristics)
-}
+// Deprecated: use NewAVPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics instead.
+var NewPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics = NewAVPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics
 
 // Creates media selection criteria with the preferred languages and media
 // characteristics.

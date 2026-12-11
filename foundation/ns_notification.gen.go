@@ -170,12 +170,8 @@ func NewNSNotification() NSNotification {
 	return rv
 }
 
-// Deprecated: Use [NewNSNotification] instead.
-//
-//go:fix inline
-func NewNotification() NSNotification {
-	return NewNSNotification()
-}
+// Deprecated: use NewNSNotification instead.
+var NewNotification = NewNSNotification
 
 // Initializes a notification with the data from an unarchiver.
 //
@@ -186,12 +182,8 @@ func NewNSNotificationWithCoder(coder INSCoder) NSNotification {
 	return NSNotificationFromID(rv)
 }
 
-// Deprecated: Use [NewNSNotificationWithCoder] instead.
-//
-//go:fix inline
-func NewNotificationWithCoder(coder INSCoder) NSNotification {
-	return NewNSNotificationWithCoder(coder)
-}
+// Deprecated: use NewNSNotificationWithCoder instead.
+var NewNotificationWithCoder = NewNSNotificationWithCoder
 
 // Returns a new notification object with a specified name and object.
 //
@@ -205,12 +197,8 @@ func NewNSNotificationWithNameObject(aName NSNotificationName, anObject objectiv
 	return NSNotificationFromID(rv)
 }
 
-// Deprecated: Use [NewNSNotificationWithNameObject] instead.
-//
-//go:fix inline
-func NewNotificationWithNameObject(aName NSNotificationName, anObject objectivec.IObject) NSNotification {
-	return NewNSNotificationWithNameObject(aName, anObject)
-}
+// Deprecated: use NewNSNotificationWithNameObject instead.
+var NewNotificationWithNameObject = NewNSNotificationWithNameObject
 
 // Initializes a notification with a specified name, object, and user
 // information.
@@ -228,12 +216,8 @@ func NewNSNotificationWithNameObjectUserInfo(name NSNotificationName, object obj
 	return NSNotificationFromID(rv)
 }
 
-// Deprecated: Use [NewNSNotificationWithNameObjectUserInfo] instead.
-//
-//go:fix inline
-func NewNotificationWithNameObjectUserInfo(name NSNotificationName, object objectivec.IObject, userInfo INSDictionary) NSNotification {
-	return NewNSNotificationWithNameObjectUserInfo(name, object, userInfo)
-}
+// Deprecated: use NewNSNotificationWithNameObjectUserInfo instead.
+var NewNotificationWithNameObjectUserInfo = NewNSNotificationWithNameObjectUserInfo
 
 // Initializes a notification with the data from an unarchiver.
 //

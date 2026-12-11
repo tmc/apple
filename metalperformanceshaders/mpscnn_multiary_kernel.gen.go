@@ -51,8 +51,6 @@ func (mc MPSCNNMultiaryKernelClass) Alloc() MPSCNNMultiaryKernel {
 //
 // # Instance Properties
 //
-//   - [MPSCNNMultiaryKernel.ClipRect]
-//   - [MPSCNNMultiaryKernel.SetClipRect]
 //   - [MPSCNNMultiaryKernel.DestinationFeatureChannelOffset]
 //   - [MPSCNNMultiaryKernel.SetDestinationFeatureChannelOffset]
 //   - [MPSCNNMultiaryKernel.DestinationImageAllocator]
@@ -79,7 +77,6 @@ func (mc MPSCNNMultiaryKernelClass) Alloc() MPSCNNMultiaryKernel {
 //   - [MPSCNNMultiaryKernel.IsResultStateReusedAcrossBatch]
 //   - [MPSCNNMultiaryKernel.KernelHeightAtIndex]
 //   - [MPSCNNMultiaryKernel.KernelWidthAtIndex]
-//   - [MPSCNNMultiaryKernel.OffsetAtIndex]
 //   - [MPSCNNMultiaryKernel.ResultStateForSourceImagesSourceStatesDestinationImage]
 //   - [MPSCNNMultiaryKernel.ResultStateBatchForSourceImagesSourceStatesDestinationImage]
 //   - [MPSCNNMultiaryKernel.SetDilationRateXAtIndex]
@@ -87,7 +84,6 @@ func (mc MPSCNNMultiaryKernelClass) Alloc() MPSCNNMultiaryKernel {
 //   - [MPSCNNMultiaryKernel.SetEdgeModeAtIndex]
 //   - [MPSCNNMultiaryKernel.SetKernelHeightAtIndex]
 //   - [MPSCNNMultiaryKernel.SetKernelWidthAtIndex]
-//   - [MPSCNNMultiaryKernel.SetOffsetAtIndex]
 //   - [MPSCNNMultiaryKernel.SetSourceFeatureChannelMaxCountAtIndex]
 //   - [MPSCNNMultiaryKernel.SetSourceFeatureChannelOffsetAtIndex]
 //   - [MPSCNNMultiaryKernel.SetStrideInPixelsXAtIndex]
@@ -120,8 +116,6 @@ func MPSCNNMultiaryKernelFromID(id objc.ID) MPSCNNMultiaryKernel {
 //
 // # Instance Properties
 //
-//   - [IMPSCNNMultiaryKernel.ClipRect]
-//   - [IMPSCNNMultiaryKernel.SetClipRect]
 //   - [IMPSCNNMultiaryKernel.DestinationFeatureChannelOffset]
 //   - [IMPSCNNMultiaryKernel.SetDestinationFeatureChannelOffset]
 //   - [IMPSCNNMultiaryKernel.DestinationImageAllocator]
@@ -148,7 +142,6 @@ func MPSCNNMultiaryKernelFromID(id objc.ID) MPSCNNMultiaryKernel {
 //   - [IMPSCNNMultiaryKernel.IsResultStateReusedAcrossBatch]
 //   - [IMPSCNNMultiaryKernel.KernelHeightAtIndex]
 //   - [IMPSCNNMultiaryKernel.KernelWidthAtIndex]
-//   - [IMPSCNNMultiaryKernel.OffsetAtIndex]
 //   - [IMPSCNNMultiaryKernel.ResultStateForSourceImagesSourceStatesDestinationImage]
 //   - [IMPSCNNMultiaryKernel.ResultStateBatchForSourceImagesSourceStatesDestinationImage]
 //   - [IMPSCNNMultiaryKernel.SetDilationRateXAtIndex]
@@ -156,7 +149,6 @@ func MPSCNNMultiaryKernelFromID(id objc.ID) MPSCNNMultiaryKernel {
 //   - [IMPSCNNMultiaryKernel.SetEdgeModeAtIndex]
 //   - [IMPSCNNMultiaryKernel.SetKernelHeightAtIndex]
 //   - [IMPSCNNMultiaryKernel.SetKernelWidthAtIndex]
-//   - [IMPSCNNMultiaryKernel.SetOffsetAtIndex]
 //   - [IMPSCNNMultiaryKernel.SetSourceFeatureChannelMaxCountAtIndex]
 //   - [IMPSCNNMultiaryKernel.SetSourceFeatureChannelOffsetAtIndex]
 //   - [IMPSCNNMultiaryKernel.SetStrideInPixelsXAtIndex]
@@ -178,8 +170,6 @@ type IMPSCNNMultiaryKernel interface {
 
 	// Topic: Instance Properties
 
-	ClipRect() metal.MTLRegion
-	SetClipRect(value metal.MTLRegion)
 	DestinationFeatureChannelOffset() uint
 	SetDestinationFeatureChannelOffset(value uint)
 	DestinationImageAllocator() MPSImageAllocator
@@ -206,7 +196,6 @@ type IMPSCNNMultiaryKernel interface {
 	IsResultStateReusedAcrossBatch() bool
 	KernelHeightAtIndex(index uint) uint
 	KernelWidthAtIndex(index uint) uint
-	OffsetAtIndex(index uint) MPSOffset
 	ResultStateForSourceImagesSourceStatesDestinationImage(sourceImages []MPSImage, sourceStates []MPSState, destinationImage IMPSImage) IMPSState
 	ResultStateBatchForSourceImagesSourceStatesDestinationImage(sourceImages []foundation.NSArray, sourceStates []foundation.NSArray, destinationImage MPSImageBatch) MPSStateBatch
 	SetDilationRateXAtIndex(dilationRate uint, index uint)
@@ -214,7 +203,6 @@ type IMPSCNNMultiaryKernel interface {
 	SetEdgeModeAtIndex(edgeMode MPSImageEdgeMode, index uint)
 	SetKernelHeightAtIndex(height uint, index uint)
 	SetKernelWidthAtIndex(width uint, index uint)
-	SetOffsetAtIndex(offset MPSOffset, index uint)
 	SetSourceFeatureChannelMaxCountAtIndex(count uint, index uint)
 	SetSourceFeatureChannelOffsetAtIndex(offset uint, index uint)
 	SetStrideInPixelsXAtIndex(stride uint, index uint)
@@ -246,12 +234,8 @@ func NewMPSCNNMultiaryKernel() MPSCNNMultiaryKernel {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNMultiaryKernel] instead.
-//
-//go:fix inline
-func NewCNNMultiaryKernel() MPSCNNMultiaryKernel {
-	return NewMPSCNNMultiaryKernel()
-}
+// Deprecated: use NewMPSCNNMultiaryKernel instead.
+var NewCNNMultiaryKernel = NewMPSCNNMultiaryKernel
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiaryKernel {
@@ -260,12 +244,8 @@ func NewMPSCNNMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNMultia
 	return MPSCNNMultiaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNMultiaryKernelWithCoder] instead.
-//
-//go:fix inline
-func NewCNNMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiaryKernel {
-	return NewMPSCNNMultiaryKernelWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNMultiaryKernelWithCoder instead.
+var NewCNNMultiaryKernelWithCoder = NewMPSCNNMultiaryKernelWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/init(coder:device:)
 func NewMPSCNNMultiaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiaryKernel {
@@ -274,12 +254,8 @@ func NewMPSCNNMultiaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSCNNMultiaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNMultiaryKernelWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNMultiaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiaryKernel {
-	return NewMPSCNNMultiaryKernelWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNMultiaryKernelWithCoderDevice instead.
+var NewCNNMultiaryKernelWithCoderDevice = NewMPSCNNMultiaryKernelWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -302,12 +278,8 @@ func NewMPSCNNMultiaryKernelWithDevice(device metal.MTLDevice) MPSCNNMultiaryKer
 	return MPSCNNMultiaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNMultiaryKernelWithDevice] instead.
-//
-//go:fix inline
-func NewCNNMultiaryKernelWithDevice(device metal.MTLDevice) MPSCNNMultiaryKernel {
-	return NewMPSCNNMultiaryKernelWithDevice(device)
-}
+// Deprecated: use NewMPSCNNMultiaryKernelWithDevice instead.
+var NewCNNMultiaryKernelWithDevice = NewMPSCNNMultiaryKernelWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/init(device:sourceCount:)
 func NewMPSCNNMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, sourceCount uint) MPSCNNMultiaryKernel {
@@ -316,12 +288,8 @@ func NewMPSCNNMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, source
 	return MPSCNNMultiaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNMultiaryKernelWithDeviceSourceCount] instead.
-//
-//go:fix inline
-func NewCNNMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, sourceCount uint) MPSCNNMultiaryKernel {
-	return NewMPSCNNMultiaryKernelWithDeviceSourceCount(device, sourceCount)
-}
+// Deprecated: use NewMPSCNNMultiaryKernelWithDeviceSourceCount instead.
+var NewCNNMultiaryKernelWithDeviceSourceCount = NewMPSCNNMultiaryKernelWithDeviceSourceCount
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/init(device:sourceCount:)
 func (c MPSCNNMultiaryKernel) InitWithDeviceSourceCount(device metal.MTLDevice, sourceCount uint) MPSCNNMultiaryKernel {
@@ -411,12 +379,6 @@ func (c MPSCNNMultiaryKernel) KernelWidthAtIndex(index uint) uint {
 	return rv
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/offset(at:)
-func (c MPSCNNMultiaryKernel) OffsetAtIndex(index uint) MPSOffset {
-	rv := objc.Send[MPSOffset](c.ID, objc.Sel("offsetAtIndex:"), index)
-	return MPSOffset(rv)
-}
-
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/resultState(sourceImages:sourceStates:destinationImage:)
 func (c MPSCNNMultiaryKernel) ResultStateForSourceImagesSourceStatesDestinationImage(sourceImages []MPSImage, sourceStates []MPSState, destinationImage IMPSImage) IMPSState {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("resultStateForSourceImages:sourceStates:destinationImage:"), objectivec.IObjectSliceToNSArray(sourceImages), objectivec.IObjectSliceToNSArray(sourceStates), destinationImage)
@@ -452,11 +414,6 @@ func (c MPSCNNMultiaryKernel) SetKernelHeightAtIndex(height uint, index uint) {
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setKernelWidth(_:at:)
 func (c MPSCNNMultiaryKernel) SetKernelWidthAtIndex(width uint, index uint) {
 	objc.Send[struct{}](c.ID, objc.Sel("setKernelWidth:atIndex:"), width, index)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setOffset(_:at:)
-func (c MPSCNNMultiaryKernel) SetOffsetAtIndex(offset MPSOffset, index uint) {
-	objc.Send[struct{}](c.ID, objc.Sel("setOffset:atIndex:"), offset, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setSourceFeatureChannelMaxCount(_:at:)
@@ -513,15 +470,6 @@ func (c MPSCNNMultiaryKernel) TemporaryResultStateForCommandBufferSourceImagesSo
 func (c MPSCNNMultiaryKernel) TemporaryResultStateBatchForCommandBufferSourceImagesSourceStatesDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage []foundation.NSArray, sourceStates []foundation.NSArray, destinationImage MPSImageBatch) MPSStateBatch {
 	rv := objc.Send[MPSStateBatch](c.ID, objc.Sel("temporaryResultStateBatchForCommandBuffer:sourceImages:sourceStates:destinationImage:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImage), objectivec.IObjectSliceToNSArray(sourceStates), destinationImage)
 	return MPSStateBatch(rv)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/clipRect
-func (c MPSCNNMultiaryKernel) ClipRect() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](c.ID, objc.Sel("clipRect"))
-	return metal.MTLRegion(rv)
-}
-func (c MPSCNNMultiaryKernel) SetClipRect(value metal.MTLRegion) {
-	objc.Send[struct{}](c.ID, objc.Sel("setClipRect:"), value)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/destinationFeatureChannelOffset

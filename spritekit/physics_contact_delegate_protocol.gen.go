@@ -90,12 +90,9 @@ type SKPhysicsContactDelegateConfig struct {
 
 // NewSKPhysicsContactDelegate creates an Objective-C object implementing the [SKPhysicsContactDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [SKPhysicsContactDelegateObject] satisfies the [SKPhysicsContactDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -104,66 +101,70 @@ type SKPhysicsContactDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/spritekit/skphysicscontactdelegate
 func NewSKPhysicsContactDelegate(config SKPhysicsContactDelegateConfig) SKPhysicsContactDelegateObject {
-	instance, err := delegateClassSKPhysicsContactDelegate.New(&config, []bool{
-		config.DidBeginContact != nil,
-		config.DidEndContact != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewSKPhysicsContactDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoSKPhysicsContactDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.DidBeginContact != nil {
+		fn := config.DidBeginContact
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didBeginContact:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, contactID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("SKPhysicsContactDelegate", "didBeginContact:")
+					}
+				}()
+				contact := SKPhysicsContactFromID(contactID)
+				fn(contact)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.DidEndContact != nil {
+		fn := config.DidEndContact
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didEndContact:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, contactID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("SKPhysicsContactDelegate", "didEndContact:")
+					}
+				}()
+				contact := SKPhysicsContactFromID(contactID)
+				fn(contact)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("SKPhysicsContactDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewSKPhysicsContactDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return SKPhysicsContactDelegateObjectFromID(instance)
 }
-
-// delegateClassSKPhysicsContactDelegate holds the Objective-C classes behind
-// [NewSKPhysicsContactDelegate]. Its methods are shared by every object and find the
-// object's [SKPhysicsContactDelegateConfig] with [objc.DelegateConfig].
-var delegateClassSKPhysicsContactDelegate = objc.NewDelegateClass("SKPhysicsContactDelegate",
-	objc.DelegateMethod{
-		Selector: "didBeginContact:",
-		Fn: func(self objc.ID, _cmd objc.SEL, contactID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*SKPhysicsContactDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidBeginContact == nil {
-				return
-			}
-			fn := _delegateConfig.DidBeginContact
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("SKPhysicsContactDelegate", "didBeginContact:")
-				}
-			}()
-			contact := SKPhysicsContactFromID(contactID)
-			fn(contact)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "didEndContact:",
-		Fn: func(self objc.ID, _cmd objc.SEL, contactID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*SKPhysicsContactDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidEndContact == nil {
-				return
-			}
-			fn := _delegateConfig.DidEndContact
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("SKPhysicsContactDelegate", "didEndContact:")
-				}
-			}()
-			contact := SKPhysicsContactFromID(contactID)
-			fn(contact)
-			_delegateDone = true
-		},
-	},
-)

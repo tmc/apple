@@ -232,12 +232,9 @@ type AVAssetDownloadDelegateConfig struct {
 
 // NewAVAssetDownloadDelegate creates an Objective-C object implementing the [AVAssetDownloadDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [AVAssetDownloadDelegateObject] satisfies the [AVAssetDownloadDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -246,178 +243,174 @@ type AVAssetDownloadDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate
 func NewAVAssetDownloadDelegate(config AVAssetDownloadDelegateConfig) AVAssetDownloadDelegateObject {
-	instance, err := delegateClassAVAssetDownloadDelegate.New(&config, []bool{
-		config.URLSessionAssetDownloadTaskDidResolveMediaSelection != nil,
-		config.URLSessionAssetDownloadTaskDidFinishDownloadingToURL != nil,
-		config.URLSessionAssetDownloadTaskWillDownloadToURL != nil,
-		config.URLSessionAssetDownloadTaskDidReceiveMetricEvent != nil,
-		config.URLSessionAggregateAssetDownloadTaskWillDownloadToURL != nil,
-		config.URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewAVAssetDownloadDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoAVAssetDownloadDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.URLSessionAssetDownloadTaskDidResolveMediaSelection != nil {
+		fn := config.URLSessionAssetDownloadTaskDidResolveMediaSelection
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("URLSession:assetDownloadTask:didResolveMediaSelection:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, assetDownloadTaskID objc.ID, resolvedMediaSelectionID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:assetDownloadTask:didResolveMediaSelection:")
+					}
+				}()
+				session := foundation.NSURLSessionFromID(sessionID)
+				assetDownloadTask := AVAssetDownloadTaskFromID(assetDownloadTaskID)
+				resolvedMediaSelection := AVMediaSelectionFromID(resolvedMediaSelectionID)
+				fn(session, assetDownloadTask, resolvedMediaSelection)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.URLSessionAssetDownloadTaskDidFinishDownloadingToURL != nil {
+		fn := config.URLSessionAssetDownloadTaskDidFinishDownloadingToURL
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("URLSession:assetDownloadTask:didFinishDownloadingToURL:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, assetDownloadTaskID objc.ID, locationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:assetDownloadTask:didFinishDownloadingToURL:")
+					}
+				}()
+				session := foundation.NSURLSessionFromID(sessionID)
+				assetDownloadTask := AVAssetDownloadTaskFromID(assetDownloadTaskID)
+				location := foundation.NSURLFromID(locationID)
+				fn(session, assetDownloadTask, location)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.URLSessionAssetDownloadTaskWillDownloadToURL != nil {
+		fn := config.URLSessionAssetDownloadTaskWillDownloadToURL
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("URLSession:assetDownloadTask:willDownloadToURL:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, assetDownloadTaskID objc.ID, locationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:assetDownloadTask:willDownloadToURL:")
+					}
+				}()
+				session := foundation.NSURLSessionFromID(sessionID)
+				assetDownloadTask := AVAssetDownloadTaskFromID(assetDownloadTaskID)
+				location := foundation.NSURLFromID(locationID)
+				fn(session, assetDownloadTask, location)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.URLSessionAssetDownloadTaskDidReceiveMetricEvent != nil {
+		fn := config.URLSessionAssetDownloadTaskDidReceiveMetricEvent
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("URLSession:assetDownloadTask:didReceiveMetricEvent:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, assetDownloadTaskID objc.ID, metricEventID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:assetDownloadTask:didReceiveMetricEvent:")
+					}
+				}()
+				session := foundation.NSURLSessionFromID(sessionID)
+				assetDownloadTask := AVAssetDownloadTaskFromID(assetDownloadTaskID)
+				metricEvent := AVMetricEventFromID(metricEventID)
+				fn(session, assetDownloadTask, metricEvent)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.URLSessionAggregateAssetDownloadTaskWillDownloadToURL != nil {
+		fn := config.URLSessionAggregateAssetDownloadTaskWillDownloadToURL
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("URLSession:aggregateAssetDownloadTask:willDownloadToURL:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, aggregateAssetDownloadTaskID objc.ID, locationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:aggregateAssetDownloadTask:willDownloadToURL:")
+					}
+				}()
+				session := foundation.NSURLSessionFromID(sessionID)
+				aggregateAssetDownloadTask := AVAggregateAssetDownloadTaskFromID(aggregateAssetDownloadTaskID)
+				location := foundation.NSURLFromID(locationID)
+				fn(session, aggregateAssetDownloadTask, location)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection != nil {
+		fn := config.URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("URLSession:aggregateAssetDownloadTask:didCompleteForMediaSelection:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, aggregateAssetDownloadTaskID objc.ID, mediaSelectionID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:aggregateAssetDownloadTask:didCompleteForMediaSelection:")
+					}
+				}()
+				session := foundation.NSURLSessionFromID(sessionID)
+				aggregateAssetDownloadTask := AVAggregateAssetDownloadTaskFromID(aggregateAssetDownloadTaskID)
+				mediaSelection := AVMediaSelectionFromID(mediaSelectionID)
+				fn(session, aggregateAssetDownloadTask, mediaSelection)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("AVAssetDownloadDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewAVAssetDownloadDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVAssetDownloadDelegateObjectFromID(instance)
 }
-
-// delegateClassAVAssetDownloadDelegate holds the Objective-C classes behind
-// [NewAVAssetDownloadDelegate]. Its methods are shared by every object and find the
-// object's [AVAssetDownloadDelegateConfig] with [objc.DelegateConfig].
-var delegateClassAVAssetDownloadDelegate = objc.NewDelegateClass("AVAssetDownloadDelegate",
-	objc.DelegateMethod{
-		Selector: "URLSession:assetDownloadTask:didResolveMediaSelection:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, assetDownloadTaskID objc.ID, resolvedMediaSelectionID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.URLSessionAssetDownloadTaskDidResolveMediaSelection == nil {
-				return
-			}
-			fn := _delegateConfig.URLSessionAssetDownloadTaskDidResolveMediaSelection
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:assetDownloadTask:didResolveMediaSelection:")
-				}
-			}()
-			session := foundation.NSURLSessionFromID(sessionID)
-			assetDownloadTask := AVAssetDownloadTaskFromID(assetDownloadTaskID)
-			resolvedMediaSelection := AVMediaSelectionFromID(resolvedMediaSelectionID)
-			fn(session, assetDownloadTask, resolvedMediaSelection)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "URLSession:assetDownloadTask:didFinishDownloadingToURL:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, assetDownloadTaskID objc.ID, locationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.URLSessionAssetDownloadTaskDidFinishDownloadingToURL == nil {
-				return
-			}
-			fn := _delegateConfig.URLSessionAssetDownloadTaskDidFinishDownloadingToURL
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:assetDownloadTask:didFinishDownloadingToURL:")
-				}
-			}()
-			session := foundation.NSURLSessionFromID(sessionID)
-			assetDownloadTask := AVAssetDownloadTaskFromID(assetDownloadTaskID)
-			location := foundation.NSURLFromID(locationID)
-			fn(session, assetDownloadTask, location)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "URLSession:assetDownloadTask:willDownloadToURL:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, assetDownloadTaskID objc.ID, locationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.URLSessionAssetDownloadTaskWillDownloadToURL == nil {
-				return
-			}
-			fn := _delegateConfig.URLSessionAssetDownloadTaskWillDownloadToURL
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:assetDownloadTask:willDownloadToURL:")
-				}
-			}()
-			session := foundation.NSURLSessionFromID(sessionID)
-			assetDownloadTask := AVAssetDownloadTaskFromID(assetDownloadTaskID)
-			location := foundation.NSURLFromID(locationID)
-			fn(session, assetDownloadTask, location)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "URLSession:assetDownloadTask:didReceiveMetricEvent:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, assetDownloadTaskID objc.ID, metricEventID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.URLSessionAssetDownloadTaskDidReceiveMetricEvent == nil {
-				return
-			}
-			fn := _delegateConfig.URLSessionAssetDownloadTaskDidReceiveMetricEvent
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:assetDownloadTask:didReceiveMetricEvent:")
-				}
-			}()
-			session := foundation.NSURLSessionFromID(sessionID)
-			assetDownloadTask := AVAssetDownloadTaskFromID(assetDownloadTaskID)
-			metricEvent := AVMetricEventFromID(metricEventID)
-			fn(session, assetDownloadTask, metricEvent)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "URLSession:aggregateAssetDownloadTask:willDownloadToURL:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, aggregateAssetDownloadTaskID objc.ID, locationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.URLSessionAggregateAssetDownloadTaskWillDownloadToURL == nil {
-				return
-			}
-			fn := _delegateConfig.URLSessionAggregateAssetDownloadTaskWillDownloadToURL
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:aggregateAssetDownloadTask:willDownloadToURL:")
-				}
-			}()
-			session := foundation.NSURLSessionFromID(sessionID)
-			aggregateAssetDownloadTask := AVAggregateAssetDownloadTaskFromID(aggregateAssetDownloadTaskID)
-			location := foundation.NSURLFromID(locationID)
-			fn(session, aggregateAssetDownloadTask, location)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "URLSession:aggregateAssetDownloadTask:didCompleteForMediaSelection:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, aggregateAssetDownloadTaskID objc.ID, mediaSelectionID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection == nil {
-				return
-			}
-			fn := _delegateConfig.URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVAssetDownloadDelegate", "URLSession:aggregateAssetDownloadTask:didCompleteForMediaSelection:")
-				}
-			}()
-			session := foundation.NSURLSessionFromID(sessionID)
-			aggregateAssetDownloadTask := AVAggregateAssetDownloadTaskFromID(aggregateAssetDownloadTaskID)
-			mediaSelection := AVMediaSelectionFromID(mediaSelectionID)
-			fn(session, aggregateAssetDownloadTask, mediaSelection)
-			_delegateDone = true
-		},
-	},
-)

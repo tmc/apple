@@ -133,12 +133,8 @@ func NewSKMutableTexture() SKMutableTexture {
 	return rv
 }
 
-// Deprecated: Use [NewSKMutableTexture] instead.
-//
-//go:fix inline
-func NewMutableTexture() SKMutableTexture {
-	return NewSKMutableTexture()
-}
+// Deprecated: use NewSKMutableTexture instead.
+var NewMutableTexture = NewSKMutableTexture
 
 // Initializes an empty texture with a specific size.
 //
@@ -160,12 +156,8 @@ func NewSKMutableTextureWithSize(size corefoundation.CGSize) SKMutableTexture {
 	return SKMutableTextureFromID(rv)
 }
 
-// Deprecated: Use [NewSKMutableTextureWithSize] instead.
-//
-//go:fix inline
-func NewMutableTextureWithSize(size corefoundation.CGSize) SKMutableTexture {
-	return NewSKMutableTextureWithSize(size)
-}
+// Deprecated: use NewSKMutableTextureWithSize instead.
+var NewMutableTextureWithSize = NewSKMutableTextureWithSize
 
 // Initializes an empty texture with a specific size and format.
 //
@@ -196,12 +188,8 @@ func NewSKMutableTextureWithSizePixelFormat(size corefoundation.CGSize, format i
 	return SKMutableTextureFromID(rv)
 }
 
-// Deprecated: Use [NewSKMutableTextureWithSizePixelFormat] instead.
-//
-//go:fix inline
-func NewMutableTextureWithSizePixelFormat(size corefoundation.CGSize, format int32) SKMutableTexture {
-	return NewSKMutableTextureWithSizePixelFormat(size, format)
-}
+// Deprecated: use NewSKMutableTextureWithSizePixelFormat instead.
+var NewMutableTextureWithSizePixelFormat = NewSKMutableTextureWithSizePixelFormat
 
 // Initializes an empty texture with a specific size and format.
 //
@@ -273,6 +261,7 @@ func (m SKMutableTexture) InitWithSize(size corefoundation.CGSize) SKMutableText
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKMutableTexture/modifyPixelData(_:)
 func (m SKMutableTexture) ModifyPixelDataWithBlock(block UnsafePointerUintptrHandler) {
-	_block0, _ := NewUnsafePointerUintptrBlock(block)
+	_block0, _cleanup0 := NewUnsafePointerUintptrBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](m.ID, objc.Sel("modifyPixelDataWithBlock:"), _block0)
 }

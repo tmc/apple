@@ -224,9 +224,10 @@ func (cc CKQueryClass) Alloc() CKQuery {
 //
 // - Create an instance of [CKQueryOperation] using your query. Run the
 // operation directly or add it to an operation queue to perform the query and
-// deliver the results. - Call the [perform(_:inZoneWith:completionHandler:)]
-// method of [CKDatabase] to execute the query. Process the results in your
-// completion handler.
+// deliver the results. - Call the
+// [CKDatabase.PerformQueryInZoneWithIDCompletionHandler] method of
+// [CKDatabase] to execute the query. Process the results in your completion
+// handler.
 //
 // Queries always run asynchronously and deliver results to a completion
 // handler that you provide.
@@ -253,7 +254,6 @@ func (cc CKQueryClass) Alloc() CKQuery {
 // [NSPredicate]: https://developer.apple.com/documentation/Foundation/NSPredicate
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 // [Predicate Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/AdditionalChapters/Introduction.html#//apple_ref/doc/uid/TP40001789
-// [perform(_:inZoneWith:completionHandler:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/perform(_:inZoneWith:completionHandler:)
 type CKQuery struct {
 	objectivec.Object
 }
@@ -377,8 +377,8 @@ func (c CKQuery) SetRecordType(value CKRecordType) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKQuery/predicate
 func (c CKQuery) Predicate() foundation.NSPredicate {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("predicate"))
-	return foundation.NSPredicateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSPredicate](c.ID, objc.Sel("predicate"))
+	return foundation.NSPredicate(rv)
 }
 
 // The sort descriptors for organizing the query’s results.

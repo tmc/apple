@@ -209,8 +209,8 @@ func (c CKQuerySubscription) InitWithRecordTypePredicateSubscriptionIDOptions(re
 //
 // [CKSubscription.SubscriptionType.query]: https://developer.apple.com/documentation/CloudKit/CKSubscription/SubscriptionType-swift.enum/query
 func (c CKQuerySubscription) Predicate() foundation.NSPredicate {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("predicate"))
-	return foundation.NSPredicateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSPredicate](c.ID, objc.Sel("predicate"))
+	return foundation.NSPredicate(rv)
 }
 
 // Options that define the behavior of the subscription.

@@ -290,12 +290,8 @@ func NewNSScriptObjectSpecifier() NSScriptObjectSpecifier {
 	return rv
 }
 
-// Deprecated: Use [NewNSScriptObjectSpecifier] instead.
-//
-//go:fix inline
-func NewScriptObjectSpecifier() NSScriptObjectSpecifier {
-	return NewNSScriptObjectSpecifier()
-}
+// Deprecated: use NewNSScriptObjectSpecifier instead.
+var NewScriptObjectSpecifier = NewNSScriptObjectSpecifier
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
 func NewNSScriptObjectSpecifierWithCoder(inCoder INSCoder) NSScriptObjectSpecifier {
@@ -304,12 +300,8 @@ func NewNSScriptObjectSpecifierWithCoder(inCoder INSCoder) NSScriptObjectSpecifi
 	return NSScriptObjectSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSScriptObjectSpecifierWithCoder] instead.
-//
-//go:fix inline
-func NewScriptObjectSpecifierWithCoder(inCoder INSCoder) NSScriptObjectSpecifier {
-	return NewNSScriptObjectSpecifierWithCoder(inCoder)
-}
+// Deprecated: use NewNSScriptObjectSpecifierWithCoder instead.
+var NewScriptObjectSpecifierWithCoder = NewNSScriptObjectSpecifierWithCoder
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -334,12 +326,8 @@ func NewNSScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKe
 	return NSScriptObjectSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
-//
-//go:fix inline
-func NewScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSScriptObjectSpecifier {
-	return NewNSScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
-}
+// Deprecated: use NewNSScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
+var NewScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -360,12 +348,8 @@ func NewNSScriptObjectSpecifierWithContainerSpecifierKey(container INSScriptObje
 	return NSScriptObjectSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSScriptObjectSpecifierWithContainerSpecifierKey] instead.
-//
-//go:fix inline
-func NewScriptObjectSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSScriptObjectSpecifier {
-	return NewNSScriptObjectSpecifierWithContainerSpecifierKey(container, property)
-}
+// Deprecated: use NewNSScriptObjectSpecifierWithContainerSpecifierKey instead.
+var NewScriptObjectSpecifierWithContainerSpecifierKey = NewNSScriptObjectSpecifierWithContainerSpecifierKey
 
 // Returns a new object specifier for an Apple event descriptor.
 //
@@ -388,12 +372,8 @@ func NewNSScriptObjectSpecifierWithDescriptor(descriptor INSAppleEventDescriptor
 	return NSScriptObjectSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSScriptObjectSpecifierWithDescriptor] instead.
-//
-//go:fix inline
-func NewScriptObjectSpecifierWithDescriptor(descriptor INSAppleEventDescriptor) NSScriptObjectSpecifier {
-	return NewNSScriptObjectSpecifierWithDescriptor(descriptor)
-}
+// Deprecated: use NewNSScriptObjectSpecifierWithDescriptor instead.
+var NewScriptObjectSpecifierWithDescriptor = NewNSScriptObjectSpecifierWithDescriptor
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.

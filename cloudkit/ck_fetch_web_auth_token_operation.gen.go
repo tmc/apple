@@ -87,8 +87,7 @@ func (cc CKFetchWebAuthTokenOperationClass) Alloc() CKFetchWebAuthTokenOperation
 //
 //   - [CKFetchWebAuthTokenOperation.APIToken]: The API token that allows access to an app’s container.
 //   - [CKFetchWebAuthTokenOperation.SetAPIToken]
-//   - [CKFetchWebAuthTokenOperation.FetchWebAuthTokenCompletionBlock]: The block to execute when the operation finishes.
-//   - [CKFetchWebAuthTokenOperation.SetFetchWebAuthTokenCompletionBlock]
+//   - [CKFetchWebAuthTokenOperation.SetFetchWebAuthTokenCompletionBlock]: The block to execute when the operation finishes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchWebAuthTokenOperation
 //
@@ -121,8 +120,7 @@ func CKFetchWebAuthTokenOperationFromID(id objc.ID) CKFetchWebAuthTokenOperation
 //
 //   - [ICKFetchWebAuthTokenOperation.APIToken]: The API token that allows access to an app’s container.
 //   - [ICKFetchWebAuthTokenOperation.SetAPIToken]
-//   - [ICKFetchWebAuthTokenOperation.FetchWebAuthTokenCompletionBlock]: The block to execute when the operation finishes.
-//   - [ICKFetchWebAuthTokenOperation.SetFetchWebAuthTokenCompletionBlock]
+//   - [ICKFetchWebAuthTokenOperation.SetFetchWebAuthTokenCompletionBlock]: The block to execute when the operation finishes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchWebAuthTokenOperation
 type ICKFetchWebAuthTokenOperation interface {
@@ -139,7 +137,6 @@ type ICKFetchWebAuthTokenOperation interface {
 	APIToken() string
 	SetAPIToken(value string)
 	// The block to execute when the operation finishes.
-	FetchWebAuthTokenCompletionBlock() StringErrorHandler
 	SetFetchWebAuthTokenCompletionBlock(value StringErrorHandler)
 }
 
@@ -209,11 +206,6 @@ func (c CKFetchWebAuthTokenOperation) SetAPIToken(value string) {
 // the main thread must dispatch accordingly.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchWebAuthTokenOperation/fetchWebAuthTokenCompletionBlock
-func (c CKFetchWebAuthTokenOperation) FetchWebAuthTokenCompletionBlock() StringErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchWebAuthTokenCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchWebAuthTokenOperation) SetFetchWebAuthTokenCompletionBlock(value StringErrorHandler) {
 	block, cleanup := NewStringErrorBlock(value)
 	defer cleanup()

@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -56,8 +55,6 @@ func (ac AVCaptureMovieFileOutputClass) Alloc() AVCaptureMovieFileOutput {
 //
 // # Configuring movies
 //
-//   - [AVCaptureMovieFileOutput.MovieFragmentInterval]: The number of seconds of output that are written per fragment.
-//   - [AVCaptureMovieFileOutput.SetMovieFragmentInterval]
 //   - [AVCaptureMovieFileOutput.Metadata]: The metadata for the output file.
 //   - [AVCaptureMovieFileOutput.SetMetadata]
 //
@@ -99,8 +96,6 @@ func AVCaptureMovieFileOutputFromID(id objc.ID) AVCaptureMovieFileOutput {
 //
 // # Configuring movies
 //
-//   - [IAVCaptureMovieFileOutput.MovieFragmentInterval]: The number of seconds of output that are written per fragment.
-//   - [IAVCaptureMovieFileOutput.SetMovieFragmentInterval]
 //   - [IAVCaptureMovieFileOutput.Metadata]: The metadata for the output file.
 //   - [IAVCaptureMovieFileOutput.SetMetadata]
 //
@@ -129,9 +124,6 @@ type IAVCaptureMovieFileOutput interface {
 
 	// Topic: Configuring movies
 
-	// The number of seconds of output that are written per fragment.
-	MovieFragmentInterval() coremedia.CMTime
-	SetMovieFragmentInterval(value coremedia.CMTime)
 	// The metadata for the output file.
 	Metadata() []AVMetadataItem
 	SetMetadata(value []AVMetadataItem)
@@ -183,12 +175,8 @@ func NewAVCaptureMovieFileOutput() AVCaptureMovieFileOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureMovieFileOutput] instead.
-//
-//go:fix inline
-func NewCaptureMovieFileOutput() AVCaptureMovieFileOutput {
-	return NewAVCaptureMovieFileOutput()
-}
+// Deprecated: use NewAVCaptureMovieFileOutput instead.
+var NewCaptureMovieFileOutput = NewAVCaptureMovieFileOutput
 
 // Returns the settings the output uses to encode media from the specified
 // connection.
@@ -288,40 +276,6 @@ func (c AVCaptureMovieFileOutput) SetOutputSettingsForConnection(outputSettings 
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureMovieFileOutput/setPrimaryConstituentDeviceSwitchingBehaviorForRecording(_:restrictedSwitchingBehaviorConditions:)
 func (c AVCaptureMovieFileOutput) SetPrimaryConstituentDeviceSwitchingBehaviorForRecordingRestrictedSwitchingBehaviorConditions(switchingBehavior AVCapturePrimaryConstituentDeviceSwitchingBehavior, restrictedSwitchingBehaviorConditions AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions) {
 	objc.Send[struct{}](c.ID, objc.Sel("setPrimaryConstituentDeviceSwitchingBehaviorForRecording:restrictedSwitchingBehaviorConditions:"), switchingBehavior, restrictedSwitchingBehaviorConditions)
-}
-
-// The number of seconds of output that are written per fragment.
-//
-// # Discussion
-//
-// The default is 10 seconds. To disable movie fragment writing (not typically
-// recommended), set to [invalid].
-//
-// A QuickTime movie contains media samples and a table identifying their
-// location in the file. A movie file without a sample table is unreadable.
-//
-// In a processed file, the sample table typically appears at the beginning of
-// the file. It may also appear at the end of the file, in which case the
-// header contains a pointer to the sample table at the end. When a new movie
-// file is being recorded, it is not possible to write the sample table since
-// the size of the file is not yet known. Instead, the table is must be
-// written when recording is complete. If no other action is taken, this means
-// that if the recording does not complete successfully (for example, in the
-// event of a crash), the file data is unusable (because there is no sample
-// table). By periodically inserting “movie fragments” into the movie
-// file, the sample table can be built up incrementally. This means that if
-// the file is not written completely, the movie file is still usable (up to
-// the point where the last fragment was written).
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureMovieFileOutput/movieFragmentInterval
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVCaptureMovieFileOutput) MovieFragmentInterval() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("movieFragmentInterval"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureMovieFileOutput) SetMovieFragmentInterval(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setMovieFragmentInterval:"), value)
 }
 
 // The metadata for the output file.

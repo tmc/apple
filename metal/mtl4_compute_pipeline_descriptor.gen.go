@@ -49,8 +49,6 @@ func (mc MTL4ComputePipelineDescriptorClass) Alloc() MTL4ComputePipelineDescript
 //   - [MTL4ComputePipelineDescriptor.SetComputeFunctionDescriptor]
 //   - [MTL4ComputePipelineDescriptor.MaxTotalThreadsPerThreadgroup]: The maximum total number of threads that Metal can execute in a single threadgroup for the compute function.
 //   - [MTL4ComputePipelineDescriptor.SetMaxTotalThreadsPerThreadgroup]
-//   - [MTL4ComputePipelineDescriptor.RequiredThreadsPerThreadgroup]: The required number of threads per threadgroup for compute dispatches.
-//   - [MTL4ComputePipelineDescriptor.SetRequiredThreadsPerThreadgroup]
 //   - [MTL4ComputePipelineDescriptor.StaticLinkingDescriptor]: An object that contains information about functions to link to the compute pipeline.
 //   - [MTL4ComputePipelineDescriptor.SetStaticLinkingDescriptor]
 //   - [MTL4ComputePipelineDescriptor.SupportBinaryLinking]: A boolean value indicating whether the compute pipeline supports linking binary functions.
@@ -87,8 +85,6 @@ func MTL4ComputePipelineDescriptorFromID(id objc.ID) MTL4ComputePipelineDescript
 //   - [IMTL4ComputePipelineDescriptor.SetComputeFunctionDescriptor]
 //   - [IMTL4ComputePipelineDescriptor.MaxTotalThreadsPerThreadgroup]: The maximum total number of threads that Metal can execute in a single threadgroup for the compute function.
 //   - [IMTL4ComputePipelineDescriptor.SetMaxTotalThreadsPerThreadgroup]
-//   - [IMTL4ComputePipelineDescriptor.RequiredThreadsPerThreadgroup]: The required number of threads per threadgroup for compute dispatches.
-//   - [IMTL4ComputePipelineDescriptor.SetRequiredThreadsPerThreadgroup]
 //   - [IMTL4ComputePipelineDescriptor.StaticLinkingDescriptor]: An object that contains information about functions to link to the compute pipeline.
 //   - [IMTL4ComputePipelineDescriptor.SetStaticLinkingDescriptor]
 //   - [IMTL4ComputePipelineDescriptor.SupportBinaryLinking]: A boolean value indicating whether the compute pipeline supports linking binary functions.
@@ -114,9 +110,6 @@ type IMTL4ComputePipelineDescriptor interface {
 	// The maximum total number of threads that Metal can execute in a single threadgroup for the compute function.
 	MaxTotalThreadsPerThreadgroup() uint
 	SetMaxTotalThreadsPerThreadgroup(value uint)
-	// The required number of threads per threadgroup for compute dispatches.
-	RequiredThreadsPerThreadgroup() MTLSize
-	SetRequiredThreadsPerThreadgroup(value MTLSize)
 	// An object that contains information about functions to link to the compute pipeline.
 	StaticLinkingDescriptor() IMTL4StaticLinkingDescriptor
 	SetStaticLinkingDescriptor(value IMTL4StaticLinkingDescriptor)
@@ -190,27 +183,6 @@ func (m MTL4ComputePipelineDescriptor) MaxTotalThreadsPerThreadgroup() uint {
 }
 func (m MTL4ComputePipelineDescriptor) SetMaxTotalThreadsPerThreadgroup(value uint) {
 	objc.Send[struct{}](m.ID, objc.Sel("setMaxTotalThreadsPerThreadgroup:"), value)
-}
-
-// The required number of threads per threadgroup for compute dispatches.
-//
-// # Discussion
-//
-// When you set this value, you are responsible for ensuring that the
-// `threadsPerThreadgroup` argument of any compute dispatch matches it.
-//
-// Setting this property is optional, except in cases where the pipeline uses
-// CooperativeTensors.
-//
-// This property’s default value is `0`, which disables its effect.
-//
-// See: https://developer.apple.com/documentation/Metal/MTL4ComputePipelineDescriptor/requiredThreadsPerThreadgroup
-func (m MTL4ComputePipelineDescriptor) RequiredThreadsPerThreadgroup() MTLSize {
-	rv := objc.Send[MTLSize](m.ID, objc.Sel("requiredThreadsPerThreadgroup"))
-	return MTLSize(rv)
-}
-func (m MTL4ComputePipelineDescriptor) SetRequiredThreadsPerThreadgroup(value MTLSize) {
-	objc.Send[struct{}](m.ID, objc.Sel("setRequiredThreadsPerThreadgroup:"), value)
 }
 
 // An object that contains information about functions to link to the compute

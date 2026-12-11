@@ -4,6 +4,7 @@ package cloudkit
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -77,7 +78,7 @@ type ICKShareAccessRequester interface {
 	// Topic: Instance Properties
 
 	// A displayable [CNContact] representing the requester.
-	Contact() objectivec.IObject
+	Contact() unsafe.Pointer
 	// Lookup information for the requester.
 	ParticipantLookupInfo() ICKUserIdentityLookupInfo
 	// The identity of the user requesting access to the share.
@@ -118,9 +119,9 @@ func (c CKShareAccessRequester) EncodeWithCoder(coder foundation.INSCoder) {
 // requester information suitable for display in the application’s UI.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKShare/AccessRequester/contact
-func (c CKShareAccessRequester) Contact() objectivec.IObject {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("contact"))
-	return objectivec.Object{ID: rv}
+func (c CKShareAccessRequester) Contact() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("contact"))
+	return rv
 }
 
 // Lookup information for the requester.

@@ -86,12 +86,8 @@ func NewMPSImageAdd() MPSImageAdd {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageAdd] instead.
-//
-//go:fix inline
-func NewImageAdd() MPSImageAdd {
-	return NewMPSImageAdd()
-}
+// Deprecated: use NewMPSImageAdd instead.
+var NewImageAdd = NewMPSImageAdd
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
@@ -100,12 +96,8 @@ func NewMPSImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
 	return MPSImageAddFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAddWithCoder] instead.
-//
-//go:fix inline
-func NewImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
-	return NewMPSImageAddWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageAddWithCoder instead.
+var NewImageAddWithCoder = NewMPSImageAddWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
 func NewMPSImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAdd {
@@ -114,12 +106,8 @@ func NewMPSImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MT
 	return MPSImageAddFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAddWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAdd {
-	return NewMPSImageAddWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageAddWithCoderDevice instead.
+var NewImageAddWithCoderDevice = NewMPSImageAddWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageAdd/init(device:)
 func NewMPSImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
@@ -128,9 +116,5 @@ func NewMPSImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
 	return MPSImageAddFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAddWithDevice] instead.
-//
-//go:fix inline
-func NewImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
-	return NewMPSImageAddWithDevice(device)
-}
+// Deprecated: use NewMPSImageAddWithDevice instead.
+var NewImageAddWithDevice = NewMPSImageAddWithDevice

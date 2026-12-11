@@ -219,12 +219,8 @@ func NewIOBluetoothHandsFree() IOBluetoothHandsFree {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothHandsFree] instead.
-//
-//go:fix inline
-func NewBluetoothHandsFree() IOBluetoothHandsFree {
-	return NewIOBluetoothHandsFree()
-}
+// Deprecated: use NewIOBluetoothHandsFree instead.
+var NewBluetoothHandsFree = NewIOBluetoothHandsFree
 
 // Create a new IOBluetoothHandsFree object
 //
@@ -250,12 +246,8 @@ func NewIOBluetoothHandsFreeWithDeviceDelegate(device IIOBluetoothDevice, inDele
 	return IOBluetoothHandsFreeFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothHandsFreeWithDeviceDelegate] instead.
-//
-//go:fix inline
-func NewBluetoothHandsFreeWithDeviceDelegate(device IIOBluetoothDevice, inDelegate IOBluetoothHandsFreeDelegate) IOBluetoothHandsFree {
-	return NewIOBluetoothHandsFreeWithDeviceDelegate(device, inDelegate)
-}
+// Deprecated: use NewIOBluetoothHandsFreeWithDeviceDelegate instead.
+var NewBluetoothHandsFreeWithDeviceDelegate = NewIOBluetoothHandsFreeWithDeviceDelegate
 
 // Create a new IOBluetoothHandsFree object
 //

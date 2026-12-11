@@ -153,7 +153,8 @@ func (o MTLLibraryObject) NewFunctionWithName(functionName string) MTLFunction {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLLibrary/makeFunction(name:constantValues:completionHandler:)
 func (o MTLLibraryObject) NewFunctionWithNameConstantValuesCompletionHandler(name string, constantValues IMTLFunctionConstantValues, completionHandler MTLFunctionErrorHandler) {
-	_block2, _ := NewMTLFunctionErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLFunctionErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("newFunctionWithName:constantValues:completionHandler:"), objc.String(name), constantValues, _block2)
 }
 
@@ -195,7 +196,8 @@ func (o MTLLibraryObject) NewFunctionWithNameConstantValuesError(name string, co
 //
 // See: https://developer.apple.com/documentation/Metal/MTLLibrary/makeFunction(descriptor:completionHandler:)
 func (o MTLLibraryObject) NewFunctionWithDescriptorCompletionHandler(descriptor IMTLFunctionDescriptor, completionHandler MTLFunctionErrorHandler) {
-	_block1, _ := NewMTLFunctionErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTLFunctionErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("newFunctionWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 
@@ -223,7 +225,8 @@ func (o MTLLibraryObject) NewFunctionWithDescriptorError(descriptor IMTLFunction
 //
 // See: https://developer.apple.com/documentation/Metal/MTLLibrary/makeIntersectionFunction(descriptor:completionHandler:)
 func (o MTLLibraryObject) NewIntersectionFunctionWithDescriptorCompletionHandler(descriptor IMTLIntersectionFunctionDescriptor, completionHandler MTLFunctionErrorHandler) {
-	_block1, _ := NewMTLFunctionErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTLFunctionErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("newIntersectionFunctionWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 

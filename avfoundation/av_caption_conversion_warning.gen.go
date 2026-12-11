@@ -83,7 +83,7 @@ type IAVCaptionConversionWarning interface {
 	// A type that indicates the nature of the validation warning.
 	WarningType() AVCaptionConversionWarningType
 	// The range of the captions for which the system issued a warning.
-	RangeOfCaptions() foundation.Range
+	RangeOfCaptions() foundation.NSRange
 	// A correction the converter makes when it converts a caption to a specific format.
 	Adjustment() IAVCaptionConversionAdjustment
 }
@@ -107,12 +107,8 @@ func NewAVCaptionConversionWarning() AVCaptionConversionWarning {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptionConversionWarning] instead.
-//
-//go:fix inline
-func NewCaptionConversionWarning() AVCaptionConversionWarning {
-	return NewAVCaptionConversionWarning()
-}
+// Deprecated: use NewAVCaptionConversionWarning instead.
+var NewCaptionConversionWarning = NewAVCaptionConversionWarning
 
 // A type that indicates the nature of the validation warning.
 //
@@ -132,9 +128,9 @@ func (c AVCaptionConversionWarning) WarningType() AVCaptionConversionWarningType
 // separate instances of this class for each problem case.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionWarning/rangeOfCaptions
-func (c AVCaptionConversionWarning) RangeOfCaptions() foundation.Range {
+func (c AVCaptionConversionWarning) RangeOfCaptions() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("rangeOfCaptions"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // A correction the converter makes when it converts a caption to a specific

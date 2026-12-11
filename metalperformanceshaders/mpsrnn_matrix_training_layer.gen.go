@@ -70,7 +70,6 @@ func (mc MPSRNNMatrixTrainingLayerClass) Alloc() MPSRNNMatrixTrainingLayer {
 //   - [MPSRNNMatrixTrainingLayer.CreateTemporaryWeightGradientMatricesDataTypeCommandBuffer]
 //   - [MPSRNNMatrixTrainingLayer.CreateWeightGradientMatricesDataType]
 //   - [MPSRNNMatrixTrainingLayer.CreateWeightMatrices]
-//   - [MPSRNNMatrixTrainingLayer.EncodeCopyWeightsToCommandBufferWeightsMatrixIdMatrixCopyFromWeightsToMatrixMatrixOffset]
 //   - [MPSRNNMatrixTrainingLayer.EncodeForwardSequenceToCommandBufferSourceMatricesDestinationMatricesTrainingStatesWeights]
 //   - [MPSRNNMatrixTrainingLayer.EncodeForwardSequenceToCommandBufferSourceMatricesSourceOffsetsDestinationMatricesDestinationOffsetsTrainingStatesRecurrentInputStateRecurrentOutputStatesWeights]
 //   - [MPSRNNMatrixTrainingLayer.EncodeGradientSequenceToCommandBufferForwardSourcesForwardSourceOffsetsSourceGradientsSourceGradientOffsetsDestinationGradientsDestinationOffsetsWeightGradientsTrainingStatesRecurrentInputStateRecurrentOutputStatesWeights]
@@ -116,7 +115,6 @@ func MPSRNNMatrixTrainingLayerFromID(id objc.ID) MPSRNNMatrixTrainingLayer {
 //   - [IMPSRNNMatrixTrainingLayer.CreateTemporaryWeightGradientMatricesDataTypeCommandBuffer]
 //   - [IMPSRNNMatrixTrainingLayer.CreateWeightGradientMatricesDataType]
 //   - [IMPSRNNMatrixTrainingLayer.CreateWeightMatrices]
-//   - [IMPSRNNMatrixTrainingLayer.EncodeCopyWeightsToCommandBufferWeightsMatrixIdMatrixCopyFromWeightsToMatrixMatrixOffset]
 //   - [IMPSRNNMatrixTrainingLayer.EncodeForwardSequenceToCommandBufferSourceMatricesDestinationMatricesTrainingStatesWeights]
 //   - [IMPSRNNMatrixTrainingLayer.EncodeForwardSequenceToCommandBufferSourceMatricesSourceOffsetsDestinationMatricesDestinationOffsetsTrainingStatesRecurrentInputStateRecurrentOutputStatesWeights]
 //   - [IMPSRNNMatrixTrainingLayer.EncodeGradientSequenceToCommandBufferForwardSourcesForwardSourceOffsetsSourceGradientsSourceGradientOffsetsDestinationGradientsDestinationOffsetsWeightGradientsTrainingStatesRecurrentInputStateRecurrentOutputStatesWeights]
@@ -148,7 +146,6 @@ type IMPSRNNMatrixTrainingLayer interface {
 	CreateTemporaryWeightGradientMatricesDataTypeCommandBuffer(matricesOut foundation.INSArray, dataType MPSDataType, commandBuffer metal.MTLCommandBuffer)
 	CreateWeightGradientMatricesDataType(matricesOut foundation.INSArray, dataType MPSDataType)
 	CreateWeightMatrices(matricesOut foundation.INSArray)
-	EncodeCopyWeightsToCommandBufferWeightsMatrixIdMatrixCopyFromWeightsToMatrixMatrixOffset(commandBuffer metal.MTLCommandBuffer, weights []MPSMatrix, matrixId MPSRNNMatrixId, matrix IMPSMatrix, copyFromWeightsToMatrix bool, matrixOffset metal.MTLOrigin)
 	EncodeForwardSequenceToCommandBufferSourceMatricesDestinationMatricesTrainingStatesWeights(commandBuffer metal.MTLCommandBuffer, sourceMatrices []MPSMatrix, destinationMatrices []MPSMatrix, trainingStates foundation.INSArray, weights []MPSMatrix)
 	EncodeForwardSequenceToCommandBufferSourceMatricesSourceOffsetsDestinationMatricesDestinationOffsetsTrainingStatesRecurrentInputStateRecurrentOutputStatesWeights(commandBuffer metal.MTLCommandBuffer, sourceMatrices []MPSMatrix, sourceOffsets *uint, destinationMatrices []MPSMatrix, destinationOffsets *uint, trainingStates foundation.INSArray, recurrentInputState IMPSRNNRecurrentMatrixState, recurrentOutputStates foundation.INSArray, weights []MPSMatrix)
 	EncodeGradientSequenceToCommandBufferForwardSourcesForwardSourceOffsetsSourceGradientsSourceGradientOffsetsDestinationGradientsDestinationOffsetsWeightGradientsTrainingStatesRecurrentInputStateRecurrentOutputStatesWeights(commandBuffer metal.MTLCommandBuffer, forwardSources []MPSMatrix, forwardSourceOffsets *uint, sourceGradients []MPSMatrix, sourceGradientOffsets *uint, destinationGradients []MPSMatrix, destinationOffsets *uint, weightGradients []MPSMatrix, trainingStates []MPSRNNMatrixTrainingState, recurrentInputState IMPSRNNRecurrentMatrixState, recurrentOutputStates foundation.INSArray, weights []MPSMatrix)
@@ -174,12 +171,8 @@ func NewMPSRNNMatrixTrainingLayer() MPSRNNMatrixTrainingLayer {
 	return rv
 }
 
-// Deprecated: Use [NewMPSRNNMatrixTrainingLayer] instead.
-//
-//go:fix inline
-func NewRNNMatrixTrainingLayer() MPSRNNMatrixTrainingLayer {
-	return NewMPSRNNMatrixTrainingLayer()
-}
+// Deprecated: use NewMPSRNNMatrixTrainingLayer instead.
+var NewRNNMatrixTrainingLayer = NewMPSRNNMatrixTrainingLayer
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSRNNMatrixTrainingLayerWithCoder(aDecoder foundation.INSCoder) MPSRNNMatrixTrainingLayer {
@@ -188,12 +181,8 @@ func NewMPSRNNMatrixTrainingLayerWithCoder(aDecoder foundation.INSCoder) MPSRNNM
 	return MPSRNNMatrixTrainingLayerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNMatrixTrainingLayerWithCoder] instead.
-//
-//go:fix inline
-func NewRNNMatrixTrainingLayerWithCoder(aDecoder foundation.INSCoder) MPSRNNMatrixTrainingLayer {
-	return NewMPSRNNMatrixTrainingLayerWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSRNNMatrixTrainingLayerWithCoder instead.
+var NewRNNMatrixTrainingLayerWithCoder = NewMPSRNNMatrixTrainingLayerWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/init(coder:device:)
 func NewMPSRNNMatrixTrainingLayerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
@@ -202,12 +191,8 @@ func NewMPSRNNMatrixTrainingLayerWithCoderDevice(aDecoder foundation.INSCoder, d
 	return MPSRNNMatrixTrainingLayerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNMatrixTrainingLayerWithCoderDevice] instead.
-//
-//go:fix inline
-func NewRNNMatrixTrainingLayerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
-	return NewMPSRNNMatrixTrainingLayerWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSRNNMatrixTrainingLayerWithCoderDevice instead.
+var NewRNNMatrixTrainingLayerWithCoderDevice = NewMPSRNNMatrixTrainingLayerWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -230,12 +215,8 @@ func NewMPSRNNMatrixTrainingLayerWithDevice(device metal.MTLDevice) MPSRNNMatrix
 	return MPSRNNMatrixTrainingLayerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNMatrixTrainingLayerWithDevice] instead.
-//
-//go:fix inline
-func NewRNNMatrixTrainingLayerWithDevice(device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
-	return NewMPSRNNMatrixTrainingLayerWithDevice(device)
-}
+// Deprecated: use NewMPSRNNMatrixTrainingLayerWithDevice instead.
+var NewRNNMatrixTrainingLayerWithDevice = NewMPSRNNMatrixTrainingLayerWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/init(device:rnnDescriptor:trainableWeights:)
 func NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor, trainableWeights foundation.INSArray) MPSRNNMatrixTrainingLayer {
@@ -244,12 +225,8 @@ func NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights(device 
 	return MPSRNNMatrixTrainingLayerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights] instead.
-//
-//go:fix inline
-func NewRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor, trainableWeights foundation.INSArray) MPSRNNMatrixTrainingLayer {
-	return NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights(device, rnnDescriptor, trainableWeights)
-}
+// Deprecated: use NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights instead.
+var NewRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights = NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/init(device:rnnDescriptor:trainableWeights:)
 func (r MPSRNNMatrixTrainingLayer) InitWithDeviceRnnDescriptorTrainableWeights(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor, trainableWeights foundation.INSArray) MPSRNNMatrixTrainingLayer {
@@ -270,11 +247,6 @@ func (r MPSRNNMatrixTrainingLayer) CreateWeightGradientMatricesDataType(matrices
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/createWeightMatrices(_:)
 func (r MPSRNNMatrixTrainingLayer) CreateWeightMatrices(matricesOut foundation.INSArray) {
 	objc.Send[struct{}](r.ID, objc.Sel("createWeightMatrices:"), matricesOut)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/encodeCopyWeights(commandBuffer:weights:matrixId:matrix:copyFromWeightsToMatrix:matrixOffset:)
-func (r MPSRNNMatrixTrainingLayer) EncodeCopyWeightsToCommandBufferWeightsMatrixIdMatrixCopyFromWeightsToMatrixMatrixOffset(commandBuffer metal.MTLCommandBuffer, weights []MPSMatrix, matrixId MPSRNNMatrixId, matrix IMPSMatrix, copyFromWeightsToMatrix bool, matrixOffset metal.MTLOrigin) {
-	objc.Send[struct{}](r.ID, objc.Sel("encodeCopyWeightsToCommandBuffer:weights:matrixId:matrix:copyFromWeightsToMatrix:matrixOffset:"), commandBuffer, objectivec.IObjectSliceToNSArray(weights), matrixId, matrix, copyFromWeightsToMatrix, matrixOffset)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/encodeForwardSequence(commandBuffer:sourceMatrices:destinationMatrices:trainingStates:weights:)

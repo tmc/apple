@@ -173,12 +173,8 @@ func NewAVPortraitEffectsMatte() AVPortraitEffectsMatte {
 	return rv
 }
 
-// Deprecated: Use [NewAVPortraitEffectsMatte] instead.
-//
-//go:fix inline
-func NewPortraitEffectsMatte() AVPortraitEffectsMatte {
-	return NewAVPortraitEffectsMatte()
-}
+// Deprecated: use NewAVPortraitEffectsMatte instead.
+var NewPortraitEffectsMatte = NewAVPortraitEffectsMatte
 
 // Initializes a portrait effects matte instance from auxiliary image
 // information in an image file.
@@ -213,12 +209,8 @@ func NewAVPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDa
 	return AVPortraitEffectsMatteFromID(rv), nil
 }
 
-// Deprecated: Use [NewAVPortraitEffectsMatteFromDictionaryRepresentationError] instead.
-//
-//go:fix inline
-func NewPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVPortraitEffectsMatte, error) {
-	return NewAVPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary)
-}
+// Deprecated: use NewAVPortraitEffectsMatteFromDictionaryRepresentationError instead.
+var NewPortraitEffectsMatteFromDictionaryRepresentationError = NewAVPortraitEffectsMatteFromDictionaryRepresentationError
 
 // Returns a derivative portrait effects matte after applying the specified
 // EXIF orientation.

@@ -92,7 +92,7 @@ type IAVPlayerItemAccessLog interface {
 	// Returns a serialized representation of the access log in the Extended Log File Format.
 	ExtendedLogData() foundation.NSData
 	// The string encoding of the extended log data.
-	ExtendedLogDataStringEncoding() foundation.NSStringEncoding
+	ExtendedLogDataStringEncoding() uint
 }
 
 // Init initializes the instance.
@@ -114,12 +114,8 @@ func NewAVPlayerItemAccessLog() AVPlayerItemAccessLog {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerItemAccessLog] instead.
-//
-//go:fix inline
-func NewPlayerItemAccessLog() AVPlayerItemAccessLog {
-	return NewAVPlayerItemAccessLog()
-}
+// Deprecated: use NewAVPlayerItemAccessLog instead.
+var NewPlayerItemAccessLog = NewAVPlayerItemAccessLog
 
 // Returns a serialized representation of the access log in the Extended Log
 // File Format.
@@ -141,8 +137,8 @@ func NewPlayerItemAccessLog() AVPlayerItemAccessLog {
 //
 // [http://www.w3.org/pub/WWW/TR/WD-logfile.html]: http://www.w3.org/pub/WWW/TR/WD-logfile.html
 func (p AVPlayerItemAccessLog) ExtendedLogData() foundation.NSData {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("extendedLogData"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("extendedLogData"))
+	return foundation.NSData(rv)
 }
 
 // A chronologically ordered array of player item access log events.
@@ -168,7 +164,7 @@ func (p AVPlayerItemAccessLog) Events() []AVPlayerItemAccessLogEvent {
 // The string encoding of the extended log data.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLog/extendedLogDataStringEncoding
-func (p AVPlayerItemAccessLog) ExtendedLogDataStringEncoding() foundation.NSStringEncoding {
-	rv := objc.Send[foundation.NSStringEncoding](p.ID, objc.Sel("extendedLogDataStringEncoding"))
-	return foundation.NSStringEncoding(rv)
+func (p AVPlayerItemAccessLog) ExtendedLogDataStringEncoding() uint {
+	rv := objc.Send[uint](p.ID, objc.Sel("extendedLogDataStringEncoding"))
+	return rv
 }

@@ -148,7 +148,6 @@ type IAVSampleBufferVideoRenderer interface {
 
 	// Sends a sample buffer to the queue for rendering.
 	EnqueueSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef)
-	ExpectMinimumUpcomingSampleBufferPresentationTime(minimumUpcomingPresentationTime coremedia.CMTime)
 	ExpectMonotonicallyIncreasingUpcomingSampleBufferPresentationTimes()
 	// Discards all pending enqueued sample buffers.
 	Flush()
@@ -184,12 +183,8 @@ func NewAVSampleBufferVideoRenderer() AVSampleBufferVideoRenderer {
 	return rv
 }
 
-// Deprecated: Use [NewAVSampleBufferVideoRenderer] instead.
-//
-//go:fix inline
-func NewSampleBufferVideoRenderer() AVSampleBufferVideoRenderer {
-	return NewAVSampleBufferVideoRenderer()
-}
+// Deprecated: use NewAVSampleBufferVideoRenderer instead.
+var NewSampleBufferVideoRenderer = NewAVSampleBufferVideoRenderer
 
 // Tells the video renderer to discard pending enqueued sample buffers.
 //
@@ -199,7 +194,8 @@ func NewSampleBufferVideoRenderer() AVSampleBufferVideoRenderer {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/flush(removingDisplayedImage:completionHandler:)
 func (s AVSampleBufferVideoRenderer) FlushWithRemovalOfDisplayedImageCompletionHandler(removeDisplayedImage bool, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](s.ID, objc.Sel("flushWithRemovalOfDisplayedImage:completionHandler:"), removeDisplayedImage, _block1)
 }
 
@@ -211,7 +207,8 @@ func (s AVSampleBufferVideoRenderer) CopyDisplayedPixelBuffer() corevideo.CVImag
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/loadVideoPerformanceMetrics(completionHandler:)
 func (s AVSampleBufferVideoRenderer) LoadVideoPerformanceMetricsWithCompletionHandler(completionHandler AVVideoPerformanceMetricsHandler) {
-	_block0, _ := NewAVVideoPerformanceMetricsBlock(completionHandler)
+	_block0, _cleanup0 := NewAVVideoPerformanceMetricsBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](s.ID, objc.Sel("loadVideoPerformanceMetricsWithCompletionHandler:"), _block0)
 }
 
@@ -243,11 +240,6 @@ func (s AVSampleBufferVideoRenderer) LoadVideoPerformanceMetricsWithCompletionHa
 // [kCMSampleBufferAttachmentKey_EmptyMedia]: https://developer.apple.com/documentation/CoreMedia/kCMSampleBufferAttachmentKey_EmptyMedia
 func (s AVSampleBufferVideoRenderer) EnqueueSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) {
 	objc.Send[struct{}](s.ID, objc.Sel("enqueueSampleBuffer:"), sampleBuffer)
-}
-
-// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/expectMinimumUpcomingSampleBufferPresentationTime:
-func (s AVSampleBufferVideoRenderer) ExpectMinimumUpcomingSampleBufferPresentationTime(minimumUpcomingPresentationTime coremedia.CMTime) {
-	objc.Send[struct{}](s.ID, objc.Sel("expectMinimumUpcomingSampleBufferPresentationTime:"), minimumUpcomingPresentationTime)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/expectMonotonicallyIncreasingUpcomingSampleBufferPresentationTimes
@@ -304,7 +296,8 @@ func (s AVSampleBufferVideoRenderer) IsReadyForMoreMediaData() bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/requestMediaDataWhenReady(on:using:)
 func (s AVSampleBufferVideoRenderer) RequestMediaDataWhenReadyOnQueueUsingBlock(queue dispatch.Queue, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.Send[struct{}](s.ID, objc.Sel("requestMediaDataWhenReadyOnQueue:usingBlock:"), uintptr(queue.Handle()), _block1)
 }
 
@@ -396,8 +389,8 @@ func (s AVSampleBufferVideoRenderer) Status() AVQueuedSampleBufferRenderingStatu
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/error
 func (s AVSampleBufferVideoRenderer) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSError](s.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // # Discussion

@@ -105,12 +105,8 @@ func NewMPSCNNDilatedPoolingMax() MPSCNNDilatedPoolingMax {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMax] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMax() MPSCNNDilatedPoolingMax {
-	return NewMPSCNNDilatedPoolingMax()
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMax instead.
+var NewCNNDilatedPoolingMax = NewMPSCNNDilatedPoolingMax
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNDilatedPoolingMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNDilatedPoolingMax {
@@ -119,12 +115,8 @@ func NewMPSCNNDilatedPoolingMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNDil
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithCoder] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNDilatedPoolingMax {
-	return NewMPSCNNDilatedPoolingMaxWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxWithCoder instead.
+var NewCNNDilatedPoolingMaxWithCoder = NewMPSCNNDilatedPoolingMaxWithCoder
 
 // Initializes a dilated max pooling filter.
 //
@@ -135,12 +127,8 @@ func NewMPSCNNDilatedPoolingMaxWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDilatedPoolingMax {
-	return NewMPSCNNDilatedPoolingMaxWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxWithCoderDevice instead.
+var NewCNNDilatedPoolingMaxWithCoderDevice = NewMPSCNNDilatedPoolingMaxWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNDilatedPoolingMaxWithDevice(device metal.MTLDevice) MPSCNNDilatedPoolingMax {
@@ -149,12 +137,8 @@ func NewMPSCNNDilatedPoolingMaxWithDevice(device metal.MTLDevice) MPSCNNDilatedP
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithDevice] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxWithDevice(device metal.MTLDevice) MPSCNNDilatedPoolingMax {
-	return NewMPSCNNDilatedPoolingMaxWithDevice(device)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxWithDevice instead.
+var NewCNNDilatedPoolingMaxWithDevice = NewMPSCNNDilatedPoolingMaxWithDevice
 
 // Initializes a pooling filter.
 //
@@ -179,12 +163,8 @@ func NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight(device metal.MT
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNDilatedPoolingMax {
-	return NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight instead.
+var NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight = NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight
 
 // Initializes a dilated max pooling filter.
 //
@@ -195,12 +175,8 @@ func NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDil
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, dilationRateX uint, dilationRateY uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMax {
-	return NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, dilationRateX, dilationRateY, strideInPixelsX, strideInPixelsY)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY instead.
+var NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY = NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY
 
 // Initializes a pooling filter.
 //
@@ -229,12 +205,8 @@ func NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXS
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMax {
-	return NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY instead.
+var NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY = NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY
 
 // Initializes a dilated max pooling filter.
 //

@@ -188,6 +188,11 @@ type AVPlayerRateDidChangeReason = string
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/WaitingReason
 type AVPlayerWaitingReason = string
 
+// AVProVideoStorageBusyReason is a reason that Pro Video Storage may be busy.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVProVideoStorage/BusyReason
+type AVProVideoStorageBusyReason = string
+
 // AVSemanticSegmentationMatteType is a structure that defines the types of segmentation matte images that you can capture along with the primary image.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSemanticSegmentationMatte/MatteType-swift.struct

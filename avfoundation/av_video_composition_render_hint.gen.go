@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,11 +45,6 @@ func (ac AVVideoCompositionRenderHintClass) Alloc() AVVideoCompositionRenderHint
 // Information about upcoming composition requests, such as composition start
 // time and end time.
 //
-// # Managing composition timing
-//
-//   - [AVVideoCompositionRenderHint.StartCompositionTime]: The start time of the upcoming composition requests.
-//   - [AVVideoCompositionRenderHint.EndCompositionTime]: The end time of the upcoming composition requests.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionRenderHint
 type AVVideoCompositionRenderHint struct {
 	objectivec.Object
@@ -69,21 +63,9 @@ func AVVideoCompositionRenderHintFromID(id objc.ID) AVVideoCompositionRenderHint
 
 // An interface definition for the [AVVideoCompositionRenderHint] class.
 //
-// # Managing composition timing
-//
-//   - [IAVVideoCompositionRenderHint.StartCompositionTime]: The start time of the upcoming composition requests.
-//   - [IAVVideoCompositionRenderHint.EndCompositionTime]: The end time of the upcoming composition requests.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionRenderHint
 type IAVVideoCompositionRenderHint interface {
 	objectivec.IObject
-
-	// Topic: Managing composition timing
-
-	// The start time of the upcoming composition requests.
-	StartCompositionTime() coremedia.CMTime
-	// The end time of the upcoming composition requests.
-	EndCompositionTime() coremedia.CMTime
 }
 
 // Init initializes the instance.
@@ -105,25 +87,5 @@ func NewAVVideoCompositionRenderHint() AVVideoCompositionRenderHint {
 	return rv
 }
 
-// Deprecated: Use [NewAVVideoCompositionRenderHint] instead.
-//
-//go:fix inline
-func NewVideoCompositionRenderHint() AVVideoCompositionRenderHint {
-	return NewAVVideoCompositionRenderHint()
-}
-
-// The start time of the upcoming composition requests.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionRenderHint/startCompositionTime
-func (v AVVideoCompositionRenderHint) StartCompositionTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](v.ID, objc.Sel("startCompositionTime"))
-	return coremedia.CMTime(rv)
-}
-
-// The end time of the upcoming composition requests.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionRenderHint/endCompositionTime
-func (v AVVideoCompositionRenderHint) EndCompositionTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](v.ID, objc.Sel("endCompositionTime"))
-	return coremedia.CMTime(rv)
-}
+// Deprecated: use NewAVVideoCompositionRenderHint instead.
+var NewVideoCompositionRenderHint = NewAVVideoCompositionRenderHint

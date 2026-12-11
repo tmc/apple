@@ -108,8 +108,6 @@ func (sc SKSpriteNodeClass) Alloc() SKSpriteNode {
 //
 //   - [SKSpriteNode.Shader]: A text file that defines code that does custom per-pixel drawing or colorization.
 //   - [SKSpriteNode.SetShader]
-//   - [SKSpriteNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
-//   - [SKSpriteNode.ValueForAttributeNamed]: Sets the value of a shader attribute.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKSpriteNode
 type SKSpriteNode struct {
@@ -183,8 +181,6 @@ func SKSpriteNodeFromID(id objc.ID) SKSpriteNode {
 //
 //   - [ISKSpriteNode.Shader]: A text file that defines code that does custom per-pixel drawing or colorization.
 //   - [ISKSpriteNode.SetShader]
-//   - [ISKSpriteNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
-//   - [ISKSpriteNode.ValueForAttributeNamed]: Sets the value of a shader attribute.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKSpriteNode
 type ISKSpriteNode interface {
@@ -262,10 +258,6 @@ type ISKSpriteNode interface {
 	// A text file that defines code that does custom per-pixel drawing or colorization.
 	Shader() ISKShader
 	SetShader(value ISKShader)
-	// Sets an attribute value for an attached shader.
-	SetValueForAttributeNamed(value ISKAttributeValue, key string)
-	// Sets the value of a shader attribute.
-	ValueForAttributeNamed(key string) ISKAttributeValue
 
 	// The maximum number of subdivision iterations used to generate the final vertices.
 	SubdivisionLevels() int
@@ -292,12 +284,8 @@ func NewSKSpriteNode() SKSpriteNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKSpriteNode] instead.
-//
-//go:fix inline
-func NewSpriteNode() SKSpriteNode {
-	return NewSKSpriteNode()
-}
+// Deprecated: use NewSKSpriteNode instead.
+var NewSpriteNode = NewSKSpriteNode
 
 // Tells you when to initialize a sprite from an archive.
 //
@@ -313,12 +301,8 @@ func NewSKSpriteNodeWithCoder(aDecoder foundation.INSCoder) SKSpriteNode {
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithCoder] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithCoder(aDecoder foundation.INSCoder) SKSpriteNode {
-	return NewSKSpriteNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKSpriteNodeWithCoder instead.
+var NewSpriteNodeWithCoder = NewSKSpriteNodeWithCoder
 
 // Initializes a single-color sprite node.
 //
@@ -354,12 +338,8 @@ func NewSKSpriteNodeWithColorSize(color appkit.NSColor, size corefoundation.CGSi
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithColorSize] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithColorSize(color appkit.NSColor, size corefoundation.CGSize) SKSpriteNode {
-	return NewSKSpriteNodeWithColorSize(color, size)
-}
+// Deprecated: use NewSKSpriteNodeWithColorSize instead.
+var NewSpriteNodeWithColorSize = NewSKSpriteNodeWithColorSize
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -384,12 +364,8 @@ func NewSKSpriteNodeWithFileNamed(filename string) SKSpriteNode {
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithFileNamed(filename string) SKSpriteNode {
-	return NewSKSpriteNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKSpriteNodeWithFileNamed instead.
+var NewSpriteNodeWithFileNamed = NewSKSpriteNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKSpriteNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKSpriteNode, error) {
@@ -405,12 +381,8 @@ func NewSKSpriteNodeWithFileNamedSecurelyWithClassesAndError(filename string, cl
 	return SKSpriteNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKSpriteNode, error) {
-	return NewSKSpriteNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKSpriteNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewSpriteNodeWithFileNamedSecurelyWithClassesAndError = NewSKSpriteNodeWithFileNamedSecurelyWithClassesAndError
 
 // Initializes a textured sprite using an image file.
 //
@@ -436,12 +408,8 @@ func NewSKSpriteNodeWithImageNamed(name string) SKSpriteNode {
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithImageNamed] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithImageNamed(name string) SKSpriteNode {
-	return NewSKSpriteNodeWithImageNamed(name)
-}
+// Deprecated: use NewSKSpriteNodeWithImageNamed instead.
+var NewSpriteNodeWithImageNamed = NewSKSpriteNodeWithImageNamed
 
 // Initializes a textured sprite using an image file, optionally adding a
 // normal map to simulate 3D lighting.
@@ -470,12 +438,8 @@ func NewSKSpriteNodeWithImageNamedNormalMapped(name string, generateNormalMap bo
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithImageNamedNormalMapped] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithImageNamedNormalMapped(name string, generateNormalMap bool) SKSpriteNode {
-	return NewSKSpriteNodeWithImageNamedNormalMapped(name, generateNormalMap)
-}
+// Deprecated: use NewSKSpriteNodeWithImageNamedNormalMapped instead.
+var NewSpriteNodeWithImageNamedNormalMapped = NewSKSpriteNodeWithImageNamedNormalMapped
 
 // Initializes a textured sprite using an existing texture object.
 //
@@ -498,12 +462,8 @@ func NewSKSpriteNodeWithTexture(texture ISKTexture) SKSpriteNode {
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithTexture] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithTexture(texture ISKTexture) SKSpriteNode {
-	return NewSKSpriteNodeWithTexture(texture)
-}
+// Deprecated: use NewSKSpriteNodeWithTexture instead.
+var NewSpriteNodeWithTexture = NewSKSpriteNodeWithTexture
 
 // Initializes a textured sprite in color using an existing texture object.
 //
@@ -529,12 +489,8 @@ func NewSKSpriteNodeWithTextureColorSize(texture ISKTexture, color appkit.NSColo
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithTextureColorSize] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithTextureColorSize(texture ISKTexture, color appkit.NSColor, size corefoundation.CGSize) SKSpriteNode {
-	return NewSKSpriteNodeWithTextureColorSize(texture, color, size)
-}
+// Deprecated: use NewSKSpriteNodeWithTextureColorSize instead.
+var NewSpriteNodeWithTextureColorSize = NewSKSpriteNodeWithTextureColorSize
 
 // Initializes a textured sprite with a normal map to simulate 3D lighting.
 //
@@ -552,12 +508,8 @@ func NewSKSpriteNodeWithTextureNormalMap(texture ISKTexture, normalMap ISKTextur
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithTextureNormalMap] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithTextureNormalMap(texture ISKTexture, normalMap ISKTexture) SKSpriteNode {
-	return NewSKSpriteNodeWithTextureNormalMap(texture, normalMap)
-}
+// Deprecated: use NewSKSpriteNodeWithTextureNormalMap instead.
+var NewSpriteNodeWithTextureNormalMap = NewSKSpriteNodeWithTextureNormalMap
 
 // Initializes a textured sprite using an existing texture object but with a
 // specified size.
@@ -581,12 +533,8 @@ func NewSKSpriteNodeWithTextureSize(texture ISKTexture, size corefoundation.CGSi
 	return SKSpriteNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKSpriteNodeWithTextureSize] instead.
-//
-//go:fix inline
-func NewSpriteNodeWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKSpriteNode {
-	return NewSKSpriteNodeWithTextureSize(texture, size)
-}
+// Deprecated: use NewSKSpriteNodeWithTextureSize instead.
+var NewSpriteNodeWithTextureSize = NewSKSpriteNodeWithTextureSize
 
 // Initializes a textured sprite using an image file.
 //
@@ -698,33 +646,6 @@ func (s SKSpriteNode) InitWithColorSize(color appkit.NSColor, size corefoundatio
 // See: https://developer.apple.com/documentation/SpriteKit/SKSpriteNode/scale(to:)
 func (s SKSpriteNode) ScaleToSize(size corefoundation.CGSize) {
 	objc.Send[struct{}](s.ID, objc.Sel("scaleToSize:"), size)
-}
-
-// Sets an attribute value for an attached shader.
-//
-// value: An attribute value object containing the scalar or vector value to set in
-// the attached shader.
-//
-// key: The attribute name.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKSpriteNode/setValue(_:forAttribute:)
-func (s SKSpriteNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
-	objc.Send[struct{}](s.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
-}
-
-// Sets the value of a shader attribute.
-//
-// key: The attribute name.
-//
-// # Return Value
-//
-// An attribute value object containing the scalar or vector value or `nil` if
-// no such attribute exists.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKSpriteNode/value(forAttributeNamed:)
-func (s SKSpriteNode) ValueForAttributeNamed(key string) ISKAttributeValue {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("valueForAttributeNamed:"), objc.String(key))
-	return SKAttributeValueFromID(rv)
 }
 
 // The maximum number of subdivision iterations used to generate the final

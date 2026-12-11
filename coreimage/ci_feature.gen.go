@@ -112,12 +112,8 @@ func NewCIFeature() CIFeature {
 	return rv
 }
 
-// Deprecated: Use [NewCIFeature] instead.
-//
-//go:fix inline
-func NewFeature() CIFeature {
-	return NewCIFeature()
-}
+// Deprecated: use NewCIFeature instead.
+var NewFeature = NewCIFeature
 
 // The rectangle that holds discovered feature.
 //

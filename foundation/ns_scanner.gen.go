@@ -242,12 +242,8 @@ func NewNSScannerWithString(string_ string) Scanner {
 	return ScannerFromID(rv)
 }
 
-// Deprecated: Use [NewNSScannerWithString] instead.
-//
-//go:fix inline
-func NewScannerWithString(string_ string) Scanner {
-	return NewNSScannerWithString(string_)
-}
+// Deprecated: use NewNSScannerWithString instead.
+var NewScannerWithString = NewNSScannerWithString
 
 // Returns an [NSScanner] object initialized to scan a given string.
 //
@@ -492,14 +488,11 @@ func (s Scanner) String() string {
 // This property is useful for backing up to rescan after an error.
 //
 // Rather than setting the scan location directly to skip known sequences of
-// characters, use [scanString(_:into:)] or [scanCharacters(from:into:)],
-// which allow you to verify that the expected substring (or set of
-// characters) is in fact present.
+// characters, use [NSScanner.ScanStringIntoString] or
+// [NSScanner.ScanCharactersFromSetIntoString], which allow you to verify that
+// the expected substring (or set of characters) is in fact present.
 //
 // See: https://developer.apple.com/documentation/Foundation/Scanner/scanLocation
-//
-// [scanCharacters(from:into:)]: https://developer.apple.com/documentation/Foundation/Scanner/scanCharacters(from:into:)
-// [scanString(_:into:)]: https://developer.apple.com/documentation/Foundation/Scanner/scanString(_:into:)
 func (s Scanner) ScanLocation() uint {
 	rv := objc.Send[uint](s.ID, objc.Sel("scanLocation"))
 	return rv
@@ -533,11 +526,11 @@ func (s Scanner) SetCaseSensitive(value bool) {
 //
 // Characters to be skipped are skipped prior to the scanner examining the
 // target. For example, if a scanner ignores spaces and you send it a
-// [scanInt32(_:)] message, it skips spaces until it finds a decimal digit or
-// other character. While an element is being scanned, no characters are
+// [NSScanner.ScanInt] message, it skips spaces until it finds a decimal digit
+// or other character. While an element is being scanned, no characters are
 // skipped. If you scan for something made of characters in the set to be
-// skipped (for example, using [scanInt32(_:)] when the set of characters to
-// be skipped is the decimal digits), the result is undefined.
+// skipped (for example, using [NSScanner.ScanInt] when the set of characters
+// to be skipped is the decimal digits), the result is undefined.
 //
 // The characters to be skipped are treated as single values. A scanner
 // doesn’t apply its case sensitivity setting to these characters and
@@ -551,8 +544,6 @@ func (s Scanner) SetCaseSensitive(value bool) {
 // The default set to skip is the whitespace and newline character set.
 //
 // See: https://developer.apple.com/documentation/Foundation/Scanner/charactersToBeSkipped
-//
-// [scanInt32(_:)]: https://developer.apple.com/documentation/Foundation/Scanner/scanInt32(_:)
 func (s Scanner) CharactersToBeSkipped() INSCharacterSet {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("charactersToBeSkipped"))
 	return NSCharacterSetFromID(objc.ID(rv))

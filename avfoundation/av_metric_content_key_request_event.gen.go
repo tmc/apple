@@ -106,12 +106,8 @@ func NewAVMetricContentKeyRequestEvent() AVMetricContentKeyRequestEvent {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricContentKeyRequestEvent] instead.
-//
-//go:fix inline
-func NewMetricContentKeyRequestEvent() AVMetricContentKeyRequestEvent {
-	return NewAVMetricContentKeyRequestEvent()
-}
+// Deprecated: use NewAVMetricContentKeyRequestEvent instead.
+var NewMetricContentKeyRequestEvent = NewAVMetricContentKeyRequestEvent
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricContentKeyRequestEventWithCoder(coder foundation.INSCoder) AVMetricContentKeyRequestEvent {
@@ -120,12 +116,8 @@ func NewAVMetricContentKeyRequestEventWithCoder(coder foundation.INSCoder) AVMet
 	return AVMetricContentKeyRequestEventFromID(rv)
 }
 
-// Deprecated: Use [NewAVMetricContentKeyRequestEventWithCoder] instead.
-//
-//go:fix inline
-func NewMetricContentKeyRequestEventWithCoder(coder foundation.INSCoder) AVMetricContentKeyRequestEvent {
-	return NewAVMetricContentKeyRequestEventWithCoder(coder)
-}
+// Deprecated: use NewAVMetricContentKeyRequestEventWithCoder instead.
+var NewMetricContentKeyRequestEventWithCoder = NewAVMetricContentKeyRequestEventWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricContentKeyRequestEvent/contentKeySpecifier
 func (m AVMetricContentKeyRequestEvent) ContentKeySpecifier() IAVContentKeySpecifier {

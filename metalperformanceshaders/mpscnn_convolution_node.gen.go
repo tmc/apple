@@ -115,12 +115,8 @@ func NewMPSCNNConvolutionNode() MPSCNNConvolutionNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionNode] instead.
-//
-//go:fix inline
-func NewCNNConvolutionNode() MPSCNNConvolutionNode {
-	return NewMPSCNNConvolutionNode()
-}
+// Deprecated: use NewMPSCNNConvolutionNode instead.
+var NewCNNConvolutionNode = NewMPSCNNConvolutionNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionNode/init(source:weights:)
 func NewMPSCNNConvolutionNodeWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionNode {
@@ -129,12 +125,8 @@ func NewMPSCNNConvolutionNodeWithSourceWeights(sourceNode IMPSNNImageNode, weigh
 	return MPSCNNConvolutionNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionNodeWithSourceWeights] instead.
-//
-//go:fix inline
-func NewCNNConvolutionNodeWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionNode {
-	return NewMPSCNNConvolutionNodeWithSourceWeights(sourceNode, weights)
-}
+// Deprecated: use NewMPSCNNConvolutionNodeWithSourceWeights instead.
+var NewCNNConvolutionNodeWithSourceWeights = NewMPSCNNConvolutionNodeWithSourceWeights
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionNode/init(source:weights:)
 func (c MPSCNNConvolutionNode) InitWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionNode {

@@ -96,12 +96,8 @@ func NewMPSCNNNeuronSigmoidNode() MPSCNNNeuronSigmoidNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNNeuronSigmoidNode] instead.
-//
-//go:fix inline
-func NewCNNNeuronSigmoidNode() MPSCNNNeuronSigmoidNode {
-	return NewMPSCNNNeuronSigmoidNode()
-}
+// Deprecated: use NewMPSCNNNeuronSigmoidNode instead.
+var NewCNNNeuronSigmoidNode = NewMPSCNNNeuronSigmoidNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSigmoidNode/init(source:)
 func NewMPSCNNNeuronSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSigmoidNode {
@@ -110,12 +106,8 @@ func NewMPSCNNNeuronSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeur
 	return MPSCNNNeuronSigmoidNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronSigmoidNodeWithSource] instead.
-//
-//go:fix inline
-func NewCNNNeuronSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSigmoidNode {
-	return NewMPSCNNNeuronSigmoidNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSCNNNeuronSigmoidNodeWithSource instead.
+var NewCNNNeuronSigmoidNodeWithSource = NewMPSCNNNeuronSigmoidNodeWithSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSigmoidNode {
@@ -123,12 +115,8 @@ func NewMPSCNNNeuronSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, 
 	return MPSCNNNeuronSigmoidNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronSigmoidNodeWithSourceDescriptor] instead.
-//
-//go:fix inline
-func NewCNNNeuronSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSigmoidNode {
-	return NewMPSCNNNeuronSigmoidNodeWithSourceDescriptor(sourceNode, descriptor)
-}
+// Deprecated: use NewMPSCNNNeuronSigmoidNodeWithSourceDescriptor instead.
+var NewCNNNeuronSigmoidNodeWithSourceDescriptor = NewMPSCNNNeuronSigmoidNodeWithSourceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSigmoidNode/init(source:)
 func (c MPSCNNNeuronSigmoidNode) InitWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSigmoidNode {

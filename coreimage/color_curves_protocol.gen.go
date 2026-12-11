@@ -94,8 +94,8 @@ func (o CIColorCurvesObject) SetColorSpace(value coregraphics.CGColorSpaceRef) {
 //
 // [NSData]: https://developer.apple.com/documentation/Foundation/NSData
 func (o CIColorCurvesObject) CurvesData() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("curvesData"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("curvesData"))
+	return foundation.NSData(rv)
 }
 
 func (o CIColorCurvesObject) SetCurvesData(value foundation.NSData) {

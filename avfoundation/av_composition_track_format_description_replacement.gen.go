@@ -107,12 +107,8 @@ func NewAVCompositionTrackFormatDescriptionReplacement() AVCompositionTrackForma
 	return rv
 }
 
-// Deprecated: Use [NewAVCompositionTrackFormatDescriptionReplacement] instead.
-//
-//go:fix inline
-func NewCompositionTrackFormatDescriptionReplacement() AVCompositionTrackFormatDescriptionReplacement {
-	return NewAVCompositionTrackFormatDescriptionReplacement()
-}
+// Deprecated: use NewAVCompositionTrackFormatDescriptionReplacement instead.
+var NewCompositionTrackFormatDescriptionReplacement = NewAVCompositionTrackFormatDescriptionReplacement
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackFormatDescriptionReplacement/init(coder:)
 func NewAVCompositionTrackFormatDescriptionReplacementWithCoder(coder foundation.INSCoder) AVCompositionTrackFormatDescriptionReplacement {
@@ -121,12 +117,8 @@ func NewAVCompositionTrackFormatDescriptionReplacementWithCoder(coder foundation
 	return AVCompositionTrackFormatDescriptionReplacementFromID(rv)
 }
 
-// Deprecated: Use [NewAVCompositionTrackFormatDescriptionReplacementWithCoder] instead.
-//
-//go:fix inline
-func NewCompositionTrackFormatDescriptionReplacementWithCoder(coder foundation.INSCoder) AVCompositionTrackFormatDescriptionReplacement {
-	return NewAVCompositionTrackFormatDescriptionReplacementWithCoder(coder)
-}
+// Deprecated: use NewAVCompositionTrackFormatDescriptionReplacementWithCoder instead.
+var NewCompositionTrackFormatDescriptionReplacementWithCoder = NewAVCompositionTrackFormatDescriptionReplacementWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackFormatDescriptionReplacement/init(coder:)
 func (c AVCompositionTrackFormatDescriptionReplacement) InitWithCoder(coder foundation.INSCoder) AVCompositionTrackFormatDescriptionReplacement {

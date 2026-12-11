@@ -386,12 +386,9 @@ type NSURLDownloadDelegateConfig struct {
 
 // NewNSURLDownloadDelegate creates an Objective-C object implementing the [NSURLDownloadDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSURLDownloadDelegateObject] satisfies the [NSURLDownloadDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -400,302 +397,288 @@ type NSURLDownloadDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurldownloaddelegate
 func NewNSURLDownloadDelegate(config NSURLDownloadDelegateConfig) NSURLDownloadDelegateObject {
-	instance, err := delegateClassNSURLDownloadDelegate.New(&config, []bool{
-		config.DownloadCanAuthenticateAgainstProtectionSpace != nil,
-		config.DownloadDidCancelAuthenticationChallenge != nil,
-		config.DownloadDidReceiveAuthenticationChallenge != nil,
-		config.DownloadShouldUseCredentialStorage != nil,
-		config.DownloadDidBegin != nil,
-		config.DownloadDidReceiveResponse != nil,
-		config.DownloadDidReceiveDataOfLength != nil,
-		config.DownloadWillResumeWithResponseFromByte != nil,
-		config.DownloadWillSendRequestRedirectResponse != nil,
-		config.DownloadDidFailWithError != nil,
-		config.DownloadDidFinish != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSURLDownloadDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSURLDownloadDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.DownloadCanAuthenticateAgainstProtectionSpace != nil {
+		fn := config.DownloadCanAuthenticateAgainstProtectionSpace
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("download:canAuthenticateAgainstProtectionSpace:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, protectionSpaceID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:canAuthenticateAgainstProtectionSpace:")
+					}
+				}()
+				connection := NSURLDownloadFromID(connectionID)
+				protectionSpace := NSURLProtectionSpaceFromID(protectionSpaceID)
+				_delegateResult := fn(connection, protectionSpace)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.DownloadDidCancelAuthenticationChallenge != nil {
+		fn := config.DownloadDidCancelAuthenticationChallenge
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("download:didCancelAuthenticationChallenge:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, challengeID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didCancelAuthenticationChallenge:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				challenge := NSURLAuthenticationChallengeFromID(challengeID)
+				fn(download, challenge)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DownloadDidReceiveAuthenticationChallenge != nil {
+		fn := config.DownloadDidReceiveAuthenticationChallenge
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("download:didReceiveAuthenticationChallenge:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, challengeID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didReceiveAuthenticationChallenge:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				challenge := NSURLAuthenticationChallengeFromID(challengeID)
+				fn(download, challenge)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DownloadShouldUseCredentialStorage != nil {
+		fn := config.DownloadShouldUseCredentialStorage
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("downloadShouldUseCredentialStorage:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "downloadShouldUseCredentialStorage:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				_delegateResult := fn(download)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DownloadDidBegin != nil {
+		fn := config.DownloadDidBegin
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("downloadDidBegin:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "downloadDidBegin:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				fn(download)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DownloadDidReceiveResponse != nil {
+		fn := config.DownloadDidReceiveResponse
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("download:didReceiveResponse:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, responseID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didReceiveResponse:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				response := NSURLResponseFromID(responseID)
+				fn(download, response)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DownloadDidReceiveDataOfLength != nil {
+		fn := config.DownloadDidReceiveDataOfLength
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("download:didReceiveDataOfLength:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, length uint) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didReceiveDataOfLength:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				fn(download, length)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DownloadWillResumeWithResponseFromByte != nil {
+		fn := config.DownloadWillResumeWithResponseFromByte
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("download:willResumeWithResponse:fromByte:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, responseID objc.ID, startingByte int64) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:willResumeWithResponse:fromByte:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				response := NSURLResponseFromID(responseID)
+				fn(download, response, startingByte)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DownloadWillSendRequestRedirectResponse != nil {
+		fn := config.DownloadWillSendRequestRedirectResponse
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("download:willSendRequest:redirectResponse:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, requestID objc.ID, redirectResponseID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:willSendRequest:redirectResponse:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				request := NSURLRequestFromID(requestID)
+				redirectResponse := NSURLResponseFromID(redirectResponseID)
+				_delegateResult := fn(download, request, redirectResponse).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DownloadDidFailWithError != nil {
+		fn := config.DownloadDidFailWithError
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("download:didFailWithError:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, error_ID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didFailWithError:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				error_ := objectivec.ObjectFromID(error_ID)
+				fn(download, error_)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DownloadDidFinish != nil {
+		fn := config.DownloadDidFinish
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("downloadDidFinish:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLDownloadDelegate", "downloadDidFinish:")
+					}
+				}()
+				download := NSURLDownloadFromID(downloadID)
+				fn(download)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSURLDownloadDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSURLDownloadDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLDownloadDelegateObjectFromID(instance)
 }
-
-// delegateClassNSURLDownloadDelegate holds the Objective-C classes behind
-// [NewNSURLDownloadDelegate]. Its methods are shared by every object and find the
-// object's [NSURLDownloadDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSURLDownloadDelegate = objc.NewDelegateClass("NSURLDownloadDelegate",
-	objc.DelegateMethod{
-		Selector: "download:canAuthenticateAgainstProtectionSpace:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, protectionSpaceID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadCanAuthenticateAgainstProtectionSpace == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadCanAuthenticateAgainstProtectionSpace
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:canAuthenticateAgainstProtectionSpace:")
-				}
-			}()
-			connection := NSURLDownloadFromID(connectionID)
-			protectionSpace := NSURLProtectionSpaceFromID(protectionSpaceID)
-			_delegateResult = fn(connection, protectionSpace)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "download:didCancelAuthenticationChallenge:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, challengeID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadDidCancelAuthenticationChallenge == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadDidCancelAuthenticationChallenge
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didCancelAuthenticationChallenge:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			challenge := NSURLAuthenticationChallengeFromID(challengeID)
-			fn(download, challenge)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "download:didReceiveAuthenticationChallenge:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, challengeID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadDidReceiveAuthenticationChallenge == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadDidReceiveAuthenticationChallenge
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didReceiveAuthenticationChallenge:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			challenge := NSURLAuthenticationChallengeFromID(challengeID)
-			fn(download, challenge)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "downloadShouldUseCredentialStorage:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadShouldUseCredentialStorage == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadShouldUseCredentialStorage
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "downloadShouldUseCredentialStorage:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			_delegateResult = fn(download)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "downloadDidBegin:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadDidBegin == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadDidBegin
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "downloadDidBegin:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			fn(download)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "download:didReceiveResponse:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, responseID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadDidReceiveResponse == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadDidReceiveResponse
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didReceiveResponse:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			response := NSURLResponseFromID(responseID)
-			fn(download, response)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "download:didReceiveDataOfLength:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, length uint) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadDidReceiveDataOfLength == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadDidReceiveDataOfLength
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didReceiveDataOfLength:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			fn(download, length)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "download:willResumeWithResponse:fromByte:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, responseID objc.ID, startingByte int64) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadWillResumeWithResponseFromByte == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadWillResumeWithResponseFromByte
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:willResumeWithResponse:fromByte:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			response := NSURLResponseFromID(responseID)
-			fn(download, response, startingByte)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "download:willSendRequest:redirectResponse:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, requestID objc.ID, redirectResponseID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadWillSendRequestRedirectResponse == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadWillSendRequestRedirectResponse
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:willSendRequest:redirectResponse:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			request := NSURLRequestFromID(requestID)
-			redirectResponse := NSURLResponseFromID(redirectResponseID)
-			_delegateResult = fn(download, request, redirectResponse).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "download:didFailWithError:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, error_ID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadDidFailWithError == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadDidFailWithError
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "download:didFailWithError:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			error_ := objectivec.ObjectFromID(error_ID)
-			fn(download, error_)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "downloadDidFinish:",
-		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DownloadDidFinish == nil {
-				return
-			}
-			fn := _delegateConfig.DownloadDidFinish
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLDownloadDelegate", "downloadDidFinish:")
-				}
-			}()
-			download := NSURLDownloadFromID(downloadID)
-			fn(download)
-			_delegateDone = true
-		},
-	},
-)

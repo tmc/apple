@@ -83,12 +83,8 @@ func NewNSSimpleCString() NSSimpleCString {
 	return rv
 }
 
-// Deprecated: Use [NewNSSimpleCString] instead.
-//
-//go:fix inline
-func NewSimpleCString() NSSimpleCString {
-	return NewNSSimpleCString()
-}
+// Deprecated: use NewNSSimpleCString instead.
+var NewSimpleCString = NewNSSimpleCString
 
 // Returns an initialized [NSString] object containing a given number of bytes
 // from a given buffer of bytes interpreted in a given encoding.
@@ -115,12 +111,8 @@ func NewNSSimpleCStringWithBytesLengthEncoding(bytes []byte, encoding NSStringEn
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithBytesLengthEncoding] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithBytesLengthEncoding(bytes []byte, encoding NSStringEncoding) NSSimpleCString {
-	return NewNSSimpleCStringWithBytesLengthEncoding(bytes, encoding)
-}
+// Deprecated: use NewNSSimpleCStringWithBytesLengthEncoding instead.
+var NewSimpleCStringWithBytesLengthEncoding = NewNSSimpleCStringWithBytesLengthEncoding
 
 // Returns an initialized [NSString] object that contains a given number of
 // bytes from a given buffer of bytes interpreted in a given encoding, and
@@ -156,12 +148,8 @@ func NewNSSimpleCStringWithBytesNoCopyLengthEncodingFreeWhenDone(bytes unsafe.Po
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithBytesNoCopyLengthEncodingFreeWhenDone] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithBytesNoCopyLengthEncodingFreeWhenDone(bytes unsafe.Pointer, len_ uint, encoding NSStringEncoding, freeBuffer bool) NSSimpleCString {
-	return NewNSSimpleCStringWithBytesNoCopyLengthEncodingFreeWhenDone(bytes, len_, encoding, freeBuffer)
-}
+// Deprecated: use NewNSSimpleCStringWithBytesNoCopyLengthEncodingFreeWhenDone instead.
+var NewSimpleCStringWithBytesNoCopyLengthEncodingFreeWhenDone = NewNSSimpleCStringWithBytesNoCopyLengthEncodingFreeWhenDone
 
 // Initializes the receiver, a newly allocated [NSString] object, by
 // converting the data in a given C-string from the default C-string encoding
@@ -184,12 +172,8 @@ func NewNSSimpleCStringWithCString(bytes string) NSSimpleCString {
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithCString] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithCString(bytes string) NSSimpleCString {
-	return NewNSSimpleCStringWithCString(bytes)
-}
+// Deprecated: use NewNSSimpleCStringWithCString instead.
+var NewSimpleCStringWithCString = NewNSSimpleCStringWithCString
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(cString:encoding:)-20f9h
 func NewNSSimpleCStringWithCStringEncoding(nullTerminatedCString string, encoding NSStringEncoding) NSSimpleCString {
@@ -198,12 +182,8 @@ func NewNSSimpleCStringWithCStringEncoding(nullTerminatedCString string, encodin
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithCStringEncoding] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithCStringEncoding(nullTerminatedCString string, encoding NSStringEncoding) NSSimpleCString {
-	return NewNSSimpleCStringWithCStringEncoding(nullTerminatedCString, encoding)
-}
+// Deprecated: use NewNSSimpleCStringWithCStringEncoding instead.
+var NewSimpleCStringWithCStringEncoding = NewNSSimpleCStringWithCStringEncoding
 
 // Initializes the receiver, a newly allocated [NSString] object, by
 // converting the data in a given C-string from the default C-string encoding
@@ -223,12 +203,8 @@ func NewNSSimpleCStringWithCStringLength(bytes *int8, length int) NSSimpleCStrin
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithCStringLength] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithCStringLength(bytes *int8, length int) NSSimpleCString {
-	return NewNSSimpleCStringWithCStringLength(bytes, length)
-}
+// Deprecated: use NewNSSimpleCStringWithCStringLength instead.
+var NewSimpleCStringWithCStringLength = NewNSSimpleCStringWithCStringLength
 
 // Initializes the receiver, a newly allocated [NSString] object, by
 // converting the data in a given C-string from the default C-string encoding
@@ -259,12 +235,8 @@ func NewNSSimpleCStringWithCStringNoCopyLengthFreeWhenDone(bytes *int8, length i
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithCStringNoCopyLengthFreeWhenDone] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithCStringNoCopyLengthFreeWhenDone(bytes *int8, length int, freeBuffer bool) NSSimpleCString {
-	return NewNSSimpleCStringWithCStringNoCopyLengthFreeWhenDone(bytes, length, freeBuffer)
-}
+// Deprecated: use NewNSSimpleCStringWithCStringNoCopyLengthFreeWhenDone instead.
+var NewSimpleCStringWithCStringNoCopyLengthFreeWhenDone = NewNSSimpleCStringWithCStringNoCopyLengthFreeWhenDone
 
 // Returns an initialized [NSString] object that contains a given number of
 // characters from a given C array of UTF-16 code units.
@@ -286,12 +258,8 @@ func NewNSSimpleCStringWithCharactersLength(characters Unichar, length uint) NSS
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithCharactersLength] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithCharactersLength(characters Unichar, length uint) NSSimpleCString {
-	return NewNSSimpleCStringWithCharactersLength(characters, length)
-}
+// Deprecated: use NewNSSimpleCStringWithCharactersLength instead.
+var NewSimpleCStringWithCharactersLength = NewNSSimpleCStringWithCharactersLength
 
 // Returns an initialized [NSString] object that contains a given number of
 // characters from a given C array of UTF-16 code units.
@@ -323,12 +291,8 @@ func NewNSSimpleCStringWithCharactersNoCopyLengthFreeWhenDone(characters Unichar
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithCharactersNoCopyLengthFreeWhenDone] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithCharactersNoCopyLengthFreeWhenDone(characters Unichar, length uint, freeBuffer bool) NSSimpleCString {
-	return NewNSSimpleCStringWithCharactersNoCopyLengthFreeWhenDone(characters, length, freeBuffer)
-}
+// Deprecated: use NewNSSimpleCStringWithCharactersNoCopyLengthFreeWhenDone instead.
+var NewSimpleCStringWithCharactersNoCopyLengthFreeWhenDone = NewNSSimpleCStringWithCharactersNoCopyLengthFreeWhenDone
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(coder:)
 func NewNSSimpleCStringWithCoder(coder INSCoder) NSSimpleCString {
@@ -337,12 +301,8 @@ func NewNSSimpleCStringWithCoder(coder INSCoder) NSSimpleCString {
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithCoder] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithCoder(coder INSCoder) NSSimpleCString {
-	return NewNSSimpleCStringWithCoder(coder)
-}
+// Deprecated: use NewNSSimpleCStringWithCoder instead.
+var NewSimpleCStringWithCoder = NewNSSimpleCStringWithCoder
 
 // Initializes the receiver, a newly allocated [NSString] object, by reading
 // data from the file named by `path`.
@@ -363,12 +323,8 @@ func NewNSSimpleCStringWithContentsOfFile(path string) NSSimpleCString {
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithContentsOfFile] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithContentsOfFile(path string) NSSimpleCString {
-	return NewNSSimpleCStringWithContentsOfFile(path)
-}
+// Deprecated: use NewNSSimpleCStringWithContentsOfFile instead.
+var NewSimpleCStringWithContentsOfFile = NewNSSimpleCStringWithContentsOfFile
 
 // Returns an [NSString] object initialized by reading data from the file at a
 // given path using a given encoding.
@@ -402,12 +358,8 @@ func NewNSSimpleCStringWithContentsOfFileEncodingError(path string, enc NSString
 	return NSSimpleCStringFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithContentsOfFileEncodingError] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithContentsOfFileEncodingError(path string, enc NSStringEncoding) (NSSimpleCString, error) {
-	return NewNSSimpleCStringWithContentsOfFileEncodingError(path, enc)
-}
+// Deprecated: use NewNSSimpleCStringWithContentsOfFileEncodingError instead.
+var NewSimpleCStringWithContentsOfFileEncodingError = NewNSSimpleCStringWithContentsOfFileEncodingError
 
 // Returns an [NSString] object initialized by reading data from the file at a
 // given path and returns by reference the encoding used to interpret the
@@ -442,12 +394,8 @@ func NewNSSimpleCStringWithContentsOfFileUsedEncodingError(path string, enc *uin
 	return NSSimpleCStringFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithContentsOfFileUsedEncodingError] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSSimpleCString, error) {
-	return NewNSSimpleCStringWithContentsOfFileUsedEncodingError(path, enc)
-}
+// Deprecated: use NewNSSimpleCStringWithContentsOfFileUsedEncodingError instead.
+var NewSimpleCStringWithContentsOfFileUsedEncodingError = NewNSSimpleCStringWithContentsOfFileUsedEncodingError
 
 // Initializes the receiver, a newly allocated [NSString] object, by reading
 // data from the location named by a given URL.
@@ -468,12 +416,8 @@ func NewNSSimpleCStringWithContentsOfURL(url INSURL) NSSimpleCString {
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithContentsOfURL] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithContentsOfURL(url INSURL) NSSimpleCString {
-	return NewNSSimpleCStringWithContentsOfURL(url)
-}
+// Deprecated: use NewNSSimpleCStringWithContentsOfURL instead.
+var NewSimpleCStringWithContentsOfURL = NewNSSimpleCStringWithContentsOfURL
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOf:encoding:)
 func NewNSSimpleCStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEncoding) (NSSimpleCString, error) {
@@ -490,12 +434,8 @@ func NewNSSimpleCStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEn
 	return NSSimpleCStringFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithContentsOfURLEncodingError] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEncoding) (NSSimpleCString, error) {
-	return NewNSSimpleCStringWithContentsOfURLEncodingError(url, enc)
-}
+// Deprecated: use NewNSSimpleCStringWithContentsOfURLEncodingError instead.
+var NewSimpleCStringWithContentsOfURLEncodingError = NewNSSimpleCStringWithContentsOfURLEncodingError
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOf:usedEncoding:)
 func NewNSSimpleCStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSSimpleCString, error) {
@@ -512,12 +452,8 @@ func NewNSSimpleCStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint)
 	return NSSimpleCStringFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithContentsOfURLUsedEncodingError] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSSimpleCString, error) {
-	return NewNSSimpleCStringWithContentsOfURLUsedEncodingError(url, enc)
-}
+// Deprecated: use NewNSSimpleCStringWithContentsOfURLUsedEncodingError instead.
+var NewSimpleCStringWithContentsOfURLUsedEncodingError = NewNSSimpleCStringWithContentsOfURLUsedEncodingError
 
 // Returns an [NSString] object initialized by converting given data into
 // UTF-16 code units using a given encoding.
@@ -543,12 +479,8 @@ func NewNSSimpleCStringWithDataEncoding(data INSData, encoding NSStringEncoding)
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithDataEncoding] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithDataEncoding(data INSData, encoding NSStringEncoding) NSSimpleCString {
-	return NewNSSimpleCStringWithDataEncoding(data, encoding)
-}
+// Deprecated: use NewNSSimpleCStringWithDataEncoding instead.
+var NewSimpleCStringWithDataEncoding = NewNSSimpleCStringWithDataEncoding
 
 // Returns an [NSString] object initialized by using a given format string as
 // a template into which the remaining argument values are substituted.
@@ -583,12 +515,8 @@ func NewNSSimpleCStringWithFormat(format string) NSSimpleCString {
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithFormat] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithFormat(format string) NSSimpleCString {
-	return NewNSSimpleCStringWithFormat(format)
-}
+// Deprecated: use NewNSSimpleCStringWithFormat instead.
+var NewSimpleCStringWithFormat = NewNSSimpleCStringWithFormat
 
 // Returns an [NSString] object initialized by using a given format string as
 // a template into which the remaining argument values are substituted without
@@ -626,12 +554,8 @@ func NewNSSimpleCStringWithFormatArguments(format string, argList kernel.VaList)
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithFormatArguments] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithFormatArguments(format string, argList kernel.VaList) NSSimpleCString {
-	return NewNSSimpleCStringWithFormatArguments(format, argList)
-}
+// Deprecated: use NewNSSimpleCStringWithFormatArguments instead.
+var NewSimpleCStringWithFormatArguments = NewNSSimpleCStringWithFormatArguments
 
 // Returns an [NSString] object initialized by using a given format string as
 // a template into which the remaining argument values are substituted
@@ -666,12 +590,8 @@ func NewNSSimpleCStringWithFormatLocale(format string, locale objectivec.IObject
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithFormatLocale] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithFormatLocale(format string, locale objectivec.IObject) NSSimpleCString {
-	return NewNSSimpleCStringWithFormatLocale(format, locale)
-}
+// Deprecated: use NewNSSimpleCStringWithFormatLocale instead.
+var NewSimpleCStringWithFormatLocale = NewNSSimpleCStringWithFormatLocale
 
 // Returns an [NSString] object initialized by using a given format string as
 // a template into which the remaining argument values are substituted
@@ -718,12 +638,8 @@ func NewNSSimpleCStringWithFormatLocaleArguments(format string, locale objective
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithFormatLocaleArguments] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithFormatLocaleArguments(format string, locale objectivec.IObject, argList kernel.VaList) NSSimpleCString {
-	return NewNSSimpleCStringWithFormatLocaleArguments(format, locale, argList)
-}
+// Deprecated: use NewNSSimpleCStringWithFormatLocaleArguments instead.
+var NewSimpleCStringWithFormatLocaleArguments = NewNSSimpleCStringWithFormatLocaleArguments
 
 // Returns an [NSString] object initialized by copying the characters from
 // another given string.
@@ -742,12 +658,8 @@ func NewNSSimpleCStringWithString(aString string) NSSimpleCString {
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithString] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithString(aString string) NSSimpleCString {
-	return NewNSSimpleCStringWithString(aString)
-}
+// Deprecated: use NewNSSimpleCStringWithString instead.
+var NewSimpleCStringWithString = NewNSSimpleCStringWithString
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(utf8String:)-vg2b
 func NewNSSimpleCStringWithUTF8String(nullTerminatedCString string) NSSimpleCString {
@@ -756,12 +668,8 @@ func NewNSSimpleCStringWithUTF8String(nullTerminatedCString string) NSSimpleCStr
 	return NSSimpleCStringFromID(rv)
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithUTF8String] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithUTF8String(nullTerminatedCString string) NSSimpleCString {
-	return NewNSSimpleCStringWithUTF8String(nullTerminatedCString)
-}
+// Deprecated: use NewNSSimpleCStringWithUTF8String instead.
+var NewSimpleCStringWithUTF8String = NewNSSimpleCStringWithUTF8String
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/initWithValidatedFormat:validFormatSpecifiers:arguments:error:
 func NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersArgumentsError(format string, validFormatSpecifiers string, argList kernel.VaList) (NSSimpleCString, error) {
@@ -778,12 +686,8 @@ func NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersArgumentsError(fo
 	return NSSimpleCStringFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersArgumentsError] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithValidatedFormatValidFormatSpecifiersArgumentsError(format string, validFormatSpecifiers string, argList kernel.VaList) (NSSimpleCString, error) {
-	return NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersArgumentsError(format, validFormatSpecifiers, argList)
-}
+// Deprecated: use NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersArgumentsError instead.
+var NewSimpleCStringWithValidatedFormatValidFormatSpecifiersArgumentsError = NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersArgumentsError
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/initWithValidatedFormat:validFormatSpecifiers:error:
 func NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersError(format string, validFormatSpecifiers string) (NSSimpleCString, error) {
@@ -800,12 +704,8 @@ func NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersError(format stri
 	return NSSimpleCStringFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersError] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithValidatedFormatValidFormatSpecifiersError(format string, validFormatSpecifiers string) (NSSimpleCString, error) {
-	return NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersError(format, validFormatSpecifiers)
-}
+// Deprecated: use NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersError instead.
+var NewSimpleCStringWithValidatedFormatValidFormatSpecifiersError = NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersError
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:
 func NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(format string, validFormatSpecifiers string, locale objectivec.IObject, argList kernel.VaList) (NSSimpleCString, error) {
@@ -822,12 +722,8 @@ func NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsEr
 	return NSSimpleCStringFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(format string, validFormatSpecifiers string, locale objectivec.IObject, argList kernel.VaList) (NSSimpleCString, error) {
-	return NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(format, validFormatSpecifiers, locale, argList)
-}
+// Deprecated: use NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError instead.
+var NewSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError = NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/initWithValidatedFormat:validFormatSpecifiers:locale:error:
 func NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleError(format string, validFormatSpecifiers string, locale objectivec.IObject) (NSSimpleCString, error) {
@@ -844,9 +740,5 @@ func NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleError(forma
 	return NSSimpleCStringFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleError] instead.
-//
-//go:fix inline
-func NewSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleError(format string, validFormatSpecifiers string, locale objectivec.IObject) (NSSimpleCString, error) {
-	return NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleError(format, validFormatSpecifiers, locale)
-}
+// Deprecated: use NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleError instead.
+var NewSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleError = NewNSSimpleCStringWithValidatedFormatValidFormatSpecifiersLocaleError

@@ -110,11 +110,9 @@ func (o AVVideoCompositionValidationHandlingObject) VideoCompositionShouldContin
 // # Discussion
 //
 // The asset track is specified in the
-// [isValid(for:timeRange:validationDelegate:)] method.
+// [AVVideoComposition.IsValidForAssetTimeRangeValidationDelegate] method.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionValidationHandling/videoComposition(_:shouldContinueValidatingAfterFindingInvalidTrackIDIn:layerInstruction:asset:)
-//
-// [isValid(for:timeRange:validationDelegate:)]: https://developer.apple.com/documentation/AVFoundation/AVVideoComposition/isValid(for:timeRange:validationDelegate:)
 func (o AVVideoCompositionValidationHandlingObject) VideoCompositionShouldContinueValidatingAfterFindingInvalidTrackIDInInstructionLayerInstructionAsset(videoComposition IAVVideoComposition, videoCompositionInstruction IAVVideoCompositionInstruction, layerInstruction IAVVideoCompositionLayerInstruction, asset IAVAsset) bool {
 	rv := objc.Send[bool](o.ID, objc.Sel("videoComposition:shouldContinueValidatingAfterFindingInvalidTrackIDInInstruction:layerInstruction:asset:"), videoComposition, videoCompositionInstruction, layerInstruction, asset)
 	return rv

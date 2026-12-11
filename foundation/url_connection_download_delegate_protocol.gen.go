@@ -307,12 +307,9 @@ type NSURLConnectionDownloadDelegateConfig struct {
 
 // NewNSURLConnectionDownloadDelegate creates an Objective-C object implementing the [NSURLConnectionDownloadDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSURLConnectionDownloadDelegateObject] satisfies the [NSURLConnectionDownloadDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -321,92 +318,94 @@ type NSURLConnectionDownloadDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurlconnectiondownloaddelegate
 func NewNSURLConnectionDownloadDelegate(config NSURLConnectionDownloadDelegateConfig) NSURLConnectionDownloadDelegateObject {
-	instance, err := delegateClassNSURLConnectionDownloadDelegate.New(&config, []bool{
-		config.ConnectionDidFinishDownloadingDestinationURL != nil,
-		config.ConnectionDidWriteDataTotalBytesWrittenExpectedTotalBytes != nil,
-		config.ConnectionDidResumeDownloadingTotalBytesWrittenExpectedTotalBytes != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSURLConnectionDownloadDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSURLConnectionDownloadDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ConnectionDidFinishDownloadingDestinationURL != nil {
+		fn := config.ConnectionDidFinishDownloadingDestinationURL
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connectionDidFinishDownloading:destinationURL:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, destinationURLID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDownloadDelegate", "connectionDidFinishDownloading:destinationURL:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				destinationURL := objectivec.ObjectFromID(destinationURLID)
+				fn(connection, destinationURL)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.ConnectionDidWriteDataTotalBytesWrittenExpectedTotalBytes != nil {
+		fn := config.ConnectionDidWriteDataTotalBytesWrittenExpectedTotalBytes
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connection:didWriteData:totalBytesWritten:expectedTotalBytes:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, bytesWritten int64, totalBytesWritten int64, expectedTotalBytes int64) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDownloadDelegate", "connection:didWriteData:totalBytesWritten:expectedTotalBytes:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				fn(connection, bytesWritten, totalBytesWritten, expectedTotalBytes)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ConnectionDidResumeDownloadingTotalBytesWrittenExpectedTotalBytes != nil {
+		fn := config.ConnectionDidResumeDownloadingTotalBytesWrittenExpectedTotalBytes
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connectionDidResumeDownloading:totalBytesWritten:expectedTotalBytes:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, totalBytesWritten int64, expectedTotalBytes int64) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSURLConnectionDownloadDelegate", "connectionDidResumeDownloading:totalBytesWritten:expectedTotalBytes:")
+					}
+				}()
+				connection := NSURLConnectionFromID(connectionID)
+				fn(connection, totalBytesWritten, expectedTotalBytes)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSURLConnectionDownloadDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSURLConnectionDownloadDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLConnectionDownloadDelegateObjectFromID(instance)
 }
-
-// delegateClassNSURLConnectionDownloadDelegate holds the Objective-C classes behind
-// [NewNSURLConnectionDownloadDelegate]. Its methods are shared by every object and find the
-// object's [NSURLConnectionDownloadDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSURLConnectionDownloadDelegate = objc.NewDelegateClass("NSURLConnectionDownloadDelegate",
-	objc.DelegateMethod{
-		Selector: "connectionDidFinishDownloading:destinationURL:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, destinationURLID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionDidFinishDownloadingDestinationURL == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionDidFinishDownloadingDestinationURL
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDownloadDelegate", "connectionDidFinishDownloading:destinationURL:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			destinationURL := objectivec.ObjectFromID(destinationURLID)
-			fn(connection, destinationURL)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "connection:didWriteData:totalBytesWritten:expectedTotalBytes:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, bytesWritten int64, totalBytesWritten int64, expectedTotalBytes int64) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionDidWriteDataTotalBytesWrittenExpectedTotalBytes == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionDidWriteDataTotalBytesWrittenExpectedTotalBytes
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDownloadDelegate", "connection:didWriteData:totalBytesWritten:expectedTotalBytes:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			fn(connection, bytesWritten, totalBytesWritten, expectedTotalBytes)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "connectionDidResumeDownloading:totalBytesWritten:expectedTotalBytes:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, totalBytesWritten int64, expectedTotalBytes int64) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDownloadDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionDidResumeDownloadingTotalBytesWrittenExpectedTotalBytes == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionDidResumeDownloadingTotalBytesWrittenExpectedTotalBytes
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSURLConnectionDownloadDelegate", "connectionDidResumeDownloading:totalBytesWritten:expectedTotalBytes:")
-				}
-			}()
-			connection := NSURLConnectionFromID(connectionID)
-			fn(connection, totalBytesWritten, expectedTotalBytes)
-			_delegateDone = true
-		},
-	},
-)

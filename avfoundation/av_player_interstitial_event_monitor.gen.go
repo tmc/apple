@@ -182,12 +182,8 @@ func NewAVPlayerInterstitialEventMonitor() AVPlayerInterstitialEventMonitor {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerInterstitialEventMonitor] instead.
-//
-//go:fix inline
-func NewPlayerInterstitialEventMonitor() AVPlayerInterstitialEventMonitor {
-	return NewAVPlayerInterstitialEventMonitor()
-}
+// Deprecated: use NewAVPlayerInterstitialEventMonitor instead.
+var NewPlayerInterstitialEventMonitor = NewAVPlayerInterstitialEventMonitor
 
 // Creates an observer with a player item.
 //
@@ -200,12 +196,8 @@ func NewAVPlayerInterstitialEventMonitorWithPrimaryPlayer(primaryPlayer IAVPlaye
 	return AVPlayerInterstitialEventMonitorFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerInterstitialEventMonitorWithPrimaryPlayer] instead.
-//
-//go:fix inline
-func NewPlayerInterstitialEventMonitorWithPrimaryPlayer(primaryPlayer IAVPlayer) AVPlayerInterstitialEventMonitor {
-	return NewAVPlayerInterstitialEventMonitorWithPrimaryPlayer(primaryPlayer)
-}
+// Deprecated: use NewAVPlayerInterstitialEventMonitorWithPrimaryPlayer instead.
+var NewPlayerInterstitialEventMonitorWithPrimaryPlayer = NewAVPlayerInterstitialEventMonitorWithPrimaryPlayer
 
 // Creates an observer with a player item.
 //

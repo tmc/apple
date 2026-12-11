@@ -1115,6 +1115,8 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/Bundle/didLoadNotification
 	BundleDidLoadNotification NSNotificationName
+	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsbundleresourcerequestlowdiskspace
+	NSBundleResourceRequestLowDiskSpaceNotification NSNotificationName
 	// CalendarDayChangedNotification is a notification that is posted whenever the calendar day of the system changes, as determined by the system calendar, locale, and time zone.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSCalendarDayChanged
@@ -1133,6 +1135,14 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSDidBecomeSingleThreaded
 	DidBecomeSingleThreadedNotification NSNotificationName
+	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsextensionhostdidbecomeactive
+	NSExtensionHostDidBecomeActiveNotification NSNotificationName
+	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsextensionhostdidenterbackground
+	NSExtensionHostDidEnterBackgroundNotification NSNotificationName
+	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsextensionhostwillenterforeground
+	NSExtensionHostWillEnterForegroundNotification NSNotificationName
+	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsextensionhostwillresignactive
+	NSExtensionHostWillResignActiveNotification NSNotificationName
 	// FileHandleConnectionAcceptedNotification is posted when a file handle object establishes a socket connection between two processes, creates a file handle object for one end of the connection, and makes this object available to observers.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
@@ -1255,6 +1265,8 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 	UserDefaultsDidChangeNotification NSNotificationName
+	// See: https://developer.apple.com/documentation/foundation/userdefaults/sizelimitexceedednotification
+	NSUserDefaultsSizeLimitExceededNotification NSNotificationName
 	// WillBecomeMultiThreadedNotification is posted when the first thread is detached from the current thread. The [NSThread] class posts this notification at most once—the first time a thread is detached using [detachNewThreadSelector(_:toTarget:with:)] or the [start()] method. Subsequent invocations of those methods do not post this notification. Observers of this notification have their notification method invoked in the main thread, not the new thread. The observer notification methods always execute before the new thread begins executing.
 	//
 	// Deprecated: Deprecated since macOS 26.0. This notification does not protect against data races
@@ -2106,6 +2118,8 @@ var (
 	StreamNetworkServiceTypeVideo NSStreamNetworkServiceTypeValue
 	// StreamNetworkServiceTypeVoIP is specifies that the stream is providing VoIP service.
 	//
+	// Deprecated: This legacy VoIP API was deprecated in iOS 10.0. Use [PushKit](<https://developer.apple.com/documentation/PushKit>) to develop VoIP apps.
+	//
 	// See: https://developer.apple.com/documentation/Foundation/StreamNetworkServiceTypeValue/voIP
 	StreamNetworkServiceTypeVoIP NSStreamNetworkServiceTypeValue
 	// StreamNetworkServiceTypeVoice is specifies that the stream is providing voice service.
@@ -2733,6 +2747,8 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/URLFileProtection/completeUntilFirstUserAuthentication
 	URLFileProtectionCompleteUntilFirstUserAuthentication NSURLFileProtectionType
+	// See: https://developer.apple.com/documentation/foundation/urlfileprotection/completewhenuserinactive
+	NSURLFileProtectionCompleteWhenUserInactive NSURLFileProtectionType
 	// URLFileProtectionNone is an option that indicates the file has no special protections associated with it.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/URLFileProtection/none
@@ -2908,6 +2924,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				BundleDidLoadNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSBundleResourceRequestLowDiskSpaceNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSBundleResourceRequestLowDiskSpaceNotification = NSNotificationName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -3462,6 +3488,46 @@ func init() {
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSEdgeInsetsZero"); err == nil && ptr != 0 {
 		EdgeInsetsZero = objc.ValueAt[NSEdgeInsets](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionHostDidBecomeActiveNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSExtensionHostDidBecomeActiveNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionHostDidEnterBackgroundNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSExtensionHostDidEnterBackgroundNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionHostWillEnterForegroundNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSExtensionHostWillEnterForegroundNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionHostWillResignActiveNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSExtensionHostWillResignActiveNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionItemAttachmentsKey"); err == nil && ptr != 0 {
@@ -9118,6 +9184,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSURLFileProtectionCompleteWhenUserInactive"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSURLFileProtectionCompleteWhenUserInactive = NSURLFileProtectionType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSURLFileProtectionKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -10720,6 +10796,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				UserDefaultsDidChangeNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSUserDefaultsSizeLimitExceededNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSUserDefaultsSizeLimitExceededNotification = NSNotificationName(objc.GoString(cstr))
 			}
 		}
 	}

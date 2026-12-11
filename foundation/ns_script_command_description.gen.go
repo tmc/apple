@@ -221,12 +221,8 @@ func NewNSScriptCommandDescription() NSScriptCommandDescription {
 	return rv
 }
 
-// Deprecated: Use [NewNSScriptCommandDescription] instead.
-//
-//go:fix inline
-func NewScriptCommandDescription() NSScriptCommandDescription {
-	return NewNSScriptCommandDescription()
-}
+// Deprecated: use NewNSScriptCommandDescription instead.
+var NewScriptCommandDescription = NewNSScriptCommandDescription
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommandDescription/init(coder:)
 func NewNSScriptCommandDescriptionWithCoder(inCoder INSCoder) NSScriptCommandDescription {
@@ -235,12 +231,8 @@ func NewNSScriptCommandDescriptionWithCoder(inCoder INSCoder) NSScriptCommandDes
 	return NSScriptCommandDescriptionFromID(rv)
 }
 
-// Deprecated: Use [NewNSScriptCommandDescriptionWithCoder] instead.
-//
-//go:fix inline
-func NewScriptCommandDescriptionWithCoder(inCoder INSCoder) NSScriptCommandDescription {
-	return NewNSScriptCommandDescriptionWithCoder(inCoder)
-}
+// Deprecated: use NewNSScriptCommandDescriptionWithCoder instead.
+var NewScriptCommandDescriptionWithCoder = NewNSScriptCommandDescriptionWithCoder
 
 // Initializes and returns a newly allocated instance of
 // [NSScriptCommandDescription].
@@ -273,12 +265,8 @@ func NewNSScriptCommandDescriptionWithSuiteNameCommandNameDictionary(suiteName s
 	return NSScriptCommandDescriptionFromID(rv)
 }
 
-// Deprecated: Use [NewNSScriptCommandDescriptionWithSuiteNameCommandNameDictionary] instead.
-//
-//go:fix inline
-func NewScriptCommandDescriptionWithSuiteNameCommandNameDictionary(suiteName string, commandName string, commandDeclaration INSDictionary) NSScriptCommandDescription {
-	return NewNSScriptCommandDescriptionWithSuiteNameCommandNameDictionary(suiteName, commandName, commandDeclaration)
-}
+// Deprecated: use NewNSScriptCommandDescriptionWithSuiteNameCommandNameDictionary instead.
+var NewScriptCommandDescriptionWithSuiteNameCommandNameDictionary = NewNSScriptCommandDescriptionWithSuiteNameCommandNameDictionary
 
 // Initializes and returns a newly allocated instance of
 // [NSScriptCommandDescription].

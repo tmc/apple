@@ -175,12 +175,8 @@ func NewMPSCNNPooling() MPSCNNPooling {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNPooling] instead.
-//
-//go:fix inline
-func NewCNNPooling() MPSCNNPooling {
-	return NewMPSCNNPooling()
-}
+// Deprecated: use NewMPSCNNPooling instead.
+var NewCNNPooling = NewMPSCNNPooling
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNPoolingWithCoder(aDecoder foundation.INSCoder) MPSCNNPooling {
@@ -189,12 +185,8 @@ func NewMPSCNNPoolingWithCoder(aDecoder foundation.INSCoder) MPSCNNPooling {
 	return MPSCNNPoolingFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingWithCoder] instead.
-//
-//go:fix inline
-func NewCNNPoolingWithCoder(aDecoder foundation.INSCoder) MPSCNNPooling {
-	return NewMPSCNNPoolingWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNPoolingWithCoder instead.
+var NewCNNPoolingWithCoder = NewMPSCNNPoolingWithCoder
 
 // Initializes a pooling filter.
 //
@@ -205,12 +197,8 @@ func NewMPSCNNPoolingWithCoderDevice(aDecoder foundation.INSCoder, device metal.
 	return MPSCNNPoolingFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNPoolingWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPooling {
-	return NewMPSCNNPoolingWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNPoolingWithCoderDevice instead.
+var NewCNNPoolingWithCoderDevice = NewMPSCNNPoolingWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNPoolingWithDevice(device metal.MTLDevice) MPSCNNPooling {
@@ -219,12 +207,8 @@ func NewMPSCNNPoolingWithDevice(device metal.MTLDevice) MPSCNNPooling {
 	return MPSCNNPoolingFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingWithDevice] instead.
-//
-//go:fix inline
-func NewCNNPoolingWithDevice(device metal.MTLDevice) MPSCNNPooling {
-	return NewMPSCNNPoolingWithDevice(device)
-}
+// Deprecated: use NewMPSCNNPoolingWithDevice instead.
+var NewCNNPoolingWithDevice = NewMPSCNNPoolingWithDevice
 
 // Initializes a pooling filter.
 //
@@ -249,12 +233,8 @@ func NewMPSCNNPoolingWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, k
 	return MPSCNNPoolingFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingWithDeviceKernelWidthKernelHeight] instead.
-//
-//go:fix inline
-func NewCNNPoolingWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPooling {
-	return NewMPSCNNPoolingWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
-}
+// Deprecated: use NewMPSCNNPoolingWithDeviceKernelWidthKernelHeight instead.
+var NewCNNPoolingWithDeviceKernelWidthKernelHeight = NewMPSCNNPoolingWithDeviceKernelWidthKernelHeight
 
 // Initializes a pooling filter.
 //
@@ -283,12 +263,8 @@ func NewMPSCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPix
 	return MPSCNNPoolingFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
-//
-//go:fix inline
-func NewCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPooling {
-	return NewMPSCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
-}
+// Deprecated: use NewMPSCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY instead.
+var NewCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY = NewMPSCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY
 
 // Initializes a pooling filter.
 //

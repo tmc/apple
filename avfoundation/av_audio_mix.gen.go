@@ -98,12 +98,8 @@ func NewAVAudioMix() AVAudioMix {
 	return rv
 }
 
-// Deprecated: Use [NewAVAudioMix] instead.
-//
-//go:fix inline
-func NewAudioMix() AVAudioMix {
-	return NewAVAudioMix()
-}
+// Deprecated: use NewAVAudioMix instead.
+var NewAudioMix = NewAVAudioMix
 
 // An array of input parameters for the mix.
 //

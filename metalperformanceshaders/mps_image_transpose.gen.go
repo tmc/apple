@@ -91,12 +91,8 @@ func NewMPSImageTranspose() MPSImageTranspose {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageTranspose] instead.
-//
-//go:fix inline
-func NewImageTranspose() MPSImageTranspose {
-	return NewMPSImageTranspose()
-}
+// Deprecated: use NewMPSImageTranspose instead.
+var NewImageTranspose = NewMPSImageTranspose
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageTransposeWithCoder(aDecoder foundation.INSCoder) MPSImageTranspose {
@@ -105,12 +101,8 @@ func NewMPSImageTransposeWithCoder(aDecoder foundation.INSCoder) MPSImageTranspo
 	return MPSImageTransposeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageTransposeWithCoder] instead.
-//
-//go:fix inline
-func NewImageTransposeWithCoder(aDecoder foundation.INSCoder) MPSImageTranspose {
-	return NewMPSImageTransposeWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageTransposeWithCoder instead.
+var NewImageTransposeWithCoder = NewMPSImageTransposeWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTranspose {
@@ -119,12 +111,8 @@ func NewMPSImageTransposeWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSImageTransposeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageTransposeWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTranspose {
-	return NewMPSImageTransposeWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageTransposeWithCoderDevice instead.
+var NewImageTransposeWithCoderDevice = NewMPSImageTransposeWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageTransposeWithDevice(device metal.MTLDevice) MPSImageTranspose {
@@ -133,9 +121,5 @@ func NewMPSImageTransposeWithDevice(device metal.MTLDevice) MPSImageTranspose {
 	return MPSImageTransposeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageTransposeWithDevice] instead.
-//
-//go:fix inline
-func NewImageTransposeWithDevice(device metal.MTLDevice) MPSImageTranspose {
-	return NewMPSImageTransposeWithDevice(device)
-}
+// Deprecated: use NewMPSImageTransposeWithDevice instead.
+var NewImageTransposeWithDevice = NewMPSImageTransposeWithDevice

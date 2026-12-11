@@ -199,12 +199,8 @@ func NewAVCaptureVideoPreviewLayer() AVCaptureVideoPreviewLayer {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureVideoPreviewLayer] instead.
-//
-//go:fix inline
-func NewCaptureVideoPreviewLayer() AVCaptureVideoPreviewLayer {
-	return NewAVCaptureVideoPreviewLayer()
-}
+// Deprecated: use NewAVCaptureVideoPreviewLayer instead.
+var NewCaptureVideoPreviewLayer = NewAVCaptureVideoPreviewLayer
 
 // Creates a layer to preview the visual output of a capture session.
 //
@@ -217,12 +213,8 @@ func NewAVCaptureVideoPreviewLayerWithSession(session IAVCaptureSession) AVCaptu
 	return AVCaptureVideoPreviewLayerFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureVideoPreviewLayerWithSession] instead.
-//
-//go:fix inline
-func NewCaptureVideoPreviewLayerWithSession(session IAVCaptureSession) AVCaptureVideoPreviewLayer {
-	return NewAVCaptureVideoPreviewLayerWithSession(session)
-}
+// Deprecated: use NewAVCaptureVideoPreviewLayerWithSession instead.
+var NewCaptureVideoPreviewLayerWithSession = NewAVCaptureVideoPreviewLayerWithSession
 
 // Creates a layer to preview the visual output of a capture session, without
 // making connections to eligible video inputs.
@@ -242,12 +234,8 @@ func NewAVCaptureVideoPreviewLayerWithSessionWithNoConnection(session IAVCapture
 	return AVCaptureVideoPreviewLayerFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureVideoPreviewLayerWithSessionWithNoConnection] instead.
-//
-//go:fix inline
-func NewCaptureVideoPreviewLayerWithSessionWithNoConnection(session IAVCaptureSession) AVCaptureVideoPreviewLayer {
-	return NewAVCaptureVideoPreviewLayerWithSessionWithNoConnection(session)
-}
+// Deprecated: use NewAVCaptureVideoPreviewLayerWithSessionWithNoConnection instead.
+var NewCaptureVideoPreviewLayerWithSessionWithNoConnection = NewAVCaptureVideoPreviewLayerWithSessionWithNoConnection
 
 // Creates a layer to preview the visual output of a capture session.
 //

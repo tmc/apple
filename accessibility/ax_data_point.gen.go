@@ -241,8 +241,8 @@ func (a AXDataPoint) SetLabel(value string) {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXDataPoint/attributedLabel
 func (a AXDataPoint) AttributedLabel() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("attributedLabel"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](a.ID, objc.Sel("attributedLabel"))
+	return foundation.NSAttributedString(rv)
 }
 func (a AXDataPoint) SetAttributedLabel(value foundation.NSAttributedString) {
 	objc.Send[struct{}](a.ID, objc.Sel("setAttributedLabel:"), value)

@@ -128,12 +128,8 @@ func NewNSMorphologyPronoun() NSMorphologyPronoun {
 	return rv
 }
 
-// Deprecated: Use [NewNSMorphologyPronoun] instead.
-//
-//go:fix inline
-func NewMorphologyPronoun() NSMorphologyPronoun {
-	return NewNSMorphologyPronoun()
-}
+// Deprecated: use NewNSMorphologyPronoun instead.
+var NewMorphologyPronoun = NewNSMorphologyPronoun
 
 // See: https://developer.apple.com/documentation/Foundation/NSMorphologyPronoun/initWithPronoun:morphology:dependentMorphology:
 func NewNSMorphologyPronounWithPronounMorphologyDependentMorphology(pronoun string, morphology INSMorphology, dependentMorphology INSMorphology) NSMorphologyPronoun {
@@ -142,12 +138,8 @@ func NewNSMorphologyPronounWithPronounMorphologyDependentMorphology(pronoun stri
 	return NSMorphologyPronounFromID(rv)
 }
 
-// Deprecated: Use [NewNSMorphologyPronounWithPronounMorphologyDependentMorphology] instead.
-//
-//go:fix inline
-func NewMorphologyPronounWithPronounMorphologyDependentMorphology(pronoun string, morphology INSMorphology, dependentMorphology INSMorphology) NSMorphologyPronoun {
-	return NewNSMorphologyPronounWithPronounMorphologyDependentMorphology(pronoun, morphology, dependentMorphology)
-}
+// Deprecated: use NewNSMorphologyPronounWithPronounMorphologyDependentMorphology instead.
+var NewMorphologyPronounWithPronounMorphologyDependentMorphology = NewNSMorphologyPronounWithPronounMorphologyDependentMorphology
 
 // See: https://developer.apple.com/documentation/Foundation/NSMorphologyPronoun/initWithPronoun:morphology:dependentMorphology:
 func (m NSMorphologyPronoun) InitWithPronounMorphologyDependentMorphology(pronoun string, morphology INSMorphology, dependentMorphology INSMorphology) NSMorphologyPronoun {

@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -47,7 +46,6 @@ func (ac AVAssetTrackSegmentClass) Alloc() AVAssetTrackSegment {
 //
 // # Retrieving segment information
 //
-//   - [AVAssetTrackSegment.TimeMapping]: The time range of the track that this segment presents.
 //   - [AVAssetTrackSegment.IsEmpty]: A Boolean value that indicates whether the segment is empty.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrackSegment
@@ -69,7 +67,6 @@ func AVAssetTrackSegmentFromID(id objc.ID) AVAssetTrackSegment {
 //
 // # Retrieving segment information
 //
-//   - [IAVAssetTrackSegment.TimeMapping]: The time range of the track that this segment presents.
 //   - [IAVAssetTrackSegment.IsEmpty]: A Boolean value that indicates whether the segment is empty.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrackSegment
@@ -78,8 +75,6 @@ type IAVAssetTrackSegment interface {
 
 	// Topic: Retrieving segment information
 
-	// The time range of the track that this segment presents.
-	TimeMapping() coremedia.CMTimeMapping
 	// A Boolean value that indicates whether the segment is empty.
 	IsEmpty() bool
 }
@@ -103,20 +98,8 @@ func NewAVAssetTrackSegment() AVAssetTrackSegment {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetTrackSegment] instead.
-//
-//go:fix inline
-func NewAssetTrackSegment() AVAssetTrackSegment {
-	return NewAVAssetTrackSegment()
-}
-
-// The time range of the track that this segment presents.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrackSegment/timeMapping
-func (a AVAssetTrackSegment) TimeMapping() coremedia.CMTimeMapping {
-	rv := objc.Send[coremedia.CMTimeMapping](a.ID, objc.Sel("timeMapping"))
-	return coremedia.CMTimeMapping(rv)
-}
+// Deprecated: use NewAVAssetTrackSegment instead.
+var NewAssetTrackSegment = NewAVAssetTrackSegment
 
 // A Boolean value that indicates whether the segment is empty.
 //

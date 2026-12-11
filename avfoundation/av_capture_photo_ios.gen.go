@@ -23,8 +23,8 @@ import (
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhoto/fileDataRepresentation(with:)
 func (c AVCapturePhoto) FileDataRepresentationWithCustomizer(customizer objectivec.IObject) foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("fileDataRepresentationWithCustomizer:"), customizer)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("fileDataRepresentationWithCustomizer:"), customizer)
+	return foundation.NSData(rv)
 }
 
 // Extracts and returns the captured photo’s preview image as a Core

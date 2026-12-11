@@ -105,12 +105,8 @@ func NewAVPersistableContentKeyRequest() AVPersistableContentKeyRequest {
 	return rv
 }
 
-// Deprecated: Use [NewAVPersistableContentKeyRequest] instead.
-//
-//go:fix inline
-func NewPersistableContentKeyRequest() AVPersistableContentKeyRequest {
-	return NewAVPersistableContentKeyRequest()
-}
+// Deprecated: use NewAVPersistableContentKeyRequest instead.
+var NewPersistableContentKeyRequest = NewAVPersistableContentKeyRequest
 
 // Creates a persistable content key from the content key context data.
 //
@@ -127,11 +123,11 @@ func NewPersistableContentKeyRequest() AVPersistableContentKeyRequest {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPersistableContentKeyRequest/persistableContentKey(fromKeyVendorResponse:options:)
 func (p AVPersistableContentKeyRequest) PersistableContentKeyFromKeyVendorResponseOptionsError(keyVendorResponse foundation.NSData, options foundation.INSDictionary) (foundation.NSData, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("persistableContentKeyFromKeyVendorResponse:options:error:"), keyVendorResponse, options, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("persistableContentKeyFromKeyVendorResponse:options:error:"), keyVendorResponse, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return foundation.NSDataFromID(rv), nil
+	return rv, nil
 
 }

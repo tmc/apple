@@ -76,10 +76,6 @@ func (cc CWWiFiClientClass) Alloc() CWWiFiClient {
 //   - [CWWiFiClient.StopMonitoringAllEventsAndReturnError]: Unregister for all Wi-Fi event notifications.
 //   - [CWWiFiClient.StopMonitoringEventWithTypeError]: Unregister for specific Wi-Fi event notifications.
 //
-// # Instance Methods
-//
-//   - [CWWiFiClient.InterfaceNames]
-//
 // See: https://developer.apple.com/documentation/CoreWLAN/CWWiFiClient
 type CWWiFiClient struct {
 	objectivec.Object
@@ -115,10 +111,6 @@ func CWWiFiClientFromID(id objc.ID) CWWiFiClient {
 //   - [ICWWiFiClient.StopMonitoringAllEventsAndReturnError]: Unregister for all Wi-Fi event notifications.
 //   - [ICWWiFiClient.StopMonitoringEventWithTypeError]: Unregister for specific Wi-Fi event notifications.
 //
-// # Instance Methods
-//
-//   - [ICWWiFiClient.InterfaceNames]
-//
 // See: https://developer.apple.com/documentation/CoreWLAN/CWWiFiClient
 type ICWWiFiClient interface {
 	objectivec.IObject
@@ -146,10 +138,6 @@ type ICWWiFiClient interface {
 	StopMonitoringAllEventsAndReturnError() (bool, error)
 	// Unregister for specific Wi-Fi event notifications.
 	StopMonitoringEventWithTypeError(type_ CWEventType) (bool, error)
-
-	// Topic: Instance Methods
-
-	InterfaceNames() []string
 }
 
 // Init initializes the instance.
@@ -185,8 +173,9 @@ func (c CWWiFiClient) Interface() ICWInterface {
 
 // Returns the Wi-Fi interface with the given name.
 //
-// interfaceName: The name of an available Wi-Fi interface. Use the [interfaceNames()] class
-// method to obtain a list of valid interface names.
+// interfaceName: The name of an available Wi-Fi interface. Use the
+// [CWWiFiClientClass.InterfaceNames] class method to obtain a list of valid
+// interface names.
 //
 // # Return Value
 //
@@ -194,8 +183,6 @@ func (c CWWiFiClient) Interface() ICWInterface {
 // interface if no name is specified.
 //
 // See: https://developer.apple.com/documentation/CoreWLAN/CWWiFiClient/interface(withName:)
-//
-// [interfaceNames()]: https://developer.apple.com/documentation/CoreWLAN/CWWiFiClient/interfaceNames()-swift.type.method
 func (c CWWiFiClient) InterfaceWithName(interfaceName string) ICWInterface {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("interfaceWithName:"), objc.String(interfaceName))
 	return CWInterfaceFromID(rv)
@@ -296,12 +283,6 @@ func (c CWWiFiClient) StopMonitoringEventWithTypeError(type_ CWEventType) (bool,
 	}
 	return rv, nil
 
-}
-
-// See: https://developer.apple.com/documentation/CoreWLAN/CWWiFiClient/interfaceNames()-swift.method
-func (c CWWiFiClient) InterfaceNames() []string {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("interfaceNames"))
-	return objc.ConvertSliceToStrings(rv)
 }
 
 // The shared Wi-Fi client object.

@@ -86,12 +86,8 @@ func NewMPSImageReduceColumnMin() MPSImageReduceColumnMin {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageReduceColumnMin] instead.
-//
-//go:fix inline
-func NewImageReduceColumnMin() MPSImageReduceColumnMin {
-	return NewMPSImageReduceColumnMin()
-}
+// Deprecated: use NewMPSImageReduceColumnMin instead.
+var NewImageReduceColumnMin = NewMPSImageReduceColumnMin
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMin {
@@ -100,12 +96,8 @@ func NewMPSImageReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSImageR
 	return MPSImageReduceColumnMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceColumnMinWithCoder] instead.
-//
-//go:fix inline
-func NewImageReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMin {
-	return NewMPSImageReduceColumnMinWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageReduceColumnMinWithCoder instead.
+var NewImageReduceColumnMinWithCoder = NewMPSImageReduceColumnMinWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMin {
@@ -114,12 +106,8 @@ func NewMPSImageReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSImageReduceColumnMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceColumnMinWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMin {
-	return NewMPSImageReduceColumnMinWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageReduceColumnMinWithCoderDevice instead.
+var NewImageReduceColumnMinWithCoderDevice = NewMPSImageReduceColumnMinWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceColumnMin/init(device:)
 func NewMPSImageReduceColumnMinWithDevice(device metal.MTLDevice) MPSImageReduceColumnMin {
@@ -128,9 +116,5 @@ func NewMPSImageReduceColumnMinWithDevice(device metal.MTLDevice) MPSImageReduce
 	return MPSImageReduceColumnMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceColumnMinWithDevice] instead.
-//
-//go:fix inline
-func NewImageReduceColumnMinWithDevice(device metal.MTLDevice) MPSImageReduceColumnMin {
-	return NewMPSImageReduceColumnMinWithDevice(device)
-}
+// Deprecated: use NewMPSImageReduceColumnMinWithDevice instead.
+var NewImageReduceColumnMinWithDevice = NewMPSImageReduceColumnMinWithDevice

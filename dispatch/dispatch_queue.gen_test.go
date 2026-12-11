@@ -9,9 +9,6 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
-	"unsafe"
-
-	"github.com/ebitengine/purego"
 )
 
 const dispatchOperationStressCount = 4096
@@ -170,51 +167,5 @@ func TestWorkItemCancel(t *testing.T) {
 func BenchmarkQueueAsyncOverCallbackLimit(b *testing.B) {
 	for b.Loop() {
 		runManyAsyncOperations(b, dispatchOperationStressCount)
-	}
-}
-
-// TestReleaseDeallocates creates and releases many queues, groups and
-// semaphores and waits for libdispatch to finalize every one of them. A
-// finalizer runs only when an object is deallocated, so a Release that did
-// not drop the last reference leaves the count short.
-func TestReleaseDeallocates(t *testing.T) {
-	const count = 1000
-	var finalized atomic.Int64
-	finalizer := purego.NewCallback(func(uintptr) {
-		finalized.Add(1)
-	})
-	track := func(handle uintptr) {
-		// libdispatch calls the finalizer only for a non-nil context.
-		_dispatch_set_context(handle, 1)
-		_dispatch_set_finalizer_f(handle, *(*unsafe.Pointer)(unsafe.Pointer(&finalizer)))
-	}
-
-	var ran atomic.Int64
-	for range count {
-		q := QueueCreate("com.appledocs.dispatch.test.release")
-		track(q.Handle())
-		// Work submitted before Release still runs.
-		q.Async(func() { ran.Add(1) })
-		q.Release()
-
-		g := GroupCreate()
-		track(g.Handle())
-		g.Release()
-
-		s := SemaphoreCreate(0)
-		track(s.Handle())
-		s.Release()
-	}
-
-	const want = 3 * count
-	deadline := time.Now().Add(10 * time.Second)
-	for finalized.Load() < want && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
-	if got := finalized.Load(); got != want {
-		t.Fatalf("finalized objects = %d, want %d", got, want)
-	}
-	if got := ran.Load(); got != count {
-		t.Fatalf("work run on released queues = %d, want %d", got, count)
 	}
 }

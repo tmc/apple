@@ -133,12 +133,8 @@ func NewNSScriptExecutionContext() NSScriptExecutionContext {
 	return rv
 }
 
-// Deprecated: Use [NewNSScriptExecutionContext] instead.
-//
-//go:fix inline
-func NewScriptExecutionContext() NSScriptExecutionContext {
-	return NewNSScriptExecutionContext()
-}
+// Deprecated: use NewNSScriptExecutionContext instead.
+var NewScriptExecutionContext = NewNSScriptExecutionContext
 
 // Returns the shared [NSScriptExecutionContext] instance.
 //

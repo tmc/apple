@@ -355,16 +355,17 @@ func Acosl(arg0 float64) float64 {
 	return result
 }
 
-var _act_get_state func(target_act Thread_read_t, flavor int32, old_state Thread_state_t, old_stateCnt *Mach_msg_type_number_t) Kern_return_t
+var _act_get_stateSymbol uintptr
 var _act_get_stateErr error
 
 // TryAct_get_state is like [Act_get_state] but returns an error
 // instead of panicking if act_get_state is unavailable at run time.
 func TryAct_get_state(target_act Thread_read_t, flavor int32, old_state Thread_state_t, old_stateCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _act_get_state == nil {
+	if _act_get_stateSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("act_get_state", "10.0", _act_get_stateErr)
 	}
-	return _act_get_state(target_act, flavor, old_state, old_stateCnt), nil
+	_r1 := appleffi.Call4(_act_get_stateSymbol, uintptr(target_act), uintptr(flavor), uintptr(unsafe.Pointer(old_state)), uintptr(unsafe.Pointer(old_stateCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Act_get_state.
@@ -383,16 +384,17 @@ func Act_get_state(target_act Thread_read_t, flavor int32, old_state Thread_stat
 	return result
 }
 
-var _act_set_state func(target_act Thread_act_t, flavor int32, new_state Thread_state_t, new_stateCnt Mach_msg_type_number_t) Kern_return_t
+var _act_set_stateSymbol uintptr
 var _act_set_stateErr error
 
 // TryAct_set_state is like [Act_set_state] but returns an error
 // instead of panicking if act_set_state is unavailable at run time.
 func TryAct_set_state(target_act Thread_act_t, flavor int32, new_state Thread_state_t, new_stateCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _act_set_state == nil {
+	if _act_set_stateSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("act_set_state", "10.0", _act_set_stateErr)
 	}
-	return _act_set_state(target_act, flavor, new_state, new_stateCnt), nil
+	_r1 := appleffi.Call4(_act_set_stateSymbol, uintptr(target_act), uintptr(flavor), uintptr(unsafe.Pointer(new_state)), uintptr(new_stateCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Act_set_state.
@@ -1233,16 +1235,17 @@ func Clock_alarm_reply(alarm_port Clock_reply_t, alarm_code Kern_return_t, alarm
 	return result
 }
 
-var _clock_get_attributes func(clock_serv Clock_serv_t, flavor Clock_flavor_t, clock_attr Clock_attr_t, clock_attrCnt *Mach_msg_type_number_t) Kern_return_t
+var _clock_get_attributesSymbol uintptr
 var _clock_get_attributesErr error
 
 // TryClock_get_attributes is like [Clock_get_attributes] but returns an error
 // instead of panicking if clock_get_attributes is unavailable at run time.
 func TryClock_get_attributes(clock_serv Clock_serv_t, flavor Clock_flavor_t, clock_attr Clock_attr_t, clock_attrCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _clock_get_attributes == nil {
+	if _clock_get_attributesSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("clock_get_attributes", "10.0", _clock_get_attributesErr)
 	}
-	return _clock_get_attributes(clock_serv, flavor, clock_attr, clock_attrCnt), nil
+	_r1 := appleffi.Call4(_clock_get_attributesSymbol, uintptr(clock_serv), uintptr(flavor), uintptr(unsafe.Pointer(clock_attr)), uintptr(unsafe.Pointer(clock_attrCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Clock_get_attributes.
@@ -1290,16 +1293,17 @@ func Clock_get_time(clock_serv Clock_serv_t, cur_time *Mach_timespec_t) Kern_ret
 	return result
 }
 
-var _clock_set_attributes func(clock_ctrl Clock_ctrl_t, flavor Clock_flavor_t, clock_attr Clock_attr_t, clock_attrCnt Mach_msg_type_number_t) Kern_return_t
+var _clock_set_attributesSymbol uintptr
 var _clock_set_attributesErr error
 
 // TryClock_set_attributes is like [Clock_set_attributes] but returns an error
 // instead of panicking if clock_set_attributes is unavailable at run time.
 func TryClock_set_attributes(clock_ctrl Clock_ctrl_t, flavor Clock_flavor_t, clock_attr Clock_attr_t, clock_attrCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _clock_set_attributes == nil {
+	if _clock_set_attributesSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("clock_set_attributes", "10.0", _clock_set_attributesErr)
 	}
-	return _clock_set_attributes(clock_ctrl, flavor, clock_attr, clock_attrCnt), nil
+	_r1 := appleffi.Call4(_clock_set_attributesSymbol, uintptr(clock_ctrl), uintptr(flavor), uintptr(unsafe.Pointer(clock_attr)), uintptr(clock_attrCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Clock_set_attributes.
@@ -3249,16 +3253,17 @@ func Host_get_clock_service(host Host_t, clock_id Clock_id_t, clock_serv *Clock_
 	return result
 }
 
-var _host_get_exception_ports func(host_priv Host_priv_t, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) Kern_return_t
+var _host_get_exception_portsSymbol uintptr
 var _host_get_exception_portsErr error
 
 // TryHost_get_exception_ports is like [Host_get_exception_ports] but returns an error
 // instead of panicking if host_get_exception_ports is unavailable at run time.
 func TryHost_get_exception_ports(host_priv Host_priv_t, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) (Kern_return_t, error) {
-	if _host_get_exception_ports == nil {
+	if _host_get_exception_portsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("host_get_exception_ports", "10.0", _host_get_exception_portsErr)
 	}
-	return _host_get_exception_ports(host_priv, exception_mask, masks, masksCnt, old_handlers, old_behaviors, old_flavors), nil
+	_r1 := appleffi.Call7(_host_get_exception_portsSymbol, uintptr(host_priv), uintptr(exception_mask), uintptr(unsafe.Pointer(masks)), uintptr(unsafe.Pointer(masksCnt)), uintptr(unsafe.Pointer(old_handlers)), uintptr(unsafe.Pointer(old_behaviors)), uintptr(unsafe.Pointer(old_flavors)))
+	return Kern_return_t(_r1), nil
 }
 
 // Host_get_exception_ports.
@@ -3335,16 +3340,17 @@ func Host_get_special_port(host_priv Host_priv_t, node int32, which int32, port 
 	return result
 }
 
-var _host_info func(host Host_t, flavor Host_flavor_t, host_info_out Host_info_t, host_info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _host_infoSymbol uintptr
 var _host_infoErr error
 
 // TryHost_info is like [Host_info] but returns an error
 // instead of panicking if host_info is unavailable at run time.
 func TryHost_info(host Host_t, flavor Host_flavor_t, host_info_out Host_info_t, host_info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _host_info == nil {
+	if _host_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("host_info", "10.0", _host_infoErr)
 	}
-	return _host_info(host, flavor, host_info_out, host_info_outCnt), nil
+	_r1 := appleffi.Call4(_host_infoSymbol, uintptr(host), uintptr(flavor), uintptr(unsafe.Pointer(host_info_out)), uintptr(unsafe.Pointer(host_info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Host_info.
@@ -3450,16 +3456,17 @@ func Host_page_size(host Host_t, out_page_size *Vm_size_t) Kern_return_t {
 	return result
 }
 
-var _host_priv_statistics func(host_priv Host_priv_t, flavor Host_flavor_t, host_info_out Host_info_t, host_info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _host_priv_statisticsSymbol uintptr
 var _host_priv_statisticsErr error
 
 // TryHost_priv_statistics is like [Host_priv_statistics] but returns an error
 // instead of panicking if host_priv_statistics is unavailable at run time.
 func TryHost_priv_statistics(host_priv Host_priv_t, flavor Host_flavor_t, host_info_out Host_info_t, host_info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _host_priv_statistics == nil {
+	if _host_priv_statisticsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("host_priv_statistics", "10.0", _host_priv_statisticsErr)
 	}
-	return _host_priv_statistics(host_priv, flavor, host_info_out, host_info_outCnt), nil
+	_r1 := appleffi.Call4(_host_priv_statisticsSymbol, uintptr(host_priv), uintptr(flavor), uintptr(unsafe.Pointer(host_info_out)), uintptr(unsafe.Pointer(host_info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Host_priv_statistics.
@@ -3884,16 +3891,17 @@ func Host_set_special_port(host_priv Host_priv_t, which int32, port uint32) Kern
 	return result
 }
 
-var _host_statistics func(host_priv Host_t, flavor Host_flavor_t, host_info_out Host_info_t, host_info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _host_statisticsSymbol uintptr
 var _host_statisticsErr error
 
 // TryHost_statistics is like [Host_statistics] but returns an error
 // instead of panicking if host_statistics is unavailable at run time.
 func TryHost_statistics(host_priv Host_t, flavor Host_flavor_t, host_info_out Host_info_t, host_info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _host_statistics == nil {
+	if _host_statisticsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("host_statistics", "10.0", _host_statisticsErr)
 	}
-	return _host_statistics(host_priv, flavor, host_info_out, host_info_outCnt), nil
+	_r1 := appleffi.Call4(_host_statisticsSymbol, uintptr(host_priv), uintptr(flavor), uintptr(unsafe.Pointer(host_info_out)), uintptr(unsafe.Pointer(host_info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Host_statistics.
@@ -3912,16 +3920,17 @@ func Host_statistics(host_priv Host_t, flavor Host_flavor_t, host_info_out Host_
 	return result
 }
 
-var _host_statistics64 func(host_priv Host_t, flavor Host_flavor_t, host_info64_out Host_info64_t, host_info64_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _host_statistics64Symbol uintptr
 var _host_statistics64Err error
 
 // TryHost_statistics64 is like [Host_statistics64] but returns an error
 // instead of panicking if host_statistics64 is unavailable at run time.
 func TryHost_statistics64(host_priv Host_t, flavor Host_flavor_t, host_info64_out Host_info64_t, host_info64_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _host_statistics64 == nil {
+	if _host_statistics64Symbol == 0 {
 		return *new(Kern_return_t), symbolCallError("host_statistics64", "10.6", _host_statistics64Err)
 	}
-	return _host_statistics64(host_priv, flavor, host_info64_out, host_info64_outCnt), nil
+	_r1 := appleffi.Call4(_host_statistics64Symbol, uintptr(host_priv), uintptr(flavor), uintptr(unsafe.Pointer(host_info64_out)), uintptr(unsafe.Pointer(host_info64_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Host_statistics64.
@@ -3940,16 +3949,45 @@ func Host_statistics64(host_priv Host_t, flavor Host_flavor_t, host_info64_out H
 	return result
 }
 
-var _host_swap_exception_ports func(host_priv Host_priv_t, exception_mask Exception_mask_t, new_port uint32, behavior Exception_behavior_t, new_flavor Thread_state_flavor_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlerss Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) Kern_return_t
+var _host_swap_exception_portsSymbol uintptr
 var _host_swap_exception_portsErr error
 
 // TryHost_swap_exception_ports is like [Host_swap_exception_ports] but returns an error
 // instead of panicking if host_swap_exception_ports is unavailable at run time.
 func TryHost_swap_exception_ports(host_priv Host_priv_t, exception_mask Exception_mask_t, new_port uint32, behavior Exception_behavior_t, new_flavor Thread_state_flavor_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlerss Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) (Kern_return_t, error) {
-	if _host_swap_exception_ports == nil {
+	if _host_swap_exception_portsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("host_swap_exception_ports", "10.0", _host_swap_exception_portsErr)
 	}
-	return _host_swap_exception_ports(host_priv, exception_mask, new_port, behavior, new_flavor, masks, masksCnt, old_handlerss, old_behaviors, old_flavors), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if masks != nil {
+		_pinner.Pin(masks)
+	}
+	if masksCnt != nil {
+		_pinner.Pin(masksCnt)
+	}
+	if old_handlerss != nil {
+		_pinner.Pin(old_handlerss)
+	}
+	if old_behaviors != nil {
+		_pinner.Pin(old_behaviors)
+	}
+	if old_flavors != nil {
+		_pinner.Pin(old_flavors)
+	}
+	_args[0] = uintptr(host_priv)
+	_args[1] = uintptr(exception_mask)
+	_args[2] = uintptr(new_port)
+	_args[3] = uintptr(behavior)
+	_args[4] = uintptr(new_flavor)
+	_args[5] = uintptr(unsafe.Pointer(masks))
+	_args[6] = uintptr(unsafe.Pointer(masksCnt))
+	_args[7] = uintptr(unsafe.Pointer(old_handlerss))
+	_args[8] = uintptr(unsafe.Pointer(old_behaviors))
+	_args[9] = uintptr(unsafe.Pointer(old_flavors))
+	_r1, _, _ := appleffi.Call(_host_swap_exception_portsSymbol, 10, &_args, 0)
+	return Kern_return_t(_r1), nil
 }
 
 // Host_swap_exception_ports.
@@ -5134,33 +5172,6 @@ func Lock_set_destroy(task Task_t, lock_set Lock_set_t) Kern_return_t {
 	return result
 }
 
-var _log func(arg0 int32, arg1 string)
-var _logErr error
-
-// TryLog is like [Log] but returns an error
-// instead of panicking if log is unavailable at run time.
-func TryLog(arg0 int32, arg1 string) error {
-	if _log == nil {
-		return symbolCallError("log", "10.0", _logErr)
-	}
-	_log(arg0, arg1)
-	return nil
-}
-
-// Log.
-//
-// It panics if log is unavailable at run time;
-// use [TryLog] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/kernel/1516025-log
-func Log(arg0 int32, arg1 string) {
-	if callErr := TryLog(arg0, arg1); callErr != nil {
-		panic(callErr)
-	}
-}
-
 var _log10Symbol uintptr
 var _log10Err error
 
@@ -6317,16 +6328,17 @@ func Mach_port_allocate_qos(task Ipc_space_t, right Mach_port_right_t, qos *Mach
 	return result
 }
 
-var _mach_port_assert_attributes func(task Ipc_space_t, name Mach_port_name_t, flavor Mach_port_flavor_t, info Mach_port_info_t, infoCnt Mach_msg_type_number_t) Kern_return_t
+var _mach_port_assert_attributesSymbol uintptr
 var _mach_port_assert_attributesErr error
 
 // TryMach_port_assert_attributes is like [Mach_port_assert_attributes] but returns an error
 // instead of panicking if mach_port_assert_attributes is unavailable at run time.
 func TryMach_port_assert_attributes(task Ipc_space_t, name Mach_port_name_t, flavor Mach_port_flavor_t, info Mach_port_info_t, infoCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_port_assert_attributes == nil {
+	if _mach_port_assert_attributesSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_assert_attributes", "12.0", _mach_port_assert_attributesErr)
 	}
-	return _mach_port_assert_attributes(task, name, flavor, info, infoCnt), nil
+	_r1 := appleffi.Call5(_mach_port_assert_attributesSymbol, uintptr(task), uintptr(name), uintptr(flavor), uintptr(unsafe.Pointer(info)), uintptr(infoCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_port_assert_attributes.
@@ -6345,16 +6357,17 @@ func Mach_port_assert_attributes(task Ipc_space_t, name Mach_port_name_t, flavor
 	return result
 }
 
-var _mach_port_construct func(task Ipc_space_t, options Mach_port_options_ptr_t, context uint64, name *Mach_port_name_t) Kern_return_t
+var _mach_port_constructSymbol uintptr
 var _mach_port_constructErr error
 
 // TryMach_port_construct is like [Mach_port_construct] but returns an error
 // instead of panicking if mach_port_construct is unavailable at run time.
 func TryMach_port_construct(task Ipc_space_t, options Mach_port_options_ptr_t, context uint64, name *Mach_port_name_t) (Kern_return_t, error) {
-	if _mach_port_construct == nil {
+	if _mach_port_constructSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_construct", "10.9", _mach_port_constructErr)
 	}
-	return _mach_port_construct(task, options, context, name), nil
+	_r1 := appleffi.Call4(_mach_port_constructSymbol, uintptr(task), uintptr(unsafe.Pointer(options)), uintptr(context), uintptr(unsafe.Pointer(name)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_port_construct.
@@ -6547,16 +6560,17 @@ func Mach_port_extract_right(task Ipc_space_t, name Mach_port_name_t, msgt_name 
 	return result
 }
 
-var _mach_port_get_attributes func(task Ipc_space_read_t, name Mach_port_name_t, flavor Mach_port_flavor_t, port_info_out Mach_port_info_t, port_info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _mach_port_get_attributesSymbol uintptr
 var _mach_port_get_attributesErr error
 
 // TryMach_port_get_attributes is like [Mach_port_get_attributes] but returns an error
 // instead of panicking if mach_port_get_attributes is unavailable at run time.
 func TryMach_port_get_attributes(task Ipc_space_read_t, name Mach_port_name_t, flavor Mach_port_flavor_t, port_info_out Mach_port_info_t, port_info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_port_get_attributes == nil {
+	if _mach_port_get_attributesSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_get_attributes", "10.0", _mach_port_get_attributesErr)
 	}
-	return _mach_port_get_attributes(task, name, flavor, port_info_out, port_info_outCnt), nil
+	_r1 := appleffi.Call5(_mach_port_get_attributesSymbol, uintptr(task), uintptr(name), uintptr(flavor), uintptr(unsafe.Pointer(port_info_out)), uintptr(unsafe.Pointer(port_info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_port_get_attributes.
@@ -7039,16 +7053,17 @@ func Mach_port_names(task Ipc_space_t, names *Mach_port_name_array_t, namesCnt *
 	return result
 }
 
-var _mach_port_peek func(task Ipc_space_t, name Mach_port_name_t, trailer_type Mach_msg_trailer_type_t, request_seqnop *Mach_port_seqno_t, msg_sizep *Mach_msg_size_t, msg_idp *Mach_msg_id_t, trailer_infop Mach_msg_trailer_info_t, trailer_infopCnt *Mach_msg_type_number_t) Kern_return_t
+var _mach_port_peekSymbol uintptr
 var _mach_port_peekErr error
 
 // TryMach_port_peek is like [Mach_port_peek] but returns an error
 // instead of panicking if mach_port_peek is unavailable at run time.
 func TryMach_port_peek(task Ipc_space_t, name Mach_port_name_t, trailer_type Mach_msg_trailer_type_t, request_seqnop *Mach_port_seqno_t, msg_sizep *Mach_msg_size_t, msg_idp *Mach_msg_id_t, trailer_infop Mach_msg_trailer_info_t, trailer_infopCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_port_peek == nil {
+	if _mach_port_peekSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_peek", "10.9", _mach_port_peekErr)
 	}
-	return _mach_port_peek(task, name, trailer_type, request_seqnop, msg_sizep, msg_idp, trailer_infop, trailer_infopCnt), nil
+	_r1 := appleffi.Call8(_mach_port_peekSymbol, uintptr(task), uintptr(name), uintptr(trailer_type), uintptr(unsafe.Pointer(request_seqnop)), uintptr(unsafe.Pointer(msg_sizep)), uintptr(unsafe.Pointer(msg_idp)), uintptr(unsafe.Pointer(trailer_infop)), uintptr(unsafe.Pointer(trailer_infopCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_port_peek.
@@ -7125,16 +7140,17 @@ func Mach_port_request_notification(task Ipc_space_t, name Mach_port_name_t, msg
 	return result
 }
 
-var _mach_port_set_attributes func(task Ipc_space_t, name Mach_port_name_t, flavor Mach_port_flavor_t, port_info Mach_port_info_t, port_infoCnt Mach_msg_type_number_t) Kern_return_t
+var _mach_port_set_attributesSymbol uintptr
 var _mach_port_set_attributesErr error
 
 // TryMach_port_set_attributes is like [Mach_port_set_attributes] but returns an error
 // instead of panicking if mach_port_set_attributes is unavailable at run time.
 func TryMach_port_set_attributes(task Ipc_space_t, name Mach_port_name_t, flavor Mach_port_flavor_t, port_info Mach_port_info_t, port_infoCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_port_set_attributes == nil {
+	if _mach_port_set_attributesSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_set_attributes", "10.0", _mach_port_set_attributesErr)
 	}
-	return _mach_port_set_attributes(task, name, flavor, port_info, port_infoCnt), nil
+	_r1 := appleffi.Call5(_mach_port_set_attributesSymbol, uintptr(task), uintptr(name), uintptr(flavor), uintptr(unsafe.Pointer(port_info)), uintptr(port_infoCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_port_set_attributes.
@@ -7775,16 +7791,17 @@ func Mach_vm_msync(target_task uint32, address Mach_vm_address_t, size Mach_vm_s
 	return result
 }
 
-var _mach_vm_page_info func(target_task Vm_map_read_t, address Mach_vm_address_t, flavor Vm_page_info_flavor_t, info Vm_page_info_t, infoCnt *Mach_msg_type_number_t) Kern_return_t
+var _mach_vm_page_infoSymbol uintptr
 var _mach_vm_page_infoErr error
 
 // TryMach_vm_page_info is like [Mach_vm_page_info] but returns an error
 // instead of panicking if mach_vm_page_info is unavailable at run time.
 func TryMach_vm_page_info(target_task Vm_map_read_t, address Mach_vm_address_t, flavor Vm_page_info_flavor_t, info Vm_page_info_t, infoCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_vm_page_info == nil {
+	if _mach_vm_page_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_vm_page_info", "10.6", _mach_vm_page_infoErr)
 	}
-	return _mach_vm_page_info(target_task, address, flavor, info, infoCnt), nil
+	_r1 := appleffi.Call5(_mach_vm_page_infoSymbol, uintptr(target_task), uintptr(address), uintptr(flavor), uintptr(unsafe.Pointer(info)), uintptr(unsafe.Pointer(infoCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_vm_page_info.
@@ -7919,16 +7936,17 @@ func Mach_vm_purgable_control(target_task uint32, address Mach_vm_address_t, con
 	return result
 }
 
-var _mach_vm_range_create func(target_task uint32, flavor Mach_vm_range_flavor_t, recipes Mach_vm_range_recipes_raw_t, recipesCnt Mach_msg_type_number_t) Kern_return_t
+var _mach_vm_range_createSymbol uintptr
 var _mach_vm_range_createErr error
 
 // TryMach_vm_range_create is like [Mach_vm_range_create] but returns an error
 // instead of panicking if mach_vm_range_create is unavailable at run time.
 func TryMach_vm_range_create(target_task uint32, flavor Mach_vm_range_flavor_t, recipes Mach_vm_range_recipes_raw_t, recipesCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_vm_range_create == nil {
+	if _mach_vm_range_createSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_vm_range_create", "14.0", _mach_vm_range_createErr)
 	}
-	return _mach_vm_range_create(target_task, flavor, recipes, recipesCnt), nil
+	_r1 := appleffi.Call4(_mach_vm_range_createSymbol, uintptr(target_task), uintptr(flavor), uintptr(unsafe.Pointer(recipes)), uintptr(recipesCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_vm_range_create.
@@ -8033,16 +8051,17 @@ func Mach_vm_read_overwrite(target_task Vm_map_read_t, address Mach_vm_address_t
 	return result
 }
 
-var _mach_vm_region func(target_task Vm_map_read_t, address *Mach_vm_address_t, size *Mach_vm_size_t, flavor Vm_region_flavor_t, info Vm_region_info_t, infoCnt *Mach_msg_type_number_t, object_name *uint32) Kern_return_t
+var _mach_vm_regionSymbol uintptr
 var _mach_vm_regionErr error
 
 // TryMach_vm_region is like [Mach_vm_region] but returns an error
 // instead of panicking if mach_vm_region is unavailable at run time.
 func TryMach_vm_region(target_task Vm_map_read_t, address *Mach_vm_address_t, size *Mach_vm_size_t, flavor Vm_region_flavor_t, info Vm_region_info_t, infoCnt *Mach_msg_type_number_t, object_name *uint32) (Kern_return_t, error) {
-	if _mach_vm_region == nil {
+	if _mach_vm_regionSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_vm_region", "10.4", _mach_vm_regionErr)
 	}
-	return _mach_vm_region(target_task, address, size, flavor, info, infoCnt, object_name), nil
+	_r1 := appleffi.Call7(_mach_vm_regionSymbol, uintptr(target_task), uintptr(unsafe.Pointer(address)), uintptr(unsafe.Pointer(size)), uintptr(flavor), uintptr(unsafe.Pointer(info)), uintptr(unsafe.Pointer(infoCnt)), uintptr(unsafe.Pointer(object_name)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_vm_region.
@@ -8061,16 +8080,17 @@ func Mach_vm_region(target_task Vm_map_read_t, address *Mach_vm_address_t, size 
 	return result
 }
 
-var _mach_vm_region_recurse func(target_task Vm_map_read_t, address *Mach_vm_address_t, size *Mach_vm_size_t, nesting_depth *Natural_t, info Vm_region_recurse_info_t, infoCnt *Mach_msg_type_number_t) Kern_return_t
+var _mach_vm_region_recurseSymbol uintptr
 var _mach_vm_region_recurseErr error
 
 // TryMach_vm_region_recurse is like [Mach_vm_region_recurse] but returns an error
 // instead of panicking if mach_vm_region_recurse is unavailable at run time.
 func TryMach_vm_region_recurse(target_task Vm_map_read_t, address *Mach_vm_address_t, size *Mach_vm_size_t, nesting_depth *Natural_t, info Vm_region_recurse_info_t, infoCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_vm_region_recurse == nil {
+	if _mach_vm_region_recurseSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_vm_region_recurse", "10.4", _mach_vm_region_recurseErr)
 	}
-	return _mach_vm_region_recurse(target_task, address, size, nesting_depth, info, infoCnt), nil
+	_r1 := appleffi.Call6(_mach_vm_region_recurseSymbol, uintptr(target_task), uintptr(unsafe.Pointer(address)), uintptr(unsafe.Pointer(size)), uintptr(unsafe.Pointer(nesting_depth)), uintptr(unsafe.Pointer(info)), uintptr(unsafe.Pointer(infoCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_vm_region_recurse.
@@ -8251,16 +8271,17 @@ func Mach_vm_write(target_task uint32, address Mach_vm_address_t, data Vm_offset
 	return result
 }
 
-var _mach_voucher_attr_command func(voucher Ipc_voucher_t, key Mach_voucher_attr_key_t, command Mach_voucher_attr_command_t, in_content Mach_voucher_attr_content_t, in_contentCnt Mach_msg_type_number_t, out_content Mach_voucher_attr_content_t, out_contentCnt *Mach_msg_type_number_t) Kern_return_t
+var _mach_voucher_attr_commandSymbol uintptr
 var _mach_voucher_attr_commandErr error
 
 // TryMach_voucher_attr_command is like [Mach_voucher_attr_command] but returns an error
 // instead of panicking if mach_voucher_attr_command is unavailable at run time.
 func TryMach_voucher_attr_command(voucher Ipc_voucher_t, key Mach_voucher_attr_key_t, command Mach_voucher_attr_command_t, in_content Mach_voucher_attr_content_t, in_contentCnt Mach_msg_type_number_t, out_content Mach_voucher_attr_content_t, out_contentCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_voucher_attr_command == nil {
+	if _mach_voucher_attr_commandSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_voucher_attr_command", "10.10", _mach_voucher_attr_commandErr)
 	}
-	return _mach_voucher_attr_command(voucher, key, command, in_content, in_contentCnt, out_content, out_contentCnt), nil
+	_r1 := appleffi.Call7(_mach_voucher_attr_commandSymbol, uintptr(voucher), uintptr(key), uintptr(command), uintptr(unsafe.Pointer(in_content)), uintptr(in_contentCnt), uintptr(unsafe.Pointer(out_content)), uintptr(unsafe.Pointer(out_contentCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_voucher_attr_command.
@@ -8335,16 +8356,17 @@ func Mach_voucher_extract_all_attr_recipes(voucher Ipc_voucher_t, recipes Mach_v
 	return result
 }
 
-var _mach_voucher_extract_attr_content func(voucher Ipc_voucher_t, key Mach_voucher_attr_key_t, content Mach_voucher_attr_content_t, contentCnt *Mach_msg_type_number_t) Kern_return_t
+var _mach_voucher_extract_attr_contentSymbol uintptr
 var _mach_voucher_extract_attr_contentErr error
 
 // TryMach_voucher_extract_attr_content is like [Mach_voucher_extract_attr_content] but returns an error
 // instead of panicking if mach_voucher_extract_attr_content is unavailable at run time.
 func TryMach_voucher_extract_attr_content(voucher Ipc_voucher_t, key Mach_voucher_attr_key_t, content Mach_voucher_attr_content_t, contentCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_voucher_extract_attr_content == nil {
+	if _mach_voucher_extract_attr_contentSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_voucher_extract_attr_content", "10.10", _mach_voucher_extract_attr_contentErr)
 	}
-	return _mach_voucher_extract_attr_content(voucher, key, content, contentCnt), nil
+	_r1 := appleffi.Call4(_mach_voucher_extract_attr_contentSymbol, uintptr(voucher), uintptr(key), uintptr(unsafe.Pointer(content)), uintptr(unsafe.Pointer(contentCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_voucher_extract_attr_content.
@@ -8363,16 +8385,17 @@ func Mach_voucher_extract_attr_content(voucher Ipc_voucher_t, key Mach_voucher_a
 	return result
 }
 
-var _mach_voucher_extract_attr_recipe func(voucher Ipc_voucher_t, key Mach_voucher_attr_key_t, recipe Mach_voucher_attr_raw_recipe_t, recipeCnt *Mach_msg_type_number_t) Kern_return_t
+var _mach_voucher_extract_attr_recipeSymbol uintptr
 var _mach_voucher_extract_attr_recipeErr error
 
 // TryMach_voucher_extract_attr_recipe is like [Mach_voucher_extract_attr_recipe] but returns an error
 // instead of panicking if mach_voucher_extract_attr_recipe is unavailable at run time.
 func TryMach_voucher_extract_attr_recipe(voucher Ipc_voucher_t, key Mach_voucher_attr_key_t, recipe Mach_voucher_attr_raw_recipe_t, recipeCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _mach_voucher_extract_attr_recipe == nil {
+	if _mach_voucher_extract_attr_recipeSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_voucher_extract_attr_recipe", "10.10", _mach_voucher_extract_attr_recipeErr)
 	}
-	return _mach_voucher_extract_attr_recipe(voucher, key, recipe, recipeCnt), nil
+	_r1 := appleffi.Call4(_mach_voucher_extract_attr_recipeSymbol, uintptr(voucher), uintptr(key), uintptr(unsafe.Pointer(recipe)), uintptr(unsafe.Pointer(recipeCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_voucher_extract_attr_recipe.
@@ -9496,33 +9519,6 @@ func Os_retain(object unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
-var _panic func(string_ string)
-var _panicErr error
-
-// TryPanic is like [Panic] but returns an error
-// instead of panicking if panic is unavailable at run time.
-func TryPanic(string_ string) error {
-	if _panic == nil {
-		return symbolCallError("panic", "10.0", _panicErr)
-	}
-	_panic(string_)
-	return nil
-}
-
-// Panic.
-//
-// It panics if panic is unavailable at run time;
-// use [TryPanic] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/kernel/1551635-panic
-func Panic(string_ string) {
-	if callErr := TryPanic(string_); callErr != nil {
-		panic(callErr)
-	}
-}
-
 var _powSymbol uintptr
 var _powErr error
 
@@ -9619,34 +9615,6 @@ func Powl(arg0 float64, arg1 float64) float64 {
 	return result
 }
 
-var _printf func(arg0 string) int32
-var _printfErr error
-
-// TryPrintf is like [Printf] but returns an error
-// instead of panicking if printf is unavailable at run time.
-func TryPrintf(arg0 string) (int32, error) {
-	if _printf == nil {
-		return 0, symbolCallError("printf", "10.0", _printfErr)
-	}
-	return _printf(arg0), nil
-}
-
-// Printf.
-//
-// It panics if printf is unavailable at run time;
-// use [TryPrintf] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/kernel/1441098-printf
-func Printf(arg0 string) int32 {
-	result, callErr := TryPrintf(arg0)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _proc_nameSymbol uintptr
 var _proc_nameErr error
 
@@ -9703,16 +9671,17 @@ func Processor_assign(processor Processor_t, new_set Processor_set_t, wait Boole
 	return result
 }
 
-var _processor_control func(processor Processor_t, processor_cmd Processor_info_t, processor_cmdCnt Mach_msg_type_number_t) Kern_return_t
+var _processor_controlSymbol uintptr
 var _processor_controlErr error
 
 // TryProcessor_control is like [Processor_control] but returns an error
 // instead of panicking if processor_control is unavailable at run time.
 func TryProcessor_control(processor Processor_t, processor_cmd Processor_info_t, processor_cmdCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _processor_control == nil {
+	if _processor_controlSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("processor_control", "10.0", _processor_controlErr)
 	}
-	return _processor_control(processor, processor_cmd, processor_cmdCnt), nil
+	_r1 := appleffi.Call3(_processor_controlSymbol, uintptr(processor), uintptr(unsafe.Pointer(processor_cmd)), uintptr(processor_cmdCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Processor_control.
@@ -9789,16 +9758,17 @@ func Processor_get_assignment(processor Processor_t, assigned_set *Processor_set
 	return result
 }
 
-var _processor_info func(processor Processor_t, flavor Processor_flavor_t, host *Host_t, processor_info_out Processor_info_t, processor_info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _processor_infoSymbol uintptr
 var _processor_infoErr error
 
 // TryProcessor_info is like [Processor_info] but returns an error
 // instead of panicking if processor_info is unavailable at run time.
 func TryProcessor_info(processor Processor_t, flavor Processor_flavor_t, host *Host_t, processor_info_out Processor_info_t, processor_info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _processor_info == nil {
+	if _processor_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("processor_info", "10.0", _processor_infoErr)
 	}
-	return _processor_info(processor, flavor, host, processor_info_out, processor_info_outCnt), nil
+	_r1 := appleffi.Call5(_processor_infoSymbol, uintptr(processor), uintptr(flavor), uintptr(unsafe.Pointer(host)), uintptr(unsafe.Pointer(processor_info_out)), uintptr(unsafe.Pointer(processor_info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Processor_info.
@@ -9904,16 +9874,17 @@ func Processor_set_destroy(set Processor_set_t) Kern_return_t {
 	return result
 }
 
-var _processor_set_info func(set_name Processor_set_name_t, flavor int32, host *Host_t, info_out Processor_set_info_t, info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _processor_set_infoSymbol uintptr
 var _processor_set_infoErr error
 
 // TryProcessor_set_info is like [Processor_set_info] but returns an error
 // instead of panicking if processor_set_info is unavailable at run time.
 func TryProcessor_set_info(set_name Processor_set_name_t, flavor int32, host *Host_t, info_out Processor_set_info_t, info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _processor_set_info == nil {
+	if _processor_set_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("processor_set_info", "10.0", _processor_set_infoErr)
 	}
-	return _processor_set_info(set_name, flavor, host, info_out, info_outCnt), nil
+	_r1 := appleffi.Call5(_processor_set_infoSymbol, uintptr(set_name), uintptr(flavor), uintptr(unsafe.Pointer(host)), uintptr(unsafe.Pointer(info_out)), uintptr(unsafe.Pointer(info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Processor_set_info.
@@ -9961,16 +9932,17 @@ func Processor_set_max_priority(processor_set Processor_set_t, max_priority int3
 	return result
 }
 
-var _processor_set_policy_control func(pset Processor_set_t, flavor Processor_set_flavor_t, policy_info Processor_set_info_t, policy_infoCnt Mach_msg_type_number_t, change Boolean_t) Kern_return_t
+var _processor_set_policy_controlSymbol uintptr
 var _processor_set_policy_controlErr error
 
 // TryProcessor_set_policy_control is like [Processor_set_policy_control] but returns an error
 // instead of panicking if processor_set_policy_control is unavailable at run time.
 func TryProcessor_set_policy_control(pset Processor_set_t, flavor Processor_set_flavor_t, policy_info Processor_set_info_t, policy_infoCnt Mach_msg_type_number_t, change Boolean_t) (Kern_return_t, error) {
-	if _processor_set_policy_control == nil {
+	if _processor_set_policy_controlSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("processor_set_policy_control", "10.0", _processor_set_policy_controlErr)
 	}
-	return _processor_set_policy_control(pset, flavor, policy_info, policy_infoCnt, change), nil
+	_r1 := appleffi.Call5(_processor_set_policy_controlSymbol, uintptr(pset), uintptr(flavor), uintptr(unsafe.Pointer(policy_info)), uintptr(policy_infoCnt), uintptr(change))
+	return Kern_return_t(_r1), nil
 }
 
 // Processor_set_policy_control.
@@ -10076,16 +10048,17 @@ func Processor_set_stack_usage(pset Processor_set_t, ltotal *uint32, space *Vm_s
 	return result
 }
 
-var _processor_set_statistics func(pset Processor_set_name_t, flavor Processor_set_flavor_t, info_out Processor_set_info_t, info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _processor_set_statisticsSymbol uintptr
 var _processor_set_statisticsErr error
 
 // TryProcessor_set_statistics is like [Processor_set_statistics] but returns an error
 // instead of panicking if processor_set_statistics is unavailable at run time.
 func TryProcessor_set_statistics(pset Processor_set_name_t, flavor Processor_set_flavor_t, info_out Processor_set_info_t, info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _processor_set_statistics == nil {
+	if _processor_set_statisticsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("processor_set_statistics", "10.0", _processor_set_statisticsErr)
 	}
-	return _processor_set_statistics(pset, flavor, info_out, info_outCnt), nil
+	_r1 := appleffi.Call4(_processor_set_statisticsSymbol, uintptr(pset), uintptr(flavor), uintptr(unsafe.Pointer(info_out)), uintptr(unsafe.Pointer(info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Processor_set_statistics.
@@ -11285,64 +11258,6 @@ func Sinl(arg0 float64) float64 {
 	return result
 }
 
-var _snprintf func(arg0 string, count uintptr, arg2 string) int32
-var _snprintfErr error
-
-// TrySnprintf is like [Snprintf] but returns an error
-// instead of panicking if snprintf is unavailable at run time.
-func TrySnprintf(arg0 string, count uintptr, arg2 string) (int32, error) {
-	if _snprintf == nil {
-		return 0, symbolCallError("snprintf", "10.0", _snprintfErr)
-	}
-	return _snprintf(arg0, count, arg2), nil
-}
-
-// Snprintf.
-//
-// It panics if snprintf is unavailable at run time;
-// use [TrySnprintf] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/kernel/1441052-snprintf
-func Snprintf(arg0 string, count uintptr, arg2 string) int32 {
-	result, callErr := TrySnprintf(arg0, count, arg2)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _sprintf func(bufp string, arg1 string) int32
-var _sprintfErr error
-
-// TrySprintf is like [Sprintf] but returns an error
-// instead of panicking if sprintf is unavailable at run time.
-func TrySprintf(bufp string, arg1 string) (int32, error) {
-	if _sprintf == nil {
-		return 0, symbolCallError("sprintf", "10.12", _sprintfErr)
-	}
-	return _sprintf(bufp, arg1), nil
-}
-
-// Sprintf.
-//
-// It panics if sprintf is unavailable at run time;
-// use [TrySprintf] to get an error instead.
-//
-// Introduced in macOS 10.12.
-//
-// Deprecated: Deprecated since macOS 10.13.1.
-//
-// See: https://developer.apple.com/documentation/kernel/1441083-sprintf
-func Sprintf(bufp string, arg1 string) int32 {
-	result, callErr := TrySprintf(bufp, arg1)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _sqrtSymbol uintptr
 var _sqrtErr error
 
@@ -11430,34 +11345,6 @@ func TrySqrtl(arg0 float64) (float64, error) {
 // See: https://developer.apple.com/documentation/kernel/1557199-sqrtl
 func Sqrtl(arg0 float64) float64 {
 	result, callErr := TrySqrtl(arg0)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _sscanf func(arg0 string, arg1 string) int32
-var _sscanfErr error
-
-// TrySscanf is like [Sscanf] but returns an error
-// instead of panicking if sscanf is unavailable at run time.
-func TrySscanf(arg0 string, arg1 string) (int32, error) {
-	if _sscanf == nil {
-		return 0, symbolCallError("sscanf", "10.0", _sscanfErr)
-	}
-	return _sscanf(arg0, arg1), nil
-}
-
-// Sscanf.
-//
-// It panics if sscanf is unavailable at run time;
-// use [TrySscanf] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/kernel/1441040-sscanf
-func Sscanf(arg0 string, arg1 string) int32 {
-	result, callErr := TrySscanf(arg0, arg1)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -12276,16 +12163,17 @@ func Task_assign_default(task Task_t, assign_threads Boolean_t) Kern_return_t {
 	return result
 }
 
-var _task_create func(target_task Task_t, ledgers Ledger_array_t, ledgersCnt Mach_msg_type_number_t, inherit_memory Boolean_t, child_task *Task_t) Kern_return_t
+var _task_createSymbol uintptr
 var _task_createErr error
 
 // TryTask_create is like [Task_create] but returns an error
 // instead of panicking if task_create is unavailable at run time.
 func TryTask_create(target_task Task_t, ledgers Ledger_array_t, ledgersCnt Mach_msg_type_number_t, inherit_memory Boolean_t, child_task *Task_t) (Kern_return_t, error) {
-	if _task_create == nil {
+	if _task_createSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_create", "10.0", _task_createErr)
 	}
-	return _task_create(target_task, ledgers, ledgersCnt, inherit_memory, child_task), nil
+	_r1 := appleffi.Call5(_task_createSymbol, uintptr(target_task), uintptr(unsafe.Pointer(ledgers)), uintptr(ledgersCnt), uintptr(inherit_memory), uintptr(unsafe.Pointer(child_task)))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_create.
@@ -12536,16 +12424,17 @@ func Task_get_exc_guard_behavior(task Task_inspect_t, behavior *Task_exc_guard_b
 	return result
 }
 
-var _task_get_exception_ports func(task Task_t, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) Kern_return_t
+var _task_get_exception_portsSymbol uintptr
 var _task_get_exception_portsErr error
 
 // TryTask_get_exception_ports is like [Task_get_exception_ports] but returns an error
 // instead of panicking if task_get_exception_ports is unavailable at run time.
 func TryTask_get_exception_ports(task Task_t, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) (Kern_return_t, error) {
-	if _task_get_exception_ports == nil {
+	if _task_get_exception_portsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_get_exception_ports", "10.0", _task_get_exception_portsErr)
 	}
-	return _task_get_exception_ports(task, exception_mask, masks, masksCnt, old_handlers, old_behaviors, old_flavors), nil
+	_r1 := appleffi.Call7(_task_get_exception_portsSymbol, uintptr(task), uintptr(exception_mask), uintptr(unsafe.Pointer(masks)), uintptr(unsafe.Pointer(masksCnt)), uintptr(unsafe.Pointer(old_handlers)), uintptr(unsafe.Pointer(old_behaviors)), uintptr(unsafe.Pointer(old_flavors)))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_get_exception_ports.
@@ -12564,16 +12453,17 @@ func Task_get_exception_ports(task Task_t, exception_mask Exception_mask_t, mask
 	return result
 }
 
-var _task_get_exception_ports_info func(port uint32, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers_info Exception_handler_info_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) Kern_return_t
+var _task_get_exception_ports_infoSymbol uintptr
 var _task_get_exception_ports_infoErr error
 
 // TryTask_get_exception_ports_info is like [Task_get_exception_ports_info] but returns an error
 // instead of panicking if task_get_exception_ports_info is unavailable at run time.
 func TryTask_get_exception_ports_info(port uint32, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers_info Exception_handler_info_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) (Kern_return_t, error) {
-	if _task_get_exception_ports_info == nil {
+	if _task_get_exception_ports_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_get_exception_ports_info", "11.3", _task_get_exception_ports_infoErr)
 	}
-	return _task_get_exception_ports_info(port, exception_mask, masks, masksCnt, old_handlers_info, old_behaviors, old_flavors), nil
+	_r1 := appleffi.Call7(_task_get_exception_ports_infoSymbol, uintptr(port), uintptr(exception_mask), uintptr(unsafe.Pointer(masks)), uintptr(unsafe.Pointer(masksCnt)), uintptr(unsafe.Pointer(old_handlers_info)), uintptr(unsafe.Pointer(old_behaviors)), uintptr(unsafe.Pointer(old_flavors)))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_get_exception_ports_info.
@@ -12650,16 +12540,17 @@ func Task_get_special_port(task Task_inspect_t, which_port int32, special_port *
 	return result
 }
 
-var _task_get_state func(task Task_read_t, flavor Thread_state_flavor_t, old_state Thread_state_t, old_stateCnt *Mach_msg_type_number_t) Kern_return_t
+var _task_get_stateSymbol uintptr
 var _task_get_stateErr error
 
 // TryTask_get_state is like [Task_get_state] but returns an error
 // instead of panicking if task_get_state is unavailable at run time.
 func TryTask_get_state(task Task_read_t, flavor Thread_state_flavor_t, old_state Thread_state_t, old_stateCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_get_state == nil {
+	if _task_get_stateSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_get_state", "10.6", _task_get_stateErr)
 	}
-	return _task_get_state(task, flavor, old_state, old_stateCnt), nil
+	_r1 := appleffi.Call4(_task_get_stateSymbol, uintptr(task), uintptr(flavor), uintptr(unsafe.Pointer(old_state)), uintptr(unsafe.Pointer(old_stateCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_get_state.
@@ -12707,16 +12598,17 @@ func Task_identity_token_get_task_port(token Task_id_token_t, flavor Task_flavor
 	return result
 }
 
-var _task_info func(target_task Task_name_t, flavor Task_flavor_t, task_info_out Task_info_t, task_info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _task_infoSymbol uintptr
 var _task_infoErr error
 
 // TryTask_info is like [Task_info] but returns an error
 // instead of panicking if task_info is unavailable at run time.
 func TryTask_info(target_task Task_name_t, flavor Task_flavor_t, task_info_out Task_info_t, task_info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_info == nil {
+	if _task_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_info", "10.0", _task_infoErr)
 	}
-	return _task_info(target_task, flavor, task_info_out, task_info_outCnt), nil
+	_r1 := appleffi.Call4(_task_infoSymbol, uintptr(target_task), uintptr(flavor), uintptr(unsafe.Pointer(task_info_out)), uintptr(unsafe.Pointer(task_info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_info.
@@ -12735,16 +12627,17 @@ func Task_info(target_task Task_name_t, flavor Task_flavor_t, task_info_out Task
 	return result
 }
 
-var _task_inspect func(task Task_inspect_t, flavor Task_inspect_flavor_t, info_out Task_inspect_info_t, info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _task_inspectSymbol uintptr
 var _task_inspectErr error
 
 // TryTask_inspect is like [Task_inspect] but returns an error
 // instead of panicking if task_inspect is unavailable at run time.
 func TryTask_inspect(task Task_inspect_t, flavor Task_inspect_flavor_t, info_out Task_inspect_info_t, info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_inspect == nil {
+	if _task_inspectSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_inspect", "10.13", _task_inspectErr)
 	}
-	return _task_inspect(task, flavor, info_out, info_outCnt), nil
+	_r1 := appleffi.Call4(_task_inspectSymbol, uintptr(task), uintptr(flavor), uintptr(unsafe.Pointer(info_out)), uintptr(unsafe.Pointer(info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_inspect.
@@ -12850,16 +12743,17 @@ func Task_map_kcdata_object_64(task Task_t, kcdata_object Kcdata_object_t, kcd_a
 	return result
 }
 
-var _task_policy func(task Task_t, policy Policy_t, base Policy_base_t, baseCnt Mach_msg_type_number_t, set_limit Boolean_t, change Boolean_t) Kern_return_t
+var _task_policySymbol uintptr
 var _task_policyErr error
 
 // TryTask_policy is like [Task_policy] but returns an error
 // instead of panicking if task_policy is unavailable at run time.
 func TryTask_policy(task Task_t, policy Policy_t, base Policy_base_t, baseCnt Mach_msg_type_number_t, set_limit Boolean_t, change Boolean_t) (Kern_return_t, error) {
-	if _task_policy == nil {
+	if _task_policySymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_policy", "10.0", _task_policyErr)
 	}
-	return _task_policy(task, policy, base, baseCnt, set_limit, change), nil
+	_r1 := appleffi.Call6(_task_policySymbol, uintptr(task), uintptr(policy), uintptr(unsafe.Pointer(base)), uintptr(baseCnt), uintptr(set_limit), uintptr(change))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_policy.
@@ -12878,16 +12772,17 @@ func Task_policy(task Task_t, policy Policy_t, base Policy_base_t, baseCnt Mach_
 	return result
 }
 
-var _task_policy_get func(task Task_policy_get_t, flavor Task_policy_flavor_t, policy_info Task_policy_t, policy_infoCnt *Mach_msg_type_number_t, get_default *Boolean_t) Kern_return_t
+var _task_policy_getSymbol uintptr
 var _task_policy_getErr error
 
 // TryTask_policy_get is like [Task_policy_get] but returns an error
 // instead of panicking if task_policy_get is unavailable at run time.
 func TryTask_policy_get(task Task_policy_get_t, flavor Task_policy_flavor_t, policy_info Task_policy_t, policy_infoCnt *Mach_msg_type_number_t, get_default *Boolean_t) (Kern_return_t, error) {
-	if _task_policy_get == nil {
+	if _task_policy_getSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_policy_get", "10.0", _task_policy_getErr)
 	}
-	return _task_policy_get(task, flavor, policy_info, policy_infoCnt, get_default), nil
+	_r1 := appleffi.Call5(_task_policy_getSymbol, uintptr(task), uintptr(flavor), uintptr(unsafe.Pointer(policy_info)), uintptr(unsafe.Pointer(policy_infoCnt)), uintptr(unsafe.Pointer(get_default)))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_policy_get.
@@ -12906,16 +12801,17 @@ func Task_policy_get(task Task_policy_get_t, flavor Task_policy_flavor_t, policy
 	return result
 }
 
-var _task_policy_set func(task Task_policy_set_t, flavor Task_policy_flavor_t, policy_info Task_policy_t, policy_infoCnt Mach_msg_type_number_t) Kern_return_t
+var _task_policy_setSymbol uintptr
 var _task_policy_setErr error
 
 // TryTask_policy_set is like [Task_policy_set] but returns an error
 // instead of panicking if task_policy_set is unavailable at run time.
 func TryTask_policy_set(task Task_policy_set_t, flavor Task_policy_flavor_t, policy_info Task_policy_t, policy_infoCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_policy_set == nil {
+	if _task_policy_setSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_policy_set", "10.0", _task_policy_setErr)
 	}
-	return _task_policy_set(task, flavor, policy_info, policy_infoCnt), nil
+	_r1 := appleffi.Call4(_task_policy_setSymbol, uintptr(task), uintptr(flavor), uintptr(unsafe.Pointer(policy_info)), uintptr(policy_infoCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_policy_set.
@@ -12992,16 +12888,17 @@ func Task_register_dyld_get_process_state(task Task_t, dyld_process_state *Dyld_
 	return result
 }
 
-var _task_register_dyld_image_infos func(task Task_t, dyld_images Dyld_kernel_image_info_array_t, dyld_imagesCnt Mach_msg_type_number_t) Kern_return_t
+var _task_register_dyld_image_infosSymbol uintptr
 var _task_register_dyld_image_infosErr error
 
 // TryTask_register_dyld_image_infos is like [Task_register_dyld_image_infos] but returns an error
 // instead of panicking if task_register_dyld_image_infos is unavailable at run time.
 func TryTask_register_dyld_image_infos(task Task_t, dyld_images Dyld_kernel_image_info_array_t, dyld_imagesCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_register_dyld_image_infos == nil {
+	if _task_register_dyld_image_infosSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_register_dyld_image_infos", "10.12", _task_register_dyld_image_infosErr)
 	}
-	return _task_register_dyld_image_infos(task, dyld_images, dyld_imagesCnt), nil
+	_r1 := appleffi.Call3(_task_register_dyld_image_infosSymbol, uintptr(task), uintptr(unsafe.Pointer(dyld_images)), uintptr(dyld_imagesCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_register_dyld_image_infos.
@@ -13106,16 +13003,17 @@ func Task_register_hardened_exception_handler(task Task_t, signed_pc_key uint32,
 	return result
 }
 
-var _task_restartable_ranges_register func(task Task_t, ranges Task_restartable_range_array_t, count Mach_msg_type_number_t) Kern_return_t
+var _task_restartable_ranges_registerSymbol uintptr
 var _task_restartable_ranges_registerErr error
 
 // TryTask_restartable_ranges_register is like [Task_restartable_ranges_register] but returns an error
 // instead of panicking if task_restartable_ranges_register is unavailable at run time.
 func TryTask_restartable_ranges_register(task Task_t, ranges Task_restartable_range_array_t, count Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_restartable_ranges_register == nil {
+	if _task_restartable_ranges_registerSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_restartable_ranges_register", "10.15", _task_restartable_ranges_registerErr)
 	}
-	return _task_restartable_ranges_register(task, ranges, count), nil
+	_r1 := appleffi.Call3(_task_restartable_ranges_registerSymbol, uintptr(task), uintptr(unsafe.Pointer(ranges)), uintptr(count))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_restartable_ranges_register.
@@ -13308,16 +13206,17 @@ func Task_set_emulation(target_port Task_t, routine_entry_pt Vm_address_t, routi
 	return result
 }
 
-var _task_set_emulation_vector func(task Task_t, vector_start int32, emulation_vector Emulation_vector_t, emulation_vectorCnt Mach_msg_type_number_t) Kern_return_t
+var _task_set_emulation_vectorSymbol uintptr
 var _task_set_emulation_vectorErr error
 
 // TryTask_set_emulation_vector is like [Task_set_emulation_vector] but returns an error
 // instead of panicking if task_set_emulation_vector is unavailable at run time.
 func TryTask_set_emulation_vector(task Task_t, vector_start int32, emulation_vector Emulation_vector_t, emulation_vectorCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_set_emulation_vector == nil {
+	if _task_set_emulation_vectorSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_set_emulation_vector", "10.0", _task_set_emulation_vectorErr)
 	}
-	return _task_set_emulation_vector(task, vector_start, emulation_vector, emulation_vectorCnt), nil
+	_r1 := appleffi.Call4(_task_set_emulation_vectorSymbol, uintptr(task), uintptr(vector_start), uintptr(unsafe.Pointer(emulation_vector)), uintptr(emulation_vectorCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_set_emulation_vector.
@@ -13394,16 +13293,17 @@ func Task_set_exception_ports(task Task_t, exception_mask Exception_mask_t, new_
 	return result
 }
 
-var _task_set_info func(target_task Task_t, flavor Task_flavor_t, task_info_in Task_info_t, task_info_inCnt Mach_msg_type_number_t) Kern_return_t
+var _task_set_infoSymbol uintptr
 var _task_set_infoErr error
 
 // TryTask_set_info is like [Task_set_info] but returns an error
 // instead of panicking if task_set_info is unavailable at run time.
 func TryTask_set_info(target_task Task_t, flavor Task_flavor_t, task_info_in Task_info_t, task_info_inCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_set_info == nil {
+	if _task_set_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_set_info", "10.0", _task_set_infoErr)
 	}
-	return _task_set_info(target_task, flavor, task_info_in, task_info_inCnt), nil
+	_r1 := appleffi.Call4(_task_set_infoSymbol, uintptr(target_task), uintptr(flavor), uintptr(unsafe.Pointer(task_info_in)), uintptr(task_info_inCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_set_info.
@@ -13480,16 +13380,17 @@ func Task_set_phys_footprint_limit(task Task_t, new_limit int32, old_limit *int3
 	return result
 }
 
-var _task_set_policy func(task Task_t, pset Processor_set_t, policy Policy_t, base Policy_base_t, baseCnt Mach_msg_type_number_t, limit Policy_limit_t, limitCnt Mach_msg_type_number_t, change Boolean_t) Kern_return_t
+var _task_set_policySymbol uintptr
 var _task_set_policyErr error
 
 // TryTask_set_policy is like [Task_set_policy] but returns an error
 // instead of panicking if task_set_policy is unavailable at run time.
 func TryTask_set_policy(task Task_t, pset Processor_set_t, policy Policy_t, base Policy_base_t, baseCnt Mach_msg_type_number_t, limit Policy_limit_t, limitCnt Mach_msg_type_number_t, change Boolean_t) (Kern_return_t, error) {
-	if _task_set_policy == nil {
+	if _task_set_policySymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_set_policy", "10.0", _task_set_policyErr)
 	}
-	return _task_set_policy(task, pset, policy, base, baseCnt, limit, limitCnt, change), nil
+	_r1 := appleffi.Call8(_task_set_policySymbol, uintptr(task), uintptr(pset), uintptr(policy), uintptr(unsafe.Pointer(base)), uintptr(baseCnt), uintptr(unsafe.Pointer(limit)), uintptr(limitCnt), uintptr(change))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_set_policy.
@@ -13595,16 +13496,17 @@ func Task_set_special_port(task Task_t, which_port int32, special_port uint32) K
 	return result
 }
 
-var _task_set_state func(task Task_t, flavor Thread_state_flavor_t, new_state Thread_state_t, new_stateCnt Mach_msg_type_number_t) Kern_return_t
+var _task_set_stateSymbol uintptr
 var _task_set_stateErr error
 
 // TryTask_set_state is like [Task_set_state] but returns an error
 // instead of panicking if task_set_state is unavailable at run time.
 func TryTask_set_state(task Task_t, flavor Thread_state_flavor_t, new_state Thread_state_t, new_stateCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_set_state == nil {
+	if _task_set_stateSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_set_state", "10.6", _task_set_stateErr)
 	}
-	return _task_set_state(task, flavor, new_state, new_stateCnt), nil
+	_r1 := appleffi.Call4(_task_set_stateSymbol, uintptr(task), uintptr(flavor), uintptr(unsafe.Pointer(new_state)), uintptr(new_stateCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_set_state.
@@ -13681,16 +13583,45 @@ func Task_suspend2(target_task Task_read_t, suspend_token *Task_suspension_token
 	return result
 }
 
-var _task_swap_exception_ports func(task Task_t, exception_mask Exception_mask_t, new_port uint32, behavior Exception_behavior_t, new_flavor Thread_state_flavor_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) Kern_return_t
+var _task_swap_exception_portsSymbol uintptr
 var _task_swap_exception_portsErr error
 
 // TryTask_swap_exception_ports is like [Task_swap_exception_ports] but returns an error
 // instead of panicking if task_swap_exception_ports is unavailable at run time.
 func TryTask_swap_exception_ports(task Task_t, exception_mask Exception_mask_t, new_port uint32, behavior Exception_behavior_t, new_flavor Thread_state_flavor_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) (Kern_return_t, error) {
-	if _task_swap_exception_ports == nil {
+	if _task_swap_exception_portsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_swap_exception_ports", "10.0", _task_swap_exception_portsErr)
 	}
-	return _task_swap_exception_ports(task, exception_mask, new_port, behavior, new_flavor, masks, masksCnt, old_handlers, old_behaviors, old_flavors), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if masks != nil {
+		_pinner.Pin(masks)
+	}
+	if masksCnt != nil {
+		_pinner.Pin(masksCnt)
+	}
+	if old_handlers != nil {
+		_pinner.Pin(old_handlers)
+	}
+	if old_behaviors != nil {
+		_pinner.Pin(old_behaviors)
+	}
+	if old_flavors != nil {
+		_pinner.Pin(old_flavors)
+	}
+	_args[0] = uintptr(task)
+	_args[1] = uintptr(exception_mask)
+	_args[2] = uintptr(new_port)
+	_args[3] = uintptr(behavior)
+	_args[4] = uintptr(new_flavor)
+	_args[5] = uintptr(unsafe.Pointer(masks))
+	_args[6] = uintptr(unsafe.Pointer(masksCnt))
+	_args[7] = uintptr(unsafe.Pointer(old_handlers))
+	_args[8] = uintptr(unsafe.Pointer(old_behaviors))
+	_args[9] = uintptr(unsafe.Pointer(old_flavors))
+	_r1, _, _ := appleffi.Call(_task_swap_exception_portsSymbol, 10, &_args, 0)
+	return Kern_return_t(_r1), nil
 }
 
 // Task_swap_exception_ports.
@@ -13854,16 +13785,17 @@ func Task_threads(target_task Task_inspect_t, act_list *Thread_act_array_t, act_
 	return result
 }
 
-var _task_unregister_dyld_image_infos func(task Task_t, dyld_images Dyld_kernel_image_info_array_t, dyld_imagesCnt Mach_msg_type_number_t) Kern_return_t
+var _task_unregister_dyld_image_infosSymbol uintptr
 var _task_unregister_dyld_image_infosErr error
 
 // TryTask_unregister_dyld_image_infos is like [Task_unregister_dyld_image_infos] but returns an error
 // instead of panicking if task_unregister_dyld_image_infos is unavailable at run time.
 func TryTask_unregister_dyld_image_infos(task Task_t, dyld_images Dyld_kernel_image_info_array_t, dyld_imagesCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _task_unregister_dyld_image_infos == nil {
+	if _task_unregister_dyld_image_infosSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("task_unregister_dyld_image_infos", "10.12", _task_unregister_dyld_image_infosErr)
 	}
-	return _task_unregister_dyld_image_infos(task, dyld_images, dyld_imagesCnt), nil
+	_r1 := appleffi.Call3(_task_unregister_dyld_image_infosSymbol, uintptr(task), uintptr(unsafe.Pointer(dyld_images)), uintptr(dyld_imagesCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Task_unregister_dyld_image_infos.
@@ -14149,16 +14081,17 @@ func Thread_assign_default(thread Thread_act_t) Kern_return_t {
 	return result
 }
 
-var _thread_convert_thread_state func(thread Thread_act_t, direction int32, flavor Thread_state_flavor_t, in_state Thread_state_t, in_stateCnt Mach_msg_type_number_t, out_state Thread_state_t, out_stateCnt *Mach_msg_type_number_t) Kern_return_t
+var _thread_convert_thread_stateSymbol uintptr
 var _thread_convert_thread_stateErr error
 
 // TryThread_convert_thread_state is like [Thread_convert_thread_state] but returns an error
 // instead of panicking if thread_convert_thread_state is unavailable at run time.
 func TryThread_convert_thread_state(thread Thread_act_t, direction int32, flavor Thread_state_flavor_t, in_state Thread_state_t, in_stateCnt Mach_msg_type_number_t, out_state Thread_state_t, out_stateCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _thread_convert_thread_state == nil {
+	if _thread_convert_thread_stateSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_convert_thread_state", "11.0", _thread_convert_thread_stateErr)
 	}
-	return _thread_convert_thread_state(thread, direction, flavor, in_state, in_stateCnt, out_state, out_stateCnt), nil
+	_r1 := appleffi.Call7(_thread_convert_thread_stateSymbol, uintptr(thread), uintptr(direction), uintptr(flavor), uintptr(unsafe.Pointer(in_state)), uintptr(in_stateCnt), uintptr(unsafe.Pointer(out_state)), uintptr(unsafe.Pointer(out_stateCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_convert_thread_state.
@@ -14206,16 +14139,17 @@ func Thread_create(parent_task Task_t, child_act *Thread_act_t) Kern_return_t {
 	return result
 }
 
-var _thread_create_running func(parent_task Task_t, flavor Thread_state_flavor_t, new_state Thread_state_t, new_stateCnt Mach_msg_type_number_t, child_act *Thread_act_t) Kern_return_t
+var _thread_create_runningSymbol uintptr
 var _thread_create_runningErr error
 
 // TryThread_create_running is like [Thread_create_running] but returns an error
 // instead of panicking if thread_create_running is unavailable at run time.
 func TryThread_create_running(parent_task Task_t, flavor Thread_state_flavor_t, new_state Thread_state_t, new_stateCnt Mach_msg_type_number_t, child_act *Thread_act_t) (Kern_return_t, error) {
-	if _thread_create_running == nil {
+	if _thread_create_runningSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_create_running", "10.0", _thread_create_runningErr)
 	}
-	return _thread_create_running(parent_task, flavor, new_state, new_stateCnt, child_act), nil
+	_r1 := appleffi.Call5(_thread_create_runningSymbol, uintptr(parent_task), uintptr(flavor), uintptr(unsafe.Pointer(new_state)), uintptr(new_stateCnt), uintptr(unsafe.Pointer(child_act)))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_create_running.
@@ -14292,16 +14226,17 @@ func Thread_get_assignment(thread Thread_inspect_t, assigned_set *Processor_set_
 	return result
 }
 
-var _thread_get_exception_ports func(thread Thread_act_t, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) Kern_return_t
+var _thread_get_exception_portsSymbol uintptr
 var _thread_get_exception_portsErr error
 
 // TryThread_get_exception_ports is like [Thread_get_exception_ports] but returns an error
 // instead of panicking if thread_get_exception_ports is unavailable at run time.
 func TryThread_get_exception_ports(thread Thread_act_t, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) (Kern_return_t, error) {
-	if _thread_get_exception_ports == nil {
+	if _thread_get_exception_portsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_get_exception_ports", "10.0", _thread_get_exception_portsErr)
 	}
-	return _thread_get_exception_ports(thread, exception_mask, masks, masksCnt, old_handlers, old_behaviors, old_flavors), nil
+	_r1 := appleffi.Call7(_thread_get_exception_portsSymbol, uintptr(thread), uintptr(exception_mask), uintptr(unsafe.Pointer(masks)), uintptr(unsafe.Pointer(masksCnt)), uintptr(unsafe.Pointer(old_handlers)), uintptr(unsafe.Pointer(old_behaviors)), uintptr(unsafe.Pointer(old_flavors)))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_get_exception_ports.
@@ -14320,16 +14255,17 @@ func Thread_get_exception_ports(thread Thread_act_t, exception_mask Exception_ma
 	return result
 }
 
-var _thread_get_exception_ports_info func(port uint32, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers_info Exception_handler_info_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) Kern_return_t
+var _thread_get_exception_ports_infoSymbol uintptr
 var _thread_get_exception_ports_infoErr error
 
 // TryThread_get_exception_ports_info is like [Thread_get_exception_ports_info] but returns an error
 // instead of panicking if thread_get_exception_ports_info is unavailable at run time.
 func TryThread_get_exception_ports_info(port uint32, exception_mask Exception_mask_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers_info Exception_handler_info_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) (Kern_return_t, error) {
-	if _thread_get_exception_ports_info == nil {
+	if _thread_get_exception_ports_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_get_exception_ports_info", "11.3", _thread_get_exception_ports_infoErr)
 	}
-	return _thread_get_exception_ports_info(port, exception_mask, masks, masksCnt, old_handlers_info, old_behaviors, old_flavors), nil
+	_r1 := appleffi.Call7(_thread_get_exception_ports_infoSymbol, uintptr(port), uintptr(exception_mask), uintptr(unsafe.Pointer(masks)), uintptr(unsafe.Pointer(masksCnt)), uintptr(unsafe.Pointer(old_handlers_info)), uintptr(unsafe.Pointer(old_behaviors)), uintptr(unsafe.Pointer(old_flavors)))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_get_exception_ports_info.
@@ -14406,16 +14342,17 @@ func Thread_get_special_port(thr_act Thread_inspect_t, which_port int32, special
 	return result
 }
 
-var _thread_get_state func(target_act Thread_read_t, flavor Thread_state_flavor_t, old_state Thread_state_t, old_stateCnt *Mach_msg_type_number_t) Kern_return_t
+var _thread_get_stateSymbol uintptr
 var _thread_get_stateErr error
 
 // TryThread_get_state is like [Thread_get_state] but returns an error
 // instead of panicking if thread_get_state is unavailable at run time.
 func TryThread_get_state(target_act Thread_read_t, flavor Thread_state_flavor_t, old_state Thread_state_t, old_stateCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _thread_get_state == nil {
+	if _thread_get_stateSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_get_state", "10.0", _thread_get_stateErr)
 	}
-	return _thread_get_state(target_act, flavor, old_state, old_stateCnt), nil
+	_r1 := appleffi.Call4(_thread_get_stateSymbol, uintptr(target_act), uintptr(flavor), uintptr(unsafe.Pointer(old_state)), uintptr(unsafe.Pointer(old_stateCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_get_state.
@@ -14434,16 +14371,17 @@ func Thread_get_state(target_act Thread_read_t, flavor Thread_state_flavor_t, ol
 	return result
 }
 
-var _thread_info func(target_act Thread_inspect_t, flavor Thread_flavor_t, thread_info_out Thread_info_t, thread_info_outCnt *Mach_msg_type_number_t) Kern_return_t
+var _thread_infoSymbol uintptr
 var _thread_infoErr error
 
 // TryThread_info is like [Thread_info] but returns an error
 // instead of panicking if thread_info is unavailable at run time.
 func TryThread_info(target_act Thread_inspect_t, flavor Thread_flavor_t, thread_info_out Thread_info_t, thread_info_outCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _thread_info == nil {
+	if _thread_infoSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_info", "10.0", _thread_infoErr)
 	}
-	return _thread_info(target_act, flavor, thread_info_out, thread_info_outCnt), nil
+	_r1 := appleffi.Call4(_thread_infoSymbol, uintptr(target_act), uintptr(flavor), uintptr(unsafe.Pointer(thread_info_out)), uintptr(unsafe.Pointer(thread_info_outCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_info.
@@ -14462,16 +14400,17 @@ func Thread_info(target_act Thread_inspect_t, flavor Thread_flavor_t, thread_inf
 	return result
 }
 
-var _thread_policy func(thr_act Thread_act_t, policy Policy_t, base Policy_base_t, baseCnt Mach_msg_type_number_t, set_limit Boolean_t) Kern_return_t
+var _thread_policySymbol uintptr
 var _thread_policyErr error
 
 // TryThread_policy is like [Thread_policy] but returns an error
 // instead of panicking if thread_policy is unavailable at run time.
 func TryThread_policy(thr_act Thread_act_t, policy Policy_t, base Policy_base_t, baseCnt Mach_msg_type_number_t, set_limit Boolean_t) (Kern_return_t, error) {
-	if _thread_policy == nil {
+	if _thread_policySymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_policy", "10.0", _thread_policyErr)
 	}
-	return _thread_policy(thr_act, policy, base, baseCnt, set_limit), nil
+	_r1 := appleffi.Call5(_thread_policySymbol, uintptr(thr_act), uintptr(policy), uintptr(unsafe.Pointer(base)), uintptr(baseCnt), uintptr(set_limit))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_policy.
@@ -14490,16 +14429,17 @@ func Thread_policy(thr_act Thread_act_t, policy Policy_t, base Policy_base_t, ba
 	return result
 }
 
-var _thread_policy_get func(thread Thread_inspect_t, flavor Thread_policy_flavor_t, policy_info Thread_policy_t, policy_infoCnt *Mach_msg_type_number_t, get_default *Boolean_t) Kern_return_t
+var _thread_policy_getSymbol uintptr
 var _thread_policy_getErr error
 
 // TryThread_policy_get is like [Thread_policy_get] but returns an error
 // instead of panicking if thread_policy_get is unavailable at run time.
 func TryThread_policy_get(thread Thread_inspect_t, flavor Thread_policy_flavor_t, policy_info Thread_policy_t, policy_infoCnt *Mach_msg_type_number_t, get_default *Boolean_t) (Kern_return_t, error) {
-	if _thread_policy_get == nil {
+	if _thread_policy_getSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_policy_get", "10.0", _thread_policy_getErr)
 	}
-	return _thread_policy_get(thread, flavor, policy_info, policy_infoCnt, get_default), nil
+	_r1 := appleffi.Call5(_thread_policy_getSymbol, uintptr(thread), uintptr(flavor), uintptr(unsafe.Pointer(policy_info)), uintptr(unsafe.Pointer(policy_infoCnt)), uintptr(unsafe.Pointer(get_default)))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_policy_get.
@@ -14518,16 +14458,17 @@ func Thread_policy_get(thread Thread_inspect_t, flavor Thread_policy_flavor_t, p
 	return result
 }
 
-var _thread_policy_set func(thread Thread_act_t, flavor Thread_policy_flavor_t, policy_info Thread_policy_t, policy_infoCnt Mach_msg_type_number_t) Kern_return_t
+var _thread_policy_setSymbol uintptr
 var _thread_policy_setErr error
 
 // TryThread_policy_set is like [Thread_policy_set] but returns an error
 // instead of panicking if thread_policy_set is unavailable at run time.
 func TryThread_policy_set(thread Thread_act_t, flavor Thread_policy_flavor_t, policy_info Thread_policy_t, policy_infoCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _thread_policy_set == nil {
+	if _thread_policy_setSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_policy_set", "10.0", _thread_policy_setErr)
 	}
-	return _thread_policy_set(thread, flavor, policy_info, policy_infoCnt), nil
+	_r1 := appleffi.Call4(_thread_policy_setSymbol, uintptr(thread), uintptr(flavor), uintptr(unsafe.Pointer(policy_info)), uintptr(policy_infoCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_policy_set.
@@ -14662,16 +14603,17 @@ func Thread_set_mach_voucher(thr_act Thread_act_t, voucher Ipc_voucher_t) Kern_r
 	return result
 }
 
-var _thread_set_policy func(thr_act Thread_act_t, pset Processor_set_t, policy Policy_t, base Policy_base_t, baseCnt Mach_msg_type_number_t, limit Policy_limit_t, limitCnt Mach_msg_type_number_t) Kern_return_t
+var _thread_set_policySymbol uintptr
 var _thread_set_policyErr error
 
 // TryThread_set_policy is like [Thread_set_policy] but returns an error
 // instead of panicking if thread_set_policy is unavailable at run time.
 func TryThread_set_policy(thr_act Thread_act_t, pset Processor_set_t, policy Policy_t, base Policy_base_t, baseCnt Mach_msg_type_number_t, limit Policy_limit_t, limitCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _thread_set_policy == nil {
+	if _thread_set_policySymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_set_policy", "10.0", _thread_set_policyErr)
 	}
-	return _thread_set_policy(thr_act, pset, policy, base, baseCnt, limit, limitCnt), nil
+	_r1 := appleffi.Call7(_thread_set_policySymbol, uintptr(thr_act), uintptr(pset), uintptr(policy), uintptr(unsafe.Pointer(base)), uintptr(baseCnt), uintptr(unsafe.Pointer(limit)), uintptr(limitCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_set_policy.
@@ -14719,16 +14661,17 @@ func Thread_set_special_port(thr_act Thread_act_t, which_port int32, special_por
 	return result
 }
 
-var _thread_set_state func(target_act Thread_act_t, flavor Thread_state_flavor_t, new_state Thread_state_t, new_stateCnt Mach_msg_type_number_t) Kern_return_t
+var _thread_set_stateSymbol uintptr
 var _thread_set_stateErr error
 
 // TryThread_set_state is like [Thread_set_state] but returns an error
 // instead of panicking if thread_set_state is unavailable at run time.
 func TryThread_set_state(target_act Thread_act_t, flavor Thread_state_flavor_t, new_state Thread_state_t, new_stateCnt Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _thread_set_state == nil {
+	if _thread_set_stateSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_set_state", "10.0", _thread_set_stateErr)
 	}
-	return _thread_set_state(target_act, flavor, new_state, new_stateCnt), nil
+	_r1 := appleffi.Call4(_thread_set_stateSymbol, uintptr(target_act), uintptr(flavor), uintptr(unsafe.Pointer(new_state)), uintptr(new_stateCnt))
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_set_state.
@@ -14776,16 +14719,45 @@ func Thread_suspend(target_act Thread_read_t) Kern_return_t {
 	return result
 }
 
-var _thread_swap_exception_ports func(thread Thread_act_t, exception_mask Exception_mask_t, new_port uint32, behavior Exception_behavior_t, new_flavor Thread_state_flavor_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) Kern_return_t
+var _thread_swap_exception_portsSymbol uintptr
 var _thread_swap_exception_portsErr error
 
 // TryThread_swap_exception_ports is like [Thread_swap_exception_ports] but returns an error
 // instead of panicking if thread_swap_exception_ports is unavailable at run time.
 func TryThread_swap_exception_ports(thread Thread_act_t, exception_mask Exception_mask_t, new_port uint32, behavior Exception_behavior_t, new_flavor Thread_state_flavor_t, masks Exception_mask_array_t, masksCnt *Mach_msg_type_number_t, old_handlers Exception_handler_array_t, old_behaviors Exception_behavior_array_t, old_flavors Exception_flavor_array_t) (Kern_return_t, error) {
-	if _thread_swap_exception_ports == nil {
+	if _thread_swap_exception_portsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("thread_swap_exception_ports", "10.0", _thread_swap_exception_portsErr)
 	}
-	return _thread_swap_exception_ports(thread, exception_mask, new_port, behavior, new_flavor, masks, masksCnt, old_handlers, old_behaviors, old_flavors), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if masks != nil {
+		_pinner.Pin(masks)
+	}
+	if masksCnt != nil {
+		_pinner.Pin(masksCnt)
+	}
+	if old_handlers != nil {
+		_pinner.Pin(old_handlers)
+	}
+	if old_behaviors != nil {
+		_pinner.Pin(old_behaviors)
+	}
+	if old_flavors != nil {
+		_pinner.Pin(old_flavors)
+	}
+	_args[0] = uintptr(thread)
+	_args[1] = uintptr(exception_mask)
+	_args[2] = uintptr(new_port)
+	_args[3] = uintptr(behavior)
+	_args[4] = uintptr(new_flavor)
+	_args[5] = uintptr(unsafe.Pointer(masks))
+	_args[6] = uintptr(unsafe.Pointer(masksCnt))
+	_args[7] = uintptr(unsafe.Pointer(old_handlers))
+	_args[8] = uintptr(unsafe.Pointer(old_behaviors))
+	_args[9] = uintptr(unsafe.Pointer(old_flavors))
+	_r1, _, _ := appleffi.Call(_thread_swap_exception_portsSymbol, 10, &_args, 0)
+	return Kern_return_t(_r1), nil
 }
 
 // Thread_swap_exception_ports.
@@ -15767,16 +15739,17 @@ func Vm_read_overwrite(target_task Vm_map_read_t, address Vm_address_t, size Vm_
 	return result
 }
 
-var _vm_region_64 func(target_task Vm_map_read_t, address *Vm_address_t, size *Vm_size_t, flavor Vm_region_flavor_t, info Vm_region_info_t, infoCnt *Mach_msg_type_number_t, object_name *uint32) Kern_return_t
+var _vm_region_64Symbol uintptr
 var _vm_region_64Err error
 
 // TryVm_region_64 is like [Vm_region_64] but returns an error
 // instead of panicking if vm_region_64 is unavailable at run time.
 func TryVm_region_64(target_task Vm_map_read_t, address *Vm_address_t, size *Vm_size_t, flavor Vm_region_flavor_t, info Vm_region_info_t, infoCnt *Mach_msg_type_number_t, object_name *uint32) (Kern_return_t, error) {
-	if _vm_region_64 == nil {
+	if _vm_region_64Symbol == 0 {
 		return *new(Kern_return_t), symbolCallError("vm_region_64", "10.0", _vm_region_64Err)
 	}
-	return _vm_region_64(target_task, address, size, flavor, info, infoCnt, object_name), nil
+	_r1 := appleffi.Call7(_vm_region_64Symbol, uintptr(target_task), uintptr(unsafe.Pointer(address)), uintptr(unsafe.Pointer(size)), uintptr(flavor), uintptr(unsafe.Pointer(info)), uintptr(unsafe.Pointer(infoCnt)), uintptr(unsafe.Pointer(object_name)))
+	return Kern_return_t(_r1), nil
 }
 
 // Vm_region_64.
@@ -15795,16 +15768,17 @@ func Vm_region_64(target_task Vm_map_read_t, address *Vm_address_t, size *Vm_siz
 	return result
 }
 
-var _vm_region_recurse_64 func(target_task Vm_map_read_t, address *Vm_address_t, size *Vm_size_t, nesting_depth *Natural_t, info Vm_region_recurse_info_t, infoCnt *Mach_msg_type_number_t) Kern_return_t
+var _vm_region_recurse_64Symbol uintptr
 var _vm_region_recurse_64Err error
 
 // TryVm_region_recurse_64 is like [Vm_region_recurse_64] but returns an error
 // instead of panicking if vm_region_recurse_64 is unavailable at run time.
 func TryVm_region_recurse_64(target_task Vm_map_read_t, address *Vm_address_t, size *Vm_size_t, nesting_depth *Natural_t, info Vm_region_recurse_info_t, infoCnt *Mach_msg_type_number_t) (Kern_return_t, error) {
-	if _vm_region_recurse_64 == nil {
+	if _vm_region_recurse_64Symbol == 0 {
 		return *new(Kern_return_t), symbolCallError("vm_region_recurse_64", "10.0", _vm_region_recurse_64Err)
 	}
-	return _vm_region_recurse_64(target_task, address, size, nesting_depth, info, infoCnt), nil
+	_r1 := appleffi.Call6(_vm_region_recurse_64Symbol, uintptr(target_task), uintptr(unsafe.Pointer(address)), uintptr(unsafe.Pointer(size)), uintptr(unsafe.Pointer(nesting_depth)), uintptr(unsafe.Pointer(info)), uintptr(unsafe.Pointer(infoCnt)))
+	return Kern_return_t(_r1), nil
 }
 
 // Vm_region_recurse_64.
@@ -16204,8 +16178,8 @@ func init() {
 	registerSymbol(&_acoshfSymbol, &_acoshfErr, frameworkHandle, "acoshf", "10.10")
 	registerSymbol(&_acoshlSymbol, &_acoshlErr, frameworkHandle, "acoshl", "10.10")
 	registerSymbol(&_acoslSymbol, &_acoslErr, frameworkHandle, "acosl", "10.10")
-	registerFunc(&_act_get_state, &_act_get_stateErr, frameworkHandle, "act_get_state", "10.0")
-	registerFunc(&_act_set_state, &_act_set_stateErr, frameworkHandle, "act_set_state", "10.0")
+	registerSymbol(&_act_get_stateSymbol, &_act_get_stateErr, frameworkHandle, "act_get_state", "10.0")
+	registerSymbol(&_act_set_stateSymbol, &_act_set_stateErr, frameworkHandle, "act_set_state", "10.0")
 	registerSymbol(&_asinSymbol, &_asinErr, frameworkHandle, "asin", "10.10")
 	registerSymbol(&_asinfSymbol, &_asinfErr, frameworkHandle, "asinf", "10.10")
 	registerSymbol(&_asinhSymbol, &_asinhErr, frameworkHandle, "asinh", "10.10")
@@ -16233,9 +16207,9 @@ func init() {
 	registerSymbol(&_ceillSymbol, &_ceillErr, frameworkHandle, "ceill", "10.10")
 	registerFunc(&_clock_alarm, &_clock_alarmErr, frameworkHandle, "clock_alarm", "10.0")
 	registerFunc(&_clock_alarm_reply, &_clock_alarm_replyErr, frameworkHandle, "clock_alarm_reply", "10.0")
-	registerFunc(&_clock_get_attributes, &_clock_get_attributesErr, frameworkHandle, "clock_get_attributes", "10.0")
+	registerSymbol(&_clock_get_attributesSymbol, &_clock_get_attributesErr, frameworkHandle, "clock_get_attributes", "10.0")
 	registerSymbol(&_clock_get_timeSymbol, &_clock_get_timeErr, frameworkHandle, "clock_get_time", "10.0")
-	registerFunc(&_clock_set_attributes, &_clock_set_attributesErr, frameworkHandle, "clock_set_attributes", "10.0")
+	registerSymbol(&_clock_set_attributesSymbol, &_clock_set_attributesErr, frameworkHandle, "clock_set_attributes", "10.0")
 	registerFunc(&_clock_set_time, &_clock_set_timeErr, frameworkHandle, "clock_set_time", "10.0")
 	registerSymbol(&_copysignSymbol, &_copysignErr, frameworkHandle, "copysign", "10.10")
 	registerSymbol(&_copysignfSymbol, &_copysignfErr, frameworkHandle, "copysignf", "10.10")
@@ -16298,14 +16272,14 @@ func init() {
 	registerSymbol(&_host_get_boot_infoSymbol, &_host_get_boot_infoErr, frameworkHandle, "host_get_boot_info", "10.0")
 	registerSymbol(&_host_get_clock_controlSymbol, &_host_get_clock_controlErr, frameworkHandle, "host_get_clock_control", "10.0")
 	registerSymbol(&_host_get_clock_serviceSymbol, &_host_get_clock_serviceErr, frameworkHandle, "host_get_clock_service", "10.0")
-	registerFunc(&_host_get_exception_ports, &_host_get_exception_portsErr, frameworkHandle, "host_get_exception_ports", "10.0")
+	registerSymbol(&_host_get_exception_portsSymbol, &_host_get_exception_portsErr, frameworkHandle, "host_get_exception_ports", "10.0")
 	registerSymbol(&_host_get_io_mainSymbol, &_host_get_io_mainErr, frameworkHandle, "host_get_io_main", "13.0")
 	registerSymbol(&_host_get_special_portSymbol, &_host_get_special_portErr, frameworkHandle, "host_get_special_port", "10.0")
-	registerFunc(&_host_info, &_host_infoErr, frameworkHandle, "host_info", "10.0")
+	registerSymbol(&_host_infoSymbol, &_host_infoErr, frameworkHandle, "host_info", "10.0")
 	registerSymbol(&_host_kernel_versionSymbol, &_host_kernel_versionErr, frameworkHandle, "host_kernel_version", "10.0")
 	registerSymbol(&_host_lockgroup_infoSymbol, &_host_lockgroup_infoErr, frameworkHandle, "host_lockgroup_info", "10.4")
 	registerSymbol(&_host_page_sizeSymbol, &_host_page_sizeErr, frameworkHandle, "host_page_size", "10.0")
-	registerFunc(&_host_priv_statistics, &_host_priv_statisticsErr, frameworkHandle, "host_priv_statistics", "10.0")
+	registerSymbol(&_host_priv_statisticsSymbol, &_host_priv_statisticsErr, frameworkHandle, "host_priv_statistics", "10.0")
 	registerSymbol(&_host_processor_infoSymbol, &_host_processor_infoErr, frameworkHandle, "host_processor_info", "10.0")
 	registerSymbol(&_host_processor_set_privSymbol, &_host_processor_set_privErr, frameworkHandle, "host_processor_set_priv", "10.0")
 	registerSymbol(&_host_processor_setsSymbol, &_host_processor_setsErr, frameworkHandle, "host_processor_sets", "10.0")
@@ -16320,9 +16294,9 @@ func init() {
 	registerSymbol(&_host_set_exception_portsSymbol, &_host_set_exception_portsErr, frameworkHandle, "host_set_exception_ports", "10.0")
 	registerSymbol(&_host_set_multiuser_config_flagsSymbol, &_host_set_multiuser_config_flagsErr, frameworkHandle, "host_set_multiuser_config_flags", "10.11.4")
 	registerSymbol(&_host_set_special_portSymbol, &_host_set_special_portErr, frameworkHandle, "host_set_special_port", "10.0")
-	registerFunc(&_host_statistics, &_host_statisticsErr, frameworkHandle, "host_statistics", "10.0")
-	registerFunc(&_host_statistics64, &_host_statistics64Err, frameworkHandle, "host_statistics64", "10.6")
-	registerFunc(&_host_swap_exception_ports, &_host_swap_exception_portsErr, frameworkHandle, "host_swap_exception_ports", "10.0")
+	registerSymbol(&_host_statisticsSymbol, &_host_statisticsErr, frameworkHandle, "host_statistics", "10.0")
+	registerSymbol(&_host_statistics64Symbol, &_host_statistics64Err, frameworkHandle, "host_statistics64", "10.6")
+	registerSymbol(&_host_swap_exception_portsSymbol, &_host_swap_exception_portsErr, frameworkHandle, "host_swap_exception_ports", "10.0")
 	registerSymbol(&_host_virtual_physical_table_infoSymbol, &_host_virtual_physical_table_infoErr, frameworkHandle, "host_virtual_physical_table_info", "10.0")
 	registerSymbol(&_hypotSymbol, &_hypotErr, frameworkHandle, "hypot", "10.10")
 	registerSymbol(&_hypotfSymbol, &_hypotfErr, frameworkHandle, "hypotf", "10.10")
@@ -16361,7 +16335,6 @@ func init() {
 	registerSymbol(&_llroundlSymbol, &_llroundlErr, frameworkHandle, "llroundl", "10.10")
 	registerSymbol(&_lock_set_createSymbol, &_lock_set_createErr, frameworkHandle, "lock_set_create", "10.0")
 	registerSymbol(&_lock_set_destroySymbol, &_lock_set_destroyErr, frameworkHandle, "lock_set_destroy", "10.0")
-	registerFunc(&_log, &_logErr, frameworkHandle, "log", "10.0")
 	registerSymbol(&_log10Symbol, &_log10Err, frameworkHandle, "log10", "10.10")
 	registerSymbol(&_log10fSymbol, &_log10fErr, frameworkHandle, "log10f", "10.9")
 	registerSymbol(&_log10lSymbol, &_log10lErr, frameworkHandle, "log10l", "10.10")
@@ -16400,15 +16373,15 @@ func init() {
 	registerSymbol(&_mach_port_allocate_fullSymbol, &_mach_port_allocate_fullErr, frameworkHandle, "mach_port_allocate_full", "10.0")
 	registerSymbol(&_mach_port_allocate_nameSymbol, &_mach_port_allocate_nameErr, frameworkHandle, "mach_port_allocate_name", "10.0")
 	registerSymbol(&_mach_port_allocate_qosSymbol, &_mach_port_allocate_qosErr, frameworkHandle, "mach_port_allocate_qos", "10.0")
-	registerFunc(&_mach_port_assert_attributes, &_mach_port_assert_attributesErr, frameworkHandle, "mach_port_assert_attributes", "12.0")
-	registerFunc(&_mach_port_construct, &_mach_port_constructErr, frameworkHandle, "mach_port_construct", "10.9")
+	registerSymbol(&_mach_port_assert_attributesSymbol, &_mach_port_assert_attributesErr, frameworkHandle, "mach_port_assert_attributes", "12.0")
+	registerSymbol(&_mach_port_constructSymbol, &_mach_port_constructErr, frameworkHandle, "mach_port_construct", "10.9")
 	registerSymbol(&_mach_port_deallocateSymbol, &_mach_port_deallocateErr, frameworkHandle, "mach_port_deallocate", "10.0")
 	registerSymbol(&_mach_port_destroySymbol, &_mach_port_destroyErr, frameworkHandle, "mach_port_destroy", "10.0")
 	registerSymbol(&_mach_port_destructSymbol, &_mach_port_destructErr, frameworkHandle, "mach_port_destruct", "10.9")
 	registerSymbol(&_mach_port_dnrequest_infoSymbol, &_mach_port_dnrequest_infoErr, frameworkHandle, "mach_port_dnrequest_info", "10.0")
 	registerSymbol(&_mach_port_extract_memberSymbol, &_mach_port_extract_memberErr, frameworkHandle, "mach_port_extract_member", "10.0")
 	registerSymbol(&_mach_port_extract_rightSymbol, &_mach_port_extract_rightErr, frameworkHandle, "mach_port_extract_right", "10.0")
-	registerFunc(&_mach_port_get_attributes, &_mach_port_get_attributesErr, frameworkHandle, "mach_port_get_attributes", "10.0")
+	registerSymbol(&_mach_port_get_attributesSymbol, &_mach_port_get_attributesErr, frameworkHandle, "mach_port_get_attributes", "10.0")
 	registerSymbol(&_mach_port_get_contextSymbol, &_mach_port_get_contextErr, frameworkHandle, "mach_port_get_context", "10.6")
 	registerSymbol(&_mach_port_get_refsSymbol, &_mach_port_get_refsErr, frameworkHandle, "mach_port_get_refs", "10.0")
 	registerSymbol(&_mach_port_get_service_port_infoSymbol, &_mach_port_get_service_port_infoErr, frameworkHandle, "mach_port_get_service_port_info", "12.0")
@@ -16425,10 +16398,10 @@ func init() {
 	registerSymbol(&_mach_port_mod_refsSymbol, &_mach_port_mod_refsErr, frameworkHandle, "mach_port_mod_refs", "10.0")
 	registerSymbol(&_mach_port_move_memberSymbol, &_mach_port_move_memberErr, frameworkHandle, "mach_port_move_member", "10.0")
 	registerSymbol(&_mach_port_namesSymbol, &_mach_port_namesErr, frameworkHandle, "mach_port_names", "10.0")
-	registerFunc(&_mach_port_peek, &_mach_port_peekErr, frameworkHandle, "mach_port_peek", "10.9")
+	registerSymbol(&_mach_port_peekSymbol, &_mach_port_peekErr, frameworkHandle, "mach_port_peek", "10.9")
 	registerSymbol(&_mach_port_renameSymbol, &_mach_port_renameErr, frameworkHandle, "mach_port_rename", "10.0")
 	registerSymbol(&_mach_port_request_notificationSymbol, &_mach_port_request_notificationErr, frameworkHandle, "mach_port_request_notification", "10.0")
-	registerFunc(&_mach_port_set_attributes, &_mach_port_set_attributesErr, frameworkHandle, "mach_port_set_attributes", "10.0")
+	registerSymbol(&_mach_port_set_attributesSymbol, &_mach_port_set_attributesErr, frameworkHandle, "mach_port_set_attributes", "10.0")
 	registerSymbol(&_mach_port_set_contextSymbol, &_mach_port_set_contextErr, frameworkHandle, "mach_port_set_context", "10.6")
 	registerSymbol(&_mach_port_set_mscountSymbol, &_mach_port_set_mscountErr, frameworkHandle, "mach_port_set_mscount", "10.0")
 	registerSymbol(&_mach_port_set_seqnoSymbol, &_mach_port_set_seqnoErr, frameworkHandle, "mach_port_set_seqno", "10.0")
@@ -16450,26 +16423,26 @@ func init() {
 	registerSymbol(&_mach_vm_machine_attributeSymbol, &_mach_vm_machine_attributeErr, frameworkHandle, "mach_vm_machine_attribute", "10.4")
 	registerSymbol(&_mach_vm_mapSymbol, &_mach_vm_mapErr, frameworkHandle, "mach_vm_map", "10.4")
 	registerSymbol(&_mach_vm_msyncSymbol, &_mach_vm_msyncErr, frameworkHandle, "mach_vm_msync", "10.4")
-	registerFunc(&_mach_vm_page_info, &_mach_vm_page_infoErr, frameworkHandle, "mach_vm_page_info", "10.6")
+	registerSymbol(&_mach_vm_page_infoSymbol, &_mach_vm_page_infoErr, frameworkHandle, "mach_vm_page_info", "10.6")
 	registerSymbol(&_mach_vm_page_querySymbol, &_mach_vm_page_queryErr, frameworkHandle, "mach_vm_page_query", "10.4")
 	registerSymbol(&_mach_vm_page_range_querySymbol, &_mach_vm_page_range_queryErr, frameworkHandle, "mach_vm_page_range_query", "10.13")
 	registerSymbol(&_mach_vm_protectSymbol, &_mach_vm_protectErr, frameworkHandle, "mach_vm_protect", "10.4")
 	registerSymbol(&_mach_vm_purgable_controlSymbol, &_mach_vm_purgable_controlErr, frameworkHandle, "mach_vm_purgable_control", "10.5")
-	registerFunc(&_mach_vm_range_create, &_mach_vm_range_createErr, frameworkHandle, "mach_vm_range_create", "14.0")
+	registerSymbol(&_mach_vm_range_createSymbol, &_mach_vm_range_createErr, frameworkHandle, "mach_vm_range_create", "14.0")
 	registerSymbol(&_mach_vm_readSymbol, &_mach_vm_readErr, frameworkHandle, "mach_vm_read", "10.4")
 	registerFunc(&_mach_vm_read_list, &_mach_vm_read_listErr, frameworkHandle, "mach_vm_read_list", "10.4")
 	registerSymbol(&_mach_vm_read_overwriteSymbol, &_mach_vm_read_overwriteErr, frameworkHandle, "mach_vm_read_overwrite", "10.4")
-	registerFunc(&_mach_vm_region, &_mach_vm_regionErr, frameworkHandle, "mach_vm_region", "10.4")
-	registerFunc(&_mach_vm_region_recurse, &_mach_vm_region_recurseErr, frameworkHandle, "mach_vm_region_recurse", "10.4")
+	registerSymbol(&_mach_vm_regionSymbol, &_mach_vm_regionErr, frameworkHandle, "mach_vm_region", "10.4")
+	registerSymbol(&_mach_vm_region_recurseSymbol, &_mach_vm_region_recurseErr, frameworkHandle, "mach_vm_region_recurse", "10.4")
 	registerSymbol(&_mach_vm_remapSymbol, &_mach_vm_remapErr, frameworkHandle, "mach_vm_remap", "10.4")
 	registerSymbol(&_mach_vm_remap_newSymbol, &_mach_vm_remap_newErr, frameworkHandle, "mach_vm_remap_new", "11.3")
 	registerSymbol(&_mach_vm_wireSymbol, &_mach_vm_wireErr, frameworkHandle, "mach_vm_wire", "10.4")
 	registerSymbol(&_mach_vm_writeSymbol, &_mach_vm_writeErr, frameworkHandle, "mach_vm_write", "10.4")
-	registerFunc(&_mach_voucher_attr_command, &_mach_voucher_attr_commandErr, frameworkHandle, "mach_voucher_attr_command", "10.10")
+	registerSymbol(&_mach_voucher_attr_commandSymbol, &_mach_voucher_attr_commandErr, frameworkHandle, "mach_voucher_attr_command", "10.10")
 	registerFunc(&_mach_voucher_debug_info, &_mach_voucher_debug_infoErr, frameworkHandle, "mach_voucher_debug_info", "10.10")
 	registerFunc(&_mach_voucher_extract_all_attr_recipes, &_mach_voucher_extract_all_attr_recipesErr, frameworkHandle, "mach_voucher_extract_all_attr_recipes", "10.10")
-	registerFunc(&_mach_voucher_extract_attr_content, &_mach_voucher_extract_attr_contentErr, frameworkHandle, "mach_voucher_extract_attr_content", "10.10")
-	registerFunc(&_mach_voucher_extract_attr_recipe, &_mach_voucher_extract_attr_recipeErr, frameworkHandle, "mach_voucher_extract_attr_recipe", "10.10")
+	registerSymbol(&_mach_voucher_extract_attr_contentSymbol, &_mach_voucher_extract_attr_contentErr, frameworkHandle, "mach_voucher_extract_attr_content", "10.10")
+	registerSymbol(&_mach_voucher_extract_attr_recipeSymbol, &_mach_voucher_extract_attr_recipeErr, frameworkHandle, "mach_voucher_extract_attr_recipe", "10.10")
 	registerSymbol(&_mach_zone_force_gcSymbol, &_mach_zone_force_gcErr, frameworkHandle, "mach_zone_force_gc", "10.8")
 	registerFunc(&_mach_zone_get_btlog_records, &_mach_zone_get_btlog_recordsErr, frameworkHandle, "mach_zone_get_btlog_records", "10.14")
 	registerSymbol(&_mach_zone_get_zlog_zonesSymbol, &_mach_zone_get_zlog_zonesErr, frameworkHandle, "mach_zone_get_zlog_zones", "10.14")
@@ -16508,27 +16481,25 @@ func init() {
 	registerFunc(&_os_log_create, &_os_log_createErr, frameworkHandle, "os_log_create", "10.12")
 	registerSymbol(&_os_releaseSymbol, &_os_releaseErr, frameworkHandle, "os_release", "10.12")
 	registerSymbol(&_os_retainSymbol, &_os_retainErr, frameworkHandle, "os_retain", "10.12")
-	registerFunc(&_panic, &_panicErr, frameworkHandle, "panic", "10.0")
 	registerSymbol(&_powSymbol, &_powErr, frameworkHandle, "pow", "10.10")
 	registerSymbol(&_powfSymbol, &_powfErr, frameworkHandle, "powf", "10.10")
 	registerSymbol(&_powlSymbol, &_powlErr, frameworkHandle, "powl", "10.10")
-	registerFunc(&_printf, &_printfErr, frameworkHandle, "printf", "10.0")
 	registerSymbol(&_proc_nameSymbol, &_proc_nameErr, frameworkHandle, "proc_name", "10.4")
 	registerSymbol(&_processor_assignSymbol, &_processor_assignErr, frameworkHandle, "processor_assign", "10.0")
-	registerFunc(&_processor_control, &_processor_controlErr, frameworkHandle, "processor_control", "10.0")
+	registerSymbol(&_processor_controlSymbol, &_processor_controlErr, frameworkHandle, "processor_control", "10.0")
 	registerSymbol(&_processor_exitSymbol, &_processor_exitErr, frameworkHandle, "processor_exit", "10.0")
 	registerSymbol(&_processor_get_assignmentSymbol, &_processor_get_assignmentErr, frameworkHandle, "processor_get_assignment", "10.0")
-	registerFunc(&_processor_info, &_processor_infoErr, frameworkHandle, "processor_info", "10.0")
+	registerSymbol(&_processor_infoSymbol, &_processor_infoErr, frameworkHandle, "processor_info", "10.0")
 	registerSymbol(&_processor_set_createSymbol, &_processor_set_createErr, frameworkHandle, "processor_set_create", "10.0")
 	registerSymbol(&_processor_set_defaultSymbol, &_processor_set_defaultErr, frameworkHandle, "processor_set_default", "10.0")
 	registerSymbol(&_processor_set_destroySymbol, &_processor_set_destroyErr, frameworkHandle, "processor_set_destroy", "10.0")
-	registerFunc(&_processor_set_info, &_processor_set_infoErr, frameworkHandle, "processor_set_info", "10.0")
+	registerSymbol(&_processor_set_infoSymbol, &_processor_set_infoErr, frameworkHandle, "processor_set_info", "10.0")
 	registerSymbol(&_processor_set_max_prioritySymbol, &_processor_set_max_priorityErr, frameworkHandle, "processor_set_max_priority", "10.0")
-	registerFunc(&_processor_set_policy_control, &_processor_set_policy_controlErr, frameworkHandle, "processor_set_policy_control", "10.0")
+	registerSymbol(&_processor_set_policy_controlSymbol, &_processor_set_policy_controlErr, frameworkHandle, "processor_set_policy_control", "10.0")
 	registerSymbol(&_processor_set_policy_disableSymbol, &_processor_set_policy_disableErr, frameworkHandle, "processor_set_policy_disable", "10.0")
 	registerSymbol(&_processor_set_policy_enableSymbol, &_processor_set_policy_enableErr, frameworkHandle, "processor_set_policy_enable", "10.0")
 	registerSymbol(&_processor_set_stack_usageSymbol, &_processor_set_stack_usageErr, frameworkHandle, "processor_set_stack_usage", "10.0")
-	registerFunc(&_processor_set_statistics, &_processor_set_statisticsErr, frameworkHandle, "processor_set_statistics", "10.0")
+	registerSymbol(&_processor_set_statisticsSymbol, &_processor_set_statisticsErr, frameworkHandle, "processor_set_statistics", "10.0")
 	registerSymbol(&_processor_set_tasksSymbol, &_processor_set_tasksErr, frameworkHandle, "processor_set_tasks", "10.0")
 	registerSymbol(&_processor_set_tasks_with_flavorSymbol, &_processor_set_tasks_with_flavorErr, frameworkHandle, "processor_set_tasks_with_flavor", "11.0")
 	registerSymbol(&_processor_set_threadsSymbol, &_processor_set_threadsErr, frameworkHandle, "processor_set_threads", "10.0")
@@ -16567,12 +16538,9 @@ func init() {
 	registerSymbol(&_sinhfSymbol, &_sinhfErr, frameworkHandle, "sinhf", "10.10")
 	registerSymbol(&_sinhlSymbol, &_sinhlErr, frameworkHandle, "sinhl", "10.10")
 	registerSymbol(&_sinlSymbol, &_sinlErr, frameworkHandle, "sinl", "10.10")
-	registerFunc(&_snprintf, &_snprintfErr, frameworkHandle, "snprintf", "10.0")
-	registerFunc(&_sprintf, &_sprintfErr, frameworkHandle, "sprintf", "10.12")
 	registerSymbol(&_sqrtSymbol, &_sqrtErr, frameworkHandle, "sqrt", "10.10")
 	registerSymbol(&_sqrtfSymbol, &_sqrtfErr, frameworkHandle, "sqrtf", "10.9")
 	registerSymbol(&_sqrtlSymbol, &_sqrtlErr, frameworkHandle, "sqrtl", "10.10")
-	registerFunc(&_sscanf, &_sscanfErr, frameworkHandle, "sscanf", "10.0")
 	registerFunc(&_strcasecmp, &_strcasecmpErr, frameworkHandle, "strcasecmp", "10.4")
 	registerFunc(&_strcat, &_strcatErr, frameworkHandle, "strcat", "10.0")
 	registerFunc(&_strchr, &_strchrErr, frameworkHandle, "strchr", "10.0")
@@ -16601,7 +16569,7 @@ func init() {
 	registerSymbol(&_tanlSymbol, &_tanlErr, frameworkHandle, "tanl", "10.10")
 	registerSymbol(&_task_assignSymbol, &_task_assignErr, frameworkHandle, "task_assign", "10.0")
 	registerSymbol(&_task_assign_defaultSymbol, &_task_assign_defaultErr, frameworkHandle, "task_assign_default", "10.0")
-	registerFunc(&_task_create, &_task_createErr, frameworkHandle, "task_create", "10.0")
+	registerSymbol(&_task_createSymbol, &_task_createErr, frameworkHandle, "task_create", "10.0")
 	registerSymbol(&_task_create_identity_tokenSymbol, &_task_create_identity_tokenErr, frameworkHandle, "task_create_identity_token", "11.3")
 	registerSymbol(&_task_dyld_process_info_notify_deregisterSymbol, &_task_dyld_process_info_notify_deregisterErr, frameworkHandle, "task_dyld_process_info_notify_deregister", "11.3")
 	registerSymbol(&_task_dyld_process_info_notify_registerSymbol, &_task_dyld_process_info_notify_registerErr, frameworkHandle, "task_dyld_process_info_notify_register", "11.3")
@@ -16610,53 +16578,53 @@ func init() {
 	registerSymbol(&_task_get_dyld_image_infosSymbol, &_task_get_dyld_image_infosErr, frameworkHandle, "task_get_dyld_image_infos", "10.12")
 	registerSymbol(&_task_get_emulation_vectorSymbol, &_task_get_emulation_vectorErr, frameworkHandle, "task_get_emulation_vector", "10.0")
 	registerSymbol(&_task_get_exc_guard_behaviorSymbol, &_task_get_exc_guard_behaviorErr, frameworkHandle, "task_get_exc_guard_behavior", "10.15")
-	registerFunc(&_task_get_exception_ports, &_task_get_exception_portsErr, frameworkHandle, "task_get_exception_ports", "10.0")
-	registerFunc(&_task_get_exception_ports_info, &_task_get_exception_ports_infoErr, frameworkHandle, "task_get_exception_ports_info", "11.3")
+	registerSymbol(&_task_get_exception_portsSymbol, &_task_get_exception_portsErr, frameworkHandle, "task_get_exception_ports", "10.0")
+	registerSymbol(&_task_get_exception_ports_infoSymbol, &_task_get_exception_ports_infoErr, frameworkHandle, "task_get_exception_ports_info", "11.3")
 	registerSymbol(&_task_get_mach_voucherSymbol, &_task_get_mach_voucherErr, frameworkHandle, "task_get_mach_voucher", "10.10")
 	registerSymbol(&_task_get_special_portSymbol, &_task_get_special_portErr, frameworkHandle, "task_get_special_port", "10.0")
-	registerFunc(&_task_get_state, &_task_get_stateErr, frameworkHandle, "task_get_state", "10.6")
+	registerSymbol(&_task_get_stateSymbol, &_task_get_stateErr, frameworkHandle, "task_get_state", "10.6")
 	registerSymbol(&_task_identity_token_get_task_portSymbol, &_task_identity_token_get_task_portErr, frameworkHandle, "task_identity_token_get_task_port", "11.3")
-	registerFunc(&_task_info, &_task_infoErr, frameworkHandle, "task_info", "10.0")
-	registerFunc(&_task_inspect, &_task_inspectErr, frameworkHandle, "task_inspect", "10.13")
+	registerSymbol(&_task_infoSymbol, &_task_infoErr, frameworkHandle, "task_info", "10.0")
+	registerSymbol(&_task_inspectSymbol, &_task_inspectErr, frameworkHandle, "task_inspect", "10.13")
 	registerSymbol(&_task_map_corpse_infoSymbol, &_task_map_corpse_infoErr, frameworkHandle, "task_map_corpse_info", "10.12")
 	registerSymbol(&_task_map_corpse_info_64Symbol, &_task_map_corpse_info_64Err, frameworkHandle, "task_map_corpse_info_64", "10.12")
 	registerSymbol(&_task_map_kcdata_object_64Symbol, &_task_map_kcdata_object_64Err, frameworkHandle, "task_map_kcdata_object_64", "13.0")
-	registerFunc(&_task_policy, &_task_policyErr, frameworkHandle, "task_policy", "10.0")
-	registerFunc(&_task_policy_get, &_task_policy_getErr, frameworkHandle, "task_policy_get", "10.0")
-	registerFunc(&_task_policy_set, &_task_policy_setErr, frameworkHandle, "task_policy_set", "10.0")
+	registerSymbol(&_task_policySymbol, &_task_policyErr, frameworkHandle, "task_policy", "10.0")
+	registerSymbol(&_task_policy_getSymbol, &_task_policy_getErr, frameworkHandle, "task_policy_get", "10.0")
+	registerSymbol(&_task_policy_setSymbol, &_task_policy_setErr, frameworkHandle, "task_policy_set", "10.0")
 	registerSymbol(&_task_purgable_infoSymbol, &_task_purgable_infoErr, frameworkHandle, "task_purgable_info", "10.9")
 	registerSymbol(&_task_register_dyld_get_process_stateSymbol, &_task_register_dyld_get_process_stateErr, frameworkHandle, "task_register_dyld_get_process_state", "10.12")
-	registerFunc(&_task_register_dyld_image_infos, &_task_register_dyld_image_infosErr, frameworkHandle, "task_register_dyld_image_infos", "10.12")
+	registerSymbol(&_task_register_dyld_image_infosSymbol, &_task_register_dyld_image_infosErr, frameworkHandle, "task_register_dyld_image_infos", "10.12")
 	registerSymbol(&_task_register_dyld_set_dyld_stateSymbol, &_task_register_dyld_set_dyld_stateErr, frameworkHandle, "task_register_dyld_set_dyld_state", "10.12")
 	registerFunc(&_task_register_dyld_shared_cache_image_info, &_task_register_dyld_shared_cache_image_infoErr, frameworkHandle, "task_register_dyld_shared_cache_image_info", "10.12")
 	registerSymbol(&_task_register_hardened_exception_handlerSymbol, &_task_register_hardened_exception_handlerErr, frameworkHandle, "task_register_hardened_exception_handler", "15.0")
-	registerFunc(&_task_restartable_ranges_register, &_task_restartable_ranges_registerErr, frameworkHandle, "task_restartable_ranges_register", "10.15")
+	registerSymbol(&_task_restartable_ranges_registerSymbol, &_task_restartable_ranges_registerErr, frameworkHandle, "task_restartable_ranges_register", "10.15")
 	registerSymbol(&_task_restartable_ranges_synchronizeSymbol, &_task_restartable_ranges_synchronizeErr, frameworkHandle, "task_restartable_ranges_synchronize", "10.15")
 	registerSymbol(&_task_resumeSymbol, &_task_resumeErr, frameworkHandle, "task_resume", "10.0")
 	registerSymbol(&_task_resume2Symbol, &_task_resume2Err, frameworkHandle, "task_resume2", "10.9")
 	registerSymbol(&_task_sampleSymbol, &_task_sampleErr, frameworkHandle, "task_sample", "10.0")
 	registerSymbol(&_task_set_corpse_forking_behaviorSymbol, &_task_set_corpse_forking_behaviorErr, frameworkHandle, "task_set_corpse_forking_behavior", "12.0")
 	registerSymbol(&_task_set_emulationSymbol, &_task_set_emulationErr, frameworkHandle, "task_set_emulation", "10.0")
-	registerFunc(&_task_set_emulation_vector, &_task_set_emulation_vectorErr, frameworkHandle, "task_set_emulation_vector", "10.0")
+	registerSymbol(&_task_set_emulation_vectorSymbol, &_task_set_emulation_vectorErr, frameworkHandle, "task_set_emulation_vector", "10.0")
 	registerSymbol(&_task_set_exc_guard_behaviorSymbol, &_task_set_exc_guard_behaviorErr, frameworkHandle, "task_set_exc_guard_behavior", "10.15")
 	registerSymbol(&_task_set_exception_portsSymbol, &_task_set_exception_portsErr, frameworkHandle, "task_set_exception_ports", "10.0")
-	registerFunc(&_task_set_info, &_task_set_infoErr, frameworkHandle, "task_set_info", "10.0")
+	registerSymbol(&_task_set_infoSymbol, &_task_set_infoErr, frameworkHandle, "task_set_info", "10.0")
 	registerSymbol(&_task_set_mach_voucherSymbol, &_task_set_mach_voucherErr, frameworkHandle, "task_set_mach_voucher", "10.10")
 	registerSymbol(&_task_set_phys_footprint_limitSymbol, &_task_set_phys_footprint_limitErr, frameworkHandle, "task_set_phys_footprint_limit", "10.9")
-	registerFunc(&_task_set_policy, &_task_set_policyErr, frameworkHandle, "task_set_policy", "10.0")
+	registerSymbol(&_task_set_policySymbol, &_task_set_policyErr, frameworkHandle, "task_set_policy", "10.0")
 	registerSymbol(&_task_set_port_spaceSymbol, &_task_set_port_spaceErr, frameworkHandle, "task_set_port_space", "10.0")
 	registerSymbol(&_task_set_ras_pcSymbol, &_task_set_ras_pcErr, frameworkHandle, "task_set_ras_pc", "10.0")
 	registerSymbol(&_task_set_special_portSymbol, &_task_set_special_portErr, frameworkHandle, "task_set_special_port", "10.0")
-	registerFunc(&_task_set_state, &_task_set_stateErr, frameworkHandle, "task_set_state", "10.6")
+	registerSymbol(&_task_set_stateSymbol, &_task_set_stateErr, frameworkHandle, "task_set_state", "10.6")
 	registerSymbol(&_task_suspendSymbol, &_task_suspendErr, frameworkHandle, "task_suspend", "10.0")
 	registerSymbol(&_task_suspend2Symbol, &_task_suspend2Err, frameworkHandle, "task_suspend2", "10.9")
-	registerFunc(&_task_swap_exception_ports, &_task_swap_exception_portsErr, frameworkHandle, "task_swap_exception_ports", "10.0")
+	registerSymbol(&_task_swap_exception_portsSymbol, &_task_swap_exception_portsErr, frameworkHandle, "task_swap_exception_ports", "10.0")
 	registerSymbol(&_task_swap_mach_voucherSymbol, &_task_swap_mach_voucherErr, frameworkHandle, "task_swap_mach_voucher", "10.10")
 	registerSymbol(&_task_terminateSymbol, &_task_terminateErr, frameworkHandle, "task_terminate", "10.0")
 	registerSymbol(&_task_test_async_upcall_propagationSymbol, &_task_test_async_upcall_propagationErr, frameworkHandle, "task_test_async_upcall_propagation", "12.3")
 	registerSymbol(&_task_test_sync_upcallSymbol, &_task_test_sync_upcallErr, frameworkHandle, "task_test_sync_upcall", "12.0")
 	registerSymbol(&_task_threadsSymbol, &_task_threadsErr, frameworkHandle, "task_threads", "10.0")
-	registerFunc(&_task_unregister_dyld_image_infos, &_task_unregister_dyld_image_infosErr, frameworkHandle, "task_unregister_dyld_image_infos", "10.12")
+	registerSymbol(&_task_unregister_dyld_image_infosSymbol, &_task_unregister_dyld_image_infosErr, frameworkHandle, "task_unregister_dyld_image_infos", "10.12")
 	registerSymbol(&_task_zone_infoSymbol, &_task_zone_infoErr, frameworkHandle, "task_zone_info", "10.7")
 	registerSymbol(&_tgammaSymbol, &_tgammaErr, frameworkHandle, "tgamma", "10.10")
 	registerSymbol(&_tgammafSymbol, &_tgammafErr, frameworkHandle, "tgammaf", "10.10")
@@ -16666,29 +16634,29 @@ func init() {
 	registerSymbol(&_thread_adopt_exception_handlerSymbol, &_thread_adopt_exception_handlerErr, frameworkHandle, "thread_adopt_exception_handler", "15.0")
 	registerSymbol(&_thread_assignSymbol, &_thread_assignErr, frameworkHandle, "thread_assign", "10.0")
 	registerSymbol(&_thread_assign_defaultSymbol, &_thread_assign_defaultErr, frameworkHandle, "thread_assign_default", "10.0")
-	registerFunc(&_thread_convert_thread_state, &_thread_convert_thread_stateErr, frameworkHandle, "thread_convert_thread_state", "11.0")
+	registerSymbol(&_thread_convert_thread_stateSymbol, &_thread_convert_thread_stateErr, frameworkHandle, "thread_convert_thread_state", "11.0")
 	registerSymbol(&_thread_createSymbol, &_thread_createErr, frameworkHandle, "thread_create", "10.0")
-	registerFunc(&_thread_create_running, &_thread_create_runningErr, frameworkHandle, "thread_create_running", "10.0")
+	registerSymbol(&_thread_create_runningSymbol, &_thread_create_runningErr, frameworkHandle, "thread_create_running", "10.0")
 	registerSymbol(&_thread_depress_abortSymbol, &_thread_depress_abortErr, frameworkHandle, "thread_depress_abort", "10.0")
 	registerSymbol(&_thread_get_assignmentSymbol, &_thread_get_assignmentErr, frameworkHandle, "thread_get_assignment", "10.0")
-	registerFunc(&_thread_get_exception_ports, &_thread_get_exception_portsErr, frameworkHandle, "thread_get_exception_ports", "10.0")
-	registerFunc(&_thread_get_exception_ports_info, &_thread_get_exception_ports_infoErr, frameworkHandle, "thread_get_exception_ports_info", "11.3")
+	registerSymbol(&_thread_get_exception_portsSymbol, &_thread_get_exception_portsErr, frameworkHandle, "thread_get_exception_ports", "10.0")
+	registerSymbol(&_thread_get_exception_ports_infoSymbol, &_thread_get_exception_ports_infoErr, frameworkHandle, "thread_get_exception_ports_info", "11.3")
 	registerSymbol(&_thread_get_mach_voucherSymbol, &_thread_get_mach_voucherErr, frameworkHandle, "thread_get_mach_voucher", "10.10")
 	registerSymbol(&_thread_get_special_portSymbol, &_thread_get_special_portErr, frameworkHandle, "thread_get_special_port", "10.0")
-	registerFunc(&_thread_get_state, &_thread_get_stateErr, frameworkHandle, "thread_get_state", "10.0")
-	registerFunc(&_thread_info, &_thread_infoErr, frameworkHandle, "thread_info", "10.0")
-	registerFunc(&_thread_policy, &_thread_policyErr, frameworkHandle, "thread_policy", "10.0")
-	registerFunc(&_thread_policy_get, &_thread_policy_getErr, frameworkHandle, "thread_policy_get", "10.0")
-	registerFunc(&_thread_policy_set, &_thread_policy_setErr, frameworkHandle, "thread_policy_set", "10.0")
+	registerSymbol(&_thread_get_stateSymbol, &_thread_get_stateErr, frameworkHandle, "thread_get_state", "10.0")
+	registerSymbol(&_thread_infoSymbol, &_thread_infoErr, frameworkHandle, "thread_info", "10.0")
+	registerSymbol(&_thread_policySymbol, &_thread_policyErr, frameworkHandle, "thread_policy", "10.0")
+	registerSymbol(&_thread_policy_getSymbol, &_thread_policy_getErr, frameworkHandle, "thread_policy_get", "10.0")
+	registerSymbol(&_thread_policy_setSymbol, &_thread_policy_setErr, frameworkHandle, "thread_policy_set", "10.0")
 	registerSymbol(&_thread_resumeSymbol, &_thread_resumeErr, frameworkHandle, "thread_resume", "10.0")
 	registerSymbol(&_thread_sampleSymbol, &_thread_sampleErr, frameworkHandle, "thread_sample", "10.0")
 	registerSymbol(&_thread_set_exception_portsSymbol, &_thread_set_exception_portsErr, frameworkHandle, "thread_set_exception_ports", "10.0")
 	registerSymbol(&_thread_set_mach_voucherSymbol, &_thread_set_mach_voucherErr, frameworkHandle, "thread_set_mach_voucher", "10.10")
-	registerFunc(&_thread_set_policy, &_thread_set_policyErr, frameworkHandle, "thread_set_policy", "10.0")
+	registerSymbol(&_thread_set_policySymbol, &_thread_set_policyErr, frameworkHandle, "thread_set_policy", "10.0")
 	registerSymbol(&_thread_set_special_portSymbol, &_thread_set_special_portErr, frameworkHandle, "thread_set_special_port", "10.0")
-	registerFunc(&_thread_set_state, &_thread_set_stateErr, frameworkHandle, "thread_set_state", "10.0")
+	registerSymbol(&_thread_set_stateSymbol, &_thread_set_stateErr, frameworkHandle, "thread_set_state", "10.0")
 	registerSymbol(&_thread_suspendSymbol, &_thread_suspendErr, frameworkHandle, "thread_suspend", "10.0")
-	registerFunc(&_thread_swap_exception_ports, &_thread_swap_exception_portsErr, frameworkHandle, "thread_swap_exception_ports", "10.0")
+	registerSymbol(&_thread_swap_exception_portsSymbol, &_thread_swap_exception_portsErr, frameworkHandle, "thread_swap_exception_ports", "10.0")
 	registerSymbol(&_thread_swap_mach_voucherSymbol, &_thread_swap_mach_voucherErr, frameworkHandle, "thread_swap_mach_voucher", "10.10")
 	registerSymbol(&_thread_terminateSymbol, &_thread_terminateErr, frameworkHandle, "thread_terminate", "10.0")
 	registerSymbol(&_thread_wireSymbol, &_thread_wireErr, frameworkHandle, "thread_wire", "10.0")
@@ -16722,8 +16690,8 @@ func init() {
 	registerSymbol(&_vm_readSymbol, &_vm_readErr, frameworkHandle, "vm_read", "10.0")
 	registerFunc(&_vm_read_list, &_vm_read_listErr, frameworkHandle, "vm_read_list", "10.0")
 	registerSymbol(&_vm_read_overwriteSymbol, &_vm_read_overwriteErr, frameworkHandle, "vm_read_overwrite", "10.0")
-	registerFunc(&_vm_region_64, &_vm_region_64Err, frameworkHandle, "vm_region_64", "10.0")
-	registerFunc(&_vm_region_recurse_64, &_vm_region_recurse_64Err, frameworkHandle, "vm_region_recurse_64", "10.0")
+	registerSymbol(&_vm_region_64Symbol, &_vm_region_64Err, frameworkHandle, "vm_region_64", "10.0")
+	registerSymbol(&_vm_region_recurse_64Symbol, &_vm_region_recurse_64Err, frameworkHandle, "vm_region_recurse_64", "10.0")
 	registerSymbol(&_vm_remapSymbol, &_vm_remapErr, frameworkHandle, "vm_remap", "10.0")
 	registerSymbol(&_vm_remap_newSymbol, &_vm_remap_newErr, frameworkHandle, "vm_remap_new", "11.3")
 	registerSymbol(&_vm_wireSymbol, &_vm_wireErr, frameworkHandle, "vm_wire", "10.0")

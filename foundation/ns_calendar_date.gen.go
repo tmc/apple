@@ -86,12 +86,8 @@ func NewNSCalendarDate() NSCalendarDate {
 	return rv
 }
 
-// Deprecated: Use [NewNSCalendarDate] instead.
-//
-//go:fix inline
-func NewCalendarDate() NSCalendarDate {
-	return NewNSCalendarDate()
-}
+// Deprecated: use NewNSCalendarDate instead.
+var NewCalendarDate = NewNSCalendarDate
 
 // Returns a date object initialized from data in the given unarchiver.
 //
@@ -102,12 +98,8 @@ func NewNSCalendarDateWithCoder(coder INSCoder) NSCalendarDate {
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithCoder] instead.
-//
-//go:fix inline
-func NewCalendarDateWithCoder(coder INSCoder) NSCalendarDate {
-	return NewNSCalendarDateWithCoder(coder)
-}
+// Deprecated: use NewNSCalendarDateWithCoder instead.
+var NewCalendarDateWithCoder = NewNSCalendarDateWithCoder
 
 // See: https://developer.apple.com/documentation/Foundation/NSDate/init(SRAbsoluteTime:)-886t8
 func NewNSCalendarDateWithSRAbsoluteTime(time corefoundation.CFTimeInterval) NSCalendarDate {
@@ -116,12 +108,8 @@ func NewNSCalendarDateWithSRAbsoluteTime(time corefoundation.CFTimeInterval) NSC
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithSRAbsoluteTime] instead.
-//
-//go:fix inline
-func NewCalendarDateWithSRAbsoluteTime(time corefoundation.CFTimeInterval) NSCalendarDate {
-	return NewNSCalendarDateWithSRAbsoluteTime(time)
-}
+// Deprecated: use NewNSCalendarDateWithSRAbsoluteTime instead.
+var NewCalendarDateWithSRAbsoluteTime = NewNSCalendarDateWithSRAbsoluteTime
 
 // See: https://developer.apple.com/documentation/Foundation/NSCalendarDate/initWithString:
 func NewNSCalendarDateWithString(description string) NSCalendarDate {
@@ -130,12 +118,8 @@ func NewNSCalendarDateWithString(description string) NSCalendarDate {
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithString] instead.
-//
-//go:fix inline
-func NewCalendarDateWithString(description string) NSCalendarDate {
-	return NewNSCalendarDateWithString(description)
-}
+// Deprecated: use NewNSCalendarDateWithString instead.
+var NewCalendarDateWithString = NewNSCalendarDateWithString
 
 // See: https://developer.apple.com/documentation/Foundation/NSCalendarDate/initWithString:calendarFormat:
 func NewNSCalendarDateWithStringCalendarFormat(description string, format string) NSCalendarDate {
@@ -144,12 +128,8 @@ func NewNSCalendarDateWithStringCalendarFormat(description string, format string
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithStringCalendarFormat] instead.
-//
-//go:fix inline
-func NewCalendarDateWithStringCalendarFormat(description string, format string) NSCalendarDate {
-	return NewNSCalendarDateWithStringCalendarFormat(description, format)
-}
+// Deprecated: use NewNSCalendarDateWithStringCalendarFormat instead.
+var NewCalendarDateWithStringCalendarFormat = NewNSCalendarDateWithStringCalendarFormat
 
 // See: https://developer.apple.com/documentation/Foundation/NSCalendarDate/initWithString:calendarFormat:locale:
 func NewNSCalendarDateWithStringCalendarFormatLocale(description string, format string, locale objectivec.IObject) NSCalendarDate {
@@ -158,12 +138,8 @@ func NewNSCalendarDateWithStringCalendarFormatLocale(description string, format 
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithStringCalendarFormatLocale] instead.
-//
-//go:fix inline
-func NewCalendarDateWithStringCalendarFormatLocale(description string, format string, locale objectivec.IObject) NSCalendarDate {
-	return NewNSCalendarDateWithStringCalendarFormatLocale(description, format, locale)
-}
+// Deprecated: use NewNSCalendarDateWithStringCalendarFormatLocale instead.
+var NewCalendarDateWithStringCalendarFormatLocale = NewNSCalendarDateWithStringCalendarFormatLocale
 
 // Returns a date object initialized relative to 00:00:00 UTC on 1 January
 // 1970 by a given number of seconds.
@@ -188,12 +164,8 @@ func NewNSCalendarDateWithTimeIntervalSince1970(secs float64) NSCalendarDate {
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithTimeIntervalSince1970] instead.
-//
-//go:fix inline
-func NewCalendarDateWithTimeIntervalSince1970(secs float64) NSCalendarDate {
-	return NewNSCalendarDateWithTimeIntervalSince1970(secs)
-}
+// Deprecated: use NewNSCalendarDateWithTimeIntervalSince1970 instead.
+var NewCalendarDateWithTimeIntervalSince1970 = NewNSCalendarDateWithTimeIntervalSince1970
 
 // See: https://developer.apple.com/documentation/Foundation/NSDate/init(timeInterval:since:)
 func NewNSCalendarDateWithTimeIntervalSinceDate(secsToBeAdded float64, date INSDate) NSCalendarDate {
@@ -202,12 +174,8 @@ func NewNSCalendarDateWithTimeIntervalSinceDate(secsToBeAdded float64, date INSD
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithTimeIntervalSinceDate] instead.
-//
-//go:fix inline
-func NewCalendarDateWithTimeIntervalSinceDate(secsToBeAdded float64, date INSDate) NSCalendarDate {
-	return NewNSCalendarDateWithTimeIntervalSinceDate(secsToBeAdded, date)
-}
+// Deprecated: use NewNSCalendarDateWithTimeIntervalSinceDate instead.
+var NewCalendarDateWithTimeIntervalSinceDate = NewNSCalendarDateWithTimeIntervalSinceDate
 
 // Returns a date object initialized relative to the current date and time by
 // a given number of seconds.
@@ -228,12 +196,8 @@ func NewNSCalendarDateWithTimeIntervalSinceNow(secs float64) NSCalendarDate {
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithTimeIntervalSinceNow] instead.
-//
-//go:fix inline
-func NewCalendarDateWithTimeIntervalSinceNow(secs float64) NSCalendarDate {
-	return NewNSCalendarDateWithTimeIntervalSinceNow(secs)
-}
+// Deprecated: use NewNSCalendarDateWithTimeIntervalSinceNow instead.
+var NewCalendarDateWithTimeIntervalSinceNow = NewNSCalendarDateWithTimeIntervalSinceNow
 
 // Returns a date object initialized relative to 00:00:00 UTC on 1 January
 // 2001 by a given number of seconds.
@@ -260,12 +224,8 @@ func NewNSCalendarDateWithTimeIntervalSinceReferenceDate(ti float64) NSCalendarD
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithTimeIntervalSinceReferenceDate] instead.
-//
-//go:fix inline
-func NewCalendarDateWithTimeIntervalSinceReferenceDate(ti float64) NSCalendarDate {
-	return NewNSCalendarDateWithTimeIntervalSinceReferenceDate(ti)
-}
+// Deprecated: use NewNSCalendarDateWithTimeIntervalSinceReferenceDate instead.
+var NewCalendarDateWithTimeIntervalSinceReferenceDate = NewNSCalendarDateWithTimeIntervalSinceReferenceDate
 
 // See: https://developer.apple.com/documentation/Foundation/NSCalendarDate/initWithYear:month:day:hour:minute:second:timeZone:
 func NewNSCalendarDateWithYearMonthDayHourMinuteSecondTimeZone(year int, month uint, day uint, hour uint, minute uint, second uint, aTimeZone INSTimeZone) NSCalendarDate {
@@ -274,9 +234,5 @@ func NewNSCalendarDateWithYearMonthDayHourMinuteSecondTimeZone(year int, month u
 	return NSCalendarDateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarDateWithYearMonthDayHourMinuteSecondTimeZone] instead.
-//
-//go:fix inline
-func NewCalendarDateWithYearMonthDayHourMinuteSecondTimeZone(year int, month uint, day uint, hour uint, minute uint, second uint, aTimeZone INSTimeZone) NSCalendarDate {
-	return NewNSCalendarDateWithYearMonthDayHourMinuteSecondTimeZone(year, month, day, hour, minute, second, aTimeZone)
-}
+// Deprecated: use NewNSCalendarDateWithYearMonthDayHourMinuteSecondTimeZone instead.
+var NewCalendarDateWithYearMonthDayHourMinuteSecondTimeZone = NewNSCalendarDateWithYearMonthDayHourMinuteSecondTimeZone

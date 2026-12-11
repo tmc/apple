@@ -164,12 +164,8 @@ func NewAVCaptureSlider() AVCaptureSlider {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureSlider] instead.
-//
-//go:fix inline
-func NewCaptureSlider() AVCaptureSlider {
-	return NewAVCaptureSlider()
-}
+// Deprecated: use NewAVCaptureSlider instead.
+var NewCaptureSlider = NewAVCaptureSlider
 
 // Creates a continuous slider control that selects a value from a bounded
 // range.
@@ -194,12 +190,8 @@ func NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTit
 	return AVCaptureSliderFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue] instead.
-//
-//go:fix inline
-func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle string, symbolName string, minValue float32, maxValue float32) AVCaptureSlider {
-	return NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle, symbolName, minValue, maxValue)
-}
+// Deprecated: use NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue instead.
+var NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue = NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue
 
 // Creates a discrete slider control that selects a stepped value from a
 // bounded range.
@@ -229,12 +221,8 @@ func NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localize
 	return AVCaptureSliderFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep] instead.
-//
-//go:fix inline
-func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedTitle string, symbolName string, minValue float32, maxValue float32, step float32) AVCaptureSlider {
-	return NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedTitle, symbolName, minValue, maxValue, step)
-}
+// Deprecated: use NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep instead.
+var NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep = NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep
 
 // Creates a discrete slider control that selects a value from a list.
 //
@@ -256,12 +244,8 @@ func NewAVCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle string,
 	return AVCaptureSliderFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameValues] instead.
-//
-//go:fix inline
-func NewCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle string, symbolName string, values []foundation.NSNumber) AVCaptureSlider {
-	return NewAVCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle, symbolName, values)
-}
+// Deprecated: use NewAVCaptureSliderWithLocalizedTitleSymbolNameValues instead.
+var NewCaptureSliderWithLocalizedTitleSymbolNameValues = NewAVCaptureSliderWithLocalizedTitleSymbolNameValues
 
 // Creates a continuous slider control that selects a value from a bounded
 // range.
@@ -348,7 +332,8 @@ func (c AVCaptureSlider) InitWithLocalizedTitleSymbolNameValues(localizedTitle s
 //
 // [isSameExclusiveExecutionContext(other:)]: https://developer.apple.com/documentation/Swift/SerialExecutor/isSameExclusiveExecutionContext(other:)-3ptya
 func (c AVCaptureSlider) SetActionQueueAction(actionQueue dispatch.Queue, action Float32Handler) {
-	_block1, _ := NewFloat32Block(action)
+	_block1, _cleanup1 := NewFloat32Block(action)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("setActionQueue:action:"), uintptr(actionQueue.Handle()), _block1)
 }
 

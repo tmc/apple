@@ -4707,58 +4707,6 @@ func CFBundleUnloadExecutable(bundle CFBundleRef) {
 	}
 }
 
-var _cFCalendarAddComponents func(calendar CFCalendarRef, at *CFAbsoluteTime, options CFOptionFlags, componentDesc string) bool
-var _cFCalendarAddComponentsErr error
-
-// TryCFCalendarAddComponents is like [CFCalendarAddComponents] but returns an error
-// instead of panicking if CFCalendarAddComponents is unavailable at run time.
-func TryCFCalendarAddComponents(calendar CFCalendarRef, at *CFAbsoluteTime, options CFOptionFlags, componentDesc string) (bool, error) {
-	if _cFCalendarAddComponents == nil {
-		return false, symbolCallError("CFCalendarAddComponents", "", _cFCalendarAddComponentsErr)
-	}
-	return _cFCalendarAddComponents(calendar, at, options, componentDesc), nil
-}
-
-// CFCalendarAddComponents computes the absolute time when specified components are added to a given absolute time.
-//
-// It panics if CFCalendarAddComponents is unavailable at run time;
-// use [TryCFCalendarAddComponents] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/CoreFoundation/CFCalendarAddComponents
-func CFCalendarAddComponents(calendar CFCalendarRef, at *CFAbsoluteTime, options CFOptionFlags, componentDesc string) bool {
-	result, callErr := TryCFCalendarAddComponents(calendar, at, options, componentDesc)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cFCalendarComposeAbsoluteTime func(calendar CFCalendarRef, at *CFAbsoluteTime, componentDesc string) bool
-var _cFCalendarComposeAbsoluteTimeErr error
-
-// TryCFCalendarComposeAbsoluteTime is like [CFCalendarComposeAbsoluteTime] but returns an error
-// instead of panicking if CFCalendarComposeAbsoluteTime is unavailable at run time.
-func TryCFCalendarComposeAbsoluteTime(calendar CFCalendarRef, at *CFAbsoluteTime, componentDesc string) (bool, error) {
-	if _cFCalendarComposeAbsoluteTime == nil {
-		return false, symbolCallError("CFCalendarComposeAbsoluteTime", "", _cFCalendarComposeAbsoluteTimeErr)
-	}
-	return _cFCalendarComposeAbsoluteTime(calendar, at, componentDesc), nil
-}
-
-// CFCalendarComposeAbsoluteTime computes the absolute time from components in a description string.
-//
-// It panics if CFCalendarComposeAbsoluteTime is unavailable at run time;
-// use [TryCFCalendarComposeAbsoluteTime] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/CoreFoundation/CFCalendarComposeAbsoluteTime
-func CFCalendarComposeAbsoluteTime(calendar CFCalendarRef, at *CFAbsoluteTime, componentDesc string) bool {
-	result, callErr := TryCFCalendarComposeAbsoluteTime(calendar, at, componentDesc)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _cFCalendarCopyCurrent func() CFCalendarRef
 var _cFCalendarCopyCurrentErr error
 
@@ -4857,58 +4805,6 @@ func TryCFCalendarCreateWithIdentifier(allocator CFAllocatorRef, identifier CFCa
 // See: https://developer.apple.com/documentation/CoreFoundation/CFCalendarCreateWithIdentifier(_:_:)
 func CFCalendarCreateWithIdentifier(allocator CFAllocatorRef, identifier CFCalendarIdentifier) CFCalendarRef {
 	result, callErr := TryCFCalendarCreateWithIdentifier(allocator, identifier)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cFCalendarDecomposeAbsoluteTime func(calendar CFCalendarRef, at CFAbsoluteTime, componentDesc string) bool
-var _cFCalendarDecomposeAbsoluteTimeErr error
-
-// TryCFCalendarDecomposeAbsoluteTime is like [CFCalendarDecomposeAbsoluteTime] but returns an error
-// instead of panicking if CFCalendarDecomposeAbsoluteTime is unavailable at run time.
-func TryCFCalendarDecomposeAbsoluteTime(calendar CFCalendarRef, at CFAbsoluteTime, componentDesc string) (bool, error) {
-	if _cFCalendarDecomposeAbsoluteTime == nil {
-		return false, symbolCallError("CFCalendarDecomposeAbsoluteTime", "", _cFCalendarDecomposeAbsoluteTimeErr)
-	}
-	return _cFCalendarDecomposeAbsoluteTime(calendar, at, componentDesc), nil
-}
-
-// CFCalendarDecomposeAbsoluteTime computes the components which are indicated by the componentDesc description string for the given absolute time.
-//
-// It panics if CFCalendarDecomposeAbsoluteTime is unavailable at run time;
-// use [TryCFCalendarDecomposeAbsoluteTime] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/CoreFoundation/CFCalendarDecomposeAbsoluteTime
-func CFCalendarDecomposeAbsoluteTime(calendar CFCalendarRef, at CFAbsoluteTime, componentDesc string) bool {
-	result, callErr := TryCFCalendarDecomposeAbsoluteTime(calendar, at, componentDesc)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cFCalendarGetComponentDifference func(calendar CFCalendarRef, startingAT CFAbsoluteTime, resultAT CFAbsoluteTime, options CFOptionFlags, componentDesc string) bool
-var _cFCalendarGetComponentDifferenceErr error
-
-// TryCFCalendarGetComponentDifference is like [CFCalendarGetComponentDifference] but returns an error
-// instead of panicking if CFCalendarGetComponentDifference is unavailable at run time.
-func TryCFCalendarGetComponentDifference(calendar CFCalendarRef, startingAT CFAbsoluteTime, resultAT CFAbsoluteTime, options CFOptionFlags, componentDesc string) (bool, error) {
-	if _cFCalendarGetComponentDifference == nil {
-		return false, symbolCallError("CFCalendarGetComponentDifference", "", _cFCalendarGetComponentDifferenceErr)
-	}
-	return _cFCalendarGetComponentDifference(calendar, startingAT, resultAT, options, componentDesc), nil
-}
-
-// CFCalendarGetComponentDifference computes the difference between the two absolute times, in terms of specified calendrical components.
-//
-// It panics if CFCalendarGetComponentDifference is unavailable at run time;
-// use [TryCFCalendarGetComponentDifference] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/CoreFoundation/CFCalendarGetComponentDifference
-func CFCalendarGetComponentDifference(calendar CFCalendarRef, startingAT CFAbsoluteTime, resultAT CFAbsoluteTime, options CFOptionFlags, componentDesc string) bool {
-	result, callErr := TryCFCalendarGetComponentDifference(calendar, startingAT, resultAT, options, componentDesc)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -14947,31 +14843,6 @@ func CFStringAppendCharacters(theString CFMutableStringRef, chars *uint16, numCh
 	}
 }
 
-var _cFStringAppendFormat func(theString CFMutableStringRef, formatOptions CFDictionaryRef, format CFStringRef)
-var _cFStringAppendFormatErr error
-
-// TryCFStringAppendFormat is like [CFStringAppendFormat] but returns an error
-// instead of panicking if CFStringAppendFormat is unavailable at run time.
-func TryCFStringAppendFormat(theString CFMutableStringRef, formatOptions CFDictionaryRef, format CFStringRef) error {
-	if _cFStringAppendFormat == nil {
-		return symbolCallError("CFStringAppendFormat", "", _cFStringAppendFormatErr)
-	}
-	_cFStringAppendFormat(theString, formatOptions, format)
-	return nil
-}
-
-// CFStringAppendFormat appends a formatted string to the character contents of a CFMutableString object.
-//
-// It panics if CFStringAppendFormat is unavailable at run time;
-// use [TryCFStringAppendFormat] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/CoreFoundation/CFStringAppendFormat
-func CFStringAppendFormat(theString CFMutableStringRef, formatOptions CFDictionaryRef, format CFStringRef) {
-	if callErr := TryCFStringAppendFormat(theString, formatOptions, format); callErr != nil {
-		panic(callErr)
-	}
-}
-
 var _cFStringAppendFormatAndArguments func(theString CFMutableStringRef, formatOptions CFDictionaryRef, format CFStringRef, arguments kernel.Va_list)
 var _cFStringAppendFormatAndArgumentsErr error
 
@@ -15529,35 +15400,6 @@ func CFStringCreateMutableWithExternalCharactersNoCopy(alloc CFAllocatorRef, cha
 	return result
 }
 
-var _cFStringCreateStringWithValidatedFormatSymbol uintptr
-var _cFStringCreateStringWithValidatedFormatErr error
-
-// TryCFStringCreateStringWithValidatedFormat is like [CFStringCreateStringWithValidatedFormat] but returns an error
-// instead of panicking if CFStringCreateStringWithValidatedFormat is unavailable at run time.
-func TryCFStringCreateStringWithValidatedFormat(alloc CFAllocatorRef, formatOptions CFDictionaryRef, validFormatSpecifiers CFStringRef, format CFStringRef, errorPtr *CFErrorRef) (CFStringRef, error) {
-	if _cFStringCreateStringWithValidatedFormatSymbol == 0 {
-		return *new(CFStringRef), symbolCallError("CFStringCreateStringWithValidatedFormat", "13.0", _cFStringCreateStringWithValidatedFormatErr)
-	}
-	_r1 := appleffi.Call5(_cFStringCreateStringWithValidatedFormatSymbol, uintptr(alloc), uintptr(formatOptions), uintptr(validFormatSpecifiers), uintptr(format), uintptr(unsafe.Pointer(errorPtr)))
-	return CFStringRef(_r1), nil
-}
-
-// CFStringCreateStringWithValidatedFormat.
-//
-// It panics if CFStringCreateStringWithValidatedFormat is unavailable at run time;
-// use [TryCFStringCreateStringWithValidatedFormat] to get an error instead.
-//
-// Introduced in macOS 13.0.
-//
-// See: https://developer.apple.com/documentation/CoreFoundation/CFStringCreateStringWithValidatedFormat
-func CFStringCreateStringWithValidatedFormat(alloc CFAllocatorRef, formatOptions CFDictionaryRef, validFormatSpecifiers CFStringRef, format CFStringRef, errorPtr *CFErrorRef) CFStringRef {
-	result, callErr := TryCFStringCreateStringWithValidatedFormat(alloc, formatOptions, validFormatSpecifiers, format, errorPtr)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _cFStringCreateStringWithValidatedFormatAndArguments func(alloc CFAllocatorRef, formatOptions CFDictionaryRef, validFormatSpecifiers CFStringRef, format CFStringRef, arguments kernel.Va_list, errorPtr *CFErrorRef) CFStringRef
 var _cFStringCreateStringWithValidatedFormatAndArgumentsErr error
 
@@ -15765,33 +15607,6 @@ func TryCFStringCreateWithFileSystemRepresentation(alloc CFAllocatorRef, buffer 
 // See: https://developer.apple.com/documentation/CoreFoundation/CFStringCreateWithFileSystemRepresentation(_:_:)
 func CFStringCreateWithFileSystemRepresentation(alloc CFAllocatorRef, buffer *byte) CFStringRef {
 	result, callErr := TryCFStringCreateWithFileSystemRepresentation(alloc, buffer)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cFStringCreateWithFormatSymbol uintptr
-var _cFStringCreateWithFormatErr error
-
-// TryCFStringCreateWithFormat is like [CFStringCreateWithFormat] but returns an error
-// instead of panicking if CFStringCreateWithFormat is unavailable at run time.
-func TryCFStringCreateWithFormat(alloc CFAllocatorRef, formatOptions CFDictionaryRef, format CFStringRef) (CFStringRef, error) {
-	if _cFStringCreateWithFormatSymbol == 0 {
-		return *new(CFStringRef), symbolCallError("CFStringCreateWithFormat", "", _cFStringCreateWithFormatErr)
-	}
-	_r1 := appleffi.Call3(_cFStringCreateWithFormatSymbol, uintptr(alloc), uintptr(formatOptions), uintptr(format))
-	return CFStringRef(_r1), nil
-}
-
-// CFStringCreateWithFormat creates an immutable string from a formatted string and a variable number of arguments.
-//
-// It panics if CFStringCreateWithFormat is unavailable at run time;
-// use [TryCFStringCreateWithFormat] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/CoreFoundation/CFStringCreateWithFormat
-func CFStringCreateWithFormat(alloc CFAllocatorRef, formatOptions CFDictionaryRef, format CFStringRef) CFStringRef {
-	result, callErr := TryCFStringCreateWithFormat(alloc, formatOptions, format)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -22243,14 +22058,10 @@ func init() {
 	registerFunc(&_cFBundleOpenBundleResourceMap, &_cFBundleOpenBundleResourceMapErr, frameworkHandle, "CFBundleOpenBundleResourceMap", "10.0")
 	registerFunc(&_cFBundlePreflightExecutable, &_cFBundlePreflightExecutableErr, frameworkHandle, "CFBundlePreflightExecutable", "10.5")
 	registerFunc(&_cFBundleUnloadExecutable, &_cFBundleUnloadExecutableErr, frameworkHandle, "CFBundleUnloadExecutable", "")
-	registerFunc(&_cFCalendarAddComponents, &_cFCalendarAddComponentsErr, frameworkHandle, "CFCalendarAddComponents", "")
-	registerFunc(&_cFCalendarComposeAbsoluteTime, &_cFCalendarComposeAbsoluteTimeErr, frameworkHandle, "CFCalendarComposeAbsoluteTime", "")
 	registerFunc(&_cFCalendarCopyCurrent, &_cFCalendarCopyCurrentErr, frameworkHandle, "CFCalendarCopyCurrent", "")
 	registerFunc(&_cFCalendarCopyLocale, &_cFCalendarCopyLocaleErr, frameworkHandle, "CFCalendarCopyLocale", "")
 	registerFunc(&_cFCalendarCopyTimeZone, &_cFCalendarCopyTimeZoneErr, frameworkHandle, "CFCalendarCopyTimeZone", "")
 	registerFunc(&_cFCalendarCreateWithIdentifier, &_cFCalendarCreateWithIdentifierErr, frameworkHandle, "CFCalendarCreateWithIdentifier", "")
-	registerFunc(&_cFCalendarDecomposeAbsoluteTime, &_cFCalendarDecomposeAbsoluteTimeErr, frameworkHandle, "CFCalendarDecomposeAbsoluteTime", "")
-	registerFunc(&_cFCalendarGetComponentDifference, &_cFCalendarGetComponentDifferenceErr, frameworkHandle, "CFCalendarGetComponentDifference", "")
 	registerFunc(&_cFCalendarGetFirstWeekday, &_cFCalendarGetFirstWeekdayErr, frameworkHandle, "CFCalendarGetFirstWeekday", "")
 	registerFunc(&_cFCalendarGetIdentifier, &_cFCalendarGetIdentifierErr, frameworkHandle, "CFCalendarGetIdentifier", "")
 	registerFunc(&_cFCalendarGetMaximumRangeOfUnit, &_cFCalendarGetMaximumRangeOfUnitErr, frameworkHandle, "CFCalendarGetMaximumRangeOfUnit", "")
@@ -22628,7 +22439,6 @@ func init() {
 	registerFunc(&_cFStringAppend, &_cFStringAppendErr, frameworkHandle, "CFStringAppend", "")
 	registerFunc(&_cFStringAppendCString, &_cFStringAppendCStringErr, frameworkHandle, "CFStringAppendCString", "")
 	registerFunc(&_cFStringAppendCharacters, &_cFStringAppendCharactersErr, frameworkHandle, "CFStringAppendCharacters", "")
-	registerFunc(&_cFStringAppendFormat, &_cFStringAppendFormatErr, frameworkHandle, "CFStringAppendFormat", "")
 	registerFunc(&_cFStringAppendFormatAndArguments, &_cFStringAppendFormatAndArgumentsErr, frameworkHandle, "CFStringAppendFormatAndArguments", "")
 	registerFunc(&_cFStringAppendPascalString, &_cFStringAppendPascalStringErr, frameworkHandle, "CFStringAppendPascalString", "")
 	registerFunc(&_cFStringCapitalize, &_cFStringCapitalizeErr, frameworkHandle, "CFStringCapitalize", "")
@@ -22650,7 +22460,6 @@ func init() {
 	registerFunc(&_cFStringCreateMutable, &_cFStringCreateMutableErr, frameworkHandle, "CFStringCreateMutable", "")
 	registerFunc(&_cFStringCreateMutableCopy, &_cFStringCreateMutableCopyErr, frameworkHandle, "CFStringCreateMutableCopy", "")
 	registerFunc(&_cFStringCreateMutableWithExternalCharactersNoCopy, &_cFStringCreateMutableWithExternalCharactersNoCopyErr, frameworkHandle, "CFStringCreateMutableWithExternalCharactersNoCopy", "")
-	registerSymbol(&_cFStringCreateStringWithValidatedFormatSymbol, &_cFStringCreateStringWithValidatedFormatErr, frameworkHandle, "CFStringCreateStringWithValidatedFormat", "13.0")
 	registerFunc(&_cFStringCreateStringWithValidatedFormatAndArguments, &_cFStringCreateStringWithValidatedFormatAndArgumentsErr, frameworkHandle, "CFStringCreateStringWithValidatedFormatAndArguments", "13.0")
 	registerFunc(&_cFStringCreateWithBytes, &_cFStringCreateWithBytesErr, frameworkHandle, "CFStringCreateWithBytes", "")
 	registerFunc(&_cFStringCreateWithBytesNoCopy, &_cFStringCreateWithBytesNoCopyErr, frameworkHandle, "CFStringCreateWithBytesNoCopy", "")
@@ -22659,7 +22468,6 @@ func init() {
 	registerSymbol(&_cFStringCreateWithCharactersSymbol, &_cFStringCreateWithCharactersErr, frameworkHandle, "CFStringCreateWithCharacters", "")
 	registerSymbol(&_cFStringCreateWithCharactersNoCopySymbol, &_cFStringCreateWithCharactersNoCopyErr, frameworkHandle, "CFStringCreateWithCharactersNoCopy", "")
 	registerSymbol(&_cFStringCreateWithFileSystemRepresentationSymbol, &_cFStringCreateWithFileSystemRepresentationErr, frameworkHandle, "CFStringCreateWithFileSystemRepresentation", "")
-	registerSymbol(&_cFStringCreateWithFormatSymbol, &_cFStringCreateWithFormatErr, frameworkHandle, "CFStringCreateWithFormat", "")
 	registerFunc(&_cFStringCreateWithFormatAndArguments, &_cFStringCreateWithFormatAndArgumentsErr, frameworkHandle, "CFStringCreateWithFormatAndArguments", "")
 	registerSymbol(&_cFStringCreateWithPascalStringSymbol, &_cFStringCreateWithPascalStringErr, frameworkHandle, "CFStringCreateWithPascalString", "")
 	registerSymbol(&_cFStringCreateWithPascalStringNoCopySymbol, &_cFStringCreateWithPascalStringNoCopyErr, frameworkHandle, "CFStringCreateWithPascalStringNoCopy", "")

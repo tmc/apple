@@ -563,12 +563,8 @@ func NewNSFileManagerWithAuthorization(authorization objectivec.IObject) FileMan
 	return FileManagerFromID(rv)
 }
 
-// Deprecated: Use [NewNSFileManagerWithAuthorization] instead.
-//
-//go:fix inline
-func NewFileManagerWithAuthorization(authorization objectivec.IObject) FileManager {
-	return NewNSFileManagerWithAuthorization(authorization)
-}
+// Deprecated: use NewNSFileManagerWithAuthorization instead.
+var NewFileManagerWithAuthorization = NewNSFileManagerWithAuthorization
 
 // Returns the home directory for the specified user.
 //

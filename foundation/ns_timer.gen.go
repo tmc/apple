@@ -325,12 +325,8 @@ func NewNSTimerWithFireDateIntervalTargetSelectorUserInfoRepeats(date INSDate, t
 	return TimerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTimerWithFireDateIntervalTargetSelectorUserInfoRepeats] instead.
-//
-//go:fix inline
-func NewTimerWithFireDateIntervalTargetSelectorUserInfoRepeats(date INSDate, ti float64, t objectivec.IObject, s objc.SEL, ui objectivec.IObject, rep bool) Timer {
-	return NewNSTimerWithFireDateIntervalTargetSelectorUserInfoRepeats(date, ti, t, s, ui, rep)
-}
+// Deprecated: use NewNSTimerWithFireDateIntervalTargetSelectorUserInfoRepeats instead.
+var NewTimerWithFireDateIntervalTargetSelectorUserInfoRepeats = NewNSTimerWithFireDateIntervalTargetSelectorUserInfoRepeats
 
 // Initializes a timer object with the specified invocation object.
 //
@@ -361,12 +357,8 @@ func NewNSTimerWithTimeIntervalInvocationRepeats(ti float64, invocation INSInvoc
 	return TimerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTimerWithTimeIntervalInvocationRepeats] instead.
-//
-//go:fix inline
-func NewTimerWithTimeIntervalInvocationRepeats(ti float64, invocation INSInvocation, yesOrNo bool) Timer {
-	return NewNSTimerWithTimeIntervalInvocationRepeats(ti, invocation, yesOrNo)
-}
+// Deprecated: use NewNSTimerWithTimeIntervalInvocationRepeats instead.
+var NewTimerWithTimeIntervalInvocationRepeats = NewNSTimerWithTimeIntervalInvocationRepeats
 
 // Initializes a timer object with the specified object and selector.
 //
@@ -409,12 +401,8 @@ func NewNSTimerWithTimeIntervalTargetSelectorUserInfoRepeats(ti float64, aTarget
 	return TimerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTimerWithTimeIntervalTargetSelectorUserInfoRepeats] instead.
-//
-//go:fix inline
-func NewTimerWithTimeIntervalTargetSelectorUserInfoRepeats(ti float64, aTarget objectivec.IObject, aSelector objc.SEL, userInfo objectivec.IObject, yesOrNo bool) Timer {
-	return NewNSTimerWithTimeIntervalTargetSelectorUserInfoRepeats(ti, aTarget, aSelector, userInfo, yesOrNo)
-}
+// Deprecated: use NewNSTimerWithTimeIntervalTargetSelectorUserInfoRepeats instead.
+var NewTimerWithTimeIntervalTargetSelectorUserInfoRepeats = NewNSTimerWithTimeIntervalTargetSelectorUserInfoRepeats
 
 // Initializes a timer for the specified date and time interval with the
 // specified block.

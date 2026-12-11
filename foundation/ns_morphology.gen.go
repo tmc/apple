@@ -177,12 +177,8 @@ func NewNSMorphology() NSMorphology {
 	return rv
 }
 
-// Deprecated: Use [NewNSMorphology] instead.
-//
-//go:fix inline
-func NewMorphology() NSMorphology {
-	return NewNSMorphology()
-}
+// Deprecated: use NewNSMorphology instead.
+var NewMorphology = NewNSMorphology
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func (m NSMorphology) InitWithCoder(coder INSCoder) NSMorphology {

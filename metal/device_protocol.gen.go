@@ -423,6 +423,11 @@ type MTLDevice interface {
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeSharedTexture(handle:)
 	NewSharedTextureWithHandle(sharedHandle IMTLSharedTextureHandle) MTLTexture
 
+	// Creates a tensor with the specified descriptor and per-plane buffer backing storage.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeTensor(descriptor:attachments:)
+	NewTensorWithDescriptorAttachmentsError(descriptor IMTLTensorDescriptor, attachments IMTLTensorBufferAttachments) (MTLTensor, error)
+
 	// Creates a new texture instance.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeTexture(descriptor:)
@@ -1483,7 +1488,8 @@ func (o MTLDeviceObject) NewCommandQueueWithMaxCommandBufferCount(maxCommandBuff
 //
 // [MTLPipelineOption]: https://developer.apple.com/documentation/Metal/MTLPipelineOption
 func (o MTLDeviceObject) NewComputePipelineStateWithDescriptorOptionsCompletionHandler(descriptor IMTLComputePipelineDescriptor, options MTLPipelineOption, completionHandler MTLComputePipelineStateMTLComputePipelineReflectionErrorHandler) {
-	_block2, _ := NewMTLComputePipelineStateMTLComputePipelineReflectionErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLComputePipelineStateMTLComputePipelineReflectionErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("newComputePipelineStateWithDescriptor:options:completionHandler:"), descriptor, options, _block2)
 }
 
@@ -1533,7 +1539,8 @@ func (o MTLDeviceObject) NewComputePipelineStateWithDescriptorOptionsReflectionE
 //
 // See: https://developer.apple.com/documentation/Metal/MTLDevice/makeComputePipelineState(function:completionHandler:)
 func (o MTLDeviceObject) NewComputePipelineStateWithFunctionCompletionHandler(computeFunction MTLFunction, completionHandler MTLComputePipelineStateErrorHandler) {
-	_block1, _ := NewMTLComputePipelineStateErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTLComputePipelineStateErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("newComputePipelineStateWithFunction:completionHandler:"), computeFunction, _block1)
 }
 
@@ -1575,7 +1582,8 @@ func (o MTLDeviceObject) NewComputePipelineStateWithFunctionError(computeFunctio
 //
 // [MTLPipelineOption]: https://developer.apple.com/documentation/Metal/MTLPipelineOption
 func (o MTLDeviceObject) NewComputePipelineStateWithFunctionOptionsCompletionHandler(computeFunction MTLFunction, options MTLPipelineOption, completionHandler MTLComputePipelineStateMTLComputePipelineReflectionErrorHandler) {
-	_block2, _ := NewMTLComputePipelineStateMTLComputePipelineReflectionErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLComputePipelineStateMTLComputePipelineReflectionErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("newComputePipelineStateWithFunction:options:completionHandler:"), computeFunction, options, _block2)
 }
 
@@ -1988,7 +1996,8 @@ func (o MTLDeviceObject) NewLibraryWithFileError(filepath string) (MTLLibrary, e
 //
 // [Metal Shading Language Specification]: https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf
 func (o MTLDeviceObject) NewLibraryWithSourceOptionsCompletionHandler(source string, options IMTLCompileOptions, completionHandler MTLLibraryErrorHandler) {
-	_block2, _ := NewMTLLibraryErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLLibraryErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("newLibraryWithSource:options:completionHandler:"), objc.String(source), options, _block2)
 }
 
@@ -2033,7 +2042,8 @@ func (o MTLDeviceObject) NewLibraryWithSourceOptionsError(source string, options
 //
 // See: https://developer.apple.com/documentation/Metal/MTLDevice/makeLibrary(stitchedDescriptor:completionHandler:)
 func (o MTLDeviceObject) NewLibraryWithStitchedDescriptorCompletionHandler(descriptor IMTLStitchedLibraryDescriptor, completionHandler MTLLibraryErrorHandler) {
-	_block1, _ := NewMTLLibraryErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTLLibraryErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("newLibraryWithStitchedDescriptor:completionHandler:"), descriptor, _block1)
 }
 
@@ -2105,7 +2115,8 @@ func (o MTLDeviceObject) NewRasterizationRateMapWithDescriptor(descriptor IMTLRa
 //
 // See: https://developer.apple.com/documentation/Metal/MTLDevice/makeRenderPipelineState(descriptor:completionHandler:)
 func (o MTLDeviceObject) NewRenderPipelineStateWithDescriptorCompletionHandler(descriptor IMTLRenderPipelineDescriptor, completionHandler MTLRenderPipelineStateErrorHandler) {
-	_block1, _ := NewMTLRenderPipelineStateErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTLRenderPipelineStateErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 
@@ -2154,7 +2165,8 @@ func (o MTLDeviceObject) NewRenderPipelineStateWithDescriptorError(descriptor IM
 //
 // [MTLPipelineOption]: https://developer.apple.com/documentation/Metal/MTLPipelineOption
 func (o MTLDeviceObject) NewRenderPipelineStateWithDescriptorOptionsCompletionHandler(descriptor IMTLRenderPipelineDescriptor, options MTLPipelineOption, completionHandler MTLRenderPipelineStateMTLRenderPipelineReflectionErrorHandler) {
-	_block2, _ := NewMTLRenderPipelineStateMTLRenderPipelineReflectionErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLRenderPipelineStateMTLRenderPipelineReflectionErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:options:completionHandler:"), descriptor, options, _block2)
 }
 
@@ -2218,7 +2230,8 @@ func (o MTLDeviceObject) NewRenderPipelineStateWithDescriptorOptionsReflectionEr
 //
 // [MTLPipelineOption]: https://developer.apple.com/documentation/Metal/MTLPipelineOption
 func (o MTLDeviceObject) NewRenderPipelineStateWithMeshDescriptorOptionsCompletionHandler(descriptor IMTLMeshRenderPipelineDescriptor, options MTLPipelineOption, completionHandler MTLRenderPipelineStateMTLRenderPipelineReflectionErrorHandler) {
-	_block2, _ := NewMTLRenderPipelineStateMTLRenderPipelineReflectionErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLRenderPipelineStateMTLRenderPipelineReflectionErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:completionHandler:"), descriptor, options, _block2)
 }
 
@@ -2279,7 +2292,8 @@ func (o MTLDeviceObject) NewRenderPipelineStateWithMeshDescriptorOptionsReflecti
 //
 // [MTLPipelineOption]: https://developer.apple.com/documentation/Metal/MTLPipelineOption
 func (o MTLDeviceObject) NewRenderPipelineStateWithTileDescriptorOptionsCompletionHandler(descriptor IMTLTileRenderPipelineDescriptor, options MTLPipelineOption, completionHandler MTLRenderPipelineStateMTLRenderPipelineReflectionErrorHandler) {
-	_block2, _ := NewMTLRenderPipelineStateMTLRenderPipelineReflectionErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLRenderPipelineStateMTLRenderPipelineReflectionErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:options:completionHandler:"), descriptor, options, _block2)
 }
 
@@ -2429,6 +2443,33 @@ func (o MTLDeviceObject) NewSharedTextureWithDescriptor(descriptor IMTLTextureDe
 func (o MTLDeviceObject) NewSharedTextureWithHandle(sharedHandle IMTLSharedTextureHandle) MTLTexture {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newSharedTextureWithHandle:"), sharedHandle)
 	return MTLTextureObjectFromID(rv)
+}
+
+// Creates a tensor with the specified descriptor and per-plane buffer backing
+// storage.
+//
+// descriptor: The tensor descriptor configuring the data plane and auxiliary planes.
+//
+// attachments: The per-plane buffer backing storage. Must not be `nil`.
+//
+// # Return Value
+//
+// A tensor, or `nil` if validation fails.
+//
+// # Discussion
+//
+// This method validates the constraints documented on [MTLTensorDescriptor]
+// and [MTLTensorBufferAttachments], and additionally requires that every
+// plane configured in `descriptor` (data plane and all auxiliary planes) has
+// a corresponding entry in `attachments`.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeTensor(descriptor:attachments:)
+func (o MTLDeviceObject) NewTensorWithDescriptorAttachmentsError(descriptor IMTLTensorDescriptor, attachments IMTLTensorBufferAttachments) (MTLTensor, error) {
+	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newTensorWithDescriptor:attachments:error:"), descriptor, attachments)
+	if err != nil {
+		return nil, err
+	}
+	return MTLTensorObjectFromID(rv), nil
 }
 
 // Creates a new texture instance.

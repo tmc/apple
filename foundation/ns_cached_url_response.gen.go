@@ -156,12 +156,8 @@ func NewNSCachedURLResponseWithCoder(coder INSCoder) CachedURLResponse {
 	return CachedURLResponseFromID(rv)
 }
 
-// Deprecated: Use [NewNSCachedURLResponseWithCoder] instead.
-//
-//go:fix inline
-func NewCachedURLResponseWithCoder(coder INSCoder) CachedURLResponse {
-	return NewNSCachedURLResponseWithCoder(coder)
-}
+// Deprecated: use NewNSCachedURLResponseWithCoder instead.
+var NewCachedURLResponseWithCoder = NewNSCachedURLResponseWithCoder
 
 // Creates a cached URL response instance.
 //
@@ -185,12 +181,8 @@ func NewNSCachedURLResponseWithResponseData(response INSURLResponse, data INSDat
 	return CachedURLResponseFromID(rv)
 }
 
-// Deprecated: Use [NewNSCachedURLResponseWithResponseData] instead.
-//
-//go:fix inline
-func NewCachedURLResponseWithResponseData(response INSURLResponse, data INSData) CachedURLResponse {
-	return NewNSCachedURLResponseWithResponseData(response, data)
-}
+// Deprecated: use NewNSCachedURLResponseWithResponseData instead.
+var NewCachedURLResponseWithResponseData = NewNSCachedURLResponseWithResponseData
 
 // Creates a cached URL response with a given server response, data, user-info
 // dictionary, and storage policy.
@@ -214,12 +206,8 @@ func NewNSCachedURLResponseWithResponseDataUserInfoStoragePolicy(response INSURL
 	return CachedURLResponseFromID(rv)
 }
 
-// Deprecated: Use [NewNSCachedURLResponseWithResponseDataUserInfoStoragePolicy] instead.
-//
-//go:fix inline
-func NewCachedURLResponseWithResponseDataUserInfoStoragePolicy(response INSURLResponse, data INSData, userInfo INSDictionary, storagePolicy NSURLCacheStoragePolicy) CachedURLResponse {
-	return NewNSCachedURLResponseWithResponseDataUserInfoStoragePolicy(response, data, userInfo, storagePolicy)
-}
+// Deprecated: use NewNSCachedURLResponseWithResponseDataUserInfoStoragePolicy instead.
+var NewCachedURLResponseWithResponseDataUserInfoStoragePolicy = NewNSCachedURLResponseWithResponseDataUserInfoStoragePolicy
 
 // Creates a cached URL response instance.
 //

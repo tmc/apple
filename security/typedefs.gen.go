@@ -1906,7 +1906,7 @@ type OpaqueSecCertificateRef uintptr
 type OpaqueSecIdentityRef uintptr
 
 // See: https://developer.apple.com/documentation/Security/OpaqueSecKeyRef
-type OpaqueSecKeyRef = string
+type OpaqueSecKeyRef = SecKeyRef
 
 // SSLCipherSuite is a type for storing cipher suite values.
 //
@@ -2042,7 +2042,7 @@ type SecKeyAlgorithm = corefoundation.CFStringRef
 // SecKeyGeneratePairBlock is a block called with the results of a call to [SecKeyGeneratePairAsync(_:_:_:)].
 //
 // See: https://developer.apple.com/documentation/Security/SecKeyGeneratePairBlock
-type SecKeyGeneratePairBlock = func(string, string, corefoundation.CFErrorRef)
+type SecKeyGeneratePairBlock = func(SecKeyRef, SecKeyRef, corefoundation.CFErrorRef)
 
 // SecKeyKeyExchangeParameter is the dictionary keys used to specify Diffie-Hellman key exchange parameters.
 //

@@ -86,9 +86,5 @@ func NewMPSNNGradientStateNode() MPSNNGradientStateNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNGradientStateNode] instead.
-//
-//go:fix inline
-func NewGradientStateNode() MPSNNGradientStateNode {
-	return NewMPSNNGradientStateNode()
-}
+// Deprecated: use NewMPSNNGradientStateNode instead.
+var NewGradientStateNode = NewMPSNNGradientStateNode

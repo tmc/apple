@@ -178,12 +178,8 @@ func NewNSAppleScript() NSAppleScript {
 	return rv
 }
 
-// Deprecated: Use [NewNSAppleScript] instead.
-//
-//go:fix inline
-func NewAppleScript() NSAppleScript {
-	return NewNSAppleScript()
-}
+// Deprecated: use NewNSAppleScript instead.
+var NewAppleScript = NewNSAppleScript
 
 // Initializes a newly allocated script instance from the source identified by
 // the passed URL.
@@ -208,12 +204,8 @@ func NewNSAppleScriptWithContentsOfURLError(url INSURL, errorInfo *objc.ID) NSAp
 	return NSAppleScriptFromID(rv)
 }
 
-// Deprecated: Use [NewNSAppleScriptWithContentsOfURLError] instead.
-//
-//go:fix inline
-func NewAppleScriptWithContentsOfURLError(url INSURL, errorInfo *objc.ID) NSAppleScript {
-	return NewNSAppleScriptWithContentsOfURLError(url, errorInfo)
-}
+// Deprecated: use NewNSAppleScriptWithContentsOfURLError instead.
+var NewAppleScriptWithContentsOfURLError = NewNSAppleScriptWithContentsOfURLError
 
 // Initializes a newly allocated script instance from the passed source.
 //
@@ -234,12 +226,8 @@ func NewNSAppleScriptWithSource(source string) NSAppleScript {
 	return NSAppleScriptFromID(rv)
 }
 
-// Deprecated: Use [NewNSAppleScriptWithSource] instead.
-//
-//go:fix inline
-func NewAppleScriptWithSource(source string) NSAppleScript {
-	return NewNSAppleScriptWithSource(source)
-}
+// Deprecated: use NewNSAppleScriptWithSource instead.
+var NewAppleScriptWithSource = NewNSAppleScriptWithSource
 
 // Initializes a newly allocated script instance from the source identified by
 // the passed URL.

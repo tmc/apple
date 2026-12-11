@@ -99,12 +99,8 @@ func NewAVAssetPlaybackAssistant() AVAssetPlaybackAssistant {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetPlaybackAssistant] instead.
-//
-//go:fix inline
-func NewAssetPlaybackAssistant() AVAssetPlaybackAssistant {
-	return NewAVAssetPlaybackAssistant()
-}
+// Deprecated: use NewAVAssetPlaybackAssistant instead.
+var NewAssetPlaybackAssistant = NewAVAssetPlaybackAssistant
 
 // Creates a playback assistant to inspect the specified asset.
 //
@@ -116,12 +112,8 @@ func NewAVAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssista
 	return AVAssetPlaybackAssistantFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetPlaybackAssistantWithAsset] instead.
-//
-//go:fix inline
-func NewAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssistant {
-	return NewAVAssetPlaybackAssistantWithAsset(asset)
-}
+// Deprecated: use NewAVAssetPlaybackAssistantWithAsset instead.
+var NewAssetPlaybackAssistantWithAsset = NewAVAssetPlaybackAssistantWithAsset
 
 // Loads playback configuration options for an asset.
 //
@@ -131,7 +123,8 @@ func NewAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssistant
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetPlaybackAssistant/loadPlaybackConfigurationOptions(completionHandler:)
 func (a AVAssetPlaybackAssistant) LoadPlaybackConfigurationOptionsWithCompletionHandler(completionHandler stringArrayHandler) {
-	_block0, _ := NewstringArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewstringArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("loadPlaybackConfigurationOptionsWithCompletionHandler:"), _block0)
 }
 

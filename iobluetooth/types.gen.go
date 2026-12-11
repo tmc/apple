@@ -3,7 +3,6 @@
 package iobluetooth
 
 import (
-	"encoding/binary"
 	"unsafe"
 
 	"github.com/tmc/apple/kernel"
@@ -312,94 +311,14 @@ type BluetoothHCIEventHardwareErrorResults struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/IOBluetooth/BluetoothHCIEventLEConnectionCompleteResults
 type BluetoothHCIEventLEConnectionCompleteResults struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [17]byte
-}
-
-// ConnectionHandle returns the ConnectionHandle field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) ConnectionHandle() kernel.BluetoothConnectionHandle {
-	return *(*kernel.BluetoothConnectionHandle)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetConnectionHandle updates the ConnectionHandle field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SetConnectionHandle(v kernel.BluetoothConnectionHandle) {
-	*(*kernel.BluetoothConnectionHandle)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// Role returns the Role field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) Role() uint8 {
-	return uint8(s.storage[2])
-}
-
-// SetRole updates the Role field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SetRole(v uint8) {
-	s.storage[2] = uint8(v)
-}
-
-// PeerAddressType returns the PeerAddressType field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) PeerAddressType() uint8 {
-	return uint8(s.storage[3])
-}
-
-// SetPeerAddressType updates the PeerAddressType field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SetPeerAddressType(v uint8) {
-	s.storage[3] = uint8(v)
-}
-
-// PeerAddress returns the PeerAddress field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) PeerAddress() BluetoothDeviceAddress {
-	return *(*BluetoothDeviceAddress)(unsafe.Pointer(&s.storage[4]))
-}
-
-// SetPeerAddress updates the PeerAddress field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SetPeerAddress(v BluetoothDeviceAddress) {
-	*(*BluetoothDeviceAddress)(unsafe.Pointer(&s.storage[4])) = v
-}
-
-// ConnInterval returns the ConnInterval field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) ConnInterval() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[10:12]))
-}
-
-// SetConnInterval updates the ConnInterval field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SetConnInterval(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[10:12], uint16(v))
-}
-
-// ConnLatency returns the ConnLatency field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) ConnLatency() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[12:14]))
-}
-
-// SetConnLatency updates the ConnLatency field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SetConnLatency(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[12:14], uint16(v))
-}
-
-// SupervisionTimeout returns the SupervisionTimeout field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SupervisionTimeout() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[14:16]))
-}
-
-// SetSupervisionTimeout updates the SupervisionTimeout field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SetSupervisionTimeout(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[14:16], uint16(v))
-}
-
-// MasterClockAccuracy returns the MasterClockAccuracy field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) MasterClockAccuracy() uint8 {
-	return uint8(s.storage[16])
-}
-
-// SetMasterClockAccuracy updates the MasterClockAccuracy field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionCompleteResults) SetMasterClockAccuracy(v uint8) {
-	s.storage[16] = uint8(v)
+	ConnectionHandle    kernel.BluetoothConnectionHandle
+	Role                uint8
+	PeerAddressType     uint8
+	PeerAddress         BluetoothDeviceAddress
+	ConnInterval        uint16
+	ConnLatency         uint16
+	SupervisionTimeout  uint16
+	MasterClockAccuracy uint8
 }
 
 // BluetoothHCIEventLEConnectionUpdateCompleteResults
@@ -407,54 +326,10 @@ func (s *BluetoothHCIEventLEConnectionCompleteResults) SetMasterClockAccuracy(v 
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/IOBluetooth/BluetoothHCIEventLEConnectionUpdateCompleteResults
 type BluetoothHCIEventLEConnectionUpdateCompleteResults struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [8]byte
-}
-
-// ConnectionHandle returns the ConnectionHandle field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) ConnectionHandle() kernel.BluetoothConnectionHandle {
-	return *(*kernel.BluetoothConnectionHandle)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetConnectionHandle updates the ConnectionHandle field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) SetConnectionHandle(v kernel.BluetoothConnectionHandle) {
-	*(*kernel.BluetoothConnectionHandle)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// ConnInterval returns the ConnInterval field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) ConnInterval() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[2:4]))
-}
-
-// SetConnInterval updates the ConnInterval field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) SetConnInterval(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
-}
-
-// ConnLatency returns the ConnLatency field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) ConnLatency() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[4:6]))
-}
-
-// SetConnLatency updates the ConnLatency field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) SetConnLatency(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[4:6], uint16(v))
-}
-
-// SupervisionTimeout returns the SupervisionTimeout field from the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) SupervisionTimeout() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[6:8]))
-}
-
-// SetSupervisionTimeout updates the SupervisionTimeout field in the record's packed storage.
-func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) SetSupervisionTimeout(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[6:8], uint16(v))
+	ConnectionHandle   kernel.BluetoothConnectionHandle
+	ConnInterval       uint16
+	ConnLatency        uint16
+	SupervisionTimeout uint16
 }
 
 // BluetoothHCIEventLEEnhancedConnectionCompleteResults
@@ -462,114 +337,16 @@ func (s *BluetoothHCIEventLEConnectionUpdateCompleteResults) SetSupervisionTimeo
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/IOBluetooth/BluetoothHCIEventLEEnhancedConnectionCompleteResults
 type BluetoothHCIEventLEEnhancedConnectionCompleteResults struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [29]byte
-}
-
-// ConnectionHandle returns the ConnectionHandle field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) ConnectionHandle() kernel.BluetoothConnectionHandle {
-	return *(*kernel.BluetoothConnectionHandle)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetConnectionHandle updates the ConnectionHandle field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetConnectionHandle(v kernel.BluetoothConnectionHandle) {
-	*(*kernel.BluetoothConnectionHandle)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// Role returns the Role field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) Role() uint8 {
-	return uint8(s.storage[2])
-}
-
-// SetRole updates the Role field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetRole(v uint8) {
-	s.storage[2] = uint8(v)
-}
-
-// PeerAddressType returns the PeerAddressType field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) PeerAddressType() uint8 {
-	return uint8(s.storage[3])
-}
-
-// SetPeerAddressType updates the PeerAddressType field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetPeerAddressType(v uint8) {
-	s.storage[3] = uint8(v)
-}
-
-// PeerAddress returns the PeerAddress field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) PeerAddress() BluetoothDeviceAddress {
-	return *(*BluetoothDeviceAddress)(unsafe.Pointer(&s.storage[4]))
-}
-
-// SetPeerAddress updates the PeerAddress field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetPeerAddress(v BluetoothDeviceAddress) {
-	*(*BluetoothDeviceAddress)(unsafe.Pointer(&s.storage[4])) = v
-}
-
-// LocalResolvablePrivateAddress returns the LocalResolvablePrivateAddress field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) LocalResolvablePrivateAddress() BluetoothDeviceAddress {
-	return *(*BluetoothDeviceAddress)(unsafe.Pointer(&s.storage[10]))
-}
-
-// SetLocalResolvablePrivateAddress updates the LocalResolvablePrivateAddress field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetLocalResolvablePrivateAddress(v BluetoothDeviceAddress) {
-	*(*BluetoothDeviceAddress)(unsafe.Pointer(&s.storage[10])) = v
-}
-
-// PeerResolvablePrivateAddress returns the PeerResolvablePrivateAddress field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) PeerResolvablePrivateAddress() BluetoothDeviceAddress {
-	return *(*BluetoothDeviceAddress)(unsafe.Pointer(&s.storage[16]))
-}
-
-// SetPeerResolvablePrivateAddress updates the PeerResolvablePrivateAddress field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetPeerResolvablePrivateAddress(v BluetoothDeviceAddress) {
-	*(*BluetoothDeviceAddress)(unsafe.Pointer(&s.storage[16])) = v
-}
-
-// ConnInterval returns the ConnInterval field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) ConnInterval() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[22:24]))
-}
-
-// SetConnInterval updates the ConnInterval field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetConnInterval(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[22:24], uint16(v))
-}
-
-// ConnLatency returns the ConnLatency field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) ConnLatency() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[24:26]))
-}
-
-// SetConnLatency updates the ConnLatency field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetConnLatency(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[24:26], uint16(v))
-}
-
-// SupervisionTimeout returns the SupervisionTimeout field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SupervisionTimeout() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[26:28]))
-}
-
-// SetSupervisionTimeout updates the SupervisionTimeout field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetSupervisionTimeout(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[26:28], uint16(v))
-}
-
-// MasterClockAccuracy returns the MasterClockAccuracy field from the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) MasterClockAccuracy() uint8 {
-	return uint8(s.storage[28])
-}
-
-// SetMasterClockAccuracy updates the MasterClockAccuracy field in the record's packed storage.
-func (s *BluetoothHCIEventLEEnhancedConnectionCompleteResults) SetMasterClockAccuracy(v uint8) {
-	s.storage[28] = uint8(v)
+	ConnectionHandle              kernel.BluetoothConnectionHandle
+	Role                          uint8
+	PeerAddressType               uint8
+	PeerAddress                   BluetoothDeviceAddress
+	LocalResolvablePrivateAddress BluetoothDeviceAddress
+	PeerResolvablePrivateAddress  BluetoothDeviceAddress
+	ConnInterval                  uint16
+	ConnLatency                   uint16
+	SupervisionTimeout            uint16
+	MasterClockAccuracy           uint8
 }
 
 // BluetoothHCIEventLELongTermKeyRequestResults
@@ -596,34 +373,8 @@ type BluetoothHCIEventLEMetaResults struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/IOBluetooth/BluetoothHCIEventLEReadRemoteUsedFeaturesCompleteResults
 type BluetoothHCIEventLEReadRemoteUsedFeaturesCompleteResults struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [10]byte
-}
-
-// ConnectionHandle returns the ConnectionHandle field from the record's packed storage.
-func (s *BluetoothHCIEventLEReadRemoteUsedFeaturesCompleteResults) ConnectionHandle() kernel.BluetoothConnectionHandle {
-	return *(*kernel.BluetoothConnectionHandle)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetConnectionHandle updates the ConnectionHandle field in the record's packed storage.
-func (s *BluetoothHCIEventLEReadRemoteUsedFeaturesCompleteResults) SetConnectionHandle(v kernel.BluetoothConnectionHandle) {
-	*(*kernel.BluetoothConnectionHandle)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// UsedFeatures returns the UsedFeatures field from the record's packed storage.
-func (s *BluetoothHCIEventLEReadRemoteUsedFeaturesCompleteResults) UsedFeatures() BluetoothHCISupportedFeatures {
-	return *(*BluetoothHCISupportedFeatures)(unsafe.Pointer(&s.storage[2]))
-}
-
-// SetUsedFeatures updates the UsedFeatures field in the record's packed storage.
-func (s *BluetoothHCIEventLEReadRemoteUsedFeaturesCompleteResults) SetUsedFeatures(v BluetoothHCISupportedFeatures) {
-	*(*BluetoothHCISupportedFeatures)(unsafe.Pointer(&s.storage[2])) = v
+	ConnectionHandle kernel.BluetoothConnectionHandle
+	UsedFeatures     BluetoothHCISupportedFeatures
 }
 
 // BluetoothHCIEventLinkKeyNotificationResults

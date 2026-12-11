@@ -146,12 +146,8 @@ func NewAVSemanticSegmentationMatte() AVSemanticSegmentationMatte {
 	return rv
 }
 
-// Deprecated: Use [NewAVSemanticSegmentationMatte] instead.
-//
-//go:fix inline
-func NewSemanticSegmentationMatte() AVSemanticSegmentationMatte {
-	return NewAVSemanticSegmentationMatte()
-}
+// Deprecated: use NewAVSemanticSegmentationMatte instead.
+var NewSemanticSegmentationMatte = NewAVSemanticSegmentationMatte
 
 // Returns a new semantic segmentation matte instance from auxiliary image
 // information in an image file.
@@ -183,12 +179,8 @@ func NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRep
 	return AVSemanticSegmentationMatteFromID(rv), nil
 }
 
-// Deprecated: Use [NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError] instead.
-//
-//go:fix inline
-func NewSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(imageSourceAuxiliaryDataType corefoundation.CFStringRef, imageSourceAuxiliaryDataInfoDictionary foundation.INSDictionary) (AVSemanticSegmentationMatte, error) {
-	return NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(imageSourceAuxiliaryDataType, imageSourceAuxiliaryDataInfoDictionary)
-}
+// Deprecated: use NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError instead.
+var NewSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError = NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError
 
 // Returns a semantic segmentation matte instance that wraps the replacement
 // pixel buffer.

@@ -116,12 +116,8 @@ func NewCIDetector() CIDetector {
 	return rv
 }
 
-// Deprecated: Use [NewCIDetector] instead.
-//
-//go:fix inline
-func NewDetector() CIDetector {
-	return NewCIDetector()
-}
+// Deprecated: use NewCIDetector instead.
+var NewDetector = NewCIDetector
 
 // Creates and returns a configured detector.
 //
@@ -155,12 +151,8 @@ func NewCIDetectorOfTypeContextOptions(type_ string, context ICIContext, options
 	return CIDetectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIDetectorOfTypeContextOptions] instead.
-//
-//go:fix inline
-func NewDetectorOfTypeContextOptions(type_ string, context ICIContext, options foundation.INSDictionary) CIDetector {
-	return NewCIDetectorOfTypeContextOptions(type_, context, options)
-}
+// Deprecated: use NewCIDetectorOfTypeContextOptions instead.
+var NewDetectorOfTypeContextOptions = NewCIDetectorOfTypeContextOptions
 
 // Searches for features in an image.
 //

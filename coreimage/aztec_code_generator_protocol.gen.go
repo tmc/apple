@@ -114,8 +114,8 @@ func (o CIAztecCodeGeneratorObject) SetLayers(value float32) {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIAztecCodeGenerator/message
 func (o CIAztecCodeGeneratorObject) Message() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("message"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("message"))
+	return foundation.NSData(rv)
 }
 
 func (o CIAztecCodeGeneratorObject) SetMessage(value foundation.NSData) {

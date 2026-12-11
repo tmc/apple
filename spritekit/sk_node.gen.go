@@ -602,12 +602,8 @@ func NewSKNode() SKNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKNode] instead.
-//
-//go:fix inline
-func NewNode() SKNode {
-	return NewSKNode()
-}
+// Deprecated: use NewSKNode instead.
+var NewNode = NewSKNode
 
 // Called when a node is initialized from an .sks file.
 //
@@ -618,12 +614,8 @@ func NewSKNodeWithCoder(aDecoder foundation.INSCoder) SKNode {
 	return SKNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKNodeWithCoder] instead.
-//
-//go:fix inline
-func NewNodeWithCoder(aDecoder foundation.INSCoder) SKNode {
-	return NewSKNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKNodeWithCoder instead.
+var NewNodeWithCoder = NewSKNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -648,12 +640,8 @@ func NewSKNodeWithFileNamed(filename string) SKNode {
 	return SKNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewNodeWithFileNamed(filename string) SKNode {
-	return NewSKNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKNodeWithFileNamed instead.
+var NewNodeWithFileNamed = NewSKNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKNode, error) {
@@ -669,12 +657,8 @@ func NewSKNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes 
 	return SKNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKNode, error) {
-	return NewSKNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewNodeWithFileNamedSecurelyWithClassesAndError = NewSKNodeWithFileNamedSecurelyWithClassesAndError
 
 // Called when a node is initialized from an .sks file.
 //
@@ -872,7 +856,8 @@ func (n SKNode) ChildNodeWithName(name string) ISKNode {
 //
 // [ObjCBool]: https://developer.apple.com/documentation/ObjectiveC/ObjCBool
 func (n SKNode) EnumerateChildNodesWithNameUsingBlock(name string, block SKNodeBoolHandler) {
-	_block1, _ := NewSKNodeBoolBlock(block)
+	_block1, _cleanup1 := NewSKNodeBoolBlock(block)
+	defer _cleanup1()
 	objc.Send[struct{}](n.ID, objc.Sel("enumerateChildNodesWithName:usingBlock:"), objc.String(name), _block1)
 }
 
@@ -919,7 +904,8 @@ func (n SKNode) RunAction(action ISKAction) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/run(_:completion:)
 func (n SKNode) RunActionCompletion(action ISKAction, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.Send[struct{}](n.ID, objc.Sel("runAction:completion:"), action, _block1)
 }
 

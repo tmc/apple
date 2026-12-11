@@ -120,12 +120,8 @@ func NewMPSMatrixDecompositionLU() MPSMatrixDecompositionLU {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixDecompositionLU] instead.
-//
-//go:fix inline
-func NewMatrixDecompositionLU() MPSMatrixDecompositionLU {
-	return NewMPSMatrixDecompositionLU()
-}
+// Deprecated: use NewMPSMatrixDecompositionLU instead.
+var NewMatrixDecompositionLU = NewMPSMatrixDecompositionLU
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixDecompositionLUWithCoder(aDecoder foundation.INSCoder) MPSMatrixDecompositionLU {
@@ -134,12 +130,8 @@ func NewMPSMatrixDecompositionLUWithCoder(aDecoder foundation.INSCoder) MPSMatri
 	return MPSMatrixDecompositionLUFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixDecompositionLUWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixDecompositionLUWithCoder(aDecoder foundation.INSCoder) MPSMatrixDecompositionLU {
-	return NewMPSMatrixDecompositionLUWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixDecompositionLUWithCoder instead.
+var NewMatrixDecompositionLUWithCoder = NewMPSMatrixDecompositionLUWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixDecompositionLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixDecompositionLU {
@@ -148,12 +140,8 @@ func NewMPSMatrixDecompositionLUWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSMatrixDecompositionLUFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixDecompositionLUWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixDecompositionLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixDecompositionLU {
-	return NewMPSMatrixDecompositionLUWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixDecompositionLUWithCoderDevice instead.
+var NewMatrixDecompositionLUWithCoderDevice = NewMPSMatrixDecompositionLUWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -176,12 +164,8 @@ func NewMPSMatrixDecompositionLUWithDevice(device metal.MTLDevice) MPSMatrixDeco
 	return MPSMatrixDecompositionLUFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixDecompositionLUWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixDecompositionLUWithDevice(device metal.MTLDevice) MPSMatrixDecompositionLU {
-	return NewMPSMatrixDecompositionLUWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixDecompositionLUWithDevice instead.
+var NewMatrixDecompositionLUWithDevice = NewMPSMatrixDecompositionLUWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDecompositionLU/init(device:rows:columns:)
 func NewMPSMatrixDecompositionLUWithDeviceRowsColumns(device metal.MTLDevice, rows uint, columns uint) MPSMatrixDecompositionLU {
@@ -190,12 +174,8 @@ func NewMPSMatrixDecompositionLUWithDeviceRowsColumns(device metal.MTLDevice, ro
 	return MPSMatrixDecompositionLUFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixDecompositionLUWithDeviceRowsColumns] instead.
-//
-//go:fix inline
-func NewMatrixDecompositionLUWithDeviceRowsColumns(device metal.MTLDevice, rows uint, columns uint) MPSMatrixDecompositionLU {
-	return NewMPSMatrixDecompositionLUWithDeviceRowsColumns(device, rows, columns)
-}
+// Deprecated: use NewMPSMatrixDecompositionLUWithDeviceRowsColumns instead.
+var NewMatrixDecompositionLUWithDeviceRowsColumns = NewMPSMatrixDecompositionLUWithDeviceRowsColumns
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDecompositionLU/init(device:rows:columns:)
 func (m MPSMatrixDecompositionLU) InitWithDeviceRowsColumns(device metal.MTLDevice, rows uint, columns uint) MPSMatrixDecompositionLU {

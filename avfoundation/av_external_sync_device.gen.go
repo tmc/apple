@@ -59,8 +59,6 @@ func (ac AVExternalSyncDeviceClass) Alloc() AVExternalSyncDevice {
 //
 //   - [AVExternalSyncDevice.Clock]: A clock representing the source of time from the external sync device.
 //   - [AVExternalSyncDevice.ProductID]: The USB product identifier associated with the external sync device.
-//   - [AVExternalSyncDevice.SignalCompensationDelay]: Delay to wait before starting the frame capture.
-//   - [AVExternalSyncDevice.SetSignalCompensationDelay]
 //   - [AVExternalSyncDevice.Status]: The status of the externally connected device.
 //   - [AVExternalSyncDevice.Uuid]: A unique identifier for an external sync device.
 //   - [AVExternalSyncDevice.VendorID]: The USB vendor identifier associated with the external sync device.
@@ -87,8 +85,6 @@ func AVExternalSyncDeviceFromID(id objc.ID) AVExternalSyncDevice {
 //
 //   - [IAVExternalSyncDevice.Clock]: A clock representing the source of time from the external sync device.
 //   - [IAVExternalSyncDevice.ProductID]: The USB product identifier associated with the external sync device.
-//   - [IAVExternalSyncDevice.SignalCompensationDelay]: Delay to wait before starting the frame capture.
-//   - [IAVExternalSyncDevice.SetSignalCompensationDelay]
 //   - [IAVExternalSyncDevice.Status]: The status of the externally connected device.
 //   - [IAVExternalSyncDevice.Uuid]: A unique identifier for an external sync device.
 //   - [IAVExternalSyncDevice.VendorID]: The USB vendor identifier associated with the external sync device.
@@ -103,9 +99,6 @@ type IAVExternalSyncDevice interface {
 	Clock() coremedia.CMClockRef
 	// The USB product identifier associated with the external sync device.
 	ProductID() uint32
-	// Delay to wait before starting the frame capture.
-	SignalCompensationDelay() coremedia.CMTime
-	SetSignalCompensationDelay(value coremedia.CMTime)
 	// The status of the externally connected device.
 	Status() AVExternalSyncDeviceStatus
 	// A unique identifier for an external sync device.
@@ -133,12 +126,8 @@ func NewAVExternalSyncDevice() AVExternalSyncDevice {
 	return rv
 }
 
-// Deprecated: Use [NewAVExternalSyncDevice] instead.
-//
-//go:fix inline
-func NewExternalSyncDevice() AVExternalSyncDevice {
-	return NewAVExternalSyncDevice()
-}
+// Deprecated: use NewAVExternalSyncDevice instead.
+var NewExternalSyncDevice = NewAVExternalSyncDevice
 
 // A clock representing the source of time from the external sync device.
 //
@@ -167,26 +156,6 @@ func (e AVExternalSyncDevice) ProductID() uint32 {
 	return rv
 }
 
-// Delay to wait before starting the frame capture.
-//
-// # Discussion
-//
-// An external sync is generally used to configure multiple devices in the
-// real world. A display and a camera may receive a signal at the same time,
-// but that does not mean the refresh of the display and camera are aligned in
-// a way that does not cause tearing in the recording. The signal compensation
-// delay can be used to offset the readout of a camera on an intra-frame
-// scale.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVExternalSyncDevice/signalCompensationDelay
-func (e AVExternalSyncDevice) SignalCompensationDelay() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](e.ID, objc.Sel("signalCompensationDelay"))
-	return coremedia.CMTime(rv)
-}
-func (e AVExternalSyncDevice) SetSignalCompensationDelay(value coremedia.CMTime) {
-	objc.Send[struct{}](e.ID, objc.Sel("setSignalCompensationDelay:"), value)
-}
-
 // The status of the externally connected device.
 //
 // # Discussion
@@ -208,8 +177,8 @@ func (e AVExternalSyncDevice) Status() AVExternalSyncDeviceStatus {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVExternalSyncDevice/uuid
 func (e AVExternalSyncDevice) Uuid() foundation.NSUUID {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("uuid"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSUUID](e.ID, objc.Sel("uuid"))
+	return foundation.NSUUID(rv)
 }
 
 // The USB vendor identifier associated with the external sync device.

@@ -207,8 +207,8 @@ func (a AXDataSeriesDescriptor) SetName(value string) {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXDataSeriesDescriptor/attributedName
 func (a AXDataSeriesDescriptor) AttributedName() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("attributedName"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](a.ID, objc.Sel("attributedName"))
+	return foundation.NSAttributedString(rv)
 }
 func (a AXDataSeriesDescriptor) SetAttributedName(value foundation.NSAttributedString) {
 	objc.Send[struct{}](a.ID, objc.Sel("setAttributedName:"), value)

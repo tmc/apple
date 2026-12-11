@@ -87,12 +87,9 @@ type AVAssetWriterDelegateConfig struct {
 
 // NewAVAssetWriterDelegate creates an Objective-C object implementing the [AVAssetWriterDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [AVAssetWriterDelegateObject] satisfies the [AVAssetWriterDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -101,69 +98,73 @@ type AVAssetWriterDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avassetwriterdelegate
 func NewAVAssetWriterDelegate(config AVAssetWriterDelegateConfig) AVAssetWriterDelegateObject {
-	instance, err := delegateClassAVAssetWriterDelegate.New(&config, []bool{
-		config.AssetWriterDidOutputSegmentDataSegmentType != nil,
-		config.AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewAVAssetWriterDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoAVAssetWriterDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.AssetWriterDidOutputSegmentDataSegmentType != nil {
+		fn := config.AssetWriterDidOutputSegmentDataSegmentType
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("assetWriter:didOutputSegmentData:segmentType:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, writerID objc.ID, segmentDataID objc.ID, segmentType AVAssetSegmentType) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVAssetWriterDelegate", "assetWriter:didOutputSegmentData:segmentType:")
+					}
+				}()
+				writer := AVAssetWriterFromID(writerID)
+				segmentData := foundation.NSDataFromID(segmentDataID)
+				fn(writer, segmentData, segmentType)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport != nil {
+		fn := config.AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("assetWriter:didOutputSegmentData:segmentType:segmentReport:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, writerID objc.ID, segmentDataID objc.ID, segmentType AVAssetSegmentType, segmentReportID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVAssetWriterDelegate", "assetWriter:didOutputSegmentData:segmentType:segmentReport:")
+					}
+				}()
+				writer := AVAssetWriterFromID(writerID)
+				segmentData := foundation.NSDataFromID(segmentDataID)
+				segmentReport := AVAssetSegmentReportFromID(segmentReportID)
+				fn(writer, segmentData, segmentType, segmentReport)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("AVAssetWriterDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewAVAssetWriterDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVAssetWriterDelegateObjectFromID(instance)
 }
-
-// delegateClassAVAssetWriterDelegate holds the Objective-C classes behind
-// [NewAVAssetWriterDelegate]. Its methods are shared by every object and find the
-// object's [AVAssetWriterDelegateConfig] with [objc.DelegateConfig].
-var delegateClassAVAssetWriterDelegate = objc.NewDelegateClass("AVAssetWriterDelegate",
-	objc.DelegateMethod{
-		Selector: "assetWriter:didOutputSegmentData:segmentType:",
-		Fn: func(self objc.ID, _cmd objc.SEL, writerID objc.ID, segmentDataID objc.ID, segmentType AVAssetSegmentType) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetWriterDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.AssetWriterDidOutputSegmentDataSegmentType == nil {
-				return
-			}
-			fn := _delegateConfig.AssetWriterDidOutputSegmentDataSegmentType
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVAssetWriterDelegate", "assetWriter:didOutputSegmentData:segmentType:")
-				}
-			}()
-			writer := AVAssetWriterFromID(writerID)
-			segmentData := foundation.NSDataFromID(segmentDataID)
-			fn(writer, segmentData, segmentType)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "assetWriter:didOutputSegmentData:segmentType:segmentReport:",
-		Fn: func(self objc.ID, _cmd objc.SEL, writerID objc.ID, segmentDataID objc.ID, segmentType AVAssetSegmentType, segmentReportID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetWriterDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport == nil {
-				return
-			}
-			fn := _delegateConfig.AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVAssetWriterDelegate", "assetWriter:didOutputSegmentData:segmentType:segmentReport:")
-				}
-			}()
-			writer := AVAssetWriterFromID(writerID)
-			segmentData := foundation.NSDataFromID(segmentDataID)
-			segmentReport := AVAssetSegmentReportFromID(segmentReportID)
-			fn(writer, segmentData, segmentType, segmentReport)
-			_delegateDone = true
-		},
-	},
-)

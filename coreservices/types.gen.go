@@ -45,14 +45,11 @@ type AEKeyDesc struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/coreservices/aeremoteprocessresolvercontext
 type AERemoteProcessResolverContext struct {
-	Version int            // This should be set to zero (0).
-	Info    unsafe.Pointer // A pointer to arbitrary information. The pointeris retained and passed to the callback, allowing you to provideinformation to that routine.
-	// C: CFAllocatorRetainCallBack (const void *(*)(const void *))
-	Retain uintptr // A prototype for a function callback that retainsthe specified data. Called on the info pointer. This field may be [NULL].
-	// C: CFAllocatorReleaseCallBack (void (*)(const void *))
-	Release uintptr // A prototype for a function callback that releasesthe specified data. Called on the info pointer. This field may be [NULL].
-	// C: CFAllocatorCopyDescriptionCallBack (const struct __CFString *(*)(const void *))
-	CopyDescription uintptr // A prototype for a function callback that providesa description of the specified data. Called on the info pointer.This field may be [NULL].
+	Version         int                                               // This should be set to zero (0).
+	Info            unsafe.Pointer                                    // A pointer to arbitrary information. The pointeris retained and passed to the callback, allowing you to provideinformation to that routine.
+	Retain          corefoundation.CFAllocatorRetainCallBack          // A prototype for a function callback that retainsthe specified data. Called on the info pointer. This field may be [NULL].
+	Release         corefoundation.CFAllocatorReleaseCallBack         // A prototype for a function callback that releasesthe specified data. Called on the info pointer. This field may be [NULL].
+	CopyDescription corefoundation.CFAllocatorCopyDescriptionCallBack // A prototype for a function callback that providesa description of the specified data. Called on the info pointer.This field may be [NULL].
 
 }
 
@@ -61,14 +58,11 @@ type AERemoteProcessResolverContext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/coreservices/csidentityclientcontext
 type CSIdentityClientContext struct {
-	Version int
-	Info    unsafe.Pointer
-	// C: CFAllocatorRetainCallBack (const void *(*)(const void *))
-	Retain uintptr
-	// C: CFAllocatorReleaseCallBack (void (*)(const void *))
-	Release uintptr
-	// C: CFAllocatorCopyDescriptionCallBack (const struct __CFString *(*)(const void *))
-	CopyDescription uintptr
+	Version         int
+	Info            unsafe.Pointer
+	Retain          corefoundation.CFAllocatorRetainCallBack
+	Release         corefoundation.CFAllocatorReleaseCallBack
+	CopyDescription corefoundation.CFAllocatorCopyDescriptionCallBack
 	StatusUpdated   unsafe.Pointer
 }
 
@@ -77,14 +71,11 @@ type CSIdentityClientContext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/coreservices/csidentityqueryclientcontext
 type CSIdentityQueryClientContext struct {
-	Version int
-	Info    unsafe.Pointer
-	// C: CFAllocatorRetainCallBack (const void *(*)(const void *))
-	RetainInfo uintptr
-	// C: CFAllocatorReleaseCallBack (void (*)(const void *))
-	ReleaseInfo uintptr
-	// C: CFAllocatorCopyDescriptionCallBack (const struct __CFString *(*)(const void *))
-	CopyInfoDescription uintptr
+	Version             int
+	Info                unsafe.Pointer
+	RetainInfo          corefoundation.CFAllocatorRetainCallBack
+	ReleaseInfo         corefoundation.CFAllocatorReleaseCallBack
+	CopyInfoDescription corefoundation.CFAllocatorCopyDescriptionCallBack
 	ReceiveEvent        unsafe.Pointer
 }
 
@@ -93,14 +84,11 @@ type CSIdentityQueryClientContext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/coreservices/fseventstreamcontext
 type FSEventStreamContext struct {
-	Version int            // Currently the only valid value is zero.
-	Info    unsafe.Pointer // An arbitrary client-defined value (for instance, a pointer) to be associated with the stream and passed to the callback when it is invoked. If a non-NULL value is supplied for the retain callback the framework will use it to retain this value. If a non-NULL value is supplied for the release callback then when the stream is deallocated it will be used to release this value. This can be NULL.
-	// C: CFAllocatorRetainCallBack (const void *(*)(const void *))
-	Retain uintptr // The callback used retain the info pointer. This can be NULL.
-	// C: CFAllocatorReleaseCallBack (void (*)(const void *))
-	Release uintptr // The callback used release a retain on the info pointer. This can be NULL.
-	// C: CFAllocatorCopyDescriptionCallBack (const struct __CFString *(*)(const void *))
-	CopyDescription uintptr // The callback used to create a descriptive string representation of the info pointer (or the data pointed to by the info pointer) for debugging purposes. This can be NULL.
+	Version         int                                               // Currently the only valid value is zero.
+	Info            unsafe.Pointer                                    // An arbitrary client-defined value (for instance, a pointer) to be associated with the stream and passed to the callback when it is invoked. If a non-NULL value is supplied for the retain callback the framework will use it to retain this value. If a non-NULL value is supplied for the release callback then when the stream is deallocated it will be used to release this value. This can be NULL.
+	Retain          corefoundation.CFAllocatorRetainCallBack          // The callback used retain the info pointer. This can be NULL.
+	Release         corefoundation.CFAllocatorReleaseCallBack         // The callback used release a retain on the info pointer. This can be NULL.
+	CopyDescription corefoundation.CFAllocatorCopyDescriptionCallBack // The callback used to create a descriptive string representation of the info pointer (or the data pointed to by the info pointer) for debugging purposes. This can be NULL.
 
 }
 

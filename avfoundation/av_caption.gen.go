@@ -4,10 +4,8 @@ package avfoundation
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/coregraphics"
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -55,14 +53,9 @@ func (ac AVCaptionClass) Alloc() AVCaption {
 // caption may animate (for example, Karaoke lyrics) by rolling-up, changing
 // visibility, or using other dynamic styling.
 //
-// # Creating a caption
-//
-//   - [AVCaption.InitWithTextTimeRange]: Creates a caption that contains text and a time range.
-//
 // # Accessing text and timing
 //
 //   - [AVCaption.Text]: The caption text.
-//   - [AVCaption.TimeRange]: The time range over which the system presents the caption.
 //
 // # Accessing the region
 //
@@ -93,14 +86,9 @@ func AVCaptionFromID(id objc.ID) AVCaption {
 
 // An interface definition for the [AVCaption] class.
 //
-// # Creating a caption
-//
-//   - [IAVCaption.InitWithTextTimeRange]: Creates a caption that contains text and a time range.
-//
 // # Accessing text and timing
 //
 //   - [IAVCaption.Text]: The caption text.
-//   - [IAVCaption.TimeRange]: The time range over which the system presents the caption.
 //
 // # Accessing the region
 //
@@ -118,17 +106,10 @@ func AVCaptionFromID(id objc.ID) AVCaption {
 type IAVCaption interface {
 	objectivec.IObject
 
-	// Topic: Creating a caption
-
-	// Creates a caption that contains text and a time range.
-	InitWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption
-
 	// Topic: Accessing text and timing
 
 	// The caption text.
 	Text() string
-	// The time range over which the system presents the caption.
-	TimeRange() coremedia.CMTimeRange
 
 	// Topic: Accessing the region
 
@@ -146,20 +127,20 @@ type IAVCaption interface {
 	Animation() AVCaptionAnimation
 
 	// Returns the background color at the index position.
-	BackgroundColorAtIndexRange(index int, outRange *foundation.NSRange) coregraphics.CGColorRef
+	BackgroundColorAtIndexRange(index int, outRange foundation.NSRange) coregraphics.CGColorRef
 	// Returns the text decoration at the index position.
-	DecorationAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionDecoration
+	DecorationAtIndexRange(index int, outRange foundation.NSRange) AVCaptionDecoration
 	// Returns the font style and range at the index position.
-	FontStyleAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionFontStyle
+	FontStyleAtIndexRange(index int, outRange foundation.NSRange) AVCaptionFontStyle
 	// Returns the font weight and range at the index position.
-	FontWeightAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionFontWeight
+	FontWeightAtIndexRange(index int, outRange foundation.NSRange) AVCaptionFontWeight
 	InitWithCoder(coder foundation.INSCoder) AVCaption
 	// Returns the ruby text at the index position.
-	RubyAtIndexRange(index int, outRange *foundation.NSRange) IAVCaptionRuby
+	RubyAtIndexRange(index int, outRange foundation.NSRange) IAVCaptionRuby
 	// Returns the text color at the index position.
-	TextColorAtIndexRange(index int, outRange *foundation.NSRange) coregraphics.CGColorRef
+	TextColorAtIndexRange(index int, outRange foundation.NSRange) coregraphics.CGColorRef
 	// Returns the text combine at the index position.
-	TextCombineAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionTextCombine
+	TextCombineAtIndexRange(index int, outRange foundation.NSRange) AVCaptionTextCombine
 	EncodeWithCoder(coder foundation.INSCoder)
 }
 
@@ -182,12 +163,8 @@ func NewAVCaption() AVCaption {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaption] instead.
-//
-//go:fix inline
-func NewCaption() AVCaption {
-	return NewAVCaption()
-}
+// Deprecated: use NewAVCaption instead.
+var NewCaption = NewAVCaption
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(coder:)
 func NewAVCaptionWithCoder(coder foundation.INSCoder) AVCaption {
@@ -196,44 +173,8 @@ func NewAVCaptionWithCoder(coder foundation.INSCoder) AVCaption {
 	return AVCaptionFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptionWithCoder] instead.
-//
-//go:fix inline
-func NewCaptionWithCoder(coder foundation.INSCoder) AVCaption {
-	return NewAVCaptionWithCoder(coder)
-}
-
-// Creates a caption that contains text and a time range.
-//
-// text: The text the caption displays.
-//
-// timeRange: The range of time when the caption is active.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(_:timeRange:)
-func NewAVCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
-	instance := getAVCaptionClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithText:timeRange:"), objc.String(text), timeRange)
-	return AVCaptionFromID(rv)
-}
-
-// Deprecated: Use [NewAVCaptionWithTextTimeRange] instead.
-//
-//go:fix inline
-func NewCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
-	return NewAVCaptionWithTextTimeRange(text, timeRange)
-}
-
-// Creates a caption that contains text and a time range.
-//
-// text: The text the caption displays.
-//
-// timeRange: The range of time when the caption is active.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(_:timeRange:)
-func (c AVCaption) InitWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
-	rv := objc.Send[AVCaption](c.ID, objc.Sel("initWithText:timeRange:"), objc.String(text), timeRange)
-	return rv
-}
+// Deprecated: use NewAVCaptionWithCoder instead.
+var NewCaptionWithCoder = NewAVCaptionWithCoder
 
 // Returns the background color at the index position.
 //
@@ -247,8 +188,8 @@ func (c AVCaption) InitWithTextTimeRange(text string, timeRange coremedia.CMTime
 // The background color.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/backgroundColorAtIndex:range:
-func (c AVCaption) BackgroundColorAtIndexRange(index int, outRange *foundation.NSRange) coregraphics.CGColorRef {
-	rv := objc.Send[coregraphics.CGColorRef](c.ID, objc.Sel("backgroundColorAtIndex:range:"), index, unsafe.Pointer(outRange))
+func (c AVCaption) BackgroundColorAtIndexRange(index int, outRange foundation.NSRange) coregraphics.CGColorRef {
+	rv := objc.Send[coregraphics.CGColorRef](c.ID, objc.Sel("backgroundColorAtIndex:range:"), index, outRange)
 	return coregraphics.CGColorRef(rv)
 }
 
@@ -263,8 +204,8 @@ func (c AVCaption) BackgroundColorAtIndexRange(index int, outRange *foundation.N
 // The text decoration.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/decorationAtIndex:range:
-func (c AVCaption) DecorationAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionDecoration {
-	rv := objc.Send[AVCaptionDecoration](c.ID, objc.Sel("decorationAtIndex:range:"), index, unsafe.Pointer(outRange))
+func (c AVCaption) DecorationAtIndexRange(index int, outRange foundation.NSRange) AVCaptionDecoration {
+	rv := objc.Send[AVCaptionDecoration](c.ID, objc.Sel("decorationAtIndex:range:"), index, outRange)
 	return AVCaptionDecoration(rv)
 }
 
@@ -279,8 +220,8 @@ func (c AVCaption) DecorationAtIndexRange(index int, outRange *foundation.NSRang
 // The font style.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/fontStyleAtIndex:range:
-func (c AVCaption) FontStyleAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionFontStyle {
-	rv := objc.Send[AVCaptionFontStyle](c.ID, objc.Sel("fontStyleAtIndex:range:"), index, unsafe.Pointer(outRange))
+func (c AVCaption) FontStyleAtIndexRange(index int, outRange foundation.NSRange) AVCaptionFontStyle {
+	rv := objc.Send[AVCaptionFontStyle](c.ID, objc.Sel("fontStyleAtIndex:range:"), index, outRange)
 	return AVCaptionFontStyle(rv)
 }
 
@@ -295,8 +236,8 @@ func (c AVCaption) FontStyleAtIndexRange(index int, outRange *foundation.NSRange
 // The font weight.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/fontWeightAtIndex:range:
-func (c AVCaption) FontWeightAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionFontWeight {
-	rv := objc.Send[AVCaptionFontWeight](c.ID, objc.Sel("fontWeightAtIndex:range:"), index, unsafe.Pointer(outRange))
+func (c AVCaption) FontWeightAtIndexRange(index int, outRange foundation.NSRange) AVCaptionFontWeight {
+	rv := objc.Send[AVCaptionFontWeight](c.ID, objc.Sel("fontWeightAtIndex:range:"), index, outRange)
 	return AVCaptionFontWeight(rv)
 }
 
@@ -317,8 +258,8 @@ func (c AVCaption) InitWithCoder(coder foundation.INSCoder) AVCaption {
 // The ruby text.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/rubyAtIndex:range:
-func (c AVCaption) RubyAtIndexRange(index int, outRange *foundation.NSRange) IAVCaptionRuby {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("rubyAtIndex:range:"), index, unsafe.Pointer(outRange))
+func (c AVCaption) RubyAtIndexRange(index int, outRange foundation.NSRange) IAVCaptionRuby {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("rubyAtIndex:range:"), index, outRange)
 	return AVCaptionRubyFromID(rv)
 }
 
@@ -333,8 +274,8 @@ func (c AVCaption) RubyAtIndexRange(index int, outRange *foundation.NSRange) IAV
 // The text color.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/textColorAtIndex:range:
-func (c AVCaption) TextColorAtIndexRange(index int, outRange *foundation.NSRange) coregraphics.CGColorRef {
-	rv := objc.Send[coregraphics.CGColorRef](c.ID, objc.Sel("textColorAtIndex:range:"), index, unsafe.Pointer(outRange))
+func (c AVCaption) TextColorAtIndexRange(index int, outRange foundation.NSRange) coregraphics.CGColorRef {
+	rv := objc.Send[coregraphics.CGColorRef](c.ID, objc.Sel("textColorAtIndex:range:"), index, outRange)
 	return coregraphics.CGColorRef(rv)
 }
 
@@ -349,8 +290,8 @@ func (c AVCaption) TextColorAtIndexRange(index int, outRange *foundation.NSRange
 // The text combine.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/textCombineAtIndex:range:
-func (c AVCaption) TextCombineAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionTextCombine {
-	rv := objc.Send[AVCaptionTextCombine](c.ID, objc.Sel("textCombineAtIndex:range:"), index, unsafe.Pointer(outRange))
+func (c AVCaption) TextCombineAtIndexRange(index int, outRange foundation.NSRange) AVCaptionTextCombine {
+	rv := objc.Send[AVCaptionTextCombine](c.ID, objc.Sel("textCombineAtIndex:range:"), index, outRange)
 	return AVCaptionTextCombine(rv)
 }
 func (c AVCaption) EncodeWithCoder(coder foundation.INSCoder) {
@@ -376,23 +317,6 @@ func (c AVCaption) EncodeWithCoder(coder foundation.INSCoder) {
 func (c AVCaption) Text() string {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("text"))
 	return foundation.NSStringFromID(rv).String()
-}
-
-// The time range over which the system presents the caption.
-//
-// # Discussion
-//
-// Apple iTT format only permits captions to have overlapping time ranges if
-// they’re associated with different regions.
-//
-// CEA608 closed caption time ranges can’t start with zero, because the
-// decoder needs transmission time. Align time ranges with the video frame
-// rate.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaption/timeRange
-func (c AVCaption) TimeRange() coremedia.CMTimeRange {
-	rv := objc.Send[coremedia.CMTimeRange](c.ID, objc.Sel("timeRange"))
-	return coremedia.CMTimeRange(rv)
 }
 
 // The region in which the caption exists.

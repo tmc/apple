@@ -126,12 +126,8 @@ func NewNSUserAutomatorTask() NSUserAutomatorTask {
 	return rv
 }
 
-// Deprecated: Use [NewNSUserAutomatorTask] instead.
-//
-//go:fix inline
-func NewUserAutomatorTask() NSUserAutomatorTask {
-	return NewNSUserAutomatorTask()
-}
+// Deprecated: use NewNSUserAutomatorTask instead.
+var NewUserAutomatorTask = NewNSUserAutomatorTask
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -165,12 +161,8 @@ func NewNSUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error)
 	return NSUserAutomatorTaskFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSUserAutomatorTaskWithURLError] instead.
-//
-//go:fix inline
-func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
-	return NewNSUserAutomatorTaskWithURLError(url)
-}
+// Deprecated: use NewNSUserAutomatorTaskWithURLError instead.
+var NewUserAutomatorTaskWithURLError = NewNSUserAutomatorTaskWithURLError
 
 // Execute the Automator workflow by providing it as securely coded input.
 //

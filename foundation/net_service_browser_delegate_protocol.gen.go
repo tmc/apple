@@ -161,13 +161,11 @@ func (o NSNetServiceBrowserDelegateObject) NetServiceBrowserDidNotSearch(browser
 //
 // # Discussion
 //
-// When `netServiceBrowser` receives a [stop()] message from its client,
-// `netServiceBrowser` sends a “ message to its delegate. The delegate then
-// performs any necessary cleanup.
+// When `netServiceBrowser` receives a [NSNetServiceBrowser.Stop] message from
+// its client, `netServiceBrowser` sends a “ message to its delegate. The
+// delegate then performs any necessary cleanup.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetServiceBrowserDelegate/netServiceBrowserDidStopSearch(_:)
-//
-// [stop()]: https://developer.apple.com/documentation/Foundation/NetServiceBrowser/stop()
 func (o NSNetServiceBrowserDelegateObject) NetServiceBrowserDidStopSearch(browser INSNetServiceBrowser) {
 	objc.Send[struct{}](o.ID, objc.Sel("netServiceBrowserDidStopSearch:"), browser)
 }
@@ -197,12 +195,9 @@ type NSNetServiceBrowserDelegateConfig struct {
 
 // NewNSNetServiceBrowserDelegate creates an Objective-C object implementing the [NSNetServiceBrowserDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSNetServiceBrowserDelegateObject] satisfies the [NSNetServiceBrowserDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -211,118 +206,118 @@ type NSNetServiceBrowserDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsnetservicebrowserdelegate
 func NewNSNetServiceBrowserDelegate(config NSNetServiceBrowserDelegateConfig) NSNetServiceBrowserDelegateObject {
-	instance, err := delegateClassNSNetServiceBrowserDelegate.New(&config, []bool{
-		config.NetServiceBrowserDidFindServiceMoreComing != nil,
-		config.NetServiceBrowserDidRemoveServiceMoreComing != nil,
-		config.NetServiceBrowserWillSearch != nil,
-		config.NetServiceBrowserDidStopSearch != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSNetServiceBrowserDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSNetServiceBrowserDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.NetServiceBrowserDidFindServiceMoreComing != nil {
+		fn := config.NetServiceBrowserDidFindServiceMoreComing
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("netServiceBrowser:didFindService:moreComing:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, serviceID objc.ID, moreComing bool) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSNetServiceBrowserDelegate", "netServiceBrowser:didFindService:moreComing:")
+					}
+				}()
+				browser := NSNetServiceBrowserFromID(browserID)
+				service := NSNetServiceFromID(serviceID)
+				fn(browser, service, moreComing)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.NetServiceBrowserDidRemoveServiceMoreComing != nil {
+		fn := config.NetServiceBrowserDidRemoveServiceMoreComing
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("netServiceBrowser:didRemoveService:moreComing:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, serviceID objc.ID, moreComing bool) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSNetServiceBrowserDelegate", "netServiceBrowser:didRemoveService:moreComing:")
+					}
+				}()
+				browser := NSNetServiceBrowserFromID(browserID)
+				service := NSNetServiceFromID(serviceID)
+				fn(browser, service, moreComing)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.NetServiceBrowserWillSearch != nil {
+		fn := config.NetServiceBrowserWillSearch
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("netServiceBrowserWillSearch:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSNetServiceBrowserDelegate", "netServiceBrowserWillSearch:")
+					}
+				}()
+				browser := NSNetServiceBrowserFromID(browserID)
+				fn(browser)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.NetServiceBrowserDidStopSearch != nil {
+		fn := config.NetServiceBrowserDidStopSearch
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("netServiceBrowserDidStopSearch:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSNetServiceBrowserDelegate", "netServiceBrowserDidStopSearch:")
+					}
+				}()
+				browser := NSNetServiceBrowserFromID(browserID)
+				fn(browser)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSNetServiceBrowserDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSNetServiceBrowserDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSNetServiceBrowserDelegateObjectFromID(instance)
 }
-
-// delegateClassNSNetServiceBrowserDelegate holds the Objective-C classes behind
-// [NewNSNetServiceBrowserDelegate]. Its methods are shared by every object and find the
-// object's [NSNetServiceBrowserDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSNetServiceBrowserDelegate = objc.NewDelegateClass("NSNetServiceBrowserDelegate",
-	objc.DelegateMethod{
-		Selector: "netServiceBrowser:didFindService:moreComing:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, serviceID objc.ID, moreComing bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.NetServiceBrowserDidFindServiceMoreComing == nil {
-				return
-			}
-			fn := _delegateConfig.NetServiceBrowserDidFindServiceMoreComing
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSNetServiceBrowserDelegate", "netServiceBrowser:didFindService:moreComing:")
-				}
-			}()
-			browser := NSNetServiceBrowserFromID(browserID)
-			service := NSNetServiceFromID(serviceID)
-			fn(browser, service, moreComing)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "netServiceBrowser:didRemoveService:moreComing:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, serviceID objc.ID, moreComing bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.NetServiceBrowserDidRemoveServiceMoreComing == nil {
-				return
-			}
-			fn := _delegateConfig.NetServiceBrowserDidRemoveServiceMoreComing
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSNetServiceBrowserDelegate", "netServiceBrowser:didRemoveService:moreComing:")
-				}
-			}()
-			browser := NSNetServiceBrowserFromID(browserID)
-			service := NSNetServiceFromID(serviceID)
-			fn(browser, service, moreComing)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "netServiceBrowserWillSearch:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.NetServiceBrowserWillSearch == nil {
-				return
-			}
-			fn := _delegateConfig.NetServiceBrowserWillSearch
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSNetServiceBrowserDelegate", "netServiceBrowserWillSearch:")
-				}
-			}()
-			browser := NSNetServiceBrowserFromID(browserID)
-			fn(browser)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "netServiceBrowserDidStopSearch:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.NetServiceBrowserDidStopSearch == nil {
-				return
-			}
-			fn := _delegateConfig.NetServiceBrowserDidStopSearch
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSNetServiceBrowserDelegate", "netServiceBrowserDidStopSearch:")
-				}
-			}()
-			browser := NSNetServiceBrowserFromID(browserID)
-			fn(browser)
-			_delegateDone = true
-		},
-	},
-)

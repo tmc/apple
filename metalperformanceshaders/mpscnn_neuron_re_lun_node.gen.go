@@ -99,12 +99,8 @@ func NewMPSCNNNeuronReLUNNode() MPSCNNNeuronReLUNNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNNeuronReLUNNode] instead.
-//
-//go:fix inline
-func NewCNNNeuronReLUNNode() MPSCNNNeuronReLUNNode {
-	return NewMPSCNNNeuronReLUNNode()
-}
+// Deprecated: use NewMPSCNNNeuronReLUNNode instead.
+var NewCNNNeuronReLUNNode = NewMPSCNNNeuronReLUNNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronReLUNNode/init(source:)
 func NewMPSCNNNeuronReLUNNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronReLUNNode {
@@ -113,12 +109,8 @@ func NewMPSCNNNeuronReLUNNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuron
 	return MPSCNNNeuronReLUNNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronReLUNNodeWithSource] instead.
-//
-//go:fix inline
-func NewCNNNeuronReLUNNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronReLUNNode {
-	return NewMPSCNNNeuronReLUNNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSCNNNeuronReLUNNodeWithSource instead.
+var NewCNNNeuronReLUNNodeWithSource = NewMPSCNNNeuronReLUNNodeWithSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronReLUNNode/init(source:a:b:)
 func NewMPSCNNNeuronReLUNNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronReLUNNode {
@@ -127,12 +119,8 @@ func NewMPSCNNNeuronReLUNNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32,
 	return MPSCNNNeuronReLUNNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronReLUNNodeWithSourceAB] instead.
-//
-//go:fix inline
-func NewCNNNeuronReLUNNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronReLUNNode {
-	return NewMPSCNNNeuronReLUNNodeWithSourceAB(sourceNode, a, b)
-}
+// Deprecated: use NewMPSCNNNeuronReLUNNodeWithSourceAB instead.
+var NewCNNNeuronReLUNNodeWithSourceAB = NewMPSCNNNeuronReLUNNodeWithSourceAB
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronReLUNNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronReLUNNode {
@@ -140,12 +128,8 @@ func NewMPSCNNNeuronReLUNNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, de
 	return MPSCNNNeuronReLUNNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronReLUNNodeWithSourceDescriptor] instead.
-//
-//go:fix inline
-func NewCNNNeuronReLUNNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronReLUNNode {
-	return NewMPSCNNNeuronReLUNNodeWithSourceDescriptor(sourceNode, descriptor)
-}
+// Deprecated: use NewMPSCNNNeuronReLUNNodeWithSourceDescriptor instead.
+var NewCNNNeuronReLUNNodeWithSourceDescriptor = NewMPSCNNNeuronReLUNNodeWithSourceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronReLUNNode/init(source:)
 func (c MPSCNNNeuronReLUNNode) InitWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronReLUNNode {

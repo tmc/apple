@@ -576,12 +576,8 @@ func NewNSURL() NSURL {
 	return rv
 }
 
-// Deprecated: Use [NewNSURL] instead.
-//
-//go:fix inline
-func NewURL() NSURL {
-	return NewNSURL()
-}
+// Deprecated: use NewNSURL instead.
+var NewURL = NewNSURL
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(absoluteURLWithDataRepresentation:relativeTo:)
 func NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
@@ -590,12 +586,8 @@ func NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseUR
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL] instead.
-//
-//go:fix inline
-func NewURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
-	return NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data, baseURL)
-}
+// Deprecated: use NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL instead.
+var NewURLAbsoluteURLWithDataRepresentationRelativeToURL = NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL
 
 // Returns a new URL made by resolving the alias file at `url`.
 //
@@ -637,12 +629,8 @@ func NewNSURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBook
 	return NSURLFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSURLByResolvingAliasFileAtURLOptionsError] instead.
-//
-//go:fix inline
-func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookmarkResolutionOptions) (NSURL, error) {
-	return NewNSURLByResolvingAliasFileAtURLOptionsError(url, options)
-}
+// Deprecated: use NewNSURLByResolvingAliasFileAtURLOptionsError instead.
+var NewURLByResolvingAliasFileAtURLOptionsError = NewNSURLByResolvingAliasFileAtURLOptionsError
 
 // Initializes a newly created NSURL that points to a location specified by
 // resolving bookmark data.
@@ -676,12 +664,8 @@ func NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError
 	return NSURLFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError] instead.
-//
-//go:fix inline
-func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData INSData, options NSURLBookmarkResolutionOptions, relativeURL INSURL, isStale *bool) (NSURL, error) {
-	return NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData, options, relativeURL, isStale)
-}
+// Deprecated: use NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError instead.
+var NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError = NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError
 
 // Initializes a URL object with a C string representing a local file system
 // path.
@@ -711,12 +695,8 @@ func NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path st
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL] instead.
-//
-//go:fix inline
-func NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
-	return NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path, isDir, baseURL)
-}
+// Deprecated: use NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL instead.
+var NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL = NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL
 
 // Initializes a newly created NSURL referencing the local file or directory
 // at `path`.
@@ -757,12 +737,8 @@ func NewNSURLFileURLWithPath(path string) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLFileURLWithPath] instead.
-//
-//go:fix inline
-func NewURLFileURLWithPath(path string) NSURL {
-	return NewNSURLFileURLWithPath(path)
-}
+// Deprecated: use NewNSURLFileURLWithPath instead.
+var NewURLFileURLWithPath = NewNSURLFileURLWithPath
 
 // Initializes a newly created NSURL referencing the local file or directory
 // at `path`.
@@ -796,12 +772,8 @@ func NewNSURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLFileURLWithPathIsDirectory] instead.
-//
-//go:fix inline
-func NewURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
-	return NewNSURLFileURLWithPathIsDirectory(path, isDir)
-}
+// Deprecated: use NewNSURLFileURLWithPathIsDirectory instead.
+var NewURLFileURLWithPathIsDirectory = NewNSURLFileURLWithPathIsDirectory
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:isDirectory:relativeTo:)
 func NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
@@ -810,12 +782,8 @@ func NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, ba
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLFileURLWithPathIsDirectoryRelativeToURL] instead.
-//
-//go:fix inline
-func NewURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
-	return NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path, isDir, baseURL)
-}
+// Deprecated: use NewNSURLFileURLWithPathIsDirectoryRelativeToURL instead.
+var NewURLFileURLWithPathIsDirectoryRelativeToURL = NewNSURLFileURLWithPathIsDirectoryRelativeToURL
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:relativeTo:)
 func NewNSURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
@@ -824,12 +792,8 @@ func NewNSURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLFileURLWithPathRelativeToURL] instead.
-//
-//go:fix inline
-func NewURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
-	return NewNSURLFileURLWithPathRelativeToURL(path, baseURL)
-}
+// Deprecated: use NewNSURLFileURLWithPathRelativeToURL instead.
+var NewURLFileURLWithPathRelativeToURL = NewNSURLFileURLWithPathRelativeToURL
 
 // Reads an NSURL object off of the specified pasteboard.
 //
@@ -846,12 +810,8 @@ func NewNSURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLFromPasteboard] instead.
-//
-//go:fix inline
-func NewURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
-	return NewNSURLFromPasteboard(pasteBoard)
-}
+// Deprecated: use NewNSURLFromPasteboard instead.
+var NewURLFromPasteboard = NewNSURLFromPasteboard
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(coder:)
 func NewNSURLWithCoder(coder INSCoder) NSURL {
@@ -860,12 +820,8 @@ func NewNSURLWithCoder(coder INSCoder) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLWithCoder] instead.
-//
-//go:fix inline
-func NewURLWithCoder(coder INSCoder) NSURL {
-	return NewNSURLWithCoder(coder)
-}
+// Deprecated: use NewNSURLWithCoder instead.
+var NewURLWithCoder = NewNSURLWithCoder
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(dataRepresentation:relativeTo:)
 func NewNSURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
@@ -874,12 +830,8 @@ func NewNSURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) N
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLWithDataRepresentationRelativeToURL] instead.
-//
-//go:fix inline
-func NewURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
-	return NewNSURLWithDataRepresentationRelativeToURL(data, baseURL)
-}
+// Deprecated: use NewNSURLWithDataRepresentationRelativeToURL instead.
+var NewURLWithDataRepresentationRelativeToURL = NewNSURLWithDataRepresentationRelativeToURL
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(pasteboardPropertyList:ofType:)
 func NewNSURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
@@ -888,12 +840,8 @@ func NewNSURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, t
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLWithPasteboardPropertyListOfType] instead.
-//
-//go:fix inline
-func NewURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
-	return NewNSURLWithPasteboardPropertyListOfType(propertyList, type_)
-}
+// Deprecated: use NewNSURLWithPasteboardPropertyListOfType instead.
+var NewURLWithPasteboardPropertyListOfType = NewNSURLWithPasteboardPropertyListOfType
 
 // Initializes a newly created NSURL with a specified scheme, host, and path.
 //
@@ -923,12 +871,8 @@ func NewNSURLWithSchemeHostPath(scheme string, host string, path string) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLWithSchemeHostPath] instead.
-//
-//go:fix inline
-func NewURLWithSchemeHostPath(scheme string, host string, path string) NSURL {
-	return NewNSURLWithSchemeHostPath(scheme, host, path)
-}
+// Deprecated: use NewNSURLWithSchemeHostPath instead.
+var NewURLWithSchemeHostPath = NewNSURLWithSchemeHostPath
 
 // Initializes an NSURL object with a provided URL string.
 //
@@ -961,12 +905,8 @@ func NewNSURLWithString(URLString string) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLWithString] instead.
-//
-//go:fix inline
-func NewURLWithString(URLString string) NSURL {
-	return NewNSURLWithString(URLString)
-}
+// Deprecated: use NewNSURLWithString instead.
+var NewURLWithString = NewNSURLWithString
 
 // Creates an instance from the provided string, optionally IDNA- and
 // percent-encoding any invalid characters.
@@ -989,12 +929,8 @@ func NewNSURLWithStringEncodingInvalidCharacters(URLString string, encodingInval
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLWithStringEncodingInvalidCharacters] instead.
-//
-//go:fix inline
-func NewURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURL {
-	return NewNSURLWithStringEncodingInvalidCharacters(URLString, encodingInvalidCharacters)
-}
+// Deprecated: use NewNSURLWithStringEncodingInvalidCharacters instead.
+var NewURLWithStringEncodingInvalidCharacters = NewNSURLWithStringEncodingInvalidCharacters
 
 // Initializes an NSURL object with a base URL and a relative string.
 //
@@ -1038,12 +974,8 @@ func NewNSURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLWithStringRelativeToURL] instead.
-//
-//go:fix inline
-func NewURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
-	return NewNSURLWithStringRelativeToURL(URLString, baseURL)
-}
+// Deprecated: use NewNSURLWithStringRelativeToURL instead.
+var NewURLWithStringRelativeToURL = NewNSURLWithStringRelativeToURL
 
 // Initializes an NSURL object with a provided URL string.
 //
@@ -2540,14 +2472,12 @@ func (u NSURL) Fragment() string {
 // # Discussion
 //
 // This property contains the host, unescaped using the
-// [replacingPercentEscapes(using:)] method. If the receiver does not conform
-// to RFC 1808, this property contains `nil`. For example, in the URL
-// `http://www.example.com/index.html`, the host is
+// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. If the
+// receiver does not conform to RFC 1808, this property contains `nil`. For
+// example, in the URL `http://www.example.com/index.html`, the host is
 // `www.ExampleXCUIElementTypeCom()`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/host
-//
-// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) Host() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("host"))
 	return NSStringFromID(rv).String()
@@ -2558,12 +2488,11 @@ func (u NSURL) Host() string {
 // # Discussion
 //
 // This property contains the last path component, unescaped using the
-// [replacingPercentEscapes(using:)] method. For example, in the URL
-// `file:///path/to/file`, the last path component is `file`.
+// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. For
+// example, in the URL `file:///path/to/file`, the last path component is
+// `file`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/lastPathComponent
-//
-// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) LastPathComponent() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("lastPathComponent"))
 	return NSStringFromID(rv).String()
@@ -2608,8 +2537,8 @@ func (u NSURL) Password() string {
 // # Discussion
 //
 // This property contains the path, unescaped using the
-// [replacingPercentEscapes(using:)] method. If the receiver does not conform
-// to RFC 1808, this property contains `nil`.
+// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. If the
+// receiver does not conform to RFC 1808, this property contains `nil`.
 //
 // If the receiver contains a file or file reference URL (as determined with
 // [NSURL.FileURL]), this property’s value is suitable for input into
@@ -2633,8 +2562,6 @@ func (u NSURL) Password() string {
 // `http://www.example.com/index.html`, the path is `/index.html`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/path
-//
-// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) Path() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("path"))
 	return NSStringFromID(rv).String()
@@ -2645,14 +2572,12 @@ func (u NSURL) Path() string {
 // # Discussion
 //
 // This property contains an array containing the individual path components
-// of the URL, each unescaped using the [replacingPercentEscapes(using:)]
-// method. For example, in the URL `file:///directory/directory%202/file`, the
-// path components array would be `@[@"/", @"directory", @"directory 2",
-// @"file"]`.
+// of the URL, each unescaped using the
+// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. For
+// example, in the URL `file:///directory/directory%202/file`, the path
+// components array would be `@[@"/", @"directory", @"directory 2", @"file"]`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/pathComponents
-//
-// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) PathComponents() []string {
 	rv := objc.Send[[]objc.ID](u.ID, objc.Sel("pathComponents"))
 	return objc.ConvertSliceToStrings(rv)
@@ -2667,12 +2592,11 @@ func (u NSURL) PathComponents() []string {
 // # Discussion
 //
 // This property contains the path extension, unescaped using the
-// [replacingPercentEscapes(using:)] method. For example, in the URL
-// `file:///path/to/file.txt`, the path extension is `txt`.
+// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. For
+// example, in the URL `file:///path/to/file.txt`, the path extension is
+// `txt`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/pathExtension
-//
-// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) PathExtension() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("pathExtension"))
 	return NSStringFromID(rv).String()
@@ -2792,13 +2716,12 @@ func (u NSURL) StandardizedURL() INSURL {
 // # Discussion
 //
 // This property contains the user name, unescaped using the
-// [replacingPercentEscapes(using:)] method. If the receiver’s URL does not
-// conform to RFC 1808, this property returns `nil`. For example, in the URL
-// `ftp://username@www.example.com/`, the user name is `username`.
+// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. If the
+// receiver’s URL does not conform to RFC 1808, this property returns `nil`.
+// For example, in the URL `ftp://username@www.example.com/`, the user name is
+// `username`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/user
-//
-// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) User() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("user"))
 	return NSStringFromID(rv).String()

@@ -96,11 +96,16 @@ func NewMTL4NewBinaryFunctionCompletionHandlerBlock(handler MTL4NewBinaryFunctio
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive MTL4BinaryFunction
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTL4BinaryFunctionObjectFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})
@@ -115,11 +120,16 @@ func NewMTL4NewMachineLearningPipelineStateCompletionHandlerBlock(handler MTL4Ne
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive MTL4MachineLearningPipelineState
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTL4MachineLearningPipelineStateObjectFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})
@@ -227,12 +237,13 @@ func NewMTLDeviceNotificationHandlerBlock(handler MTLDeviceNotificationHandler) 
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 string) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive MTLDevice
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTLDeviceObjectFromID(primitiveID)
 		}
+		var extra0 string = objc.IDToString(extra0ID)
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -410,11 +421,16 @@ func NewMTLNewComputePipelineStateCompletionHandlerBlock(handler MTLNewComputePi
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive MTLComputePipelineState
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTLComputePipelineStateObjectFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})
@@ -429,11 +445,21 @@ func NewMTLNewComputePipelineStateWithReflectionCompletionHandlerBlock(handler M
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 MTLComputePipelineReflection, extra1 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1ID objc.ID) {
 		var primitive MTLComputePipelineState
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTLComputePipelineStateObjectFromID(primitiveID)
+		}
+		var extra0 MTLComputePipelineReflection
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = MTLComputePipelineReflectionFromID(extra0ID)
+		}
+		var extra1 foundation.NSError
+		if extra1ID != 0 {
+			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
+			extra1 = foundation.NSErrorFromID(extra1ID)
 		}
 		handler(primitive, extra0, extra1)
 	})
@@ -448,11 +474,16 @@ func NewMTLNewDynamicLibraryCompletionHandlerBlock(handler MTLNewDynamicLibraryC
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive MTLDynamicLibrary
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTLDynamicLibraryObjectFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})
@@ -467,11 +498,16 @@ func NewMTLNewLibraryCompletionHandlerBlock(handler MTLNewLibraryCompletionHandl
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive MTLLibrary
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTLLibraryObjectFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})
@@ -486,11 +522,16 @@ func NewMTLNewRenderPipelineStateCompletionHandlerBlock(handler MTLNewRenderPipe
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive MTLRenderPipelineState
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTLRenderPipelineStateObjectFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})
@@ -505,11 +546,21 @@ func NewMTLNewRenderPipelineStateWithReflectionCompletionHandlerBlock(handler MT
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 MTLRenderPipelineReflection, extra1 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1ID objc.ID) {
 		var primitive MTLRenderPipelineState
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = MTLRenderPipelineStateObjectFromID(primitiveID)
+		}
+		var extra0 MTLRenderPipelineReflection
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = MTLRenderPipelineReflectionFromID(extra0ID)
+		}
+		var extra1 foundation.NSError
+		if extra1ID != 0 {
+			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
+			extra1 = foundation.NSErrorFromID(extra1ID)
 		}
 		handler(primitive, extra0, extra1)
 	})

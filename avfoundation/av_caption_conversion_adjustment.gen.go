@@ -101,12 +101,8 @@ func NewAVCaptionConversionAdjustment() AVCaptionConversionAdjustment {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptionConversionAdjustment] instead.
-//
-//go:fix inline
-func NewCaptionConversionAdjustment() AVCaptionConversionAdjustment {
-	return NewAVCaptionConversionAdjustment()
-}
+// Deprecated: use NewAVCaptionConversionAdjustment instead.
+var NewCaptionConversionAdjustment = NewAVCaptionConversionAdjustment
 
 // The type of caption conversion adjustment.
 //

@@ -102,12 +102,8 @@ func NewMPSImageIntegralOfSquares() MPSImageIntegralOfSquares {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageIntegralOfSquares] instead.
-//
-//go:fix inline
-func NewImageIntegralOfSquares() MPSImageIntegralOfSquares {
-	return NewMPSImageIntegralOfSquares()
-}
+// Deprecated: use NewMPSImageIntegralOfSquares instead.
+var NewImageIntegralOfSquares = NewMPSImageIntegralOfSquares
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageIntegralOfSquaresWithCoder(aDecoder foundation.INSCoder) MPSImageIntegralOfSquares {
@@ -116,12 +112,8 @@ func NewMPSImageIntegralOfSquaresWithCoder(aDecoder foundation.INSCoder) MPSImag
 	return MPSImageIntegralOfSquaresFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageIntegralOfSquaresWithCoder] instead.
-//
-//go:fix inline
-func NewImageIntegralOfSquaresWithCoder(aDecoder foundation.INSCoder) MPSImageIntegralOfSquares {
-	return NewMPSImageIntegralOfSquaresWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageIntegralOfSquaresWithCoder instead.
+var NewImageIntegralOfSquaresWithCoder = NewMPSImageIntegralOfSquaresWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageIntegralOfSquaresWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageIntegralOfSquares {
@@ -130,12 +122,8 @@ func NewMPSImageIntegralOfSquaresWithCoderDevice(aDecoder foundation.INSCoder, d
 	return MPSImageIntegralOfSquaresFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageIntegralOfSquaresWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageIntegralOfSquaresWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageIntegralOfSquares {
-	return NewMPSImageIntegralOfSquaresWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageIntegralOfSquaresWithCoderDevice instead.
+var NewImageIntegralOfSquaresWithCoderDevice = NewMPSImageIntegralOfSquaresWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageIntegralOfSquaresWithDevice(device metal.MTLDevice) MPSImageIntegralOfSquares {
@@ -144,9 +132,5 @@ func NewMPSImageIntegralOfSquaresWithDevice(device metal.MTLDevice) MPSImageInte
 	return MPSImageIntegralOfSquaresFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageIntegralOfSquaresWithDevice] instead.
-//
-//go:fix inline
-func NewImageIntegralOfSquaresWithDevice(device metal.MTLDevice) MPSImageIntegralOfSquares {
-	return NewMPSImageIntegralOfSquaresWithDevice(device)
-}
+// Deprecated: use NewMPSImageIntegralOfSquaresWithDevice instead.
+var NewImageIntegralOfSquaresWithDevice = NewMPSImageIntegralOfSquaresWithDevice

@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -45,11 +44,6 @@ func (ac AVCaptionConversionTimeRangeAdjustmentClass) Alloc() AVCaptionConversio
 // An object that describes an adjustment to the time range of one or more
 // captions.
 //
-// # Accessing time offsets
-//
-//   - [AVCaptionConversionTimeRangeAdjustment.StartTimeOffset]: The time value by which the system offsets the start times of captions to correct a problem.
-//   - [AVCaptionConversionTimeRangeAdjustment.DurationOffset]: The time value by which the system offsets the durations of captions to correct a problem.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionTimeRangeAdjustment
 type AVCaptionConversionTimeRangeAdjustment struct {
 	AVCaptionConversionAdjustment
@@ -68,21 +62,9 @@ func AVCaptionConversionTimeRangeAdjustmentFromID(id objc.ID) AVCaptionConversio
 
 // An interface definition for the [AVCaptionConversionTimeRangeAdjustment] class.
 //
-// # Accessing time offsets
-//
-//   - [IAVCaptionConversionTimeRangeAdjustment.StartTimeOffset]: The time value by which the system offsets the start times of captions to correct a problem.
-//   - [IAVCaptionConversionTimeRangeAdjustment.DurationOffset]: The time value by which the system offsets the durations of captions to correct a problem.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionTimeRangeAdjustment
 type IAVCaptionConversionTimeRangeAdjustment interface {
 	IAVCaptionConversionAdjustment
-
-	// Topic: Accessing time offsets
-
-	// The time value by which the system offsets the start times of captions to correct a problem.
-	StartTimeOffset() coremedia.CMTime
-	// The time value by which the system offsets the durations of captions to correct a problem.
-	DurationOffset() coremedia.CMTime
 }
 
 // Init initializes the instance.
@@ -104,35 +86,5 @@ func NewAVCaptionConversionTimeRangeAdjustment() AVCaptionConversionTimeRangeAdj
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptionConversionTimeRangeAdjustment] instead.
-//
-//go:fix inline
-func NewCaptionConversionTimeRangeAdjustment() AVCaptionConversionTimeRangeAdjustment {
-	return NewAVCaptionConversionTimeRangeAdjustment()
-}
-
-// The time value by which the system offsets the start times of captions to
-// correct a problem.
-//
-// # Discussion
-//
-// The value may any numeric value, positive, negative, or zero.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionTimeRangeAdjustment/startTimeOffset
-func (c AVCaptionConversionTimeRangeAdjustment) StartTimeOffset() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("startTimeOffset"))
-	return coremedia.CMTime(rv)
-}
-
-// The time value by which the system offsets the durations of captions to
-// correct a problem.
-//
-// # Discussion
-//
-// The value may any numeric value, positive, negative, or zero.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionTimeRangeAdjustment/durationOffset
-func (c AVCaptionConversionTimeRangeAdjustment) DurationOffset() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("durationOffset"))
-	return coremedia.CMTime(rv)
-}
+// Deprecated: use NewAVCaptionConversionTimeRangeAdjustment instead.
+var NewCaptionConversionTimeRangeAdjustment = NewAVCaptionConversionTimeRangeAdjustment

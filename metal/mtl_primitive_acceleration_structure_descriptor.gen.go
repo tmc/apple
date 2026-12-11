@@ -153,12 +153,8 @@ func NewMTLPrimitiveAccelerationStructureDescriptor() MTLPrimitiveAccelerationSt
 	return rv
 }
 
-// Deprecated: Use [NewMTLPrimitiveAccelerationStructureDescriptor] instead.
-//
-//go:fix inline
-func NewPrimitiveAccelerationStructureDescriptor() MTLPrimitiveAccelerationStructureDescriptor {
-	return NewMTLPrimitiveAccelerationStructureDescriptor()
-}
+// Deprecated: use NewMTLPrimitiveAccelerationStructureDescriptor instead.
+var NewPrimitiveAccelerationStructureDescriptor = NewMTLPrimitiveAccelerationStructureDescriptor
 
 // Creates a new primitive descriptor.
 //

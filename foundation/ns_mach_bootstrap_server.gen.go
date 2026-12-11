@@ -47,11 +47,9 @@ func (nc NSMachBootstrapServerClass) Alloc() NSMachBootstrapServer {
 //
 // Port removal functionality is not supported in [NSMachBootstrapServer]; if
 // you want to cancel a service, you have to destroy the port (invalidate the
-// [NSMachPort] given to [registerPort:name:]).
+// [NSMachPort] given to [NSMachBootstrapServer.RegisterPortName]).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMachBootstrapServer
-//
-// [registerPort:name:]: https://developer.apple.com/documentation/Foundation/NSMachBootstrapServer/registerPort:name:
 type NSMachBootstrapServer struct {
 	NSPortNameServer
 }
@@ -92,9 +90,5 @@ func NewNSMachBootstrapServer() NSMachBootstrapServer {
 	return rv
 }
 
-// Deprecated: Use [NewNSMachBootstrapServer] instead.
-//
-//go:fix inline
-func NewMachBootstrapServer() NSMachBootstrapServer {
-	return NewNSMachBootstrapServer()
-}
+// Deprecated: use NewNSMachBootstrapServer instead.
+var NewMachBootstrapServer = NewNSMachBootstrapServer

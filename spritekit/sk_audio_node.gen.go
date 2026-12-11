@@ -175,12 +175,8 @@ func NewSKAudioNode() SKAudioNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKAudioNode] instead.
-//
-//go:fix inline
-func NewAudioNode() SKAudioNode {
-	return NewSKAudioNode()
-}
+// Deprecated: use NewSKAudioNode instead.
+var NewAudioNode = NewSKAudioNode
 
 // Initializes an audio node from an AVFoundation audio node.
 //
@@ -201,12 +197,8 @@ func NewSKAudioNodeWithAVAudioNode(node avfaudio.AVAudioNode) SKAudioNode {
 	return SKAudioNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKAudioNodeWithAVAudioNode] instead.
-//
-//go:fix inline
-func NewAudioNodeWithAVAudioNode(node avfaudio.AVAudioNode) SKAudioNode {
-	return NewSKAudioNodeWithAVAudioNode(node)
-}
+// Deprecated: use NewSKAudioNodeWithAVAudioNode instead.
+var NewAudioNodeWithAVAudioNode = NewSKAudioNodeWithAVAudioNode
 
 // Tells you when to initialize an audio node that has been unarchived.
 //
@@ -222,12 +214,8 @@ func NewSKAudioNodeWithCoder(aDecoder foundation.INSCoder) SKAudioNode {
 	return SKAudioNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKAudioNodeWithCoder] instead.
-//
-//go:fix inline
-func NewAudioNodeWithCoder(aDecoder foundation.INSCoder) SKAudioNode {
-	return NewSKAudioNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKAudioNodeWithCoder instead.
+var NewAudioNodeWithCoder = NewSKAudioNodeWithCoder
 
 // Initializes an audio node from an audio asset with the specified filename.
 //
@@ -251,12 +239,8 @@ func NewSKAudioNodeWithFileNamed(name string) SKAudioNode {
 	return SKAudioNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKAudioNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewAudioNodeWithFileNamed(name string) SKAudioNode {
-	return NewSKAudioNodeWithFileNamed(name)
-}
+// Deprecated: use NewSKAudioNodeWithFileNamed instead.
+var NewAudioNodeWithFileNamed = NewSKAudioNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKAudioNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKAudioNode, error) {
@@ -272,12 +256,8 @@ func NewSKAudioNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 	return SKAudioNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKAudioNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewAudioNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKAudioNode, error) {
-	return NewSKAudioNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKAudioNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewAudioNodeWithFileNamedSecurelyWithClassesAndError = NewSKAudioNodeWithFileNamedSecurelyWithClassesAndError
 
 // Initializes an audio node from an audio asset with the specified URL.
 //
@@ -294,12 +274,8 @@ func NewSKAudioNodeWithURL(url foundation.NSURL) SKAudioNode {
 	return SKAudioNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKAudioNodeWithURL] instead.
-//
-//go:fix inline
-func NewAudioNodeWithURL(url foundation.NSURL) SKAudioNode {
-	return NewSKAudioNodeWithURL(url)
-}
+// Deprecated: use NewSKAudioNodeWithURL instead.
+var NewAudioNodeWithURL = NewSKAudioNodeWithURL
 
 // Initializes an audio node from an AVFoundation audio node.
 //

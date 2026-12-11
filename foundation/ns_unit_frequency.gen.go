@@ -112,12 +112,8 @@ func NewNSUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
 	return UnitFrequencyFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitFrequencyWithCoder] instead.
-//
-//go:fix inline
-func NewUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
-	return NewNSUnitFrequencyWithCoder(coder)
-}
+// Deprecated: use NewNSUnitFrequencyWithCoder instead.
+var NewUnitFrequencyWithCoder = NewNSUnitFrequencyWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -134,12 +130,8 @@ func NewNSUnitFrequencyWithSymbol(symbol string) UnitFrequency {
 	return UnitFrequencyFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitFrequencyWithSymbol] instead.
-//
-//go:fix inline
-func NewUnitFrequencyWithSymbol(symbol string) UnitFrequency {
-	return NewNSUnitFrequencyWithSymbol(symbol)
-}
+// Deprecated: use NewNSUnitFrequencyWithSymbol instead.
+var NewUnitFrequencyWithSymbol = NewNSUnitFrequencyWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -164,12 +156,8 @@ func NewNSUnitFrequencyWithSymbolConverter(symbol string, converter INSUnitConve
 	return UnitFrequencyFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitFrequencyWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewUnitFrequencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFrequency {
-	return NewNSUnitFrequencyWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSUnitFrequencyWithSymbolConverter instead.
+var NewUnitFrequencyWithSymbolConverter = NewNSUnitFrequencyWithSymbolConverter
 
 // The terahertz unit of frequency.
 //

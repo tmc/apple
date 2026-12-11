@@ -153,12 +153,8 @@ func NewNSClassDescription() NSClassDescription {
 	return rv
 }
 
-// Deprecated: Use [NewNSClassDescription] instead.
-//
-//go:fix inline
-func NewClassDescription() NSClassDescription {
-	return NewNSClassDescription()
-}
+// Deprecated: use NewNSClassDescription instead.
+var NewClassDescription = NewNSClassDescription
 
 // Returns the class description for a given class.
 //
@@ -189,12 +185,8 @@ func NewNSClassDescriptionForClass(aClass objc.Class) NSClassDescription {
 	return NSClassDescriptionFromID(rv)
 }
 
-// Deprecated: Use [NewNSClassDescriptionForClass] instead.
-//
-//go:fix inline
-func NewClassDescriptionForClass(aClass objc.Class) NSClassDescription {
-	return NewNSClassDescriptionForClass(aClass)
-}
+// Deprecated: use NewNSClassDescriptionForClass instead.
+var NewClassDescriptionForClass = NewNSClassDescriptionForClass
 
 // Overridden by subclasses to return the name of the inverse relationship
 // from a relationship specified by a given key.

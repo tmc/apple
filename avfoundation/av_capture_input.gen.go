@@ -112,12 +112,8 @@ func NewAVCaptureInput() AVCaptureInput {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureInput] instead.
-//
-//go:fix inline
-func NewCaptureInput() AVCaptureInput {
-	return NewAVCaptureInput()
-}
+// Deprecated: use NewAVCaptureInput instead.
+var NewCaptureInput = NewAVCaptureInput
 
 // The ports available on a capture input.
 //

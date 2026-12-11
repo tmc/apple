@@ -126,12 +126,8 @@ func NewMTLVertexAttribute() MTLVertexAttribute {
 	return rv
 }
 
-// Deprecated: Use [NewMTLVertexAttribute] instead.
-//
-//go:fix inline
-func NewVertexAttribute() MTLVertexAttribute {
-	return NewMTLVertexAttribute()
-}
+// Deprecated: use NewMTLVertexAttribute instead.
+var NewVertexAttribute = NewMTLVertexAttribute
 
 // The name of the attribute.
 //

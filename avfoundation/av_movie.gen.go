@@ -182,12 +182,8 @@ func NewAVMovie() AVMovie {
 	return rv
 }
 
-// Deprecated: Use [NewAVMovie] instead.
-//
-//go:fix inline
-func NewMovie() AVMovie {
-	return NewAVMovie()
-}
+// Deprecated: use NewAVMovie instead.
+var NewMovie = NewAVMovie
 
 // Creates an asset that models the media at the specified URL.
 //
@@ -199,12 +195,8 @@ func NewAVMovieAssetWithURL(URL foundation.NSURL) AVMovie {
 	return AVMovieFromID(rv)
 }
 
-// Deprecated: Use [NewAVMovieAssetWithURL] instead.
-//
-//go:fix inline
-func NewMovieAssetWithURL(URL foundation.NSURL) AVMovie {
-	return NewAVMovieAssetWithURL(URL)
-}
+// Deprecated: use NewAVMovieAssetWithURL instead.
+var NewMovieAssetWithURL = NewAVMovieAssetWithURL
 
 // Creates a movie object from a movie file’s data.
 //
@@ -224,12 +216,8 @@ func NewAVMovieWithDataOptions(data foundation.NSData, options foundation.INSDic
 	return AVMovieFromID(rv)
 }
 
-// Deprecated: Use [NewAVMovieWithDataOptions] instead.
-//
-//go:fix inline
-func NewMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVMovie {
-	return NewAVMovieWithDataOptions(data, options)
-}
+// Deprecated: use NewAVMovieWithDataOptions instead.
+var NewMovieWithDataOptions = NewAVMovieWithDataOptions
 
 // Creates a movie object from a movie header stored in a QuickTime movie file
 // of ISO base media file.
@@ -250,12 +238,8 @@ func NewAVMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictio
 	return AVMovieFromID(rv)
 }
 
-// Deprecated: Use [NewAVMovieWithURLOptions] instead.
-//
-//go:fix inline
-func NewMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMovie {
-	return NewAVMovieWithURLOptions(URL, options)
-}
+// Deprecated: use NewAVMovieWithURLOptions instead.
+var NewMovieWithURLOptions = NewAVMovieWithURLOptions
 
 // Creates a movie object from a movie header stored in a QuickTime movie file
 // of ISO base media file.
@@ -326,12 +310,12 @@ func (m AVMovie) IsCompatibleWithFileType(fileType AVFileType) bool {
 // [NSData]: https://developer.apple.com/documentation/Foundation/NSData
 func (m AVMovie) MovieHeaderWithFileTypeError(fileType AVFileType) (foundation.NSData, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("movieHeaderWithFileType:error:"), objc.String(string(fileType)), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[foundation.NSData](m.ID, objc.Sel("movieHeaderWithFileType:error:"), objc.String(string(fileType)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return foundation.NSDataFromID(rv), nil
+	return rv, nil
 
 }
 
@@ -452,8 +436,8 @@ func (m AVMovie) ContainsMovieFragments() bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/url
 func (m AVMovie) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }
 
 // A data object that contains the movie file’s data.
@@ -464,8 +448,8 @@ func (m AVMovie) URL() foundation.NSURL {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/data
 func (m AVMovie) Data() foundation.NSData {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("data"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](m.ID, objc.Sel("data"))
+	return foundation.NSData(rv)
 }
 
 // The default storage container for media data added to a movie.

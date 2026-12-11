@@ -107,12 +107,8 @@ func NewAVExternalSyncDeviceDiscoverySession() AVExternalSyncDeviceDiscoverySess
 	return rv
 }
 
-// Deprecated: Use [NewAVExternalSyncDeviceDiscoverySession] instead.
-//
-//go:fix inline
-func NewExternalSyncDeviceDiscoverySession() AVExternalSyncDeviceDiscoverySession {
-	return NewAVExternalSyncDeviceDiscoverySession()
-}
+// Deprecated: use NewAVExternalSyncDeviceDiscoverySession instead.
+var NewExternalSyncDeviceDiscoverySession = NewAVExternalSyncDeviceDiscoverySession
 
 // An array of external sync devices connected to this host.
 //

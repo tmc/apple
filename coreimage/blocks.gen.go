@@ -46,8 +46,11 @@ func NewMTLTextureVoidBlock(handler MTLTextureVoidHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block) metal.MTLTexture {
-		return handler()
+	block := objc.NewBlock(func(b objc.Block) objc.ID {
+		if r := handler(); r != nil {
+			return r.GetID()
+		}
+		return 0
 	})
 	return objc.ID(block), func() { block.Release() }
 }

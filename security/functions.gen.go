@@ -4,7 +4,6 @@ package security
 
 import (
 	"fmt"
-	"math"
 	"runtime"
 	"unsafe"
 
@@ -153,16 +152,17 @@ func ffiBoolToUintptr(b bool) uintptr {
 	return 0
 }
 
-var _authorizationCopyInfo func(authorization AuthorizationRef, tag AuthorizationString, info **AuthorizationItemSet) int32
+var _authorizationCopyInfoSymbol uintptr
 var _authorizationCopyInfoErr error
 
 // TryAuthorizationCopyInfo is like [AuthorizationCopyInfo] but returns an error
 // instead of panicking if AuthorizationCopyInfo is unavailable at run time.
 func TryAuthorizationCopyInfo(authorization AuthorizationRef, tag AuthorizationString, info **AuthorizationItemSet) (int32, error) {
-	if _authorizationCopyInfo == nil {
+	if _authorizationCopyInfoSymbol == 0 {
 		return 0, symbolCallError("AuthorizationCopyInfo", "10.0", _authorizationCopyInfoErr)
 	}
-	return _authorizationCopyInfo(authorization, tag, info), nil
+	_r1 := appleffi.Call3(_authorizationCopyInfoSymbol, uintptr(authorization), uintptr(unsafe.Pointer(tag)), uintptr(unsafe.Pointer(info)))
+	return int32(_r1), nil
 }
 
 // AuthorizationCopyInfo retrieves supporting data such as the user name and other information gathered during evaluation of authorization.
@@ -735,16 +735,17 @@ func CMSDecoderCopySignerSigningTime(cmsDecoder CMSDecoderRef, signerIndex uintp
 	return result
 }
 
-var _cMSDecoderCopySignerStatus func(cmsDecoder CMSDecoderRef, signerIndex uintptr, policyOrArray corefoundation.CFTypeRef, evaluateSecTrust bool, signerStatusOut *CMSSignerStatus, secTrustOut *SecTrustRef, certVerifyResultCodeOut *int32) int32
+var _cMSDecoderCopySignerStatusSymbol uintptr
 var _cMSDecoderCopySignerStatusErr error
 
 // TryCMSDecoderCopySignerStatus is like [CMSDecoderCopySignerStatus] but returns an error
 // instead of panicking if CMSDecoderCopySignerStatus is unavailable at run time.
 func TryCMSDecoderCopySignerStatus(cmsDecoder CMSDecoderRef, signerIndex uintptr, policyOrArray corefoundation.CFTypeRef, evaluateSecTrust bool, signerStatusOut *CMSSignerStatus, secTrustOut *SecTrustRef, certVerifyResultCodeOut *int32) (int32, error) {
-	if _cMSDecoderCopySignerStatus == nil {
+	if _cMSDecoderCopySignerStatusSymbol == 0 {
 		return 0, symbolCallError("CMSDecoderCopySignerStatus", "10.5", _cMSDecoderCopySignerStatusErr)
 	}
-	return _cMSDecoderCopySignerStatus(cmsDecoder, signerIndex, policyOrArray, evaluateSecTrust, signerStatusOut, secTrustOut, certVerifyResultCodeOut), nil
+	_r1 := appleffi.Call7(_cMSDecoderCopySignerStatusSymbol, uintptr(cmsDecoder), signerIndex, uintptr(policyOrArray), ffiBoolToUintptr(evaluateSecTrust), uintptr(unsafe.Pointer(signerStatusOut)), uintptr(unsafe.Pointer(secTrustOut)), uintptr(unsafe.Pointer(certVerifyResultCodeOut)))
+	return int32(_r1), nil
 }
 
 // CMSDecoderCopySignerStatus obtains the status of a CMS message’s signature.
@@ -821,16 +822,17 @@ func CMSDecoderCopySignerTimestampCertificates(cmsDecoder CMSDecoderRef, signerI
 	return result
 }
 
-var _cMSDecoderCopySignerTimestampWithPolicy func(cmsDecoder CMSDecoderRef, timeStampPolicy corefoundation.CFTypeRef, signerIndex uintptr, timestamp *corefoundation.CFAbsoluteTime) int32
+var _cMSDecoderCopySignerTimestampWithPolicySymbol uintptr
 var _cMSDecoderCopySignerTimestampWithPolicyErr error
 
 // TryCMSDecoderCopySignerTimestampWithPolicy is like [CMSDecoderCopySignerTimestampWithPolicy] but returns an error
 // instead of panicking if CMSDecoderCopySignerTimestampWithPolicy is unavailable at run time.
 func TryCMSDecoderCopySignerTimestampWithPolicy(cmsDecoder CMSDecoderRef, timeStampPolicy corefoundation.CFTypeRef, signerIndex uintptr, timestamp *corefoundation.CFAbsoluteTime) (int32, error) {
-	if _cMSDecoderCopySignerTimestampWithPolicy == nil {
+	if _cMSDecoderCopySignerTimestampWithPolicySymbol == 0 {
 		return 0, symbolCallError("CMSDecoderCopySignerTimestampWithPolicy", "10.10", _cMSDecoderCopySignerTimestampWithPolicyErr)
 	}
-	return _cMSDecoderCopySignerTimestampWithPolicy(cmsDecoder, timeStampPolicy, signerIndex, timestamp), nil
+	_r1 := appleffi.Call4(_cMSDecoderCopySignerTimestampWithPolicySymbol, uintptr(cmsDecoder), uintptr(timeStampPolicy), signerIndex, uintptr(unsafe.Pointer(timestamp)))
+	return int32(_r1), nil
 }
 
 // CMSDecoderCopySignerTimestampWithPolicy returns the timestamp of a signer of a CMS message using a given policy, if present.
@@ -1023,16 +1025,17 @@ func CMSDecoderSetDetachedContent(cmsDecoder CMSDecoderRef, detachedContent core
 	return result
 }
 
-var _cMSDecoderSetSearchKeychain func(cmsDecoder CMSDecoderRef, keychainOrArray corefoundation.CFTypeRef) int32
+var _cMSDecoderSetSearchKeychainSymbol uintptr
 var _cMSDecoderSetSearchKeychainErr error
 
 // TryCMSDecoderSetSearchKeychain is like [CMSDecoderSetSearchKeychain] but returns an error
 // instead of panicking if CMSDecoderSetSearchKeychain is unavailable at run time.
 func TryCMSDecoderSetSearchKeychain(cmsDecoder CMSDecoderRef, keychainOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _cMSDecoderSetSearchKeychain == nil {
+	if _cMSDecoderSetSearchKeychainSymbol == 0 {
 		return 0, symbolCallError("CMSDecoderSetSearchKeychain", "10.5", _cMSDecoderSetSearchKeychainErr)
 	}
-	return _cMSDecoderSetSearchKeychain(cmsDecoder, keychainOrArray), nil
+	_r1 := appleffi.Call2(_cMSDecoderSetSearchKeychainSymbol, uintptr(cmsDecoder), uintptr(keychainOrArray))
+	return int32(_r1), nil
 }
 
 // CMSDecoderSetSearchKeychain specifies the keychains to search for intermediate certificates to be used in verifying a signed message’s signer certificates.
@@ -1082,16 +1085,17 @@ func CMSDecoderUpdateMessage(cmsDecoder CMSDecoderRef, msgBytes unsafe.Pointer, 
 	return result
 }
 
-var _cMSEncode func(signers corefoundation.CFTypeRef, recipients corefoundation.CFTypeRef, eContentType unsafe.Pointer, detachedContent bool, signedAttributes CMSSignedAttributes, content unsafe.Pointer, contentLen uintptr, encodedContentOut *corefoundation.CFDataRef) int32
+var _cMSEncodeSymbol uintptr
 var _cMSEncodeErr error
 
 // TryCMSEncode is like [CMSEncode] but returns an error
 // instead of panicking if CMSEncode is unavailable at run time.
 func TryCMSEncode(signers corefoundation.CFTypeRef, recipients corefoundation.CFTypeRef, eContentType unsafe.Pointer, detachedContent bool, signedAttributes CMSSignedAttributes, content unsafe.Pointer, contentLen uintptr, encodedContentOut *corefoundation.CFDataRef) (int32, error) {
-	if _cMSEncode == nil {
+	if _cMSEncodeSymbol == 0 {
 		return 0, symbolCallError("CMSEncode", "10.5", _cMSEncodeErr)
 	}
-	return _cMSEncode(signers, recipients, eContentType, detachedContent, signedAttributes, content, contentLen, encodedContentOut), nil
+	_r1 := appleffi.Call8(_cMSEncodeSymbol, uintptr(signers), uintptr(recipients), uintptr(eContentType), ffiBoolToUintptr(detachedContent), uintptr(signedAttributes), uintptr(content), contentLen, uintptr(unsafe.Pointer(encodedContentOut)))
+	return int32(_r1), nil
 }
 
 // CMSEncode encodes a message and obtains the result in one high-level function call.
@@ -1112,16 +1116,17 @@ func CMSEncode(signers corefoundation.CFTypeRef, recipients corefoundation.CFTyp
 	return result
 }
 
-var _cMSEncodeContent func(signers corefoundation.CFTypeRef, recipients corefoundation.CFTypeRef, eContentTypeOID corefoundation.CFTypeRef, detachedContent bool, signedAttributes CMSSignedAttributes, content unsafe.Pointer, contentLen uintptr, encodedContentOut *corefoundation.CFDataRef) int32
+var _cMSEncodeContentSymbol uintptr
 var _cMSEncodeContentErr error
 
 // TryCMSEncodeContent is like [CMSEncodeContent] but returns an error
 // instead of panicking if CMSEncodeContent is unavailable at run time.
 func TryCMSEncodeContent(signers corefoundation.CFTypeRef, recipients corefoundation.CFTypeRef, eContentTypeOID corefoundation.CFTypeRef, detachedContent bool, signedAttributes CMSSignedAttributes, content unsafe.Pointer, contentLen uintptr, encodedContentOut *corefoundation.CFDataRef) (int32, error) {
-	if _cMSEncodeContent == nil {
+	if _cMSEncodeContentSymbol == 0 {
 		return 0, symbolCallError("CMSEncodeContent", "10.7", _cMSEncodeContentErr)
 	}
-	return _cMSEncodeContent(signers, recipients, eContentTypeOID, detachedContent, signedAttributes, content, contentLen, encodedContentOut), nil
+	_r1 := appleffi.Call8(_cMSEncodeContentSymbol, uintptr(signers), uintptr(recipients), uintptr(eContentTypeOID), ffiBoolToUintptr(detachedContent), uintptr(signedAttributes), uintptr(content), contentLen, uintptr(unsafe.Pointer(encodedContentOut)))
+	return int32(_r1), nil
 }
 
 // CMSEncodeContent encodes a message and obtains the result in one high-level function call.
@@ -1140,16 +1145,17 @@ func CMSEncodeContent(signers corefoundation.CFTypeRef, recipients corefoundatio
 	return result
 }
 
-var _cMSEncoderAddRecipients func(cmsEncoder CMSEncoderRef, recipientOrArray corefoundation.CFTypeRef) int32
+var _cMSEncoderAddRecipientsSymbol uintptr
 var _cMSEncoderAddRecipientsErr error
 
 // TryCMSEncoderAddRecipients is like [CMSEncoderAddRecipients] but returns an error
 // instead of panicking if CMSEncoderAddRecipients is unavailable at run time.
 func TryCMSEncoderAddRecipients(cmsEncoder CMSEncoderRef, recipientOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _cMSEncoderAddRecipients == nil {
+	if _cMSEncoderAddRecipientsSymbol == 0 {
 		return 0, symbolCallError("CMSEncoderAddRecipients", "10.5", _cMSEncoderAddRecipientsErr)
 	}
-	return _cMSEncoderAddRecipients(cmsEncoder, recipientOrArray), nil
+	_r1 := appleffi.Call2(_cMSEncoderAddRecipientsSymbol, uintptr(cmsEncoder), uintptr(recipientOrArray))
+	return int32(_r1), nil
 }
 
 // CMSEncoderAddRecipients specifies a message is to be encrypted and specifies the recipients of the message.
@@ -1197,16 +1203,17 @@ func CMSEncoderAddSignedAttributes(cmsEncoder CMSEncoderRef, signedAttributes CM
 	return result
 }
 
-var _cMSEncoderAddSigners func(cmsEncoder CMSEncoderRef, signerOrArray corefoundation.CFTypeRef) int32
+var _cMSEncoderAddSignersSymbol uintptr
 var _cMSEncoderAddSignersErr error
 
 // TryCMSEncoderAddSigners is like [CMSEncoderAddSigners] but returns an error
 // instead of panicking if CMSEncoderAddSigners is unavailable at run time.
 func TryCMSEncoderAddSigners(cmsEncoder CMSEncoderRef, signerOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _cMSEncoderAddSigners == nil {
+	if _cMSEncoderAddSignersSymbol == 0 {
 		return 0, symbolCallError("CMSEncoderAddSigners", "10.5", _cMSEncoderAddSignersErr)
 	}
-	return _cMSEncoderAddSigners(cmsEncoder, signerOrArray), nil
+	_r1 := appleffi.Call2(_cMSEncoderAddSignersSymbol, uintptr(cmsEncoder), uintptr(signerOrArray))
+	return int32(_r1), nil
 }
 
 // CMSEncoderAddSigners specifies signers of the message.
@@ -1225,16 +1232,17 @@ func CMSEncoderAddSigners(cmsEncoder CMSEncoderRef, signerOrArray corefoundation
 	return result
 }
 
-var _cMSEncoderAddSupportingCerts func(cmsEncoder CMSEncoderRef, certOrArray corefoundation.CFTypeRef) int32
+var _cMSEncoderAddSupportingCertsSymbol uintptr
 var _cMSEncoderAddSupportingCertsErr error
 
 // TryCMSEncoderAddSupportingCerts is like [CMSEncoderAddSupportingCerts] but returns an error
 // instead of panicking if CMSEncoderAddSupportingCerts is unavailable at run time.
 func TryCMSEncoderAddSupportingCerts(cmsEncoder CMSEncoderRef, certOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _cMSEncoderAddSupportingCerts == nil {
+	if _cMSEncoderAddSupportingCertsSymbol == 0 {
 		return 0, symbolCallError("CMSEncoderAddSupportingCerts", "10.5", _cMSEncoderAddSupportingCertsErr)
 	}
-	return _cMSEncoderAddSupportingCerts(cmsEncoder, certOrArray), nil
+	_r1 := appleffi.Call2(_cMSEncoderAddSupportingCertsSymbol, uintptr(cmsEncoder), uintptr(certOrArray))
+	return int32(_r1), nil
 }
 
 // CMSEncoderAddSupportingCerts adds certificates to a message.
@@ -1369,16 +1377,17 @@ func CMSEncoderCopySignerTimestamp(cmsEncoder CMSEncoderRef, signerIndex uintptr
 	return result
 }
 
-var _cMSEncoderCopySignerTimestampWithPolicy func(cmsEncoder CMSEncoderRef, timeStampPolicy corefoundation.CFTypeRef, signerIndex uintptr, timestamp *corefoundation.CFAbsoluteTime) int32
+var _cMSEncoderCopySignerTimestampWithPolicySymbol uintptr
 var _cMSEncoderCopySignerTimestampWithPolicyErr error
 
 // TryCMSEncoderCopySignerTimestampWithPolicy is like [CMSEncoderCopySignerTimestampWithPolicy] but returns an error
 // instead of panicking if CMSEncoderCopySignerTimestampWithPolicy is unavailable at run time.
 func TryCMSEncoderCopySignerTimestampWithPolicy(cmsEncoder CMSEncoderRef, timeStampPolicy corefoundation.CFTypeRef, signerIndex uintptr, timestamp *corefoundation.CFAbsoluteTime) (int32, error) {
-	if _cMSEncoderCopySignerTimestampWithPolicy == nil {
+	if _cMSEncoderCopySignerTimestampWithPolicySymbol == 0 {
 		return 0, symbolCallError("CMSEncoderCopySignerTimestampWithPolicy", "10.10", _cMSEncoderCopySignerTimestampWithPolicyErr)
 	}
-	return _cMSEncoderCopySignerTimestampWithPolicy(cmsEncoder, timeStampPolicy, signerIndex, timestamp), nil
+	_r1 := appleffi.Call4(_cMSEncoderCopySignerTimestampWithPolicySymbol, uintptr(cmsEncoder), uintptr(timeStampPolicy), signerIndex, uintptr(unsafe.Pointer(timestamp)))
+	return int32(_r1), nil
 }
 
 // CMSEncoderCopySignerTimestampWithPolicy returns the timestamp of a signer of a CMS message using a particular policy, if present.
@@ -1631,16 +1640,17 @@ func CMSEncoderSetEncapsulatedContentType(cmsEncoder CMSEncoderRef, eContentType
 	return result
 }
 
-var _cMSEncoderSetEncapsulatedContentTypeOID func(cmsEncoder CMSEncoderRef, eContentTypeOID corefoundation.CFTypeRef) int32
+var _cMSEncoderSetEncapsulatedContentTypeOIDSymbol uintptr
 var _cMSEncoderSetEncapsulatedContentTypeOIDErr error
 
 // TryCMSEncoderSetEncapsulatedContentTypeOID is like [CMSEncoderSetEncapsulatedContentTypeOID] but returns an error
 // instead of panicking if CMSEncoderSetEncapsulatedContentTypeOID is unavailable at run time.
 func TryCMSEncoderSetEncapsulatedContentTypeOID(cmsEncoder CMSEncoderRef, eContentTypeOID corefoundation.CFTypeRef) (int32, error) {
-	if _cMSEncoderSetEncapsulatedContentTypeOID == nil {
+	if _cMSEncoderSetEncapsulatedContentTypeOIDSymbol == 0 {
 		return 0, symbolCallError("CMSEncoderSetEncapsulatedContentTypeOID", "10.7", _cMSEncoderSetEncapsulatedContentTypeOIDErr)
 	}
-	return _cMSEncoderSetEncapsulatedContentTypeOID(cmsEncoder, eContentTypeOID), nil
+	_r1 := appleffi.Call2(_cMSEncoderSetEncapsulatedContentTypeOIDSymbol, uintptr(cmsEncoder), uintptr(eContentTypeOID))
+	return int32(_r1), nil
 }
 
 // CMSEncoderSetEncapsulatedContentTypeOID specifies an object identifier for the encapsulated data of a signed message.
@@ -8497,16 +8507,17 @@ func SSLSetCertificate(context SSLContextRef, certRefs corefoundation.CFArrayRef
 	return result
 }
 
-var _sSLSetCertificateAuthorities func(context SSLContextRef, certificateOrArray corefoundation.CFTypeRef, replaceExisting bool) int32
+var _sSLSetCertificateAuthoritiesSymbol uintptr
 var _sSLSetCertificateAuthoritiesErr error
 
 // TrySSLSetCertificateAuthorities is like [SSLSetCertificateAuthorities] but returns an error
 // instead of panicking if SSLSetCertificateAuthorities is unavailable at run time.
 func TrySSLSetCertificateAuthorities(context SSLContextRef, certificateOrArray corefoundation.CFTypeRef, replaceExisting bool) (int32, error) {
-	if _sSLSetCertificateAuthorities == nil {
+	if _sSLSetCertificateAuthoritiesSymbol == 0 {
 		return 0, symbolCallError("SSLSetCertificateAuthorities", "10.5", _sSLSetCertificateAuthoritiesErr)
 	}
-	return _sSLSetCertificateAuthorities(context, certificateOrArray, replaceExisting), nil
+	_r1 := appleffi.Call3(_sSLSetCertificateAuthoritiesSymbol, uintptr(context), uintptr(certificateOrArray), ffiBoolToUintptr(replaceExisting))
+	return int32(_r1), nil
 }
 
 // SSLSetCertificateAuthorities adds one or more certificates to a server’s list of certification authorities (CAs) acceptable for client authentication.
@@ -9609,16 +9620,17 @@ func SecACLUpdateAuthorizations(acl SecACLRef, authorizations corefoundation.CFA
 	return result
 }
 
-var _secAccessControlCreateWithFlags func(allocator corefoundation.CFAllocatorRef, protection corefoundation.CFTypeRef, flags uint64, err *corefoundation.CFErrorRef) SecAccessControlRef
+var _secAccessControlCreateWithFlagsSymbol uintptr
 var _secAccessControlCreateWithFlagsErr error
 
 // TrySecAccessControlCreateWithFlags is like [SecAccessControlCreateWithFlags] but returns an error
 // instead of panicking if SecAccessControlCreateWithFlags is unavailable at run time.
 func TrySecAccessControlCreateWithFlags(allocator corefoundation.CFAllocatorRef, protection corefoundation.CFTypeRef, flags uint64, err *corefoundation.CFErrorRef) (SecAccessControlRef, error) {
-	if _secAccessControlCreateWithFlags == nil {
+	if _secAccessControlCreateWithFlagsSymbol == 0 {
 		return *new(SecAccessControlRef), symbolCallError("SecAccessControlCreateWithFlags", "10.10", _secAccessControlCreateWithFlagsErr)
 	}
-	return _secAccessControlCreateWithFlags(allocator, protection, flags, err), nil
+	_r1 := appleffi.Call4(_secAccessControlCreateWithFlagsSymbol, uintptr(allocator), uintptr(protection), uintptr(flags), uintptr(unsafe.Pointer(err)))
+	return SecAccessControlRef(_r1), nil
 }
 
 // SecAccessControlCreateWithFlags creates a new access control object with the specified protection type and flags.
@@ -9697,16 +9709,17 @@ func SecAccessCopyACLList(accessRef SecAccessRef, aclList *corefoundation.CFArra
 	return result
 }
 
-var _secAccessCopyMatchingACLList func(accessRef SecAccessRef, authorizationTag corefoundation.CFTypeRef) corefoundation.CFArrayRef
+var _secAccessCopyMatchingACLListSymbol uintptr
 var _secAccessCopyMatchingACLListErr error
 
 // TrySecAccessCopyMatchingACLList is like [SecAccessCopyMatchingACLList] but returns an error
 // instead of panicking if SecAccessCopyMatchingACLList is unavailable at run time.
 func TrySecAccessCopyMatchingACLList(accessRef SecAccessRef, authorizationTag corefoundation.CFTypeRef) (corefoundation.CFArrayRef, error) {
-	if _secAccessCopyMatchingACLList == nil {
+	if _secAccessCopyMatchingACLListSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SecAccessCopyMatchingACLList", "10.7", _secAccessCopyMatchingACLListErr)
 	}
-	return _secAccessCopyMatchingACLList(accessRef, authorizationTag), nil
+	_r1 := appleffi.Call2(_secAccessCopyMatchingACLListSymbol, uintptr(accessRef), uintptr(authorizationTag))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // SecAccessCopyMatchingACLList retrieves selected ACL entries from a given access instance.
@@ -11642,16 +11655,17 @@ func SecCreateSharedWebCredentialPassword() corefoundation.CFStringRef {
 	return result
 }
 
-var _secDecodeTransformCreate func(DecodeType corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) SecTransformRef
+var _secDecodeTransformCreateSymbol uintptr
 var _secDecodeTransformCreateErr error
 
 // TrySecDecodeTransformCreate is like [SecDecodeTransformCreate] but returns an error
 // instead of panicking if SecDecodeTransformCreate is unavailable at run time.
 func TrySecDecodeTransformCreate(DecodeType corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secDecodeTransformCreate == nil {
+	if _secDecodeTransformCreateSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecDecodeTransformCreate", "10.7", _secDecodeTransformCreateErr)
 	}
-	return _secDecodeTransformCreate(DecodeType, err), nil
+	_r1 := appleffi.Call2(_secDecodeTransformCreateSymbol, uintptr(DecodeType), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecDecodeTransformCreate creates a decode transform object.
@@ -11672,16 +11686,17 @@ func SecDecodeTransformCreate(DecodeType corefoundation.CFTypeRef, err *corefoun
 	return result
 }
 
-var _secDecryptTransformCreate func(keyRef SecKeyRef, err *corefoundation.CFErrorRef) SecTransformRef
+var _secDecryptTransformCreateSymbol uintptr
 var _secDecryptTransformCreateErr error
 
 // TrySecDecryptTransformCreate is like [SecDecryptTransformCreate] but returns an error
 // instead of panicking if SecDecryptTransformCreate is unavailable at run time.
 func TrySecDecryptTransformCreate(keyRef SecKeyRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secDecryptTransformCreate == nil {
+	if _secDecryptTransformCreateSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecDecryptTransformCreate", "10.7", _secDecryptTransformCreateErr)
 	}
-	return _secDecryptTransformCreate(keyRef, err), nil
+	_r1 := appleffi.Call2(_secDecryptTransformCreateSymbol, uintptr(keyRef), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecDecryptTransformCreate creates a decryption transform object.
@@ -11733,16 +11748,17 @@ func SecDecryptTransformGetTypeID() uint {
 	return result
 }
 
-var _secDigestTransformCreate func(digestType corefoundation.CFTypeRef, digestLength int, err *corefoundation.CFErrorRef) SecTransformRef
+var _secDigestTransformCreateSymbol uintptr
 var _secDigestTransformCreateErr error
 
 // TrySecDigestTransformCreate is like [SecDigestTransformCreate] but returns an error
 // instead of panicking if SecDigestTransformCreate is unavailable at run time.
 func TrySecDigestTransformCreate(digestType corefoundation.CFTypeRef, digestLength int, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secDigestTransformCreate == nil {
+	if _secDigestTransformCreateSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecDigestTransformCreate", "10.7", _secDigestTransformCreateErr)
 	}
-	return _secDigestTransformCreate(digestType, digestLength, err), nil
+	_r1 := appleffi.Call3(_secDigestTransformCreateSymbol, uintptr(digestType), uintptr(digestLength), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecDigestTransformCreate creates a digest transform object.
@@ -11794,16 +11810,17 @@ func SecDigestTransformGetTypeID() uint {
 	return result
 }
 
-var _secEncodeTransformCreate func(encodeType corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) SecTransformRef
+var _secEncodeTransformCreateSymbol uintptr
 var _secEncodeTransformCreateErr error
 
 // TrySecEncodeTransformCreate is like [SecEncodeTransformCreate] but returns an error
 // instead of panicking if SecEncodeTransformCreate is unavailable at run time.
 func TrySecEncodeTransformCreate(encodeType corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secEncodeTransformCreate == nil {
+	if _secEncodeTransformCreateSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecEncodeTransformCreate", "10.7", _secEncodeTransformCreateErr)
 	}
-	return _secEncodeTransformCreate(encodeType, err), nil
+	_r1 := appleffi.Call2(_secEncodeTransformCreateSymbol, uintptr(encodeType), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecEncodeTransformCreate creates an encode transform object.
@@ -11824,16 +11841,17 @@ func SecEncodeTransformCreate(encodeType corefoundation.CFTypeRef, err *corefoun
 	return result
 }
 
-var _secEncryptTransformCreate func(keyRef SecKeyRef, err *corefoundation.CFErrorRef) SecTransformRef
+var _secEncryptTransformCreateSymbol uintptr
 var _secEncryptTransformCreateErr error
 
 // TrySecEncryptTransformCreate is like [SecEncryptTransformCreate] but returns an error
 // instead of panicking if SecEncryptTransformCreate is unavailable at run time.
 func TrySecEncryptTransformCreate(keyRef SecKeyRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secEncryptTransformCreate == nil {
+	if _secEncryptTransformCreateSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecEncryptTransformCreate", "10.7", _secEncryptTransformCreateErr)
 	}
-	return _secEncryptTransformCreate(keyRef, err), nil
+	_r1 := appleffi.Call2(_secEncryptTransformCreateSymbol, uintptr(keyRef), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecEncryptTransformCreate creates an encryption transform object.
@@ -12278,16 +12296,17 @@ func SecIdentityCreate(allocator corefoundation.CFAllocatorRef, certificate SecC
 	return result
 }
 
-var _secIdentityCreateWithCertificate func(keychainOrArray corefoundation.CFTypeRef, certificateRef SecCertificateRef, identityRef *SecIdentityRef) int32
+var _secIdentityCreateWithCertificateSymbol uintptr
 var _secIdentityCreateWithCertificateErr error
 
 // TrySecIdentityCreateWithCertificate is like [SecIdentityCreateWithCertificate] but returns an error
 // instead of panicking if SecIdentityCreateWithCertificate is unavailable at run time.
 func TrySecIdentityCreateWithCertificate(keychainOrArray corefoundation.CFTypeRef, certificateRef SecCertificateRef, identityRef *SecIdentityRef) (int32, error) {
-	if _secIdentityCreateWithCertificate == nil {
+	if _secIdentityCreateWithCertificateSymbol == 0 {
 		return 0, symbolCallError("SecIdentityCreateWithCertificate", "10.5", _secIdentityCreateWithCertificateErr)
 	}
-	return _secIdentityCreateWithCertificate(keychainOrArray, certificateRef, identityRef), nil
+	_r1 := appleffi.Call3(_secIdentityCreateWithCertificateSymbol, uintptr(keychainOrArray), uintptr(certificateRef), uintptr(unsafe.Pointer(identityRef)))
+	return int32(_r1), nil
 }
 
 // SecIdentityCreateWithCertificate creates a new identity for a certificate and its associated private key.
@@ -12366,16 +12385,17 @@ func SecIdentitySearchCopyNext(searchRef SecIdentitySearchRef, identity *SecIden
 	return result
 }
 
-var _secIdentitySearchCreate func(keychainOrArray corefoundation.CFTypeRef, keyUsage CSSM_KEYUSE, searchRef *SecIdentitySearchRef) int32
+var _secIdentitySearchCreateSymbol uintptr
 var _secIdentitySearchCreateErr error
 
 // TrySecIdentitySearchCreate is like [SecIdentitySearchCreate] but returns an error
 // instead of panicking if SecIdentitySearchCreate is unavailable at run time.
 func TrySecIdentitySearchCreate(keychainOrArray corefoundation.CFTypeRef, keyUsage CSSM_KEYUSE, searchRef *SecIdentitySearchRef) (int32, error) {
-	if _secIdentitySearchCreate == nil {
+	if _secIdentitySearchCreateSymbol == 0 {
 		return 0, symbolCallError("SecIdentitySearchCreate", "10.0", _secIdentitySearchCreateErr)
 	}
-	return _secIdentitySearchCreate(keychainOrArray, keyUsage, searchRef), nil
+	_r1 := appleffi.Call3(_secIdentitySearchCreateSymbol, uintptr(keychainOrArray), uintptr(keyUsage), uintptr(unsafe.Pointer(searchRef)))
+	return int32(_r1), nil
 }
 
 // SecIdentitySearchCreate creates a search object for finding identities.
@@ -12603,16 +12623,17 @@ func SecItemDelete(query corefoundation.CFDictionaryRef) int32 {
 	return result
 }
 
-var _secItemExport func(secItemOrArray corefoundation.CFTypeRef, outputFormat SecExternalFormat, flags SecItemImportExportFlags, keyParams *SecItemImportExportKeyParameters, exportedData *corefoundation.CFDataRef) int32
+var _secItemExportSymbol uintptr
 var _secItemExportErr error
 
 // TrySecItemExport is like [SecItemExport] but returns an error
 // instead of panicking if SecItemExport is unavailable at run time.
 func TrySecItemExport(secItemOrArray corefoundation.CFTypeRef, outputFormat SecExternalFormat, flags SecItemImportExportFlags, keyParams *SecItemImportExportKeyParameters, exportedData *corefoundation.CFDataRef) (int32, error) {
-	if _secItemExport == nil {
+	if _secItemExportSymbol == 0 {
 		return 0, symbolCallError("SecItemExport", "10.7", _secItemExportErr)
 	}
-	return _secItemExport(secItemOrArray, outputFormat, flags, keyParams, exportedData), nil
+	_r1 := appleffi.Call5(_secItemExportSymbol, uintptr(secItemOrArray), uintptr(outputFormat), uintptr(flags), uintptr(unsafe.Pointer(keyParams)), uintptr(unsafe.Pointer(exportedData)))
+	return int32(_r1), nil
 }
 
 // SecItemExport exports one or more certificates, keys, or identities.
@@ -13130,8 +13151,8 @@ func TrySecKeyGeneratePairAsync(parameters corefoundation.CFDictionaryRef, deliv
 	if _secKeyGeneratePairAsync == nil {
 		return symbolCallError("SecKeyGeneratePairAsync", "10.7", _secKeyGeneratePairAsyncErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 objc.ID, blockArg2 corefoundation.CFErrorRef) {
-		result(objc.IDToString(blockArg0), objc.IDToString(blockArg1), blockArg2)
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 SecKeyRef, blockArg1 SecKeyRef, blockArg2 corefoundation.CFErrorRef) {
+		result(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
@@ -14409,16 +14430,17 @@ func SecKeychainItemDelete(itemRef SecKeychainItemRef) int32 {
 	return result
 }
 
-var _secKeychainItemExport func(keychainItemOrArray corefoundation.CFTypeRef, outputFormat SecExternalFormat, flags SecItemImportExportFlags, keyParams *SecKeyImportExportParameters, exportedData *corefoundation.CFDataRef) int32
+var _secKeychainItemExportSymbol uintptr
 var _secKeychainItemExportErr error
 
 // TrySecKeychainItemExport is like [SecKeychainItemExport] but returns an error
 // instead of panicking if SecKeychainItemExport is unavailable at run time.
 func TrySecKeychainItemExport(keychainItemOrArray corefoundation.CFTypeRef, outputFormat SecExternalFormat, flags SecItemImportExportFlags, keyParams *SecKeyImportExportParameters, exportedData *corefoundation.CFDataRef) (int32, error) {
-	if _secKeychainItemExport == nil {
+	if _secKeychainItemExportSymbol == 0 {
 		return 0, symbolCallError("SecKeychainItemExport", "10.0", _secKeychainItemExportErr)
 	}
-	return _secKeychainItemExport(keychainItemOrArray, outputFormat, flags, keyParams, exportedData), nil
+	_r1 := appleffi.Call5(_secKeychainItemExportSymbol, uintptr(keychainItemOrArray), uintptr(outputFormat), uintptr(flags), uintptr(unsafe.Pointer(keyParams)), uintptr(unsafe.Pointer(exportedData)))
+	return int32(_r1), nil
 }
 
 // SecKeychainItemExport exports one or more certificates, keys, or identities.
@@ -14840,16 +14862,17 @@ func SecKeychainSearchCopyNext(searchRef SecKeychainSearchRef, itemRef *SecKeych
 	return result
 }
 
-var _secKeychainSearchCreateFromAttributes func(keychainOrArray corefoundation.CFTypeRef, itemClass SecItemClass, attrList *SecKeychainAttributeList, searchRef *SecKeychainSearchRef) int32
+var _secKeychainSearchCreateFromAttributesSymbol uintptr
 var _secKeychainSearchCreateFromAttributesErr error
 
 // TrySecKeychainSearchCreateFromAttributes is like [SecKeychainSearchCreateFromAttributes] but returns an error
 // instead of panicking if SecKeychainSearchCreateFromAttributes is unavailable at run time.
 func TrySecKeychainSearchCreateFromAttributes(keychainOrArray corefoundation.CFTypeRef, itemClass SecItemClass, attrList *SecKeychainAttributeList, searchRef *SecKeychainSearchRef) (int32, error) {
-	if _secKeychainSearchCreateFromAttributes == nil {
+	if _secKeychainSearchCreateFromAttributesSymbol == 0 {
 		return 0, symbolCallError("SecKeychainSearchCreateFromAttributes", "10.0", _secKeychainSearchCreateFromAttributesErr)
 	}
-	return _secKeychainSearchCreateFromAttributes(keychainOrArray, itemClass, attrList, searchRef), nil
+	_r1 := appleffi.Call4(_secKeychainSearchCreateFromAttributesSymbol, uintptr(keychainOrArray), uintptr(itemClass), uintptr(unsafe.Pointer(attrList)), uintptr(unsafe.Pointer(searchRef)))
+	return int32(_r1), nil
 }
 
 // SecKeychainSearchCreateFromAttributes creates a search object matching a list of zero or more attributes.
@@ -15325,16 +15348,17 @@ func SecPolicyCreateSSL(server bool, hostname corefoundation.CFStringRef) SecPol
 	return result
 }
 
-var _secPolicyCreateWithOID func(policyOID corefoundation.CFTypeRef) SecPolicyRef
+var _secPolicyCreateWithOIDSymbol uintptr
 var _secPolicyCreateWithOIDErr error
 
 // TrySecPolicyCreateWithOID is like [SecPolicyCreateWithOID] but returns an error
 // instead of panicking if SecPolicyCreateWithOID is unavailable at run time.
 func TrySecPolicyCreateWithOID(policyOID corefoundation.CFTypeRef) (SecPolicyRef, error) {
-	if _secPolicyCreateWithOID == nil {
+	if _secPolicyCreateWithOIDSymbol == 0 {
 		return *new(SecPolicyRef), symbolCallError("SecPolicyCreateWithOID", "10.7", _secPolicyCreateWithOIDErr)
 	}
-	return _secPolicyCreateWithOID(policyOID), nil
+	_r1 := appleffi.Call1(_secPolicyCreateWithOIDSymbol, uintptr(policyOID))
+	return SecPolicyRef(_r1), nil
 }
 
 // SecPolicyCreateWithOID returns a policy object for the specified policy type object identifier.
@@ -15355,16 +15379,17 @@ func SecPolicyCreateWithOID(policyOID corefoundation.CFTypeRef) SecPolicyRef {
 	return result
 }
 
-var _secPolicyCreateWithProperties func(policyIdentifier corefoundation.CFTypeRef, properties corefoundation.CFDictionaryRef) SecPolicyRef
+var _secPolicyCreateWithPropertiesSymbol uintptr
 var _secPolicyCreateWithPropertiesErr error
 
 // TrySecPolicyCreateWithProperties is like [SecPolicyCreateWithProperties] but returns an error
 // instead of panicking if SecPolicyCreateWithProperties is unavailable at run time.
 func TrySecPolicyCreateWithProperties(policyIdentifier corefoundation.CFTypeRef, properties corefoundation.CFDictionaryRef) (SecPolicyRef, error) {
-	if _secPolicyCreateWithProperties == nil {
+	if _secPolicyCreateWithPropertiesSymbol == 0 {
 		return *new(SecPolicyRef), symbolCallError("SecPolicyCreateWithProperties", "10.9", _secPolicyCreateWithPropertiesErr)
 	}
-	return _secPolicyCreateWithProperties(policyIdentifier, properties), nil
+	_r1 := appleffi.Call2(_secPolicyCreateWithPropertiesSymbol, uintptr(policyIdentifier), uintptr(properties))
+	return SecPolicyRef(_r1), nil
 }
 
 // SecPolicyCreateWithProperties returns a policy object based on an object identifier for the policy type.
@@ -15892,16 +15917,17 @@ func SecRequirementGetTypeID() uint {
 	return result
 }
 
-var _secSignTransformCreate func(key SecKeyRef, err *corefoundation.CFErrorRef) SecTransformRef
+var _secSignTransformCreateSymbol uintptr
 var _secSignTransformCreateErr error
 
 // TrySecSignTransformCreate is like [SecSignTransformCreate] but returns an error
 // instead of panicking if SecSignTransformCreate is unavailable at run time.
 func TrySecSignTransformCreate(key SecKeyRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secSignTransformCreate == nil {
+	if _secSignTransformCreateSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecSignTransformCreate", "10.7", _secSignTransformCreateErr)
 	}
-	return _secSignTransformCreate(key, err), nil
+	_r1 := appleffi.Call2(_secSignTransformCreateSymbol, uintptr(key), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecSignTransformCreate creates a signing transform object.
@@ -16096,16 +16122,17 @@ func SecTaskCopySigningIdentifier(task SecTaskRef, err *corefoundation.CFErrorRe
 	return result
 }
 
-var _secTaskCopyValueForEntitlement func(task SecTaskRef, entitlement corefoundation.CFStringRef, err *corefoundation.CFErrorRef) corefoundation.CFTypeRef
+var _secTaskCopyValueForEntitlementSymbol uintptr
 var _secTaskCopyValueForEntitlementErr error
 
 // TrySecTaskCopyValueForEntitlement is like [SecTaskCopyValueForEntitlement] but returns an error
 // instead of panicking if SecTaskCopyValueForEntitlement is unavailable at run time.
 func TrySecTaskCopyValueForEntitlement(task SecTaskRef, entitlement corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (corefoundation.CFTypeRef, error) {
-	if _secTaskCopyValueForEntitlement == nil {
+	if _secTaskCopyValueForEntitlementSymbol == 0 {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTaskCopyValueForEntitlement", "10.0", _secTaskCopyValueForEntitlementErr)
 	}
-	return _secTaskCopyValueForEntitlement(task, entitlement, err), nil
+	_r1 := appleffi.Call3(_secTaskCopyValueForEntitlementSymbol, uintptr(task), uintptr(entitlement), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFTypeRef(_r1), nil
 }
 
 // SecTaskCopyValueForEntitlement returns the value of a single entitlement for the represented task.
@@ -16211,16 +16238,17 @@ func SecTaskGetTypeID() uint {
 	return result
 }
 
-var _secTranformCustomGetAttribute func(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, type_ SecTransformMetaAttributeType) corefoundation.CFTypeRef
+var _secTranformCustomGetAttributeSymbol uintptr
 var _secTranformCustomGetAttributeErr error
 
 // TrySecTranformCustomGetAttribute is like [SecTranformCustomGetAttribute] but returns an error
 // instead of panicking if SecTranformCustomGetAttribute is unavailable at run time.
 func TrySecTranformCustomGetAttribute(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, type_ SecTransformMetaAttributeType) (corefoundation.CFTypeRef, error) {
-	if _secTranformCustomGetAttribute == nil {
+	if _secTranformCustomGetAttributeSymbol == 0 {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTranformCustomGetAttribute", "10.7", _secTranformCustomGetAttributeErr)
 	}
-	return _secTranformCustomGetAttribute(ref, attribute, type_), nil
+	_r1 := appleffi.Call3(_secTranformCustomGetAttributeSymbol, uintptr(ref), uintptr(attribute), uintptr(type_))
+	return corefoundation.CFTypeRef(_r1), nil
 }
 
 // SecTranformCustomGetAttribute gets an attribute value from a custom transform.
@@ -16241,16 +16269,17 @@ func SecTranformCustomGetAttribute(ref SecTransformImplementationRef, attribute 
 	return result
 }
 
-var _secTransformConnectTransforms func(sourceTransformRef SecTransformRef, sourceAttributeName corefoundation.CFStringRef, destinationTransformRef SecTransformRef, destinationAttributeName corefoundation.CFStringRef, group SecGroupTransformRef, err *corefoundation.CFErrorRef) SecGroupTransformRef
+var _secTransformConnectTransformsSymbol uintptr
 var _secTransformConnectTransformsErr error
 
 // TrySecTransformConnectTransforms is like [SecTransformConnectTransforms] but returns an error
 // instead of panicking if SecTransformConnectTransforms is unavailable at run time.
 func TrySecTransformConnectTransforms(sourceTransformRef SecTransformRef, sourceAttributeName corefoundation.CFStringRef, destinationTransformRef SecTransformRef, destinationAttributeName corefoundation.CFStringRef, group SecGroupTransformRef, err *corefoundation.CFErrorRef) (SecGroupTransformRef, error) {
-	if _secTransformConnectTransforms == nil {
+	if _secTransformConnectTransformsSymbol == 0 {
 		return *new(SecGroupTransformRef), symbolCallError("SecTransformConnectTransforms", "10.7", _secTransformConnectTransformsErr)
 	}
-	return _secTransformConnectTransforms(sourceTransformRef, sourceAttributeName, destinationTransformRef, destinationAttributeName, group, err), nil
+	_r1 := appleffi.Call6(_secTransformConnectTransformsSymbol, uintptr(sourceTransformRef), uintptr(sourceAttributeName), uintptr(destinationTransformRef), uintptr(destinationAttributeName), uintptr(group), uintptr(unsafe.Pointer(err)))
+	return SecGroupTransformRef(_r1), nil
 }
 
 // SecTransformConnectTransforms chains transforms together.
@@ -16271,16 +16300,17 @@ func SecTransformConnectTransforms(sourceTransformRef SecTransformRef, sourceAtt
 	return result
 }
 
-var _secTransformCopyExternalRepresentation func(transformRef SecTransformRef) corefoundation.CFDictionaryRef
+var _secTransformCopyExternalRepresentationSymbol uintptr
 var _secTransformCopyExternalRepresentationErr error
 
 // TrySecTransformCopyExternalRepresentation is like [SecTransformCopyExternalRepresentation] but returns an error
 // instead of panicking if SecTransformCopyExternalRepresentation is unavailable at run time.
 func TrySecTransformCopyExternalRepresentation(transformRef SecTransformRef) (corefoundation.CFDictionaryRef, error) {
-	if _secTransformCopyExternalRepresentation == nil {
+	if _secTransformCopyExternalRepresentationSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SecTransformCopyExternalRepresentation", "10.7", _secTransformCopyExternalRepresentationErr)
 	}
-	return _secTransformCopyExternalRepresentation(transformRef), nil
+	_r1 := appleffi.Call1(_secTransformCopyExternalRepresentationSymbol, uintptr(transformRef))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // SecTransformCopyExternalRepresentation creates a dictionary that contains enough information to be able to recreate a transform.
@@ -16301,16 +16331,17 @@ func SecTransformCopyExternalRepresentation(transformRef SecTransformRef) corefo
 	return result
 }
 
-var _secTransformCreate func(name corefoundation.CFStringRef, err *corefoundation.CFErrorRef) SecTransformRef
+var _secTransformCreateSymbol uintptr
 var _secTransformCreateErr error
 
 // TrySecTransformCreate is like [SecTransformCreate] but returns an error
 // instead of panicking if SecTransformCreate is unavailable at run time.
 func TrySecTransformCreate(name corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secTransformCreate == nil {
+	if _secTransformCreateSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecTransformCreate", "10.7", _secTransformCreateErr)
 	}
-	return _secTransformCreate(name, err), nil
+	_r1 := appleffi.Call2(_secTransformCreateSymbol, uintptr(name), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecTransformCreate creates a transform computation object.
@@ -16331,16 +16362,17 @@ func SecTransformCreate(name corefoundation.CFStringRef, err *corefoundation.CFE
 	return result
 }
 
-var _secTransformCreateFromExternalRepresentation func(dictionary corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) SecTransformRef
+var _secTransformCreateFromExternalRepresentationSymbol uintptr
 var _secTransformCreateFromExternalRepresentationErr error
 
 // TrySecTransformCreateFromExternalRepresentation is like [SecTransformCreateFromExternalRepresentation] but returns an error
 // instead of panicking if SecTransformCreateFromExternalRepresentation is unavailable at run time.
 func TrySecTransformCreateFromExternalRepresentation(dictionary corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secTransformCreateFromExternalRepresentation == nil {
+	if _secTransformCreateFromExternalRepresentationSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecTransformCreateFromExternalRepresentation", "10.7", _secTransformCreateFromExternalRepresentationErr)
 	}
-	return _secTransformCreateFromExternalRepresentation(dictionary, err), nil
+	_r1 := appleffi.Call2(_secTransformCreateFromExternalRepresentationSymbol, uintptr(dictionary), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecTransformCreateFromExternalRepresentation creates a transform instance from a dictionary of parameters.
@@ -16361,16 +16393,17 @@ func SecTransformCreateFromExternalRepresentation(dictionary corefoundation.CFDi
 	return result
 }
 
-var _secTransformCreateGroupTransform func() SecGroupTransformRef
+var _secTransformCreateGroupTransformSymbol uintptr
 var _secTransformCreateGroupTransformErr error
 
 // TrySecTransformCreateGroupTransform is like [SecTransformCreateGroupTransform] but returns an error
 // instead of panicking if SecTransformCreateGroupTransform is unavailable at run time.
 func TrySecTransformCreateGroupTransform() (SecGroupTransformRef, error) {
-	if _secTransformCreateGroupTransform == nil {
+	if _secTransformCreateGroupTransformSymbol == 0 {
 		return *new(SecGroupTransformRef), symbolCallError("SecTransformCreateGroupTransform", "10.7", _secTransformCreateGroupTransformErr)
 	}
-	return _secTransformCreateGroupTransform(), nil
+	_r1 := appleffi.Call0(_secTransformCreateGroupTransformSymbol)
+	return SecGroupTransformRef(_r1), nil
 }
 
 // SecTransformCreateGroupTransform creates an object that acts as a container for a set of connected transforms.
@@ -16391,16 +16424,17 @@ func SecTransformCreateGroupTransform() SecGroupTransformRef {
 	return result
 }
 
-var _secTransformCreateReadTransformWithReadStream func(inputStream corefoundation.CFReadStreamRef) SecTransformRef
+var _secTransformCreateReadTransformWithReadStreamSymbol uintptr
 var _secTransformCreateReadTransformWithReadStreamErr error
 
 // TrySecTransformCreateReadTransformWithReadStream is like [SecTransformCreateReadTransformWithReadStream] but returns an error
 // instead of panicking if SecTransformCreateReadTransformWithReadStream is unavailable at run time.
 func TrySecTransformCreateReadTransformWithReadStream(inputStream corefoundation.CFReadStreamRef) (SecTransformRef, error) {
-	if _secTransformCreateReadTransformWithReadStream == nil {
+	if _secTransformCreateReadTransformWithReadStreamSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecTransformCreateReadTransformWithReadStream", "10.7", _secTransformCreateReadTransformWithReadStreamErr)
 	}
-	return _secTransformCreateReadTransformWithReadStream(inputStream), nil
+	_r1 := appleffi.Call1(_secTransformCreateReadTransformWithReadStreamSymbol, uintptr(inputStream))
+	return SecTransformRef(_r1), nil
 }
 
 // SecTransformCreateReadTransformWithReadStream creates a read transform from a read stream reference.
@@ -16421,16 +16455,17 @@ func SecTransformCreateReadTransformWithReadStream(inputStream corefoundation.CF
 	return result
 }
 
-var _secTransformCustomSetAttribute func(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, type_ SecTransformMetaAttributeType, value corefoundation.CFTypeRef) corefoundation.CFTypeRef
+var _secTransformCustomSetAttributeSymbol uintptr
 var _secTransformCustomSetAttributeErr error
 
 // TrySecTransformCustomSetAttribute is like [SecTransformCustomSetAttribute] but returns an error
 // instead of panicking if SecTransformCustomSetAttribute is unavailable at run time.
 func TrySecTransformCustomSetAttribute(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, type_ SecTransformMetaAttributeType, value corefoundation.CFTypeRef) (corefoundation.CFTypeRef, error) {
-	if _secTransformCustomSetAttribute == nil {
+	if _secTransformCustomSetAttributeSymbol == 0 {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformCustomSetAttribute", "10.7", _secTransformCustomSetAttributeErr)
 	}
-	return _secTransformCustomSetAttribute(ref, attribute, type_, value), nil
+	_r1 := appleffi.Call4(_secTransformCustomSetAttributeSymbol, uintptr(ref), uintptr(attribute), uintptr(type_), uintptr(value))
+	return corefoundation.CFTypeRef(_r1), nil
 }
 
 // SecTransformCustomSetAttribute sets an attribute value on a custom transform.
@@ -16451,16 +16486,17 @@ func SecTransformCustomSetAttribute(ref SecTransformImplementationRef, attribute
 	return result
 }
 
-var _secTransformExecute func(transformRef SecTransformRef, errorRef *corefoundation.CFErrorRef) corefoundation.CFTypeRef
+var _secTransformExecuteSymbol uintptr
 var _secTransformExecuteErr error
 
 // TrySecTransformExecute is like [SecTransformExecute] but returns an error
 // instead of panicking if SecTransformExecute is unavailable at run time.
 func TrySecTransformExecute(transformRef SecTransformRef, errorRef *corefoundation.CFErrorRef) (corefoundation.CFTypeRef, error) {
-	if _secTransformExecute == nil {
+	if _secTransformExecuteSymbol == 0 {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformExecute", "10.7", _secTransformExecuteErr)
 	}
-	return _secTransformExecute(transformRef, errorRef), nil
+	_r1 := appleffi.Call2(_secTransformExecuteSymbol, uintptr(transformRef), uintptr(unsafe.Pointer(errorRef)))
+	return corefoundation.CFTypeRef(_r1), nil
 }
 
 // SecTransformExecute executes a transform or transform group synchronously.
@@ -16515,16 +16551,17 @@ func SecTransformExecuteAsync(transformRef SecTransformRef, deliveryQueue dispat
 	}
 }
 
-var _secTransformFindByName func(transform SecGroupTransformRef, name corefoundation.CFStringRef) SecTransformRef
+var _secTransformFindByNameSymbol uintptr
 var _secTransformFindByNameErr error
 
 // TrySecTransformFindByName is like [SecTransformFindByName] but returns an error
 // instead of panicking if SecTransformFindByName is unavailable at run time.
 func TrySecTransformFindByName(transform SecGroupTransformRef, name corefoundation.CFStringRef) (SecTransformRef, error) {
-	if _secTransformFindByName == nil {
+	if _secTransformFindByNameSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecTransformFindByName", "10.7", _secTransformFindByNameErr)
 	}
-	return _secTransformFindByName(transform, name), nil
+	_r1 := appleffi.Call2(_secTransformFindByNameSymbol, uintptr(transform), uintptr(name))
+	return SecTransformRef(_r1), nil
 }
 
 // SecTransformFindByName finds a member of a transform group by its name.
@@ -16545,16 +16582,17 @@ func SecTransformFindByName(transform SecGroupTransformRef, name corefoundation.
 	return result
 }
 
-var _secTransformGetAttribute func(transformRef SecTransformRef, key corefoundation.CFStringRef) corefoundation.CFTypeRef
+var _secTransformGetAttributeSymbol uintptr
 var _secTransformGetAttributeErr error
 
 // TrySecTransformGetAttribute is like [SecTransformGetAttribute] but returns an error
 // instead of panicking if SecTransformGetAttribute is unavailable at run time.
 func TrySecTransformGetAttribute(transformRef SecTransformRef, key corefoundation.CFStringRef) (corefoundation.CFTypeRef, error) {
-	if _secTransformGetAttribute == nil {
+	if _secTransformGetAttributeSymbol == 0 {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformGetAttribute", "10.7", _secTransformGetAttributeErr)
 	}
-	return _secTransformGetAttribute(transformRef, key), nil
+	_r1 := appleffi.Call2(_secTransformGetAttributeSymbol, uintptr(transformRef), uintptr(key))
+	return corefoundation.CFTypeRef(_r1), nil
 }
 
 // SecTransformGetAttribute gets the current value of a transform attribute.
@@ -16606,16 +16644,17 @@ func SecTransformGetTypeID() uint {
 	return result
 }
 
-var _secTransformNoData func() corefoundation.CFTypeRef
+var _secTransformNoDataSymbol uintptr
 var _secTransformNoDataErr error
 
 // TrySecTransformNoData is like [SecTransformNoData] but returns an error
 // instead of panicking if SecTransformNoData is unavailable at run time.
 func TrySecTransformNoData() (corefoundation.CFTypeRef, error) {
-	if _secTransformNoData == nil {
+	if _secTransformNoDataSymbol == 0 {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformNoData", "10.7", _secTransformNoDataErr)
 	}
-	return _secTransformNoData(), nil
+	_r1 := appleffi.Call0(_secTransformNoDataSymbol)
+	return corefoundation.CFTypeRef(_r1), nil
 }
 
 // SecTransformNoData returns an object from inside a ProcessData override that says that although no data is being returned the transform is still active and awaiting data.
@@ -16636,16 +16675,17 @@ func SecTransformNoData() corefoundation.CFTypeRef {
 	return result
 }
 
-var _secTransformPushbackAttribute func(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, value corefoundation.CFTypeRef) corefoundation.CFTypeRef
+var _secTransformPushbackAttributeSymbol uintptr
 var _secTransformPushbackAttributeErr error
 
 // TrySecTransformPushbackAttribute is like [SecTransformPushbackAttribute] but returns an error
 // instead of panicking if SecTransformPushbackAttribute is unavailable at run time.
 func TrySecTransformPushbackAttribute(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, value corefoundation.CFTypeRef) (corefoundation.CFTypeRef, error) {
-	if _secTransformPushbackAttribute == nil {
+	if _secTransformPushbackAttributeSymbol == 0 {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformPushbackAttribute", "10.7", _secTransformPushbackAttributeErr)
 	}
-	return _secTransformPushbackAttribute(ref, attribute, value), nil
+	_r1 := appleffi.Call3(_secTransformPushbackAttributeSymbol, uintptr(ref), uintptr(attribute), uintptr(value))
+	return corefoundation.CFTypeRef(_r1), nil
 }
 
 // SecTransformPushbackAttribute pushes a single value back for a specific attribute.
@@ -16697,16 +16737,17 @@ func SecTransformRegister(uniqueName corefoundation.CFStringRef, createTransform
 	return result
 }
 
-var _secTransformSetAttribute func(transformRef SecTransformRef, key corefoundation.CFStringRef, value corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) bool
+var _secTransformSetAttributeSymbol uintptr
 var _secTransformSetAttributeErr error
 
 // TrySecTransformSetAttribute is like [SecTransformSetAttribute] but returns an error
 // instead of panicking if SecTransformSetAttribute is unavailable at run time.
 func TrySecTransformSetAttribute(transformRef SecTransformRef, key corefoundation.CFStringRef, value corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _secTransformSetAttribute == nil {
+	if _secTransformSetAttributeSymbol == 0 {
 		return false, symbolCallError("SecTransformSetAttribute", "10.7", _secTransformSetAttributeErr)
 	}
-	return _secTransformSetAttribute(transformRef, key, value, err), nil
+	_r1 := appleffi.Call4(_secTransformSetAttributeSymbol, uintptr(transformRef), uintptr(key), uintptr(value), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // SecTransformSetAttribute sets a static value for an attribute in a transform.
@@ -17082,16 +17123,17 @@ func SecTrustCopyResult(trust SecTrustRef) corefoundation.CFDictionaryRef {
 	return result
 }
 
-var _secTrustCreateWithCertificates func(certificates corefoundation.CFTypeRef, policies corefoundation.CFTypeRef, trust *SecTrustRef) int32
+var _secTrustCreateWithCertificatesSymbol uintptr
 var _secTrustCreateWithCertificatesErr error
 
 // TrySecTrustCreateWithCertificates is like [SecTrustCreateWithCertificates] but returns an error
 // instead of panicking if SecTrustCreateWithCertificates is unavailable at run time.
 func TrySecTrustCreateWithCertificates(certificates corefoundation.CFTypeRef, policies corefoundation.CFTypeRef, trust *SecTrustRef) (int32, error) {
-	if _secTrustCreateWithCertificates == nil {
+	if _secTrustCreateWithCertificatesSymbol == 0 {
 		return 0, symbolCallError("SecTrustCreateWithCertificates", "10.3", _secTrustCreateWithCertificatesErr)
 	}
-	return _secTrustCreateWithCertificates(certificates, policies, trust), nil
+	_r1 := appleffi.Call3(_secTrustCreateWithCertificatesSymbol, uintptr(certificates), uintptr(policies), uintptr(unsafe.Pointer(trust)))
+	return int32(_r1), nil
 }
 
 // SecTrustCreateWithCertificates creates a trust management object based on certificates and policies.
@@ -17507,19 +17549,16 @@ func SecTrustGetTypeID() uint {
 	return result
 }
 
-var _secTrustGetVerifyTimeSymbol uintptr
+var _secTrustGetVerifyTime func(trust SecTrustRef) corefoundation.CFAbsoluteTime
 var _secTrustGetVerifyTimeErr error
 
 // TrySecTrustGetVerifyTime is like [SecTrustGetVerifyTime] but returns an error
 // instead of panicking if SecTrustGetVerifyTime is unavailable at run time.
 func TrySecTrustGetVerifyTime(trust SecTrustRef) (corefoundation.CFAbsoluteTime, error) {
-	if _secTrustGetVerifyTimeSymbol == 0 {
+	if _secTrustGetVerifyTime == nil {
 		return *new(corefoundation.CFAbsoluteTime), symbolCallError("SecTrustGetVerifyTime", "10.6", _secTrustGetVerifyTimeErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	_args[0] = uintptr(trust)
-	_, _rf1 := appleffi.CallFloat(_secTrustGetVerifyTimeSymbol, 1, &_args, 0)
-	return corefoundation.CFAbsoluteTime(math.Float64frombits(uint64(_rf1))), nil
+	return _secTrustGetVerifyTime(trust), nil
 }
 
 // SecTrustGetVerifyTime gets the absolute time against which the certificates in a trust management object are verified.
@@ -17625,16 +17664,17 @@ func SecTrustSetExceptions(trust SecTrustRef, exceptions corefoundation.CFDataRe
 	return result
 }
 
-var _secTrustSetKeychains func(trust SecTrustRef, keychainOrArray corefoundation.CFTypeRef) int32
+var _secTrustSetKeychainsSymbol uintptr
 var _secTrustSetKeychainsErr error
 
 // TrySecTrustSetKeychains is like [SecTrustSetKeychains] but returns an error
 // instead of panicking if SecTrustSetKeychains is unavailable at run time.
 func TrySecTrustSetKeychains(trust SecTrustRef, keychainOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _secTrustSetKeychains == nil {
+	if _secTrustSetKeychainsSymbol == 0 {
 		return 0, symbolCallError("SecTrustSetKeychains", "10.3", _secTrustSetKeychainsErr)
 	}
-	return _secTrustSetKeychains(trust, keychainOrArray), nil
+	_r1 := appleffi.Call2(_secTrustSetKeychainsSymbol, uintptr(trust), uintptr(keychainOrArray))
+	return int32(_r1), nil
 }
 
 // SecTrustSetKeychains sets the keychains searched for intermediate certificates when evaluating a trust management object.
@@ -17684,16 +17724,17 @@ func SecTrustSetNetworkFetchAllowed(trust SecTrustRef, allowFetch bool) int32 {
 	return result
 }
 
-var _secTrustSetOCSPResponse func(trust SecTrustRef, responseData corefoundation.CFTypeRef) int32
+var _secTrustSetOCSPResponseSymbol uintptr
 var _secTrustSetOCSPResponseErr error
 
 // TrySecTrustSetOCSPResponse is like [SecTrustSetOCSPResponse] but returns an error
 // instead of panicking if SecTrustSetOCSPResponse is unavailable at run time.
 func TrySecTrustSetOCSPResponse(trust SecTrustRef, responseData corefoundation.CFTypeRef) (int32, error) {
-	if _secTrustSetOCSPResponse == nil {
+	if _secTrustSetOCSPResponseSymbol == 0 {
 		return 0, symbolCallError("SecTrustSetOCSPResponse", "10.9", _secTrustSetOCSPResponseErr)
 	}
-	return _secTrustSetOCSPResponse(trust, responseData), nil
+	_r1 := appleffi.Call2(_secTrustSetOCSPResponseSymbol, uintptr(trust), uintptr(responseData))
+	return int32(_r1), nil
 }
 
 // SecTrustSetOCSPResponse attaches Online Certificate Status Protocol (OSCP) response data to a trust object.
@@ -17772,16 +17813,17 @@ func SecTrustSetParameters(trustRef SecTrustRef, action CSSM_TP_ACTION, actionDa
 	return result
 }
 
-var _secTrustSetPolicies func(trust SecTrustRef, policies corefoundation.CFTypeRef) int32
+var _secTrustSetPoliciesSymbol uintptr
 var _secTrustSetPoliciesErr error
 
 // TrySecTrustSetPolicies is like [SecTrustSetPolicies] but returns an error
 // instead of panicking if SecTrustSetPolicies is unavailable at run time.
 func TrySecTrustSetPolicies(trust SecTrustRef, policies corefoundation.CFTypeRef) (int32, error) {
-	if _secTrustSetPolicies == nil {
+	if _secTrustSetPoliciesSymbol == 0 {
 		return 0, symbolCallError("SecTrustSetPolicies", "10.3", _secTrustSetPoliciesErr)
 	}
-	return _secTrustSetPolicies(trust, policies), nil
+	_r1 := appleffi.Call2(_secTrustSetPoliciesSymbol, uintptr(trust), uintptr(policies))
+	return int32(_r1), nil
 }
 
 // SecTrustSetPolicies sets the policies to use in an evaluation.
@@ -18032,16 +18074,17 @@ func SecTrustSettingsRemoveTrustSettings(certRef SecCertificateRef, domain SecTr
 	return result
 }
 
-var _secTrustSettingsSetTrustSettings func(certRef SecCertificateRef, domain SecTrustSettingsDomain, trustSettingsDictOrArray corefoundation.CFTypeRef) int32
+var _secTrustSettingsSetTrustSettingsSymbol uintptr
 var _secTrustSettingsSetTrustSettingsErr error
 
 // TrySecTrustSettingsSetTrustSettings is like [SecTrustSettingsSetTrustSettings] but returns an error
 // instead of panicking if SecTrustSettingsSetTrustSettings is unavailable at run time.
 func TrySecTrustSettingsSetTrustSettings(certRef SecCertificateRef, domain SecTrustSettingsDomain, trustSettingsDictOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _secTrustSettingsSetTrustSettings == nil {
+	if _secTrustSettingsSetTrustSettingsSymbol == 0 {
 		return 0, symbolCallError("SecTrustSettingsSetTrustSettings", "10.0", _secTrustSettingsSetTrustSettingsErr)
 	}
-	return _secTrustSettingsSetTrustSettings(certRef, domain, trustSettingsDictOrArray), nil
+	_r1 := appleffi.Call3(_secTrustSettingsSetTrustSettingsSymbol, uintptr(certRef), uintptr(domain), uintptr(trustSettingsDictOrArray))
+	return int32(_r1), nil
 }
 
 // SecTrustSettingsSetTrustSettings specifies trust settings for a certificate.
@@ -18183,16 +18226,17 @@ func SecTrustedApplicationSetData(appRef SecTrustedApplicationRef, data corefoun
 	return result
 }
 
-var _secVerifyTransformCreate func(key SecKeyRef, signature corefoundation.CFDataRef, err *corefoundation.CFErrorRef) SecTransformRef
+var _secVerifyTransformCreateSymbol uintptr
 var _secVerifyTransformCreateErr error
 
 // TrySecVerifyTransformCreate is like [SecVerifyTransformCreate] but returns an error
 // instead of panicking if SecVerifyTransformCreate is unavailable at run time.
 func TrySecVerifyTransformCreate(key SecKeyRef, signature corefoundation.CFDataRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secVerifyTransformCreate == nil {
+	if _secVerifyTransformCreateSymbol == 0 {
 		return *new(SecTransformRef), symbolCallError("SecVerifyTransformCreate", "10.7", _secVerifyTransformCreateErr)
 	}
-	return _secVerifyTransformCreate(key, signature, err), nil
+	_r1 := appleffi.Call3(_secVerifyTransformCreateSymbol, uintptr(key), uintptr(signature), uintptr(unsafe.Pointer(err)))
+	return SecTransformRef(_r1), nil
 }
 
 // SecVerifyTransformCreate creates a verify transform object.
@@ -20490,7 +20534,7 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_authorizationCopyInfo, &_authorizationCopyInfoErr, frameworkHandle, "AuthorizationCopyInfo", "10.0")
+	registerSymbol(&_authorizationCopyInfoSymbol, &_authorizationCopyInfoErr, frameworkHandle, "AuthorizationCopyInfo", "10.0")
 	registerSymbol(&_authorizationCopyPrivilegedReferenceSymbol, &_authorizationCopyPrivilegedReferenceErr, frameworkHandle, "AuthorizationCopyPrivilegedReference", "10.1")
 	registerSymbol(&_authorizationCopyRightsSymbol, &_authorizationCopyRightsErr, frameworkHandle, "AuthorizationCopyRights", "10.0")
 	registerFunc(&_authorizationCopyRightsAsync, &_authorizationCopyRightsAsyncErr, frameworkHandle, "AuthorizationCopyRightsAsync", "10.7")
@@ -20510,29 +20554,29 @@ func init() {
 	registerSymbol(&_cMSDecoderCopySignerCertSymbol, &_cMSDecoderCopySignerCertErr, frameworkHandle, "CMSDecoderCopySignerCert", "10.5")
 	registerSymbol(&_cMSDecoderCopySignerEmailAddressSymbol, &_cMSDecoderCopySignerEmailAddressErr, frameworkHandle, "CMSDecoderCopySignerEmailAddress", "10.5")
 	registerSymbol(&_cMSDecoderCopySignerSigningTimeSymbol, &_cMSDecoderCopySignerSigningTimeErr, frameworkHandle, "CMSDecoderCopySignerSigningTime", "10.8")
-	registerFunc(&_cMSDecoderCopySignerStatus, &_cMSDecoderCopySignerStatusErr, frameworkHandle, "CMSDecoderCopySignerStatus", "10.5")
+	registerSymbol(&_cMSDecoderCopySignerStatusSymbol, &_cMSDecoderCopySignerStatusErr, frameworkHandle, "CMSDecoderCopySignerStatus", "10.5")
 	registerSymbol(&_cMSDecoderCopySignerTimestampSymbol, &_cMSDecoderCopySignerTimestampErr, frameworkHandle, "CMSDecoderCopySignerTimestamp", "10.8")
 	registerSymbol(&_cMSDecoderCopySignerTimestampCertificatesSymbol, &_cMSDecoderCopySignerTimestampCertificatesErr, frameworkHandle, "CMSDecoderCopySignerTimestampCertificates", "10.8")
-	registerFunc(&_cMSDecoderCopySignerTimestampWithPolicy, &_cMSDecoderCopySignerTimestampWithPolicyErr, frameworkHandle, "CMSDecoderCopySignerTimestampWithPolicy", "10.10")
+	registerSymbol(&_cMSDecoderCopySignerTimestampWithPolicySymbol, &_cMSDecoderCopySignerTimestampWithPolicyErr, frameworkHandle, "CMSDecoderCopySignerTimestampWithPolicy", "10.10")
 	registerSymbol(&_cMSDecoderCreateSymbol, &_cMSDecoderCreateErr, frameworkHandle, "CMSDecoderCreate", "10.5")
 	registerSymbol(&_cMSDecoderFinalizeMessageSymbol, &_cMSDecoderFinalizeMessageErr, frameworkHandle, "CMSDecoderFinalizeMessage", "10.5")
 	registerSymbol(&_cMSDecoderGetNumSignersSymbol, &_cMSDecoderGetNumSignersErr, frameworkHandle, "CMSDecoderGetNumSigners", "10.5")
 	registerSymbol(&_cMSDecoderGetTypeIDSymbol, &_cMSDecoderGetTypeIDErr, frameworkHandle, "CMSDecoderGetTypeID", "10.0")
 	registerSymbol(&_cMSDecoderIsContentEncryptedSymbol, &_cMSDecoderIsContentEncryptedErr, frameworkHandle, "CMSDecoderIsContentEncrypted", "10.5")
 	registerSymbol(&_cMSDecoderSetDetachedContentSymbol, &_cMSDecoderSetDetachedContentErr, frameworkHandle, "CMSDecoderSetDetachedContent", "10.5")
-	registerFunc(&_cMSDecoderSetSearchKeychain, &_cMSDecoderSetSearchKeychainErr, frameworkHandle, "CMSDecoderSetSearchKeychain", "10.5")
+	registerSymbol(&_cMSDecoderSetSearchKeychainSymbol, &_cMSDecoderSetSearchKeychainErr, frameworkHandle, "CMSDecoderSetSearchKeychain", "10.5")
 	registerSymbol(&_cMSDecoderUpdateMessageSymbol, &_cMSDecoderUpdateMessageErr, frameworkHandle, "CMSDecoderUpdateMessage", "10.5")
-	registerFunc(&_cMSEncode, &_cMSEncodeErr, frameworkHandle, "CMSEncode", "10.5")
-	registerFunc(&_cMSEncodeContent, &_cMSEncodeContentErr, frameworkHandle, "CMSEncodeContent", "10.7")
-	registerFunc(&_cMSEncoderAddRecipients, &_cMSEncoderAddRecipientsErr, frameworkHandle, "CMSEncoderAddRecipients", "10.5")
+	registerSymbol(&_cMSEncodeSymbol, &_cMSEncodeErr, frameworkHandle, "CMSEncode", "10.5")
+	registerSymbol(&_cMSEncodeContentSymbol, &_cMSEncodeContentErr, frameworkHandle, "CMSEncodeContent", "10.7")
+	registerSymbol(&_cMSEncoderAddRecipientsSymbol, &_cMSEncoderAddRecipientsErr, frameworkHandle, "CMSEncoderAddRecipients", "10.5")
 	registerSymbol(&_cMSEncoderAddSignedAttributesSymbol, &_cMSEncoderAddSignedAttributesErr, frameworkHandle, "CMSEncoderAddSignedAttributes", "10.5")
-	registerFunc(&_cMSEncoderAddSigners, &_cMSEncoderAddSignersErr, frameworkHandle, "CMSEncoderAddSigners", "10.5")
-	registerFunc(&_cMSEncoderAddSupportingCerts, &_cMSEncoderAddSupportingCertsErr, frameworkHandle, "CMSEncoderAddSupportingCerts", "10.5")
+	registerSymbol(&_cMSEncoderAddSignersSymbol, &_cMSEncoderAddSignersErr, frameworkHandle, "CMSEncoderAddSigners", "10.5")
+	registerSymbol(&_cMSEncoderAddSupportingCertsSymbol, &_cMSEncoderAddSupportingCertsErr, frameworkHandle, "CMSEncoderAddSupportingCerts", "10.5")
 	registerSymbol(&_cMSEncoderCopyEncapsulatedContentTypeSymbol, &_cMSEncoderCopyEncapsulatedContentTypeErr, frameworkHandle, "CMSEncoderCopyEncapsulatedContentType", "10.5")
 	registerSymbol(&_cMSEncoderCopyEncodedContentSymbol, &_cMSEncoderCopyEncodedContentErr, frameworkHandle, "CMSEncoderCopyEncodedContent", "10.5")
 	registerSymbol(&_cMSEncoderCopyRecipientsSymbol, &_cMSEncoderCopyRecipientsErr, frameworkHandle, "CMSEncoderCopyRecipients", "10.5")
 	registerSymbol(&_cMSEncoderCopySignerTimestampSymbol, &_cMSEncoderCopySignerTimestampErr, frameworkHandle, "CMSEncoderCopySignerTimestamp", "10.8")
-	registerFunc(&_cMSEncoderCopySignerTimestampWithPolicy, &_cMSEncoderCopySignerTimestampWithPolicyErr, frameworkHandle, "CMSEncoderCopySignerTimestampWithPolicy", "10.10")
+	registerSymbol(&_cMSEncoderCopySignerTimestampWithPolicySymbol, &_cMSEncoderCopySignerTimestampWithPolicyErr, frameworkHandle, "CMSEncoderCopySignerTimestampWithPolicy", "10.10")
 	registerSymbol(&_cMSEncoderCopySignersSymbol, &_cMSEncoderCopySignersErr, frameworkHandle, "CMSEncoderCopySigners", "10.5")
 	registerSymbol(&_cMSEncoderCopySupportingCertsSymbol, &_cMSEncoderCopySupportingCertsErr, frameworkHandle, "CMSEncoderCopySupportingCerts", "10.5")
 	registerSymbol(&_cMSEncoderCreateSymbol, &_cMSEncoderCreateErr, frameworkHandle, "CMSEncoderCreate", "10.5")
@@ -20541,7 +20585,7 @@ func init() {
 	registerSymbol(&_cMSEncoderGetTypeIDSymbol, &_cMSEncoderGetTypeIDErr, frameworkHandle, "CMSEncoderGetTypeID", "10.5")
 	registerSymbol(&_cMSEncoderSetCertificateChainModeSymbol, &_cMSEncoderSetCertificateChainModeErr, frameworkHandle, "CMSEncoderSetCertificateChainMode", "10.5")
 	registerSymbol(&_cMSEncoderSetEncapsulatedContentTypeSymbol, &_cMSEncoderSetEncapsulatedContentTypeErr, frameworkHandle, "CMSEncoderSetEncapsulatedContentType", "10.5")
-	registerFunc(&_cMSEncoderSetEncapsulatedContentTypeOID, &_cMSEncoderSetEncapsulatedContentTypeOIDErr, frameworkHandle, "CMSEncoderSetEncapsulatedContentTypeOID", "10.7")
+	registerSymbol(&_cMSEncoderSetEncapsulatedContentTypeOIDSymbol, &_cMSEncoderSetEncapsulatedContentTypeOIDErr, frameworkHandle, "CMSEncoderSetEncapsulatedContentTypeOID", "10.7")
 	registerSymbol(&_cMSEncoderSetHasDetachedContentSymbol, &_cMSEncoderSetHasDetachedContentErr, frameworkHandle, "CMSEncoderSetHasDetachedContent", "10.5")
 	registerSymbol(&_cMSEncoderSetSignerAlgorithmSymbol, &_cMSEncoderSetSignerAlgorithmErr, frameworkHandle, "CMSEncoderSetSignerAlgorithm", "10.11")
 	registerSymbol(&_cMSEncoderUpdateContentSymbol, &_cMSEncoderUpdateContentErr, frameworkHandle, "CMSEncoderUpdateContent", "10.5")
@@ -20760,7 +20804,7 @@ func init() {
 	registerSymbol(&_sSLSetAllowsExpiredCertsSymbol, &_sSLSetAllowsExpiredCertsErr, frameworkHandle, "SSLSetAllowsExpiredCerts", "10.2")
 	registerSymbol(&_sSLSetAllowsExpiredRootsSymbol, &_sSLSetAllowsExpiredRootsErr, frameworkHandle, "SSLSetAllowsExpiredRoots", "10.2")
 	registerSymbol(&_sSLSetCertificateSymbol, &_sSLSetCertificateErr, frameworkHandle, "SSLSetCertificate", "10.2")
-	registerFunc(&_sSLSetCertificateAuthorities, &_sSLSetCertificateAuthoritiesErr, frameworkHandle, "SSLSetCertificateAuthorities", "10.5")
+	registerSymbol(&_sSLSetCertificateAuthoritiesSymbol, &_sSLSetCertificateAuthoritiesErr, frameworkHandle, "SSLSetCertificateAuthorities", "10.5")
 	registerSymbol(&_sSLSetClientSideAuthenticateSymbol, &_sSLSetClientSideAuthenticateErr, frameworkHandle, "SSLSetClientSideAuthenticate", "10.2")
 	registerFunc(&_sSLSetConnection, &_sSLSetConnectionErr, frameworkHandle, "SSLSetConnection", "10.2")
 	registerSymbol(&_sSLSetDatagramHelloCookieSymbol, &_sSLSetDatagramHelloCookieErr, frameworkHandle, "SSLSetDatagramHelloCookie", "10.8")
@@ -20796,10 +20840,10 @@ func init() {
 	registerSymbol(&_secACLSetContentsSymbol, &_secACLSetContentsErr, frameworkHandle, "SecACLSetContents", "10.7")
 	registerSymbol(&_secACLSetSimpleContentsSymbol, &_secACLSetSimpleContentsErr, frameworkHandle, "SecACLSetSimpleContents", "10.0")
 	registerSymbol(&_secACLUpdateAuthorizationsSymbol, &_secACLUpdateAuthorizationsErr, frameworkHandle, "SecACLUpdateAuthorizations", "10.7")
-	registerFunc(&_secAccessControlCreateWithFlags, &_secAccessControlCreateWithFlagsErr, frameworkHandle, "SecAccessControlCreateWithFlags", "10.10")
+	registerSymbol(&_secAccessControlCreateWithFlagsSymbol, &_secAccessControlCreateWithFlagsErr, frameworkHandle, "SecAccessControlCreateWithFlags", "10.10")
 	registerSymbol(&_secAccessControlGetTypeIDSymbol, &_secAccessControlGetTypeIDErr, frameworkHandle, "SecAccessControlGetTypeID", "10.10")
 	registerSymbol(&_secAccessCopyACLListSymbol, &_secAccessCopyACLListErr, frameworkHandle, "SecAccessCopyACLList", "10.2")
-	registerFunc(&_secAccessCopyMatchingACLList, &_secAccessCopyMatchingACLListErr, frameworkHandle, "SecAccessCopyMatchingACLList", "10.7")
+	registerSymbol(&_secAccessCopyMatchingACLListSymbol, &_secAccessCopyMatchingACLListErr, frameworkHandle, "SecAccessCopyMatchingACLList", "10.7")
 	registerSymbol(&_secAccessCopyOwnerAndACLSymbol, &_secAccessCopyOwnerAndACLErr, frameworkHandle, "SecAccessCopyOwnerAndACL", "10.7")
 	registerSymbol(&_secAccessCopySelectedACLListSymbol, &_secAccessCopySelectedACLListErr, frameworkHandle, "SecAccessCopySelectedACLList", "10.0")
 	registerSymbol(&_secAccessCreateSymbol, &_secAccessCreateErr, frameworkHandle, "SecAccessCreate", "10.2")
@@ -20864,13 +20908,13 @@ func init() {
 	registerSymbol(&_secCodeValidateFileResourceSymbol, &_secCodeValidateFileResourceErr, frameworkHandle, "SecCodeValidateFileResource", "10.13")
 	registerSymbol(&_secCopyErrorMessageStringSymbol, &_secCopyErrorMessageStringErr, frameworkHandle, "SecCopyErrorMessageString", "10.3")
 	registerSymbol(&_secCreateSharedWebCredentialPasswordSymbol, &_secCreateSharedWebCredentialPasswordErr, frameworkHandle, "SecCreateSharedWebCredentialPassword", "11.0")
-	registerFunc(&_secDecodeTransformCreate, &_secDecodeTransformCreateErr, frameworkHandle, "SecDecodeTransformCreate", "10.7")
-	registerFunc(&_secDecryptTransformCreate, &_secDecryptTransformCreateErr, frameworkHandle, "SecDecryptTransformCreate", "10.7")
+	registerSymbol(&_secDecodeTransformCreateSymbol, &_secDecodeTransformCreateErr, frameworkHandle, "SecDecodeTransformCreate", "10.7")
+	registerSymbol(&_secDecryptTransformCreateSymbol, &_secDecryptTransformCreateErr, frameworkHandle, "SecDecryptTransformCreate", "10.7")
 	registerSymbol(&_secDecryptTransformGetTypeIDSymbol, &_secDecryptTransformGetTypeIDErr, frameworkHandle, "SecDecryptTransformGetTypeID", "10.7")
-	registerFunc(&_secDigestTransformCreate, &_secDigestTransformCreateErr, frameworkHandle, "SecDigestTransformCreate", "10.7")
+	registerSymbol(&_secDigestTransformCreateSymbol, &_secDigestTransformCreateErr, frameworkHandle, "SecDigestTransformCreate", "10.7")
 	registerSymbol(&_secDigestTransformGetTypeIDSymbol, &_secDigestTransformGetTypeIDErr, frameworkHandle, "SecDigestTransformGetTypeID", "10.7")
-	registerFunc(&_secEncodeTransformCreate, &_secEncodeTransformCreateErr, frameworkHandle, "SecEncodeTransformCreate", "10.7")
-	registerFunc(&_secEncryptTransformCreate, &_secEncryptTransformCreateErr, frameworkHandle, "SecEncryptTransformCreate", "10.7")
+	registerSymbol(&_secEncodeTransformCreateSymbol, &_secEncodeTransformCreateErr, frameworkHandle, "SecEncodeTransformCreate", "10.7")
+	registerSymbol(&_secEncryptTransformCreateSymbol, &_secEncryptTransformCreateErr, frameworkHandle, "SecEncryptTransformCreate", "10.7")
 	registerSymbol(&_secEncryptTransformGetTypeIDSymbol, &_secEncryptTransformGetTypeIDErr, frameworkHandle, "SecEncryptTransformGetTypeID", "10.7")
 	registerSymbol(&_secGroupTransformGetTypeIDSymbol, &_secGroupTransformGetTypeIDErr, frameworkHandle, "SecGroupTransformGetTypeID", "10.7")
 	registerSymbol(&_secHostCreateGuestSymbol, &_secHostCreateGuestErr, frameworkHandle, "SecHostCreateGuest", "10.5")
@@ -20885,10 +20929,10 @@ func init() {
 	registerSymbol(&_secIdentityCopyPrivateKeySymbol, &_secIdentityCopyPrivateKeyErr, frameworkHandle, "SecIdentityCopyPrivateKey", "10.3")
 	registerSymbol(&_secIdentityCopySystemIdentitySymbol, &_secIdentityCopySystemIdentityErr, frameworkHandle, "SecIdentityCopySystemIdentity", "10.5")
 	registerSymbol(&_secIdentityCreateSymbol, &_secIdentityCreateErr, frameworkHandle, "SecIdentityCreate", "10.12")
-	registerFunc(&_secIdentityCreateWithCertificate, &_secIdentityCreateWithCertificateErr, frameworkHandle, "SecIdentityCreateWithCertificate", "10.5")
+	registerSymbol(&_secIdentityCreateWithCertificateSymbol, &_secIdentityCreateWithCertificateErr, frameworkHandle, "SecIdentityCreateWithCertificate", "10.5")
 	registerSymbol(&_secIdentityGetTypeIDSymbol, &_secIdentityGetTypeIDErr, frameworkHandle, "SecIdentityGetTypeID", "10.3")
 	registerSymbol(&_secIdentitySearchCopyNextSymbol, &_secIdentitySearchCopyNextErr, frameworkHandle, "SecIdentitySearchCopyNext", "10.0")
-	registerFunc(&_secIdentitySearchCreate, &_secIdentitySearchCreateErr, frameworkHandle, "SecIdentitySearchCreate", "10.0")
+	registerSymbol(&_secIdentitySearchCreateSymbol, &_secIdentitySearchCreateErr, frameworkHandle, "SecIdentitySearchCreate", "10.0")
 	registerSymbol(&_secIdentitySearchGetTypeIDSymbol, &_secIdentitySearchGetTypeIDErr, frameworkHandle, "SecIdentitySearchGetTypeID", "10.0")
 	registerSymbol(&_secIdentitySetPreferenceSymbol, &_secIdentitySetPreferenceErr, frameworkHandle, "SecIdentitySetPreference", "10.0")
 	registerSymbol(&_secIdentitySetPreferredSymbol, &_secIdentitySetPreferredErr, frameworkHandle, "SecIdentitySetPreferred", "10.7")
@@ -20896,7 +20940,7 @@ func init() {
 	registerSymbol(&_secItemAddSymbol, &_secItemAddErr, frameworkHandle, "SecItemAdd", "10.6")
 	registerSymbol(&_secItemCopyMatchingSymbol, &_secItemCopyMatchingErr, frameworkHandle, "SecItemCopyMatching", "10.6")
 	registerSymbol(&_secItemDeleteSymbol, &_secItemDeleteErr, frameworkHandle, "SecItemDelete", "10.6")
-	registerFunc(&_secItemExport, &_secItemExportErr, frameworkHandle, "SecItemExport", "10.7")
+	registerSymbol(&_secItemExportSymbol, &_secItemExportErr, frameworkHandle, "SecItemExport", "10.7")
 	registerSymbol(&_secItemImportSymbol, &_secItemImportErr, frameworkHandle, "SecItemImport", "10.7")
 	registerSymbol(&_secItemUpdateSymbol, &_secItemUpdateErr, frameworkHandle, "SecItemUpdate", "10.6")
 	registerSymbol(&_secKeyCopyAttributesSymbol, &_secKeyCopyAttributesErr, frameworkHandle, "SecKeyCopyAttributes", "10.12")
@@ -20955,7 +20999,7 @@ func init() {
 	registerSymbol(&_secKeychainItemCreateFromContentSymbol, &_secKeychainItemCreateFromContentErr, frameworkHandle, "SecKeychainItemCreateFromContent", "10.2")
 	registerSymbol(&_secKeychainItemCreatePersistentReferenceSymbol, &_secKeychainItemCreatePersistentReferenceErr, frameworkHandle, "SecKeychainItemCreatePersistentReference", "10.2")
 	registerSymbol(&_secKeychainItemDeleteSymbol, &_secKeychainItemDeleteErr, frameworkHandle, "SecKeychainItemDelete", "10.2")
-	registerFunc(&_secKeychainItemExport, &_secKeychainItemExportErr, frameworkHandle, "SecKeychainItemExport", "10.0")
+	registerSymbol(&_secKeychainItemExportSymbol, &_secKeychainItemExportErr, frameworkHandle, "SecKeychainItemExport", "10.0")
 	registerSymbol(&_secKeychainItemFreeAttributesAndDataSymbol, &_secKeychainItemFreeAttributesAndDataErr, frameworkHandle, "SecKeychainItemFreeAttributesAndData", "10.2")
 	registerSymbol(&_secKeychainItemFreeContentSymbol, &_secKeychainItemFreeContentErr, frameworkHandle, "SecKeychainItemFreeContent", "10.2")
 	registerSymbol(&_secKeychainItemGetTypeIDSymbol, &_secKeychainItemGetTypeIDErr, frameworkHandle, "SecKeychainItemGetTypeID", "10.2")
@@ -20969,7 +21013,7 @@ func init() {
 	registerFunc(&_secKeychainOpen, &_secKeychainOpenErr, frameworkHandle, "SecKeychainOpen", "10.2")
 	registerFunc(&_secKeychainRemoveCallback, &_secKeychainRemoveCallbackErr, frameworkHandle, "SecKeychainRemoveCallback", "10.2")
 	registerSymbol(&_secKeychainSearchCopyNextSymbol, &_secKeychainSearchCopyNextErr, frameworkHandle, "SecKeychainSearchCopyNext", "10.0")
-	registerFunc(&_secKeychainSearchCreateFromAttributes, &_secKeychainSearchCreateFromAttributesErr, frameworkHandle, "SecKeychainSearchCreateFromAttributes", "10.0")
+	registerSymbol(&_secKeychainSearchCreateFromAttributesSymbol, &_secKeychainSearchCreateFromAttributesErr, frameworkHandle, "SecKeychainSearchCreateFromAttributes", "10.0")
 	registerSymbol(&_secKeychainSearchGetTypeIDSymbol, &_secKeychainSearchGetTypeIDErr, frameworkHandle, "SecKeychainSearchGetTypeID", "10.0")
 	registerSymbol(&_secKeychainSetAccessSymbol, &_secKeychainSetAccessErr, frameworkHandle, "SecKeychainSetAccess", "10.2")
 	registerSymbol(&_secKeychainSetDefaultSymbol, &_secKeychainSetDefaultErr, frameworkHandle, "SecKeychainSetDefault", "10.2")
@@ -20985,8 +21029,8 @@ func init() {
 	registerSymbol(&_secPolicyCreateBasicX509Symbol, &_secPolicyCreateBasicX509Err, frameworkHandle, "SecPolicyCreateBasicX509", "10.6")
 	registerSymbol(&_secPolicyCreateRevocationSymbol, &_secPolicyCreateRevocationErr, frameworkHandle, "SecPolicyCreateRevocation", "10.9")
 	registerSymbol(&_secPolicyCreateSSLSymbol, &_secPolicyCreateSSLErr, frameworkHandle, "SecPolicyCreateSSL", "10.6")
-	registerFunc(&_secPolicyCreateWithOID, &_secPolicyCreateWithOIDErr, frameworkHandle, "SecPolicyCreateWithOID", "10.7")
-	registerFunc(&_secPolicyCreateWithProperties, &_secPolicyCreateWithPropertiesErr, frameworkHandle, "SecPolicyCreateWithProperties", "10.9")
+	registerSymbol(&_secPolicyCreateWithOIDSymbol, &_secPolicyCreateWithOIDErr, frameworkHandle, "SecPolicyCreateWithOID", "10.7")
+	registerSymbol(&_secPolicyCreateWithPropertiesSymbol, &_secPolicyCreateWithPropertiesErr, frameworkHandle, "SecPolicyCreateWithProperties", "10.9")
 	registerSymbol(&_secPolicyGetOIDSymbol, &_secPolicyGetOIDErr, frameworkHandle, "SecPolicyGetOID", "10.2")
 	registerSymbol(&_secPolicyGetTPHandleSymbol, &_secPolicyGetTPHandleErr, frameworkHandle, "SecPolicyGetTPHandle", "10.2")
 	registerSymbol(&_secPolicyGetTypeIDSymbol, &_secPolicyGetTypeIDErr, frameworkHandle, "SecPolicyGetTypeID", "10.3")
@@ -21004,34 +21048,34 @@ func init() {
 	registerSymbol(&_secRequirementCreateWithStringSymbol, &_secRequirementCreateWithStringErr, frameworkHandle, "SecRequirementCreateWithString", "10.0")
 	registerSymbol(&_secRequirementCreateWithStringAndErrorsSymbol, &_secRequirementCreateWithStringAndErrorsErr, frameworkHandle, "SecRequirementCreateWithStringAndErrors", "10.0")
 	registerSymbol(&_secRequirementGetTypeIDSymbol, &_secRequirementGetTypeIDErr, frameworkHandle, "SecRequirementGetTypeID", "10.0")
-	registerFunc(&_secSignTransformCreate, &_secSignTransformCreateErr, frameworkHandle, "SecSignTransformCreate", "10.7")
+	registerSymbol(&_secSignTransformCreateSymbol, &_secSignTransformCreateErr, frameworkHandle, "SecSignTransformCreate", "10.7")
 	registerSymbol(&_secStaticCodeCheckValiditySymbol, &_secStaticCodeCheckValidityErr, frameworkHandle, "SecStaticCodeCheckValidity", "10.0")
 	registerSymbol(&_secStaticCodeCheckValidityWithErrorsSymbol, &_secStaticCodeCheckValidityWithErrorsErr, frameworkHandle, "SecStaticCodeCheckValidityWithErrors", "10.0")
 	registerSymbol(&_secStaticCodeCreateWithPathSymbol, &_secStaticCodeCreateWithPathErr, frameworkHandle, "SecStaticCodeCreateWithPath", "10.0")
 	registerSymbol(&_secStaticCodeCreateWithPathAndAttributesSymbol, &_secStaticCodeCreateWithPathAndAttributesErr, frameworkHandle, "SecStaticCodeCreateWithPathAndAttributes", "10.0")
 	registerSymbol(&_secStaticCodeGetTypeIDSymbol, &_secStaticCodeGetTypeIDErr, frameworkHandle, "SecStaticCodeGetTypeID", "10.0")
 	registerSymbol(&_secTaskCopySigningIdentifierSymbol, &_secTaskCopySigningIdentifierErr, frameworkHandle, "SecTaskCopySigningIdentifier", "10.0")
-	registerFunc(&_secTaskCopyValueForEntitlement, &_secTaskCopyValueForEntitlementErr, frameworkHandle, "SecTaskCopyValueForEntitlement", "10.0")
+	registerSymbol(&_secTaskCopyValueForEntitlementSymbol, &_secTaskCopyValueForEntitlementErr, frameworkHandle, "SecTaskCopyValueForEntitlement", "10.0")
 	registerSymbol(&_secTaskCopyValuesForEntitlementsSymbol, &_secTaskCopyValuesForEntitlementsErr, frameworkHandle, "SecTaskCopyValuesForEntitlements", "10.0")
 	registerSymbol(&_secTaskCreateFromSelfSymbol, &_secTaskCreateFromSelfErr, frameworkHandle, "SecTaskCreateFromSelf", "10.0")
 	registerSymbol(&_secTaskGetTypeIDSymbol, &_secTaskGetTypeIDErr, frameworkHandle, "SecTaskGetTypeID", "10.0")
-	registerFunc(&_secTranformCustomGetAttribute, &_secTranformCustomGetAttributeErr, frameworkHandle, "SecTranformCustomGetAttribute", "10.7")
-	registerFunc(&_secTransformConnectTransforms, &_secTransformConnectTransformsErr, frameworkHandle, "SecTransformConnectTransforms", "10.7")
-	registerFunc(&_secTransformCopyExternalRepresentation, &_secTransformCopyExternalRepresentationErr, frameworkHandle, "SecTransformCopyExternalRepresentation", "10.7")
-	registerFunc(&_secTransformCreate, &_secTransformCreateErr, frameworkHandle, "SecTransformCreate", "10.7")
-	registerFunc(&_secTransformCreateFromExternalRepresentation, &_secTransformCreateFromExternalRepresentationErr, frameworkHandle, "SecTransformCreateFromExternalRepresentation", "10.7")
-	registerFunc(&_secTransformCreateGroupTransform, &_secTransformCreateGroupTransformErr, frameworkHandle, "SecTransformCreateGroupTransform", "10.7")
-	registerFunc(&_secTransformCreateReadTransformWithReadStream, &_secTransformCreateReadTransformWithReadStreamErr, frameworkHandle, "SecTransformCreateReadTransformWithReadStream", "10.7")
-	registerFunc(&_secTransformCustomSetAttribute, &_secTransformCustomSetAttributeErr, frameworkHandle, "SecTransformCustomSetAttribute", "10.7")
-	registerFunc(&_secTransformExecute, &_secTransformExecuteErr, frameworkHandle, "SecTransformExecute", "10.7")
+	registerSymbol(&_secTranformCustomGetAttributeSymbol, &_secTranformCustomGetAttributeErr, frameworkHandle, "SecTranformCustomGetAttribute", "10.7")
+	registerSymbol(&_secTransformConnectTransformsSymbol, &_secTransformConnectTransformsErr, frameworkHandle, "SecTransformConnectTransforms", "10.7")
+	registerSymbol(&_secTransformCopyExternalRepresentationSymbol, &_secTransformCopyExternalRepresentationErr, frameworkHandle, "SecTransformCopyExternalRepresentation", "10.7")
+	registerSymbol(&_secTransformCreateSymbol, &_secTransformCreateErr, frameworkHandle, "SecTransformCreate", "10.7")
+	registerSymbol(&_secTransformCreateFromExternalRepresentationSymbol, &_secTransformCreateFromExternalRepresentationErr, frameworkHandle, "SecTransformCreateFromExternalRepresentation", "10.7")
+	registerSymbol(&_secTransformCreateGroupTransformSymbol, &_secTransformCreateGroupTransformErr, frameworkHandle, "SecTransformCreateGroupTransform", "10.7")
+	registerSymbol(&_secTransformCreateReadTransformWithReadStreamSymbol, &_secTransformCreateReadTransformWithReadStreamErr, frameworkHandle, "SecTransformCreateReadTransformWithReadStream", "10.7")
+	registerSymbol(&_secTransformCustomSetAttributeSymbol, &_secTransformCustomSetAttributeErr, frameworkHandle, "SecTransformCustomSetAttribute", "10.7")
+	registerSymbol(&_secTransformExecuteSymbol, &_secTransformExecuteErr, frameworkHandle, "SecTransformExecute", "10.7")
 	registerFunc(&_secTransformExecuteAsync, &_secTransformExecuteAsyncErr, frameworkHandle, "SecTransformExecuteAsync", "10.7")
-	registerFunc(&_secTransformFindByName, &_secTransformFindByNameErr, frameworkHandle, "SecTransformFindByName", "10.7")
-	registerFunc(&_secTransformGetAttribute, &_secTransformGetAttributeErr, frameworkHandle, "SecTransformGetAttribute", "10.7")
+	registerSymbol(&_secTransformFindByNameSymbol, &_secTransformFindByNameErr, frameworkHandle, "SecTransformFindByName", "10.7")
+	registerSymbol(&_secTransformGetAttributeSymbol, &_secTransformGetAttributeErr, frameworkHandle, "SecTransformGetAttribute", "10.7")
 	registerSymbol(&_secTransformGetTypeIDSymbol, &_secTransformGetTypeIDErr, frameworkHandle, "SecTransformGetTypeID", "10.7")
-	registerFunc(&_secTransformNoData, &_secTransformNoDataErr, frameworkHandle, "SecTransformNoData", "10.7")
-	registerFunc(&_secTransformPushbackAttribute, &_secTransformPushbackAttributeErr, frameworkHandle, "SecTransformPushbackAttribute", "10.7")
+	registerSymbol(&_secTransformNoDataSymbol, &_secTransformNoDataErr, frameworkHandle, "SecTransformNoData", "10.7")
+	registerSymbol(&_secTransformPushbackAttributeSymbol, &_secTransformPushbackAttributeErr, frameworkHandle, "SecTransformPushbackAttribute", "10.7")
 	registerSymbol(&_secTransformRegisterSymbol, &_secTransformRegisterErr, frameworkHandle, "SecTransformRegister", "10.7")
-	registerFunc(&_secTransformSetAttribute, &_secTransformSetAttributeErr, frameworkHandle, "SecTransformSetAttribute", "10.7")
+	registerSymbol(&_secTransformSetAttributeSymbol, &_secTransformSetAttributeErr, frameworkHandle, "SecTransformSetAttribute", "10.7")
 	registerFunc(&_secTransformSetAttributeAction, &_secTransformSetAttributeActionErr, frameworkHandle, "SecTransformSetAttributeAction", "10.7")
 	registerFunc(&_secTransformSetDataAction, &_secTransformSetDataActionErr, frameworkHandle, "SecTransformSetDataAction", "10.7")
 	registerFunc(&_secTransformSetTransformAction, &_secTransformSetTransformActionErr, frameworkHandle, "SecTransformSetTransformAction", "10.7")
@@ -21044,7 +21088,7 @@ func init() {
 	registerSymbol(&_secTrustCopyPropertiesSymbol, &_secTrustCopyPropertiesErr, frameworkHandle, "SecTrustCopyProperties", "10.7")
 	registerSymbol(&_secTrustCopyPublicKeySymbol, &_secTrustCopyPublicKeyErr, frameworkHandle, "SecTrustCopyPublicKey", "10.7")
 	registerSymbol(&_secTrustCopyResultSymbol, &_secTrustCopyResultErr, frameworkHandle, "SecTrustCopyResult", "10.9")
-	registerFunc(&_secTrustCreateWithCertificates, &_secTrustCreateWithCertificatesErr, frameworkHandle, "SecTrustCreateWithCertificates", "10.3")
+	registerSymbol(&_secTrustCreateWithCertificatesSymbol, &_secTrustCreateWithCertificatesErr, frameworkHandle, "SecTrustCreateWithCertificates", "10.3")
 	registerSymbol(&_secTrustEvaluateSymbol, &_secTrustEvaluateErr, frameworkHandle, "SecTrustEvaluate", "10.3")
 	registerFunc(&_secTrustEvaluateAsync, &_secTrustEvaluateAsyncErr, frameworkHandle, "SecTrustEvaluateAsync", "10.7")
 	registerFunc(&_secTrustEvaluateAsyncWithError, &_secTrustEvaluateAsyncWithErrorErr, frameworkHandle, "SecTrustEvaluateAsyncWithError", "10.15")
@@ -21058,16 +21102,16 @@ func init() {
 	registerSymbol(&_secTrustGetTPHandleSymbol, &_secTrustGetTPHandleErr, frameworkHandle, "SecTrustGetTPHandle", "10.2")
 	registerSymbol(&_secTrustGetTrustResultSymbol, &_secTrustGetTrustResultErr, frameworkHandle, "SecTrustGetTrustResult", "10.7")
 	registerSymbol(&_secTrustGetTypeIDSymbol, &_secTrustGetTypeIDErr, frameworkHandle, "SecTrustGetTypeID", "10.3")
-	registerSymbol(&_secTrustGetVerifyTimeSymbol, &_secTrustGetVerifyTimeErr, frameworkHandle, "SecTrustGetVerifyTime", "10.6")
+	registerFunc(&_secTrustGetVerifyTime, &_secTrustGetVerifyTimeErr, frameworkHandle, "SecTrustGetVerifyTime", "10.6")
 	registerSymbol(&_secTrustSetAnchorCertificatesSymbol, &_secTrustSetAnchorCertificatesErr, frameworkHandle, "SecTrustSetAnchorCertificates", "10.3")
 	registerSymbol(&_secTrustSetAnchorCertificatesOnlySymbol, &_secTrustSetAnchorCertificatesOnlyErr, frameworkHandle, "SecTrustSetAnchorCertificatesOnly", "10.6")
 	registerSymbol(&_secTrustSetExceptionsSymbol, &_secTrustSetExceptionsErr, frameworkHandle, "SecTrustSetExceptions", "10.9")
-	registerFunc(&_secTrustSetKeychains, &_secTrustSetKeychainsErr, frameworkHandle, "SecTrustSetKeychains", "10.3")
+	registerSymbol(&_secTrustSetKeychainsSymbol, &_secTrustSetKeychainsErr, frameworkHandle, "SecTrustSetKeychains", "10.3")
 	registerSymbol(&_secTrustSetNetworkFetchAllowedSymbol, &_secTrustSetNetworkFetchAllowedErr, frameworkHandle, "SecTrustSetNetworkFetchAllowed", "10.9")
-	registerFunc(&_secTrustSetOCSPResponse, &_secTrustSetOCSPResponseErr, frameworkHandle, "SecTrustSetOCSPResponse", "10.9")
+	registerSymbol(&_secTrustSetOCSPResponseSymbol, &_secTrustSetOCSPResponseErr, frameworkHandle, "SecTrustSetOCSPResponse", "10.9")
 	registerSymbol(&_secTrustSetOptionsSymbol, &_secTrustSetOptionsErr, frameworkHandle, "SecTrustSetOptions", "10.7")
 	registerSymbol(&_secTrustSetParametersSymbol, &_secTrustSetParametersErr, frameworkHandle, "SecTrustSetParameters", "10.2")
-	registerFunc(&_secTrustSetPolicies, &_secTrustSetPoliciesErr, frameworkHandle, "SecTrustSetPolicies", "10.3")
+	registerSymbol(&_secTrustSetPoliciesSymbol, &_secTrustSetPoliciesErr, frameworkHandle, "SecTrustSetPolicies", "10.3")
 	registerSymbol(&_secTrustSetSignedCertificateTimestampsSymbol, &_secTrustSetSignedCertificateTimestampsErr, frameworkHandle, "SecTrustSetSignedCertificateTimestamps", "10.14.2")
 	registerSymbol(&_secTrustSetVerifyDateSymbol, &_secTrustSetVerifyDateErr, frameworkHandle, "SecTrustSetVerifyDate", "10.3")
 	registerSymbol(&_secTrustSettingsCopyCertificatesSymbol, &_secTrustSettingsCopyCertificatesErr, frameworkHandle, "SecTrustSettingsCopyCertificates", "10.0")
@@ -21076,12 +21120,12 @@ func init() {
 	registerSymbol(&_secTrustSettingsCreateExternalRepresentationSymbol, &_secTrustSettingsCreateExternalRepresentationErr, frameworkHandle, "SecTrustSettingsCreateExternalRepresentation", "10.0")
 	registerSymbol(&_secTrustSettingsImportExternalRepresentationSymbol, &_secTrustSettingsImportExternalRepresentationErr, frameworkHandle, "SecTrustSettingsImportExternalRepresentation", "10.0")
 	registerSymbol(&_secTrustSettingsRemoveTrustSettingsSymbol, &_secTrustSettingsRemoveTrustSettingsErr, frameworkHandle, "SecTrustSettingsRemoveTrustSettings", "10.0")
-	registerFunc(&_secTrustSettingsSetTrustSettings, &_secTrustSettingsSetTrustSettingsErr, frameworkHandle, "SecTrustSettingsSetTrustSettings", "10.0")
+	registerSymbol(&_secTrustSettingsSetTrustSettingsSymbol, &_secTrustSettingsSetTrustSettingsErr, frameworkHandle, "SecTrustSettingsSetTrustSettings", "10.0")
 	registerSymbol(&_secTrustedApplicationCopyDataSymbol, &_secTrustedApplicationCopyDataErr, frameworkHandle, "SecTrustedApplicationCopyData", "10.0")
 	registerFunc(&_secTrustedApplicationCreateFromPath, &_secTrustedApplicationCreateFromPathErr, frameworkHandle, "SecTrustedApplicationCreateFromPath", "10.0")
 	registerSymbol(&_secTrustedApplicationGetTypeIDSymbol, &_secTrustedApplicationGetTypeIDErr, frameworkHandle, "SecTrustedApplicationGetTypeID", "10.2")
 	registerSymbol(&_secTrustedApplicationSetDataSymbol, &_secTrustedApplicationSetDataErr, frameworkHandle, "SecTrustedApplicationSetData", "10.0")
-	registerFunc(&_secVerifyTransformCreate, &_secVerifyTransformCreateErr, frameworkHandle, "SecVerifyTransformCreate", "10.7")
+	registerSymbol(&_secVerifyTransformCreateSymbol, &_secVerifyTransformCreateErr, frameworkHandle, "SecVerifyTransformCreate", "10.7")
 	registerSymbol(&_secureDownloadCopyCreationDateSymbol, &_secureDownloadCopyCreationDateErr, frameworkHandle, "SecureDownloadCopyCreationDate", "10.5")
 	registerSymbol(&_secureDownloadCopyNameSymbol, &_secureDownloadCopyNameErr, frameworkHandle, "SecureDownloadCopyName", "10.5")
 	registerSymbol(&_secureDownloadCopyTicketLocationSymbol, &_secureDownloadCopyTicketLocationErr, frameworkHandle, "SecureDownloadCopyTicketLocation", "10.5")

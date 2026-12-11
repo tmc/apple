@@ -133,12 +133,8 @@ func NewCIPDF417CodeDescriptor() CIPDF417CodeDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewCIPDF417CodeDescriptor] instead.
-//
-//go:fix inline
-func NewPDF417CodeDescriptor() CIPDF417CodeDescriptor {
-	return NewCIPDF417CodeDescriptor()
-}
+// Deprecated: use NewCIPDF417CodeDescriptor instead.
+var NewPDF417CodeDescriptor = NewCIPDF417CodeDescriptor
 
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
 func NewCIPDF417CodeDescriptorWithCoder(coder foundation.INSCoder) CIPDF417CodeDescriptor {
@@ -147,12 +143,8 @@ func NewCIPDF417CodeDescriptorWithCoder(coder foundation.INSCoder) CIPDF417CodeD
 	return CIPDF417CodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIPDF417CodeDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewPDF417CodeDescriptorWithCoder(coder foundation.INSCoder) CIPDF417CodeDescriptor {
-	return NewCIPDF417CodeDescriptorWithCoder(coder)
-}
+// Deprecated: use NewCIPDF417CodeDescriptorWithCoder instead.
+var NewPDF417CodeDescriptorWithCoder = NewCIPDF417CodeDescriptorWithCoder
 
 // Initializes an PDF417 code descriptor for the given payload and parameters.
 //
@@ -176,12 +168,8 @@ func NewCIPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount(errorCorre
 	return CIPDF417CodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount] instead.
-//
-//go:fix inline
-func NewPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount(errorCorrectedPayload foundation.NSData, isCompact bool, rowCount int, columnCount int) CIPDF417CodeDescriptor {
-	return NewCIPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount(errorCorrectedPayload, isCompact, rowCount, columnCount)
-}
+// Deprecated: use NewCIPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount instead.
+var NewPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount = NewCIPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount
 
 // Initializes an PDF417 code descriptor for the given payload and parameters.
 //
@@ -246,8 +234,8 @@ func (_CIPDF417CodeDescriptorClass CIPDF417CodeDescriptorClass) DescriptorWithPa
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIPDF417CodeDescriptor/errorCorrectedPayload-swift.property
 func (p CIPDF417CodeDescriptor) ErrorCorrectedPayload() foundation.NSData {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("errorCorrectedPayload"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("errorCorrectedPayload"))
+	return foundation.NSData(rv)
 }
 
 // A boolean value telling if the PDF417 code is compact.

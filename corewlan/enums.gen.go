@@ -14,6 +14,7 @@ const (
 	KCWChannelBand2GHz CWChannelBand = 1
 	// KCWChannelBand5GHz: 5GHz channel band.
 	KCWChannelBand5GHz CWChannelBand = 2
+	KCWChannelBand6GHz CWChannelBand = 3
 	// KCWChannelBandUnknown: Unknown channel band.
 	KCWChannelBandUnknown CWChannelBand = 0
 )
@@ -24,6 +25,8 @@ func (e CWChannelBand) String() string {
 		return "KCWChannelBand2GHz"
 	case KCWChannelBand5GHz:
 		return "KCWChannelBand5GHz"
+	case KCWChannelBand6GHz:
+		return "KCWChannelBand6GHz"
 	case KCWChannelBandUnknown:
 		return "KCWChannelBandUnknown"
 	default:
@@ -246,8 +249,10 @@ const (
 	KCWPHYMode11a CWPHYMode = 1
 	// KCWPHYMode11ac: IEEE 802.11ac PHY.
 	KCWPHYMode11ac CWPHYMode = 5
+	KCWPHYMode11ax CWPHYMode = 6
 	// KCWPHYMode11b: IEEE 802.11b PHY.
-	KCWPHYMode11b CWPHYMode = 2
+	KCWPHYMode11b  CWPHYMode = 2
+	KCWPHYMode11be CWPHYMode = 7
 	// KCWPHYMode11g: IEEE 802.11g PHY.
 	KCWPHYMode11g CWPHYMode = 3
 	// KCWPHYMode11n: IEEE 802.11n PHY.
@@ -262,8 +267,12 @@ func (e CWPHYMode) String() string {
 		return "KCWPHYMode11a"
 	case KCWPHYMode11ac:
 		return "KCWPHYMode11ac"
+	case KCWPHYMode11ax:
+		return "KCWPHYMode11ax"
 	case KCWPHYMode11b:
 		return "KCWPHYMode11b"
+	case KCWPHYMode11be:
+		return "KCWPHYMode11be"
 	case KCWPHYMode11g:
 		return "KCWPHYMode11g"
 	case KCWPHYMode11n:
@@ -284,7 +293,9 @@ const (
 	// KCWSecurityEnterprise: Enterprise authentication.
 	KCWSecurityEnterprise CWSecurity = 10
 	// KCWSecurityNone: Open System authentication.
-	KCWSecurityNone CWSecurity = 0
+	KCWSecurityNone          CWSecurity = 0
+	KCWSecurityOWE           CWSecurity = 14
+	KCWSecurityOWETransition CWSecurity = 15
 	// KCWSecurityPersonal: Personal authentication.
 	KCWSecurityPersonal CWSecurity = 5
 	// KCWSecurityUnknown: Unknown security type.
@@ -319,6 +330,10 @@ func (e CWSecurity) String() string {
 		return "KCWSecurityEnterprise"
 	case KCWSecurityNone:
 		return "KCWSecurityNone"
+	case KCWSecurityOWE:
+		return "KCWSecurityOWE"
+	case KCWSecurityOWETransition:
+		return "KCWSecurityOWETransition"
 	case KCWSecurityPersonal:
 		return "KCWSecurityPersonal"
 	case KCWSecurityUnknown:

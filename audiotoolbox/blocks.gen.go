@@ -11,37 +11,6 @@ import (
 	"github.com/tmc/apple/objc"
 )
 
-// AUAudioUnitErrorHandler handles The block called when instantiation has completed.
-//   - audioUnit: An initialized audio unit if the operation succeeded, or `nil` if it failed.
-//   - error: An error if the operation failed, or `nil` if it succeeded.
-//
-// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
-//
-// Used by:
-//   - [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler]
-type AUAudioUnitErrorHandler = func(*AUAudioUnit, error)
-
-// NewAUAudioUnitErrorBlock wraps a Go [AUAudioUnitErrorHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler]
-func NewAUAudioUnitErrorBlock(handler AUAudioUnitErrorHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, errID objc.ID) {
-		var result *AUAudioUnit
-		if resultID != 0 {
-			objc.Send[objc.ID](resultID, objc.Sel("retain"))
-			v := AUAudioUnitFromID(resultID)
-			result = &v
-		}
-		handler(result, foundation.SafeErrorFrom(errID))
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
 // AUEventListenerBlock handles completion with primitive and object results.
 
 // NewAUEventListenerBlock wraps a Go [AUEventListenerBlock] as an Objective-C block.
@@ -64,25 +33,18 @@ func NewAUImplementorValueObserverBlock(handler AUImplementorValueObserver) (obj
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive AUParameter, extra0 float32) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 float32) {
+		var primitive AUParameter
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = AUParameterFromID(primitiveID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
 }
 
 // AUImplementorValueProvider handles A block called to fetch a parameter’s current value from the audio unit implementation.
-
-// NewAUImplementorValueProviderBlock wraps a Go [AUImplementorValueProvider] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-func NewAUImplementorValueProviderBlock(handler AUImplementorValueProvider) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal AUParameter) float32 {
-		return handler(primitiveVal)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
 
 // AUInputHandler handles A block to notify the host of an I/O unit that an input is available.
 
@@ -265,6 +227,32 @@ func NewAUVoiceIOMutedSpeechActivityEventListenerBlock(handler AUVoiceIOMutedSpe
 	return objc.ID(block), func() { block.Release() }
 }
 
+// AudioComponentInstanceErrorHandler handles The block called when instantiation has completed.
+//   - audioUnit: An initialized audio unit if the operation succeeded, or `nil` if it failed.
+//   - error: An error if the operation failed, or `nil` if it succeeded.
+//
+// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
+//
+// Used by:
+//   - [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler]
+type AudioComponentInstanceErrorHandler = func(AudioComponentInstance, error)
+
+// NewAudioComponentInstanceErrorBlock wraps a Go [AudioComponentInstanceErrorHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler]
+func NewAudioComponentInstanceErrorBlock(handler AudioComponentInstanceErrorHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, errID objc.ID) {
+		var result AudioComponentInstance = AudioComponentInstance(resultID)
+		handler(result, foundation.SafeErrorFrom(errID))
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // AudioQueueInputCallbackBlock handles completion with primitive and object results.
 
 // NewAudioQueueInputCallbackBlock wraps a Go [AudioQueueInputCallbackBlock] as an Objective-C block.
@@ -328,6 +316,27 @@ type BoolAUHostTransportStateFlagsHandler = func([]float64, []float64, []float64
 // BoolFloat64Handler is the signature for a completion handler block.
 type BoolFloat64Handler = func([]float64, *int, []float64, *int, []float64) bool
 
+// ByteByteMIDICIProfileBoolHandler handles completion with primitive and object results.
+type ByteByteMIDICIProfileBoolHandler = func(byte, byte, *coremidi.MIDICIProfile, bool)
+
+// NewByteByteMIDICIProfileBoolBlock wraps a Go [ByteByteMIDICIProfileBoolHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+func NewByteByteMIDICIProfileBoolBlock(handler ByteByteMIDICIProfileBoolHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive byte, extra0 byte, extra1ID objc.ID, extra2 bool) {
+		var extra1 *coremidi.MIDICIProfile
+		if extra1ID != 0 {
+			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
+			v := coremidi.MIDICIProfileFromID(extra1ID)
+			extra1 = &v
+		}
+		handler(primitive, extra0, extra1, extra2)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // CallHostBlock handles a primitive value and returns a primitive value.
 
 // NewCallHostBlock wraps a Go [CallHostBlock] as an Objective-C block.
@@ -336,13 +345,16 @@ func NewCallHostBlock(handler CallHostBlock) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) foundation.INSDictionary {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) objc.ID {
 		var primitiveVal foundation.INSDictionary
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitiveVal = foundation.NSDictionaryFromID(primitiveID)
 		}
-		return handler(primitiveVal)
+		if r := handler(primitiveVal); r != nil {
+			return r.GetID()
+		}
+		return 0
 	})
 	return objc.ID(block), func() { block.Release() }
 }
@@ -350,45 +362,8 @@ func NewCallHostBlock(handler CallHostBlock) (objc.ID, func()) {
 // Float32AUParameterHandler is the signature for a completion handler block.
 type Float32AUParameterHandler = func(*AUParameter) float32
 
-// NewFloat32AUParameterBlock wraps a Go [Float32AUParameterHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-func NewFloat32AUParameterBlock(handler Float32AUParameterHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID) float32 {
-		var result *AUParameter
-		if resultID != 0 {
-			objc.Send[objc.ID](resultID, objc.Sel("retain"))
-			v := AUParameterFromID(resultID)
-			result = &v
-		}
-		return handler(result)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
 // Float32AUParameterStringHandler is the signature for a completion handler block.
 type Float32AUParameterStringHandler = func(*AUParameter, string) float32
-
-// NewFloat32AUParameterStringBlock wraps a Go [Float32AUParameterStringHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-func NewFloat32AUParameterStringBlock(handler Float32AUParameterStringHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0ID objc.ID) float32 {
-		var result *AUParameter
-		if resultID != 0 {
-			objc.Send[objc.ID](resultID, objc.Sel("retain"))
-			v := AUParameterFromID(resultID)
-			result = &v
-		}
-		var extra0 string = objc.IDToString(extra0ID)
-		return handler(result, extra0)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
 
 // INSDictionaryDictionaryHandler is the signature for a completion handler block.
 type INSDictionaryDictionaryHandler = func(*foundation.INSDictionary) foundation.INSDictionary
@@ -510,14 +485,14 @@ func NewStringAUParameterNodeInt64Block(handler StringAUParameterNodeInt64Handle
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0 int64) string {
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0 int64) objc.ID {
 		var result *AUParameterNode
 		if resultID != 0 {
 			objc.Send[objc.ID](resultID, objc.Sel("retain"))
 			v := AUParameterNodeFromID(resultID)
 			result = &v
 		}
-		return handler(result, extra0)
+		return objc.String(handler(result, extra0))
 	})
 	return objc.ID(block), func() { block.Release() }
 }
@@ -531,8 +506,8 @@ func NewStringVoidBlock(handler StringVoidHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block) string {
-		return handler()
+	block := objc.NewBlock(func(b objc.Block) objc.ID {
+		return objc.String(handler())
 	})
 	return objc.ID(block), func() { block.Release() }
 }
@@ -558,27 +533,6 @@ func NewUint64Float32Block(handler Uint64Float32Handler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
-// Uint8Uint8MIDICIProfileBoolHandler handles completion with primitive and object results.
-type Uint8Uint8MIDICIProfileBoolHandler = func(uint8, uint8, *coremidi.MIDICIProfile, bool)
-
-// NewUint8Uint8MIDICIProfileBoolBlock wraps a Go [Uint8Uint8MIDICIProfileBoolHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-func NewUint8Uint8MIDICIProfileBoolBlock(handler Uint8Uint8MIDICIProfileBoolHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitive uint8, extra0 uint8, extra1ID objc.ID, extra2 bool) {
-		var extra1 *coremidi.MIDICIProfile
-		if extra1ID != 0 {
-			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
-			v := coremidi.MIDICIProfileFromID(extra1ID)
-			extra1 = &v
-		}
-		handler(primitive, extra0, extra1, extra2)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
 // conststructAudioUnitRenderContextHandler handles completion with a primitive value.
 type conststructAudioUnitRenderContextHandler = func(*AudioUnitRenderContext)
 
@@ -589,6 +543,21 @@ func NewconststructAudioUnitRenderContextBlock(handler conststructAudioUnitRende
 		return 0, func() {}
 	}
 	block := objc.NewBlock(func(b objc.Block, primitiveVal *AudioUnitRenderContext) {
+		handler(primitiveVal)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// longlongHandler handles completion with a primitive value.
+type longlongHandler = func(int64)
+
+// NewlonglongBlock wraps a Go [longlongHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+func NewlonglongBlock(handler longlongHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal int64) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }

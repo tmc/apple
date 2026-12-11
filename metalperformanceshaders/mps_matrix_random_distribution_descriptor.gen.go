@@ -120,12 +120,8 @@ func NewMPSMatrixRandomDistributionDescriptor() MPSMatrixRandomDistributionDescr
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixRandomDistributionDescriptor] instead.
-//
-//go:fix inline
-func NewMatrixRandomDistributionDescriptor() MPSMatrixRandomDistributionDescriptor {
-	return NewMPSMatrixRandomDistributionDescriptor()
-}
+// Deprecated: use NewMPSMatrixRandomDistributionDescriptor instead.
+var NewMatrixRandomDistributionDescriptor = NewMPSMatrixRandomDistributionDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomDistributionDescriptor/default()
 func (_MPSMatrixRandomDistributionDescriptorClass MPSMatrixRandomDistributionDescriptorClass) DefaultDistributionDescriptor() MPSMatrixRandomDistributionDescriptor {

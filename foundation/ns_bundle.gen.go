@@ -550,12 +550,8 @@ func NewNSBundleForClass(aClass objc.Class) Bundle {
 	return BundleFromID(rv)
 }
 
-// Deprecated: Use [NewNSBundleForClass] instead.
-//
-//go:fix inline
-func NewBundleForClass(aClass objc.Class) Bundle {
-	return NewNSBundleForClass(aClass)
-}
+// Deprecated: use NewNSBundleForClass instead.
+var NewBundleForClass = NewNSBundleForClass
 
 // Returns the [NSBundle] instance that has the specified bundle identifier.
 //
@@ -586,12 +582,8 @@ func NewNSBundleWithIdentifier(identifier string) Bundle {
 	return BundleFromID(rv)
 }
 
-// Deprecated: Use [NewNSBundleWithIdentifier] instead.
-//
-//go:fix inline
-func NewBundleWithIdentifier(identifier string) Bundle {
-	return NewNSBundleWithIdentifier(identifier)
-}
+// Deprecated: use NewNSBundleWithIdentifier instead.
+var NewBundleWithIdentifier = NewNSBundleWithIdentifier
 
 // Returns an [NSBundle] object initialized to correspond to the specified
 // directory.
@@ -621,12 +613,8 @@ func NewNSBundleWithPath(path string) Bundle {
 	return BundleFromID(rv)
 }
 
-// Deprecated: Use [NewNSBundleWithPath] instead.
-//
-//go:fix inline
-func NewBundleWithPath(path string) Bundle {
-	return NewNSBundleWithPath(path)
-}
+// Deprecated: use NewNSBundleWithPath instead.
+var NewBundleWithPath = NewNSBundleWithPath
 
 // Returns an [NSBundle] object initialized to correspond to the specified
 // file URL.
@@ -656,12 +644,8 @@ func NewNSBundleWithURL(url INSURL) Bundle {
 	return BundleFromID(rv)
 }
 
-// Deprecated: Use [NewNSBundleWithURL] instead.
-//
-//go:fix inline
-func NewBundleWithURL(url INSURL) Bundle {
-	return NewNSBundleWithURL(url)
-}
+// Deprecated: use NewNSBundleWithURL instead.
+var NewBundleWithURL = NewNSBundleWithURL
 
 // Returns an [NSBundle] object initialized to correspond to the specified
 // file URL.

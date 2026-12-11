@@ -108,12 +108,8 @@ func NewAVCaptureAudioPreviewOutput() AVCaptureAudioPreviewOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureAudioPreviewOutput] instead.
-//
-//go:fix inline
-func NewCaptureAudioPreviewOutput() AVCaptureAudioPreviewOutput {
-	return NewAVCaptureAudioPreviewOutput()
-}
+// Deprecated: use NewAVCaptureAudioPreviewOutput instead.
+var NewCaptureAudioPreviewOutput = NewAVCaptureAudioPreviewOutput
 
 // The output volume of the audio preview.
 //

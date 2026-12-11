@@ -130,12 +130,8 @@ func NewMTLPointerType() MTLPointerType {
 	return rv
 }
 
-// Deprecated: Use [NewMTLPointerType] instead.
-//
-//go:fix inline
-func NewPointerType() MTLPointerType {
-	return NewMTLPointerType()
-}
+// Deprecated: use NewMTLPointerType instead.
+var NewPointerType = NewMTLPointerType
 
 // Provides a description of the underlying array when the pointer points to
 // an array.

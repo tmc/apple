@@ -261,7 +261,12 @@ func NewCompletionHandlerBlock(handler CompletionHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive NSAttributedString, extra0 INSDictionary, extra1 unsafe.Pointer) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 INSDictionary, extra1 unsafe.Pointer) {
+		var primitive NSAttributedString
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = NSAttributedStringFromID(primitiveID)
+		}
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -626,7 +631,10 @@ func NewIObjectErrorBlock(handler IObjectErrorHandler) (objc.ID, func()) {
 		return 0, func() {}
 	}
 	block := objc.NewBlock(func(b objc.Block, errID objc.ID) objc.ID {
-		return handler(SafeErrorFrom(errID)).GetID()
+		if r := handler(SafeErrorFrom(errID)); r != nil {
+			return r.GetID()
+		}
+		return 0
 	})
 	objc.SetNSErrorBlockSignature(block)
 	return objc.ID(block), func() { block.Release() }
@@ -690,7 +698,10 @@ func NewIObjectIObjectBlock(handler IObjectIObjectHandler) (objc.ID, func()) {
 			obj := objectivec.ObjectFromID(valID)
 			val = &obj
 		}
-		return handler(val).GetID()
+		if r := handler(val); r != nil {
+			return r.GetID()
+		}
+		return 0
 	})
 	return objc.ID(block), func() { block.Release() }
 }
@@ -1003,11 +1014,16 @@ func NewNSItemProviderCompletionHandlerBlock(handler NSItemProviderCompletionHan
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive NSSecureCoding
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = NSSecureCodingObjectFromID(primitiveID)
+		}
+		var extra0 NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})
@@ -1264,7 +1280,17 @@ func NewNSUserAppleScriptTaskCompletionHandlerBlock(handler NSUserAppleScriptTas
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive NSAppleEventDescriptor, extra0 NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
+		var primitive NSAppleEventDescriptor
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = NSAppleEventDescriptorFromID(primitiveID)
+		}
+		var extra0 NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = NSErrorFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -1278,11 +1304,16 @@ func NewNSUserAutomatorTaskCompletionHandlerBlock(handler NSUserAutomatorTaskCom
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive objectivec.IObject
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = objectivec.ObjectFromID(primitiveID)
+		}
+		var extra0 NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})
@@ -1297,7 +1328,12 @@ func NewNSUserScriptTaskCompletionHandlerBlock(handler NSUserScriptTaskCompletio
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal NSError
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = NSErrorFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -1311,7 +1347,12 @@ func NewNSUserUnixTaskCompletionHandlerBlock(handler NSUserUnixTaskCompletionHan
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal NSError
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = NSErrorFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -1982,33 +2023,6 @@ func NewUintBoolBlock(handler UintBoolHandler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
-// UnicharUintHandler handles completion with primitive and object results.
-//
-// Used by:
-//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
-type UnicharUintHandler = func(Unichar, uint)
-
-// NewUnicharUintBlock wraps a Go [UnicharUintHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
-func NewUnicharUintBlock(handler UnicharUintHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitive Unichar, extra0 uint) {
-		handler(primitive, extra0)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
 // UnsafePointerNSRangeBoolHandler handles The block to apply to byte ranges in the array.
 //   - bytes: The bytes for the current range. This pointer is valid until the data object is deallocated.
 //   - byteRange: The range of the current data bytes.
@@ -2157,3 +2171,12 @@ func NewXPCConnectionErrorBlock(handler XPCConnectionErrorHandler) (objc.ID, fun
 	})
 	return objc.ID(block), func() { block.Release() }
 }
+
+// unsignedshortUintHandler is the signature for a completion handler block.
+//
+// Used by:
+//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
+type unsignedshortUintHandler = func(uint16, uint)

@@ -97,12 +97,9 @@ type IOBluetoothRFCOMMChannelDelegateConfig struct {
 
 // NewIOBluetoothRFCOMMChannelDelegate creates an Objective-C object implementing the [IOBluetoothRFCOMMChannelDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [IOBluetoothRFCOMMChannelDelegateObject] satisfies the [IOBluetoothRFCOMMChannelDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -111,141 +108,139 @@ type IOBluetoothRFCOMMChannelDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/iobluetooth/iobluetoothrfcommchanneldelegate
 func NewIOBluetoothRFCOMMChannelDelegate(config IOBluetoothRFCOMMChannelDelegateConfig) IOBluetoothRFCOMMChannelDelegateObject {
-	instance, err := delegateClassIOBluetoothRFCOMMChannelDelegate.New(&config, []bool{
-		config.RfcommChannelClosed != nil,
-		config.RfcommChannelControlSignalsChanged != nil,
-		config.RfcommChannelFlowControlChanged != nil,
-		config.RfcommChannelOpenCompleteStatus != nil,
-		config.RfcommChannelQueueSpaceAvailable != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewIOBluetoothRFCOMMChannelDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoIOBluetoothRFCOMMChannelDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.RfcommChannelClosed != nil {
+		fn := config.RfcommChannelClosed
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("rfcommChannelClosed:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelClosed:")
+					}
+				}()
+				rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
+				fn(rfcommChannel)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.RfcommChannelControlSignalsChanged != nil {
+		fn := config.RfcommChannelControlSignalsChanged
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("rfcommChannelControlSignalsChanged:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelControlSignalsChanged:")
+					}
+				}()
+				rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
+				fn(rfcommChannel)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.RfcommChannelFlowControlChanged != nil {
+		fn := config.RfcommChannelFlowControlChanged
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("rfcommChannelFlowControlChanged:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelFlowControlChanged:")
+					}
+				}()
+				rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
+				fn(rfcommChannel)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.RfcommChannelOpenCompleteStatus != nil {
+		fn := config.RfcommChannelOpenCompleteStatus
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("rfcommChannelOpenComplete:status:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID, error_ kernel.IOReturn) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelOpenComplete:status:")
+					}
+				}()
+				rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
+				fn(rfcommChannel, error_)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.RfcommChannelQueueSpaceAvailable != nil {
+		fn := config.RfcommChannelQueueSpaceAvailable
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("rfcommChannelQueueSpaceAvailable:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelQueueSpaceAvailable:")
+					}
+				}()
+				rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
+				fn(rfcommChannel)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("IOBluetoothRFCOMMChannelDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewIOBluetoothRFCOMMChannelDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return IOBluetoothRFCOMMChannelDelegateObjectFromID(instance)
 }
-
-// delegateClassIOBluetoothRFCOMMChannelDelegate holds the Objective-C classes behind
-// [NewIOBluetoothRFCOMMChannelDelegate]. Its methods are shared by every object and find the
-// object's [IOBluetoothRFCOMMChannelDelegateConfig] with [objc.DelegateConfig].
-var delegateClassIOBluetoothRFCOMMChannelDelegate = objc.NewDelegateClass("IOBluetoothRFCOMMChannelDelegate",
-	objc.DelegateMethod{
-		Selector: "rfcommChannelClosed:",
-		Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothRFCOMMChannelDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.RfcommChannelClosed == nil {
-				return
-			}
-			fn := _delegateConfig.RfcommChannelClosed
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelClosed:")
-				}
-			}()
-			rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
-			fn(rfcommChannel)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "rfcommChannelControlSignalsChanged:",
-		Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothRFCOMMChannelDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.RfcommChannelControlSignalsChanged == nil {
-				return
-			}
-			fn := _delegateConfig.RfcommChannelControlSignalsChanged
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelControlSignalsChanged:")
-				}
-			}()
-			rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
-			fn(rfcommChannel)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "rfcommChannelFlowControlChanged:",
-		Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothRFCOMMChannelDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.RfcommChannelFlowControlChanged == nil {
-				return
-			}
-			fn := _delegateConfig.RfcommChannelFlowControlChanged
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelFlowControlChanged:")
-				}
-			}()
-			rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
-			fn(rfcommChannel)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "rfcommChannelOpenComplete:status:",
-		Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID, error_ kernel.IOReturn) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothRFCOMMChannelDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.RfcommChannelOpenCompleteStatus == nil {
-				return
-			}
-			fn := _delegateConfig.RfcommChannelOpenCompleteStatus
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelOpenComplete:status:")
-				}
-			}()
-			rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
-			fn(rfcommChannel, error_)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "rfcommChannelQueueSpaceAvailable:",
-		Fn: func(self objc.ID, _cmd objc.SEL, rfcommChannelID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothRFCOMMChannelDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.RfcommChannelQueueSpaceAvailable == nil {
-				return
-			}
-			fn := _delegateConfig.RfcommChannelQueueSpaceAvailable
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothRFCOMMChannelDelegate", "rfcommChannelQueueSpaceAvailable:")
-				}
-			}()
-			rfcommChannel := IOBluetoothRFCOMMChannelFromID(rfcommChannelID)
-			fn(rfcommChannel)
-			_delegateDone = true
-		},
-	},
-)

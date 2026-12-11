@@ -137,12 +137,8 @@ func NewSKPhysicsJointPin() SKPhysicsJointPin {
 	return rv
 }
 
-// Deprecated: Use [NewSKPhysicsJointPin] instead.
-//
-//go:fix inline
-func NewPhysicsJointPin() SKPhysicsJointPin {
-	return NewSKPhysicsJointPin()
-}
+// Deprecated: use NewSKPhysicsJointPin instead.
+var NewPhysicsJointPin = NewSKPhysicsJointPin
 
 // Creates a new pin joint.
 //

@@ -100,19 +100,8 @@ func (gc GLKEffectPropertyLightClass) Alloc() GLKEffectPropertyLight {
 //
 //   - [GLKEffectPropertyLight.Enabled]: A Boolean value that indicates whether calculations should be performed on this light.
 //   - [GLKEffectPropertyLight.SetEnabled]
-//   - [GLKEffectPropertyLight.Position]: The position of the light in world coordinates.
-//   - [GLKEffectPropertyLight.SetPosition]
 //   - [GLKEffectPropertyLight.Transform]: A transform applied to the light’s position and direction before calculating the contribution of the light.
 //   - [GLKEffectPropertyLight.SetTransform]
-//
-// # Configuring Light Colors
-//
-//   - [GLKEffectPropertyLight.AmbientColor]: The ambient portion of the light.
-//   - [GLKEffectPropertyLight.SetAmbientColor]
-//   - [GLKEffectPropertyLight.DiffuseColor]: The diffuse portion of the light.
-//   - [GLKEffectPropertyLight.SetDiffuseColor]
-//   - [GLKEffectPropertyLight.SpecularColor]: The specular portion of the light.
-//   - [GLKEffectPropertyLight.SetSpecularColor]
 //
 // # Configuring Lighting Attenuation
 //
@@ -127,8 +116,6 @@ func (gc GLKEffectPropertyLightClass) Alloc() GLKEffectPropertyLight {
 //
 //   - [GLKEffectPropertyLight.SpotCutoff]: The angle in degrees where the spotlight is cut off.
 //   - [GLKEffectPropertyLight.SetSpotCutoff]
-//   - [GLKEffectPropertyLight.SpotDirection]: A vector indicating the direction the spotlight is projecting.
-//   - [GLKEffectPropertyLight.SetSpotDirection]
 //   - [GLKEffectPropertyLight.SpotExponent]: A value indicating how focused the spotlight is.
 //   - [GLKEffectPropertyLight.SetSpotExponent]
 //
@@ -153,19 +140,8 @@ func GLKEffectPropertyLightFromID(id objc.ID) GLKEffectPropertyLight {
 //
 //   - [IGLKEffectPropertyLight.Enabled]: A Boolean value that indicates whether calculations should be performed on this light.
 //   - [IGLKEffectPropertyLight.SetEnabled]
-//   - [IGLKEffectPropertyLight.Position]: The position of the light in world coordinates.
-//   - [IGLKEffectPropertyLight.SetPosition]
 //   - [IGLKEffectPropertyLight.Transform]: A transform applied to the light’s position and direction before calculating the contribution of the light.
 //   - [IGLKEffectPropertyLight.SetTransform]
-//
-// # Configuring Light Colors
-//
-//   - [IGLKEffectPropertyLight.AmbientColor]: The ambient portion of the light.
-//   - [IGLKEffectPropertyLight.SetAmbientColor]
-//   - [IGLKEffectPropertyLight.DiffuseColor]: The diffuse portion of the light.
-//   - [IGLKEffectPropertyLight.SetDiffuseColor]
-//   - [IGLKEffectPropertyLight.SpecularColor]: The specular portion of the light.
-//   - [IGLKEffectPropertyLight.SetSpecularColor]
 //
 // # Configuring Lighting Attenuation
 //
@@ -180,8 +156,6 @@ func GLKEffectPropertyLightFromID(id objc.ID) GLKEffectPropertyLight {
 //
 //   - [IGLKEffectPropertyLight.SpotCutoff]: The angle in degrees where the spotlight is cut off.
 //   - [IGLKEffectPropertyLight.SetSpotCutoff]
-//   - [IGLKEffectPropertyLight.SpotDirection]: A vector indicating the direction the spotlight is projecting.
-//   - [IGLKEffectPropertyLight.SetSpotDirection]
 //   - [IGLKEffectPropertyLight.SpotExponent]: A value indicating how focused the spotlight is.
 //   - [IGLKEffectPropertyLight.SetSpotExponent]
 //
@@ -192,26 +166,11 @@ type IGLKEffectPropertyLight interface {
 	// Topic: Configuring Common Lighting Properties
 
 	// A Boolean value that indicates whether calculations should be performed on this light.
-	Enabled() uint8
-	SetEnabled(value uint8)
-	// The position of the light in world coordinates.
-	Position() GLKVector4
-	SetPosition(value GLKVector4)
+	Enabled() unsafe.Pointer
+	SetEnabled(value unsafe.Pointer)
 	// A transform applied to the light’s position and direction before calculating the contribution of the light.
 	Transform() IGLKEffectPropertyTransform
 	SetTransform(value IGLKEffectPropertyTransform)
-
-	// Topic: Configuring Light Colors
-
-	// The ambient portion of the light.
-	AmbientColor() GLKVector4
-	SetAmbientColor(value GLKVector4)
-	// The diffuse portion of the light.
-	DiffuseColor() GLKVector4
-	SetDiffuseColor(value GLKVector4)
-	// The specular portion of the light.
-	SpecularColor() GLKVector4
-	SetSpecularColor(value GLKVector4)
 
 	// Topic: Configuring Lighting Attenuation
 
@@ -230,9 +189,6 @@ type IGLKEffectPropertyLight interface {
 	// The angle in degrees where the spotlight is cut off.
 	SpotCutoff() unsafe.Pointer
 	SetSpotCutoff(value unsafe.Pointer)
-	// A vector indicating the direction the spotlight is projecting.
-	SpotDirection() GLKVector3
-	SetSpotDirection(value GLKVector3)
 	// A value indicating how focused the spotlight is.
 	SpotExponent() unsafe.Pointer
 	SetSpotExponent(value unsafe.Pointer)
@@ -267,37 +223,12 @@ func NewGLKEffectPropertyLight() GLKEffectPropertyLight {
 // `GL_FALSE`, this light is skipped when computing the fragment color.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyLight/enabled
-func (g GLKEffectPropertyLight) Enabled() uint8 {
-	rv := objc.Send[uint8](g.ID, objc.Sel("enabled"))
+func (g GLKEffectPropertyLight) Enabled() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("enabled"))
 	return rv
 }
-func (g GLKEffectPropertyLight) SetEnabled(value uint8) {
+func (g GLKEffectPropertyLight) SetEnabled(value unsafe.Pointer) {
 	objc.Send[struct{}](g.ID, objc.Sel("setEnabled:"), value)
-}
-
-// The position of the light in world coordinates.
-//
-// # Discussion
-//
-// If the `w` component of the position is `0.0`, the light is calculated
-// using the directional light formula. The `x`, `y`, and `z` components of
-// the vector specify the direction the light shines. The light is assumed to
-// be infinitely far away; attenuation and spotlight properties are ignored.
-//
-// If the `w` component of the position is a non-zero value, the coordinates
-// specify the position of the light in homogenous coordinates, and the light
-// is either calculated as a point light or a spotlight, depending on the
-// value of the [GLKEffectPropertyLight.SpotCutoff] property.
-//
-// The default value is `[0.0, 0.0, 1.0, 0.0]`.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyLight/position
-func (g GLKEffectPropertyLight) Position() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("position"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyLight) SetPosition(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setPosition:"), value)
 }
 
 // A transform applied to the light’s position and direction before
@@ -314,39 +245,6 @@ func (g GLKEffectPropertyLight) Transform() IGLKEffectPropertyTransform {
 }
 func (g GLKEffectPropertyLight) SetTransform(value IGLKEffectPropertyTransform) {
 	objc.Send[struct{}](g.ID, objc.Sel("setTransform:"), value)
-}
-
-// The ambient portion of the light.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyLight/ambientColor
-func (g GLKEffectPropertyLight) AmbientColor() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("ambientColor"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyLight) SetAmbientColor(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setAmbientColor:"), value)
-}
-
-// The diffuse portion of the light.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyLight/diffuseColor
-func (g GLKEffectPropertyLight) DiffuseColor() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("diffuseColor"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyLight) SetDiffuseColor(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setDiffuseColor:"), value)
-}
-
-// The specular portion of the light.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyLight/specularColor
-func (g GLKEffectPropertyLight) SpecularColor() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("specularColor"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyLight) SetSpecularColor(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setSpecularColor:"), value)
 }
 
 // A constant factor applied to the attenuation of a point light or spotlight.
@@ -430,21 +328,6 @@ func (g GLKEffectPropertyLight) SpotCutoff() unsafe.Pointer {
 }
 func (g GLKEffectPropertyLight) SetSpotCutoff(value unsafe.Pointer) {
 	objc.Send[struct{}](g.ID, objc.Sel("setSpotCutoff:"), value)
-}
-
-// A vector indicating the direction the spotlight is projecting.
-//
-// # Discussion
-//
-// The default direction is `[0.0, 0.0, -1.0]`.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyLight/spotDirection
-func (g GLKEffectPropertyLight) SpotDirection() GLKVector3 {
-	rv := objc.Send[GLKVector3](g.ID, objc.Sel("spotDirection"))
-	return GLKVector3(rv)
-}
-func (g GLKEffectPropertyLight) SetSpotDirection(value GLKVector3) {
-	objc.Send[struct{}](g.ID, objc.Sel("setSpotDirection:"), value)
 }
 
 // A value indicating how focused the spotlight is.

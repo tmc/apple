@@ -131,12 +131,8 @@ func NewCIRectangleFeature() CIRectangleFeature {
 	return rv
 }
 
-// Deprecated: Use [NewCIRectangleFeature] instead.
-//
-//go:fix inline
-func NewRectangleFeature() CIRectangleFeature {
-	return NewCIRectangleFeature()
-}
+// Deprecated: use NewCIRectangleFeature instead.
+var NewRectangleFeature = NewCIRectangleFeature
 
 // The lower-left corner of the detected rectangle, in image coordinates.
 //

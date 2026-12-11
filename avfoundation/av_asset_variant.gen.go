@@ -133,12 +133,8 @@ func NewAVAssetVariant() AVAssetVariant {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetVariant] instead.
-//
-//go:fix inline
-func NewAssetVariant() AVAssetVariant {
-	return NewAVAssetVariant()
-}
+// Deprecated: use NewAVAssetVariant instead.
+var NewAssetVariant = NewAVAssetVariant
 
 // The audio rendition attributes for the variant.
 //
@@ -188,6 +184,6 @@ func (a AVAssetVariant) PeakBitRate() float64 {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariant/url
 func (a AVAssetVariant) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }

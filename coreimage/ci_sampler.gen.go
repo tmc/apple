@@ -132,12 +132,8 @@ func NewCISampler() CISampler {
 	return rv
 }
 
-// Deprecated: Use [NewCISampler] instead.
-//
-//go:fix inline
-func NewSampler() CISampler {
-	return NewCISampler()
-}
+// Deprecated: use NewCISampler instead.
+var NewSampler = NewCISampler
 
 // Initializes a sampler with an image object.
 //
@@ -150,12 +146,8 @@ func NewCISamplerWithImage(im ICIImage) CISampler {
 	return CISamplerFromID(rv)
 }
 
-// Deprecated: Use [NewCISamplerWithImage] instead.
-//
-//go:fix inline
-func NewSamplerWithImage(im ICIImage) CISampler {
-	return NewCISamplerWithImage(im)
-}
+// Deprecated: use NewCISamplerWithImage instead.
+var NewSamplerWithImage = NewCISamplerWithImage
 
 // Initializes the sampler with an image object using options specified as
 // key-value pairs.
@@ -176,12 +168,8 @@ func NewCISamplerWithImageKeysAndValues(im ICIImage, key0 objectivec.IObject) CI
 	return CISamplerFromID(rv)
 }
 
-// Deprecated: Use [NewCISamplerWithImageKeysAndValues] instead.
-//
-//go:fix inline
-func NewSamplerWithImageKeysAndValues(im ICIImage, key0 objectivec.IObject) CISampler {
-	return NewCISamplerWithImageKeysAndValues(im, key0)
-}
+// Deprecated: use NewCISamplerWithImageKeysAndValues instead.
+var NewSamplerWithImageKeysAndValues = NewCISamplerWithImageKeysAndValues
 
 // Initializes the sampler with an image object using options specified in a
 // dictionary.
@@ -200,12 +188,8 @@ func NewCISamplerWithImageOptions(im ICIImage, dict foundation.INSDictionary) CI
 	return CISamplerFromID(rv)
 }
 
-// Deprecated: Use [NewCISamplerWithImageOptions] instead.
-//
-//go:fix inline
-func NewSamplerWithImageOptions(im ICIImage, dict foundation.INSDictionary) CISampler {
-	return NewCISamplerWithImageOptions(im, dict)
-}
+// Deprecated: use NewCISamplerWithImageOptions instead.
+var NewSamplerWithImageOptions = NewCISamplerWithImageOptions
 
 // Initializes a sampler with an image object.
 //

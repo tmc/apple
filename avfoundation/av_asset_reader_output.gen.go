@@ -130,12 +130,8 @@ func NewAVAssetReaderOutput() AVAssetReaderOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetReaderOutput] instead.
-//
-//go:fix inline
-func NewAssetReaderOutput() AVAssetReaderOutput {
-	return NewAVAssetReaderOutput()
-}
+// Deprecated: use NewAVAssetReaderOutput instead.
+var NewAssetReaderOutput = NewAVAssetReaderOutput
 
 // A Boolean value that indicates whether the output vends copied sample data.
 //
@@ -170,18 +166,15 @@ func (a AVAssetReaderOutput) SetAlwaysCopiesSampleData(value bool) {
 // particularly when you’re using multiple asset reader outputs.
 //
 // A value of true indicates that you can reconfigure the output’s time
-// ranges after reading begins by calling the [reset(forReadingTimeRanges:)]
-// method. This setting also prevents the asset reader from progressing to a
-// completed state until you call the [markConfigurationAsFinal()] method.
+// ranges after reading begins by calling the
+// [AVAssetReaderOutput.ResetForReadingTimeRanges] method. This setting also
+// prevents the asset reader from progressing to a completed state until you
+// call the [AVAssetReaderOutput.MarkConfigurationAsFinal] method.
 //
-// You can’t set this value after you call [startReading()] on the asset
-// reader.
+// You can’t set this value after you call [AVAssetReader.StartReading] on
+// the asset reader.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/supportsRandomAccess
-//
-// [markConfigurationAsFinal()]: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/markConfigurationAsFinal()
-// [reset(forReadingTimeRanges:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/reset(forReadingTimeRanges:)
-// [startReading()]: https://developer.apple.com/documentation/AVFoundation/AVAssetReader/startReading()
 func (a AVAssetReaderOutput) SupportsRandomAccess() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("supportsRandomAccess"))
 	return rv

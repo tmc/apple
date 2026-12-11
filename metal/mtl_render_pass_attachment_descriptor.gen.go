@@ -244,12 +244,8 @@ func NewMTLRenderPassAttachmentDescriptor() MTLRenderPassAttachmentDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLRenderPassAttachmentDescriptor] instead.
-//
-//go:fix inline
-func NewRenderPassAttachmentDescriptor() MTLRenderPassAttachmentDescriptor {
-	return NewMTLRenderPassAttachmentDescriptor()
-}
+// Deprecated: use NewMTLRenderPassAttachmentDescriptor instead.
+var NewRenderPassAttachmentDescriptor = NewMTLRenderPassAttachmentDescriptor
 
 // The texture object associated with this attachment.
 //

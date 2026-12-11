@@ -73,7 +73,7 @@ func NewCSIdentityStatusUpdatedCallbackBlock(handler CSIdentityStatusUpdatedCall
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive CSIdentityRef, extra0 corefoundation.CFIndex, extra1 corefoundation.CFErrorRef, extra2 unsafe.Pointer) {
+	block := objc.NewBlock(func(b objc.Block, primitive CSIdentityRef, extra0 int, extra1 corefoundation.CFErrorRef, extra2 unsafe.Pointer) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }

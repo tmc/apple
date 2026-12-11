@@ -98,6 +98,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the CoreImage C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the CoreImage C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the CoreImage symbol name into fptr, which must be a
 // pointer to a func variable.
 //

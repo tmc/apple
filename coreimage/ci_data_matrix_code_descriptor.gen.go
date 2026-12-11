@@ -131,12 +131,8 @@ func NewCIDataMatrixCodeDescriptor() CIDataMatrixCodeDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewCIDataMatrixCodeDescriptor] instead.
-//
-//go:fix inline
-func NewDataMatrixCodeDescriptor() CIDataMatrixCodeDescriptor {
-	return NewCIDataMatrixCodeDescriptor()
-}
+// Deprecated: use NewCIDataMatrixCodeDescriptor instead.
+var NewDataMatrixCodeDescriptor = NewCIDataMatrixCodeDescriptor
 
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
 func NewCIDataMatrixCodeDescriptorWithCoder(coder foundation.INSCoder) CIDataMatrixCodeDescriptor {
@@ -145,12 +141,8 @@ func NewCIDataMatrixCodeDescriptorWithCoder(coder foundation.INSCoder) CIDataMat
 	return CIDataMatrixCodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIDataMatrixCodeDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewDataMatrixCodeDescriptorWithCoder(coder foundation.INSCoder) CIDataMatrixCodeDescriptor {
-	return NewCIDataMatrixCodeDescriptorWithCoder(coder)
-}
+// Deprecated: use NewCIDataMatrixCodeDescriptorWithCoder instead.
+var NewDataMatrixCodeDescriptorWithCoder = NewCIDataMatrixCodeDescriptorWithCoder
 
 // Initializes a Data Matrix code descriptor for the given payload and
 // parameters.
@@ -178,12 +170,8 @@ func NewCIDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion(error
 	return CIDataMatrixCodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion] instead.
-//
-//go:fix inline
-func NewDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion(errorCorrectedPayload foundation.NSData, rowCount int, columnCount int, eccVersion CIDataMatrixCodeECCVersion) CIDataMatrixCodeDescriptor {
-	return NewCIDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion(errorCorrectedPayload, rowCount, columnCount, eccVersion)
-}
+// Deprecated: use NewCIDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion instead.
+var NewDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion = NewCIDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion
 
 // Initializes a Data Matrix code descriptor for the given payload and
 // parameters.
@@ -249,8 +237,8 @@ func (_CIDataMatrixCodeDescriptorClass CIDataMatrixCodeDescriptorClass) Descript
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIDataMatrixCodeDescriptor/errorCorrectedPayload-swift.property
 func (d CIDataMatrixCodeDescriptor) ErrorCorrectedPayload() foundation.NSData {
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("errorCorrectedPayload"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](d.ID, objc.Sel("errorCorrectedPayload"))
+	return foundation.NSData(rv)
 }
 
 // The number of rows in the Data Matrix code symbol.

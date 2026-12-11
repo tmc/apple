@@ -165,12 +165,9 @@ type SKSceneDelegateConfig struct {
 
 // NewSKSceneDelegate creates an Objective-C object implementing the [SKSceneDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [SKSceneDelegateObject] satisfies the [SKSceneDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -179,141 +176,139 @@ type SKSceneDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/spritekit/skscenedelegate
 func NewSKSceneDelegate(config SKSceneDelegateConfig) SKSceneDelegateObject {
-	instance, err := delegateClassSKSceneDelegate.New(&config, []bool{
-		config.UpdateForScene != nil,
-		config.DidEvaluateActionsForScene != nil,
-		config.DidSimulatePhysicsForScene != nil,
-		config.DidApplyConstraintsForScene != nil,
-		config.DidFinishUpdateForScene != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewSKSceneDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoSKSceneDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.UpdateForScene != nil {
+		fn := config.UpdateForScene
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("update:forScene:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, currentTime foundation.NSTimeInterval, sceneID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("SKSceneDelegate", "update:forScene:")
+					}
+				}()
+				scene := SKSceneFromID(sceneID)
+				fn(currentTime, scene)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.DidEvaluateActionsForScene != nil {
+		fn := config.DidEvaluateActionsForScene
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didEvaluateActionsForScene:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sceneID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("SKSceneDelegate", "didEvaluateActionsForScene:")
+					}
+				}()
+				scene := SKSceneFromID(sceneID)
+				fn(scene)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidSimulatePhysicsForScene != nil {
+		fn := config.DidSimulatePhysicsForScene
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didSimulatePhysicsForScene:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sceneID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("SKSceneDelegate", "didSimulatePhysicsForScene:")
+					}
+				}()
+				scene := SKSceneFromID(sceneID)
+				fn(scene)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidApplyConstraintsForScene != nil {
+		fn := config.DidApplyConstraintsForScene
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didApplyConstraintsForScene:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sceneID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("SKSceneDelegate", "didApplyConstraintsForScene:")
+					}
+				}()
+				scene := SKSceneFromID(sceneID)
+				fn(scene)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidFinishUpdateForScene != nil {
+		fn := config.DidFinishUpdateForScene
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didFinishUpdateForScene:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sceneID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("SKSceneDelegate", "didFinishUpdateForScene:")
+					}
+				}()
+				scene := SKSceneFromID(sceneID)
+				fn(scene)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("SKSceneDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewSKSceneDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return SKSceneDelegateObjectFromID(instance)
 }
-
-// delegateClassSKSceneDelegate holds the Objective-C classes behind
-// [NewSKSceneDelegate]. Its methods are shared by every object and find the
-// object's [SKSceneDelegateConfig] with [objc.DelegateConfig].
-var delegateClassSKSceneDelegate = objc.NewDelegateClass("SKSceneDelegate",
-	objc.DelegateMethod{
-		Selector: "update:forScene:",
-		Fn: func(self objc.ID, _cmd objc.SEL, currentTime foundation.NSTimeInterval, sceneID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*SKSceneDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UpdateForScene == nil {
-				return
-			}
-			fn := _delegateConfig.UpdateForScene
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("SKSceneDelegate", "update:forScene:")
-				}
-			}()
-			scene := SKSceneFromID(sceneID)
-			fn(currentTime, scene)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "didEvaluateActionsForScene:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sceneID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*SKSceneDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidEvaluateActionsForScene == nil {
-				return
-			}
-			fn := _delegateConfig.DidEvaluateActionsForScene
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("SKSceneDelegate", "didEvaluateActionsForScene:")
-				}
-			}()
-			scene := SKSceneFromID(sceneID)
-			fn(scene)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "didSimulatePhysicsForScene:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sceneID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*SKSceneDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidSimulatePhysicsForScene == nil {
-				return
-			}
-			fn := _delegateConfig.DidSimulatePhysicsForScene
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("SKSceneDelegate", "didSimulatePhysicsForScene:")
-				}
-			}()
-			scene := SKSceneFromID(sceneID)
-			fn(scene)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "didApplyConstraintsForScene:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sceneID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*SKSceneDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidApplyConstraintsForScene == nil {
-				return
-			}
-			fn := _delegateConfig.DidApplyConstraintsForScene
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("SKSceneDelegate", "didApplyConstraintsForScene:")
-				}
-			}()
-			scene := SKSceneFromID(sceneID)
-			fn(scene)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "didFinishUpdateForScene:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sceneID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*SKSceneDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidFinishUpdateForScene == nil {
-				return
-			}
-			fn := _delegateConfig.DidFinishUpdateForScene
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("SKSceneDelegate", "didFinishUpdateForScene:")
-				}
-			}()
-			scene := SKSceneFromID(sceneID)
-			fn(scene)
-			_delegateDone = true
-		},
-	},
-)

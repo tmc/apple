@@ -97,12 +97,8 @@ func NewNSURLHandle() NSURLHandle {
 	return rv
 }
 
-// Deprecated: Use [NewNSURLHandle] instead.
-//
-//go:fix inline
-func NewURLHandle() NSURLHandle {
-	return NewNSURLHandle()
-}
+// Deprecated: use NewNSURLHandle instead.
+var NewURLHandle = NewNSURLHandle
 
 // Initializes a newly created URL handle with the specified URL.
 //
@@ -122,9 +118,5 @@ func NewNSURLHandleWithURLCached(anURL INSURL, willCache bool) NSURLHandle {
 	return NSURLHandleFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLHandleWithURLCached] instead.
-//
-//go:fix inline
-func NewURLHandleWithURLCached(anURL INSURL, willCache bool) NSURLHandle {
-	return NewNSURLHandleWithURLCached(anURL, willCache)
-}
+// Deprecated: use NewNSURLHandleWithURLCached instead.
+var NewURLHandleWithURLCached = NewNSURLHandleWithURLCached

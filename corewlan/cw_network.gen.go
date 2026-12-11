@@ -292,8 +292,8 @@ func (c CWNetwork) Ibss() bool {
 //
 // See: https://developer.apple.com/documentation/CoreWLAN/CWNetwork/informationElementData
 func (c CWNetwork) InformationElementData() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("informationElementData"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("informationElementData"))
+	return foundation.NSData(rv)
 }
 
 // The aggregate noise measurement (dBm) for the network.
@@ -334,8 +334,8 @@ func (c CWNetwork) Ssid() string {
 //
 // See: https://developer.apple.com/documentation/CoreWLAN/CWNetwork/ssidData
 func (c CWNetwork) SsidData() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("ssidData"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("ssidData"))
+	return foundation.NSData(rv)
 }
 
 // The channel for the network.

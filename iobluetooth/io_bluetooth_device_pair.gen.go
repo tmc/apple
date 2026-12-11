@@ -154,12 +154,8 @@ func NewIOBluetoothDevicePair() IOBluetoothDevicePair {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothDevicePair] instead.
-//
-//go:fix inline
-func NewBluetoothDevicePair() IOBluetoothDevicePair {
-	return NewIOBluetoothDevicePair()
-}
+// Deprecated: use NewIOBluetoothDevicePair instead.
+var NewBluetoothDevicePair = NewIOBluetoothDevicePair
 
 // Creates an autorelease IOBluetoothDevicePair object with a device as the
 // pairing target.
@@ -177,12 +173,8 @@ func NewIOBluetoothDevicePairWithDevice(device IIOBluetoothDevice) IOBluetoothDe
 	return IOBluetoothDevicePairFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothDevicePairWithDevice] instead.
-//
-//go:fix inline
-func NewBluetoothDevicePairWithDevice(device IIOBluetoothDevice) IOBluetoothDevicePair {
-	return NewIOBluetoothDevicePairWithDevice(device)
-}
+// Deprecated: use NewIOBluetoothDevicePairWithDevice instead.
+var NewBluetoothDevicePairWithDevice = NewIOBluetoothDevicePairWithDevice
 
 // Get the IOBluetoothDevice being used by the object.
 //

@@ -89,9 +89,5 @@ func NewAVMetadataSalientObject() AVMetadataSalientObject {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetadataSalientObject] instead.
-//
-//go:fix inline
-func NewMetadataSalientObject() AVMetadataSalientObject {
-	return NewAVMetadataSalientObject()
-}
+// Deprecated: use NewAVMetadataSalientObject instead.
+var NewMetadataSalientObject = NewAVMetadataSalientObject

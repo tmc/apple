@@ -202,12 +202,8 @@ func NewMPSSVGF() MPSSVGF {
 	return rv
 }
 
-// Deprecated: Use [NewMPSSVGF] instead.
-//
-//go:fix inline
-func NewSVGF() MPSSVGF {
-	return NewMPSSVGF()
-}
+// Deprecated: use NewMPSSVGF instead.
+var NewSVGF = NewMPSSVGF
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSSVGFWithCoder(aDecoder foundation.INSCoder) MPSSVGF {
@@ -216,12 +212,8 @@ func NewMPSSVGFWithCoder(aDecoder foundation.INSCoder) MPSSVGF {
 	return MPSSVGFFromID(rv)
 }
 
-// Deprecated: Use [NewMPSSVGFWithCoder] instead.
-//
-//go:fix inline
-func NewSVGFWithCoder(aDecoder foundation.INSCoder) MPSSVGF {
-	return NewMPSSVGFWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSSVGFWithCoder instead.
+var NewSVGFWithCoder = NewMPSSVGFWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGF/init(coder:device:)
 func NewMPSSVGFWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSSVGF {
@@ -230,12 +222,8 @@ func NewMPSSVGFWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDev
 	return MPSSVGFFromID(rv)
 }
 
-// Deprecated: Use [NewMPSSVGFWithCoderDevice] instead.
-//
-//go:fix inline
-func NewSVGFWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSSVGF {
-	return NewMPSSVGFWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSSVGFWithCoderDevice instead.
+var NewSVGFWithCoderDevice = NewMPSSVGFWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGF/init(device:)
 func NewMPSSVGFWithDevice(device metal.MTLDevice) MPSSVGF {
@@ -244,12 +232,8 @@ func NewMPSSVGFWithDevice(device metal.MTLDevice) MPSSVGF {
 	return MPSSVGFFromID(rv)
 }
 
-// Deprecated: Use [NewMPSSVGFWithDevice] instead.
-//
-//go:fix inline
-func NewSVGFWithDevice(device metal.MTLDevice) MPSSVGF {
-	return NewMPSSVGFWithDevice(device)
-}
+// Deprecated: use NewMPSSVGFWithDevice instead.
+var NewSVGFWithDevice = NewMPSSVGFWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGF/encodeBilateralFilter(to:stepDistance:sourceTexture:destinationTexture:depthNormalTexture:)
 func (s MPSSVGF) EncodeBilateralFilterToCommandBufferStepDistanceSourceTextureDestinationTextureDepthNormalTexture(commandBuffer metal.MTLCommandBuffer, stepDistance uint, sourceTexture metal.MTLTexture, destinationTexture metal.MTLTexture, depthNormalTexture metal.MTLTexture) {

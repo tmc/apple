@@ -123,12 +123,9 @@ type CKSyncEngineDelegateConfig struct {
 
 // NewCKSyncEngineDelegate creates an Objective-C object implementing the [CKSyncEngineDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [CKSyncEngineDelegateObject] satisfies the [CKSyncEngineDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -137,96 +134,98 @@ type CKSyncEngineDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/cloudkit/cksyncenginedelegate
 func NewCKSyncEngineDelegate(config CKSyncEngineDelegateConfig) CKSyncEngineDelegateObject {
-	instance, err := delegateClassCKSyncEngineDelegate.New(&config, []bool{
-		config.SyncEngineHandleEvent != nil,
-		config.SyncEngineNextRecordZoneChangeBatchForContext != nil,
-		config.SyncEngineNextFetchChangesOptionsForContext != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewCKSyncEngineDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoCKSyncEngineDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.SyncEngineHandleEvent != nil {
+		fn := config.SyncEngineHandleEvent
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("syncEngine:handleEvent:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, syncEngineID objc.ID, eventID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("CKSyncEngineDelegate", "syncEngine:handleEvent:")
+					}
+				}()
+				syncEngine := CKSyncEngineFromID(syncEngineID)
+				event := CKSyncEngineEventFromID(eventID)
+				fn(syncEngine, event)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.SyncEngineNextRecordZoneChangeBatchForContext != nil {
+		fn := config.SyncEngineNextRecordZoneChangeBatchForContext
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("syncEngine:nextRecordZoneChangeBatchForContext:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, syncEngineID objc.ID, contextID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("CKSyncEngineDelegate", "syncEngine:nextRecordZoneChangeBatchForContext:")
+					}
+				}()
+				syncEngine := CKSyncEngineFromID(syncEngineID)
+				context := CKSyncEngineSendChangesContextFromID(contextID)
+				_delegateResult := fn(syncEngine, context).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SyncEngineNextFetchChangesOptionsForContext != nil {
+		fn := config.SyncEngineNextFetchChangesOptionsForContext
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("syncEngine:nextFetchChangesOptionsForContext:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, syncEngineID objc.ID, contextID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("CKSyncEngineDelegate", "syncEngine:nextFetchChangesOptionsForContext:")
+					}
+				}()
+				syncEngine := CKSyncEngineFromID(syncEngineID)
+				context := CKSyncEngineFetchChangesContextFromID(contextID)
+				_delegateResult := fn(syncEngine, context).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("CKSyncEngineDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewCKSyncEngineDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return CKSyncEngineDelegateObjectFromID(instance)
 }
-
-// delegateClassCKSyncEngineDelegate holds the Objective-C classes behind
-// [NewCKSyncEngineDelegate]. Its methods are shared by every object and find the
-// object's [CKSyncEngineDelegateConfig] with [objc.DelegateConfig].
-var delegateClassCKSyncEngineDelegate = objc.NewDelegateClass("CKSyncEngineDelegate",
-	objc.DelegateMethod{
-		Selector: "syncEngine:handleEvent:",
-		Fn: func(self objc.ID, _cmd objc.SEL, syncEngineID objc.ID, eventID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*CKSyncEngineDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SyncEngineHandleEvent == nil {
-				return
-			}
-			fn := _delegateConfig.SyncEngineHandleEvent
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("CKSyncEngineDelegate", "syncEngine:handleEvent:")
-				}
-			}()
-			syncEngine := CKSyncEngineFromID(syncEngineID)
-			event := CKSyncEngineEventFromID(eventID)
-			fn(syncEngine, event)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "syncEngine:nextRecordZoneChangeBatchForContext:",
-		Fn: func(self objc.ID, _cmd objc.SEL, syncEngineID objc.ID, contextID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*CKSyncEngineDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SyncEngineNextRecordZoneChangeBatchForContext == nil {
-				return
-			}
-			fn := _delegateConfig.SyncEngineNextRecordZoneChangeBatchForContext
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("CKSyncEngineDelegate", "syncEngine:nextRecordZoneChangeBatchForContext:")
-				}
-			}()
-			syncEngine := CKSyncEngineFromID(syncEngineID)
-			context := CKSyncEngineSendChangesContextFromID(contextID)
-			_delegateResult = fn(syncEngine, context).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "syncEngine:nextFetchChangesOptionsForContext:",
-		Fn: func(self objc.ID, _cmd objc.SEL, syncEngineID objc.ID, contextID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*CKSyncEngineDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SyncEngineNextFetchChangesOptionsForContext == nil {
-				return
-			}
-			fn := _delegateConfig.SyncEngineNextFetchChangesOptionsForContext
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("CKSyncEngineDelegate", "syncEngine:nextFetchChangesOptionsForContext:")
-				}
-			}()
-			syncEngine := CKSyncEngineFromID(syncEngineID)
-			context := CKSyncEngineFetchChangesContextFromID(contextID)
-			_delegateResult = fn(syncEngine, context).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

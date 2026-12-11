@@ -53,8 +53,8 @@ func MTL4CommitFeedbackObjectFromID(id objc.ID) MTL4CommitFeedbackObject {
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4CommitFeedback/error
 func (o MTL4CommitFeedbackObject) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(rv)
+	rv := objc.Send[foundation.NSError](o.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // The host time, in seconds, when the GPU finishes execution of the committed

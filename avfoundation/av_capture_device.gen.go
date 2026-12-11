@@ -9,7 +9,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -135,16 +134,12 @@ func (ac AVCaptureDeviceClass) Alloc() AVCaptureDevice {
 // # Configuring lens smudge detection
 //
 //   - [AVCaptureDevice.IsCameraLensSmudgeDetectionEnabled]: Whether camera lens smudge detection is enabled.
-//   - [AVCaptureDevice.SetCameraLensSmudgeDetectionEnabledDetectionInterval]: Specify whether to enable camera lens smudge detection, and the interval time between each run of detections.
-//   - [AVCaptureDevice.CameraLensSmudgeDetectionInterval]: The camera lens smudge detection interval.
 //   - [AVCaptureDevice.CameraLensSmudgeDetectionStatus]: A value specifying the status of camera lens smudge detection.
 //
 // # Synchronizing with external devices
 //
 //   - [AVCaptureDevice.IsFollowingExternalSyncDevice]: Whether the device is following an external sync device.
-//   - [AVCaptureDevice.MinSupportedExternalSyncFrameDuration]: The minimum frame duration that can be passed as the `videoFrameDuration` when directing your device input to follow an external sync device.
 //   - [AVCaptureDevice.IsVideoFrameDurationLocked]: Whether the device’s video frame rate (expressed as a duration) is currently locked.
-//   - [AVCaptureDevice.MinSupportedLockedVideoFrameDuration]: The maximum frame rate (expressed as a minimum duration) that can be set on an input associated with this device.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice
 type AVCaptureDevice struct {
@@ -226,16 +221,12 @@ func AVCaptureDeviceFromID(id objc.ID) AVCaptureDevice {
 // # Configuring lens smudge detection
 //
 //   - [IAVCaptureDevice.IsCameraLensSmudgeDetectionEnabled]: Whether camera lens smudge detection is enabled.
-//   - [IAVCaptureDevice.SetCameraLensSmudgeDetectionEnabledDetectionInterval]: Specify whether to enable camera lens smudge detection, and the interval time between each run of detections.
-//   - [IAVCaptureDevice.CameraLensSmudgeDetectionInterval]: The camera lens smudge detection interval.
 //   - [IAVCaptureDevice.CameraLensSmudgeDetectionStatus]: A value specifying the status of camera lens smudge detection.
 //
 // # Synchronizing with external devices
 //
 //   - [IAVCaptureDevice.IsFollowingExternalSyncDevice]: Whether the device is following an external sync device.
-//   - [IAVCaptureDevice.MinSupportedExternalSyncFrameDuration]: The minimum frame duration that can be passed as the `videoFrameDuration` when directing your device input to follow an external sync device.
 //   - [IAVCaptureDevice.IsVideoFrameDurationLocked]: Whether the device’s video frame rate (expressed as a duration) is currently locked.
-//   - [IAVCaptureDevice.MinSupportedLockedVideoFrameDuration]: The maximum frame rate (expressed as a minimum duration) that can be set on an input associated with this device.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice
 type IAVCaptureDevice interface {
@@ -334,10 +325,6 @@ type IAVCaptureDevice interface {
 
 	// Whether camera lens smudge detection is enabled.
 	IsCameraLensSmudgeDetectionEnabled() bool
-	// Specify whether to enable camera lens smudge detection, and the interval time between each run of detections.
-	SetCameraLensSmudgeDetectionEnabledDetectionInterval(cameraLensSmudgeDetectionEnabled bool, detectionInterval coremedia.CMTime)
-	// The camera lens smudge detection interval.
-	CameraLensSmudgeDetectionInterval() coremedia.CMTime
 	// A value specifying the status of camera lens smudge detection.
 	CameraLensSmudgeDetectionStatus() AVCaptureCameraLensSmudgeDetectionStatus
 
@@ -345,12 +332,8 @@ type IAVCaptureDevice interface {
 
 	// Whether the device is following an external sync device.
 	IsFollowingExternalSyncDevice() bool
-	// The minimum frame duration that can be passed as the `videoFrameDuration` when directing your device input to follow an external sync device.
-	MinSupportedExternalSyncFrameDuration() coremedia.CMTime
 	// Whether the device’s video frame rate (expressed as a duration) is currently locked.
 	IsVideoFrameDurationLocked() bool
-	// The maximum frame rate (expressed as a minimum duration) that can be set on an input associated with this device.
-	MinSupportedLockedVideoFrameDuration() coremedia.CMTime
 
 	// The currently active color space for capture.
 	ActiveColorSpace() AVCaptureColorSpace
@@ -361,12 +344,6 @@ type IAVCaptureDevice interface {
 	// The currently active input source of the device.
 	ActiveInputSource() IAVCaptureDeviceInputSource
 	SetActiveInputSource(value IAVCaptureDeviceInputSource)
-	// The currently active maximum frame duration.
-	ActiveVideoMaxFrameDuration() coremedia.CMTime
-	SetActiveVideoMaxFrameDuration(value coremedia.CMTime)
-	// The currently active minimum frame duration.
-	ActiveVideoMinFrameDuration() coremedia.CMTime
-	SetActiveVideoMinFrameDuration(value coremedia.CMTime)
 	// A Boolean value that indicates whether the device is currently adjusting its exposure setting.
 	IsAdjustingExposure() bool
 	// A Boolean value that indicates whether the device is currently adjusting its focus setting.
@@ -497,12 +474,8 @@ func NewAVCaptureDevice() AVCaptureDevice {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureDevice] instead.
-//
-//go:fix inline
-func NewCaptureDevice() AVCaptureDevice {
-	return NewAVCaptureDevice()
-}
+// Deprecated: use NewAVCaptureDevice instead.
+var NewCaptureDevice = NewAVCaptureDevice
 
 // Creates an object that represents a device with the specified identifier.
 //
@@ -524,12 +497,8 @@ func NewAVCaptureDeviceWithUniqueID(deviceUniqueID string) AVCaptureDevice {
 	return AVCaptureDeviceFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureDeviceWithUniqueID] instead.
-//
-//go:fix inline
-func NewCaptureDeviceWithUniqueID(deviceUniqueID string) AVCaptureDevice {
-	return NewAVCaptureDeviceWithUniqueID(deviceUniqueID)
-}
+// Deprecated: use NewAVCaptureDeviceWithUniqueID instead.
+var NewCaptureDeviceWithUniqueID = NewAVCaptureDeviceWithUniqueID
 
 // Returns a Boolean value that indicates whether the device captures media of
 // a particular type.
@@ -672,40 +641,6 @@ func (c AVCaptureDevice) SetCinematicVideoTrackingFocusWithDetectedObjectIDFocus
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/setPrimaryConstituentDeviceSwitchingBehavior(_:restrictedSwitchingBehaviorConditions:)
 func (c AVCaptureDevice) SetPrimaryConstituentDeviceSwitchingBehaviorRestrictedSwitchingBehaviorConditions(switchingBehavior AVCapturePrimaryConstituentDeviceSwitchingBehavior, restrictedSwitchingBehaviorConditions AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions) {
 	objc.Send[struct{}](c.ID, objc.Sel("setPrimaryConstituentDeviceSwitchingBehavior:restrictedSwitchingBehaviorConditions:"), switchingBehavior, restrictedSwitchingBehaviorConditions)
-}
-
-// Specify whether to enable camera lens smudge detection, and the interval
-// time between each run of detections.
-//
-// cameraLensSmudgeDetectionEnabled: Specify whether camera lens smudge detection should be enabled.
-//
-// detectionInterval: The detection running interval if detection is enabled.
-//
-// # Discussion
-//
-// Each run of detection processes frames over a short period, and produces
-// one detection result. Use `detectionInterval` to specify the interval time
-// between each run of detections. For example, when
-// [AVCaptureDevice.CameraLensSmudgeDetectionEnabled] is set to `true` and
-// `detectionInterval` is set to 1 minute, detection runs once per minute, and
-// updates [AVCaptureCameraLensSmudgeDetectionStatus]. If `detectionInterval`
-// is set to `kCMTimeInvalid`, detection runs only once after the session
-// starts. If `detectionInterval` is set to `kCMTimeZero`, detection runs
-// continuously.
-//
-// [AVCaptureDevice] throws an [NSInvalidArgumentException] if the
-// [AVCaptureDeviceFormat.CameraLensSmudgeDetectionSupported] property on the
-// current active format returns `false`. Enabling detection requires a
-// lengthy reconfiguration of the capture render pipeline, so you should
-// enable detection before calling [AVCaptureSession.StartRunning] or within
-// [AVCaptureSession.BeginConfiguration] and
-// [AVCaptureSession.CommitConfiguration] while running.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/setCameraLensSmudgeDetectionEnabled(_:detectionInterval:)
-//
-// [AVCaptureCameraLensSmudgeDetectionStatus]: https://developer.apple.com/documentation/AVFoundation/AVCaptureCameraLensSmudgeDetectionStatus
-func (c AVCaptureDevice) SetCameraLensSmudgeDetectionEnabledDetectionInterval(cameraLensSmudgeDetectionEnabled bool, detectionInterval coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setCameraLensSmudgeDetectionEnabled:detectionInterval:"), cameraLensSmudgeDetectionEnabled, detectionInterval)
 }
 
 // The default rectangle of interest used for a given exposure point of
@@ -966,7 +901,8 @@ func (_AVCaptureDeviceClass AVCaptureDeviceClass) DefaultDeviceWithMediaType(med
 // [video]: https://developer.apple.com/documentation/AVFoundation/AVMediaType/video
 // [MainActor]: https://developer.apple.com/documentation/Swift/MainActor
 func (_AVCaptureDeviceClass AVCaptureDeviceClass) RequestAccessForMediaTypeCompletionHandler(mediaType AVMediaType, handler BoolHandler) {
-	_block1, _ := NewBoolBlock(handler)
+	_block1, _cleanup1 := NewBoolBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("requestAccessForMediaType:completionHandler:"), mediaType, _block1)
 }
 
@@ -1384,20 +1320,6 @@ func (c AVCaptureDevice) IsCameraLensSmudgeDetectionEnabled() bool {
 	return rv
 }
 
-// The camera lens smudge detection interval.
-//
-// # Discussion
-//
-// [AVCaptureDevice.CameraLensSmudgeDetectionInterval] is set by calling
-// [AVCaptureDevice.SetCameraLensSmudgeDetectionEnabledDetectionInterval]. By
-// default, this property returns `kCMTimeInvalid`.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/cameraLensSmudgeDetectionInterval
-func (c AVCaptureDevice) CameraLensSmudgeDetectionInterval() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("cameraLensSmudgeDetectionInterval"))
-	return coremedia.CMTime(rv)
-}
-
 // A value specifying the status of camera lens smudge detection.
 //
 // # Discussion
@@ -1429,23 +1351,6 @@ func (c AVCaptureDevice) IsFollowingExternalSyncDevice() bool {
 	return rv
 }
 
-// The minimum frame duration that can be passed as the `videoFrameDuration`
-// when directing your device input to follow an external sync device.
-//
-// # Discussion
-//
-// Use this property as the minimum allowable frame duration to pass to
-// `AVCaptureDeviceInput/follow:externalSyncDevice:videoFrameDuration:delegate:`
-// when you want to follow an external sync device. This property returns
-// `kCMTimeInvalid` when the device’s’ current configuration does not
-// support external sync device following.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/minSupportedExternalSyncFrameDuration
-func (c AVCaptureDevice) MinSupportedExternalSyncFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("minSupportedExternalSyncFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-
 // Whether the device’s video frame rate (expressed as a duration) is
 // currently locked.
 //
@@ -1461,22 +1366,6 @@ func (c AVCaptureDevice) MinSupportedExternalSyncFrameDuration() coremedia.CMTim
 func (c AVCaptureDevice) IsVideoFrameDurationLocked() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isVideoFrameDurationLocked"))
 	return rv
-}
-
-// The maximum frame rate (expressed as a minimum duration) that can be set on
-// an input associated with this device.
-//
-// # Discussion
-//
-// `kCMTimeInvalid` is returned when the device or its current configuration
-// does not support locked frame rate. Use
-// [AVCaptureDeviceInput.ActiveLockedVideoFrameDuration] to set the locked
-// frame rate on the input.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/minSupportedLockedVideoFrameDuration
-func (c AVCaptureDevice) MinSupportedLockedVideoFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("minSupportedLockedVideoFrameDuration"))
-	return coremedia.CMTime(rv)
 }
 
 // The currently active color space for capture.
@@ -1568,68 +1457,6 @@ func (c AVCaptureDevice) ActiveInputSource() IAVCaptureDeviceInputSource {
 }
 func (c AVCaptureDevice) SetActiveInputSource(value IAVCaptureDeviceInputSource) {
 	objc.Send[struct{}](c.ID, objc.Sel("setActiveInputSource:"), value)
-}
-
-// The currently active maximum frame duration.
-//
-// # Discussion
-//
-// A device’s maximum frame duration is the reciprocal of its minimum frame
-// rate. You can set the value of this property to limit the minimum frame
-// rate during a capture session. The capture device automatically chooses a
-// default maximum frame duration based on its active format. After changing
-// the value of this property, you can return to the default maximum frame
-// duration by setting this property’s value to [invalid]. Choosing a new
-// preset for the capture session also resets this property to its default
-// value.
-//
-// Attempting to set this property to a value not found in the active
-// format’s [AVCaptureDeviceFormat.VideoSupportedFrameRateRanges] array
-// raises an exception ([invalidArgumentException]).
-//
-// This property value is key-value observable.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/activeVideoMaxFrameDuration
-//
-// [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVCaptureDevice) ActiveVideoMaxFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("activeVideoMaxFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureDevice) SetActiveVideoMaxFrameDuration(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setActiveVideoMaxFrameDuration:"), value)
-}
-
-// The currently active minimum frame duration.
-//
-// # Discussion
-//
-// A device’s minimum frame duration is the reciprocal of its maximum frame
-// rate. You can set the value of this property to limit the maximum frame
-// rate during a capture session. The capture device automatically chooses a
-// default minimum frame duration based on its active format. After changing
-// the value of this property, you can return to the default minimum frame
-// duration by setting this property’s value to [invalid]. Choosing a new
-// preset for the capture session also resets this property to its default
-// value.
-//
-// Attempting to set this property to a value not found in the active
-// format’s [AVCaptureDeviceFormat.VideoSupportedFrameRateRanges] array
-// raises an exception ([invalidArgumentException]).
-//
-// This property value is key-value observable.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/activeVideoMinFrameDuration
-//
-// [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVCaptureDevice) ActiveVideoMinFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("activeVideoMinFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureDevice) SetActiveVideoMinFrameDuration(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setActiveVideoMinFrameDuration:"), value)
 }
 
 // A Boolean value that indicates whether the device is currently adjusting
@@ -2528,15 +2355,6 @@ func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightActive() bool {
 	return rv
 }
 
-// IsEdgeLightActiveChecked calls IsEdgeLightActive if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightActiveChecked() (bool, error) {
-	if !objc.RespondsToSelector(objc.ID(_AVCaptureDeviceClass.class), objc.Sel("isEdgeLightActive")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "isEdgeLightActive"}
-	}
-	return _AVCaptureDeviceClass.IsEdgeLightActive(), nil
-}
-
 // A class property indicating whether the Edge Light feature is currently
 // enabled in Control Center.
 //
@@ -2549,15 +2367,6 @@ func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightActiveChecked() (bo
 func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightEnabled() bool {
 	rv := objc.Send[bool](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("isEdgeLightEnabled"))
 	return rv
-}
-
-// IsEdgeLightEnabledChecked calls IsEdgeLightEnabled if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightEnabledChecked() (bool, error) {
-	if !objc.RespondsToSelector(objc.ID(_AVCaptureDeviceClass.class), objc.Sel("isEdgeLightEnabled")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "isEdgeLightEnabled"}
-	}
-	return _AVCaptureDeviceClass.IsEdgeLightEnabled(), nil
 }
 
 // The device’s active microphone mode.

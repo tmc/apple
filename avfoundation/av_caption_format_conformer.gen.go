@@ -120,12 +120,8 @@ func NewAVCaptionFormatConformer() AVCaptionFormatConformer {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptionFormatConformer] instead.
-//
-//go:fix inline
-func NewCaptionFormatConformer() AVCaptionFormatConformer {
-	return NewAVCaptionFormatConformer()
-}
+// Deprecated: use NewAVCaptionFormatConformer instead.
+var NewCaptionFormatConformer = NewAVCaptionFormatConformer
 
 // Creates a new object with format conversion settings.
 //
@@ -139,12 +135,8 @@ func NewAVCaptionFormatConformerWithConversionSettings(conversionSettings founda
 	return AVCaptionFormatConformerFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptionFormatConformerWithConversionSettings] instead.
-//
-//go:fix inline
-func NewCaptionFormatConformerWithConversionSettings(conversionSettings foundation.INSDictionary) AVCaptionFormatConformer {
-	return NewAVCaptionFormatConformerWithConversionSettings(conversionSettings)
-}
+// Deprecated: use NewAVCaptionFormatConformerWithConversionSettings instead.
+var NewCaptionFormatConformerWithConversionSettings = NewAVCaptionFormatConformerWithConversionSettings
 
 // Creates a new object with format conversion settings.
 //

@@ -111,8 +111,8 @@ type IAVPlayerItemRenderedLegibleOutput interface {
 	// Topic: Configuring an output
 
 	// Permits advance invocation of the associated delegate, if any.
-	AdvanceIntervalForDelegateInvocation() foundation.TimeInterval
-	SetAdvanceIntervalForDelegateInvocation(value foundation.TimeInterval)
+	AdvanceIntervalForDelegateInvocation() foundation.NSTimeInterval
+	SetAdvanceIntervalForDelegateInvocation(value foundation.NSTimeInterval)
 	// Set the video display size to use for rendering of pixel buffers.
 	VideoDisplaySize() corefoundation.CGSize
 	SetVideoDisplaySize(value corefoundation.CGSize)
@@ -146,12 +146,8 @@ func NewAVPlayerItemRenderedLegibleOutput() AVPlayerItemRenderedLegibleOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerItemRenderedLegibleOutput] instead.
-//
-//go:fix inline
-func NewPlayerItemRenderedLegibleOutput() AVPlayerItemRenderedLegibleOutput {
-	return NewAVPlayerItemRenderedLegibleOutput()
-}
+// Deprecated: use NewAVPlayerItemRenderedLegibleOutput instead.
+var NewPlayerItemRenderedLegibleOutput = NewAVPlayerItemRenderedLegibleOutput
 
 // Creates a rendered legible output object.
 //
@@ -170,12 +166,8 @@ func NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize(videoDisplaySize c
 	return AVPlayerItemRenderedLegibleOutputFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize] instead.
-//
-//go:fix inline
-func NewPlayerItemRenderedLegibleOutputWithVideoDisplaySize(videoDisplaySize corefoundation.CGSize) AVPlayerItemRenderedLegibleOutput {
-	return NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize(videoDisplaySize)
-}
+// Deprecated: use NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize instead.
+var NewPlayerItemRenderedLegibleOutputWithVideoDisplaySize = NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize
 
 // Creates a rendered legible output object.
 //
@@ -213,11 +205,11 @@ func (p AVPlayerItemRenderedLegibleOutput) SetDelegateQueue(delegate AVPlayerIte
 // value to call its delegate earlier than it would otherwise.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemRenderedLegibleOutput/advanceIntervalForDelegateInvocation
-func (p AVPlayerItemRenderedLegibleOutput) AdvanceIntervalForDelegateInvocation() foundation.TimeInterval {
+func (p AVPlayerItemRenderedLegibleOutput) AdvanceIntervalForDelegateInvocation() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("advanceIntervalForDelegateInvocation"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (p AVPlayerItemRenderedLegibleOutput) SetAdvanceIntervalForDelegateInvocation(value foundation.TimeInterval) {
+func (p AVPlayerItemRenderedLegibleOutput) SetAdvanceIntervalForDelegateInvocation(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setAdvanceIntervalForDelegateInvocation:"), value)
 }
 

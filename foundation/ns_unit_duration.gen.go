@@ -112,12 +112,8 @@ func NewNSUnitDurationWithCoder(coder INSCoder) UnitDuration {
 	return UnitDurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitDurationWithCoder] instead.
-//
-//go:fix inline
-func NewUnitDurationWithCoder(coder INSCoder) UnitDuration {
-	return NewNSUnitDurationWithCoder(coder)
-}
+// Deprecated: use NewNSUnitDurationWithCoder instead.
+var NewUnitDurationWithCoder = NewNSUnitDurationWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -134,12 +130,8 @@ func NewNSUnitDurationWithSymbol(symbol string) UnitDuration {
 	return UnitDurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitDurationWithSymbol] instead.
-//
-//go:fix inline
-func NewUnitDurationWithSymbol(symbol string) UnitDuration {
-	return NewNSUnitDurationWithSymbol(symbol)
-}
+// Deprecated: use NewNSUnitDurationWithSymbol instead.
+var NewUnitDurationWithSymbol = NewNSUnitDurationWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -164,12 +156,8 @@ func NewNSUnitDurationWithSymbolConverter(symbol string, converter INSUnitConver
 	return UnitDurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitDurationWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewUnitDurationWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDuration {
-	return NewNSUnitDurationWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSUnitDurationWithSymbolConverter instead.
+var NewUnitDurationWithSymbolConverter = NewNSUnitDurationWithSymbolConverter
 
 // The hour unit of duration.
 //

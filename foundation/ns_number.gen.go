@@ -123,7 +123,6 @@ func (nc NSNumberClass) Alloc() NSNumber {
 //
 //   - [NSNumber.BoolValue]: The number object’s value expressed as a Boolean value.
 //   - [NSNumber.CharValue]: The number object’s value expressed as a `char`.
-//   - [NSNumber.DecimalValue]: The number object’s value expressed as an [Decimal](<https://developer.apple.com/documentation/Foundation/Decimal>) structure.
 //   - [NSNumber.DoubleValue]: The number object’s value expressed as a `double`, converted as necessary.
 //   - [NSNumber.FloatValue]: The number object’s value expressed as a `float`, converted as necessary.
 //   - [NSNumber.IntValue]: The number object’s value expressed as an `int`, converted as necessary.
@@ -187,7 +186,6 @@ func NSNumberFromID(id objc.ID) NSNumber {
 //
 //   - [INSNumber.BoolValue]: The number object’s value expressed as a Boolean value.
 //   - [INSNumber.CharValue]: The number object’s value expressed as a `char`.
-//   - [INSNumber.DecimalValue]: The number object’s value expressed as an [Decimal](<https://developer.apple.com/documentation/Foundation/Decimal>) structure.
 //   - [INSNumber.DoubleValue]: The number object’s value expressed as a `double`, converted as necessary.
 //   - [INSNumber.FloatValue]: The number object’s value expressed as a `float`, converted as necessary.
 //   - [INSNumber.IntValue]: The number object’s value expressed as an `int`, converted as necessary.
@@ -249,8 +247,6 @@ type INSNumber interface {
 	BoolValue() bool
 	// The number object’s value expressed as a `char`.
 	CharValue() int8
-	// The number object’s value expressed as an [Decimal](<https://developer.apple.com/documentation/Foundation/Decimal>) structure.
-	DecimalValue() NSDecimal
 	// The number object’s value expressed as a `double`, converted as necessary.
 	DoubleValue() float64
 	// The number object’s value expressed as a `float`, converted as necessary.
@@ -317,12 +313,8 @@ func NewNSNumber() NSNumber {
 	return rv
 }
 
-// Deprecated: Use [NewNSNumber] instead.
-//
-//go:fix inline
-func NewNumber() NSNumber {
-	return NewNSNumber()
-}
+// Deprecated: use NewNSNumber instead.
+var NewNumber = NewNSNumber
 
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(GCPoint2:)
 func NewNSNumberValueWithGCPoint2(point unsafe.Pointer) NSNumber {
@@ -330,12 +322,8 @@ func NewNSNumberValueWithGCPoint2(point unsafe.Pointer) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberValueWithGCPoint2] instead.
-//
-//go:fix inline
-func NewNumberValueWithGCPoint2(point unsafe.Pointer) NSNumber {
-	return NewNSNumberValueWithGCPoint2(point)
-}
+// Deprecated: use NewNSNumberValueWithGCPoint2 instead.
+var NewNumberValueWithGCPoint2 = NewNSNumberValueWithGCPoint2
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a [BOOL].
@@ -353,12 +341,8 @@ func NewNSNumberWithBool(value bool) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithBool] instead.
-//
-//go:fix inline
-func NewNumberWithBool(value bool) NSNumber {
-	return NewNSNumberWithBool(value)
-}
+// Deprecated: use NewNSNumberWithBool instead.
+var NewNumberWithBool = NewNSNumberWithBool
 
 // Initializes a value object to contain the specified value, interpreted with
 // the specified Objective-C type.
@@ -390,12 +374,8 @@ func NewNSNumberWithBytesObjCType(value unsafe.Pointer, type_ string) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithBytesObjCType] instead.
-//
-//go:fix inline
-func NewNumberWithBytesObjCType(value unsafe.Pointer, type_ string) NSNumber {
-	return NewNSNumberWithBytesObjCType(value, type_)
-}
+// Deprecated: use NewNSNumberWithBytesObjCType instead.
+var NewNumberWithBytesObjCType = NewNSNumberWithBytesObjCType
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a signed `char`.
@@ -413,12 +393,8 @@ func NewNSNumberWithChar(value int8) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithChar] instead.
-//
-//go:fix inline
-func NewNumberWithChar(value int8) NSNumber {
-	return NewNSNumberWithChar(value)
-}
+// Deprecated: use NewNSNumberWithChar instead.
+var NewNumberWithChar = NewNSNumberWithChar
 
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(coder:)
 func NewNSNumberWithCoder(coder INSCoder) NSNumber {
@@ -427,12 +403,8 @@ func NewNSNumberWithCoder(coder INSCoder) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithCoder] instead.
-//
-//go:fix inline
-func NewNumberWithCoder(coder INSCoder) NSNumber {
-	return NewNSNumberWithCoder(coder)
-}
+// Deprecated: use NewNSNumberWithCoder instead.
+var NewNumberWithCoder = NewNSNumberWithCoder
 
 // Returns an [NSNumber] object initialized to contain `value`, treated as a
 // `double`.
@@ -450,12 +422,8 @@ func NewNSNumberWithDouble(value float64) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithDouble] instead.
-//
-//go:fix inline
-func NewNumberWithDouble(value float64) NSNumber {
-	return NewNSNumberWithDouble(value)
-}
+// Deprecated: use NewNSNumberWithDouble instead.
+var NewNumberWithDouble = NewNSNumberWithDouble
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a `float`.
@@ -473,12 +441,8 @@ func NewNSNumberWithFloat(value float32) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithFloat] instead.
-//
-//go:fix inline
-func NewNumberWithFloat(value float32) NSNumber {
-	return NewNSNumberWithFloat(value)
-}
+// Deprecated: use NewNSNumberWithFloat instead.
+var NewNumberWithFloat = NewNSNumberWithFloat
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a signed `int`.
@@ -496,12 +460,8 @@ func NewNSNumberWithInt(value int32) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithInt] instead.
-//
-//go:fix inline
-func NewNumberWithInt(value int32) NSNumber {
-	return NewNSNumberWithInt(value)
-}
+// Deprecated: use NewNSNumberWithInt instead.
+var NewNumberWithInt = NewNSNumberWithInt
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an [NSInteger].
@@ -519,12 +479,8 @@ func NewNSNumberWithInteger(value int) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithInteger] instead.
-//
-//go:fix inline
-func NewNumberWithInteger(value int) NSNumber {
-	return NewNSNumberWithInteger(value)
-}
+// Deprecated: use NewNSNumberWithInteger instead.
+var NewNumberWithInteger = NewNSNumberWithInteger
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a signed `long`.
@@ -542,12 +498,8 @@ func NewNSNumberWithLong(value int) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithLong] instead.
-//
-//go:fix inline
-func NewNumberWithLong(value int) NSNumber {
-	return NewNSNumberWithLong(value)
-}
+// Deprecated: use NewNSNumberWithLong instead.
+var NewNumberWithLong = NewNSNumberWithLong
 
 // Returns an [NSNumber] object initialized to contain `value`, treated as a
 // signed `long long`.
@@ -566,12 +518,8 @@ func NewNSNumberWithLongLong(value int64) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithLongLong] instead.
-//
-//go:fix inline
-func NewNumberWithLongLong(value int64) NSNumber {
-	return NewNSNumberWithLongLong(value)
-}
+// Deprecated: use NewNSNumberWithLongLong instead.
+var NewNumberWithLongLong = NewNSNumberWithLongLong
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a signed `short`.
@@ -589,12 +537,8 @@ func NewNSNumberWithShort(value int16) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithShort] instead.
-//
-//go:fix inline
-func NewNumberWithShort(value int16) NSNumber {
-	return NewNSNumberWithShort(value)
-}
+// Deprecated: use NewNSNumberWithShort instead.
+var NewNumberWithShort = NewNSNumberWithShort
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned char`.
@@ -612,12 +556,8 @@ func NewNSNumberWithUnsignedChar(value byte) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithUnsignedChar] instead.
-//
-//go:fix inline
-func NewNumberWithUnsignedChar(value byte) NSNumber {
-	return NewNSNumberWithUnsignedChar(value)
-}
+// Deprecated: use NewNSNumberWithUnsignedChar instead.
+var NewNumberWithUnsignedChar = NewNSNumberWithUnsignedChar
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned int`.
@@ -635,12 +575,8 @@ func NewNSNumberWithUnsignedInt(value uint32) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithUnsignedInt] instead.
-//
-//go:fix inline
-func NewNumberWithUnsignedInt(value uint32) NSNumber {
-	return NewNSNumberWithUnsignedInt(value)
-}
+// Deprecated: use NewNSNumberWithUnsignedInt instead.
+var NewNumberWithUnsignedInt = NewNSNumberWithUnsignedInt
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an [NSUInteger].
@@ -658,12 +594,8 @@ func NewNSNumberWithUnsignedInteger(value uint) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithUnsignedInteger] instead.
-//
-//go:fix inline
-func NewNumberWithUnsignedInteger(value uint) NSNumber {
-	return NewNSNumberWithUnsignedInteger(value)
-}
+// Deprecated: use NewNSNumberWithUnsignedInteger instead.
+var NewNumberWithUnsignedInteger = NewNSNumberWithUnsignedInteger
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned long`.
@@ -681,12 +613,8 @@ func NewNSNumberWithUnsignedLong(value uint64) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithUnsignedLong] instead.
-//
-//go:fix inline
-func NewNumberWithUnsignedLong(value uint64) NSNumber {
-	return NewNSNumberWithUnsignedLong(value)
-}
+// Deprecated: use NewNSNumberWithUnsignedLong instead.
+var NewNumberWithUnsignedLong = NewNSNumberWithUnsignedLong
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned long long`.
@@ -705,12 +633,8 @@ func NewNSNumberWithUnsignedLongLong(value uint64) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithUnsignedLongLong] instead.
-//
-//go:fix inline
-func NewNumberWithUnsignedLongLong(value uint64) NSNumber {
-	return NewNSNumberWithUnsignedLongLong(value)
-}
+// Deprecated: use NewNSNumberWithUnsignedLongLong instead.
+var NewNumberWithUnsignedLongLong = NewNSNumberWithUnsignedLongLong
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned short`.
@@ -729,12 +653,8 @@ func NewNSNumberWithUnsignedShort(value uint16) NSNumber {
 	return NSNumberFromID(rv)
 }
 
-// Deprecated: Use [NewNSNumberWithUnsignedShort] instead.
-//
-//go:fix inline
-func NewNumberWithUnsignedShort(value uint16) NSNumber {
-	return NewNSNumberWithUnsignedShort(value)
-}
+// Deprecated: use NewNSNumberWithUnsignedShort instead.
+var NewNumberWithUnsignedShort = NewNSNumberWithUnsignedShort
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a [BOOL].
@@ -1293,23 +1213,6 @@ func (n NSNumber) BoolValue() bool {
 func (n NSNumber) CharValue() int8 {
 	rv := objc.Send[int8](n.ID, objc.Sel("charValue"))
 	return rv
-}
-
-// The number object’s value expressed as an [Decimal] structure.
-//
-// # Discussion
-//
-// The [Decimal] value isn’t guaranteed to be exact for `float` and `double`
-// values.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSNumber/decimalValue
-//
-// [Decimal]: https://developer.apple.com/documentation/Foundation/Decimal
-//
-// [Decimal]: https://developer.apple.com/documentation/Foundation/Decimal
-func (n NSNumber) DecimalValue() NSDecimal {
-	rv := objc.Send[NSDecimal](n.ID, objc.Sel("decimalValue"))
-	return NSDecimal(rv)
 }
 
 // The number object’s value expressed as a `double`, converted as

@@ -3,8 +3,6 @@
 package audiotoolbox
 
 import (
-	"encoding/binary"
-	"math"
 	"unsafe"
 
 	"github.com/tmc/apple/coreaudiotypes"
@@ -42,7 +40,7 @@ type AUDistanceAttenuationData struct {
 	InNumberOfPairs uint32
 	InDistance      float32
 	OutGain         float32
-	Pairs           unsafe.Pointer
+	Pairs           [1]unsafe.Pointer
 }
 
 // AUHostIdentifier
@@ -79,94 +77,14 @@ type AUInputSamplesInOutputCallbackStruct struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AUMIDIEvent
 type AUMIDIEvent struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
+	Next            *AURenderEvent    // The next event in a linked list of events.
+	EventSampleTime AUEventSampleTime // The sample time at which the event is scheduled to occur.
+	EventType       AURenderEventType // The type of render event. Must be [AURenderEventType.MIDI](<https://developer.apple.com/documentation/AudioToolbox/AURenderEventType/MIDI>) or [AURenderEventType.midiSysEx](<https://developer.apple.com/documentation/AudioToolbox/AURenderEventType/midiSysEx>).
+	Reserved        uint8             // Reserved field. Must be `0`.
+	Length          uint16            // The number of valid MIDI bytes in the data field. For most MIDI events this value is usually `1`, `2`, or `3`, but it can be longer for system-exclusive events.
+	Cable           uint8             // The virtual cable number.
+	Data            [3]uint8          // The bytes of the MIDI event. Running status is not used.
 
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint32
-	storage [24]byte
-}
-
-// Next returns the Next field from the record's packed storage.
-func (s *AUMIDIEvent) Next() *AURenderEvent {
-	return *(**AURenderEvent)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetNext updates the Next field in the record's packed storage.
-//
-// v is stored as a raw address. The storage is a byte array, so the garbage
-// collector scans it as integers and an address written here keeps nothing
-// alive. v must name C-owned memory, or Go memory the caller pins with
-// runtime.Pinner for as long as C reads the record.
-func (s *AUMIDIEvent) SetNext(v *AURenderEvent) {
-	*(**AURenderEvent)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// EventSampleTime returns the EventSampleTime field from the record's packed storage.
-func (s *AUMIDIEvent) EventSampleTime() AUEventSampleTime {
-	return AUEventSampleTime(binary.NativeEndian.Uint64(s.storage[8:16]))
-}
-
-// SetEventSampleTime updates the EventSampleTime field in the record's packed storage.
-func (s *AUMIDIEvent) SetEventSampleTime(v AUEventSampleTime) {
-	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
-}
-
-// EventType returns the EventType field from the record's packed storage.
-func (s *AUMIDIEvent) EventType() AURenderEventType {
-	return *(*AURenderEventType)(unsafe.Pointer(&s.storage[16]))
-}
-
-// SetEventType updates the EventType field in the record's packed storage.
-func (s *AUMIDIEvent) SetEventType(v AURenderEventType) {
-	*(*AURenderEventType)(unsafe.Pointer(&s.storage[16])) = v
-}
-
-// Reserved returns the Reserved field from the record's packed storage.
-func (s *AUMIDIEvent) Reserved() uint8 {
-	return uint8(s.storage[17])
-}
-
-// SetReserved updates the Reserved field in the record's packed storage.
-func (s *AUMIDIEvent) SetReserved(v uint8) {
-	s.storage[17] = uint8(v)
-}
-
-// Length returns the Length field from the record's packed storage.
-func (s *AUMIDIEvent) Length() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[18:20]))
-}
-
-// SetLength updates the Length field in the record's packed storage.
-func (s *AUMIDIEvent) SetLength(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[18:20], uint16(v))
-}
-
-// Cable returns the Cable field from the record's packed storage.
-func (s *AUMIDIEvent) Cable() uint8 {
-	return uint8(s.storage[20])
-}
-
-// SetCable updates the Cable field in the record's packed storage.
-func (s *AUMIDIEvent) SetCable(v uint8) {
-	s.storage[20] = uint8(v)
-}
-
-// Data returns the Data field from the record's packed storage.
-func (s *AUMIDIEvent) Data() [3]uint8 {
-	return *(*[3]uint8)(unsafe.Pointer(&s.storage[21]))
-}
-
-// SetData updates the Data field in the record's packed storage.
-func (s *AUMIDIEvent) SetData(v [3]uint8) {
-	*(*[3]uint8)(unsafe.Pointer(&s.storage[21])) = v
 }
 
 // AUMIDIEventList
@@ -174,84 +92,12 @@ func (s *AUMIDIEvent) SetData(v [3]uint8) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AUMIDIEventList
 type AUMIDIEventList struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint32
-	storage [296]byte
-}
-
-// Next returns the Next field from the record's packed storage.
-func (s *AUMIDIEventList) Next() *AURenderEvent {
-	return *(**AURenderEvent)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetNext updates the Next field in the record's packed storage.
-//
-// v is stored as a raw address. The storage is a byte array, so the garbage
-// collector scans it as integers and an address written here keeps nothing
-// alive. v must name C-owned memory, or Go memory the caller pins with
-// runtime.Pinner for as long as C reads the record.
-func (s *AUMIDIEventList) SetNext(v *AURenderEvent) {
-	*(**AURenderEvent)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// EventSampleTime returns the EventSampleTime field from the record's packed storage.
-func (s *AUMIDIEventList) EventSampleTime() AUEventSampleTime {
-	return AUEventSampleTime(binary.NativeEndian.Uint64(s.storage[8:16]))
-}
-
-// SetEventSampleTime updates the EventSampleTime field in the record's packed storage.
-func (s *AUMIDIEventList) SetEventSampleTime(v AUEventSampleTime) {
-	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
-}
-
-// EventType returns the EventType field from the record's packed storage.
-func (s *AUMIDIEventList) EventType() AURenderEventType {
-	return *(*AURenderEventType)(unsafe.Pointer(&s.storage[16]))
-}
-
-// SetEventType updates the EventType field in the record's packed storage.
-func (s *AUMIDIEventList) SetEventType(v AURenderEventType) {
-	*(*AURenderEventType)(unsafe.Pointer(&s.storage[16])) = v
-}
-
-// Reserved returns the Reserved field from the record's packed storage.
-func (s *AUMIDIEventList) Reserved() uint8 {
-	return uint8(s.storage[17])
-}
-
-// SetReserved updates the Reserved field in the record's packed storage.
-func (s *AUMIDIEventList) SetReserved(v uint8) {
-	s.storage[17] = uint8(v)
-}
-
-// Cable returns the Cable field from the record's packed storage.
-func (s *AUMIDIEventList) Cable() uint8 {
-	return uint8(s.storage[18])
-}
-
-// SetCable updates the Cable field in the record's packed storage.
-func (s *AUMIDIEventList) SetCable(v uint8) {
-	s.storage[18] = uint8(v)
-}
-
-// EventList returns the EventList field from the record's packed storage.
-func (s *AUMIDIEventList) EventList() coremidi.MIDIEventList {
-	return *(*coremidi.MIDIEventList)(unsafe.Pointer(&s.storage[20]))
-}
-
-// SetEventList updates the EventList field in the record's packed storage.
-func (s *AUMIDIEventList) SetEventList(v coremidi.MIDIEventList) {
-	*(*coremidi.MIDIEventList)(unsafe.Pointer(&s.storage[20])) = v
+	Next            *AURenderEvent
+	EventSampleTime AUEventSampleTime
+	EventType       AURenderEventType
+	Reserved        uint8
+	Cable           uint8
+	EventList       coremidi.MIDIEventList
 }
 
 // AUMIDIOutputCallbackStruct - The callback function and custom data for an audio unit that provides MIDI output.
@@ -313,94 +159,14 @@ type AUParameterAutomationEvent struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AUParameterEvent
 type AUParameterEvent struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
+	Next                     *AURenderEvent     // The next event in a linked list of events.
+	EventSampleTime          AUEventSampleTime  // The sample time at which the event is scheduled to occur.
+	EventType                AURenderEventType  // The type of render event. Must be [AURenderEventType.parameter](<https://developer.apple.com/documentation/AudioToolbox/AURenderEventType/parameter>) or [AURenderEventType.parameterRamp](<https://developer.apple.com/documentation/AudioToolbox/AURenderEventType/parameterRamp>).
+	Reserved                 [3]uint8           // Reserved field. Must be `0`.
+	RampDurationSampleFrames AUAudioFrameCount  // The ramp duration, in sample frames. Must be `0` for a non-ramped event; otherwise, must be greater than `0` for a ramped event.
+	ParameterAddress         AUParameterAddress // The parameter to change.
+	Value                    AUValue            // For a non-ramped event, this is the new parameter value. For a ramped event, this is the parameter value at the end of the ramp.
 
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint32
-	storage [36]byte
-}
-
-// Next returns the Next field from the record's packed storage.
-func (s *AUParameterEvent) Next() *AURenderEvent {
-	return *(**AURenderEvent)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetNext updates the Next field in the record's packed storage.
-//
-// v is stored as a raw address. The storage is a byte array, so the garbage
-// collector scans it as integers and an address written here keeps nothing
-// alive. v must name C-owned memory, or Go memory the caller pins with
-// runtime.Pinner for as long as C reads the record.
-func (s *AUParameterEvent) SetNext(v *AURenderEvent) {
-	*(**AURenderEvent)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// EventSampleTime returns the EventSampleTime field from the record's packed storage.
-func (s *AUParameterEvent) EventSampleTime() AUEventSampleTime {
-	return AUEventSampleTime(binary.NativeEndian.Uint64(s.storage[8:16]))
-}
-
-// SetEventSampleTime updates the EventSampleTime field in the record's packed storage.
-func (s *AUParameterEvent) SetEventSampleTime(v AUEventSampleTime) {
-	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
-}
-
-// EventType returns the EventType field from the record's packed storage.
-func (s *AUParameterEvent) EventType() AURenderEventType {
-	return *(*AURenderEventType)(unsafe.Pointer(&s.storage[16]))
-}
-
-// SetEventType updates the EventType field in the record's packed storage.
-func (s *AUParameterEvent) SetEventType(v AURenderEventType) {
-	*(*AURenderEventType)(unsafe.Pointer(&s.storage[16])) = v
-}
-
-// Reserved returns the Reserved field from the record's packed storage.
-func (s *AUParameterEvent) Reserved() [3]uint8 {
-	return *(*[3]uint8)(unsafe.Pointer(&s.storage[17]))
-}
-
-// SetReserved updates the Reserved field in the record's packed storage.
-func (s *AUParameterEvent) SetReserved(v [3]uint8) {
-	*(*[3]uint8)(unsafe.Pointer(&s.storage[17])) = v
-}
-
-// RampDurationSampleFrames returns the RampDurationSampleFrames field from the record's packed storage.
-func (s *AUParameterEvent) RampDurationSampleFrames() AUAudioFrameCount {
-	return AUAudioFrameCount(binary.NativeEndian.Uint32(s.storage[20:24]))
-}
-
-// SetRampDurationSampleFrames updates the RampDurationSampleFrames field in the record's packed storage.
-func (s *AUParameterEvent) SetRampDurationSampleFrames(v AUAudioFrameCount) {
-	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
-}
-
-// ParameterAddress returns the ParameterAddress field from the record's packed storage.
-func (s *AUParameterEvent) ParameterAddress() AUParameterAddress {
-	return AUParameterAddress(binary.NativeEndian.Uint64(s.storage[24:32]))
-}
-
-// SetParameterAddress updates the ParameterAddress field in the record's packed storage.
-func (s *AUParameterEvent) SetParameterAddress(v AUParameterAddress) {
-	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
-}
-
-// Value returns the Value field from the record's packed storage.
-func (s *AUParameterEvent) Value() AUValue {
-	return AUValue(math.Float32frombits(binary.NativeEndian.Uint32(s.storage[32:36])))
-}
-
-// SetValue updates the Value field in the record's packed storage.
-func (s *AUParameterEvent) SetValue(v AUValue) {
-	binary.NativeEndian.PutUint32(s.storage[32:36], math.Float32bits(float32(v)))
 }
 
 // AUParameterMIDIMapping
@@ -494,64 +260,11 @@ func (u *AURenderEvent) MIDIEventsList() *AUMIDIEventList {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AURenderEventHeader
 type AURenderEventHeader struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
+	Next            *AURenderEvent    // The next event in a linked list of events.
+	EventSampleTime AUEventSampleTime // The sample time at which the event is scheduled to occur.
+	EventType       AURenderEventType // The type of the event.
+	Reserved        uint8             // Reserved field. Must be `0`.
 
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint32
-	storage [20]byte
-}
-
-// Next returns the Next field from the record's packed storage.
-func (s *AURenderEventHeader) Next() *AURenderEvent {
-	return *(**AURenderEvent)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetNext updates the Next field in the record's packed storage.
-//
-// v is stored as a raw address. The storage is a byte array, so the garbage
-// collector scans it as integers and an address written here keeps nothing
-// alive. v must name C-owned memory, or Go memory the caller pins with
-// runtime.Pinner for as long as C reads the record.
-func (s *AURenderEventHeader) SetNext(v *AURenderEvent) {
-	*(**AURenderEvent)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// EventSampleTime returns the EventSampleTime field from the record's packed storage.
-func (s *AURenderEventHeader) EventSampleTime() AUEventSampleTime {
-	return AUEventSampleTime(binary.NativeEndian.Uint64(s.storage[8:16]))
-}
-
-// SetEventSampleTime updates the EventSampleTime field in the record's packed storage.
-func (s *AURenderEventHeader) SetEventSampleTime(v AUEventSampleTime) {
-	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
-}
-
-// EventType returns the EventType field from the record's packed storage.
-func (s *AURenderEventHeader) EventType() AURenderEventType {
-	return *(*AURenderEventType)(unsafe.Pointer(&s.storage[16]))
-}
-
-// SetEventType updates the EventType field in the record's packed storage.
-func (s *AURenderEventHeader) SetEventType(v AURenderEventType) {
-	*(*AURenderEventType)(unsafe.Pointer(&s.storage[16])) = v
-}
-
-// Reserved returns the Reserved field from the record's packed storage.
-func (s *AURenderEventHeader) Reserved() uint8 {
-	return uint8(s.storage[17])
-}
-
-// SetReserved updates the Reserved field in the record's packed storage.
-func (s *AURenderEventHeader) SetReserved(v uint8) {
-	s.storage[17] = uint8(v)
 }
 
 // AUSamplerBankPresetData
@@ -1230,84 +943,13 @@ type CAClockTime struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFAudioDescription
 type CAFAudioDescription struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [32]byte
-}
-
-// MSampleRate returns the MSampleRate field from the record's packed storage.
-func (s *CAFAudioDescription) MSampleRate() float64 {
-	return math.Float64frombits(binary.NativeEndian.Uint64(s.storage[0:8]))
-}
-
-// SetMSampleRate updates the MSampleRate field in the record's packed storage.
-func (s *CAFAudioDescription) SetMSampleRate(v float64) {
-	binary.NativeEndian.PutUint64(s.storage[0:8], math.Float64bits(v))
-}
-
-// MFormatID returns the MFormatID field from the record's packed storage.
-func (s *CAFAudioDescription) MFormatID() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
-}
-
-// SetMFormatID updates the MFormatID field in the record's packed storage.
-func (s *CAFAudioDescription) SetMFormatID(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
-}
-
-// MFormatFlags returns the MFormatFlags field from the record's packed storage.
-func (s *CAFAudioDescription) MFormatFlags() CAFFormatFlags {
-	return *(*CAFFormatFlags)(unsafe.Pointer(&s.storage[12]))
-}
-
-// SetMFormatFlags updates the MFormatFlags field in the record's packed storage.
-func (s *CAFAudioDescription) SetMFormatFlags(v CAFFormatFlags) {
-	*(*CAFFormatFlags)(unsafe.Pointer(&s.storage[12])) = v
-}
-
-// MBytesPerPacket returns the MBytesPerPacket field from the record's packed storage.
-func (s *CAFAudioDescription) MBytesPerPacket() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[16:20]))
-}
-
-// SetMBytesPerPacket updates the MBytesPerPacket field in the record's packed storage.
-func (s *CAFAudioDescription) SetMBytesPerPacket(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
-}
-
-// MFramesPerPacket returns the MFramesPerPacket field from the record's packed storage.
-func (s *CAFAudioDescription) MFramesPerPacket() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[20:24]))
-}
-
-// SetMFramesPerPacket updates the MFramesPerPacket field in the record's packed storage.
-func (s *CAFAudioDescription) SetMFramesPerPacket(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
-}
-
-// MChannelsPerFrame returns the MChannelsPerFrame field from the record's packed storage.
-func (s *CAFAudioDescription) MChannelsPerFrame() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[24:28]))
-}
-
-// SetMChannelsPerFrame updates the MChannelsPerFrame field in the record's packed storage.
-func (s *CAFAudioDescription) SetMChannelsPerFrame(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
-}
-
-// MBitsPerChannel returns the MBitsPerChannel field from the record's packed storage.
-func (s *CAFAudioDescription) MBitsPerChannel() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[28:32]))
-}
-
-// SetMBitsPerChannel updates the MBitsPerChannel field in the record's packed storage.
-func (s *CAFAudioDescription) SetMBitsPerChannel(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+	MSampleRate       float64
+	MFormatID         uint32
+	MFormatFlags      CAFFormatFlags
+	MBytesPerPacket   uint32
+	MFramesPerPacket  uint32
+	MChannelsPerFrame uint32
+	MBitsPerChannel   uint32
 }
 
 // CAFAudioFormatListItem
@@ -1315,34 +957,8 @@ func (s *CAFAudioDescription) SetMBitsPerChannel(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFAudioFormatListItem
 type CAFAudioFormatListItem struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [36]byte
-}
-
-// MFormat returns the MFormat field from the record's packed storage.
-func (s *CAFAudioFormatListItem) MFormat() CAFAudioDescription {
-	return *(*CAFAudioDescription)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetMFormat updates the MFormat field in the record's packed storage.
-func (s *CAFAudioFormatListItem) SetMFormat(v CAFAudioDescription) {
-	*(*CAFAudioDescription)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// MChannelLayoutTag returns the MChannelLayoutTag field from the record's packed storage.
-func (s *CAFAudioFormatListItem) MChannelLayoutTag() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[32:36]))
-}
-
-// SetMChannelLayoutTag updates the MChannelLayoutTag field in the record's packed storage.
-func (s *CAFAudioFormatListItem) SetMChannelLayoutTag(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+	MFormat           CAFAudioDescription
+	MChannelLayoutTag uint32
 }
 
 // CAFChunkHeader
@@ -1350,34 +966,8 @@ func (s *CAFAudioFormatListItem) SetMChannelLayoutTag(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFChunkHeader
 type CAFChunkHeader struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [12]byte
-}
-
-// MChunkType returns the MChunkType field from the record's packed storage.
-func (s *CAFChunkHeader) MChunkType() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMChunkType updates the MChunkType field in the record's packed storage.
-func (s *CAFChunkHeader) SetMChunkType(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MChunkSize returns the MChunkSize field from the record's packed storage.
-func (s *CAFChunkHeader) MChunkSize() int64 {
-	return int64(binary.NativeEndian.Uint64(s.storage[4:12]))
-}
-
-// SetMChunkSize updates the MChunkSize field in the record's packed storage.
-func (s *CAFChunkHeader) SetMChunkSize(v int64) {
-	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+	MChunkType uint32
+	MChunkSize int64
 }
 
 // CAFDataChunk
@@ -1385,34 +975,8 @@ func (s *CAFChunkHeader) SetMChunkSize(v int64) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFDataChunk
 type CAFDataChunk struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [5]byte
-}
-
-// MEditCount returns the MEditCount field from the record's packed storage.
-func (s *CAFDataChunk) MEditCount() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMEditCount updates the MEditCount field in the record's packed storage.
-func (s *CAFDataChunk) SetMEditCount(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MData returns the MData field from the record's packed storage.
-func (s *CAFDataChunk) MData() [1]uint8 {
-	return *(*[1]uint8)(unsafe.Pointer(&s.storage[4]))
-}
-
-// SetMData updates the MData field in the record's packed storage.
-func (s *CAFDataChunk) SetMData(v [1]uint8) {
-	*(*[1]uint8)(unsafe.Pointer(&s.storage[4])) = v
+	MEditCount uint32
+	MData      [1]uint8
 }
 
 // CAFFileHeader
@@ -1420,44 +984,9 @@ func (s *CAFDataChunk) SetMData(v [1]uint8) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFFileHeader
 type CAFFileHeader struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [8]byte
-}
-
-// MFileType returns the MFileType field from the record's packed storage.
-func (s *CAFFileHeader) MFileType() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMFileType updates the MFileType field in the record's packed storage.
-func (s *CAFFileHeader) SetMFileType(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MFileVersion returns the MFileVersion field from the record's packed storage.
-func (s *CAFFileHeader) MFileVersion() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[4:6]))
-}
-
-// SetMFileVersion updates the MFileVersion field in the record's packed storage.
-func (s *CAFFileHeader) SetMFileVersion(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[4:6], uint16(v))
-}
-
-// MFileFlags returns the MFileFlags field from the record's packed storage.
-func (s *CAFFileHeader) MFileFlags() uint16 {
-	return uint16(binary.NativeEndian.Uint16(s.storage[6:8]))
-}
-
-// SetMFileFlags updates the MFileFlags field in the record's packed storage.
-func (s *CAFFileHeader) SetMFileFlags(v uint16) {
-	binary.NativeEndian.PutUint16(s.storage[6:8], uint16(v))
+	MFileType    uint32
+	MFileVersion uint16
+	MFileFlags   uint16
 }
 
 // CAFInfoStrings
@@ -1465,24 +994,7 @@ func (s *CAFFileHeader) SetMFileFlags(v uint16) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFInfoStrings
 type CAFInfoStrings struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [4]byte
-}
-
-// MNumEntries returns the MNumEntries field from the record's packed storage.
-func (s *CAFInfoStrings) MNumEntries() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMNumEntries updates the MNumEntries field in the record's packed storage.
-func (s *CAFInfoStrings) SetMNumEntries(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+	MNumEntries uint32
 }
 
 // CAFInstrumentChunk
@@ -1490,114 +1002,16 @@ func (s *CAFInfoStrings) SetMNumEntries(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFInstrumentChunk
 type CAFInstrumentChunk struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [28]byte
-}
-
-// MBaseNote returns the MBaseNote field from the record's packed storage.
-func (s *CAFInstrumentChunk) MBaseNote() float32 {
-	return math.Float32frombits(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMBaseNote updates the MBaseNote field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMBaseNote(v float32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], math.Float32bits(v))
-}
-
-// MMIDILowNote returns the MMIDILowNote field from the record's packed storage.
-func (s *CAFInstrumentChunk) MMIDILowNote() uint8 {
-	return uint8(s.storage[4])
-}
-
-// SetMMIDILowNote updates the MMIDILowNote field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMMIDILowNote(v uint8) {
-	s.storage[4] = uint8(v)
-}
-
-// MMIDIHighNote returns the MMIDIHighNote field from the record's packed storage.
-func (s *CAFInstrumentChunk) MMIDIHighNote() uint8 {
-	return uint8(s.storage[5])
-}
-
-// SetMMIDIHighNote updates the MMIDIHighNote field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMMIDIHighNote(v uint8) {
-	s.storage[5] = uint8(v)
-}
-
-// MMIDILowVelocity returns the MMIDILowVelocity field from the record's packed storage.
-func (s *CAFInstrumentChunk) MMIDILowVelocity() uint8 {
-	return uint8(s.storage[6])
-}
-
-// SetMMIDILowVelocity updates the MMIDILowVelocity field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMMIDILowVelocity(v uint8) {
-	s.storage[6] = uint8(v)
-}
-
-// MMIDIHighVelocity returns the MMIDIHighVelocity field from the record's packed storage.
-func (s *CAFInstrumentChunk) MMIDIHighVelocity() uint8 {
-	return uint8(s.storage[7])
-}
-
-// SetMMIDIHighVelocity updates the MMIDIHighVelocity field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMMIDIHighVelocity(v uint8) {
-	s.storage[7] = uint8(v)
-}
-
-// MdBGain returns the MdBGain field from the record's packed storage.
-func (s *CAFInstrumentChunk) MdBGain() float32 {
-	return math.Float32frombits(binary.NativeEndian.Uint32(s.storage[8:12]))
-}
-
-// SetMdBGain updates the MdBGain field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMdBGain(v float32) {
-	binary.NativeEndian.PutUint32(s.storage[8:12], math.Float32bits(v))
-}
-
-// MStartRegionID returns the MStartRegionID field from the record's packed storage.
-func (s *CAFInstrumentChunk) MStartRegionID() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
-}
-
-// SetMStartRegionID updates the MStartRegionID field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMStartRegionID(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
-}
-
-// MSustainRegionID returns the MSustainRegionID field from the record's packed storage.
-func (s *CAFInstrumentChunk) MSustainRegionID() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[16:20]))
-}
-
-// SetMSustainRegionID updates the MSustainRegionID field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMSustainRegionID(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
-}
-
-// MReleaseRegionID returns the MReleaseRegionID field from the record's packed storage.
-func (s *CAFInstrumentChunk) MReleaseRegionID() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[20:24]))
-}
-
-// SetMReleaseRegionID updates the MReleaseRegionID field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMReleaseRegionID(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
-}
-
-// MInstrumentID returns the MInstrumentID field from the record's packed storage.
-func (s *CAFInstrumentChunk) MInstrumentID() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[24:28]))
-}
-
-// SetMInstrumentID updates the MInstrumentID field in the record's packed storage.
-func (s *CAFInstrumentChunk) SetMInstrumentID(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+	MBaseNote         float32
+	MMIDILowNote      uint8
+	MMIDIHighNote     uint8
+	MMIDILowVelocity  uint8
+	MMIDIHighVelocity uint8
+	MdBGain           float32
+	MStartRegionID    uint32
+	MSustainRegionID  uint32
+	MReleaseRegionID  uint32
+	MInstrumentID     uint32
 }
 
 // CAFMarker
@@ -1605,64 +1019,11 @@ func (s *CAFInstrumentChunk) SetMInstrumentID(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFMarker
 type CAFMarker struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [28]byte
-}
-
-// MType returns the MType field from the record's packed storage.
-func (s *CAFMarker) MType() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMType updates the MType field in the record's packed storage.
-func (s *CAFMarker) SetMType(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MFramePosition returns the MFramePosition field from the record's packed storage.
-func (s *CAFMarker) MFramePosition() float64 {
-	return math.Float64frombits(binary.NativeEndian.Uint64(s.storage[4:12]))
-}
-
-// SetMFramePosition updates the MFramePosition field in the record's packed storage.
-func (s *CAFMarker) SetMFramePosition(v float64) {
-	binary.NativeEndian.PutUint64(s.storage[4:12], math.Float64bits(v))
-}
-
-// MMarkerID returns the MMarkerID field from the record's packed storage.
-func (s *CAFMarker) MMarkerID() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
-}
-
-// SetMMarkerID updates the MMarkerID field in the record's packed storage.
-func (s *CAFMarker) SetMMarkerID(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
-}
-
-// MSMPTETime returns the MSMPTETime field from the record's packed storage.
-func (s *CAFMarker) MSMPTETime() CAF_SMPTE_Time {
-	return *(*CAF_SMPTE_Time)(unsafe.Pointer(&s.storage[16]))
-}
-
-// SetMSMPTETime updates the MSMPTETime field in the record's packed storage.
-func (s *CAFMarker) SetMSMPTETime(v CAF_SMPTE_Time) {
-	*(*CAF_SMPTE_Time)(unsafe.Pointer(&s.storage[16])) = v
-}
-
-// MChannel returns the MChannel field from the record's packed storage.
-func (s *CAFMarker) MChannel() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[24:28]))
-}
-
-// SetMChannel updates the MChannel field in the record's packed storage.
-func (s *CAFMarker) SetMChannel(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+	MType          uint32
+	MFramePosition float64
+	MMarkerID      uint32
+	MSMPTETime     CAF_SMPTE_Time
+	MChannel       uint32
 }
 
 // CAFMarkerChunk
@@ -1670,44 +1031,9 @@ func (s *CAFMarker) SetMChannel(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFMarkerChunk
 type CAFMarkerChunk struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [36]byte
-}
-
-// MSMPTE_TimeType returns the MSMPTE_TimeType field from the record's packed storage.
-func (s *CAFMarkerChunk) MSMPTE_TimeType() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMSMPTE_TimeType updates the MSMPTE_TimeType field in the record's packed storage.
-func (s *CAFMarkerChunk) SetMSMPTE_TimeType(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MNumberMarkers returns the MNumberMarkers field from the record's packed storage.
-func (s *CAFMarkerChunk) MNumberMarkers() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
-}
-
-// SetMNumberMarkers updates the MNumberMarkers field in the record's packed storage.
-func (s *CAFMarkerChunk) SetMNumberMarkers(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
-}
-
-// MMarkers returns the MMarkers field from the record's packed storage.
-func (s *CAFMarkerChunk) MMarkers() [1]CAFMarker {
-	return *(*[1]CAFMarker)(unsafe.Pointer(&s.storage[8]))
-}
-
-// SetMMarkers updates the MMarkers field in the record's packed storage.
-func (s *CAFMarkerChunk) SetMMarkers(v [1]CAFMarker) {
-	*(*[1]CAFMarker)(unsafe.Pointer(&s.storage[8])) = v
+	MSMPTE_TimeType uint32
+	MNumberMarkers  uint32
+	MMarkers        [1]CAFMarker
 }
 
 // CAFOverviewChunk
@@ -1715,44 +1041,9 @@ func (s *CAFMarkerChunk) SetMMarkers(v [1]CAFMarker) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFOverviewChunk
 type CAFOverviewChunk struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [12]byte
-}
-
-// MEditCount returns the MEditCount field from the record's packed storage.
-func (s *CAFOverviewChunk) MEditCount() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMEditCount updates the MEditCount field in the record's packed storage.
-func (s *CAFOverviewChunk) SetMEditCount(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MNumFramesPerOVWSample returns the MNumFramesPerOVWSample field from the record's packed storage.
-func (s *CAFOverviewChunk) MNumFramesPerOVWSample() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
-}
-
-// SetMNumFramesPerOVWSample updates the MNumFramesPerOVWSample field in the record's packed storage.
-func (s *CAFOverviewChunk) SetMNumFramesPerOVWSample(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
-}
-
-// MData returns the MData field from the record's packed storage.
-func (s *CAFOverviewChunk) MData() [1]CAFOverviewSample {
-	return *(*[1]CAFOverviewSample)(unsafe.Pointer(&s.storage[8]))
-}
-
-// SetMData updates the MData field in the record's packed storage.
-func (s *CAFOverviewChunk) SetMData(v [1]CAFOverviewSample) {
-	*(*[1]CAFOverviewSample)(unsafe.Pointer(&s.storage[8])) = v
+	MEditCount             uint32
+	MNumFramesPerOVWSample uint32
+	MData                  [1]CAFOverviewSample
 }
 
 // CAFOverviewSample
@@ -1760,34 +1051,8 @@ func (s *CAFOverviewChunk) SetMData(v [1]CAFOverviewSample) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFOverviewSample
 type CAFOverviewSample struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [4]byte
-}
-
-// MMinValue returns the MMinValue field from the record's packed storage.
-func (s *CAFOverviewSample) MMinValue() int16 {
-	return int16(binary.NativeEndian.Uint16(s.storage[0:2]))
-}
-
-// SetMMinValue updates the MMinValue field in the record's packed storage.
-func (s *CAFOverviewSample) SetMMinValue(v int16) {
-	binary.NativeEndian.PutUint16(s.storage[0:2], uint16(v))
-}
-
-// MMaxValue returns the MMaxValue field from the record's packed storage.
-func (s *CAFOverviewSample) MMaxValue() int16 {
-	return int16(binary.NativeEndian.Uint16(s.storage[2:4]))
-}
-
-// SetMMaxValue updates the MMaxValue field in the record's packed storage.
-func (s *CAFOverviewSample) SetMMaxValue(v int16) {
-	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+	MMinValue int16
+	MMaxValue int16
 }
 
 // CAFPacketTableHeader
@@ -1795,64 +1060,11 @@ func (s *CAFOverviewSample) SetMMaxValue(v int16) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFPacketTableHeader
 type CAFPacketTableHeader struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [25]byte
-}
-
-// MNumberPackets returns the MNumberPackets field from the record's packed storage.
-func (s *CAFPacketTableHeader) MNumberPackets() int64 {
-	return int64(binary.NativeEndian.Uint64(s.storage[0:8]))
-}
-
-// SetMNumberPackets updates the MNumberPackets field in the record's packed storage.
-func (s *CAFPacketTableHeader) SetMNumberPackets(v int64) {
-	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
-}
-
-// MNumberValidFrames returns the MNumberValidFrames field from the record's packed storage.
-func (s *CAFPacketTableHeader) MNumberValidFrames() int64 {
-	return int64(binary.NativeEndian.Uint64(s.storage[8:16]))
-}
-
-// SetMNumberValidFrames updates the MNumberValidFrames field in the record's packed storage.
-func (s *CAFPacketTableHeader) SetMNumberValidFrames(v int64) {
-	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
-}
-
-// MPrimingFrames returns the MPrimingFrames field from the record's packed storage.
-func (s *CAFPacketTableHeader) MPrimingFrames() int32 {
-	return int32(binary.NativeEndian.Uint32(s.storage[16:20]))
-}
-
-// SetMPrimingFrames updates the MPrimingFrames field in the record's packed storage.
-func (s *CAFPacketTableHeader) SetMPrimingFrames(v int32) {
-	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
-}
-
-// MRemainderFrames returns the MRemainderFrames field from the record's packed storage.
-func (s *CAFPacketTableHeader) MRemainderFrames() int32 {
-	return int32(binary.NativeEndian.Uint32(s.storage[20:24]))
-}
-
-// SetMRemainderFrames updates the MRemainderFrames field in the record's packed storage.
-func (s *CAFPacketTableHeader) SetMRemainderFrames(v int32) {
-	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
-}
-
-// MPacketDescriptions returns the MPacketDescriptions field from the record's packed storage.
-func (s *CAFPacketTableHeader) MPacketDescriptions() [1]uint8 {
-	return *(*[1]uint8)(unsafe.Pointer(&s.storage[24]))
-}
-
-// SetMPacketDescriptions updates the MPacketDescriptions field in the record's packed storage.
-func (s *CAFPacketTableHeader) SetMPacketDescriptions(v [1]uint8) {
-	*(*[1]uint8)(unsafe.Pointer(&s.storage[24])) = v
+	MNumberPackets      int64
+	MNumberValidFrames  int64
+	MPrimingFrames      int32
+	MRemainderFrames    int32
+	MPacketDescriptions [1]uint8
 }
 
 // CAFPeakChunk
@@ -1860,34 +1072,8 @@ func (s *CAFPacketTableHeader) SetMPacketDescriptions(v [1]uint8) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFPeakChunk
 type CAFPeakChunk struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [16]byte
-}
-
-// MEditCount returns the MEditCount field from the record's packed storage.
-func (s *CAFPeakChunk) MEditCount() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMEditCount updates the MEditCount field in the record's packed storage.
-func (s *CAFPeakChunk) SetMEditCount(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MPeaks returns the MPeaks field from the record's packed storage.
-func (s *CAFPeakChunk) MPeaks() [1]CAFPositionPeak {
-	return *(*[1]CAFPositionPeak)(unsafe.Pointer(&s.storage[4]))
-}
-
-// SetMPeaks updates the MPeaks field in the record's packed storage.
-func (s *CAFPeakChunk) SetMPeaks(v [1]CAFPositionPeak) {
-	*(*[1]CAFPositionPeak)(unsafe.Pointer(&s.storage[4])) = v
+	MEditCount uint32
+	MPeaks     [1]CAFPositionPeak
 }
 
 // CAFPositionPeak
@@ -1895,34 +1081,8 @@ func (s *CAFPeakChunk) SetMPeaks(v [1]CAFPositionPeak) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFPositionPeak
 type CAFPositionPeak struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [12]byte
-}
-
-// MValue returns the MValue field from the record's packed storage.
-func (s *CAFPositionPeak) MValue() float32 {
-	return math.Float32frombits(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMValue updates the MValue field in the record's packed storage.
-func (s *CAFPositionPeak) SetMValue(v float32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], math.Float32bits(v))
-}
-
-// MFrameNumber returns the MFrameNumber field from the record's packed storage.
-func (s *CAFPositionPeak) MFrameNumber() uint64 {
-	return uint64(binary.NativeEndian.Uint64(s.storage[4:12]))
-}
-
-// SetMFrameNumber updates the MFrameNumber field in the record's packed storage.
-func (s *CAFPositionPeak) SetMFrameNumber(v uint64) {
-	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+	MValue       float32
+	MFrameNumber uint64
 }
 
 // CAFRegion
@@ -1930,54 +1090,10 @@ func (s *CAFPositionPeak) SetMFrameNumber(v uint64) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFRegion
 type CAFRegion struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [40]byte
-}
-
-// MRegionID returns the MRegionID field from the record's packed storage.
-func (s *CAFRegion) MRegionID() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMRegionID updates the MRegionID field in the record's packed storage.
-func (s *CAFRegion) SetMRegionID(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MFlags returns the MFlags field from the record's packed storage.
-func (s *CAFRegion) MFlags() CAFRegionFlags {
-	return *(*CAFRegionFlags)(unsafe.Pointer(&s.storage[4]))
-}
-
-// SetMFlags updates the MFlags field in the record's packed storage.
-func (s *CAFRegion) SetMFlags(v CAFRegionFlags) {
-	*(*CAFRegionFlags)(unsafe.Pointer(&s.storage[4])) = v
-}
-
-// MNumberMarkers returns the MNumberMarkers field from the record's packed storage.
-func (s *CAFRegion) MNumberMarkers() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
-}
-
-// SetMNumberMarkers updates the MNumberMarkers field in the record's packed storage.
-func (s *CAFRegion) SetMNumberMarkers(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
-}
-
-// MMarkers returns the MMarkers field from the record's packed storage.
-func (s *CAFRegion) MMarkers() [1]CAFMarker {
-	return *(*[1]CAFMarker)(unsafe.Pointer(&s.storage[12]))
-}
-
-// SetMMarkers updates the MMarkers field in the record's packed storage.
-func (s *CAFRegion) SetMMarkers(v [1]CAFMarker) {
-	*(*[1]CAFMarker)(unsafe.Pointer(&s.storage[12])) = v
+	MRegionID      uint32
+	MFlags         CAFRegionFlags
+	MNumberMarkers uint32
+	MMarkers       [1]CAFMarker
 }
 
 // CAFRegionChunk
@@ -1985,44 +1101,9 @@ func (s *CAFRegion) SetMMarkers(v [1]CAFMarker) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFRegionChunk
 type CAFRegionChunk struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [48]byte
-}
-
-// MSMPTE_TimeType returns the MSMPTE_TimeType field from the record's packed storage.
-func (s *CAFRegionChunk) MSMPTE_TimeType() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMSMPTE_TimeType updates the MSMPTE_TimeType field in the record's packed storage.
-func (s *CAFRegionChunk) SetMSMPTE_TimeType(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MNumberRegions returns the MNumberRegions field from the record's packed storage.
-func (s *CAFRegionChunk) MNumberRegions() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
-}
-
-// SetMNumberRegions updates the MNumberRegions field in the record's packed storage.
-func (s *CAFRegionChunk) SetMNumberRegions(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
-}
-
-// MRegions returns the MRegions field from the record's packed storage.
-func (s *CAFRegionChunk) MRegions() [1]CAFRegion {
-	return *(*[1]CAFRegion)(unsafe.Pointer(&s.storage[8]))
-}
-
-// SetMRegions updates the MRegions field in the record's packed storage.
-func (s *CAFRegionChunk) SetMRegions(v [1]CAFRegion) {
-	*(*[1]CAFRegion)(unsafe.Pointer(&s.storage[8])) = v
+	MSMPTE_TimeType uint32
+	MNumberRegions  uint32
+	MRegions        [1]CAFRegion
 }
 
 // CAFStringID
@@ -2030,34 +1111,8 @@ func (s *CAFRegionChunk) SetMRegions(v [1]CAFRegion) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFStringID
 type CAFStringID struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [12]byte
-}
-
-// MStringID returns the MStringID field from the record's packed storage.
-func (s *CAFStringID) MStringID() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMStringID updates the MStringID field in the record's packed storage.
-func (s *CAFStringID) SetMStringID(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MStringStartByteOffset returns the MStringStartByteOffset field from the record's packed storage.
-func (s *CAFStringID) MStringStartByteOffset() int64 {
-	return int64(binary.NativeEndian.Uint64(s.storage[4:12]))
-}
-
-// SetMStringStartByteOffset updates the MStringStartByteOffset field in the record's packed storage.
-func (s *CAFStringID) SetMStringStartByteOffset(v int64) {
-	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+	MStringID              uint32
+	MStringStartByteOffset int64
 }
 
 // CAFStrings
@@ -2065,34 +1120,8 @@ func (s *CAFStringID) SetMStringStartByteOffset(v int64) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAFStrings
 type CAFStrings struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [16]byte
-}
-
-// MNumEntries returns the MNumEntries field from the record's packed storage.
-func (s *CAFStrings) MNumEntries() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
-}
-
-// SetMNumEntries updates the MNumEntries field in the record's packed storage.
-func (s *CAFStrings) SetMNumEntries(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
-}
-
-// MStringsIDs returns the MStringsIDs field from the record's packed storage.
-func (s *CAFStrings) MStringsIDs() [1]CAFStringID {
-	return *(*[1]CAFStringID)(unsafe.Pointer(&s.storage[4]))
-}
-
-// SetMStringsIDs updates the MStringsIDs field in the record's packed storage.
-func (s *CAFStrings) SetMStringsIDs(v [1]CAFStringID) {
-	*(*[1]CAFStringID)(unsafe.Pointer(&s.storage[4])) = v
+	MNumEntries uint32
+	MStringsIDs [1]CAFStringID
 }
 
 // CAFUMIDChunk
@@ -2108,64 +1137,11 @@ type CAFUMIDChunk struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAF_SMPTE_Time
 type CAF_SMPTE_Time struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [8]byte
-}
-
-// MHours returns the MHours field from the record's packed storage.
-func (s *CAF_SMPTE_Time) MHours() int8 {
-	return int8(s.storage[0])
-}
-
-// SetMHours updates the MHours field in the record's packed storage.
-func (s *CAF_SMPTE_Time) SetMHours(v int8) {
-	s.storage[0] = uint8(v)
-}
-
-// MMinutes returns the MMinutes field from the record's packed storage.
-func (s *CAF_SMPTE_Time) MMinutes() int8 {
-	return int8(s.storage[1])
-}
-
-// SetMMinutes updates the MMinutes field in the record's packed storage.
-func (s *CAF_SMPTE_Time) SetMMinutes(v int8) {
-	s.storage[1] = uint8(v)
-}
-
-// MSeconds returns the MSeconds field from the record's packed storage.
-func (s *CAF_SMPTE_Time) MSeconds() int8 {
-	return int8(s.storage[2])
-}
-
-// SetMSeconds updates the MSeconds field in the record's packed storage.
-func (s *CAF_SMPTE_Time) SetMSeconds(v int8) {
-	s.storage[2] = uint8(v)
-}
-
-// MFrames returns the MFrames field from the record's packed storage.
-func (s *CAF_SMPTE_Time) MFrames() int8 {
-	return int8(s.storage[3])
-}
-
-// SetMFrames updates the MFrames field in the record's packed storage.
-func (s *CAF_SMPTE_Time) SetMFrames(v int8) {
-	s.storage[3] = uint8(v)
-}
-
-// MSubFrameSampleOffset returns the MSubFrameSampleOffset field from the record's packed storage.
-func (s *CAF_SMPTE_Time) MSubFrameSampleOffset() uint32 {
-	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
-}
-
-// SetMSubFrameSampleOffset updates the MSubFrameSampleOffset field in the record's packed storage.
-func (s *CAF_SMPTE_Time) SetMSubFrameSampleOffset(v uint32) {
-	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+	MHours                int8
+	MMinutes              int8
+	MSeconds              int8
+	MFrames               int8
+	MSubFrameSampleOffset uint32
 }
 
 // CAF_UUID_ChunkHeader
@@ -2173,34 +1149,8 @@ func (s *CAF_SMPTE_Time) SetMSubFrameSampleOffset(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/CAF_UUID_ChunkHeader
 type CAF_UUID_ChunkHeader struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-	storage [28]byte
-}
-
-// MHeader returns the MHeader field from the record's packed storage.
-func (s *CAF_UUID_ChunkHeader) MHeader() CAFChunkHeader {
-	return *(*CAFChunkHeader)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetMHeader updates the MHeader field in the record's packed storage.
-func (s *CAF_UUID_ChunkHeader) SetMHeader(v CAFChunkHeader) {
-	*(*CAFChunkHeader)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// MUUID returns the MUUID field from the record's packed storage.
-func (s *CAF_UUID_ChunkHeader) MUUID() [16]uint8 {
-	return *(*[16]uint8)(unsafe.Pointer(&s.storage[12]))
-}
-
-// SetMUUID updates the MUUID field in the record's packed storage.
-func (s *CAF_UUID_ChunkHeader) SetMUUID(v [16]uint8) {
-	*(*[16]uint8)(unsafe.Pointer(&s.storage[12])) = v
+	MHeader CAFChunkHeader
+	MUUID   [16]uint8
 }
 
 // CAMeterTrackEntry

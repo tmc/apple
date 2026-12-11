@@ -101,12 +101,8 @@ func NewMTLRenderPassSampleBufferAttachmentDescriptorArray() MTLRenderPassSample
 	return rv
 }
 
-// Deprecated: Use [NewMTLRenderPassSampleBufferAttachmentDescriptorArray] instead.
-//
-//go:fix inline
-func NewRenderPassSampleBufferAttachmentDescriptorArray() MTLRenderPassSampleBufferAttachmentDescriptorArray {
-	return NewMTLRenderPassSampleBufferAttachmentDescriptorArray()
-}
+// Deprecated: use NewMTLRenderPassSampleBufferAttachmentDescriptorArray instead.
+var NewRenderPassSampleBufferAttachmentDescriptorArray = NewMTLRenderPassSampleBufferAttachmentDescriptorArray
 
 // Returns the descriptor object for the specified sample buffer attachment.
 //

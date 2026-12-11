@@ -97,12 +97,8 @@ func NewMPSQuadrilateralAccelerationStructure() MPSQuadrilateralAccelerationStru
 	return rv
 }
 
-// Deprecated: Use [NewMPSQuadrilateralAccelerationStructure] instead.
-//
-//go:fix inline
-func NewQuadrilateralAccelerationStructure() MPSQuadrilateralAccelerationStructure {
-	return NewMPSQuadrilateralAccelerationStructure()
-}
+// Deprecated: use NewMPSQuadrilateralAccelerationStructure instead.
+var NewQuadrilateralAccelerationStructure = NewMPSQuadrilateralAccelerationStructure
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSQuadrilateralAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSQuadrilateralAccelerationStructure {
@@ -111,12 +107,8 @@ func NewMPSQuadrilateralAccelerationStructureWithCoder(aDecoder foundation.INSCo
 	return MPSQuadrilateralAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSQuadrilateralAccelerationStructureWithCoder] instead.
-//
-//go:fix inline
-func NewQuadrilateralAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSQuadrilateralAccelerationStructure {
-	return NewMPSQuadrilateralAccelerationStructureWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSQuadrilateralAccelerationStructureWithCoder instead.
+var NewQuadrilateralAccelerationStructureWithCoder = NewMPSQuadrilateralAccelerationStructureWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(coder:device:)
 func NewMPSQuadrilateralAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSQuadrilateralAccelerationStructure {
@@ -125,12 +117,8 @@ func NewMPSQuadrilateralAccelerationStructureWithCoderDevice(aDecoder foundation
 	return MPSQuadrilateralAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSQuadrilateralAccelerationStructureWithCoderDevice] instead.
-//
-//go:fix inline
-func NewQuadrilateralAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSQuadrilateralAccelerationStructure {
-	return NewMPSQuadrilateralAccelerationStructureWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSQuadrilateralAccelerationStructureWithCoderDevice instead.
+var NewQuadrilateralAccelerationStructureWithCoderDevice = NewMPSQuadrilateralAccelerationStructureWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(coder:group:)
 func NewMPSQuadrilateralAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, group IMPSAccelerationStructureGroup) MPSQuadrilateralAccelerationStructure {
@@ -139,12 +127,8 @@ func NewMPSQuadrilateralAccelerationStructureWithCoderGroup(aDecoder foundation.
 	return MPSQuadrilateralAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSQuadrilateralAccelerationStructureWithCoderGroup] instead.
-//
-//go:fix inline
-func NewQuadrilateralAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, group IMPSAccelerationStructureGroup) MPSQuadrilateralAccelerationStructure {
-	return NewMPSQuadrilateralAccelerationStructureWithCoderGroup(aDecoder, group)
-}
+// Deprecated: use NewMPSQuadrilateralAccelerationStructureWithCoderGroup instead.
+var NewQuadrilateralAccelerationStructureWithCoderGroup = NewMPSQuadrilateralAccelerationStructureWithCoderGroup
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(device:)
 func NewMPSQuadrilateralAccelerationStructureWithDevice(device metal.MTLDevice) MPSQuadrilateralAccelerationStructure {
@@ -153,12 +137,8 @@ func NewMPSQuadrilateralAccelerationStructureWithDevice(device metal.MTLDevice) 
 	return MPSQuadrilateralAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSQuadrilateralAccelerationStructureWithDevice] instead.
-//
-//go:fix inline
-func NewQuadrilateralAccelerationStructureWithDevice(device metal.MTLDevice) MPSQuadrilateralAccelerationStructure {
-	return NewMPSQuadrilateralAccelerationStructureWithDevice(device)
-}
+// Deprecated: use NewMPSQuadrilateralAccelerationStructureWithDevice instead.
+var NewQuadrilateralAccelerationStructureWithDevice = NewMPSQuadrilateralAccelerationStructureWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(group:)
 func NewMPSQuadrilateralAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) MPSQuadrilateralAccelerationStructure {
@@ -167,12 +147,8 @@ func NewMPSQuadrilateralAccelerationStructureWithGroup(group IMPSAccelerationStr
 	return MPSQuadrilateralAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSQuadrilateralAccelerationStructureWithGroup] instead.
-//
-//go:fix inline
-func NewQuadrilateralAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) MPSQuadrilateralAccelerationStructure {
-	return NewMPSQuadrilateralAccelerationStructureWithGroup(group)
-}
+// Deprecated: use NewMPSQuadrilateralAccelerationStructureWithGroup instead.
+var NewQuadrilateralAccelerationStructureWithGroup = NewMPSQuadrilateralAccelerationStructureWithGroup
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSQuadrilateralAccelerationStructure/quadrilateralCount
 func (q MPSQuadrilateralAccelerationStructure) QuadrilateralCount() uint {

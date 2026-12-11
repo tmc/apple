@@ -148,12 +148,8 @@ func NewNSFileProviderService() NSFileProviderService {
 	return rv
 }
 
-// Deprecated: Use [NewNSFileProviderService] instead.
-//
-//go:fix inline
-func NewFileProviderService() NSFileProviderService {
-	return NewNSFileProviderService()
-}
+// Deprecated: use NewNSFileProviderService instead.
+var NewFileProviderService = NewNSFileProviderService
 
 // Asynchronously returns the service’s connection object.
 //

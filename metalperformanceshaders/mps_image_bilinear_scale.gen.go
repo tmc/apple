@@ -88,12 +88,8 @@ func NewMPSImageBilinearScale() MPSImageBilinearScale {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageBilinearScale] instead.
-//
-//go:fix inline
-func NewImageBilinearScale() MPSImageBilinearScale {
-	return NewMPSImageBilinearScale()
-}
+// Deprecated: use NewMPSImageBilinearScale instead.
+var NewImageBilinearScale = NewMPSImageBilinearScale
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageBilinearScaleWithCoder(aDecoder foundation.INSCoder) MPSImageBilinearScale {
@@ -102,12 +98,8 @@ func NewMPSImageBilinearScaleWithCoder(aDecoder foundation.INSCoder) MPSImageBil
 	return MPSImageBilinearScaleFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageBilinearScaleWithCoder] instead.
-//
-//go:fix inline
-func NewImageBilinearScaleWithCoder(aDecoder foundation.INSCoder) MPSImageBilinearScale {
-	return NewMPSImageBilinearScaleWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageBilinearScaleWithCoder instead.
+var NewImageBilinearScaleWithCoder = NewMPSImageBilinearScaleWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBilinearScale/init(coder:device:)
 func NewMPSImageBilinearScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBilinearScale {
@@ -116,12 +108,8 @@ func NewMPSImageBilinearScaleWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSImageBilinearScaleFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageBilinearScaleWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageBilinearScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBilinearScale {
-	return NewMPSImageBilinearScaleWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageBilinearScaleWithCoderDevice instead.
+var NewImageBilinearScaleWithCoderDevice = NewMPSImageBilinearScaleWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBilinearScale/init(device:)
 func NewMPSImageBilinearScaleWithDevice(device metal.MTLDevice) MPSImageBilinearScale {
@@ -130,9 +118,5 @@ func NewMPSImageBilinearScaleWithDevice(device metal.MTLDevice) MPSImageBilinear
 	return MPSImageBilinearScaleFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageBilinearScaleWithDevice] instead.
-//
-//go:fix inline
-func NewImageBilinearScaleWithDevice(device metal.MTLDevice) MPSImageBilinearScale {
-	return NewMPSImageBilinearScaleWithDevice(device)
-}
+// Deprecated: use NewMPSImageBilinearScaleWithDevice instead.
+var NewImageBilinearScaleWithDevice = NewMPSImageBilinearScaleWithDevice

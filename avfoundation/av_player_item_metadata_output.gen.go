@@ -103,8 +103,8 @@ type IAVPlayerItemMetadataOutput interface {
 	// Topic: Configuring the delegate
 
 	// The time interval, in seconds, the player item metadata output object messages its delegate earlier than normal.
-	AdvanceIntervalForDelegateInvocation() foundation.TimeInterval
-	SetAdvanceIntervalForDelegateInvocation(value foundation.TimeInterval)
+	AdvanceIntervalForDelegateInvocation() foundation.NSTimeInterval
+	SetAdvanceIntervalForDelegateInvocation(value foundation.NSTimeInterval)
 	// The delegate object.
 	Delegate() AVPlayerItemMetadataOutputPushDelegate
 	// The dispatch queue on which messages are sent to the delegate.
@@ -132,12 +132,8 @@ func NewAVPlayerItemMetadataOutput() AVPlayerItemMetadataOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerItemMetadataOutput] instead.
-//
-//go:fix inline
-func NewPlayerItemMetadataOutput() AVPlayerItemMetadataOutput {
-	return NewAVPlayerItemMetadataOutput()
-}
+// Deprecated: use NewAVPlayerItemMetadataOutput instead.
+var NewPlayerItemMetadataOutput = NewAVPlayerItemMetadataOutput
 
 // Creates an instance of AVPlayerItemMetadataOutput.
 //
@@ -160,12 +156,8 @@ func NewAVPlayerItemMetadataOutputWithIdentifiers(identifiers []string) AVPlayer
 	return AVPlayerItemMetadataOutputFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerItemMetadataOutputWithIdentifiers] instead.
-//
-//go:fix inline
-func NewPlayerItemMetadataOutputWithIdentifiers(identifiers []string) AVPlayerItemMetadataOutput {
-	return NewAVPlayerItemMetadataOutputWithIdentifiers(identifiers)
-}
+// Deprecated: use NewAVPlayerItemMetadataOutputWithIdentifiers instead.
+var NewPlayerItemMetadataOutputWithIdentifiers = NewAVPlayerItemMetadataOutputWithIdentifiers
 
 // Creates an instance of AVPlayerItemMetadataOutput.
 //
@@ -215,11 +207,11 @@ func (p AVPlayerItemMetadataOutput) SetDelegateQueue(delegate AVPlayerItemMetada
 // the delegate will be invoked as soon as possible.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemMetadataOutput/advanceIntervalForDelegateInvocation
-func (p AVPlayerItemMetadataOutput) AdvanceIntervalForDelegateInvocation() foundation.TimeInterval {
+func (p AVPlayerItemMetadataOutput) AdvanceIntervalForDelegateInvocation() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("advanceIntervalForDelegateInvocation"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (p AVPlayerItemMetadataOutput) SetAdvanceIntervalForDelegateInvocation(value foundation.TimeInterval) {
+func (p AVPlayerItemMetadataOutput) SetAdvanceIntervalForDelegateInvocation(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setAdvanceIntervalForDelegateInvocation:"), value)
 }
 

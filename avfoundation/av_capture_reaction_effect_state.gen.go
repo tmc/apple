@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -62,8 +61,6 @@ func (ac AVCaptureReactionEffectStateClass) Alloc() AVCaptureReactionEffectState
 // # Configuring the effect state
 //
 //   - [AVCaptureReactionEffectState.ReactionType]: The type of reaction.
-//   - [AVCaptureReactionEffectState.StartTime]: The presentation time of the first frame where the system renders the effect.
-//   - [AVCaptureReactionEffectState.EndTime]: The presentation time of the first frame following the end of a reaction effect.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureReactionEffectState
 type AVCaptureReactionEffectState struct {
@@ -86,8 +83,6 @@ func AVCaptureReactionEffectStateFromID(id objc.ID) AVCaptureReactionEffectState
 // # Configuring the effect state
 //
 //   - [IAVCaptureReactionEffectState.ReactionType]: The type of reaction.
-//   - [IAVCaptureReactionEffectState.StartTime]: The presentation time of the first frame where the system renders the effect.
-//   - [IAVCaptureReactionEffectState.EndTime]: The presentation time of the first frame following the end of a reaction effect.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureReactionEffectState
 type IAVCaptureReactionEffectState interface {
@@ -97,10 +92,6 @@ type IAVCaptureReactionEffectState interface {
 
 	// The type of reaction.
 	ReactionType() AVCaptureReactionType
-	// The presentation time of the first frame where the system renders the effect.
-	StartTime() coremedia.CMTime
-	// The presentation time of the first frame following the end of a reaction effect.
-	EndTime() coremedia.CMTime
 }
 
 // Init initializes the instance.
@@ -122,12 +113,8 @@ func NewAVCaptureReactionEffectState() AVCaptureReactionEffectState {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureReactionEffectState] instead.
-//
-//go:fix inline
-func NewCaptureReactionEffectState() AVCaptureReactionEffectState {
-	return NewAVCaptureReactionEffectState()
-}
+// Deprecated: use NewAVCaptureReactionEffectState instead.
+var NewCaptureReactionEffectState = NewAVCaptureReactionEffectState
 
 // The type of reaction.
 //
@@ -141,30 +128,4 @@ func NewCaptureReactionEffectState() AVCaptureReactionEffectState {
 func (c AVCaptureReactionEffectState) ReactionType() AVCaptureReactionType {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("reactionType"))
 	return AVCaptureReactionType(foundation.NSStringFromID(rv).String())
-}
-
-// The presentation time of the first frame where the system renders the
-// effect.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureReactionEffectState/startTime
-func (c AVCaptureReactionEffectState) StartTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("startTime"))
-	return coremedia.CMTime(rv)
-}
-
-// The presentation time of the first frame following the end of a reaction
-// effect.
-//
-// # Discussion
-//
-// The value is [invalid] while the effect is in progress, but changes to a
-// valid time when the reaction effect completes and the system removes it
-// from the list of [AVCaptureDevice.ReactionEffectsInProgress].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureReactionEffectState/endTime
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVCaptureReactionEffectState) EndTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("endTime"))
-	return coremedia.CMTime(rv)
 }

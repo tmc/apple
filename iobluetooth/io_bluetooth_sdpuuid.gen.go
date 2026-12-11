@@ -137,12 +137,8 @@ func NewIOBluetoothSDPUUID() IOBluetoothSDPUUID {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothSDPUUID] instead.
-//
-//go:fix inline
-func NewBluetoothSDPUUID() IOBluetoothSDPUUID {
-	return NewIOBluetoothSDPUUID()
-}
+// Deprecated: use NewIOBluetoothSDPUUID instead.
+var NewBluetoothSDPUUID = NewIOBluetoothSDPUUID
 
 // Creates a new IOBluetoothSDPUUID object with the given bytes of the given
 // length.
@@ -165,12 +161,8 @@ func NewIOBluetoothSDPUUIDUuidWithBytesLength(bytes []byte) IOBluetoothSDPUUID {
 	return IOBluetoothSDPUUIDFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPUUIDUuidWithBytesLength] instead.
-//
-//go:fix inline
-func NewBluetoothSDPUUIDUuidWithBytesLength(bytes []byte) IOBluetoothSDPUUID {
-	return NewIOBluetoothSDPUUIDUuidWithBytesLength(bytes)
-}
+// Deprecated: use NewIOBluetoothSDPUUIDUuidWithBytesLength instead.
+var NewBluetoothSDPUUIDUuidWithBytesLength = NewIOBluetoothSDPUUIDUuidWithBytesLength
 
 // Creates a new IOBluetoothSDPUUID object from the given NSData.
 //
@@ -190,12 +182,8 @@ func NewIOBluetoothSDPUUIDUuidWithData(data foundation.NSData) IOBluetoothSDPUUI
 	return IOBluetoothSDPUUIDFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPUUIDUuidWithData] instead.
-//
-//go:fix inline
-func NewBluetoothSDPUUIDUuidWithData(data foundation.NSData) IOBluetoothSDPUUID {
-	return NewIOBluetoothSDPUUIDUuidWithData(data)
-}
+// Deprecated: use NewIOBluetoothSDPUUIDUuidWithData instead.
+var NewBluetoothSDPUUIDUuidWithData = NewIOBluetoothSDPUUIDUuidWithData
 
 // Initializes a new 16-bit IOBluetoothSDPUUID with the given UUID16
 //
@@ -212,12 +200,8 @@ func NewIOBluetoothSDPUUIDWithUUID16(uuid16 BluetoothSDPUUID16) IOBluetoothSDPUU
 	return IOBluetoothSDPUUIDFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPUUIDWithUUID16] instead.
-//
-//go:fix inline
-func NewBluetoothSDPUUIDWithUUID16(uuid16 BluetoothSDPUUID16) IOBluetoothSDPUUID {
-	return NewIOBluetoothSDPUUIDWithUUID16(uuid16)
-}
+// Deprecated: use NewIOBluetoothSDPUUIDWithUUID16 instead.
+var NewBluetoothSDPUUIDWithUUID16 = NewIOBluetoothSDPUUIDWithUUID16
 
 // Creates a new 32-bit IOBluetoothSDPUUID with the given UUID32
 //
@@ -234,12 +218,8 @@ func NewIOBluetoothSDPUUIDWithUUID32(uuid32 BluetoothSDPUUID32) IOBluetoothSDPUU
 	return IOBluetoothSDPUUIDFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPUUIDWithUUID32] instead.
-//
-//go:fix inline
-func NewBluetoothSDPUUIDWithUUID32(uuid32 BluetoothSDPUUID32) IOBluetoothSDPUUID {
-	return NewIOBluetoothSDPUUIDWithUUID32(uuid32)
-}
+// Deprecated: use NewIOBluetoothSDPUUIDWithUUID32 instead.
+var NewBluetoothSDPUUIDWithUUID32 = NewIOBluetoothSDPUUIDWithUUID32
 
 // Initializes a new 16-bit IOBluetoothSDPUUID with the given UUID16
 //

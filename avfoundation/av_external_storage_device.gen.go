@@ -142,12 +142,8 @@ func NewAVExternalStorageDevice() AVExternalStorageDevice {
 	return rv
 }
 
-// Deprecated: Use [NewAVExternalStorageDevice] instead.
-//
-//go:fix inline
-func NewExternalStorageDevice() AVExternalStorageDevice {
-	return NewAVExternalStorageDevice()
-}
+// Deprecated: use NewAVExternalStorageDevice instead.
+var NewExternalStorageDevice = NewAVExternalStorageDevice
 
 // Generates an array of security scoped URLs that are compliant for digital
 // camera formats, where each element has a different path extension.
@@ -216,7 +212,8 @@ func (e AVExternalStorageDevice) NextAvailableURLsWithPathExtensionsError(extens
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVExternalStorageDevice/requestAccess(completionHandler:)
 func (_AVExternalStorageDeviceClass AVExternalStorageDeviceClass) RequestAccessWithCompletionHandler(handler BoolHandler) {
-	_block0, _ := NewBoolBlock(handler)
+	_block0, _cleanup0 := NewBoolBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_AVExternalStorageDeviceClass.class), objc.Sel("requestAccessWithCompletionHandler:"), _block0)
 }
 
@@ -252,8 +249,8 @@ func (e AVExternalStorageDevice) DisplayName() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVExternalStorageDevice/uuid
 func (e AVExternalStorageDevice) Uuid() foundation.NSUUID {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("uuid"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSUUID](e.ID, objc.Sel("uuid"))
+	return foundation.NSUUID(rv)
 }
 
 // The amount of free storage space, in bytes, that’s available on the

@@ -92,12 +92,8 @@ func NewMPSCNNNeuronGeLUNode() MPSCNNNeuronGeLUNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNNeuronGeLUNode] instead.
-//
-//go:fix inline
-func NewCNNNeuronGeLUNode() MPSCNNNeuronGeLUNode {
-	return NewMPSCNNNeuronGeLUNode()
-}
+// Deprecated: use NewMPSCNNNeuronGeLUNode instead.
+var NewCNNNeuronGeLUNode = NewMPSCNNNeuronGeLUNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGeLUNode/init(source:)
 func NewMPSCNNNeuronGeLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronGeLUNode {
@@ -106,12 +102,8 @@ func NewMPSCNNNeuronGeLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronG
 	return MPSCNNNeuronGeLUNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronGeLUNodeWithSource] instead.
-//
-//go:fix inline
-func NewCNNNeuronGeLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronGeLUNode {
-	return NewMPSCNNNeuronGeLUNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSCNNNeuronGeLUNodeWithSource instead.
+var NewCNNNeuronGeLUNodeWithSource = NewMPSCNNNeuronGeLUNodeWithSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronGeLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGeLUNode {
@@ -119,12 +111,8 @@ func NewMPSCNNNeuronGeLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, des
 	return MPSCNNNeuronGeLUNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronGeLUNodeWithSourceDescriptor] instead.
-//
-//go:fix inline
-func NewCNNNeuronGeLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGeLUNode {
-	return NewMPSCNNNeuronGeLUNodeWithSourceDescriptor(sourceNode, descriptor)
-}
+// Deprecated: use NewMPSCNNNeuronGeLUNodeWithSourceDescriptor instead.
+var NewCNNNeuronGeLUNodeWithSourceDescriptor = NewMPSCNNNeuronGeLUNodeWithSourceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGeLUNode/init(source:)
 func (c MPSCNNNeuronGeLUNode) InitWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronGeLUNode {

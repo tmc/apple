@@ -57,10 +57,6 @@ func (mc MPSImageFindKeypointsClass) Alloc() MPSImageFindKeypoints {
 //
 //   - [MPSImageFindKeypoints.InitWithDeviceInfo]
 //
-// # Instance Properties
-//
-//   - [MPSImageFindKeypoints.KeypointRangeInfo]
-//
 // # Instance Methods
 //
 //   - [MPSImageFindKeypoints.EncodeToCommandBufferSourceTextureRegionsNumberOfRegionsKeypointCountBufferKeypointCountBufferOffsetKeypointDataBufferKeypointDataBufferOffset]
@@ -90,10 +86,6 @@ func MPSImageFindKeypointsFromID(id objc.ID) MPSImageFindKeypoints {
 //
 //   - [IMPSImageFindKeypoints.InitWithDeviceInfo]
 //
-// # Instance Properties
-//
-//   - [IMPSImageFindKeypoints.KeypointRangeInfo]
-//
 // # Instance Methods
 //
 //   - [IMPSImageFindKeypoints.EncodeToCommandBufferSourceTextureRegionsNumberOfRegionsKeypointCountBufferKeypointCountBufferOffsetKeypointDataBufferKeypointDataBufferOffset]
@@ -105,10 +97,6 @@ type IMPSImageFindKeypoints interface {
 	// Topic: Initializers
 
 	InitWithDeviceInfo(device metal.MTLDevice, info *MPSImageKeypointRangeInfo) MPSImageFindKeypoints
-
-	// Topic: Instance Properties
-
-	KeypointRangeInfo() MPSImageKeypointRangeInfo
 
 	// Topic: Instance Methods
 
@@ -134,12 +122,8 @@ func NewMPSImageFindKeypoints() MPSImageFindKeypoints {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageFindKeypoints] instead.
-//
-//go:fix inline
-func NewImageFindKeypoints() MPSImageFindKeypoints {
-	return NewMPSImageFindKeypoints()
-}
+// Deprecated: use NewMPSImageFindKeypoints instead.
+var NewImageFindKeypoints = NewMPSImageFindKeypoints
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageFindKeypointsWithCoder(aDecoder foundation.INSCoder) MPSImageFindKeypoints {
@@ -148,12 +132,8 @@ func NewMPSImageFindKeypointsWithCoder(aDecoder foundation.INSCoder) MPSImageFin
 	return MPSImageFindKeypointsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageFindKeypointsWithCoder] instead.
-//
-//go:fix inline
-func NewImageFindKeypointsWithCoder(aDecoder foundation.INSCoder) MPSImageFindKeypoints {
-	return NewMPSImageFindKeypointsWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageFindKeypointsWithCoder instead.
+var NewImageFindKeypointsWithCoder = NewMPSImageFindKeypointsWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageFindKeypoints/init(coder:device:)
 func NewMPSImageFindKeypointsWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageFindKeypoints {
@@ -162,12 +142,8 @@ func NewMPSImageFindKeypointsWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSImageFindKeypointsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageFindKeypointsWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageFindKeypointsWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageFindKeypoints {
-	return NewMPSImageFindKeypointsWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageFindKeypointsWithCoderDevice instead.
+var NewImageFindKeypointsWithCoderDevice = NewMPSImageFindKeypointsWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -190,12 +166,8 @@ func NewMPSImageFindKeypointsWithDevice(device metal.MTLDevice) MPSImageFindKeyp
 	return MPSImageFindKeypointsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageFindKeypointsWithDevice] instead.
-//
-//go:fix inline
-func NewImageFindKeypointsWithDevice(device metal.MTLDevice) MPSImageFindKeypoints {
-	return NewMPSImageFindKeypointsWithDevice(device)
-}
+// Deprecated: use NewMPSImageFindKeypointsWithDevice instead.
+var NewImageFindKeypointsWithDevice = NewMPSImageFindKeypointsWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageFindKeypoints/init(device:info:)
 func NewMPSImageFindKeypointsWithDeviceInfo(device metal.MTLDevice, info *MPSImageKeypointRangeInfo) MPSImageFindKeypoints {
@@ -204,12 +176,8 @@ func NewMPSImageFindKeypointsWithDeviceInfo(device metal.MTLDevice, info *MPSIma
 	return MPSImageFindKeypointsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageFindKeypointsWithDeviceInfo] instead.
-//
-//go:fix inline
-func NewImageFindKeypointsWithDeviceInfo(device metal.MTLDevice, info *MPSImageKeypointRangeInfo) MPSImageFindKeypoints {
-	return NewMPSImageFindKeypointsWithDeviceInfo(device, info)
-}
+// Deprecated: use NewMPSImageFindKeypointsWithDeviceInfo instead.
+var NewImageFindKeypointsWithDeviceInfo = NewMPSImageFindKeypointsWithDeviceInfo
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageFindKeypoints/init(device:info:)
 func (i MPSImageFindKeypoints) InitWithDeviceInfo(device metal.MTLDevice, info *MPSImageKeypointRangeInfo) MPSImageFindKeypoints {
@@ -220,10 +188,4 @@ func (i MPSImageFindKeypoints) InitWithDeviceInfo(device metal.MTLDevice, info *
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageFindKeypoints/encode(to:sourceTexture:regions:numberOfRegions:keypointCount:keypointCountBufferOffset:keypointDataBuffer:keypointDataBufferOffset:)
 func (i MPSImageFindKeypoints) EncodeToCommandBufferSourceTextureRegionsNumberOfRegionsKeypointCountBufferKeypointCountBufferOffsetKeypointDataBufferKeypointDataBufferOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, regions *metal.MTLRegion, numberOfRegions uint, keypointCountBuffer metal.MTLBuffer, keypointCountBufferOffset uint, keypointDataBuffer metal.MTLBuffer, keypointDataBufferOffset uint) {
 	objc.Send[struct{}](i.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:regions:numberOfRegions:keypointCountBuffer:keypointCountBufferOffset:keypointDataBuffer:keypointDataBufferOffset:"), commandBuffer, source, unsafe.Pointer(regions), numberOfRegions, keypointCountBuffer, keypointCountBufferOffset, keypointDataBuffer, keypointDataBufferOffset)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageFindKeypoints/keypointRangeInfo
-func (i MPSImageFindKeypoints) KeypointRangeInfo() MPSImageKeypointRangeInfo {
-	rv := objc.Send[MPSImageKeypointRangeInfo](i.ID, objc.Sel("keypointRangeInfo"))
-	return MPSImageKeypointRangeInfo(rv)
 }

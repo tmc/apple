@@ -71,17 +71,12 @@ func (ac AVAssetTrackClass) Alloc() AVAssetTrack {
 //
 //   - [AVAssetTrack.LoadMetadataForFormatCompletionHandler]: Loads metadata items that a track contains for the specified format.
 //
-// # Loading track segments
-//
-//   - [AVAssetTrack.LoadSegmentForTrackTimeCompletionHandler]: Loads a segment with a target time range that contains, or is closest to, the specified track time.
-//
 // # Loading track associations
 //
 //   - [AVAssetTrack.LoadAssociatedTracksOfTypeCompletionHandler]: Loads associated tracks that have the specified association type.
 //
 // # Creating sample cursors
 //
-//   - [AVAssetTrack.MakeSampleCursorWithPresentationTimeStamp]: Creates a sample cursor and positions it at or near the specified presentation timestamp.
 //   - [AVAssetTrack.MakeSampleCursorAtFirstSampleInDecodeOrder]: Creates a sample cursor and positions it at the track’s first media sample in decode order.
 //   - [AVAssetTrack.MakeSampleCursorAtLastSampleInDecodeOrder]: Creates a sample cursor and positions it at the track’s last media sample in decode order.
 //
@@ -114,17 +109,12 @@ func AVAssetTrackFromID(id objc.ID) AVAssetTrack {
 //
 //   - [IAVAssetTrack.LoadMetadataForFormatCompletionHandler]: Loads metadata items that a track contains for the specified format.
 //
-// # Loading track segments
-//
-//   - [IAVAssetTrack.LoadSegmentForTrackTimeCompletionHandler]: Loads a segment with a target time range that contains, or is closest to, the specified track time.
-//
 // # Loading track associations
 //
 //   - [IAVAssetTrack.LoadAssociatedTracksOfTypeCompletionHandler]: Loads associated tracks that have the specified association type.
 //
 // # Creating sample cursors
 //
-//   - [IAVAssetTrack.MakeSampleCursorWithPresentationTimeStamp]: Creates a sample cursor and positions it at or near the specified presentation timestamp.
 //   - [IAVAssetTrack.MakeSampleCursorAtFirstSampleInDecodeOrder]: Creates a sample cursor and positions it at the track’s first media sample in decode order.
 //   - [IAVAssetTrack.MakeSampleCursorAtLastSampleInDecodeOrder]: Creates a sample cursor and positions it at the track’s last media sample in decode order.
 //
@@ -146,11 +136,6 @@ type IAVAssetTrack interface {
 	// Loads metadata items that a track contains for the specified format.
 	LoadMetadataForFormatCompletionHandler(format AVMetadataFormat, completionHandler AVMetadataItemArrayErrorHandler)
 
-	// Topic: Loading track segments
-
-	// Loads a segment with a target time range that contains, or is closest to, the specified track time.
-	LoadSegmentForTrackTimeCompletionHandler(trackTime coremedia.CMTime, completionHandler AVAssetTrackSegmentErrorHandler)
-
 	// Topic: Loading track associations
 
 	// Loads associated tracks that have the specified association type.
@@ -158,8 +143,6 @@ type IAVAssetTrack interface {
 
 	// Topic: Creating sample cursors
 
-	// Creates a sample cursor and positions it at or near the specified presentation timestamp.
-	MakeSampleCursorWithPresentationTimeStamp(presentationTimeStamp coremedia.CMTime) IAVSampleCursor
 	// Creates a sample cursor and positions it at the track’s first media sample in decode order.
 	MakeSampleCursorAtFirstSampleInDecodeOrder() IAVSampleCursor
 	// Creates a sample cursor and positions it at the track’s last media sample in decode order.
@@ -189,8 +172,6 @@ type IAVAssetTrack interface {
 	LanguageCode() string
 	// An array of metadata items for all metadata identifiers that have a value.
 	Metadata() []AVMetadataItem
-	// The minimum duration of the track’s frames.
-	MinFrameDuration() coremedia.CMTime
 	// The natural dimensions of the media data that the track references.
 	NaturalSize() corefoundation.CGSize
 	// The natural time scale of the media that a track references.
@@ -209,8 +190,6 @@ type IAVAssetTrack interface {
 	Segments() []AVAssetTrackSegment
 	// A Boolean value that indicates whether this track references sample data only within its container file.
 	IsSelfContained() bool
-	// The time range of the track within the overall timeline of the asset.
-	TimeRange() coremedia.CMTimeRange
 	// The total number of bytes of sample data the track requires.
 	TotalSampleDataLength() int64
 }
@@ -234,12 +213,8 @@ func NewAVAssetTrack() AVAssetTrack {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetTrack] instead.
-//
-//go:fix inline
-func NewAssetTrack() AVAssetTrack {
-	return NewAVAssetTrack()
-}
+// Deprecated: use NewAVAssetTrack instead.
+var NewAssetTrack = NewAVAssetTrack
 
 // Loads metadata items that a track contains for the specified format.
 //
@@ -254,30 +229,9 @@ func NewAssetTrack() AVAssetTrack {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/loadMetadata(for:completionHandler:)
 func (a AVAssetTrack) LoadMetadataForFormatCompletionHandler(format AVMetadataFormat, completionHandler AVMetadataItemArrayErrorHandler) {
-	_block1, _ := NewAVMetadataItemArrayErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVMetadataItemArrayErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("loadMetadataForFormat:completionHandler:"), format, _block1)
-}
-
-// Loads a segment with a target time range that contains, or is closest to,
-// the specified track time.
-//
-// trackTime: The track time of the segment to load.
-//
-// completionHandler: A callback that the system invokes after it finishes the loading request.
-// It passes the completion handler the following parameters:
-//
-// segment: The loaded track segment, or `nil` if an error occurs. error: An
-// error object if the request fails; otherwise, `nil`.
-//
-// # Discussion
-//
-// If the specified track time doesn’t map to a sample presentation time,
-// the system returns the segment with the closest matching time.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/loadSegment(forTrackTime:completionHandler:)
-func (a AVAssetTrack) LoadSegmentForTrackTimeCompletionHandler(trackTime coremedia.CMTime, completionHandler AVAssetTrackSegmentErrorHandler) {
-	_block1, _ := NewAVAssetTrackSegmentErrorBlock(completionHandler)
-	objc.Send[struct{}](a.ID, objc.Sel("loadSegmentForTrackTime:completionHandler:"), trackTime, _block1)
 }
 
 // Loads associated tracks that have the specified association type.
@@ -293,36 +247,9 @@ func (a AVAssetTrack) LoadSegmentForTrackTimeCompletionHandler(trackTime coremed
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/loadAssociatedTracks(ofType:completionHandler:)
 func (a AVAssetTrack) LoadAssociatedTracksOfTypeCompletionHandler(trackAssociationType AVTrackAssociationType, completionHandler AVAssetTrackArrayErrorHandler) {
-	_block1, _ := NewAVAssetTrackArrayErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVAssetTrackArrayErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("loadAssociatedTracksOfType:completionHandler:"), trackAssociationType, _block1)
-}
-
-// Creates a sample cursor and positions it at or near the specified
-// presentation timestamp.
-//
-// presentationTimeStamp: The initial presentation timestamp of the sample cursor.
-//
-// # Return Value
-//
-// An instance of [AVSampleCursor].
-//
-// # Discussion
-//
-// If the track’s [AVAssetTrack.Asset] property value for
-// [AVAsset.ProvidesPreciseDurationAndTiming] is true, the sample cursor is
-// accurately positioned at the track’slast media sample with a presentation
-// timestamp less than or equal to the desired timestamp, or, if there are no
-// such samples, the first sample in presentation order.
-//
-// If the track’s [AVAssetTrack.Asset] property value for
-// [AVAsset.ProvidesPreciseDurationAndTiming] is false, and it’s
-// prohibitively expensive to locate the precise sample at the desired
-// timestamp, the sample cursor may be approximately positioned.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/makeSampleCursor(presentationTimeStamp:)
-func (a AVAssetTrack) MakeSampleCursorWithPresentationTimeStamp(presentationTimeStamp coremedia.CMTime) IAVSampleCursor {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("makeSampleCursorWithPresentationTimeStamp:"), presentationTimeStamp)
-	return AVSampleCursorFromID(rv)
 }
 
 // Creates a sample cursor and positions it at the track’s first media
@@ -531,25 +458,6 @@ func (a AVAssetTrack) Metadata() []AVMetadataItem {
 	})
 }
 
-// The minimum duration of the track’s frames.
-//
-// # Discussion
-//
-// A track’s minimum frame duration is the reciprocal of its maximum frame
-// rate. For example, a video track with a maximum frame rate of 30 frames per
-// second has a minimum frame duration of 1/30, or 0.033 seconds.
-//
-// The value of this property is [invalid] if the track can’t calculate its
-// minimum frame duration, or if it’s unknown.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/minFrameDuration
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAssetTrack) MinFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("minFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-
 // The natural dimensions of the media data that the track references.
 //
 // # Discussion
@@ -655,23 +563,6 @@ func (a AVAssetTrack) IsSelfContained() bool {
 	return rv
 }
 
-// The time range of the track within the overall timeline of the asset.
-//
-// # Discussion
-//
-// If the start of the time range is greater than [zero], the track doesn’t
-// initially have media data to present. This condition may occur when the
-// media delays an audio track to align the start of audio with a specific
-// video frame. You can test for this as the example below shows:
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/timeRange
-//
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (a AVAssetTrack) TimeRange() coremedia.CMTimeRange {
-	rv := objc.Send[coremedia.CMTimeRange](a.ID, objc.Sel("timeRange"))
-	return coremedia.CMTimeRange(rv)
-}
-
 // The total number of bytes of sample data the track requires.
 //
 // # Discussion
@@ -701,25 +592,6 @@ func (a AVAssetTrack) LoadMetadataForFormat(ctx context.Context, format AVMetada
 			out = append(out, (*val)...)
 		}
 		done <- result{out, err}
-	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
-}
-
-// LoadSegmentForTrackTime is a synchronous wrapper around [AVAssetTrack.LoadSegmentForTrackTimeCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (a AVAssetTrack) LoadSegmentForTrackTime(ctx context.Context, trackTime coremedia.CMTime) (*AVAssetTrackSegment, error) {
-	type result struct {
-		val *AVAssetTrackSegment
-		err error
-	}
-	done := make(chan result, 1)
-	a.LoadSegmentForTrackTimeCompletionHandler(trackTime, func(val *AVAssetTrackSegment, err error) {
-		done <- result{val, err}
 	})
 	select {
 	case r := <-done:

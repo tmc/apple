@@ -6,26 +6,26 @@ import (
 	"fmt"
 )
 
-type NWBrowseResultChangeConstants uint32
+type NWBrowseResultChange uint32
 
 const (
 	// NWBrowseResultChangeIdentical: The compared services are identical.
-	NWBrowseResultChangeIdentical NWBrowseResultChangeConstants = 0x1
+	NWBrowseResultChangeIdentical NWBrowseResultChange = 0x1
 	// NWBrowseResultChangeInterfaceAdded: The service was discovered over a new interface.
-	NWBrowseResultChangeInterfaceAdded NWBrowseResultChangeConstants = 0x8
+	NWBrowseResultChangeInterfaceAdded NWBrowseResultChange = 0x8
 	// NWBrowseResultChangeInterfaceRemoved: The service was no longer discovered over a certain interface.
-	NWBrowseResultChangeInterfaceRemoved NWBrowseResultChangeConstants = 0x10
+	NWBrowseResultChangeInterfaceRemoved NWBrowseResultChange = 0x10
 	// NWBrowseResultChangeInvalid: The comparison was invallid.
-	NWBrowseResultChangeInvalid NWBrowseResultChangeConstants = 0
+	NWBrowseResultChangeInvalid NWBrowseResultChange = 0
 	// NWBrowseResultChangeResultAdded: A new service was discovered.
-	NWBrowseResultChangeResultAdded NWBrowseResultChangeConstants = 0x2
+	NWBrowseResultChangeResultAdded NWBrowseResultChange = 0x2
 	// NWBrowseResultChangeResultRemoved: A previously discovered service was removed.
-	NWBrowseResultChangeResultRemoved NWBrowseResultChangeConstants = 0x4
+	NWBrowseResultChangeResultRemoved NWBrowseResultChange = 0x4
 	// NWBrowseResultChangeTXTRecordChanged: The service’s associated TXT record changed.
-	NWBrowseResultChangeTXTRecordChanged NWBrowseResultChangeConstants = 0x20
+	NWBrowseResultChangeTXTRecordChanged NWBrowseResultChange = 0x20
 )
 
-func (e NWBrowseResultChangeConstants) String() string {
+func (e NWBrowseResultChange) String() string {
 	switch e {
 	case NWBrowseResultChangeIdentical:
 		return "NWBrowseResultChangeIdentical"
@@ -42,7 +42,7 @@ func (e NWBrowseResultChangeConstants) String() string {
 	case NWBrowseResultChangeTXTRecordChanged:
 		return "NWBrowseResultChangeTXTRecordChanged"
 	default:
-		return fmt.Sprintf("NWBrowseResultChangeConstants(%d)", e)
+		return fmt.Sprintf("NWBrowseResultChange(%d)", e)
 	}
 }
 

@@ -4,11 +4,13 @@ package avfoundation
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -101,6 +103,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the AVFoundation C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the AVFoundation C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the AVFoundation symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -144,6 +160,8 @@ func TryAVCaptionDimensionMake(value float64, units AVCaptionUnitsType) (AVCapti
 // It panics if AVCaptionDimensionMake is unavailable at run time;
 // use [TryAVCaptionDimensionMake] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionDimensionMake
 func AVCaptionDimensionMake(value float64, units AVCaptionUnitsType) AVCaptionDimension {
 	result, callErr := TryAVCaptionDimensionMake(value, units)
@@ -169,6 +187,8 @@ func TryAVCaptionPointMake(x AVCaptionDimension, y AVCaptionDimension) (AVCaptio
 //
 // It panics if AVCaptionPointMake is unavailable at run time;
 // use [TryAVCaptionPointMake] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionPointMake
 func AVCaptionPointMake(x AVCaptionDimension, y AVCaptionDimension) AVCaptionPoint {
@@ -196,6 +216,8 @@ func TryAVCaptionSizeMake(width AVCaptionDimension, height AVCaptionDimension) (
 // It panics if AVCaptionSizeMake is unavailable at run time;
 // use [TryAVCaptionSizeMake] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionSizeMake
 func AVCaptionSizeMake(width AVCaptionDimension, height AVCaptionDimension) AVCaptionSize {
 	result, callErr := TryAVCaptionSizeMake(width, height)
@@ -221,6 +243,8 @@ func TryAVCaptureReactionSystemImageNameForType(reactionType AVCaptureReactionTy
 //
 // It panics if AVCaptureReactionSystemImageNameForType is unavailable at run time;
 // use [TryAVCaptureReactionSystemImageNameForType] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureReactionType/systemImageName
 func AVCaptureReactionSystemImageNameForType(reactionType AVCaptureReactionType) *foundation.NSString {
@@ -248,6 +272,8 @@ func TryAVCaptureTimecodeAdvancedByFrames(timecode AVCaptureTimecode, framesToAd
 // It panics if AVCaptureTimecodeAdvancedByFrames is unavailable at run time;
 // use [TryAVCaptureTimecodeAdvancedByFrames] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecode/advanced(_:by:)
 func AVCaptureTimecodeAdvancedByFrames(timecode AVCaptureTimecode, framesToAdd int64) AVCaptureTimecode {
 	result, callErr := TryAVCaptureTimecodeAdvancedByFrames(timecode, framesToAdd)
@@ -273,6 +299,8 @@ func TryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTim
 //
 // It panics if AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp is unavailable at run time;
 // use [TryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecode/createMetadataSampleBuffer(from:associatedWithPresentationTimeStamp:)
 func AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp(timecode AVCaptureTimecode, presentationTimeStamp coremedia.CMTime) uintptr {
@@ -300,6 +328,8 @@ func TryAVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode AVCaptur
 // It panics if AVCaptureTimecodeCreateMetadataSampleBufferForDuration is unavailable at run time;
 // use [TryAVCaptureTimecodeCreateMetadataSampleBufferForDuration] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecode/createMetadataSampleBuffer(from:forDuration:)
 func AVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode AVCaptureTimecode, duration coremedia.CMTime) uintptr {
 	result, callErr := TryAVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode, duration)
@@ -325,6 +355,8 @@ func TryAVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, b
 //
 // It panics if AVMakeRectWithAspectRatioInsideRect is unavailable at run time;
 // use [TryAVMakeRectWithAspectRatioInsideRect] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMakeRect(aspectRatio:insideRect:)
 func AVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, boundingRect corefoundation.CGRect) corefoundation.CGRect {
@@ -352,6 +384,8 @@ func TryAVSampleBufferAttachContentKey(sbuf uintptr, contentKey AVContentKey, ou
 // It panics if AVSampleBufferAttachContentKey is unavailable at run time;
 // use [TryAVSampleBufferAttachContentKey] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // Deprecated: Deprecated since macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferAttachContentKey(_:_:_:)
@@ -363,22 +397,25 @@ func AVSampleBufferAttachContentKey(sbuf uintptr, contentKey AVContentKey, outEr
 	return result
 }
 
-var _cMTagCollectionCreateWithVideoOutputPreset func(allocator corefoundation.CFAllocatorRef, preset CMTagCollectionVideoOutputPreset, newCollectionOut *coremedia.CMTagCollectionRef) int32
+var _cMTagCollectionCreateWithVideoOutputPresetSymbol uintptr
 var _cMTagCollectionCreateWithVideoOutputPresetErr error
 
 // TryCMTagCollectionCreateWithVideoOutputPreset is like [CMTagCollectionCreateWithVideoOutputPreset] but returns an error
 // instead of panicking if CMTagCollectionCreateWithVideoOutputPreset is unavailable at run time.
 func TryCMTagCollectionCreateWithVideoOutputPreset(allocator corefoundation.CFAllocatorRef, preset CMTagCollectionVideoOutputPreset, newCollectionOut *coremedia.CMTagCollectionRef) (int32, error) {
-	if _cMTagCollectionCreateWithVideoOutputPreset == nil {
+	if _cMTagCollectionCreateWithVideoOutputPresetSymbol == 0 {
 		return 0, symbolCallError("CMTagCollectionCreateWithVideoOutputPreset", "14.2", _cMTagCollectionCreateWithVideoOutputPresetErr)
 	}
-	return _cMTagCollectionCreateWithVideoOutputPreset(allocator, preset, newCollectionOut), nil
+	_r1 := appleffi.Call3(_cMTagCollectionCreateWithVideoOutputPresetSymbol, uintptr(allocator), uintptr(preset), uintptr(unsafe.Pointer(newCollectionOut)))
+	return int32(_r1), nil
 }
 
 // CMTagCollectionCreateWithVideoOutputPreset creates a collection with the required tags to describe the specified video output requirements.
 //
 // It panics if CMTagCollectionCreateWithVideoOutputPreset is unavailable at run time;
 // use [TryCMTagCollectionCreateWithVideoOutputPreset] to get an error instead.
+//
+// Introduced in macOS 14.2.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/CMTagCollectionCreateWithVideoOutputPreset
 func CMTagCollectionCreateWithVideoOutputPreset(allocator corefoundation.CFAllocatorRef, preset CMTagCollectionVideoOutputPreset, newCollectionOut *coremedia.CMTagCollectionRef) int32 {
@@ -402,5 +439,5 @@ func init() {
 	registerFunc(&_aVCaptureTimecodeCreateMetadataSampleBufferForDuration, &_aVCaptureTimecodeCreateMetadataSampleBufferForDurationErr, frameworkHandle, "AVCaptureTimecodeCreateMetadataSampleBufferForDuration", "26.0")
 	registerFunc(&_aVMakeRectWithAspectRatioInsideRect, &_aVMakeRectWithAspectRatioInsideRectErr, frameworkHandle, "AVMakeRectWithAspectRatioInsideRect", "10.7")
 	registerFunc(&_aVSampleBufferAttachContentKey, &_aVSampleBufferAttachContentKeyErr, frameworkHandle, "AVSampleBufferAttachContentKey", "10.10")
-	registerFunc(&_cMTagCollectionCreateWithVideoOutputPreset, &_cMTagCollectionCreateWithVideoOutputPresetErr, frameworkHandle, "CMTagCollectionCreateWithVideoOutputPreset", "14.2")
+	registerSymbol(&_cMTagCollectionCreateWithVideoOutputPresetSymbol, &_cMTagCollectionCreateWithVideoOutputPresetErr, frameworkHandle, "CMTagCollectionCreateWithVideoOutputPreset", "14.2")
 }

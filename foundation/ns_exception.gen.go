@@ -158,12 +158,8 @@ func NewNSException() NSException {
 	return rv
 }
 
-// Deprecated: Use [NewNSException] instead.
-//
-//go:fix inline
-func NewException() NSException {
-	return NewNSException()
-}
+// Deprecated: use NewNSException instead.
+var NewException = NewNSException
 
 // See: https://developer.apple.com/documentation/Foundation/NSException/init(coder:)
 func NewNSExceptionWithCoder(coder INSCoder) NSException {
@@ -172,12 +168,8 @@ func NewNSExceptionWithCoder(coder INSCoder) NSException {
 	return NSExceptionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExceptionWithCoder] instead.
-//
-//go:fix inline
-func NewExceptionWithCoder(coder INSCoder) NSException {
-	return NewNSExceptionWithCoder(coder)
-}
+// Deprecated: use NewNSExceptionWithCoder instead.
+var NewExceptionWithCoder = NewNSExceptionWithCoder
 
 // Initializes and returns a newly allocated exception object.
 //
@@ -203,12 +195,8 @@ func NewNSExceptionWithNameReasonUserInfo(aName NSExceptionName, aReason string,
 	return NSExceptionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExceptionWithNameReasonUserInfo] instead.
-//
-//go:fix inline
-func NewExceptionWithNameReasonUserInfo(aName NSExceptionName, aReason string, aUserInfo INSDictionary) NSException {
-	return NewNSExceptionWithNameReasonUserInfo(aName, aReason, aUserInfo)
-}
+// Deprecated: use NewNSExceptionWithNameReasonUserInfo instead.
+var NewExceptionWithNameReasonUserInfo = NewNSExceptionWithNameReasonUserInfo
 
 // Initializes and returns a newly allocated exception object.
 //

@@ -8,10 +8,10 @@ import (
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/dispatch"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/xpc"
 )
 
 type unavailableSymbolError struct {
@@ -104,6 +104,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the vmnet C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the vmnet C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the vmnet symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -130,16 +144,17 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _vmnet_copy_shared_interface_list func() xpc.Xpc_object_t
+var _vmnet_copy_shared_interface_listSymbol uintptr
 var _vmnet_copy_shared_interface_listErr error
 
 // TryVmnet_copy_shared_interface_list is like [Vmnet_copy_shared_interface_list] but returns an error
 // instead of panicking if vmnet_copy_shared_interface_list is unavailable at run time.
-func TryVmnet_copy_shared_interface_list() (xpc.Xpc_object_t, error) {
-	if _vmnet_copy_shared_interface_list == nil {
-		return *new(xpc.Xpc_object_t), symbolCallError("vmnet_copy_shared_interface_list", "10.15", _vmnet_copy_shared_interface_listErr)
+func TryVmnet_copy_shared_interface_list() (unsafe.Pointer, error) {
+	if _vmnet_copy_shared_interface_listSymbol == 0 {
+		return nil, symbolCallError("vmnet_copy_shared_interface_list", "10.15", _vmnet_copy_shared_interface_listErr)
 	}
-	return _vmnet_copy_shared_interface_list(), nil
+	_r1 := appleffi.Call0(_vmnet_copy_shared_interface_listSymbol)
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // Vmnet_copy_shared_interface_list.
@@ -147,8 +162,10 @@ func TryVmnet_copy_shared_interface_list() (xpc.Xpc_object_t, error) {
 // It panics if vmnet_copy_shared_interface_list is unavailable at run time;
 // use [TryVmnet_copy_shared_interface_list] to get an error instead.
 //
+// Introduced in macOS 10.15.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_copy_shared_interface_list()
-func Vmnet_copy_shared_interface_list() xpc.Xpc_object_t {
+func Vmnet_copy_shared_interface_list() unsafe.Pointer {
 	result, callErr := TryVmnet_copy_shared_interface_list()
 	if callErr != nil {
 		panic(callErr)
@@ -175,6 +192,8 @@ func TryVmnet_interface_add_ip_port_forwarding_rule(interface_ Interface_ref, pr
 //
 // It panics if vmnet_interface_add_ip_port_forwarding_rule is unavailable at run time;
 // use [TryVmnet_interface_add_ip_port_forwarding_rule] to get an error instead.
+//
+// Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_interface_add_ip_port_forwarding_rule(_:_:_:_:_:_:_:)
 func Vmnet_interface_add_ip_port_forwarding_rule(interface_ Interface_ref, protocol_ uint8, external_port uint16, address_family uint8, internal_address unsafe.Pointer, internal_port uint16, handler Vmnet_interface_completion_handler_t) Vmnet_return_t {
@@ -204,6 +223,8 @@ func TryVmnet_interface_add_port_forwarding_rule(interface_ Interface_ref, proto
 //
 // It panics if vmnet_interface_add_port_forwarding_rule is unavailable at run time;
 // use [TryVmnet_interface_add_port_forwarding_rule] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // Deprecated: Deprecated since macOS 12.0.
 //
@@ -236,6 +257,8 @@ func TryVmnet_interface_get_ip_port_forwarding_rules(interface_ Interface_ref, a
 // It panics if vmnet_interface_get_ip_port_forwarding_rules is unavailable at run time;
 // use [TryVmnet_interface_get_ip_port_forwarding_rules] to get an error instead.
 //
+// Introduced in macOS 11.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_interface_get_ip_port_forwarding_rules(_:_:_:)
 func Vmnet_interface_get_ip_port_forwarding_rules(interface_ Interface_ref, address_family uint8, handler Vmnet_interface_get_ip_port_forwarding_rules_handler_t) Vmnet_return_t {
 	result, callErr := TryVmnet_interface_get_ip_port_forwarding_rules(interface_, address_family, handler)
@@ -264,6 +287,8 @@ func TryVmnet_interface_get_port_forwarding_rules(interface_ Interface_ref, hand
 //
 // It panics if vmnet_interface_get_port_forwarding_rules is unavailable at run time;
 // use [TryVmnet_interface_get_port_forwarding_rules] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // Deprecated: Deprecated since macOS 12.0.
 //
@@ -296,6 +321,8 @@ func TryVmnet_interface_remove_ip_port_forwarding_rule(interface_ Interface_ref,
 // It panics if vmnet_interface_remove_ip_port_forwarding_rule is unavailable at run time;
 // use [TryVmnet_interface_remove_ip_port_forwarding_rule] to get an error instead.
 //
+// Introduced in macOS 11.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_interface_remove_ip_port_forwarding_rule(_:_:_:_:_:)
 func Vmnet_interface_remove_ip_port_forwarding_rule(interface_ Interface_ref, protocol_ uint8, external_port uint16, address_family uint8, handler Vmnet_interface_completion_handler_t) Vmnet_return_t {
 	result, callErr := TryVmnet_interface_remove_ip_port_forwarding_rule(interface_, protocol_, external_port, address_family, handler)
@@ -324,6 +351,8 @@ func TryVmnet_interface_remove_port_forwarding_rule(interface_ Interface_ref, pr
 //
 // It panics if vmnet_interface_remove_port_forwarding_rule is unavailable at run time;
 // use [TryVmnet_interface_remove_port_forwarding_rule] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // Deprecated: Deprecated since macOS 12.0.
 //
@@ -358,6 +387,8 @@ func TryVmnet_interface_set_event_callback(interface_ Interface_ref, event_mask 
 // It panics if vmnet_interface_set_event_callback is unavailable at run time;
 // use [TryVmnet_interface_set_event_callback] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_interface_set_event_callback(_:_:_:_:)
 func Vmnet_interface_set_event_callback(interface_ Interface_ref, event_mask Interface_event_t, queue dispatch.Queue, callback Vmnet_interface_event_callback_t) Vmnet_return_t {
 	result, callErr := TryVmnet_interface_set_event_callback(interface_, event_mask, queue, callback)
@@ -367,12 +398,12 @@ func Vmnet_interface_set_event_callback(interface_ Interface_ref, event_mask Int
 	return result
 }
 
-var _vmnet_interface_start_with_network func(network Vmnet_network_ref, interface_desc xpc.Xpc_object_t, queue uintptr, start_block unsafe.Pointer) Interface_ref
+var _vmnet_interface_start_with_network func(network Vmnet_network_ref, interface_desc unsafe.Pointer, queue uintptr, start_block unsafe.Pointer) Interface_ref
 var _vmnet_interface_start_with_networkErr error
 
 // TryVmnet_interface_start_with_network is like [Vmnet_interface_start_with_network] but returns an error
 // instead of panicking if vmnet_interface_start_with_network is unavailable at run time.
-func TryVmnet_interface_start_with_network(network Vmnet_network_ref, interface_desc xpc.Xpc_object_t, queue dispatch.Queue, start_block Vmnet_start_interface_completion_handler_t) (Interface_ref, error) {
+func TryVmnet_interface_start_with_network(network Vmnet_network_ref, interface_desc unsafe.Pointer, queue dispatch.Queue, start_block Vmnet_start_interface_completion_handler_t) (Interface_ref, error) {
 	if _vmnet_interface_start_with_network == nil {
 		return *new(Interface_ref), symbolCallError("vmnet_interface_start_with_network", "26.0", _vmnet_interface_start_with_networkErr)
 	}
@@ -389,8 +420,10 @@ func TryVmnet_interface_start_with_network(network Vmnet_network_ref, interface_
 // It panics if vmnet_interface_start_with_network is unavailable at run time;
 // use [TryVmnet_interface_start_with_network] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_interface_start_with_network(_:_:_:_:)
-func Vmnet_interface_start_with_network(network Vmnet_network_ref, interface_desc xpc.Xpc_object_t, queue dispatch.Queue, start_block Vmnet_start_interface_completion_handler_t) Interface_ref {
+func Vmnet_interface_start_with_network(network Vmnet_network_ref, interface_desc unsafe.Pointer, queue dispatch.Queue, start_block Vmnet_start_interface_completion_handler_t) Interface_ref {
 	result, callErr := TryVmnet_interface_start_with_network(network, interface_desc, queue, start_block)
 	if callErr != nil {
 		panic(callErr)
@@ -398,12 +431,12 @@ func Vmnet_interface_start_with_network(network Vmnet_network_ref, interface_des
 	return result
 }
 
-var _vmnet_ip_port_forwarding_rule_get_details func(rule xpc.Xpc_object_t, protocol_ *byte, external_port *uint16, address_family uint8, internal_address unsafe.Pointer, internal_port *uint16) Vmnet_return_t
+var _vmnet_ip_port_forwarding_rule_get_details func(rule unsafe.Pointer, protocol_ *byte, external_port *uint16, address_family uint8, internal_address unsafe.Pointer, internal_port *uint16) Vmnet_return_t
 var _vmnet_ip_port_forwarding_rule_get_detailsErr error
 
 // TryVmnet_ip_port_forwarding_rule_get_details is like [Vmnet_ip_port_forwarding_rule_get_details] but returns an error
 // instead of panicking if vmnet_ip_port_forwarding_rule_get_details is unavailable at run time.
-func TryVmnet_ip_port_forwarding_rule_get_details(rule xpc.Xpc_object_t, protocol_ []byte, external_port *uint16, address_family uint8, internal_address unsafe.Pointer, internal_port *uint16) (Vmnet_return_t, error) {
+func TryVmnet_ip_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byte, external_port *uint16, address_family uint8, internal_address unsafe.Pointer, internal_port *uint16) (Vmnet_return_t, error) {
 	if _vmnet_ip_port_forwarding_rule_get_details == nil {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_ip_port_forwarding_rule_get_details", "11.0", _vmnet_ip_port_forwarding_rule_get_detailsErr)
 	}
@@ -415,8 +448,10 @@ func TryVmnet_ip_port_forwarding_rule_get_details(rule xpc.Xpc_object_t, protoco
 // It panics if vmnet_ip_port_forwarding_rule_get_details is unavailable at run time;
 // use [TryVmnet_ip_port_forwarding_rule_get_details] to get an error instead.
 //
+// Introduced in macOS 11.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_ip_port_forwarding_rule_get_details(_:_:_:_:_:_:)
-func Vmnet_ip_port_forwarding_rule_get_details(rule xpc.Xpc_object_t, protocol_ []byte, external_port *uint16, address_family uint8, internal_address unsafe.Pointer, internal_port *uint16) Vmnet_return_t {
+func Vmnet_ip_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byte, external_port *uint16, address_family uint8, internal_address unsafe.Pointer, internal_port *uint16) Vmnet_return_t {
 	result, callErr := TryVmnet_ip_port_forwarding_rule_get_details(rule, protocol_, external_port, address_family, internal_address, internal_port)
 	if callErr != nil {
 		panic(callErr)
@@ -440,6 +475,8 @@ func TryVmnet_network_configuration_add_dhcp_reservation(config Vmnet_network_co
 //
 // It panics if vmnet_network_configuration_add_dhcp_reservation is unavailable at run time;
 // use [TryVmnet_network_configuration_add_dhcp_reservation] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_add_dhcp_reservation(_:_:_:)
 func Vmnet_network_configuration_add_dhcp_reservation(config Vmnet_network_configuration_ref, client *[6]byte, reservation *kernel.InAddr) Vmnet_return_t {
@@ -467,6 +504,8 @@ func TryVmnet_network_configuration_add_port_forwarding_rule(config Vmnet_networ
 // It panics if vmnet_network_configuration_add_port_forwarding_rule is unavailable at run time;
 // use [TryVmnet_network_configuration_add_port_forwarding_rule] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_add_port_forwarding_rule(_:_:_:_:_:_:)
 func Vmnet_network_configuration_add_port_forwarding_rule(config Vmnet_network_configuration_ref, protocol_ uint8, address_family uint8, internal_port uint16, external_port uint16, internal_address unsafe.Pointer) Vmnet_return_t {
 	result, callErr := TryVmnet_network_configuration_add_port_forwarding_rule(config, protocol_, address_family, internal_port, external_port, internal_address)
@@ -492,6 +531,8 @@ func TryVmnet_network_configuration_create(mode Operating_modes_t, status *Vmnet
 //
 // It panics if vmnet_network_configuration_create is unavailable at run time;
 // use [TryVmnet_network_configuration_create] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_create(_:_:)
 func Vmnet_network_configuration_create(mode Operating_modes_t, status *Vmnet_return_t) Vmnet_network_configuration_ref {
@@ -520,6 +561,8 @@ func TryVmnet_network_configuration_disable_dhcp(config Vmnet_network_configurat
 // It panics if vmnet_network_configuration_disable_dhcp is unavailable at run time;
 // use [TryVmnet_network_configuration_disable_dhcp] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_disable_dhcp(_:)
 func Vmnet_network_configuration_disable_dhcp(config Vmnet_network_configuration_ref) {
 	if callErr := TryVmnet_network_configuration_disable_dhcp(config); callErr != nil {
@@ -544,6 +587,8 @@ func TryVmnet_network_configuration_disable_dns_proxy(config Vmnet_network_confi
 //
 // It panics if vmnet_network_configuration_disable_dns_proxy is unavailable at run time;
 // use [TryVmnet_network_configuration_disable_dns_proxy] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_disable_dns_proxy(_:)
 func Vmnet_network_configuration_disable_dns_proxy(config Vmnet_network_configuration_ref) {
@@ -570,6 +615,8 @@ func TryVmnet_network_configuration_disable_nat44(config Vmnet_network_configura
 // It panics if vmnet_network_configuration_disable_nat44 is unavailable at run time;
 // use [TryVmnet_network_configuration_disable_nat44] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_disable_nat44(_:)
 func Vmnet_network_configuration_disable_nat44(config Vmnet_network_configuration_ref) {
 	if callErr := TryVmnet_network_configuration_disable_nat44(config); callErr != nil {
@@ -594,6 +641,8 @@ func TryVmnet_network_configuration_disable_nat66(config Vmnet_network_configura
 //
 // It panics if vmnet_network_configuration_disable_nat66 is unavailable at run time;
 // use [TryVmnet_network_configuration_disable_nat66] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_disable_nat66(_:)
 func Vmnet_network_configuration_disable_nat66(config Vmnet_network_configuration_ref) {
@@ -620,6 +669,8 @@ func TryVmnet_network_configuration_disable_router_advertisement(config Vmnet_ne
 // It panics if vmnet_network_configuration_disable_router_advertisement is unavailable at run time;
 // use [TryVmnet_network_configuration_disable_router_advertisement] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_disable_router_advertisement(_:)
 func Vmnet_network_configuration_disable_router_advertisement(config Vmnet_network_configuration_ref) {
 	if callErr := TryVmnet_network_configuration_disable_router_advertisement(config); callErr != nil {
@@ -643,6 +694,8 @@ func TryVmnet_network_configuration_set_external_interface(config Vmnet_network_
 //
 // It panics if vmnet_network_configuration_set_external_interface is unavailable at run time;
 // use [TryVmnet_network_configuration_set_external_interface] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_set_external_interface(_:_:)
 func Vmnet_network_configuration_set_external_interface(config Vmnet_network_configuration_ref, interface_name string) Vmnet_return_t {
@@ -670,6 +723,8 @@ func TryVmnet_network_configuration_set_ipv4_subnet(config Vmnet_network_configu
 // It panics if vmnet_network_configuration_set_ipv4_subnet is unavailable at run time;
 // use [TryVmnet_network_configuration_set_ipv4_subnet] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_set_ipv4_subnet(_:_:_:)
 func Vmnet_network_configuration_set_ipv4_subnet(config Vmnet_network_configuration_ref, subnet_addr *kernel.InAddr, subnet_mask *kernel.InAddr) Vmnet_return_t {
 	result, callErr := TryVmnet_network_configuration_set_ipv4_subnet(config, subnet_addr, subnet_mask)
@@ -695,6 +750,8 @@ func TryVmnet_network_configuration_set_ipv6_prefix(config Vmnet_network_configu
 //
 // It panics if vmnet_network_configuration_set_ipv6_prefix is unavailable at run time;
 // use [TryVmnet_network_configuration_set_ipv6_prefix] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_set_ipv6_prefix(_:_:_:)
 func Vmnet_network_configuration_set_ipv6_prefix(config Vmnet_network_configuration_ref, prefix unsafe.Pointer, len_ uint8) Vmnet_return_t {
@@ -722,6 +779,8 @@ func TryVmnet_network_configuration_set_mtu(config Vmnet_network_configuration_r
 // It panics if vmnet_network_configuration_set_mtu is unavailable at run time;
 // use [TryVmnet_network_configuration_set_mtu] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_set_mtu(_:_:)
 func Vmnet_network_configuration_set_mtu(config Vmnet_network_configuration_ref, mtu uint32) Vmnet_return_t {
 	result, callErr := TryVmnet_network_configuration_set_mtu(config, mtu)
@@ -731,14 +790,14 @@ func Vmnet_network_configuration_set_mtu(config Vmnet_network_configuration_ref,
 	return result
 }
 
-var _vmnet_network_copy_serialization func(network Vmnet_network_ref, status *Vmnet_return_t) xpc.Xpc_object_t
+var _vmnet_network_copy_serialization func(network Vmnet_network_ref, status *Vmnet_return_t) unsafe.Pointer
 var _vmnet_network_copy_serializationErr error
 
 // TryVmnet_network_copy_serialization is like [Vmnet_network_copy_serialization] but returns an error
 // instead of panicking if vmnet_network_copy_serialization is unavailable at run time.
-func TryVmnet_network_copy_serialization(network Vmnet_network_ref, status *Vmnet_return_t) (xpc.Xpc_object_t, error) {
+func TryVmnet_network_copy_serialization(network Vmnet_network_ref, status *Vmnet_return_t) (unsafe.Pointer, error) {
 	if _vmnet_network_copy_serialization == nil {
-		return *new(xpc.Xpc_object_t), symbolCallError("vmnet_network_copy_serialization", "26.0", _vmnet_network_copy_serializationErr)
+		return nil, symbolCallError("vmnet_network_copy_serialization", "26.0", _vmnet_network_copy_serializationErr)
 	}
 	return _vmnet_network_copy_serialization(network, status), nil
 }
@@ -748,8 +807,10 @@ func TryVmnet_network_copy_serialization(network Vmnet_network_ref, status *Vmne
 // It panics if vmnet_network_copy_serialization is unavailable at run time;
 // use [TryVmnet_network_copy_serialization] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_copy_serialization(_:_:)
-func Vmnet_network_copy_serialization(network Vmnet_network_ref, status *Vmnet_return_t) xpc.Xpc_object_t {
+func Vmnet_network_copy_serialization(network Vmnet_network_ref, status *Vmnet_return_t) unsafe.Pointer {
 	result, callErr := TryVmnet_network_copy_serialization(network, status)
 	if callErr != nil {
 		panic(callErr)
@@ -774,6 +835,8 @@ func TryVmnet_network_create(configuration Vmnet_network_configuration_ref, stat
 // It panics if vmnet_network_create is unavailable at run time;
 // use [TryVmnet_network_create] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_create(_:_:)
 func Vmnet_network_create(configuration Vmnet_network_configuration_ref, status *Vmnet_return_t) Vmnet_network_ref {
 	result, callErr := TryVmnet_network_create(configuration, status)
@@ -783,12 +846,12 @@ func Vmnet_network_create(configuration Vmnet_network_configuration_ref, status 
 	return result
 }
 
-var _vmnet_network_create_with_serialization func(network xpc.Xpc_object_t, status *Vmnet_return_t) Vmnet_network_ref
+var _vmnet_network_create_with_serialization func(network unsafe.Pointer, status *Vmnet_return_t) Vmnet_network_ref
 var _vmnet_network_create_with_serializationErr error
 
 // TryVmnet_network_create_with_serialization is like [Vmnet_network_create_with_serialization] but returns an error
 // instead of panicking if vmnet_network_create_with_serialization is unavailable at run time.
-func TryVmnet_network_create_with_serialization(network xpc.Xpc_object_t, status *Vmnet_return_t) (Vmnet_network_ref, error) {
+func TryVmnet_network_create_with_serialization(network unsafe.Pointer, status *Vmnet_return_t) (Vmnet_network_ref, error) {
 	if _vmnet_network_create_with_serialization == nil {
 		return *new(Vmnet_network_ref), symbolCallError("vmnet_network_create_with_serialization", "26.0", _vmnet_network_create_with_serializationErr)
 	}
@@ -800,8 +863,10 @@ func TryVmnet_network_create_with_serialization(network xpc.Xpc_object_t, status
 // It panics if vmnet_network_create_with_serialization is unavailable at run time;
 // use [TryVmnet_network_create_with_serialization] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_create_with_serialization(_:_:)
-func Vmnet_network_create_with_serialization(network xpc.Xpc_object_t, status *Vmnet_return_t) Vmnet_network_ref {
+func Vmnet_network_create_with_serialization(network unsafe.Pointer, status *Vmnet_return_t) Vmnet_network_ref {
 	result, callErr := TryVmnet_network_create_with_serialization(network, status)
 	if callErr != nil {
 		panic(callErr)
@@ -826,6 +891,8 @@ func TryVmnet_network_get_ipv4_subnet(network Vmnet_network_ref, subnet *kernel.
 //
 // It panics if vmnet_network_get_ipv4_subnet is unavailable at run time;
 // use [TryVmnet_network_get_ipv4_subnet] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_get_ipv4_subnet(_:_:_:)
 func Vmnet_network_get_ipv4_subnet(network Vmnet_network_ref, subnet *kernel.InAddr, mask *kernel.InAddr) {
@@ -852,6 +919,8 @@ func TryVmnet_network_get_ipv6_prefix(network Vmnet_network_ref, prefix unsafe.P
 // It panics if vmnet_network_get_ipv6_prefix is unavailable at run time;
 // use [TryVmnet_network_get_ipv6_prefix] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_get_ipv6_prefix(_:_:_:)
 func Vmnet_network_get_ipv6_prefix(network Vmnet_network_ref, prefix unsafe.Pointer, prefix_len []byte) {
 	if callErr := TryVmnet_network_get_ipv6_prefix(network, prefix, prefix_len); callErr != nil {
@@ -859,12 +928,12 @@ func Vmnet_network_get_ipv6_prefix(network Vmnet_network_ref, prefix unsafe.Poin
 	}
 }
 
-var _vmnet_port_forwarding_rule_get_details func(rule xpc.Xpc_object_t, protocol_ *byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) Vmnet_return_t
+var _vmnet_port_forwarding_rule_get_details func(rule unsafe.Pointer, protocol_ *byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) Vmnet_return_t
 var _vmnet_port_forwarding_rule_get_detailsErr error
 
 // TryVmnet_port_forwarding_rule_get_details is like [Vmnet_port_forwarding_rule_get_details] but returns an error
 // instead of panicking if vmnet_port_forwarding_rule_get_details is unavailable at run time.
-func TryVmnet_port_forwarding_rule_get_details(rule xpc.Xpc_object_t, protocol_ []byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) (Vmnet_return_t, error) {
+func TryVmnet_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) (Vmnet_return_t, error) {
 	if _vmnet_port_forwarding_rule_get_details == nil {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_port_forwarding_rule_get_details", "10.15", _vmnet_port_forwarding_rule_get_detailsErr)
 	}
@@ -876,10 +945,12 @@ func TryVmnet_port_forwarding_rule_get_details(rule xpc.Xpc_object_t, protocol_ 
 // It panics if vmnet_port_forwarding_rule_get_details is unavailable at run time;
 // use [TryVmnet_port_forwarding_rule_get_details] to get an error instead.
 //
+// Introduced in macOS 10.15.
+//
 // Deprecated: Deprecated since macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_port_forwarding_rule_get_details(_:_:_:_:_:)
-func Vmnet_port_forwarding_rule_get_details(rule xpc.Xpc_object_t, protocol_ []byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) Vmnet_return_t {
+func Vmnet_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) Vmnet_return_t {
 	result, callErr := TryVmnet_port_forwarding_rule_get_details(rule, protocol_, external_port, internal_address, internal_port)
 	if callErr != nil {
 		panic(callErr)
@@ -904,6 +975,8 @@ func TryVmnet_read(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) 
 // It panics if vmnet_read is unavailable at run time;
 // use [TryVmnet_read] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_read(_:_:_:)
 func Vmnet_read(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) Vmnet_return_t {
 	result, callErr := TryVmnet_read(interface_, packets, pktcnt)
@@ -913,12 +986,12 @@ func Vmnet_read(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) Vmn
 	return result
 }
 
-var _vmnet_start_interface func(interface_desc xpc.Xpc_object_t, queue uintptr, handler unsafe.Pointer) Interface_ref
+var _vmnet_start_interface func(interface_desc unsafe.Pointer, queue uintptr, handler unsafe.Pointer) Interface_ref
 var _vmnet_start_interfaceErr error
 
 // TryVmnet_start_interface is like [Vmnet_start_interface] but returns an error
 // instead of panicking if vmnet_start_interface is unavailable at run time.
-func TryVmnet_start_interface(interface_desc xpc.Xpc_object_t, queue dispatch.Queue, handler Vmnet_start_interface_completion_handler_t) (Interface_ref, error) {
+func TryVmnet_start_interface(interface_desc unsafe.Pointer, queue dispatch.Queue, handler Vmnet_start_interface_completion_handler_t) (Interface_ref, error) {
 	if _vmnet_start_interface == nil {
 		return *new(Interface_ref), symbolCallError("vmnet_start_interface", "10.10", _vmnet_start_interfaceErr)
 	}
@@ -935,8 +1008,10 @@ func TryVmnet_start_interface(interface_desc xpc.Xpc_object_t, queue dispatch.Qu
 // It panics if vmnet_start_interface is unavailable at run time;
 // use [TryVmnet_start_interface] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_start_interface(_:_:_:)
-func Vmnet_start_interface(interface_desc xpc.Xpc_object_t, queue dispatch.Queue, handler Vmnet_start_interface_completion_handler_t) Interface_ref {
+func Vmnet_start_interface(interface_desc unsafe.Pointer, queue dispatch.Queue, handler Vmnet_start_interface_completion_handler_t) Interface_ref {
 	result, callErr := TryVmnet_start_interface(interface_desc, queue, handler)
 	if callErr != nil {
 		panic(callErr)
@@ -964,6 +1039,8 @@ func TryVmnet_stop_interface(interface_ Interface_ref, queue dispatch.Queue, han
 // It panics if vmnet_stop_interface is unavailable at run time;
 // use [TryVmnet_stop_interface] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_stop_interface(_:_:_:)
 func Vmnet_stop_interface(interface_ Interface_ref, queue dispatch.Queue, handler Vmnet_interface_completion_handler_t) Vmnet_return_t {
 	result, callErr := TryVmnet_stop_interface(interface_, queue, handler)
@@ -990,6 +1067,8 @@ func TryVmnet_write(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32)
 // It panics if vmnet_write is unavailable at run time;
 // use [TryVmnet_write] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/vmnet/vmnet_write(_:_:_:)
 func Vmnet_write(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) Vmnet_return_t {
 	result, callErr := TryVmnet_write(interface_, packets, pktcnt)
@@ -1003,7 +1082,7 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_vmnet_copy_shared_interface_list, &_vmnet_copy_shared_interface_listErr, frameworkHandle, "vmnet_copy_shared_interface_list", "10.15")
+	registerSymbol(&_vmnet_copy_shared_interface_listSymbol, &_vmnet_copy_shared_interface_listErr, frameworkHandle, "vmnet_copy_shared_interface_list", "10.15")
 	registerFunc(&_vmnet_interface_add_ip_port_forwarding_rule, &_vmnet_interface_add_ip_port_forwarding_ruleErr, frameworkHandle, "vmnet_interface_add_ip_port_forwarding_rule", "11.0")
 	registerFunc(&_vmnet_interface_add_port_forwarding_rule, &_vmnet_interface_add_port_forwarding_ruleErr, frameworkHandle, "vmnet_interface_add_port_forwarding_rule", "10.15")
 	registerFunc(&_vmnet_interface_get_ip_port_forwarding_rules, &_vmnet_interface_get_ip_port_forwarding_rulesErr, frameworkHandle, "vmnet_interface_get_ip_port_forwarding_rules", "11.0")

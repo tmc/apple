@@ -109,12 +109,8 @@ func NewMTLAccelerationStructureDescriptor() MTLAccelerationStructureDescriptor 
 	return rv
 }
 
-// Deprecated: Use [NewMTLAccelerationStructureDescriptor] instead.
-//
-//go:fix inline
-func NewAccelerationStructureDescriptor() MTLAccelerationStructureDescriptor {
-	return NewMTLAccelerationStructureDescriptor()
-}
+// Deprecated: use NewMTLAccelerationStructureDescriptor instead.
+var NewAccelerationStructureDescriptor = NewMTLAccelerationStructureDescriptor
 
 // The options that describe how you intend to use the acceleration structure.
 //

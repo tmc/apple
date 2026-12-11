@@ -166,12 +166,8 @@ func NewNSUnitConverterLinearWithCoder(coder INSCoder) UnitConverterLinear {
 	return UnitConverterLinearFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitConverterLinearWithCoder] instead.
-//
-//go:fix inline
-func NewUnitConverterLinearWithCoder(coder INSCoder) UnitConverterLinear {
-	return NewNSUnitConverterLinearWithCoder(coder)
-}
+// Deprecated: use NewNSUnitConverterLinearWithCoder instead.
+var NewUnitConverterLinearWithCoder = NewNSUnitConverterLinearWithCoder
 
 // Initializes the unit converter with the coefficient you specify.
 //
@@ -194,12 +190,8 @@ func NewNSUnitConverterLinearWithCoefficient(coefficient float64) UnitConverterL
 	return UnitConverterLinearFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitConverterLinearWithCoefficient] instead.
-//
-//go:fix inline
-func NewUnitConverterLinearWithCoefficient(coefficient float64) UnitConverterLinear {
-	return NewNSUnitConverterLinearWithCoefficient(coefficient)
-}
+// Deprecated: use NewNSUnitConverterLinearWithCoefficient instead.
+var NewUnitConverterLinearWithCoefficient = NewNSUnitConverterLinearWithCoefficient
 
 // Creates a unit converter with the coefficient and constant you specify.
 //
@@ -214,12 +206,8 @@ func NewNSUnitConverterLinearWithCoefficientConstant(coefficient float64, consta
 	return UnitConverterLinearFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitConverterLinearWithCoefficientConstant] instead.
-//
-//go:fix inline
-func NewUnitConverterLinearWithCoefficientConstant(coefficient float64, constant float64) UnitConverterLinear {
-	return NewNSUnitConverterLinearWithCoefficientConstant(coefficient, constant)
-}
+// Deprecated: use NewNSUnitConverterLinearWithCoefficientConstant instead.
+var NewUnitConverterLinearWithCoefficientConstant = NewNSUnitConverterLinearWithCoefficientConstant
 
 // Initializes the unit converter with the coefficient you specify.
 //

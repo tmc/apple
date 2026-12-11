@@ -124,12 +124,8 @@ func NewMPSImageAreaMax() MPSImageAreaMax {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageAreaMax] instead.
-//
-//go:fix inline
-func NewImageAreaMax() MPSImageAreaMax {
-	return NewMPSImageAreaMax()
-}
+// Deprecated: use NewMPSImageAreaMax instead.
+var NewImageAreaMax = NewMPSImageAreaMax
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageAreaMaxWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMax {
@@ -138,12 +134,8 @@ func NewMPSImageAreaMaxWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMax {
 	return MPSImageAreaMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAreaMaxWithCoder] instead.
-//
-//go:fix inline
-func NewImageAreaMaxWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMax {
-	return NewMPSImageAreaMaxWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageAreaMaxWithCoder instead.
+var NewImageAreaMaxWithCoder = NewMPSImageAreaMaxWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageAreaMax/init(coder:device:)
 func NewMPSImageAreaMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAreaMax {
@@ -152,12 +144,8 @@ func NewMPSImageAreaMaxWithCoderDevice(aDecoder foundation.INSCoder, device meta
 	return MPSImageAreaMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAreaMaxWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageAreaMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAreaMax {
-	return NewMPSImageAreaMaxWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageAreaMaxWithCoderDevice instead.
+var NewImageAreaMaxWithCoderDevice = NewMPSImageAreaMaxWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageAreaMaxWithDevice(device metal.MTLDevice) MPSImageAreaMax {
@@ -166,12 +154,8 @@ func NewMPSImageAreaMaxWithDevice(device metal.MTLDevice) MPSImageAreaMax {
 	return MPSImageAreaMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAreaMaxWithDevice] instead.
-//
-//go:fix inline
-func NewImageAreaMaxWithDevice(device metal.MTLDevice) MPSImageAreaMax {
-	return NewMPSImageAreaMaxWithDevice(device)
-}
+// Deprecated: use NewMPSImageAreaMaxWithDevice instead.
+var NewImageAreaMaxWithDevice = NewMPSImageAreaMaxWithDevice
 
 // Initializes the kernel with a specified width and height.
 //
@@ -192,12 +176,8 @@ func NewMPSImageAreaMaxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice,
 	return MPSImageAreaMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAreaMaxWithDeviceKernelWidthKernelHeight] instead.
-//
-//go:fix inline
-func NewImageAreaMaxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageAreaMax {
-	return NewMPSImageAreaMaxWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
-}
+// Deprecated: use NewMPSImageAreaMaxWithDeviceKernelWidthKernelHeight instead.
+var NewImageAreaMaxWithDeviceKernelWidthKernelHeight = NewMPSImageAreaMaxWithDeviceKernelWidthKernelHeight
 
 // Initializes the kernel with a specified width and height.
 //

@@ -300,12 +300,8 @@ func NewNSMutableArray() NSMutableArray {
 	return rv
 }
 
-// Deprecated: Use [NewNSMutableArray] instead.
-//
-//go:fix inline
-func NewMutableArray() NSMutableArray {
-	return NewNSMutableArray()
-}
+// Deprecated: use NewNSMutableArray instead.
+var NewMutableArray = NewNSMutableArray
 
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
@@ -329,12 +325,8 @@ func NewNSMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
 	return NSMutableArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableArrayWithArray] instead.
-//
-//go:fix inline
-func NewMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
-	return NewNSMutableArrayWithArray(array)
-}
+// Deprecated: use NewNSMutableArrayWithArray instead.
+var NewMutableArrayWithArray = NewNSMutableArrayWithArray
 
 // Initializes a newly allocated array using `anArray` as the source of data
 // objects for the array.
@@ -376,12 +368,8 @@ func NewNSMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) 
 	return NSMutableArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableArrayWithArrayCopyItems] instead.
-//
-//go:fix inline
-func NewMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSMutableArray {
-	return NewNSMutableArrayWithArrayCopyItems(array, flag)
-}
+// Deprecated: use NewNSMutableArrayWithArrayCopyItems instead.
+var NewMutableArrayWithArrayCopyItems = NewNSMutableArrayWithArrayCopyItems
 
 // Returns an array, initialized with enough memory to initially hold a given
 // number of objects.
@@ -407,12 +395,8 @@ func NewNSMutableArrayWithCapacity(numItems uint) NSMutableArray {
 	return NSMutableArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableArrayWithCapacity] instead.
-//
-//go:fix inline
-func NewMutableArrayWithCapacity(numItems uint) NSMutableArray {
-	return NewNSMutableArrayWithCapacity(numItems)
-}
+// Deprecated: use NewNSMutableArrayWithCapacity instead.
+var NewMutableArrayWithCapacity = NewNSMutableArrayWithCapacity
 
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/init(coder:)
 func NewNSMutableArrayWithCoder(coder INSCoder) NSMutableArray {
@@ -421,18 +405,14 @@ func NewNSMutableArrayWithCoder(coder INSCoder) NSMutableArray {
 	return NSMutableArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableArrayWithCoder] instead.
-//
-//go:fix inline
-func NewMutableArrayWithCoder(coder INSCoder) NSMutableArray {
-	return NewNSMutableArrayWithCoder(coder)
-}
+// Deprecated: use NewNSMutableArrayWithCoder instead.
+var NewMutableArrayWithCoder = NewNSMutableArrayWithCoder
 
 // Creates and returns a mutable array containing the contents specified by a
 // given URL.
 //
 // url: The location of the file containing a string representation of a mutable
-// array produced by the [write(to:atomically:)] method.
+// array produced by the [NSArray.WriteToURLAtomically] method.
 //
 // # Return Value
 //
@@ -448,19 +428,13 @@ func NewMutableArrayWithCoder(coder INSCoder) NSMutableArray {
 // are immutable even if the array is mutable.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/init(contentsOfURL:)
-//
-// [write(to:atomically:)]: https://developer.apple.com/documentation/Foundation/NSArray/write(to:atomically:)
 func NewNSMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableArrayClass().class), objc.Sel("arrayWithContentsOfURL:"), url)
 	return NSMutableArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableArrayWithContentsOfURL] instead.
-//
-//go:fix inline
-func NewMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
-	return NewNSMutableArrayWithContentsOfURL(url)
-}
+// Deprecated: use NewNSMutableArrayWithContentsOfURL instead.
+var NewMutableArrayWithContentsOfURL = NewNSMutableArrayWithContentsOfURL
 
 // Creates and returns an array containing a given object.
 //
@@ -481,12 +455,8 @@ func NewNSMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
 	return NSMutableArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableArrayWithObject] instead.
-//
-//go:fix inline
-func NewMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
-	return NewNSMutableArrayWithObject(anObject)
-}
+// Deprecated: use NewNSMutableArrayWithObject instead.
+var NewMutableArrayWithObject = NewNSMutableArrayWithObject
 
 // Initializes a newly allocated array by placing in it the objects in the
 // argument list.
@@ -515,12 +485,8 @@ func NewNSMutableArrayWithObjects(firstObj objectivec.IObject) NSMutableArray {
 	return NSMutableArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableArrayWithObjects] instead.
-//
-//go:fix inline
-func NewMutableArrayWithObjects(firstObj objectivec.IObject) NSMutableArray {
-	return NewNSMutableArrayWithObjects(firstObj)
-}
+// Deprecated: use NewNSMutableArrayWithObjects instead.
+var NewMutableArrayWithObjects = NewNSMutableArrayWithObjects
 
 // Returns an array, initialized with enough memory to initially hold a given
 // number of objects.
@@ -1026,33 +992,4 @@ func (m NSMutableArray) SetObjectAtIndexedSubscript(obj objectivec.IObject, idx 
 func (_NSMutableArrayClass NSMutableArrayClass) ArrayWithCapacity(numItems uint) NSMutableArray {
 	rv := objc.Send[objc.ID](objc.ID(_NSMutableArrayClass.class), objc.Sel("arrayWithCapacity:"), numItems)
 	return NSMutableArrayFromID(rv)
-}
-
-// Creates and returns a mutable array containing the contents of the file
-// specified by the given path.
-//
-// path: The path to a file containing a string representation of a mutable array
-// produced by the [write(toFile:atomically:)] method.
-//
-// # Return Value
-//
-// A mutable array containing the contents of the file specified `aPath`.
-// Returns `nil` if the file can’t be opened or if the contents of the file
-// can’t be parsed into a mutable array.
-//
-// # Discussion
-//
-// The mutable array representation in the file identified by `aPath` must
-// contain only property list objects ([NSString], [NSData], [NSDate],
-// [NSNumber], [NSArray], or [NSDictionary] objects). For more details, see
-// [Property List Programming Guide]. The objects contained by this array are
-// immutable even if the array is mutable.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSMutableArray/arrayWithContentsOfFile:
-//
-// [write(toFile:atomically:)]: https://developer.apple.com/documentation/Foundation/NSArray/write(toFile:atomically:)
-// [Property List Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/PropertyLists/Introduction/Introduction.html#//apple_ref/doc/uid/10000048i
-func (_NSMutableArrayClass NSMutableArrayClass) ArrayWithContentsOfFile(path string) INSArray {
-	rv := objc.Send[objc.ID](objc.ID(_NSMutableArrayClass.class), objc.Sel("arrayWithContentsOfFile:"), objc.String(path))
-	return NSArrayFromID(rv)
 }

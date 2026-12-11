@@ -147,12 +147,8 @@ func NewMPSImageConvolution() MPSImageConvolution {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageConvolution] instead.
-//
-//go:fix inline
-func NewImageConvolution() MPSImageConvolution {
-	return NewMPSImageConvolution()
-}
+// Deprecated: use NewMPSImageConvolution instead.
+var NewImageConvolution = NewMPSImageConvolution
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageConvolutionWithCoder(aDecoder foundation.INSCoder) MPSImageConvolution {
@@ -161,12 +157,8 @@ func NewMPSImageConvolutionWithCoder(aDecoder foundation.INSCoder) MPSImageConvo
 	return MPSImageConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageConvolutionWithCoder] instead.
-//
-//go:fix inline
-func NewImageConvolutionWithCoder(aDecoder foundation.INSCoder) MPSImageConvolution {
-	return NewMPSImageConvolutionWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageConvolutionWithCoder instead.
+var NewImageConvolutionWithCoder = NewMPSImageConvolutionWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageConvolution/init(coder:device:)
 func NewMPSImageConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConvolution {
@@ -175,12 +167,8 @@ func NewMPSImageConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device 
 	return MPSImageConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageConvolutionWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConvolution {
-	return NewMPSImageConvolutionWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageConvolutionWithCoderDevice instead.
+var NewImageConvolutionWithCoderDevice = NewMPSImageConvolutionWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageConvolutionWithDevice(device metal.MTLDevice) MPSImageConvolution {
@@ -189,12 +177,8 @@ func NewMPSImageConvolutionWithDevice(device metal.MTLDevice) MPSImageConvolutio
 	return MPSImageConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageConvolutionWithDevice] instead.
-//
-//go:fix inline
-func NewImageConvolutionWithDevice(device metal.MTLDevice) MPSImageConvolution {
-	return NewMPSImageConvolutionWithDevice(device)
-}
+// Deprecated: use NewMPSImageConvolutionWithDevice instead.
+var NewImageConvolutionWithDevice = NewMPSImageConvolutionWithDevice
 
 // Initializes a convolution filter.
 //
@@ -218,12 +202,8 @@ func NewMPSImageConvolutionWithDeviceKernelWidthKernelHeightWeights(device metal
 	return MPSImageConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageConvolutionWithDeviceKernelWidthKernelHeightWeights] instead.
-//
-//go:fix inline
-func NewImageConvolutionWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageConvolution {
-	return NewMPSImageConvolutionWithDeviceKernelWidthKernelHeightWeights(device, kernelWidth, kernelHeight, kernelWeights)
-}
+// Deprecated: use NewMPSImageConvolutionWithDeviceKernelWidthKernelHeightWeights instead.
+var NewImageConvolutionWithDeviceKernelWidthKernelHeightWeights = NewMPSImageConvolutionWithDeviceKernelWidthKernelHeightWeights
 
 // Initializes a convolution filter.
 //

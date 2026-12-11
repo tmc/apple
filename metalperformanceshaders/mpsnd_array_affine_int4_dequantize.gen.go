@@ -94,12 +94,8 @@ func NewMPSNDArrayAffineInt4Dequantize() MPSNDArrayAffineInt4Dequantize {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNDArrayAffineInt4Dequantize] instead.
-//
-//go:fix inline
-func NewNDArrayAffineInt4Dequantize() MPSNDArrayAffineInt4Dequantize {
-	return NewMPSNDArrayAffineInt4Dequantize()
-}
+// Deprecated: use NewMPSNDArrayAffineInt4Dequantize instead.
+var NewNDArrayAffineInt4Dequantize = NewMPSNDArrayAffineInt4Dequantize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayAffineInt4DequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayAffineInt4Dequantize {
@@ -108,12 +104,8 @@ func NewMPSNDArrayAffineInt4DequantizeWithCoder(aDecoder foundation.INSCoder) MP
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithCoder] instead.
-//
-//go:fix inline
-func NewNDArrayAffineInt4DequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayAffineInt4Dequantize {
-	return NewMPSNDArrayAffineInt4DequantizeWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNDArrayAffineInt4DequantizeWithCoder instead.
+var NewNDArrayAffineInt4DequantizeWithCoder = NewMPSNDArrayAffineInt4DequantizeWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
 func NewMPSNDArrayAffineInt4DequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
@@ -122,12 +114,8 @@ func NewMPSNDArrayAffineInt4DequantizeWithCoderDevice(coder foundation.INSCoder,
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithCoderDevice] instead.
-//
-//go:fix inline
-func NewNDArrayAffineInt4DequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
-	return NewMPSNDArrayAffineInt4DequantizeWithCoderDevice(coder, device)
-}
+// Deprecated: use NewMPSNDArrayAffineInt4DequantizeWithCoderDevice instead.
+var NewNDArrayAffineInt4DequantizeWithCoderDevice = NewMPSNDArrayAffineInt4DequantizeWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -150,12 +138,8 @@ func NewMPSNDArrayAffineInt4DequantizeWithDevice(device metal.MTLDevice) MPSNDAr
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithDevice] instead.
-//
-//go:fix inline
-func NewNDArrayAffineInt4DequantizeWithDevice(device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
-	return NewMPSNDArrayAffineInt4DequantizeWithDevice(device)
-}
+// Deprecated: use NewMPSNDArrayAffineInt4DequantizeWithDevice instead.
+var NewNDArrayAffineInt4DequantizeWithDevice = NewMPSNDArrayAffineInt4DequantizeWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayAffineInt4Dequantize/init(device:quantizationDescriptor:)
 func NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor(device metal.MTLDevice, quantizationDescriptor IMPSNDArrayAffineQuantizationDescriptor) MPSNDArrayAffineInt4Dequantize {
@@ -164,12 +148,8 @@ func NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor(device me
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor] instead.
-//
-//go:fix inline
-func NewNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor(device metal.MTLDevice, quantizationDescriptor IMPSNDArrayAffineQuantizationDescriptor) MPSNDArrayAffineInt4Dequantize {
-	return NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor(device, quantizationDescriptor)
-}
+// Deprecated: use NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor instead.
+var NewNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor = NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayAffineInt4Dequantize {
@@ -178,12 +158,8 @@ func NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount(device metal.MTLDevi
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount] instead.
-//
-//go:fix inline
-func NewNDArrayAffineInt4DequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayAffineInt4Dequantize {
-	return NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount(device, count)
-}
+// Deprecated: use NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount instead.
+var NewNDArrayAffineInt4DequantizeWithDeviceSourceCount = NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayAffineInt4Dequantize/init(device:quantizationDescriptor:)
 func (n MPSNDArrayAffineInt4Dequantize) InitWithDeviceQuantizationDescriptor(device metal.MTLDevice, quantizationDescriptor IMPSNDArrayAffineQuantizationDescriptor) MPSNDArrayAffineInt4Dequantize {

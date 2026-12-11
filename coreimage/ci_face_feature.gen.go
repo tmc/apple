@@ -178,12 +178,8 @@ func NewCIFaceFeature() CIFaceFeature {
 	return rv
 }
 
-// Deprecated: Use [NewCIFaceFeature] instead.
-//
-//go:fix inline
-func NewFaceFeature() CIFaceFeature {
-	return NewCIFaceFeature()
-}
+// Deprecated: use NewCIFaceFeature instead.
+var NewFaceFeature = NewCIFaceFeature
 
 // A Boolean value that indicates whether information about face rotation is
 // available.

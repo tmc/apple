@@ -159,12 +159,8 @@ func NewSKTileSet() SKTileSet {
 	return rv
 }
 
-// Deprecated: Use [NewSKTileSet] instead.
-//
-//go:fix inline
-func NewTileSet() SKTileSet {
-	return NewSKTileSet()
-}
+// Deprecated: use NewSKTileSet instead.
+var NewTileSet = NewSKTileSet
 
 // Initializes a tile set from a URL to an archived .sks file.
 //
@@ -181,12 +177,8 @@ func NewSKTileSetFromURL(url foundation.NSURL) SKTileSet {
 	return SKTileSetFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileSetFromURL] instead.
-//
-//go:fix inline
-func NewTileSetFromURL(url foundation.NSURL) SKTileSet {
-	return NewSKTileSetFromURL(url)
-}
+// Deprecated: use NewSKTileSetFromURL instead.
+var NewTileSetFromURL = NewSKTileSetFromURL
 
 // Initializes a tile set by searching the app bundle for an archived
 // `XCUIElementTypeSks` file by name.
@@ -203,12 +195,8 @@ func NewSKTileSetNamed(name string) SKTileSet {
 	return SKTileSetFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileSetNamed] instead.
-//
-//go:fix inline
-func NewTileSetNamed(name string) SKTileSet {
-	return NewSKTileSetNamed(name)
-}
+// Deprecated: use NewSKTileSetNamed instead.
+var NewTileSetNamed = NewSKTileSetNamed
 
 // Initializes a new tile set with an array of tile groups and rectangular
 // grid layout.
@@ -226,12 +214,8 @@ func NewSKTileSetWithTileGroups(tileGroups []SKTileGroup) SKTileSet {
 	return SKTileSetFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileSetWithTileGroups] instead.
-//
-//go:fix inline
-func NewTileSetWithTileGroups(tileGroups []SKTileGroup) SKTileSet {
-	return NewSKTileSetWithTileGroups(tileGroups)
-}
+// Deprecated: use NewSKTileSetWithTileGroups instead.
+var NewTileSetWithTileGroups = NewSKTileSetWithTileGroups
 
 // Initializes a new tile set with an array of tile groups and specified
 // layout.
@@ -251,12 +235,8 @@ func NewSKTileSetWithTileGroupsTileSetType(tileGroups []SKTileGroup, tileSetType
 	return SKTileSetFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileSetWithTileGroupsTileSetType] instead.
-//
-//go:fix inline
-func NewTileSetWithTileGroupsTileSetType(tileGroups []SKTileGroup, tileSetType SKTileSetType) SKTileSet {
-	return NewSKTileSetWithTileGroupsTileSetType(tileGroups, tileSetType)
-}
+// Deprecated: use NewSKTileSetWithTileGroupsTileSetType instead.
+var NewTileSetWithTileGroupsTileSetType = NewSKTileSetWithTileGroupsTileSetType
 
 // Initializes a new tile set with an array of tile groups and rectangular
 // grid layout.

@@ -336,8 +336,8 @@ func (o MTLIOCommandBufferObject) Status() MTLIOStatus {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLIOCommandBuffer/error
 func (o MTLIOCommandBufferObject) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(rv)
+	rv := objc.Send[foundation.NSError](o.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // An optional name for the input/output command buffer.

@@ -4,6 +4,7 @@ package applicationservices
 
 import (
 	"fmt"
+	"math"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -2401,16 +2402,17 @@ func HIShapeCreateIntersection(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShape
 	return result
 }
 
-var _hIShapeCreateMutable func() HIMutableShapeRef
+var _hIShapeCreateMutableSymbol uintptr
 var _hIShapeCreateMutableErr error
 
 // TryHIShapeCreateMutable is like [HIShapeCreateMutable] but returns an error
 // instead of panicking if HIShapeCreateMutable is unavailable at run time.
 func TryHIShapeCreateMutable() (HIMutableShapeRef, error) {
-	if _hIShapeCreateMutable == nil {
+	if _hIShapeCreateMutableSymbol == 0 {
 		return *new(HIMutableShapeRef), symbolCallError("HIShapeCreateMutable", "10.2", _hIShapeCreateMutableErr)
 	}
-	return _hIShapeCreateMutable(), nil
+	_r1 := appleffi.Call0(_hIShapeCreateMutableSymbol)
+	return HIMutableShapeRef(_r1), nil
 }
 
 // HIShapeCreateMutable.
@@ -2429,16 +2431,17 @@ func HIShapeCreateMutable() HIMutableShapeRef {
 	return result
 }
 
-var _hIShapeCreateMutableCopy func(inOrig HIShapeRef) HIMutableShapeRef
+var _hIShapeCreateMutableCopySymbol uintptr
 var _hIShapeCreateMutableCopyErr error
 
 // TryHIShapeCreateMutableCopy is like [HIShapeCreateMutableCopy] but returns an error
 // instead of panicking if HIShapeCreateMutableCopy is unavailable at run time.
 func TryHIShapeCreateMutableCopy(inOrig HIShapeRef) (HIMutableShapeRef, error) {
-	if _hIShapeCreateMutableCopy == nil {
+	if _hIShapeCreateMutableCopySymbol == 0 {
 		return *new(HIMutableShapeRef), symbolCallError("HIShapeCreateMutableCopy", "10.2", _hIShapeCreateMutableCopyErr)
 	}
-	return _hIShapeCreateMutableCopy(inOrig), nil
+	_r1 := appleffi.Call1(_hIShapeCreateMutableCopySymbol, uintptr(inOrig))
+	return HIMutableShapeRef(_r1), nil
 }
 
 // HIShapeCreateMutableCopy.
@@ -2457,16 +2460,17 @@ func HIShapeCreateMutableCopy(inOrig HIShapeRef) HIMutableShapeRef {
 	return result
 }
 
-var _hIShapeCreateMutableWithRect func(inRect unsafe.Pointer) HIMutableShapeRef
+var _hIShapeCreateMutableWithRectSymbol uintptr
 var _hIShapeCreateMutableWithRectErr error
 
 // TryHIShapeCreateMutableWithRect is like [HIShapeCreateMutableWithRect] but returns an error
 // instead of panicking if HIShapeCreateMutableWithRect is unavailable at run time.
 func TryHIShapeCreateMutableWithRect(inRect unsafe.Pointer) (HIMutableShapeRef, error) {
-	if _hIShapeCreateMutableWithRect == nil {
+	if _hIShapeCreateMutableWithRectSymbol == 0 {
 		return *new(HIMutableShapeRef), symbolCallError("HIShapeCreateMutableWithRect", "10.5", _hIShapeCreateMutableWithRectErr)
 	}
-	return _hIShapeCreateMutableWithRect(inRect), nil
+	_r1 := appleffi.Call1(_hIShapeCreateMutableWithRectSymbol, uintptr(inRect))
+	return HIMutableShapeRef(_r1), nil
 }
 
 // HIShapeCreateMutableWithRect.
@@ -2601,16 +2605,17 @@ func HIShapeCreateXor(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef {
 	return result
 }
 
-var _hIShapeDifference func(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) int32
+var _hIShapeDifferenceSymbol uintptr
 var _hIShapeDifferenceErr error
 
 // TryHIShapeDifference is like [HIShapeDifference] but returns an error
 // instead of panicking if HIShapeDifference is unavailable at run time.
 func TryHIShapeDifference(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) (int32, error) {
-	if _hIShapeDifference == nil {
+	if _hIShapeDifferenceSymbol == 0 {
 		return 0, symbolCallError("HIShapeDifference", "10.2", _hIShapeDifferenceErr)
 	}
-	return _hIShapeDifference(inShape1, inShape2, outResult), nil
+	_r1 := appleffi.Call3(_hIShapeDifferenceSymbol, uintptr(inShape1), uintptr(inShape2), uintptr(outResult))
+	return int32(_r1), nil
 }
 
 // HIShapeDifference.
@@ -2749,16 +2754,21 @@ func HIShapeGetTypeID() uint {
 	return result
 }
 
-var _hIShapeInset func(inShape HIMutableShapeRef, inDX float64, inDY float64) int32
+var _hIShapeInsetSymbol uintptr
 var _hIShapeInsetErr error
 
 // TryHIShapeInset is like [HIShapeInset] but returns an error
 // instead of panicking if HIShapeInset is unavailable at run time.
 func TryHIShapeInset(inShape HIMutableShapeRef, inDX float64, inDY float64) (int32, error) {
-	if _hIShapeInset == nil {
+	if _hIShapeInsetSymbol == 0 {
 		return 0, symbolCallError("HIShapeInset", "10.5", _hIShapeInsetErr)
 	}
-	return _hIShapeInset(inShape, inDX, inDY), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inShape)
+	_args[1] = uintptr(math.Float64bits(inDX))
+	_args[2] = uintptr(math.Float64bits(inDY))
+	_r1, _, _ := appleffi.Call(_hIShapeInsetSymbol, 3, &_args, 0x6)
+	return int32(_r1), nil
 }
 
 // HIShapeInset.
@@ -2777,16 +2787,17 @@ func HIShapeInset(inShape HIMutableShapeRef, inDX float64, inDY float64) int32 {
 	return result
 }
 
-var _hIShapeIntersect func(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) int32
+var _hIShapeIntersectSymbol uintptr
 var _hIShapeIntersectErr error
 
 // TryHIShapeIntersect is like [HIShapeIntersect] but returns an error
 // instead of panicking if HIShapeIntersect is unavailable at run time.
 func TryHIShapeIntersect(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) (int32, error) {
-	if _hIShapeIntersect == nil {
+	if _hIShapeIntersectSymbol == 0 {
 		return 0, symbolCallError("HIShapeIntersect", "10.2", _hIShapeIntersectErr)
 	}
-	return _hIShapeIntersect(inShape1, inShape2, outResult), nil
+	_r1 := appleffi.Call3(_hIShapeIntersectSymbol, uintptr(inShape1), uintptr(inShape2), uintptr(outResult))
+	return int32(_r1), nil
 }
 
 // HIShapeIntersect.
@@ -2892,16 +2903,21 @@ func HIShapeIsRectangular(inShape HIShapeRef) bool {
 	return result
 }
 
-var _hIShapeOffset func(inShape HIMutableShapeRef, inDX float64, inDY float64) int32
+var _hIShapeOffsetSymbol uintptr
 var _hIShapeOffsetErr error
 
 // TryHIShapeOffset is like [HIShapeOffset] but returns an error
 // instead of panicking if HIShapeOffset is unavailable at run time.
 func TryHIShapeOffset(inShape HIMutableShapeRef, inDX float64, inDY float64) (int32, error) {
-	if _hIShapeOffset == nil {
+	if _hIShapeOffsetSymbol == 0 {
 		return 0, symbolCallError("HIShapeOffset", "10.2", _hIShapeOffsetErr)
 	}
-	return _hIShapeOffset(inShape, inDX, inDY), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inShape)
+	_args[1] = uintptr(math.Float64bits(inDX))
+	_args[2] = uintptr(math.Float64bits(inDY))
+	_r1, _, _ := appleffi.Call(_hIShapeOffsetSymbol, 3, &_args, 0x6)
+	return int32(_r1), nil
 }
 
 // HIShapeOffset.
@@ -2949,16 +2965,17 @@ func HIShapeReplacePathInCGContext(inShape HIShapeRef, inContext coregraphics.CG
 	return result
 }
 
-var _hIShapeSetEmpty func(inShape HIMutableShapeRef) int32
+var _hIShapeSetEmptySymbol uintptr
 var _hIShapeSetEmptyErr error
 
 // TryHIShapeSetEmpty is like [HIShapeSetEmpty] but returns an error
 // instead of panicking if HIShapeSetEmpty is unavailable at run time.
 func TryHIShapeSetEmpty(inShape HIMutableShapeRef) (int32, error) {
-	if _hIShapeSetEmpty == nil {
+	if _hIShapeSetEmptySymbol == 0 {
 		return 0, symbolCallError("HIShapeSetEmpty", "10.2", _hIShapeSetEmptyErr)
 	}
-	return _hIShapeSetEmpty(inShape), nil
+	_r1 := appleffi.Call1(_hIShapeSetEmptySymbol, uintptr(inShape))
+	return int32(_r1), nil
 }
 
 // HIShapeSetEmpty.
@@ -2977,16 +2994,17 @@ func HIShapeSetEmpty(inShape HIMutableShapeRef) int32 {
 	return result
 }
 
-var _hIShapeSetWithShape func(inDestShape HIMutableShapeRef, inSrcShape HIShapeRef) int32
+var _hIShapeSetWithShapeSymbol uintptr
 var _hIShapeSetWithShapeErr error
 
 // TryHIShapeSetWithShape is like [HIShapeSetWithShape] but returns an error
 // instead of panicking if HIShapeSetWithShape is unavailable at run time.
 func TryHIShapeSetWithShape(inDestShape HIMutableShapeRef, inSrcShape HIShapeRef) (int32, error) {
-	if _hIShapeSetWithShape == nil {
+	if _hIShapeSetWithShapeSymbol == 0 {
 		return 0, symbolCallError("HIShapeSetWithShape", "10.5", _hIShapeSetWithShapeErr)
 	}
-	return _hIShapeSetWithShape(inDestShape, inSrcShape), nil
+	_r1 := appleffi.Call2(_hIShapeSetWithShapeSymbol, uintptr(inDestShape), uintptr(inSrcShape))
+	return int32(_r1), nil
 }
 
 // HIShapeSetWithShape.
@@ -3005,16 +3023,17 @@ func HIShapeSetWithShape(inDestShape HIMutableShapeRef, inSrcShape HIShapeRef) i
 	return result
 }
 
-var _hIShapeUnion func(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) int32
+var _hIShapeUnionSymbol uintptr
 var _hIShapeUnionErr error
 
 // TryHIShapeUnion is like [HIShapeUnion] but returns an error
 // instead of panicking if HIShapeUnion is unavailable at run time.
 func TryHIShapeUnion(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) (int32, error) {
-	if _hIShapeUnion == nil {
+	if _hIShapeUnionSymbol == 0 {
 		return 0, symbolCallError("HIShapeUnion", "10.2", _hIShapeUnionErr)
 	}
-	return _hIShapeUnion(inShape1, inShape2, outResult), nil
+	_r1 := appleffi.Call3(_hIShapeUnionSymbol, uintptr(inShape1), uintptr(inShape2), uintptr(outResult))
+	return int32(_r1), nil
 }
 
 // HIShapeUnion.
@@ -3033,16 +3052,17 @@ func HIShapeUnion(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableS
 	return result
 }
 
-var _hIShapeUnionWithRect func(inShape HIMutableShapeRef, inRect unsafe.Pointer) int32
+var _hIShapeUnionWithRectSymbol uintptr
 var _hIShapeUnionWithRectErr error
 
 // TryHIShapeUnionWithRect is like [HIShapeUnionWithRect] but returns an error
 // instead of panicking if HIShapeUnionWithRect is unavailable at run time.
 func TryHIShapeUnionWithRect(inShape HIMutableShapeRef, inRect unsafe.Pointer) (int32, error) {
-	if _hIShapeUnionWithRect == nil {
+	if _hIShapeUnionWithRectSymbol == 0 {
 		return 0, symbolCallError("HIShapeUnionWithRect", "10.5", _hIShapeUnionWithRectErr)
 	}
-	return _hIShapeUnionWithRect(inShape, inRect), nil
+	_r1 := appleffi.Call2(_hIShapeUnionWithRectSymbol, uintptr(inShape), uintptr(inRect))
+	return int32(_r1), nil
 }
 
 // HIShapeUnionWithRect.
@@ -3061,16 +3081,17 @@ func HIShapeUnionWithRect(inShape HIMutableShapeRef, inRect unsafe.Pointer) int3
 	return result
 }
 
-var _hIShapeXor func(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) int32
+var _hIShapeXorSymbol uintptr
 var _hIShapeXorErr error
 
 // TryHIShapeXor is like [HIShapeXor] but returns an error
 // instead of panicking if HIShapeXor is unavailable at run time.
 func TryHIShapeXor(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) (int32, error) {
-	if _hIShapeXor == nil {
+	if _hIShapeXorSymbol == 0 {
 		return 0, symbolCallError("HIShapeXor", "10.5", _hIShapeXorErr)
 	}
-	return _hIShapeXor(inShape1, inShape2, outResult), nil
+	_r1 := appleffi.Call3(_hIShapeXorSymbol, uintptr(inShape1), uintptr(inShape2), uintptr(outResult))
+	return int32(_r1), nil
 }
 
 // HIShapeXor.
@@ -6484,16 +6505,17 @@ func PMPrintSettingsSetValue(printSettings uintptr, key corefoundation.CFStringR
 	return result
 }
 
-var _pMPrintSettingsToOptions func(settings uintptr, options string) int32
+var _pMPrintSettingsToOptionsSymbol uintptr
 var _pMPrintSettingsToOptionsErr error
 
 // TryPMPrintSettingsToOptions is like [PMPrintSettingsToOptions] but returns an error
 // instead of panicking if PMPrintSettingsToOptions is unavailable at run time.
-func TryPMPrintSettingsToOptions(settings uintptr, options string) (int32, error) {
-	if _pMPrintSettingsToOptions == nil {
+func TryPMPrintSettingsToOptions(settings uintptr, options **byte) (int32, error) {
+	if _pMPrintSettingsToOptionsSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsToOptions", "10.3", _pMPrintSettingsToOptionsErr)
 	}
-	return _pMPrintSettingsToOptions(settings, options), nil
+	_r1 := appleffi.Call2(_pMPrintSettingsToOptionsSymbol, settings, uintptr(unsafe.Pointer(options)))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsToOptions converts print settings into a CUPS options string.
@@ -6504,7 +6526,7 @@ func TryPMPrintSettingsToOptions(settings uintptr, options string) (int32, error
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459069-pmprintsettingstooptions
-func PMPrintSettingsToOptions(settings uintptr, options string) int32 {
+func PMPrintSettingsToOptions(settings uintptr, options **byte) int32 {
 	result, callErr := TryPMPrintSettingsToOptions(settings, options)
 	if callErr != nil {
 		panic(callErr)
@@ -6512,16 +6534,17 @@ func PMPrintSettingsToOptions(settings uintptr, options string) int32 {
 	return result
 }
 
-var _pMPrintSettingsToOptionsWithPrinterAndPageFormat func(settings uintptr, printer uintptr, pageFormat uintptr, options string) int32
+var _pMPrintSettingsToOptionsWithPrinterAndPageFormatSymbol uintptr
 var _pMPrintSettingsToOptionsWithPrinterAndPageFormatErr error
 
 // TryPMPrintSettingsToOptionsWithPrinterAndPageFormat is like [PMPrintSettingsToOptionsWithPrinterAndPageFormat] but returns an error
 // instead of panicking if PMPrintSettingsToOptionsWithPrinterAndPageFormat is unavailable at run time.
-func TryPMPrintSettingsToOptionsWithPrinterAndPageFormat(settings uintptr, printer uintptr, pageFormat uintptr, options string) (int32, error) {
-	if _pMPrintSettingsToOptionsWithPrinterAndPageFormat == nil {
+func TryPMPrintSettingsToOptionsWithPrinterAndPageFormat(settings uintptr, printer uintptr, pageFormat uintptr, options **byte) (int32, error) {
+	if _pMPrintSettingsToOptionsWithPrinterAndPageFormatSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsToOptionsWithPrinterAndPageFormat", "10.5", _pMPrintSettingsToOptionsWithPrinterAndPageFormatErr)
 	}
-	return _pMPrintSettingsToOptionsWithPrinterAndPageFormat(settings, printer, pageFormat, options), nil
+	_r1 := appleffi.Call4(_pMPrintSettingsToOptionsWithPrinterAndPageFormatSymbol, settings, printer, pageFormat, uintptr(unsafe.Pointer(options)))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsToOptionsWithPrinterAndPageFormat converts print settings and page format data into a CUPS options string for a specified printer.
@@ -6532,7 +6555,7 @@ func TryPMPrintSettingsToOptionsWithPrinterAndPageFormat(settings uintptr, print
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459435-pmprintsettingstooptionswithprin
-func PMPrintSettingsToOptionsWithPrinterAndPageFormat(settings uintptr, printer uintptr, pageFormat uintptr, options string) int32 {
+func PMPrintSettingsToOptionsWithPrinterAndPageFormat(settings uintptr, printer uintptr, pageFormat uintptr, options **byte) int32 {
 	result, callErr := TryPMPrintSettingsToOptionsWithPrinterAndPageFormat(settings, printer, pageFormat, options)
 	if callErr != nil {
 		panic(callErr)
@@ -9708,16 +9731,17 @@ func TransformProcessType(psn unsafe.Pointer, transformState ProcessApplicationT
 	return result
 }
 
-var _translationCopyDestinationType func(inTranslation TranslationRef, outDestinationType *corefoundation.CFStringRef) int32
+var _translationCopyDestinationTypeSymbol uintptr
 var _translationCopyDestinationTypeErr error
 
 // TryTranslationCopyDestinationType is like [TranslationCopyDestinationType] but returns an error
 // instead of panicking if TranslationCopyDestinationType is unavailable at run time.
 func TryTranslationCopyDestinationType(inTranslation TranslationRef, outDestinationType *corefoundation.CFStringRef) (int32, error) {
-	if _translationCopyDestinationType == nil {
+	if _translationCopyDestinationTypeSymbol == 0 {
 		return 0, symbolCallError("TranslationCopyDestinationType", "10.3", _translationCopyDestinationTypeErr)
 	}
-	return _translationCopyDestinationType(inTranslation, outDestinationType), nil
+	_r1 := appleffi.Call2(_translationCopyDestinationTypeSymbol, uintptr(inTranslation), uintptr(unsafe.Pointer(outDestinationType)))
+	return int32(_r1), nil
 }
 
 // TranslationCopyDestinationType.
@@ -9736,16 +9760,17 @@ func TranslationCopyDestinationType(inTranslation TranslationRef, outDestination
 	return result
 }
 
-var _translationCopySourceType func(inTranslation TranslationRef, outSourceType *corefoundation.CFStringRef) int32
+var _translationCopySourceTypeSymbol uintptr
 var _translationCopySourceTypeErr error
 
 // TryTranslationCopySourceType is like [TranslationCopySourceType] but returns an error
 // instead of panicking if TranslationCopySourceType is unavailable at run time.
 func TryTranslationCopySourceType(inTranslation TranslationRef, outSourceType *corefoundation.CFStringRef) (int32, error) {
-	if _translationCopySourceType == nil {
+	if _translationCopySourceTypeSymbol == 0 {
 		return 0, symbolCallError("TranslationCopySourceType", "10.3", _translationCopySourceTypeErr)
 	}
-	return _translationCopySourceType(inTranslation, outSourceType), nil
+	_r1 := appleffi.Call2(_translationCopySourceTypeSymbol, uintptr(inTranslation), uintptr(unsafe.Pointer(outSourceType)))
+	return int32(_r1), nil
 }
 
 // TranslationCopySourceType.
@@ -9822,16 +9847,17 @@ func TranslationCreateWithSourceArray(inSourceTypes corefoundation.CFArrayRef, i
 	return result
 }
 
-var _translationGetTranslationFlags func(inTranslation TranslationRef, outTranslationFlags *TranslationFlags) int32
+var _translationGetTranslationFlagsSymbol uintptr
 var _translationGetTranslationFlagsErr error
 
 // TryTranslationGetTranslationFlags is like [TranslationGetTranslationFlags] but returns an error
 // instead of panicking if TranslationGetTranslationFlags is unavailable at run time.
 func TryTranslationGetTranslationFlags(inTranslation TranslationRef, outTranslationFlags *TranslationFlags) (int32, error) {
-	if _translationGetTranslationFlags == nil {
+	if _translationGetTranslationFlagsSymbol == 0 {
 		return 0, symbolCallError("TranslationGetTranslationFlags", "10.3", _translationGetTranslationFlagsErr)
 	}
-	return _translationGetTranslationFlags(inTranslation, outTranslationFlags), nil
+	_r1 := appleffi.Call2(_translationGetTranslationFlagsSymbol, uintptr(inTranslation), uintptr(unsafe.Pointer(outTranslationFlags)))
+	return int32(_r1), nil
 }
 
 // TranslationGetTranslationFlags.
@@ -9879,16 +9905,17 @@ func TranslationGetTypeID() uint {
 	return result
 }
 
-var _translationPerformForData func(inTranslation TranslationRef, inSourceData corefoundation.CFDataRef, outDestinationData *corefoundation.CFDataRef) int32
+var _translationPerformForDataSymbol uintptr
 var _translationPerformForDataErr error
 
 // TryTranslationPerformForData is like [TranslationPerformForData] but returns an error
 // instead of panicking if TranslationPerformForData is unavailable at run time.
 func TryTranslationPerformForData(inTranslation TranslationRef, inSourceData corefoundation.CFDataRef, outDestinationData *corefoundation.CFDataRef) (int32, error) {
-	if _translationPerformForData == nil {
+	if _translationPerformForDataSymbol == 0 {
 		return 0, symbolCallError("TranslationPerformForData", "10.3", _translationPerformForDataErr)
 	}
-	return _translationPerformForData(inTranslation, inSourceData, outDestinationData), nil
+	_r1 := appleffi.Call3(_translationPerformForDataSymbol, uintptr(inTranslation), uintptr(inSourceData), uintptr(unsafe.Pointer(outDestinationData)))
+	return int32(_r1), nil
 }
 
 // TranslationPerformForData.
@@ -9907,16 +9934,17 @@ func TranslationPerformForData(inTranslation TranslationRef, inSourceData corefo
 	return result
 }
 
-var _translationPerformForFile func(inTranslation TranslationRef, inSourceFile unsafe.Pointer, inDestinationDirectory unsafe.Pointer, inDestinationName corefoundation.CFStringRef, outTranslatedFile unsafe.Pointer) int32
+var _translationPerformForFileSymbol uintptr
 var _translationPerformForFileErr error
 
 // TryTranslationPerformForFile is like [TranslationPerformForFile] but returns an error
 // instead of panicking if TranslationPerformForFile is unavailable at run time.
 func TryTranslationPerformForFile(inTranslation TranslationRef, inSourceFile unsafe.Pointer, inDestinationDirectory unsafe.Pointer, inDestinationName corefoundation.CFStringRef, outTranslatedFile unsafe.Pointer) (int32, error) {
-	if _translationPerformForFile == nil {
+	if _translationPerformForFileSymbol == 0 {
 		return 0, symbolCallError("TranslationPerformForFile", "10.3", _translationPerformForFileErr)
 	}
-	return _translationPerformForFile(inTranslation, inSourceFile, inDestinationDirectory, inDestinationName, outTranslatedFile), nil
+	_r1 := appleffi.Call5(_translationPerformForFileSymbol, uintptr(inTranslation), uintptr(inSourceFile), uintptr(inDestinationDirectory), uintptr(inDestinationName), uintptr(outTranslatedFile))
+	return int32(_r1), nil
 }
 
 // TranslationPerformForFile.
@@ -9935,16 +9963,17 @@ func TranslationPerformForFile(inTranslation TranslationRef, inSourceFile unsafe
 	return result
 }
 
-var _translationPerformForURL func(inTranslation TranslationRef, inSourceURL corefoundation.CFURLRef, inDestinationURL corefoundation.CFURLRef, outTranslatedURL *corefoundation.CFURLRef) int32
+var _translationPerformForURLSymbol uintptr
 var _translationPerformForURLErr error
 
 // TryTranslationPerformForURL is like [TranslationPerformForURL] but returns an error
 // instead of panicking if TranslationPerformForURL is unavailable at run time.
 func TryTranslationPerformForURL(inTranslation TranslationRef, inSourceURL corefoundation.CFURLRef, inDestinationURL corefoundation.CFURLRef, outTranslatedURL *corefoundation.CFURLRef) (int32, error) {
-	if _translationPerformForURL == nil {
+	if _translationPerformForURLSymbol == 0 {
 		return 0, symbolCallError("TranslationPerformForURL", "10.3", _translationPerformForURLErr)
 	}
-	return _translationPerformForURL(inTranslation, inSourceURL, inDestinationURL, outTranslatedURL), nil
+	_r1 := appleffi.Call4(_translationPerformForURLSymbol, uintptr(inTranslation), uintptr(inSourceURL), uintptr(inDestinationURL), uintptr(unsafe.Pointer(outTranslatedURL)))
+	return int32(_r1), nil
 }
 
 // TranslationPerformForURL.
@@ -10194,30 +10223,30 @@ func init() {
 	registerSymbol(&_hIShapeCreateDifferenceSymbol, &_hIShapeCreateDifferenceErr, frameworkHandle, "HIShapeCreateDifference", "10.2")
 	registerSymbol(&_hIShapeCreateEmptySymbol, &_hIShapeCreateEmptyErr, frameworkHandle, "HIShapeCreateEmpty", "10.4")
 	registerSymbol(&_hIShapeCreateIntersectionSymbol, &_hIShapeCreateIntersectionErr, frameworkHandle, "HIShapeCreateIntersection", "10.2")
-	registerFunc(&_hIShapeCreateMutable, &_hIShapeCreateMutableErr, frameworkHandle, "HIShapeCreateMutable", "10.2")
-	registerFunc(&_hIShapeCreateMutableCopy, &_hIShapeCreateMutableCopyErr, frameworkHandle, "HIShapeCreateMutableCopy", "10.2")
-	registerFunc(&_hIShapeCreateMutableWithRect, &_hIShapeCreateMutableWithRectErr, frameworkHandle, "HIShapeCreateMutableWithRect", "10.5")
+	registerSymbol(&_hIShapeCreateMutableSymbol, &_hIShapeCreateMutableErr, frameworkHandle, "HIShapeCreateMutable", "10.2")
+	registerSymbol(&_hIShapeCreateMutableCopySymbol, &_hIShapeCreateMutableCopyErr, frameworkHandle, "HIShapeCreateMutableCopy", "10.2")
+	registerSymbol(&_hIShapeCreateMutableWithRectSymbol, &_hIShapeCreateMutableWithRectErr, frameworkHandle, "HIShapeCreateMutableWithRect", "10.5")
 	registerSymbol(&_hIShapeCreateUnionSymbol, &_hIShapeCreateUnionErr, frameworkHandle, "HIShapeCreateUnion", "10.2")
 	registerSymbol(&_hIShapeCreateWithQDRgnSymbol, &_hIShapeCreateWithQDRgnErr, frameworkHandle, "HIShapeCreateWithQDRgn", "10.2")
 	registerSymbol(&_hIShapeCreateWithRectSymbol, &_hIShapeCreateWithRectErr, frameworkHandle, "HIShapeCreateWithRect", "10.2")
 	registerSymbol(&_hIShapeCreateXorSymbol, &_hIShapeCreateXorErr, frameworkHandle, "HIShapeCreateXor", "10.5")
-	registerFunc(&_hIShapeDifference, &_hIShapeDifferenceErr, frameworkHandle, "HIShapeDifference", "10.2")
+	registerSymbol(&_hIShapeDifferenceSymbol, &_hIShapeDifferenceErr, frameworkHandle, "HIShapeDifference", "10.2")
 	registerFunc(&_hIShapeEnumerate, &_hIShapeEnumerateErr, frameworkHandle, "HIShapeEnumerate", "10.5")
 	registerSymbol(&_hIShapeGetAsQDRgnSymbol, &_hIShapeGetAsQDRgnErr, frameworkHandle, "HIShapeGetAsQDRgn", "10.2")
 	registerSymbol(&_hIShapeGetBoundsSymbol, &_hIShapeGetBoundsErr, frameworkHandle, "HIShapeGetBounds", "10.2")
 	registerSymbol(&_hIShapeGetTypeIDSymbol, &_hIShapeGetTypeIDErr, frameworkHandle, "HIShapeGetTypeID", "10.2")
-	registerFunc(&_hIShapeInset, &_hIShapeInsetErr, frameworkHandle, "HIShapeInset", "10.5")
-	registerFunc(&_hIShapeIntersect, &_hIShapeIntersectErr, frameworkHandle, "HIShapeIntersect", "10.2")
+	registerSymbol(&_hIShapeInsetSymbol, &_hIShapeInsetErr, frameworkHandle, "HIShapeInset", "10.5")
+	registerSymbol(&_hIShapeIntersectSymbol, &_hIShapeIntersectErr, frameworkHandle, "HIShapeIntersect", "10.2")
 	registerSymbol(&_hIShapeIntersectsRectSymbol, &_hIShapeIntersectsRectErr, frameworkHandle, "HIShapeIntersectsRect", "10.4")
 	registerSymbol(&_hIShapeIsEmptySymbol, &_hIShapeIsEmptyErr, frameworkHandle, "HIShapeIsEmpty", "10.2")
 	registerSymbol(&_hIShapeIsRectangularSymbol, &_hIShapeIsRectangularErr, frameworkHandle, "HIShapeIsRectangular", "10.2")
-	registerFunc(&_hIShapeOffset, &_hIShapeOffsetErr, frameworkHandle, "HIShapeOffset", "10.2")
+	registerSymbol(&_hIShapeOffsetSymbol, &_hIShapeOffsetErr, frameworkHandle, "HIShapeOffset", "10.2")
 	registerSymbol(&_hIShapeReplacePathInCGContextSymbol, &_hIShapeReplacePathInCGContextErr, frameworkHandle, "HIShapeReplacePathInCGContext", "10.2")
-	registerFunc(&_hIShapeSetEmpty, &_hIShapeSetEmptyErr, frameworkHandle, "HIShapeSetEmpty", "10.2")
-	registerFunc(&_hIShapeSetWithShape, &_hIShapeSetWithShapeErr, frameworkHandle, "HIShapeSetWithShape", "10.5")
-	registerFunc(&_hIShapeUnion, &_hIShapeUnionErr, frameworkHandle, "HIShapeUnion", "10.2")
-	registerFunc(&_hIShapeUnionWithRect, &_hIShapeUnionWithRectErr, frameworkHandle, "HIShapeUnionWithRect", "10.5")
-	registerFunc(&_hIShapeXor, &_hIShapeXorErr, frameworkHandle, "HIShapeXor", "10.5")
+	registerSymbol(&_hIShapeSetEmptySymbol, &_hIShapeSetEmptyErr, frameworkHandle, "HIShapeSetEmpty", "10.2")
+	registerSymbol(&_hIShapeSetWithShapeSymbol, &_hIShapeSetWithShapeErr, frameworkHandle, "HIShapeSetWithShape", "10.5")
+	registerSymbol(&_hIShapeUnionSymbol, &_hIShapeUnionErr, frameworkHandle, "HIShapeUnion", "10.2")
+	registerSymbol(&_hIShapeUnionWithRectSymbol, &_hIShapeUnionWithRectErr, frameworkHandle, "HIShapeUnionWithRect", "10.5")
+	registerSymbol(&_hIShapeXorSymbol, &_hIShapeXorErr, frameworkHandle, "HIShapeXor", "10.5")
 	registerFunc(&_iCAddMapEntry, &_iCAddMapEntryErr, frameworkHandle, "ICAddMapEntry", "10.0")
 	registerFunc(&_iCAddProfile, &_iCAddProfileErr, frameworkHandle, "ICAddProfile", "10.0")
 	registerFunc(&_iCBegin, &_iCBeginErr, frameworkHandle, "ICBegin", "10.0")
@@ -10332,8 +10361,8 @@ func init() {
 	registerSymbol(&_pMPrintSettingsGetValueSymbol, &_pMPrintSettingsGetValueErr, frameworkHandle, "PMPrintSettingsGetValue", "10.4")
 	registerSymbol(&_pMPrintSettingsSetJobNameSymbol, &_pMPrintSettingsSetJobNameErr, frameworkHandle, "PMPrintSettingsSetJobName", "10.4")
 	registerSymbol(&_pMPrintSettingsSetValueSymbol, &_pMPrintSettingsSetValueErr, frameworkHandle, "PMPrintSettingsSetValue", "10.4")
-	registerFunc(&_pMPrintSettingsToOptions, &_pMPrintSettingsToOptionsErr, frameworkHandle, "PMPrintSettingsToOptions", "10.3")
-	registerFunc(&_pMPrintSettingsToOptionsWithPrinterAndPageFormat, &_pMPrintSettingsToOptionsWithPrinterAndPageFormatErr, frameworkHandle, "PMPrintSettingsToOptionsWithPrinterAndPageFormat", "10.5")
+	registerSymbol(&_pMPrintSettingsToOptionsSymbol, &_pMPrintSettingsToOptionsErr, frameworkHandle, "PMPrintSettingsToOptions", "10.3")
+	registerSymbol(&_pMPrintSettingsToOptionsWithPrinterAndPageFormatSymbol, &_pMPrintSettingsToOptionsWithPrinterAndPageFormatErr, frameworkHandle, "PMPrintSettingsToOptionsWithPrinterAndPageFormat", "10.5")
 	registerSymbol(&_pMPrinterCopyDescriptionURLSymbol, &_pMPrinterCopyDescriptionURLErr, frameworkHandle, "PMPrinterCopyDescriptionURL", "10.4")
 	registerSymbol(&_pMPrinterCopyDeviceURISymbol, &_pMPrinterCopyDeviceURIErr, frameworkHandle, "PMPrinterCopyDeviceURI", "10.4")
 	registerSymbol(&_pMPrinterCopyHostNameSymbol, &_pMPrinterCopyHostNameErr, frameworkHandle, "PMPrinterCopyHostName", "10.3")
@@ -10443,15 +10472,15 @@ func init() {
 	registerSymbol(&_stopSpeechAtSymbol, &_stopSpeechAtErr, frameworkHandle, "StopSpeechAt", "10.0")
 	registerFunc(&_textToPhonemes, &_textToPhonemesErr, frameworkHandle, "TextToPhonemes", "10.0")
 	registerSymbol(&_transformProcessTypeSymbol, &_transformProcessTypeErr, frameworkHandle, "TransformProcessType", "10.3")
-	registerFunc(&_translationCopyDestinationType, &_translationCopyDestinationTypeErr, frameworkHandle, "TranslationCopyDestinationType", "10.3")
-	registerFunc(&_translationCopySourceType, &_translationCopySourceTypeErr, frameworkHandle, "TranslationCopySourceType", "10.3")
+	registerSymbol(&_translationCopyDestinationTypeSymbol, &_translationCopyDestinationTypeErr, frameworkHandle, "TranslationCopyDestinationType", "10.3")
+	registerSymbol(&_translationCopySourceTypeSymbol, &_translationCopySourceTypeErr, frameworkHandle, "TranslationCopySourceType", "10.3")
 	registerSymbol(&_translationCreateSymbol, &_translationCreateErr, frameworkHandle, "TranslationCreate", "10.3")
 	registerSymbol(&_translationCreateWithSourceArraySymbol, &_translationCreateWithSourceArrayErr, frameworkHandle, "TranslationCreateWithSourceArray", "10.3")
-	registerFunc(&_translationGetTranslationFlags, &_translationGetTranslationFlagsErr, frameworkHandle, "TranslationGetTranslationFlags", "10.3")
+	registerSymbol(&_translationGetTranslationFlagsSymbol, &_translationGetTranslationFlagsErr, frameworkHandle, "TranslationGetTranslationFlags", "10.3")
 	registerSymbol(&_translationGetTypeIDSymbol, &_translationGetTypeIDErr, frameworkHandle, "TranslationGetTypeID", "10.3")
-	registerFunc(&_translationPerformForData, &_translationPerformForDataErr, frameworkHandle, "TranslationPerformForData", "10.3")
-	registerFunc(&_translationPerformForFile, &_translationPerformForFileErr, frameworkHandle, "TranslationPerformForFile", "10.3")
-	registerFunc(&_translationPerformForURL, &_translationPerformForURLErr, frameworkHandle, "TranslationPerformForURL", "10.3")
+	registerSymbol(&_translationPerformForDataSymbol, &_translationPerformForDataErr, frameworkHandle, "TranslationPerformForData", "10.3")
+	registerSymbol(&_translationPerformForFileSymbol, &_translationPerformForFileErr, frameworkHandle, "TranslationPerformForFile", "10.3")
+	registerSymbol(&_translationPerformForURLSymbol, &_translationPerformForURLErr, frameworkHandle, "TranslationPerformForURL", "10.3")
 	registerSymbol(&_uAZoomChangeFocusSymbol, &_uAZoomChangeFocusErr, frameworkHandle, "UAZoomChangeFocus", "10.4")
 	registerSymbol(&_uAZoomEnabledSymbol, &_uAZoomEnabledErr, frameworkHandle, "UAZoomEnabled", "10.4")
 	registerFunc(&_useDictionary, &_useDictionaryErr, frameworkHandle, "UseDictionary", "10.0")

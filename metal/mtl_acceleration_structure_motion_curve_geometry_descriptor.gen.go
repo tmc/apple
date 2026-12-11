@@ -180,12 +180,8 @@ func NewMTLAccelerationStructureMotionCurveGeometryDescriptor() MTLAccelerationS
 	return rv
 }
 
-// Deprecated: Use [NewMTLAccelerationStructureMotionCurveGeometryDescriptor] instead.
-//
-//go:fix inline
-func NewAccelerationStructureMotionCurveGeometryDescriptor() MTLAccelerationStructureMotionCurveGeometryDescriptor {
-	return NewMTLAccelerationStructureMotionCurveGeometryDescriptor()
-}
+// Deprecated: use NewMTLAccelerationStructureMotionCurveGeometryDescriptor instead.
+var NewAccelerationStructureMotionCurveGeometryDescriptor = NewMTLAccelerationStructureMotionCurveGeometryDescriptor
 
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructureMotionCurveGeometryDescriptor/descriptor
 func (_MTLAccelerationStructureMotionCurveGeometryDescriptorClass MTLAccelerationStructureMotionCurveGeometryDescriptorClass) Descriptor() MTLAccelerationStructureMotionCurveGeometryDescriptor {

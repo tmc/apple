@@ -55,7 +55,6 @@ func (mc MPSNDArrayDescriptorClass) Alloc() MPSNDArrayDescriptor {
 //
 // # Instance Methods
 //
-//   - [MPSNDArrayDescriptor.DimensionOrder]
 //   - [MPSNDArrayDescriptor.GetShape]
 //   - [MPSNDArrayDescriptor.LengthOfDimension]
 //   - [MPSNDArrayDescriptor.PermuteWithDimensionOrder]
@@ -91,7 +90,6 @@ func MPSNDArrayDescriptorFromID(id objc.ID) MPSNDArrayDescriptor {
 //
 // # Instance Methods
 //
-//   - [IMPSNDArrayDescriptor.DimensionOrder]
 //   - [IMPSNDArrayDescriptor.GetShape]
 //   - [IMPSNDArrayDescriptor.LengthOfDimension]
 //   - [IMPSNDArrayDescriptor.PermuteWithDimensionOrder]
@@ -116,7 +114,6 @@ type IMPSNDArrayDescriptor interface {
 
 	// Topic: Instance Methods
 
-	DimensionOrder() uint8
 	GetShape() []foundation.NSNumber
 	LengthOfDimension(dimensionIndex uint) uint
 	PermuteWithDimensionOrder(dimensionOrder *uint)
@@ -146,12 +143,8 @@ func NewMPSNDArrayDescriptor() MPSNDArrayDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNDArrayDescriptor] instead.
-//
-//go:fix inline
-func NewNDArrayDescriptor() MPSNDArrayDescriptor {
-	return NewMPSNDArrayDescriptor()
-}
+// Deprecated: use NewMPSNDArrayDescriptor instead.
+var NewNDArrayDescriptor = NewMPSNDArrayDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/init(dataType:dimensionCount:dimensionSizes:)
 func NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType MPSDataType, numberOfDimensions uint, dimensionSizes *uint) MPSNDArrayDescriptor {
@@ -159,12 +152,8 @@ func NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType MP
 	return MPSNDArrayDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes] instead.
-//
-//go:fix inline
-func NewNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType MPSDataType, numberOfDimensions uint, dimensionSizes *uint) MPSNDArrayDescriptor {
-	return NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType, numberOfDimensions, dimensionSizes)
-}
+// Deprecated: use NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes instead.
+var NewNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes = NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/init(dataType:shape:)
 func NewMPSNDArrayDescriptorWithDataTypeShape(dataType MPSDataType, shape []foundation.NSNumber) MPSNDArrayDescriptor {
@@ -172,18 +161,8 @@ func NewMPSNDArrayDescriptorWithDataTypeShape(dataType MPSDataType, shape []foun
 	return MPSNDArrayDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayDescriptorWithDataTypeShape] instead.
-//
-//go:fix inline
-func NewNDArrayDescriptorWithDataTypeShape(dataType MPSDataType, shape []foundation.NSNumber) MPSNDArrayDescriptor {
-	return NewMPSNDArrayDescriptorWithDataTypeShape(dataType, shape)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/dimensionOrder()
-func (n MPSNDArrayDescriptor) DimensionOrder() uint8 {
-	rv := objc.Send[uint8](n.ID, objc.Sel("dimensionOrder"))
-	return rv
-}
+// Deprecated: use NewMPSNDArrayDescriptorWithDataTypeShape instead.
+var NewNDArrayDescriptorWithDataTypeShape = NewMPSNDArrayDescriptorWithDataTypeShape
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/getShape()
 func (n MPSNDArrayDescriptor) GetShape() []foundation.NSNumber {

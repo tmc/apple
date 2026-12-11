@@ -138,12 +138,8 @@ func NewMPSNNForwardLossNode() MPSNNForwardLossNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNForwardLossNode] instead.
-//
-//go:fix inline
-func NewForwardLossNode() MPSNNForwardLossNode {
-	return NewMPSNNForwardLossNode()
-}
+// Deprecated: use NewMPSNNForwardLossNode instead.
+var NewForwardLossNode = NewMPSNNForwardLossNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLossNode/init(source:labels:lossDescriptor:)
 func NewMPSNNForwardLossNodeWithSourceLabelsLossDescriptor(source IMPSNNImageNode, labels IMPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSNNForwardLossNode {
@@ -152,12 +148,8 @@ func NewMPSNNForwardLossNodeWithSourceLabelsLossDescriptor(source IMPSNNImageNod
 	return MPSNNForwardLossNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNForwardLossNodeWithSourceLabelsLossDescriptor] instead.
-//
-//go:fix inline
-func NewForwardLossNodeWithSourceLabelsLossDescriptor(source IMPSNNImageNode, labels IMPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSNNForwardLossNode {
-	return NewMPSNNForwardLossNodeWithSourceLabelsLossDescriptor(source, labels, descriptor)
-}
+// Deprecated: use NewMPSNNForwardLossNodeWithSourceLabelsLossDescriptor instead.
+var NewForwardLossNodeWithSourceLabelsLossDescriptor = NewMPSNNForwardLossNodeWithSourceLabelsLossDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLossNode/init(source:labels:weights:lossDescriptor:)-8c2l6
 func NewMPSNNForwardLossNodeWithSourceLabelsWeightsLossDescriptor(source IMPSNNImageNode, labels IMPSNNImageNode, weights IMPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSNNForwardLossNode {
@@ -166,12 +158,8 @@ func NewMPSNNForwardLossNodeWithSourceLabelsWeightsLossDescriptor(source IMPSNNI
 	return MPSNNForwardLossNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNForwardLossNodeWithSourceLabelsWeightsLossDescriptor] instead.
-//
-//go:fix inline
-func NewForwardLossNodeWithSourceLabelsWeightsLossDescriptor(source IMPSNNImageNode, labels IMPSNNImageNode, weights IMPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSNNForwardLossNode {
-	return NewMPSNNForwardLossNodeWithSourceLabelsWeightsLossDescriptor(source, labels, weights, descriptor)
-}
+// Deprecated: use NewMPSNNForwardLossNodeWithSourceLabelsWeightsLossDescriptor instead.
+var NewForwardLossNodeWithSourceLabelsWeightsLossDescriptor = NewMPSNNForwardLossNodeWithSourceLabelsWeightsLossDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLossNode/init(sources:lossDescriptor:)
 func NewMPSNNForwardLossNodeWithSourcesLossDescriptor(sourceNodes []MPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSNNForwardLossNode {
@@ -180,12 +168,8 @@ func NewMPSNNForwardLossNodeWithSourcesLossDescriptor(sourceNodes []MPSNNImageNo
 	return MPSNNForwardLossNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNForwardLossNodeWithSourcesLossDescriptor] instead.
-//
-//go:fix inline
-func NewForwardLossNodeWithSourcesLossDescriptor(sourceNodes []MPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSNNForwardLossNode {
-	return NewMPSNNForwardLossNodeWithSourcesLossDescriptor(sourceNodes, descriptor)
-}
+// Deprecated: use NewMPSNNForwardLossNodeWithSourcesLossDescriptor instead.
+var NewForwardLossNodeWithSourcesLossDescriptor = NewMPSNNForwardLossNodeWithSourcesLossDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLossNode/init(source:labels:lossDescriptor:)
 func (f MPSNNForwardLossNode) InitWithSourceLabelsLossDescriptor(source IMPSNNImageNode, labels IMPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSNNForwardLossNode {

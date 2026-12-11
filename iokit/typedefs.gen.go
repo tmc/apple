@@ -864,7 +864,7 @@ type IOBlitVertex [2]uint32
 type IOBlitVertices [27]uint32
 
 // See: https://developer.apple.com/documentation/iokit/iobytecount
-type IOByteCount = uint
+type IOByteCount = unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/iokit/iobytecount32
 type IOByteCount32 = uint32

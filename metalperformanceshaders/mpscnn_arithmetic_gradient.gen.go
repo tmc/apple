@@ -134,12 +134,8 @@ func NewMPSCNNArithmeticGradient() MPSCNNArithmeticGradient {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradient] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradient() MPSCNNArithmeticGradient {
-	return NewMPSCNNArithmeticGradient()
-}
+// Deprecated: use NewMPSCNNArithmeticGradient instead.
+var NewCNNArithmeticGradient = NewMPSCNNArithmeticGradient
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNArithmeticGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNArithmeticGradient {
@@ -148,12 +144,8 @@ func NewMPSCNNArithmeticGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNAr
 	return MPSCNNArithmeticGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientWithCoder] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNArithmeticGradient {
-	return NewMPSCNNArithmeticGradientWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNArithmeticGradientWithCoder instead.
+var NewCNNArithmeticGradientWithCoder = NewMPSCNNArithmeticGradientWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
 func NewMPSCNNArithmeticGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNArithmeticGradient {
@@ -162,12 +154,8 @@ func NewMPSCNNArithmeticGradientWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSCNNArithmeticGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNArithmeticGradient {
-	return NewMPSCNNArithmeticGradientWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNArithmeticGradientWithCoderDevice instead.
+var NewCNNArithmeticGradientWithCoderDevice = NewMPSCNNArithmeticGradientWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNArithmeticGradientWithDevice(device metal.MTLDevice) MPSCNNArithmeticGradient {
@@ -176,12 +164,8 @@ func NewMPSCNNArithmeticGradientWithDevice(device metal.MTLDevice) MPSCNNArithme
 	return MPSCNNArithmeticGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientWithDevice] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientWithDevice(device metal.MTLDevice) MPSCNNArithmeticGradient {
-	return NewMPSCNNArithmeticGradientWithDevice(device)
-}
+// Deprecated: use NewMPSCNNArithmeticGradientWithDevice instead.
+var NewCNNArithmeticGradientWithDevice = NewMPSCNNArithmeticGradientWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNArithmeticGradient/bias
 func (c MPSCNNArithmeticGradient) Bias() float32 {

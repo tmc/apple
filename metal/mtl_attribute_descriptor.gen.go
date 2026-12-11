@@ -123,12 +123,8 @@ func NewMTLAttributeDescriptor() MTLAttributeDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLAttributeDescriptor] instead.
-//
-//go:fix inline
-func NewAttributeDescriptor() MTLAttributeDescriptor {
-	return NewMTLAttributeDescriptor()
-}
+// Deprecated: use NewMTLAttributeDescriptor instead.
+var NewAttributeDescriptor = NewMTLAttributeDescriptor
 
 // The index in the buffer argument table for the buffer that contains the
 // data for this attribute.

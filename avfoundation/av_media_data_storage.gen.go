@@ -112,12 +112,8 @@ func NewAVMediaDataStorage() AVMediaDataStorage {
 	return rv
 }
 
-// Deprecated: Use [NewAVMediaDataStorage] instead.
-//
-//go:fix inline
-func NewMediaDataStorage() AVMediaDataStorage {
-	return NewAVMediaDataStorage()
-}
+// Deprecated: use NewAVMediaDataStorage instead.
+var NewMediaDataStorage = NewAVMediaDataStorage
 
 // Creates a media data storage object associated with a file URL.
 //
@@ -137,12 +133,8 @@ func NewAVMediaDataStorageWithURLOptions(URL foundation.NSURL, options foundatio
 	return AVMediaDataStorageFromID(rv)
 }
 
-// Deprecated: Use [NewAVMediaDataStorageWithURLOptions] instead.
-//
-//go:fix inline
-func NewMediaDataStorageWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMediaDataStorage {
-	return NewAVMediaDataStorageWithURLOptions(URL, options)
-}
+// Deprecated: use NewAVMediaDataStorageWithURLOptions instead.
+var NewMediaDataStorageWithURLOptions = NewAVMediaDataStorageWithURLOptions
 
 // Creates a media data storage object associated with a file URL.
 //
@@ -172,6 +164,6 @@ func (m AVMediaDataStorage) InitWithURLOptions(URL foundation.NSURL, options fou
 //
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 func (m AVMediaDataStorage) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }

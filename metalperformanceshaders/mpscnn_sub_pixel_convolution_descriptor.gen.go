@@ -102,12 +102,8 @@ func NewMPSCNNSubPixelConvolutionDescriptor() MPSCNNSubPixelConvolutionDescripto
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNSubPixelConvolutionDescriptor] instead.
-//
-//go:fix inline
-func NewCNNSubPixelConvolutionDescriptor() MPSCNNSubPixelConvolutionDescriptor {
-	return NewMPSCNNSubPixelConvolutionDescriptor()
-}
+// Deprecated: use NewMPSCNNSubPixelConvolutionDescriptor instead.
+var NewCNNSubPixelConvolutionDescriptor = NewMPSCNNSubPixelConvolutionDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/init(kernelWidth:kernelHeight:inputFeatureChannels:outputFeatureChannels:)
 func NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint) MPSCNNSubPixelConvolutionDescriptor {
@@ -115,12 +111,8 @@ func NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWid
 	return MPSCNNSubPixelConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels] instead.
-//
-//go:fix inline
-func NewCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint) MPSCNNSubPixelConvolutionDescriptor {
-	return NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth, kernelHeight, inputFeatureChannels, outputFeatureChannels)
-}
+// Deprecated: use NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels instead.
+var NewCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels = NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels
 
 // Creates a convolution descriptor with an optional neuron filter.
 //
@@ -153,12 +145,8 @@ func NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWid
 	return MPSCNNSubPixelConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter] instead.
-//
-//go:fix inline
-func NewCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint, neuronFilter IMPSCNNNeuron) MPSCNNSubPixelConvolutionDescriptor {
-	return NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter(kernelWidth, kernelHeight, inputFeatureChannels, outputFeatureChannels, neuronFilter)
-}
+// Deprecated: use NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter instead.
+var NewCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter = NewMPSCNNSubPixelConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/init(coder:)
 func NewMPSCNNSubPixelConvolutionDescriptorWithCoder(aDecoder foundation.INSCoder) MPSCNNSubPixelConvolutionDescriptor {
@@ -167,12 +155,8 @@ func NewMPSCNNSubPixelConvolutionDescriptorWithCoder(aDecoder foundation.INSCode
 	return MPSCNNSubPixelConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSubPixelConvolutionDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewCNNSubPixelConvolutionDescriptorWithCoder(aDecoder foundation.INSCoder) MPSCNNSubPixelConvolutionDescriptor {
-	return NewMPSCNNSubPixelConvolutionDescriptorWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNSubPixelConvolutionDescriptorWithCoder instead.
+var NewCNNSubPixelConvolutionDescriptorWithCoder = NewMPSCNNSubPixelConvolutionDescriptorWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSubPixelConvolutionDescriptor/subPixelScaleFactor
 func (c MPSCNNSubPixelConvolutionDescriptor) SubPixelScaleFactor() uint {

@@ -85,12 +85,8 @@ func NewMPSNNMultiplicationNode() MPSNNMultiplicationNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNMultiplicationNode] instead.
-//
-//go:fix inline
-func NewMultiplicationNode() MPSNNMultiplicationNode {
-	return NewMPSNNMultiplicationNode()
-}
+// Deprecated: use NewMPSNNMultiplicationNode instead.
+var NewMultiplicationNode = NewMPSNNMultiplicationNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
 func NewMPSNNMultiplicationNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNMultiplicationNode {
@@ -99,12 +95,8 @@ func NewMPSNNMultiplicationNodeWithLeftSourceRightSource(left IMPSNNImageNode, r
 	return MPSNNMultiplicationNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNMultiplicationNodeWithLeftSourceRightSource] instead.
-//
-//go:fix inline
-func NewMultiplicationNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNMultiplicationNode {
-	return NewMPSNNMultiplicationNodeWithLeftSourceRightSource(left, right)
-}
+// Deprecated: use NewMPSNNMultiplicationNodeWithLeftSourceRightSource instead.
+var NewMultiplicationNodeWithLeftSourceRightSource = NewMPSNNMultiplicationNodeWithLeftSourceRightSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
 func NewMPSNNMultiplicationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNMultiplicationNode {
@@ -113,9 +105,5 @@ func NewMPSNNMultiplicationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNMu
 	return MPSNNMultiplicationNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNMultiplicationNodeWithSources] instead.
-//
-//go:fix inline
-func NewMultiplicationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNMultiplicationNode {
-	return NewMPSNNMultiplicationNodeWithSources(sourceNodes)
-}
+// Deprecated: use NewMPSNNMultiplicationNodeWithSources instead.
+var NewMultiplicationNodeWithSources = NewMPSNNMultiplicationNodeWithSources

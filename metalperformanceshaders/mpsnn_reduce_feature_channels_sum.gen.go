@@ -103,12 +103,8 @@ func NewMPSNNReduceFeatureChannelsSum() MPSNNReduceFeatureChannelsSum {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReduceFeatureChannelsSum] instead.
-//
-//go:fix inline
-func NewReduceFeatureChannelsSum() MPSNNReduceFeatureChannelsSum {
-	return NewMPSNNReduceFeatureChannelsSum()
-}
+// Deprecated: use NewMPSNNReduceFeatureChannelsSum instead.
+var NewReduceFeatureChannelsSum = NewMPSNNReduceFeatureChannelsSum
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceFeatureChannelsSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsSum {
@@ -117,12 +113,8 @@ func NewMPSNNReduceFeatureChannelsSumWithCoder(aDecoder foundation.INSCoder) MPS
 	return MPSNNReduceFeatureChannelsSumFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceFeatureChannelsSumWithCoder] instead.
-//
-//go:fix inline
-func NewReduceFeatureChannelsSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsSum {
-	return NewMPSNNReduceFeatureChannelsSumWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNReduceFeatureChannelsSumWithCoder instead.
+var NewReduceFeatureChannelsSumWithCoder = NewMPSNNReduceFeatureChannelsSumWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsSum/init(coder:device:)
 func NewMPSNNReduceFeatureChannelsSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsSum {
@@ -131,12 +123,8 @@ func NewMPSNNReduceFeatureChannelsSumWithCoderDevice(aDecoder foundation.INSCode
 	return MPSNNReduceFeatureChannelsSumFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceFeatureChannelsSumWithCoderDevice] instead.
-//
-//go:fix inline
-func NewReduceFeatureChannelsSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsSum {
-	return NewMPSNNReduceFeatureChannelsSumWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNReduceFeatureChannelsSumWithCoderDevice instead.
+var NewReduceFeatureChannelsSumWithCoderDevice = NewMPSNNReduceFeatureChannelsSumWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsSum/init(device:)
 func NewMPSNNReduceFeatureChannelsSumWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsSum {
@@ -145,12 +133,8 @@ func NewMPSNNReduceFeatureChannelsSumWithDevice(device metal.MTLDevice) MPSNNRed
 	return MPSNNReduceFeatureChannelsSumFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceFeatureChannelsSumWithDevice] instead.
-//
-//go:fix inline
-func NewReduceFeatureChannelsSumWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsSum {
-	return NewMPSNNReduceFeatureChannelsSumWithDevice(device)
-}
+// Deprecated: use NewMPSNNReduceFeatureChannelsSumWithDevice instead.
+var NewReduceFeatureChannelsSumWithDevice = NewMPSNNReduceFeatureChannelsSumWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsSum/weight
 func (r MPSNNReduceFeatureChannelsSum) Weight() float32 {

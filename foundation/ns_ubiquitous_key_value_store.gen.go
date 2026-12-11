@@ -273,12 +273,8 @@ func NewNSUbiquitousKeyValueStore() NSUbiquitousKeyValueStore {
 	return rv
 }
 
-// Deprecated: Use [NewNSUbiquitousKeyValueStore] instead.
-//
-//go:fix inline
-func NewUbiquitousKeyValueStore() NSUbiquitousKeyValueStore {
-	return NewNSUbiquitousKeyValueStore()
-}
+// Deprecated: use NewNSUbiquitousKeyValueStore instead.
+var NewUbiquitousKeyValueStore = NewNSUbiquitousKeyValueStore
 
 // Returns the Boolean value associated with the specified key.
 //

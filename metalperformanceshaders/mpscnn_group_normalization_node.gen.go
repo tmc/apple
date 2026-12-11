@@ -93,12 +93,8 @@ func NewMPSCNNGroupNormalizationNode() MPSCNNGroupNormalizationNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationNode] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationNode() MPSCNNGroupNormalizationNode {
-	return NewMPSCNNGroupNormalizationNode()
-}
+// Deprecated: use NewMPSCNNGroupNormalizationNode instead.
+var NewCNNGroupNormalizationNode = NewMPSCNNGroupNormalizationNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalizationNode/init(source:dataSource:)
 func NewMPSCNNGroupNormalizationNodeWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalizationNode {
@@ -107,12 +103,8 @@ func NewMPSCNNGroupNormalizationNodeWithSourceDataSource(source IMPSNNImageNode,
 	return MPSCNNGroupNormalizationNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationNodeWithSourceDataSource] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationNodeWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalizationNode {
-	return NewMPSCNNGroupNormalizationNodeWithSourceDataSource(source, dataSource)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationNodeWithSourceDataSource instead.
+var NewCNNGroupNormalizationNodeWithSourceDataSource = NewMPSCNNGroupNormalizationNodeWithSourceDataSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalizationNode/init(source:dataSource:)
 func (c MPSCNNGroupNormalizationNode) InitWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalizationNode {

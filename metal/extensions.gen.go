@@ -9,10 +9,9 @@ import (
 )
 
 // NewSharedEventWithMachPort is a private SPI used for IOSurfaceSharedEvent
-// interop. It may be unavailable on some runtimes, and then returns an event
-// with a zero ID.
+// interop. It may be unavailable on some runtimes.
 func (o MTLDeviceObject) NewSharedEventWithMachPort(port uint32) MTLSharedEvent {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newSharedEventWithMachPort:"), port)
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("newSharedEventWithMachPort:"), port)
 	return MTLSharedEventObjectFromID(rv)
 }
 

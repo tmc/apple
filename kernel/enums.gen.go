@@ -233,7 +233,7 @@ func (e AtaUnitID) String() string {
 	}
 }
 
-type AuSessionFlag uint
+type AuSessionFlag uint32
 
 const (
 	AU_SESSION_FLAG_HAS_AUTHENTICATED  AuSessionFlag = 0x4000
@@ -1258,20 +1258,20 @@ func (e Dot3Vendor) String() string {
 	}
 }
 
-type DurationConstants int
+type Duration int32
 
 const (
-	DurationDay         DurationConstants = 86400000
-	DurationForever     DurationConstants = 0x7fffffff
-	DurationHour        DurationConstants = 3600000
-	DurationMicrosecond DurationConstants = -1
-	DurationMillisecond DurationConstants = 1
-	DurationMinute      DurationConstants = 60000
-	DurationNoWait      DurationConstants = 0
-	DurationSecond      DurationConstants = 1000
+	DurationDay         Duration = 86400000
+	DurationForever     Duration = 0x7fffffff
+	DurationHour        Duration = 3600000
+	DurationMicrosecond Duration = -1
+	DurationMillisecond Duration = 1
+	DurationMinute      Duration = 60000
+	DurationNoWait      Duration = 0
+	DurationSecond      Duration = 1000
 )
 
-func (e DurationConstants) String() string {
+func (e Duration) String() string {
 	switch e {
 	case DurationDay:
 		return "DurationDay"
@@ -1290,7 +1290,7 @@ func (e DurationConstants) String() string {
 	case DurationSecond:
 		return "DurationSecond"
 	default:
-		return fmt.Sprintf("DurationConstants(%d)", e)
+		return fmt.Sprintf("Duration(%d)", e)
 	}
 }
 
@@ -1608,34 +1608,73 @@ func (e Embedded) String() string {
 	}
 }
 
-type EmbeddedPanicHeaderFlag uint
+type EmbeddedPanicHeaderFlag uint64
 
 const (
-	EMBEDDED_PANIC_HEADER_FLAG_BUTTON_RESET_PANIC                                  EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_COMPANION_PROC_INITIATED_PANIC                      EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_COMPRESS_FAILED                                     EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_COREDUMP_COMPLETE                                   EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_COREDUMP_FAILED                                     EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_COREFILE_UNLINKED                                   EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_ENCRYPTED_COREDUMP_SKIPPED                          EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_EXCLAVE_PANIC                                       EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_INCOHERENT_PANICLOG                                 EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_INTEGRATED_COPROC_INITIATED_PANIC                   EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_KERNEL_COREDUMP_SKIPPED_EXCLUDE_REGIONS_UNAVAILABLE EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_NESTED_PANIC                                        EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_DATA_COMPRESSED                           EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_DEBUGGERSYNC                       EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_ERROR                              EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_INCOMPLETE                         EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_NESTED                             EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_SUCCEEDED                                 EmbeddedPanicHeaderFlag = 0
-	EMBEDDED_PANIC_HEADER_FLAG_USERSPACE_INITIATED_PANIC                           EmbeddedPanicHeaderFlag = 0
+	EMBEDDED_PANIC_HEADER_FLAG_BUTTON_RESET_PANIC                                  EmbeddedPanicHeaderFlag = 0x80
+	EMBEDDED_PANIC_HEADER_FLAG_COMPANION_PROC_INITIATED_PANIC                      EmbeddedPanicHeaderFlag = 0x100
+	EMBEDDED_PANIC_HEADER_FLAG_COMPRESS_FAILED                                     EmbeddedPanicHeaderFlag = 0x400
+	EMBEDDED_PANIC_HEADER_FLAG_COREDUMP_COMPLETE                                   EmbeddedPanicHeaderFlag = 0x1
+	EMBEDDED_PANIC_HEADER_FLAG_COREDUMP_FAILED                                     EmbeddedPanicHeaderFlag = 0x200
+	EMBEDDED_PANIC_HEADER_FLAG_COREFILE_UNLINKED                                   EmbeddedPanicHeaderFlag = 0x4000
+	EMBEDDED_PANIC_HEADER_FLAG_DEVICE_INFO_READ_FAILED                             EmbeddedPanicHeaderFlag = 524288
+	EMBEDDED_PANIC_HEADER_FLAG_ENCRYPTED_COREDUMP_SKIPPED                          EmbeddedPanicHeaderFlag = 0x1000
+	EMBEDDED_PANIC_HEADER_FLAG_EXCLAVE_PANIC                                       EmbeddedPanicHeaderFlag = 0x10000
+	EMBEDDED_PANIC_HEADER_FLAG_INCOHERENT_PANICLOG                                 EmbeddedPanicHeaderFlag = 0x8000
+	EMBEDDED_PANIC_HEADER_FLAG_INTEGRATED_COPROC_INITIATED_PANIC                   EmbeddedPanicHeaderFlag = 0x40000
+	EMBEDDED_PANIC_HEADER_FLAG_KERNEL_COREDUMP_SKIPPED_EXCLUDE_REGIONS_UNAVAILABLE EmbeddedPanicHeaderFlag = 0x2000
+	EMBEDDED_PANIC_HEADER_FLAG_NESTED_PANIC                                        EmbeddedPanicHeaderFlag = 0x40
+	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_DATA_COMPRESSED                           EmbeddedPanicHeaderFlag = 0x800
+	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_DEBUGGERSYNC                       EmbeddedPanicHeaderFlag = 0x4
+	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_ERROR                              EmbeddedPanicHeaderFlag = 0x8
+	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_INCOMPLETE                         EmbeddedPanicHeaderFlag = 0x10
+	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_NESTED                             EmbeddedPanicHeaderFlag = 0x20
+	EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_SUCCEEDED                                 EmbeddedPanicHeaderFlag = 0x2
+	EMBEDDED_PANIC_HEADER_FLAG_USERSPACE_INITIATED_PANIC                           EmbeddedPanicHeaderFlag = 0x20000
 )
 
 func (e EmbeddedPanicHeaderFlag) String() string {
 	switch e {
 	case EMBEDDED_PANIC_HEADER_FLAG_BUTTON_RESET_PANIC:
 		return "EMBEDDED_PANIC_HEADER_FLAG_BUTTON_RESET_PANIC"
+	case EMBEDDED_PANIC_HEADER_FLAG_COMPANION_PROC_INITIATED_PANIC:
+		return "EMBEDDED_PANIC_HEADER_FLAG_COMPANION_PROC_INITIATED_PANIC"
+	case EMBEDDED_PANIC_HEADER_FLAG_COMPRESS_FAILED:
+		return "EMBEDDED_PANIC_HEADER_FLAG_COMPRESS_FAILED"
+	case EMBEDDED_PANIC_HEADER_FLAG_COREDUMP_COMPLETE:
+		return "EMBEDDED_PANIC_HEADER_FLAG_COREDUMP_COMPLETE"
+	case EMBEDDED_PANIC_HEADER_FLAG_COREDUMP_FAILED:
+		return "EMBEDDED_PANIC_HEADER_FLAG_COREDUMP_FAILED"
+	case EMBEDDED_PANIC_HEADER_FLAG_COREFILE_UNLINKED:
+		return "EMBEDDED_PANIC_HEADER_FLAG_COREFILE_UNLINKED"
+	case EMBEDDED_PANIC_HEADER_FLAG_DEVICE_INFO_READ_FAILED:
+		return "EMBEDDED_PANIC_HEADER_FLAG_DEVICE_INFO_READ_FAILED"
+	case EMBEDDED_PANIC_HEADER_FLAG_ENCRYPTED_COREDUMP_SKIPPED:
+		return "EMBEDDED_PANIC_HEADER_FLAG_ENCRYPTED_COREDUMP_SKIPPED"
+	case EMBEDDED_PANIC_HEADER_FLAG_EXCLAVE_PANIC:
+		return "EMBEDDED_PANIC_HEADER_FLAG_EXCLAVE_PANIC"
+	case EMBEDDED_PANIC_HEADER_FLAG_INCOHERENT_PANICLOG:
+		return "EMBEDDED_PANIC_HEADER_FLAG_INCOHERENT_PANICLOG"
+	case EMBEDDED_PANIC_HEADER_FLAG_INTEGRATED_COPROC_INITIATED_PANIC:
+		return "EMBEDDED_PANIC_HEADER_FLAG_INTEGRATED_COPROC_INITIATED_PANIC"
+	case EMBEDDED_PANIC_HEADER_FLAG_KERNEL_COREDUMP_SKIPPED_EXCLUDE_REGIONS_UNAVAILABLE:
+		return "EMBEDDED_PANIC_HEADER_FLAG_KERNEL_COREDUMP_SKIPPED_EXCLUDE_REGIONS_UNAVAILABLE"
+	case EMBEDDED_PANIC_HEADER_FLAG_NESTED_PANIC:
+		return "EMBEDDED_PANIC_HEADER_FLAG_NESTED_PANIC"
+	case EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_DATA_COMPRESSED:
+		return "EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_DATA_COMPRESSED"
+	case EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_DEBUGGERSYNC:
+		return "EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_DEBUGGERSYNC"
+	case EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_ERROR:
+		return "EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_ERROR"
+	case EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_INCOMPLETE:
+		return "EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_INCOMPLETE"
+	case EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_NESTED:
+		return "EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_FAILED_NESTED"
+	case EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_SUCCEEDED:
+		return "EMBEDDED_PANIC_HEADER_FLAG_STACKSHOT_SUCCEEDED"
+	case EMBEDDED_PANIC_HEADER_FLAG_USERSPACE_INITIATED_PANIC:
+		return "EMBEDDED_PANIC_HEADER_FLAG_USERSPACE_INITIATED_PANIC"
 	default:
 		return fmt.Sprintf("EmbeddedPanicHeaderFlag(%d)", e)
 	}
@@ -1860,7 +1899,7 @@ func (e GenericReloc) String() string {
 	}
 }
 
-type GenericSnapshotFlags uint
+type GenericSnapshotFlags uint32
 
 const (
 	KKernel64_p GenericSnapshotFlags = 0x2
@@ -2873,18 +2912,18 @@ func (e IOUSBHostCIDeviceUpdateCommandData1Descriptor) String() string {
 	}
 }
 
-type IOUSBHostCIDoorbellConstants uint32
+type IOUSBHostCIDoorbell uint32
 
 const (
-	IOUSBHostCIDoorbellDeviceAddress        IOUSBHostCIDoorbellConstants = 255
-	IOUSBHostCIDoorbellDeviceAddressPhase   IOUSBHostCIDoorbellConstants = 0
-	IOUSBHostCIDoorbellEndpointAddress      IOUSBHostCIDoorbellConstants = 0xff00
-	IOUSBHostCIDoorbellEndpointAddressPhase IOUSBHostCIDoorbellConstants = 8
-	IOUSBHostCIDoorbellStreamID             IOUSBHostCIDoorbellConstants = 0xffff0000
-	IOUSBHostCIDoorbellStreamIDPhase        IOUSBHostCIDoorbellConstants = 16
+	IOUSBHostCIDoorbellDeviceAddress        IOUSBHostCIDoorbell = 255
+	IOUSBHostCIDoorbellDeviceAddressPhase   IOUSBHostCIDoorbell = 0
+	IOUSBHostCIDoorbellEndpointAddress      IOUSBHostCIDoorbell = 0xff00
+	IOUSBHostCIDoorbellEndpointAddressPhase IOUSBHostCIDoorbell = 8
+	IOUSBHostCIDoorbellStreamID             IOUSBHostCIDoorbell = 0xffff0000
+	IOUSBHostCIDoorbellStreamIDPhase        IOUSBHostCIDoorbell = 16
 )
 
-func (e IOUSBHostCIDoorbellConstants) String() string {
+func (e IOUSBHostCIDoorbell) String() string {
 	switch e {
 	case IOUSBHostCIDoorbellDeviceAddress:
 		return "IOUSBHostCIDoorbellDeviceAddress"
@@ -2899,7 +2938,7 @@ func (e IOUSBHostCIDoorbellConstants) String() string {
 	case IOUSBHostCIDoorbellStreamIDPhase:
 		return "IOUSBHostCIDoorbellStreamIDPhase"
 	default:
-		return fmt.Sprintf("IOUSBHostCIDoorbellConstants(%d)", e)
+		return fmt.Sprintf("IOUSBHostCIDoorbell(%d)", e)
 	}
 }
 
@@ -3489,6 +3528,49 @@ func (e IOUSBHostCIPortState) String() string {
 	}
 }
 
+type IOUSBHostCIPortStatus uint32
+
+const (
+	IOUSBHostCIPortStatusChangeMask        IOUSBHostCIPortStatus = 1441792
+	IOUSBHostCIPortStatusConnectChange     IOUSBHostCIPortStatus = 0x40000
+	IOUSBHostCIPortStatusConnected         IOUSBHostCIPortStatus = 4
+	IOUSBHostCIPortStatusLinkState         IOUSBHostCIPortStatus = 240
+	IOUSBHostCIPortStatusLinkStateChange   IOUSBHostCIPortStatus = 0x100000
+	IOUSBHostCIPortStatusLinkStatePhase    IOUSBHostCIPortStatus = 4
+	IOUSBHostCIPortStatusOvercurrent       IOUSBHostCIPortStatus = 2
+	IOUSBHostCIPortStatusOvercurrentChange IOUSBHostCIPortStatus = 0x20000
+	IOUSBHostCIPortStatusPowered           IOUSBHostCIPortStatus = 1
+	IOUSBHostCIPortStatusSpeed             IOUSBHostCIPortStatus = 1792
+	IOUSBHostCIPortStatusSpeedPhase        IOUSBHostCIPortStatus = 8
+)
+
+func (e IOUSBHostCIPortStatus) String() string {
+	switch e {
+	case IOUSBHostCIPortStatusChangeMask:
+		return "IOUSBHostCIPortStatusChangeMask"
+	case IOUSBHostCIPortStatusConnectChange:
+		return "IOUSBHostCIPortStatusConnectChange"
+	case IOUSBHostCIPortStatusConnected:
+		return "IOUSBHostCIPortStatusConnected"
+	case IOUSBHostCIPortStatusLinkState:
+		return "IOUSBHostCIPortStatusLinkState"
+	case IOUSBHostCIPortStatusLinkStateChange:
+		return "IOUSBHostCIPortStatusLinkStateChange"
+	case IOUSBHostCIPortStatusOvercurrent:
+		return "IOUSBHostCIPortStatusOvercurrent"
+	case IOUSBHostCIPortStatusOvercurrentChange:
+		return "IOUSBHostCIPortStatusOvercurrentChange"
+	case IOUSBHostCIPortStatusPowered:
+		return "IOUSBHostCIPortStatusPowered"
+	case IOUSBHostCIPortStatusSpeed:
+		return "IOUSBHostCIPortStatusSpeed"
+	case IOUSBHostCIPortStatusSpeedPhase:
+		return "IOUSBHostCIPortStatusSpeedPhase"
+	default:
+		return fmt.Sprintf("IOUSBHostCIPortStatus(%d)", e)
+	}
+}
+
 type IOUSBHostCIPortStatusCommandData1 uint32
 
 const (
@@ -3529,49 +3611,6 @@ func (e IOUSBHostCIPortStatusCommandData1) String() string {
 		return "IOUSBHostCIPortStatusCommandData1SpeedPhase"
 	default:
 		return fmt.Sprintf("IOUSBHostCIPortStatusCommandData1(%d)", e)
-	}
-}
-
-type IOUSBHostCIPortStatusConstants uint32
-
-const (
-	IOUSBHostCIPortStatusChangeMask        IOUSBHostCIPortStatusConstants = 1441792
-	IOUSBHostCIPortStatusConnectChange     IOUSBHostCIPortStatusConstants = 0x40000
-	IOUSBHostCIPortStatusConnected         IOUSBHostCIPortStatusConstants = 4
-	IOUSBHostCIPortStatusLinkState         IOUSBHostCIPortStatusConstants = 240
-	IOUSBHostCIPortStatusLinkStateChange   IOUSBHostCIPortStatusConstants = 0x100000
-	IOUSBHostCIPortStatusLinkStatePhase    IOUSBHostCIPortStatusConstants = 4
-	IOUSBHostCIPortStatusOvercurrent       IOUSBHostCIPortStatusConstants = 2
-	IOUSBHostCIPortStatusOvercurrentChange IOUSBHostCIPortStatusConstants = 0x20000
-	IOUSBHostCIPortStatusPowered           IOUSBHostCIPortStatusConstants = 1
-	IOUSBHostCIPortStatusSpeed             IOUSBHostCIPortStatusConstants = 1792
-	IOUSBHostCIPortStatusSpeedPhase        IOUSBHostCIPortStatusConstants = 8
-)
-
-func (e IOUSBHostCIPortStatusConstants) String() string {
-	switch e {
-	case IOUSBHostCIPortStatusChangeMask:
-		return "IOUSBHostCIPortStatusChangeMask"
-	case IOUSBHostCIPortStatusConnectChange:
-		return "IOUSBHostCIPortStatusConnectChange"
-	case IOUSBHostCIPortStatusConnected:
-		return "IOUSBHostCIPortStatusConnected"
-	case IOUSBHostCIPortStatusLinkState:
-		return "IOUSBHostCIPortStatusLinkState"
-	case IOUSBHostCIPortStatusLinkStateChange:
-		return "IOUSBHostCIPortStatusLinkStateChange"
-	case IOUSBHostCIPortStatusOvercurrent:
-		return "IOUSBHostCIPortStatusOvercurrent"
-	case IOUSBHostCIPortStatusOvercurrentChange:
-		return "IOUSBHostCIPortStatusOvercurrentChange"
-	case IOUSBHostCIPortStatusPowered:
-		return "IOUSBHostCIPortStatusPowered"
-	case IOUSBHostCIPortStatusSpeed:
-		return "IOUSBHostCIPortStatusSpeed"
-	case IOUSBHostCIPortStatusSpeedPhase:
-		return "IOUSBHostCIPortStatusSpeedPhase"
-	default:
-		return fmt.Sprintf("IOUSBHostCIPortStatusConstants(%d)", e)
 	}
 }
 
@@ -3827,45 +3866,45 @@ func (e IfNetemModelN) String() string {
 	}
 }
 
-type IfnetConstants uint
+type Ifnet uint
 
 const (
 	// IFNET_CSUM_FRAGMENT: # Discussion
-	IFNET_CSUM_FRAGMENT IfnetConstants = 0x8
+	IFNET_CSUM_FRAGMENT Ifnet = 0x8
 	// IFNET_CSUM_IP: # Discussion
-	IFNET_CSUM_IP IfnetConstants = 0x1
+	IFNET_CSUM_IP Ifnet = 0x1
 	// IFNET_CSUM_TCP: # Discussion
-	IFNET_CSUM_TCP IfnetConstants = 0x2
+	IFNET_CSUM_TCP Ifnet = 0x2
 	// IFNET_CSUM_TCPIPV6: # Discussion
-	IFNET_CSUM_TCPIPV6 IfnetConstants = 0x20
+	IFNET_CSUM_TCPIPV6 Ifnet = 0x20
 	// IFNET_CSUM_UDP: # Discussion
-	IFNET_CSUM_UDP IfnetConstants = 0x4
+	IFNET_CSUM_UDP Ifnet = 0x4
 	// IFNET_CSUM_UDPIPV6: # Discussion
-	IFNET_CSUM_UDPIPV6 IfnetConstants = 0x40
-	IFNET_HW_TIMESTAMP IfnetConstants = 0x1000000
+	IFNET_CSUM_UDPIPV6 Ifnet = 0x40
+	IFNET_HW_TIMESTAMP Ifnet = 0x1000000
 	// IFNET_IPV6_FRAGMENT: # Discussion
-	IFNET_IPV6_FRAGMENT IfnetConstants = 0x80
+	IFNET_IPV6_FRAGMENT Ifnet = 0x80
 	// IFNET_IP_FRAGMENT: # Discussion
-	IFNET_IP_FRAGMENT IfnetConstants = 0x10
-	IFNET_LRO         IfnetConstants = 0x10000000
-	IFNET_LRO_NUM_SEG IfnetConstants = 0x40000000
+	IFNET_IP_FRAGMENT Ifnet = 0x10
+	IFNET_LRO         Ifnet = 0x10000000
+	IFNET_LRO_NUM_SEG Ifnet = 0x40000000
 	// IFNET_MULTIPAGES: # Discussion
-	IFNET_MULTIPAGES   IfnetConstants = 0x100000
-	IFNET_RX_CSUM      IfnetConstants = 0x20000000
-	IFNET_SW_TIMESTAMP IfnetConstants = 0x2000000
+	IFNET_MULTIPAGES   Ifnet = 0x100000
+	IFNET_RX_CSUM      Ifnet = 0x20000000
+	IFNET_SW_TIMESTAMP Ifnet = 0x2000000
 	// IFNET_TSO_IPV4: # Discussion
-	IFNET_TSO_IPV4 IfnetConstants = 0x200000
+	IFNET_TSO_IPV4 Ifnet = 0x200000
 	// IFNET_TSO_IPV6: # Discussion
-	IFNET_TSO_IPV6 IfnetConstants = 0x400000
+	IFNET_TSO_IPV6 Ifnet = 0x400000
 	// IFNET_TX_STATUS: # Discussion
-	IFNET_TX_STATUS IfnetConstants = 0x800000
+	IFNET_TX_STATUS Ifnet = 0x800000
 	// IFNET_VLAN_MTU: # Discussion
-	IFNET_VLAN_MTU IfnetConstants = 0x20000
+	IFNET_VLAN_MTU Ifnet = 0x20000
 	// IFNET_VLAN_TAGGING: # Discussion
-	IFNET_VLAN_TAGGING IfnetConstants = 0x10000
+	IFNET_VLAN_TAGGING Ifnet = 0x10000
 )
 
-func (e IfnetConstants) String() string {
+func (e Ifnet) String() string {
 	switch e {
 	case IFNET_CSUM_FRAGMENT:
 		return "IFNET_CSUM_FRAGMENT"
@@ -3906,47 +3945,47 @@ func (e IfnetConstants) String() string {
 	case IFNET_VLAN_TAGGING:
 		return "IFNET_VLAN_TAGGING"
 	default:
-		return fmt.Sprintf("IfnetConstants(%d)", e)
+		return fmt.Sprintf("Ifnet(%d)", e)
 	}
 }
 
-type IfnetFamilyConstants uint
+type IfnetFamily uint
 
 const (
 	// IFNET_FAMILY_BOND: # Discussion
-	IFNET_FAMILY_BOND IfnetFamilyConstants = 14
+	IFNET_FAMILY_BOND IfnetFamily = 14
 	// IFNET_FAMILY_CELLULAR: # Discussion
-	IFNET_FAMILY_CELLULAR IfnetFamilyConstants = 15
+	IFNET_FAMILY_CELLULAR IfnetFamily = 15
 	// IFNET_FAMILY_DISC: # Discussion
-	IFNET_FAMILY_DISC IfnetFamilyConstants = 8
+	IFNET_FAMILY_DISC IfnetFamily = 8
 	// IFNET_FAMILY_FAITH: # Discussion
-	IFNET_FAMILY_FAITH IfnetFamilyConstants = 11
+	IFNET_FAMILY_FAITH IfnetFamily = 11
 	// IFNET_FAMILY_FIREWIRE: # Discussion
-	IFNET_FAMILY_FIREWIRE IfnetFamilyConstants = 13
+	IFNET_FAMILY_FIREWIRE IfnetFamily = 13
 	// IFNET_FAMILY_GIF: # Discussion
-	IFNET_FAMILY_GIF   IfnetFamilyConstants = 10
-	IFNET_FAMILY_IPSEC IfnetFamilyConstants = 18
+	IFNET_FAMILY_GIF   IfnetFamily = 10
+	IFNET_FAMILY_IPSEC IfnetFamily = 18
 	// IFNET_FAMILY_LOOPBACK: # Discussion
-	IFNET_FAMILY_LOOPBACK IfnetFamilyConstants = 1
+	IFNET_FAMILY_LOOPBACK IfnetFamily = 1
 	// IFNET_FAMILY_MDECAP: # Discussion
-	IFNET_FAMILY_MDECAP IfnetFamilyConstants = 9
+	IFNET_FAMILY_MDECAP IfnetFamily = 9
 	// IFNET_FAMILY_PPP: # Discussion
-	IFNET_FAMILY_PPP IfnetFamilyConstants = 6
+	IFNET_FAMILY_PPP IfnetFamily = 6
 	// IFNET_FAMILY_PVC: # Discussion
-	IFNET_FAMILY_PVC IfnetFamilyConstants = 7
+	IFNET_FAMILY_PVC IfnetFamily = 7
 	// IFNET_FAMILY_SLIP: # Discussion
-	IFNET_FAMILY_SLIP IfnetFamilyConstants = 3
+	IFNET_FAMILY_SLIP IfnetFamily = 3
 	// IFNET_FAMILY_STF: # Discussion
-	IFNET_FAMILY_STF IfnetFamilyConstants = 12
+	IFNET_FAMILY_STF IfnetFamily = 12
 	// IFNET_FAMILY_TUN: # Discussion
-	IFNET_FAMILY_TUN       IfnetFamilyConstants = 4
-	IFNET_FAMILY_UNUSED_16 IfnetFamilyConstants = 16
-	IFNET_FAMILY_UTUN      IfnetFamilyConstants = 17
+	IFNET_FAMILY_TUN       IfnetFamily = 4
+	IFNET_FAMILY_UNUSED_16 IfnetFamily = 16
+	IFNET_FAMILY_UTUN      IfnetFamily = 17
 	// IFNET_FAMILY_VLAN: # Discussion
-	IFNET_FAMILY_VLAN IfnetFamilyConstants = 5
+	IFNET_FAMILY_VLAN IfnetFamily = 5
 )
 
-func (e IfnetFamilyConstants) String() string {
+func (e IfnetFamily) String() string {
 	switch e {
 	case IFNET_FAMILY_BOND:
 		return "IFNET_FAMILY_BOND"
@@ -3983,7 +4022,7 @@ func (e IfnetFamilyConstants) String() string {
 	case IFNET_FAMILY_VLAN:
 		return "IFNET_FAMILY_VLAN"
 	default:
-		return fmt.Sprintf("IfnetFamilyConstants(%d)", e)
+		return fmt.Sprintf("IfnetFamily(%d)", e)
 	}
 }
 
@@ -4260,18 +4299,18 @@ func (e Input) String() string {
 	}
 }
 
-type IoaudioenginetrapsConstants uint32
+type Ioaudioenginetraps uint32
 
 const (
-	KIOAudioEngineTrapPerformClientIO IoaudioenginetrapsConstants = 0
+	KIOAudioEngineTrapPerformClientIO Ioaudioenginetraps = 0
 )
 
-func (e IoaudioenginetrapsConstants) String() string {
+func (e Ioaudioenginetraps) String() string {
 	switch e {
 	case KIOAudioEngineTrapPerformClientIO:
 		return "KIOAudioEngineTrapPerformClientIO"
 	default:
-		return fmt.Sprintf("IoaudioenginetrapsConstants(%d)", e)
+		return fmt.Sprintf("Ioaudioenginetraps(%d)", e)
 	}
 }
 
@@ -8695,17 +8734,17 @@ func (e KCDTrackInfoAddressType) String() string {
 	}
 }
 
-type KCFormatConstants uint
+type KCFormat uint
 
 const (
-	KCFormatDynamic KCFormatConstants = 2
-	KCFormatFileset KCFormatConstants = 3
-	KCFormatKCGEN   KCFormatConstants = 4
-	KCFormatStatic  KCFormatConstants = 1
-	KCFormatUnknown KCFormatConstants = 0
+	KCFormatDynamic KCFormat = 2
+	KCFormatFileset KCFormat = 3
+	KCFormatKCGEN   KCFormat = 4
+	KCFormatStatic  KCFormat = 1
+	KCFormatUnknown KCFormat = 0
 )
 
-func (e KCFormatConstants) String() string {
+func (e KCFormat) String() string {
 	switch e {
 	case KCFormatDynamic:
 		return "KCFormatDynamic"
@@ -8718,7 +8757,7 @@ func (e KCFormatConstants) String() string {
 	case KCFormatUnknown:
 		return "KCFormatUnknown"
 	default:
-		return fmt.Sprintf("KCFormatConstants(%d)", e)
+		return fmt.Sprintf("KCFormat(%d)", e)
 	}
 }
 
@@ -9085,11 +9124,13 @@ func (e KClearHubFeature) String() string {
 	}
 }
 
-type KCoalition uint
+type KCoalition uint32
 
 const (
-	KCoalitionPrivileged KCoalition = 0x8
-	KCoalitionReaped     KCoalition = 0x4
+	KCoalitionPrivileged    KCoalition = 0x8
+	KCoalitionReaped        KCoalition = 0x4
+	KCoalitionTermRequested KCoalition = 1
+	KCoalitionTerminated    KCoalition = 2
 )
 
 func (e KCoalition) String() string {
@@ -9098,6 +9139,10 @@ func (e KCoalition) String() string {
 		return "KCoalitionPrivileged"
 	case KCoalitionReaped:
 		return "KCoalitionReaped"
+	case KCoalitionTermRequested:
+		return "KCoalitionTermRequested"
+	case KCoalitionTerminated:
+		return "KCoalitionTerminated"
 	default:
 		return fmt.Sprintf("KCoalition(%d)", e)
 	}
@@ -10716,7 +10761,7 @@ func (e KError) String() string {
 	}
 }
 
-type KExclave uint
+type KExclave uint32
 
 const (
 	KExclaveRPCActive        KExclave = 0x1
@@ -10737,7 +10782,7 @@ func (e KExclave) String() string {
 	}
 }
 
-type KExclaveAddressSpaceHave uint
+type KExclaveAddressSpaceHave uint64
 
 const (
 	KExclaveAddressSpaceHaveSlide KExclaveAddressSpaceHave = 0x1
@@ -10752,7 +10797,7 @@ func (e KExclaveAddressSpaceHave) String() string {
 	}
 }
 
-type KExclaveIpcStackEntryHave uint
+type KExclaveIpcStackEntryHave uint64
 
 const (
 	KExclaveIpcStackEntryHaveInvocationID KExclaveIpcStackEntryHave = 0x1
@@ -10770,7 +10815,7 @@ func (e KExclaveIpcStackEntryHave) String() string {
 	}
 }
 
-type KExclaveScresultHaveIPC uint
+type KExclaveScresultHaveIPC uint64
 
 const (
 	KExclaveScresultHaveIPCStack KExclaveScresultHaveIPC = 0x1
@@ -10785,15 +10830,18 @@ func (e KExclaveScresultHaveIPC) String() string {
 	}
 }
 
-type KExclaveTextLayoutLoadAddresses uint
+type KExclaveTextLayoutLoadAddresses uint64
 
 const (
+	KExclaveTextLayoutHasSharedCache         KExclaveTextLayoutLoadAddresses = 4
 	KExclaveTextLayoutLoadAddressesSynthetic KExclaveTextLayoutLoadAddresses = 0x1
 	KExclaveTextLayoutLoadAddressesUnslid    KExclaveTextLayoutLoadAddresses = 0x2
 )
 
 func (e KExclaveTextLayoutLoadAddresses) String() string {
 	switch e {
+	case KExclaveTextLayoutHasSharedCache:
+		return "KExclaveTextLayoutHasSharedCache"
 	case KExclaveTextLayoutLoadAddressesSynthetic:
 		return "KExclaveTextLayoutLoadAddressesSynthetic"
 	case KExclaveTextLayoutLoadAddressesUnslid:
@@ -28286,7 +28334,7 @@ func (e KSetHubDepth) String() string {
 	}
 }
 
-type KSharedCache uint
+type KSharedCache uint32
 
 const (
 	KSharedCacheAOT           KSharedCache = 0x4
@@ -28427,7 +28475,7 @@ func (e KSyncPositivePolarity) String() string {
 	}
 }
 
-type KTaskIs uint
+type KTaskIs uint32
 
 const (
 	KTaskIsTerminated KTaskIs = 0x1
@@ -28460,7 +28508,7 @@ func (e KTheDescriptionSignature) String() string {
 	}
 }
 
-type KThreadGroup uint
+type KThreadGroup uint32
 
 const (
 	KThreadGroupApplication   KThreadGroup = 0x2
@@ -29555,62 +29603,23 @@ func (e KUSBHostConnectionSpeed) String() string {
 	}
 }
 
-type KUSBHostConnectorType uint32
+type KUSBHostConnectorType uint
 
 const (
-	KUSB3TypeMicroABConnector KUSBHostConnectorType = 0x6
-	KUSB3TypeMicroBConnector  KUSBHostConnectorType = 0x5
-	KUSB3TypePowerBConnector  KUSBHostConnectorType = 0x7
-	KUSB3TypeStdAConnector    KUSBHostConnectorType = 0x3
-	KUSB3TypeStdBConnector    KUSBHostConnectorType = 0x4
-	KUSBProprietaryConnector  KUSBHostConnectorType = 0xff
-	KUSBTypeAConnector        KUSBHostConnectorType = 0
-	KUSBTypeExpressCard       KUSBHostConnectorType = 0x2
-	KUSBTypeMiniABConnector   KUSBHostConnectorType = 0x1
+	KUSBHostConnectorTypeA           KUSBHostConnectorType = 0
+	KUSBHostConnectorTypeExpressCard KUSBHostConnectorType = 0x2
+	KUSBHostConnectorTypeMiniAB      KUSBHostConnectorType = 0x1
+	KUSBHostConnectorTypeProprietary KUSBHostConnectorType = 0xff
+	KUSBHostConnectorTypeUSB3A       KUSBHostConnectorType = 0x3
+	KUSBHostConnectorTypeUSB3B       KUSBHostConnectorType = 0x4
+	KUSBHostConnectorTypeUSB3MicroAB KUSBHostConnectorType = 0x6
+	KUSBHostConnectorTypeUSB3MicroB  KUSBHostConnectorType = 0x5
+	KUSBHostConnectorTypeUSB3PowerB  KUSBHostConnectorType = 0x7
+	KUSBHostConnectorTypeUSBTypeC    KUSBHostConnectorType = 0x9
+	KUSBHostConnectorTypeUnknown     KUSBHostConnectorType = 0xfe
 )
 
 func (e KUSBHostConnectorType) String() string {
-	switch e {
-	case KUSB3TypeMicroABConnector:
-		return "KUSB3TypeMicroABConnector"
-	case KUSB3TypeMicroBConnector:
-		return "KUSB3TypeMicroBConnector"
-	case KUSB3TypePowerBConnector:
-		return "KUSB3TypePowerBConnector"
-	case KUSB3TypeStdAConnector:
-		return "KUSB3TypeStdAConnector"
-	case KUSB3TypeStdBConnector:
-		return "KUSB3TypeStdBConnector"
-	case KUSBProprietaryConnector:
-		return "KUSBProprietaryConnector"
-	case KUSBTypeAConnector:
-		return "KUSBTypeAConnector"
-	case KUSBTypeExpressCard:
-		return "KUSBTypeExpressCard"
-	case KUSBTypeMiniABConnector:
-		return "KUSBTypeMiniABConnector"
-	default:
-		return fmt.Sprintf("KUSBHostConnectorType(%d)", e)
-	}
-}
-
-type KUSBHostConnectorTypeConstants uint
-
-const (
-	KUSBHostConnectorTypeA           KUSBHostConnectorTypeConstants = 0
-	KUSBHostConnectorTypeExpressCard KUSBHostConnectorTypeConstants = 0x2
-	KUSBHostConnectorTypeMiniAB      KUSBHostConnectorTypeConstants = 0x1
-	KUSBHostConnectorTypeProprietary KUSBHostConnectorTypeConstants = 0xff
-	KUSBHostConnectorTypeUSB3A       KUSBHostConnectorTypeConstants = 0x3
-	KUSBHostConnectorTypeUSB3B       KUSBHostConnectorTypeConstants = 0x4
-	KUSBHostConnectorTypeUSB3MicroAB KUSBHostConnectorTypeConstants = 0x6
-	KUSBHostConnectorTypeUSB3MicroB  KUSBHostConnectorTypeConstants = 0x5
-	KUSBHostConnectorTypeUSB3PowerB  KUSBHostConnectorTypeConstants = 0x7
-	KUSBHostConnectorTypeUSBTypeC    KUSBHostConnectorTypeConstants = 0x9
-	KUSBHostConnectorTypeUnknown     KUSBHostConnectorTypeConstants = 0xfe
-)
-
-func (e KUSBHostConnectorTypeConstants) String() string {
 	switch e {
 	case KUSBHostConnectorTypeA:
 		return "KUSBHostConnectorTypeA"
@@ -29635,7 +29644,46 @@ func (e KUSBHostConnectorTypeConstants) String() string {
 	case KUSBHostConnectorTypeUnknown:
 		return "KUSBHostConnectorTypeUnknown"
 	default:
-		return fmt.Sprintf("KUSBHostConnectorTypeConstants(%d)", e)
+		return fmt.Sprintf("KUSBHostConnectorType(%d)", e)
+	}
+}
+
+type KUSBHostConnectorTypeEnum uint32
+
+const (
+	KUSB3TypeMicroABConnector KUSBHostConnectorTypeEnum = 0x6
+	KUSB3TypeMicroBConnector  KUSBHostConnectorTypeEnum = 0x5
+	KUSB3TypePowerBConnector  KUSBHostConnectorTypeEnum = 0x7
+	KUSB3TypeStdAConnector    KUSBHostConnectorTypeEnum = 0x3
+	KUSB3TypeStdBConnector    KUSBHostConnectorTypeEnum = 0x4
+	KUSBProprietaryConnector  KUSBHostConnectorTypeEnum = 0xff
+	KUSBTypeAConnector        KUSBHostConnectorTypeEnum = 0
+	KUSBTypeExpressCard       KUSBHostConnectorTypeEnum = 0x2
+	KUSBTypeMiniABConnector   KUSBHostConnectorTypeEnum = 0x1
+)
+
+func (e KUSBHostConnectorTypeEnum) String() string {
+	switch e {
+	case KUSB3TypeMicroABConnector:
+		return "KUSB3TypeMicroABConnector"
+	case KUSB3TypeMicroBConnector:
+		return "KUSB3TypeMicroBConnector"
+	case KUSB3TypePowerBConnector:
+		return "KUSB3TypePowerBConnector"
+	case KUSB3TypeStdAConnector:
+		return "KUSB3TypeStdAConnector"
+	case KUSB3TypeStdBConnector:
+		return "KUSB3TypeStdBConnector"
+	case KUSBProprietaryConnector:
+		return "KUSBProprietaryConnector"
+	case KUSBTypeAConnector:
+		return "KUSBTypeAConnector"
+	case KUSBTypeExpressCard:
+		return "KUSBTypeExpressCard"
+	case KUSBTypeMiniABConnector:
+		return "KUSBTypeMiniABConnector"
+	default:
+		return fmt.Sprintf("KUSBHostConnectorTypeEnum(%d)", e)
 	}
 }
 
@@ -30920,18 +30968,18 @@ func (e Kc) String() string {
 	}
 }
 
-type KcSt uint
+type KcSt uint32
 
 const (
 	KC_ST_CHAR   KcSt = 1
-	KC_ST_INT16  KcSt = 0
-	KC_ST_INT32  KcSt = 0
-	KC_ST_INT64  KcSt = 0
-	KC_ST_INT8   KcSt = 0
-	KC_ST_UINT16 KcSt = 0
-	KC_ST_UINT32 KcSt = 0
-	KC_ST_UINT64 KcSt = 0
-	KC_ST_UINT8  KcSt = 0
+	KC_ST_INT16  KcSt = 4
+	KC_ST_INT32  KcSt = 6
+	KC_ST_INT64  KcSt = 8
+	KC_ST_INT8   KcSt = 2
+	KC_ST_UINT16 KcSt = 5
+	KC_ST_UINT32 KcSt = 7
+	KC_ST_UINT64 KcSt = 9
+	KC_ST_UINT8  KcSt = 3
 )
 
 func (e KcSt) String() string {
@@ -30940,6 +30988,20 @@ func (e KcSt) String() string {
 		return "KC_ST_CHAR"
 	case KC_ST_INT16:
 		return "KC_ST_INT16"
+	case KC_ST_INT32:
+		return "KC_ST_INT32"
+	case KC_ST_INT64:
+		return "KC_ST_INT64"
+	case KC_ST_INT8:
+		return "KC_ST_INT8"
+	case KC_ST_UINT16:
+		return "KC_ST_UINT16"
+	case KC_ST_UINT32:
+		return "KC_ST_UINT32"
+	case KC_ST_UINT64:
+		return "KC_ST_UINT64"
+	case KC_ST_UINT8:
+		return "KC_ST_UINT8"
 	default:
 		return fmt.Sprintf("KcSt(%d)", e)
 	}
@@ -30961,29 +31023,37 @@ func (e Kcdct) String() string {
 	}
 }
 
-type KdCallbackConstants uint
+type KdCallback uint32
 
 const (
-	KD_CALLBACK_KDEBUG_DISABLED    KdCallbackConstants = 0
-	KD_CALLBACK_KDEBUG_ENABLED     KdCallbackConstants = 0
-	KD_CALLBACK_SNAPSHOT_STATE     KdCallbackConstants = 0
-	KD_CALLBACK_SYNC_FLUSH         KdCallbackConstants = 0
-	KD_CALLBACK_TYPEFILTER_CHANGED KdCallbackConstants = 0
+	KD_CALLBACK_KDEBUG_DISABLED    KdCallback = 1
+	KD_CALLBACK_KDEBUG_ENABLED     KdCallback = 0
+	KD_CALLBACK_SNAPSHOT_STATE     KdCallback = 4
+	KD_CALLBACK_SYNC_FLUSH         KdCallback = 2
+	KD_CALLBACK_TYPEFILTER_CHANGED KdCallback = 3
 )
 
-func (e KdCallbackConstants) String() string {
+func (e KdCallback) String() string {
 	switch e {
 	case KD_CALLBACK_KDEBUG_DISABLED:
 		return "KD_CALLBACK_KDEBUG_DISABLED"
+	case KD_CALLBACK_KDEBUG_ENABLED:
+		return "KD_CALLBACK_KDEBUG_ENABLED"
+	case KD_CALLBACK_SNAPSHOT_STATE:
+		return "KD_CALLBACK_SNAPSHOT_STATE"
+	case KD_CALLBACK_SYNC_FLUSH:
+		return "KD_CALLBACK_SYNC_FLUSH"
+	case KD_CALLBACK_TYPEFILTER_CHANGED:
+		return "KD_CALLBACK_TYPEFILTER_CHANGED"
 	default:
-		return fmt.Sprintf("KdCallbackConstants(%d)", e)
+		return fmt.Sprintf("KdCallback(%d)", e)
 	}
 }
 
-type KdcpContinuous uint
+type KdcpContinuous uint32
 
 const (
-	KDCP_CONTINUOUS_TIME KdcpContinuous = 0
+	KDCP_CONTINUOUS_TIME KdcpContinuous = 0x1
 )
 
 func (e KdcpContinuous) String() string {
@@ -30995,41 +31065,61 @@ func (e KdcpContinuous) String() string {
 	}
 }
 
-type KdebugFlags uint
+type KdebugFlags uint32
 
 const (
-	KDBG_BUFINIT          KdebugFlags = 0
-	KDBG_CONTINUOUS_TIME  KdebugFlags = 0
-	KDBG_DEBUGID_64       KdebugFlags = 0
-	KDBG_DISABLE_COPROCS  KdebugFlags = 0
-	KDBG_LP64             KdebugFlags = 0
-	KDBG_MAPINIT          KdebugFlags = 0
-	KDBG_MATCH_DISABLE    KdebugFlags = 0
-	KDBG_PIDCHECK         KdebugFlags = 0
-	KDBG_PIDEXCLUDE       KdebugFlags = 0
-	KDBG_TYPEFILTER_CHECK KdebugFlags = 0
+	KDBG_BUFINIT          KdebugFlags = 0x80000000
+	KDBG_CONTINUOUS_TIME  KdebugFlags = 0x200
+	KDBG_DEBUGID_64       KdebugFlags = 0x800000
+	KDBG_DISABLE_COPROCS  KdebugFlags = 0x400
+	KDBG_LP64             KdebugFlags = 0x100
+	KDBG_MAPINIT          KdebugFlags = 0x20
+	KDBG_MATCH_DISABLE    KdebugFlags = 0x800
+	KDBG_PIDCHECK         KdebugFlags = 0x10
+	KDBG_PIDEXCLUDE       KdebugFlags = 0x40
+	KDBG_TYPEFILTER_CHECK KdebugFlags = 0x400000
 )
 
 func (e KdebugFlags) String() string {
 	switch e {
 	case KDBG_BUFINIT:
 		return "KDBG_BUFINIT"
+	case KDBG_CONTINUOUS_TIME:
+		return "KDBG_CONTINUOUS_TIME"
+	case KDBG_DEBUGID_64:
+		return "KDBG_DEBUGID_64"
+	case KDBG_DISABLE_COPROCS:
+		return "KDBG_DISABLE_COPROCS"
+	case KDBG_LP64:
+		return "KDBG_LP64"
+	case KDBG_MAPINIT:
+		return "KDBG_MAPINIT"
+	case KDBG_MATCH_DISABLE:
+		return "KDBG_MATCH_DISABLE"
+	case KDBG_PIDCHECK:
+		return "KDBG_PIDCHECK"
+	case KDBG_PIDEXCLUDE:
+		return "KDBG_PIDEXCLUDE"
+	case KDBG_TYPEFILTER_CHECK:
+		return "KDBG_TYPEFILTER_CHECK"
 	default:
 		return fmt.Sprintf("KdebugFlags(%d)", e)
 	}
 }
 
-type KdebugLiveFlags uint
+type KdebugLiveFlags uint32
 
 const (
-	KDBG_NOWRAP  KdebugLiveFlags = 0
-	KDBG_WRAPPED KdebugLiveFlags = 0
+	KDBG_NOWRAP  KdebugLiveFlags = 0x2
+	KDBG_WRAPPED KdebugLiveFlags = 0x8
 )
 
 func (e KdebugLiveFlags) String() string {
 	switch e {
 	case KDBG_NOWRAP:
 		return "KDBG_NOWRAP"
+	case KDBG_WRAPPED:
+		return "KDBG_WRAPPED"
 	default:
 		return fmt.Sprintf("KdebugLiveFlags(%d)", e)
 	}
@@ -31052,23 +31142,37 @@ func (e KdpEvent) String() string {
 	}
 }
 
-type Kdtest uint
+type Kdtest uint32
 
 const (
-	KDTEST_ABSOLUTE_TIMESTAMP   Kdtest = 0
-	KDTEST_CONTINUOUS_TIMESTAMP Kdtest = 0
-	KDTEST_FUTURE_TIMESTAMP     Kdtest = 0
-	KDTEST_KERNEL_MACROS        Kdtest = 0
-	KDTEST_OLD_TIMESTAMP        Kdtest = 0
-	KDTEST_PAST_EVENT           Kdtest = 0
-	KDTEST_SETUP_COPROCESSOR    Kdtest = 0
-	KDTEST_SETUP_IOP            Kdtest = 0
+	KDTEST_ABSOLUTE_TIMESTAMP   Kdtest = 7
+	KDTEST_CONTINUOUS_TIMESTAMP Kdtest = 6
+	KDTEST_FUTURE_TIMESTAMP     Kdtest = 3
+	KDTEST_KERNEL_MACROS        Kdtest = 1
+	KDTEST_OLD_TIMESTAMP        Kdtest = 2
+	KDTEST_PAST_EVENT           Kdtest = 8
+	KDTEST_SETUP_COPROCESSOR    Kdtest = 5
+	KDTEST_SETUP_IOP            Kdtest = 4
 )
 
 func (e Kdtest) String() string {
 	switch e {
 	case KDTEST_ABSOLUTE_TIMESTAMP:
 		return "KDTEST_ABSOLUTE_TIMESTAMP"
+	case KDTEST_CONTINUOUS_TIMESTAMP:
+		return "KDTEST_CONTINUOUS_TIMESTAMP"
+	case KDTEST_FUTURE_TIMESTAMP:
+		return "KDTEST_FUTURE_TIMESTAMP"
+	case KDTEST_KERNEL_MACROS:
+		return "KDTEST_KERNEL_MACROS"
+	case KDTEST_OLD_TIMESTAMP:
+		return "KDTEST_OLD_TIMESTAMP"
+	case KDTEST_PAST_EVENT:
+		return "KDTEST_PAST_EVENT"
+	case KDTEST_SETUP_COPROCESSOR:
+		return "KDTEST_SETUP_COPROCESSOR"
+	case KDTEST_SETUP_IOP:
+		return "KDTEST_SETUP_IOP"
 	default:
 		return fmt.Sprintf("Kdtest(%d)", e)
 	}
@@ -31095,32 +31199,67 @@ func (e Kextint9Nmiintsource) String() string {
 	}
 }
 
-type Kf uint
+type Kf uint32
 
 const (
-	KF_COMPRSV_OVRD                          Kf = 0
-	KF_DISABLE_FP_POPC_ON_PGFLT              Kf = 0
-	KF_DISABLE_PROCREF_TRACKING_OVRD         Kf = 0
-	KF_DISABLE_PROD_TRC_VALIDATION           Kf = 0
-	KF_INTERRUPT_MASKED_DEBUG_OVRD           Kf = 0
-	KF_INTERRUPT_MASKED_DEBUG_STACKSHOT_OVRD Kf = 0
-	KF_IOTRACE_OVRD                          Kf = 0
-	KF_IO_TIMEOUT_OVRD                       Kf = 0
-	KF_MACH_ASSERT_OVRD                      Kf = 0
-	KF_MADVISE_FREE_DEBUG_OVRD               Kf = 0
-	KF_MATV_OVRD                             Kf = 0
-	KF_PMAPV_OVRD                            Kf = 0
-	KF_PREEMPTION_DISABLED_DEBUG_OVRD        Kf = 0
-	KF_SCHED_HYGIENE_DEBUG_PMC_OVRD          Kf = 0
-	KF_SERIAL_OVRD                           Kf = 0
-	KF_STACKSHOT_OVRD                        Kf = 0
-	KF_TRAPTRACE_OVRD                        Kf = 0
+	KF_COMPRESSOR_AGE_TRACKING_OVRD          Kf = 262144
+	KF_COMPRSV_OVRD                          Kf = 0x20
+	KF_DISABLE_FP_POPC_ON_PGFLT              Kf = 0x2000
+	KF_DISABLE_PROCREF_TRACKING_OVRD         Kf = 0x20000
+	KF_DISABLE_PROD_TRC_VALIDATION           Kf = 0x4000
+	KF_INTERRUPT_MASKED_DEBUG_OVRD           Kf = 0x40
+	KF_INTERRUPT_MASKED_DEBUG_STACKSHOT_OVRD Kf = 0x200
+	KF_IOTRACE_OVRD                          Kf = 0x100
+	KF_IO_TIMEOUT_OVRD                       Kf = 0x8000
+	KF_MACH_ASSERT_OVRD                      Kf = 0x800
+	KF_MADVISE_FREE_DEBUG_OVRD               Kf = 0x1000
+	KF_MATV_OVRD                             Kf = 0x8
+	KF_PMAPV_OVRD                            Kf = 0x4
+	KF_PREEMPTION_DISABLED_DEBUG_OVRD        Kf = 0x10000
+	KF_SCHED_HYGIENE_DEBUG_PMC_OVRD          Kf = 0x400
+	KF_SERIAL_OVRD                           Kf = 0x2
+	KF_STACKSHOT_OVRD                        Kf = 0x10
+	KF_TRAPTRACE_OVRD                        Kf = 0x80
 )
 
 func (e Kf) String() string {
 	switch e {
+	case KF_COMPRESSOR_AGE_TRACKING_OVRD:
+		return "KF_COMPRESSOR_AGE_TRACKING_OVRD"
 	case KF_COMPRSV_OVRD:
 		return "KF_COMPRSV_OVRD"
+	case KF_DISABLE_FP_POPC_ON_PGFLT:
+		return "KF_DISABLE_FP_POPC_ON_PGFLT"
+	case KF_DISABLE_PROCREF_TRACKING_OVRD:
+		return "KF_DISABLE_PROCREF_TRACKING_OVRD"
+	case KF_DISABLE_PROD_TRC_VALIDATION:
+		return "KF_DISABLE_PROD_TRC_VALIDATION"
+	case KF_INTERRUPT_MASKED_DEBUG_OVRD:
+		return "KF_INTERRUPT_MASKED_DEBUG_OVRD"
+	case KF_INTERRUPT_MASKED_DEBUG_STACKSHOT_OVRD:
+		return "KF_INTERRUPT_MASKED_DEBUG_STACKSHOT_OVRD"
+	case KF_IOTRACE_OVRD:
+		return "KF_IOTRACE_OVRD"
+	case KF_IO_TIMEOUT_OVRD:
+		return "KF_IO_TIMEOUT_OVRD"
+	case KF_MACH_ASSERT_OVRD:
+		return "KF_MACH_ASSERT_OVRD"
+	case KF_MADVISE_FREE_DEBUG_OVRD:
+		return "KF_MADVISE_FREE_DEBUG_OVRD"
+	case KF_MATV_OVRD:
+		return "KF_MATV_OVRD"
+	case KF_PMAPV_OVRD:
+		return "KF_PMAPV_OVRD"
+	case KF_PREEMPTION_DISABLED_DEBUG_OVRD:
+		return "KF_PREEMPTION_DISABLED_DEBUG_OVRD"
+	case KF_SCHED_HYGIENE_DEBUG_PMC_OVRD:
+		return "KF_SCHED_HYGIENE_DEBUG_PMC_OVRD"
+	case KF_SERIAL_OVRD:
+		return "KF_SERIAL_OVRD"
+	case KF_STACKSHOT_OVRD:
+		return "KF_STACKSHOT_OVRD"
+	case KF_TRAPTRACE_OVRD:
+		return "KF_TRAPTRACE_OVRD"
 	default:
 		return fmt.Sprintf("Kf(%d)", e)
 	}
@@ -39992,33 +40131,67 @@ func (e MachVmRangeTag) String() string {
 	}
 }
 
-type MacosPanicHeaderFlag uint
+type MacosPanicHeaderFlag uint64
 
 const (
-	MACOS_PANIC_HEADER_FLAG_COMPANION_PROC_INITIATED_PANIC                      MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_COREDUMP_COMPLETE                                   MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_COREDUMP_FAILED                                     MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_COREFILE_UNLINKED                                   MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_ENCRYPTED_COREDUMP_SKIPPED                          MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_INCOHERENT_PANICLOG                                 MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_INTEGRATED_COPROC_INITIATED_PANIC                   MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_KERNEL_COREDUMP_SKIPPED_EXCLUDE_REGIONS_UNAVAILABLE MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_NESTED_PANIC                                        MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_STACKSHOT_DATA_COMPRESSED                           MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_COMPRESS                           MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_DEBUGGERSYNC                       MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_ERROR                              MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_INCOMPLETE                         MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_NESTED                             MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_STACKSHOT_KERNEL_ONLY                               MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_STACKSHOT_SUCCEEDED                                 MacosPanicHeaderFlag = 0
-	MACOS_PANIC_HEADER_FLAG_USERSPACE_INITIATED_PANIC                           MacosPanicHeaderFlag = 0
+	MACOS_PANIC_HEADER_FLAG_COMPANION_PROC_INITIATED_PANIC                      MacosPanicHeaderFlag = 0x2
+	MACOS_PANIC_HEADER_FLAG_COREDUMP_COMPLETE                                   MacosPanicHeaderFlag = 0x100
+	MACOS_PANIC_HEADER_FLAG_COREDUMP_FAILED                                     MacosPanicHeaderFlag = 0x200
+	MACOS_PANIC_HEADER_FLAG_COREFILE_UNLINKED                                   MacosPanicHeaderFlag = 0x4000
+	MACOS_PANIC_HEADER_FLAG_ENCRYPTED_COREDUMP_SKIPPED                          MacosPanicHeaderFlag = 0x1000
+	MACOS_PANIC_HEADER_FLAG_INCOHERENT_PANICLOG                                 MacosPanicHeaderFlag = 0x8000
+	MACOS_PANIC_HEADER_FLAG_INTEGRATED_COPROC_INITIATED_PANIC                   MacosPanicHeaderFlag = 0x20000
+	MACOS_PANIC_HEADER_FLAG_KERNEL_COREDUMP_SKIPPED_EXCLUDE_REGIONS_UNAVAILABLE MacosPanicHeaderFlag = 0x2000
+	MACOS_PANIC_HEADER_FLAG_NESTED_PANIC                                        MacosPanicHeaderFlag = 0x1
+	MACOS_PANIC_HEADER_FLAG_STACKSHOT_DATA_COMPRESSED                           MacosPanicHeaderFlag = 0x8
+	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_COMPRESS                           MacosPanicHeaderFlag = 0x800
+	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_DEBUGGERSYNC                       MacosPanicHeaderFlag = 0x10
+	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_ERROR                              MacosPanicHeaderFlag = 0x20
+	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_INCOMPLETE                         MacosPanicHeaderFlag = 0x40
+	MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_NESTED                             MacosPanicHeaderFlag = 0x80
+	MACOS_PANIC_HEADER_FLAG_STACKSHOT_KERNEL_ONLY                               MacosPanicHeaderFlag = 0x400
+	MACOS_PANIC_HEADER_FLAG_STACKSHOT_SUCCEEDED                                 MacosPanicHeaderFlag = 0x4
+	MACOS_PANIC_HEADER_FLAG_USERSPACE_INITIATED_PANIC                           MacosPanicHeaderFlag = 0x10000
 )
 
 func (e MacosPanicHeaderFlag) String() string {
 	switch e {
 	case MACOS_PANIC_HEADER_FLAG_COMPANION_PROC_INITIATED_PANIC:
 		return "MACOS_PANIC_HEADER_FLAG_COMPANION_PROC_INITIATED_PANIC"
+	case MACOS_PANIC_HEADER_FLAG_COREDUMP_COMPLETE:
+		return "MACOS_PANIC_HEADER_FLAG_COREDUMP_COMPLETE"
+	case MACOS_PANIC_HEADER_FLAG_COREDUMP_FAILED:
+		return "MACOS_PANIC_HEADER_FLAG_COREDUMP_FAILED"
+	case MACOS_PANIC_HEADER_FLAG_COREFILE_UNLINKED:
+		return "MACOS_PANIC_HEADER_FLAG_COREFILE_UNLINKED"
+	case MACOS_PANIC_HEADER_FLAG_ENCRYPTED_COREDUMP_SKIPPED:
+		return "MACOS_PANIC_HEADER_FLAG_ENCRYPTED_COREDUMP_SKIPPED"
+	case MACOS_PANIC_HEADER_FLAG_INCOHERENT_PANICLOG:
+		return "MACOS_PANIC_HEADER_FLAG_INCOHERENT_PANICLOG"
+	case MACOS_PANIC_HEADER_FLAG_INTEGRATED_COPROC_INITIATED_PANIC:
+		return "MACOS_PANIC_HEADER_FLAG_INTEGRATED_COPROC_INITIATED_PANIC"
+	case MACOS_PANIC_HEADER_FLAG_KERNEL_COREDUMP_SKIPPED_EXCLUDE_REGIONS_UNAVAILABLE:
+		return "MACOS_PANIC_HEADER_FLAG_KERNEL_COREDUMP_SKIPPED_EXCLUDE_REGIONS_UNAVAILABLE"
+	case MACOS_PANIC_HEADER_FLAG_NESTED_PANIC:
+		return "MACOS_PANIC_HEADER_FLAG_NESTED_PANIC"
+	case MACOS_PANIC_HEADER_FLAG_STACKSHOT_DATA_COMPRESSED:
+		return "MACOS_PANIC_HEADER_FLAG_STACKSHOT_DATA_COMPRESSED"
+	case MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_COMPRESS:
+		return "MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_COMPRESS"
+	case MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_DEBUGGERSYNC:
+		return "MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_DEBUGGERSYNC"
+	case MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_ERROR:
+		return "MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_ERROR"
+	case MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_INCOMPLETE:
+		return "MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_INCOMPLETE"
+	case MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_NESTED:
+		return "MACOS_PANIC_HEADER_FLAG_STACKSHOT_FAILED_NESTED"
+	case MACOS_PANIC_HEADER_FLAG_STACKSHOT_KERNEL_ONLY:
+		return "MACOS_PANIC_HEADER_FLAG_STACKSHOT_KERNEL_ONLY"
+	case MACOS_PANIC_HEADER_FLAG_STACKSHOT_SUCCEEDED:
+		return "MACOS_PANIC_HEADER_FLAG_STACKSHOT_SUCCEEDED"
+	case MACOS_PANIC_HEADER_FLAG_USERSPACE_INITIATED_PANIC:
+		return "MACOS_PANIC_HEADER_FLAG_USERSPACE_INITIATED_PANIC"
 	default:
 		return fmt.Sprintf("MacosPanicHeaderFlag(%d)", e)
 	}
@@ -40185,27 +40358,27 @@ func (e MbufTso) String() string {
 	}
 }
 
-type MbufTypeConstants uint
+type MbufType uint
 
 const (
-	MBUF_TYPE_ATABLE  MbufTypeConstants = 7
-	MBUF_TYPE_CONTROL MbufTypeConstants = 14
-	MBUF_TYPE_DATA    MbufTypeConstants = 1
-	MBUF_TYPE_FREE    MbufTypeConstants = 0
-	MBUF_TYPE_FTABLE  MbufTypeConstants = 11
-	MBUF_TYPE_HEADER  MbufTypeConstants = 2
-	MBUF_TYPE_HTABLE  MbufTypeConstants = 6
-	MBUF_TYPE_IFADDR  MbufTypeConstants = 13
-	MBUF_TYPE_OOBDATA MbufTypeConstants = 15
-	MBUF_TYPE_PCB     MbufTypeConstants = 4
-	MBUF_TYPE_RIGHTS  MbufTypeConstants = 12
-	MBUF_TYPE_RTABLE  MbufTypeConstants = 5
-	MBUF_TYPE_SOCKET  MbufTypeConstants = 3
-	MBUF_TYPE_SONAME  MbufTypeConstants = 8
-	MBUF_TYPE_SOOPTS  MbufTypeConstants = 10
+	MBUF_TYPE_ATABLE  MbufType = 7
+	MBUF_TYPE_CONTROL MbufType = 14
+	MBUF_TYPE_DATA    MbufType = 1
+	MBUF_TYPE_FREE    MbufType = 0
+	MBUF_TYPE_FTABLE  MbufType = 11
+	MBUF_TYPE_HEADER  MbufType = 2
+	MBUF_TYPE_HTABLE  MbufType = 6
+	MBUF_TYPE_IFADDR  MbufType = 13
+	MBUF_TYPE_OOBDATA MbufType = 15
+	MBUF_TYPE_PCB     MbufType = 4
+	MBUF_TYPE_RIGHTS  MbufType = 12
+	MBUF_TYPE_RTABLE  MbufType = 5
+	MBUF_TYPE_SOCKET  MbufType = 3
+	MBUF_TYPE_SONAME  MbufType = 8
+	MBUF_TYPE_SOOPTS  MbufType = 10
 )
 
-func (e MbufTypeConstants) String() string {
+func (e MbufType) String() string {
 	switch e {
 	case MBUF_TYPE_ATABLE:
 		return "MBUF_TYPE_ATABLE"
@@ -40238,7 +40411,7 @@ func (e MbufTypeConstants) String() string {
 	case MBUF_TYPE_SOOPTS:
 		return "MBUF_TYPE_SOOPTS"
 	default:
-		return fmt.Sprintf("MbufTypeConstants(%d)", e)
+		return fmt.Sprintf("MbufType(%d)", e)
 	}
 }
 
@@ -40279,7 +40452,7 @@ func (e MccFlags) String() string {
 	}
 }
 
-type MicroSnapshotFlags uint
+type MicroSnapshotFlags uint32
 
 const (
 	KIORecord          MicroSnapshotFlags = 0x8
@@ -40287,8 +40460,10 @@ const (
 	KKernelThread      MicroSnapshotFlags = 0x40
 	KMACFRecord        MicroSnapshotFlags = 0x20
 	KPMIRecord         MicroSnapshotFlags = 0x10
+	KPageGrabRecord    MicroSnapshotFlags = 2
 	KTimerArmingRecord MicroSnapshotFlags = 0x2
 	KUserMode          MicroSnapshotFlags = 0x4
+	KVMFaultRecord     MicroSnapshotFlags = 128
 )
 
 func (e MicroSnapshotFlags) String() string {
@@ -40303,29 +40478,39 @@ func (e MicroSnapshotFlags) String() string {
 		return "KMACFRecord"
 	case KPMIRecord:
 		return "KPMIRecord"
-	case KTimerArmingRecord:
-		return "KTimerArmingRecord"
+	case KPageGrabRecord:
+		return "KPageGrabRecord"
 	case KUserMode:
 		return "KUserMode"
+	case KVMFaultRecord:
+		return "KVMFaultRecord"
 	default:
 		return fmt.Sprintf("MicroSnapshotFlags(%d)", e)
 	}
 }
 
-type MicrostackshotFlags uint
+type MicrostackshotFlags uint32
 
 const (
-	STACKSHOT_GET_KERNEL_MICROSTACKSHOT     MicrostackshotFlags = 0
-	STACKSHOT_GET_MICROSTACKSHOT            MicrostackshotFlags = 0
-	STACKSHOT_GLOBAL_MICROSTACKSHOT_DISABLE MicrostackshotFlags = 0
-	STACKSHOT_GLOBAL_MICROSTACKSHOT_ENABLE  MicrostackshotFlags = 0
-	STACKSHOT_SET_MICROSTACKSHOT_MARK       MicrostackshotFlags = 0
+	STACKSHOT_GET_KERNEL_MICROSTACKSHOT     MicrostackshotFlags = 0x8
+	STACKSHOT_GET_MICROSTACKSHOT            MicrostackshotFlags = 0x10
+	STACKSHOT_GLOBAL_MICROSTACKSHOT_DISABLE MicrostackshotFlags = 0x40
+	STACKSHOT_GLOBAL_MICROSTACKSHOT_ENABLE  MicrostackshotFlags = 0x20
+	STACKSHOT_SET_MICROSTACKSHOT_MARK       MicrostackshotFlags = 0x80
 )
 
 func (e MicrostackshotFlags) String() string {
 	switch e {
 	case STACKSHOT_GET_KERNEL_MICROSTACKSHOT:
 		return "STACKSHOT_GET_KERNEL_MICROSTACKSHOT"
+	case STACKSHOT_GET_MICROSTACKSHOT:
+		return "STACKSHOT_GET_MICROSTACKSHOT"
+	case STACKSHOT_GLOBAL_MICROSTACKSHOT_DISABLE:
+		return "STACKSHOT_GLOBAL_MICROSTACKSHOT_DISABLE"
+	case STACKSHOT_GLOBAL_MICROSTACKSHOT_ENABLE:
+		return "STACKSHOT_GLOBAL_MICROSTACKSHOT_ENABLE"
+	case STACKSHOT_SET_MICROSTACKSHOT_MARK:
+		return "STACKSHOT_SET_MICROSTACKSHOT_MARK"
 	default:
 		return fmt.Sprintf("MicrostackshotFlags(%d)", e)
 	}
@@ -40838,21 +41023,21 @@ func (e PriorityQueueEntry) String() string {
 	}
 }
 
-type ProcessorConstants uint32
+type Processor uint32
 
 const (
-	PROCESSOR_GENERAL   ProcessorConstants = 0x801
-	PROCESSOR_UNDEFINED ProcessorConstants = 0x800
+	PROCESSOR_GENERAL   Processor = 0x801
+	PROCESSOR_UNDEFINED Processor = 0x800
 )
 
-func (e ProcessorConstants) String() string {
+func (e Processor) String() string {
 	switch e {
 	case PROCESSOR_GENERAL:
 		return "PROCESSOR_GENERAL"
 	case PROCESSOR_UNDEFINED:
 		return "PROCESSOR_UNDEFINED"
 	default:
-		return fmt.Sprintf("ProcessorConstants(%d)", e)
+		return fmt.Sprintf("Processor(%d)", e)
 	}
 }
 
@@ -41057,21 +41242,21 @@ func (e SockEvt) String() string {
 	}
 }
 
-type SockoptConstants uint
+type Sockopt uint
 
 const (
-	Sockopt_get SockoptConstants = 1
-	Sockopt_set SockoptConstants = 2
+	Sockopt_get Sockopt = 1
+	Sockopt_set Sockopt = 2
 )
 
-func (e SockoptConstants) String() string {
+func (e Sockopt) String() string {
 	switch e {
 	case Sockopt_get:
 		return "Sockopt_get"
 	case Sockopt_set:
 		return "Sockopt_set"
 	default:
-		return fmt.Sprintf("SockoptConstants(%d)", e)
+		return fmt.Sprintf("Sockopt(%d)", e)
 	}
 }
 
@@ -41127,44 +41312,103 @@ func (e SptmRefcount) String() string {
 	}
 }
 
-type StackshotFlagsConstants uint
+type StackshotFlagsConstants uint64
 
 const (
-	STACKSHOT_ACTIVE_KERNEL_THREADS_ONLY       StackshotFlagsConstants = 0
-	STACKSHOT_ASID                             StackshotFlagsConstants = 0
-	STACKSHOT_COLLECT_DELTA_SNAPSHOT           StackshotFlagsConstants = 0
-	STACKSHOT_COLLECT_SHAREDCACHE_LAYOUT       StackshotFlagsConstants = 0
-	STACKSHOT_DISABLE_LATENCY_INFO             StackshotFlagsConstants = 0
-	STACKSHOT_DO_COMPRESS                      StackshotFlagsConstants = 0
-	STACKSHOT_ENABLE_BT_FAULTING               StackshotFlagsConstants = 0
-	STACKSHOT_ENABLE_UUID_FAULTING             StackshotFlagsConstants = 0
-	STACKSHOT_EXCLAVES                         StackshotFlagsConstants = 0
-	STACKSHOT_FROM_PANIC                       StackshotFlagsConstants = 0
-	STACKSHOT_GET_BOOT_PROFILE                 StackshotFlagsConstants = 0
-	STACKSHOT_GET_DQ                           StackshotFlagsConstants = 0
-	STACKSHOT_GET_GLOBAL_MEM_STATS             StackshotFlagsConstants = 0
-	STACKSHOT_INCLUDE_DRIVER_THREADS_IN_KERNEL StackshotFlagsConstants = 0
-	STACKSHOT_INSTRS_CYCLES                    StackshotFlagsConstants = 0
-	STACKSHOT_KCDATA_FORMAT                    StackshotFlagsConstants = 0
-	STACKSHOT_NO_IO_STATS                      StackshotFlagsConstants = 0
-	STACKSHOT_PAGE_TABLES                      StackshotFlagsConstants = 0
-	STACKSHOT_RETRIEVE_EXISTING_BUFFER         StackshotFlagsConstants = 0
-	STACKSHOT_SAVE_DYLD_COMPACTINFO            StackshotFlagsConstants = 0
-	STACKSHOT_SAVE_IMP_DONATION_PIDS           StackshotFlagsConstants = 0
-	STACKSHOT_SAVE_IN_KERNEL_BUFFER            StackshotFlagsConstants = 0
-	STACKSHOT_SAVE_JETSAM_COALITIONS           StackshotFlagsConstants = 0
-	STACKSHOT_SAVE_KEXT_LOADINFO               StackshotFlagsConstants = 0
-	STACKSHOT_SAVE_LOADINFO                    StackshotFlagsConstants = 0
-	STACKSHOT_SKIP_EXCLAVES                    StackshotFlagsConstants = 0
-	STACKSHOT_THREAD_GROUP                     StackshotFlagsConstants = 0
-	STACKSHOT_THREAD_WAITINFO                  StackshotFlagsConstants = 0
-	STACKSHOT_TRYLOCK                          StackshotFlagsConstants = 0
+	STACKSHOT_ACTIVE_KERNEL_THREADS_ONLY       StackshotFlagsConstants = 0x100
+	STACKSHOT_ASID                             StackshotFlagsConstants = 0x10000000
+	STACKSHOT_COLLECT_DELTA_SNAPSHOT           StackshotFlagsConstants = 0x40000
+	STACKSHOT_COLLECT_SHAREDCACHE_LAYOUT       StackshotFlagsConstants = 0x80000
+	STACKSHOT_DISABLE_LATENCY_INFO             StackshotFlagsConstants = 0x40000000
+	STACKSHOT_DO_COMPRESS                      StackshotFlagsConstants = 0x400
+	STACKSHOT_ENABLE_BT_FAULTING               StackshotFlagsConstants = 0x20000
+	STACKSHOT_ENABLE_UUID_FAULTING             StackshotFlagsConstants = 0x200000
+	STACKSHOT_EXCLAVES                         StackshotFlagsConstants = 0x200000000
+	STACKSHOT_FROM_PANIC                       StackshotFlagsConstants = 0x400000
+	STACKSHOT_GET_BOOT_PROFILE                 StackshotFlagsConstants = 0x200
+	STACKSHOT_GET_DQ                           StackshotFlagsConstants = 0x1
+	STACKSHOT_GET_GLOBAL_MEM_STATS             StackshotFlagsConstants = 0x4
+	STACKSHOT_INCLUDE_DRIVER_THREADS_IN_KERNEL StackshotFlagsConstants = 0x100000000
+	STACKSHOT_INSTRS_CYCLES                    StackshotFlagsConstants = 0x8000000
+	STACKSHOT_KCDATA_FORMAT                    StackshotFlagsConstants = 0x10000
+	STACKSHOT_MTEINFO                          StackshotFlagsConstants = 34359738368
+	STACKSHOT_NO_IO_STATS                      StackshotFlagsConstants = 0x800000
+	STACKSHOT_PAGE_TABLES                      StackshotFlagsConstants = 0x20000000
+	STACKSHOT_RETRIEVE_EXISTING_BUFFER         StackshotFlagsConstants = 0x8000
+	STACKSHOT_SAVE_DYLD_COMPACTINFO            StackshotFlagsConstants = 0x80000000
+	STACKSHOT_SAVE_IMP_DONATION_PIDS           StackshotFlagsConstants = 0x2000
+	STACKSHOT_SAVE_IN_KERNEL_BUFFER            StackshotFlagsConstants = 0x4000
+	STACKSHOT_SAVE_JETSAM_COALITIONS           StackshotFlagsConstants = 0x4000000
+	STACKSHOT_SAVE_KEXT_LOADINFO               StackshotFlagsConstants = 0x8
+	STACKSHOT_SAVE_LOADINFO                    StackshotFlagsConstants = 0x2
+	STACKSHOT_SKIP_EXCLAVES                    StackshotFlagsConstants = 0x400000000
+	STACKSHOT_THREAD_GROUP                     StackshotFlagsConstants = 0x2000000
+	STACKSHOT_THREAD_WAITINFO                  StackshotFlagsConstants = 0x1000000
+	STACKSHOT_TRYLOCK                          StackshotFlagsConstants = 0x100000
 )
 
 func (e StackshotFlagsConstants) String() string {
 	switch e {
 	case STACKSHOT_ACTIVE_KERNEL_THREADS_ONLY:
 		return "STACKSHOT_ACTIVE_KERNEL_THREADS_ONLY"
+	case STACKSHOT_ASID:
+		return "STACKSHOT_ASID"
+	case STACKSHOT_COLLECT_DELTA_SNAPSHOT:
+		return "STACKSHOT_COLLECT_DELTA_SNAPSHOT"
+	case STACKSHOT_COLLECT_SHAREDCACHE_LAYOUT:
+		return "STACKSHOT_COLLECT_SHAREDCACHE_LAYOUT"
+	case STACKSHOT_DISABLE_LATENCY_INFO:
+		return "STACKSHOT_DISABLE_LATENCY_INFO"
+	case STACKSHOT_DO_COMPRESS:
+		return "STACKSHOT_DO_COMPRESS"
+	case STACKSHOT_ENABLE_BT_FAULTING:
+		return "STACKSHOT_ENABLE_BT_FAULTING"
+	case STACKSHOT_ENABLE_UUID_FAULTING:
+		return "STACKSHOT_ENABLE_UUID_FAULTING"
+	case STACKSHOT_EXCLAVES:
+		return "STACKSHOT_EXCLAVES"
+	case STACKSHOT_FROM_PANIC:
+		return "STACKSHOT_FROM_PANIC"
+	case STACKSHOT_GET_BOOT_PROFILE:
+		return "STACKSHOT_GET_BOOT_PROFILE"
+	case STACKSHOT_GET_DQ:
+		return "STACKSHOT_GET_DQ"
+	case STACKSHOT_GET_GLOBAL_MEM_STATS:
+		return "STACKSHOT_GET_GLOBAL_MEM_STATS"
+	case STACKSHOT_INCLUDE_DRIVER_THREADS_IN_KERNEL:
+		return "STACKSHOT_INCLUDE_DRIVER_THREADS_IN_KERNEL"
+	case STACKSHOT_INSTRS_CYCLES:
+		return "STACKSHOT_INSTRS_CYCLES"
+	case STACKSHOT_KCDATA_FORMAT:
+		return "STACKSHOT_KCDATA_FORMAT"
+	case STACKSHOT_MTEINFO:
+		return "STACKSHOT_MTEINFO"
+	case STACKSHOT_NO_IO_STATS:
+		return "STACKSHOT_NO_IO_STATS"
+	case STACKSHOT_PAGE_TABLES:
+		return "STACKSHOT_PAGE_TABLES"
+	case STACKSHOT_RETRIEVE_EXISTING_BUFFER:
+		return "STACKSHOT_RETRIEVE_EXISTING_BUFFER"
+	case STACKSHOT_SAVE_DYLD_COMPACTINFO:
+		return "STACKSHOT_SAVE_DYLD_COMPACTINFO"
+	case STACKSHOT_SAVE_IMP_DONATION_PIDS:
+		return "STACKSHOT_SAVE_IMP_DONATION_PIDS"
+	case STACKSHOT_SAVE_IN_KERNEL_BUFFER:
+		return "STACKSHOT_SAVE_IN_KERNEL_BUFFER"
+	case STACKSHOT_SAVE_JETSAM_COALITIONS:
+		return "STACKSHOT_SAVE_JETSAM_COALITIONS"
+	case STACKSHOT_SAVE_KEXT_LOADINFO:
+		return "STACKSHOT_SAVE_KEXT_LOADINFO"
+	case STACKSHOT_SAVE_LOADINFO:
+		return "STACKSHOT_SAVE_LOADINFO"
+	case STACKSHOT_SKIP_EXCLAVES:
+		return "STACKSHOT_SKIP_EXCLAVES"
+	case STACKSHOT_THREAD_GROUP:
+		return "STACKSHOT_THREAD_GROUP"
+	case STACKSHOT_THREAD_WAITINFO:
+		return "STACKSHOT_THREAD_WAITINFO"
+	case STACKSHOT_TRYLOCK:
+		return "STACKSHOT_TRYLOCK"
 	default:
 		return fmt.Sprintf("StackshotFlagsConstants(%d)", e)
 	}
@@ -41262,23 +41506,23 @@ func (e TUSBLPMExitLatency) String() string {
 	}
 }
 
-type TaskConstants int32
+type Task int32
 
 const (
-	TASK_BACKGROUND_APPLICATION TaskConstants = 2
-	TASK_CONTROL_APPLICATION    TaskConstants = 3
-	TASK_DARWINBG_APPLICATION   TaskConstants = 8
-	TASK_DEFAULT_APPLICATION    TaskConstants = 7
-	TASK_FOREGROUND_APPLICATION TaskConstants = 1
-	TASK_GRAPHICS_SERVER        TaskConstants = 4
-	TASK_NONUI_APPLICATION      TaskConstants = 6
-	TASK_RENICED                TaskConstants = -1
-	TASK_THROTTLE_APPLICATION   TaskConstants = 5
-	TASK_UNSPECIFIED            TaskConstants = 0
-	TASK_USER_INIT_APPLICATION  TaskConstants = 9
+	TASK_BACKGROUND_APPLICATION Task = 2
+	TASK_CONTROL_APPLICATION    Task = 3
+	TASK_DARWINBG_APPLICATION   Task = 8
+	TASK_DEFAULT_APPLICATION    Task = 7
+	TASK_FOREGROUND_APPLICATION Task = 1
+	TASK_GRAPHICS_SERVER        Task = 4
+	TASK_NONUI_APPLICATION      Task = 6
+	TASK_RENICED                Task = -1
+	TASK_THROTTLE_APPLICATION   Task = 5
+	TASK_UNSPECIFIED            Task = 0
+	TASK_USER_INIT_APPLICATION  Task = 9
 )
 
-func (e TaskConstants) String() string {
+func (e Task) String() string {
 	switch e {
 	case TASK_BACKGROUND_APPLICATION:
 		return "TASK_BACKGROUND_APPLICATION"
@@ -41303,7 +41547,7 @@ func (e TaskConstants) String() string {
 	case TASK_USER_INIT_APPLICATION:
 		return "TASK_USER_INIT_APPLICATION"
 	default:
-		return fmt.Sprintf("TaskConstants(%d)", e)
+		return fmt.Sprintf("Task(%d)", e)
 	}
 }
 
@@ -41335,16 +41579,20 @@ const (
 	KTaskDyldCompactInfoTooBig                  TaskSnapshotFlags = 0x200000000
 	KTaskDyldCompactInfoTriedFault              TaskSnapshotFlags = 0x1000000000
 	KTaskExtDarwinBG                            TaskSnapshotFlags = 0x80
+	KTaskHasAssertion                           TaskSnapshotFlags = 4398046511104
+	KTaskIsActive                               TaskSnapshotFlags = 1099511627776
 	KTaskIsBoosted                              TaskSnapshotFlags = 0x800
 	KTaskIsDirty                                TaskSnapshotFlags = 0x10000
 	KTaskIsDirtyTracked                         TaskSnapshotFlags = 0x4000000
 	KTaskIsForeground                           TaskSnapshotFlags = 0x400
 	KTaskIsImpDonor                             TaskSnapshotFlags = 0x4000
 	KTaskIsLiveImpDonor                         TaskSnapshotFlags = 0x8000
+	KTaskIsManaged                              TaskSnapshotFlags = 2199023255552
 	KTaskIsSuppressed                           TaskSnapshotFlags = 0x1000
 	KTaskIsTimerThrottled                       TaskSnapshotFlags = 0x2000
 	KTaskIsTranslated                           TaskSnapshotFlags = 0x10000000
 	KTaskRsrcFlagged                            TaskSnapshotFlags = 0x4
+	KTaskRunawayMitigation                      TaskSnapshotFlags = 549755813888
 	KTaskSharedRegionInfoUnavailable            TaskSnapshotFlags = 0x800000
 	KTaskSharedRegionNone                       TaskSnapshotFlags = 0x20000000
 	KTaskSharedRegionOther                      TaskSnapshotFlags = 0x80000000
@@ -41385,6 +41633,10 @@ func (e TaskSnapshotFlags) String() string {
 		return "KTaskDyldCompactInfoTriedFault"
 	case KTaskExtDarwinBG:
 		return "KTaskExtDarwinBG"
+	case KTaskHasAssertion:
+		return "KTaskHasAssertion"
+	case KTaskIsActive:
+		return "KTaskIsActive"
 	case KTaskIsBoosted:
 		return "KTaskIsBoosted"
 	case KTaskIsDirty:
@@ -41397,6 +41649,8 @@ func (e TaskSnapshotFlags) String() string {
 		return "KTaskIsImpDonor"
 	case KTaskIsLiveImpDonor:
 		return "KTaskIsLiveImpDonor"
+	case KTaskIsManaged:
+		return "KTaskIsManaged"
 	case KTaskIsSuppressed:
 		return "KTaskIsSuppressed"
 	case KTaskIsTimerThrottled:
@@ -41405,6 +41659,8 @@ func (e TaskSnapshotFlags) String() string {
 		return "KTaskIsTranslated"
 	case KTaskRsrcFlagged:
 		return "KTaskRsrcFlagged"
+	case KTaskRunawayMitigation:
+		return "KTaskRunawayMitigation"
 	case KTaskSharedRegionInfoUnavailable:
 		return "KTaskSharedRegionInfoUnavailable"
 	case KTaskSharedRegionNone:
@@ -41529,17 +41785,19 @@ func (e TcpConnectionServer) String() string {
 	}
 }
 
-type TelemetryNotice uint
+type TelemetryNotice uint32
 
 const (
 	TELEMETRY_NOTICE_BASE                  TelemetryNotice = 0
-	TELEMETRY_NOTICE_KERNEL_MICROSTACKSHOT TelemetryNotice = 0
+	TELEMETRY_NOTICE_KERNEL_MICROSTACKSHOT TelemetryNotice = 0x1
 )
 
 func (e TelemetryNotice) String() string {
 	switch e {
 	case TELEMETRY_NOTICE_BASE:
 		return "TELEMETRY_NOTICE_BASE"
+	case TELEMETRY_NOTICE_KERNEL_MICROSTACKSHOT:
+		return "TELEMETRY_NOTICE_KERNEL_MICROSTACKSHOT"
 	default:
 		return fmt.Sprintf("TelemetryNotice(%d)", e)
 	}
@@ -41603,18 +41861,18 @@ func (e TerminationState) String() string {
 	}
 }
 
-type ThreadCallOptionsConstants uint
+type ThreadCallOptions uint32
 
 const (
-	THREAD_CALL_OPTIONS_ONCE ThreadCallOptionsConstants = 0x1
+	THREAD_CALL_OPTIONS_ONCE ThreadCallOptions = 0x1
 )
 
-func (e ThreadCallOptionsConstants) String() string {
+func (e ThreadCallOptions) String() string {
 	switch e {
 	case THREAD_CALL_OPTIONS_ONCE:
 		return "THREAD_CALL_OPTIONS_ONCE"
 	default:
-		return fmt.Sprintf("ThreadCallOptionsConstants(%d)", e)
+		return fmt.Sprintf("ThreadCallOptions(%d)", e)
 	}
 }
 
@@ -41649,7 +41907,7 @@ func (e ThreadCallPriority) String() string {
 	}
 }
 
-type ThreadSnapshotFlags uint
+type ThreadSnapshotFlags uint32
 
 const (
 	KGlobalForcedIdle       ThreadSnapshotFlags = 0x100
@@ -42411,45 +42669,142 @@ func (e VnodeVerifyFlags) String() string {
 	}
 }
 
-type Vt uint
+type Vt uint32
 
 const (
-	VT_BINDFS Vt = 0
-	VT_HFS    Vt = 0
-	VT_NON    Vt = 0
-	VT_NULL   Vt = 0
-	VT_PORTAL Vt = 0
+	VT_AFP      Vt = 21
+	VT_AFS      Vt = 13
+	VT_APFS     Vt = 25
+	VT_BINDFS   Vt = 27
+	VT_CDDA     Vt = 22
+	VT_CIFS     Vt = 23
+	VT_DEVFS    Vt = 18
+	VT_FDESC    Vt = 7
+	VT_HFS      Vt = 16
+	VT_ISOFS    Vt = 14
+	VT_KERNFS   Vt = 11
+	VT_LFS      Vt = 5
+	VT_LOCKERFS Vt = 26
+	VT_LOFS     Vt = 6
+	VT_MFS      Vt = 3
+	VT_MOCKFS   Vt = 15
+	VT_MSDOSFS  Vt = 4
+	VT_NFS      Vt = 2
+	VT_NON      Vt = 0
+	VT_NULL     Vt = 9
+	VT_OTHER    Vt = 24
+	VT_PORTAL   Vt = 8
+	VT_PROCFS   Vt = 12
+	VT_UDF      Vt = 20
+	VT_UFS      Vt = 1
+	VT_UMAP     Vt = 10
+	VT_WEBDAV   Vt = 19
+	VT_ZFS      Vt = 17
 )
 
 func (e Vt) String() string {
 	switch e {
+	case VT_AFP:
+		return "VT_AFP"
+	case VT_AFS:
+		return "VT_AFS"
+	case VT_APFS:
+		return "VT_APFS"
 	case VT_BINDFS:
 		return "VT_BINDFS"
+	case VT_CDDA:
+		return "VT_CDDA"
+	case VT_CIFS:
+		return "VT_CIFS"
+	case VT_DEVFS:
+		return "VT_DEVFS"
+	case VT_FDESC:
+		return "VT_FDESC"
+	case VT_HFS:
+		return "VT_HFS"
+	case VT_ISOFS:
+		return "VT_ISOFS"
+	case VT_KERNFS:
+		return "VT_KERNFS"
+	case VT_LFS:
+		return "VT_LFS"
+	case VT_LOCKERFS:
+		return "VT_LOCKERFS"
+	case VT_LOFS:
+		return "VT_LOFS"
+	case VT_MFS:
+		return "VT_MFS"
+	case VT_MOCKFS:
+		return "VT_MOCKFS"
+	case VT_MSDOSFS:
+		return "VT_MSDOSFS"
+	case VT_NFS:
+		return "VT_NFS"
+	case VT_NON:
+		return "VT_NON"
+	case VT_NULL:
+		return "VT_NULL"
+	case VT_OTHER:
+		return "VT_OTHER"
+	case VT_PORTAL:
+		return "VT_PORTAL"
+	case VT_PROCFS:
+		return "VT_PROCFS"
+	case VT_UDF:
+		return "VT_UDF"
+	case VT_UFS:
+		return "VT_UFS"
+	case VT_UMAP:
+		return "VT_UMAP"
+	case VT_WEBDAV:
+		return "VT_WEBDAV"
+	case VT_ZFS:
+		return "VT_ZFS"
 	default:
 		return fmt.Sprintf("Vt(%d)", e)
 	}
 }
 
-type Vtype uint
+type Vtype uint32
 
 const (
-	VBAD  Vtype = 0
-	VBLK  Vtype = 0
-	VCHR  Vtype = 0
-	VCPLX Vtype = 0
-	VDIR  Vtype = 0
-	VFIFO Vtype = 0
-	VLNK  Vtype = 0
+	VBAD  Vtype = 8
+	VBLK  Vtype = 3
+	VCHR  Vtype = 4
+	VCPLX Vtype = 10
+	VDIR  Vtype = 2
+	VFIFO Vtype = 7
+	VLNK  Vtype = 5
 	VNON  Vtype = 0
-	VREG  Vtype = 0
-	VSOCK Vtype = 0
-	VSTR  Vtype = 0
+	VREG  Vtype = 1
+	VSOCK Vtype = 6
+	VSTR  Vtype = 9
 )
 
 func (e Vtype) String() string {
 	switch e {
 	case VBAD:
 		return "VBAD"
+	case VBLK:
+		return "VBLK"
+	case VCHR:
+		return "VCHR"
+	case VCPLX:
+		return "VCPLX"
+	case VDIR:
+		return "VDIR"
+	case VFIFO:
+		return "VFIFO"
+	case VLNK:
+		return "VLNK"
+	case VNON:
+		return "VNON"
+	case VREG:
+		return "VREG"
+	case VSOCK:
+		return "VSOCK"
+	case VSTR:
+		return "VSTR"
 	default:
 		return fmt.Sprintf("Vtype(%d)", e)
 	}

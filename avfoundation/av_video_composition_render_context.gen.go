@@ -59,11 +59,6 @@ func (ac AVVideoCompositionRenderContextClass) Alloc() AVVideoCompositionRenderC
 //   - [AVVideoCompositionRenderContext.RenderTransform]: A transform to apply to the source image.
 //   - [AVVideoCompositionRenderContext.Size]: The width and height for the rendering frames.
 //
-// # Getting pixel and edge width information
-//
-//   - [AVVideoCompositionRenderContext.EdgeWidths]: The width of the edge processing region on the left, top, right, and bottom edges, in pixels.
-//   - [AVVideoCompositionRenderContext.PixelAspectRatio]: The pixel aspect ratio for rendered frames.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionRenderContext
 type AVVideoCompositionRenderContext struct {
 	objectivec.Object
@@ -90,11 +85,6 @@ func AVVideoCompositionRenderContextFromID(id objc.ID) AVVideoCompositionRenderC
 //   - [IAVVideoCompositionRenderContext.RenderTransform]: A transform to apply to the source image.
 //   - [IAVVideoCompositionRenderContext.Size]: The width and height for the rendering frames.
 //
-// # Getting pixel and edge width information
-//
-//   - [IAVVideoCompositionRenderContext.EdgeWidths]: The width of the edge processing region on the left, top, right, and bottom edges, in pixels.
-//   - [IAVVideoCompositionRenderContext.PixelAspectRatio]: The pixel aspect ratio for rendered frames.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionRenderContext
 type IAVVideoCompositionRenderContext interface {
 	objectivec.IObject
@@ -111,13 +101,6 @@ type IAVVideoCompositionRenderContext interface {
 	RenderTransform() corefoundation.CGAffineTransform
 	// The width and height for the rendering frames.
 	Size() corefoundation.CGSize
-
-	// Topic: Getting pixel and edge width information
-
-	// The width of the edge processing region on the left, top, right, and bottom edges, in pixels.
-	EdgeWidths() AVEdgeWidths
-	// The pixel aspect ratio for rendered frames.
-	PixelAspectRatio() AVPixelAspectRatio
 }
 
 // Init initializes the instance.
@@ -139,12 +122,8 @@ func NewAVVideoCompositionRenderContext() AVVideoCompositionRenderContext {
 	return rv
 }
 
-// Deprecated: Use [NewAVVideoCompositionRenderContext] instead.
-//
-//go:fix inline
-func NewVideoCompositionRenderContext() AVVideoCompositionRenderContext {
-	return NewAVVideoCompositionRenderContext()
-}
+// Deprecated: use NewAVVideoCompositionRenderContext instead.
+var NewVideoCompositionRenderContext = NewAVVideoCompositionRenderContext
 
 // The video composition being rendered.
 //
@@ -200,21 +179,4 @@ func (v AVVideoCompositionRenderContext) RenderTransform() corefoundation.CGAffi
 func (v AVVideoCompositionRenderContext) Size() corefoundation.CGSize {
 	rv := objc.Send[corefoundation.CGSize](v.ID, objc.Sel("size"))
 	return corefoundation.CGSize(rv)
-}
-
-// The width of the edge processing region on the left, top, right, and bottom
-// edges, in pixels.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionRenderContext/edgeWidths
-func (v AVVideoCompositionRenderContext) EdgeWidths() AVEdgeWidths {
-	rv := objc.Send[AVEdgeWidths](v.ID, objc.Sel("edgeWidths"))
-	return AVEdgeWidths(rv)
-}
-
-// The pixel aspect ratio for rendered frames.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionRenderContext/pixelAspectRatio
-func (v AVVideoCompositionRenderContext) PixelAspectRatio() AVPixelAspectRatio {
-	rv := objc.Send[AVPixelAspectRatio](v.ID, objc.Sel("pixelAspectRatio"))
-	return AVPixelAspectRatio(rv)
 }

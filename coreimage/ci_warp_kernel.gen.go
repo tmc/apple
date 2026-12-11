@@ -131,12 +131,8 @@ func NewCIWarpKernel() CIWarpKernel {
 	return rv
 }
 
-// Deprecated: Use [NewCIWarpKernel] instead.
-//
-//go:fix inline
-func NewWarpKernel() CIWarpKernel {
-	return NewCIWarpKernel()
-}
+// Deprecated: use NewCIWarpKernel instead.
+var NewWarpKernel = NewCIWarpKernel
 
 // Creates a single kernel object using a Metal Shading Language (MSL) kernel
 // function.
@@ -217,12 +213,8 @@ func NewCIWarpKernelWithFunctionNameFromMetalLibraryDataError(name string, data 
 	return CIWarpKernelFromID(rv), nil
 }
 
-// Deprecated: Use [NewCIWarpKernelWithFunctionNameFromMetalLibraryDataError] instead.
-//
-//go:fix inline
-func NewWarpKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIWarpKernel, error) {
-	return NewCIWarpKernelWithFunctionNameFromMetalLibraryDataError(name, data)
-}
+// Deprecated: use NewCIWarpKernelWithFunctionNameFromMetalLibraryDataError instead.
+var NewWarpKernelWithFunctionNameFromMetalLibraryDataError = NewCIWarpKernelWithFunctionNameFromMetalLibraryDataError
 
 // Creates a single kernel object using a Metal Shading Language kernel
 // function with optional pixel format.
@@ -259,12 +251,8 @@ func NewCIWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(n
 	return CIWarpKernelFromID(rv), nil
 }
 
-// Deprecated: Use [NewCIWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError] instead.
-//
-//go:fix inline
-func NewWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIWarpKernel, error) {
-	return NewCIWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name, data, format)
-}
+// Deprecated: use NewCIWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError instead.
+var NewWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError = NewCIWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError
 
 // Creates a warp kernel object from the specified kernel source code.
 //
@@ -289,12 +277,8 @@ func NewCIWarpKernelWithString(string_ string) CIWarpKernel {
 	return CIWarpKernelFromID(rv)
 }
 
-// Deprecated: Use [NewCIWarpKernelWithString] instead.
-//
-//go:fix inline
-func NewWarpKernelWithString(string_ string) CIWarpKernel {
-	return NewCIWarpKernelWithString(string_)
-}
+// Deprecated: use NewCIWarpKernelWithString instead.
+var NewWarpKernelWithString = NewCIWarpKernelWithString
 
 // Creates a new image using the kernel and the specified input image and
 // arguments.
@@ -338,7 +322,8 @@ func NewWarpKernelWithString(string_ string) CIWarpKernel {
 // [Core Image Kernel Language Reference]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Reference/CIKernelLangRef/Introduction/Introduction.html#//apple_ref/doc/uid/TP40004397
 // [The Region of Interest]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/CoreImaging/ci_advanced_concepts/ci.advanced_concepts.html#//apple_ref/doc/uid/TP30001185-CH9-SW12
 func (w CIWarpKernel) ApplyWithExtentRoiCallbackInputImageArguments(extent corefoundation.CGRect, callback CGRectInt32Handler, image ICIImage, args []objectivec.IObject) ICIImage {
-	_block1, _ := NewCGRectInt32Block(callback)
+	_block1, _cleanup1 := NewCGRectInt32Block(callback)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](w.ID, objc.Sel("applyWithExtent:roiCallback:inputImage:arguments:"), extent, _block1, image, args)
 	return CIImageFromID(rv)
 }

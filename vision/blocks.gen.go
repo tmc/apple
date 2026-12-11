@@ -15,7 +15,17 @@ func NewVNRequestCompletionHandlerBlock(handler VNRequestCompletionHandler) (obj
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive VNRequest, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
+		var primitive VNRequest
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = VNRequestFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -298,7 +308,17 @@ func NewVNRequestProgressHandlerBlock(handler VNRequestProgressHandler) (objc.ID
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive VNRequest, extra0 float64, extra1 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 float64, extra1ID objc.ID) {
+		var primitive VNRequest
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = VNRequestFromID(primitiveID)
+		}
+		var extra1 foundation.NSError
+		if extra1ID != 0 {
+			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
+			extra1 = foundation.NSErrorFromID(extra1ID)
+		}
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }

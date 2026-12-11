@@ -84,9 +84,5 @@ func NewMPSNNArithmeticGradientStateNode() MPSNNArithmeticGradientStateNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNArithmeticGradientStateNode] instead.
-//
-//go:fix inline
-func NewArithmeticGradientStateNode() MPSNNArithmeticGradientStateNode {
-	return NewMPSNNArithmeticGradientStateNode()
-}
+// Deprecated: use NewMPSNNArithmeticGradientStateNode instead.
+var NewArithmeticGradientStateNode = NewMPSNNArithmeticGradientStateNode

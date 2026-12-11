@@ -168,12 +168,8 @@ func NewIOBluetoothRFCOMMChannel() IOBluetoothRFCOMMChannel {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothRFCOMMChannel] instead.
-//
-//go:fix inline
-func NewBluetoothRFCOMMChannel() IOBluetoothRFCOMMChannel {
-	return NewIOBluetoothRFCOMMChannel()
-}
+// Deprecated: use NewIOBluetoothRFCOMMChannel instead.
+var NewBluetoothRFCOMMChannel = NewIOBluetoothRFCOMMChannel
 
 // Close the channel.
 //

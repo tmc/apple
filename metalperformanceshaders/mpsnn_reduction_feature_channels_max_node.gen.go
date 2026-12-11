@@ -80,12 +80,8 @@ func NewMPSNNReductionFeatureChannelsMaxNode() MPSNNReductionFeatureChannelsMaxN
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReductionFeatureChannelsMaxNode] instead.
-//
-//go:fix inline
-func NewReductionFeatureChannelsMaxNode() MPSNNReductionFeatureChannelsMaxNode {
-	return NewMPSNNReductionFeatureChannelsMaxNode()
-}
+// Deprecated: use NewMPSNNReductionFeatureChannelsMaxNode instead.
+var NewReductionFeatureChannelsMaxNode = NewMPSNNReductionFeatureChannelsMaxNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
 func NewMPSNNReductionFeatureChannelsMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsMaxNode {
@@ -94,9 +90,5 @@ func NewMPSNNReductionFeatureChannelsMaxNodeWithSource(sourceNode IMPSNNImageNod
 	return MPSNNReductionFeatureChannelsMaxNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReductionFeatureChannelsMaxNodeWithSource] instead.
-//
-//go:fix inline
-func NewReductionFeatureChannelsMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsMaxNode {
-	return NewMPSNNReductionFeatureChannelsMaxNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSNNReductionFeatureChannelsMaxNodeWithSource instead.
+var NewReductionFeatureChannelsMaxNodeWithSource = NewMPSNNReductionFeatureChannelsMaxNodeWithSource

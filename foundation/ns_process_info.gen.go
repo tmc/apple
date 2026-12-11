@@ -215,8 +215,6 @@ func (pc ProcessInfoClass) Alloc() ProcessInfo {
 //
 //   - [ProcessInfo.HostName]: The name of the host computer on which the process is executing.
 //   - [ProcessInfo.OperatingSystemVersionString]: A string containing the version of the operating system on which the process is executing.
-//   - [ProcessInfo.OperatingSystemVersion]: The version of the operating system on which the process is executing.
-//   - [ProcessInfo.IsOperatingSystemAtLeastVersion]: Returns a Boolean value indicating whether the version of the operating system on which the process is executing is the same or later than the given version.
 //
 // # Getting Computer Information
 //
@@ -300,8 +298,6 @@ func NSProcessInfoFromID(id objc.ID) ProcessInfo { return ProcessInfoFromID(id) 
 //
 //   - [IProcessInfo.HostName]: The name of the host computer on which the process is executing.
 //   - [IProcessInfo.OperatingSystemVersionString]: A string containing the version of the operating system on which the process is executing.
-//   - [IProcessInfo.OperatingSystemVersion]: The version of the operating system on which the process is executing.
-//   - [IProcessInfo.IsOperatingSystemAtLeastVersion]: Returns a Boolean value indicating whether the version of the operating system on which the process is executing is the same or later than the given version.
 //
 // # Getting Computer Information
 //
@@ -380,10 +376,6 @@ type IProcessInfo interface {
 	HostName() string
 	// A string containing the version of the operating system on which the process is executing.
 	OperatingSystemVersionString() string
-	// The version of the operating system on which the process is executing.
-	OperatingSystemVersion() NSOperatingSystemVersion
-	// Returns a Boolean value indicating whether the version of the operating system on which the process is executing is the same or later than the given version.
-	IsOperatingSystemAtLeastVersion(version NSOperatingSystemVersion) bool
 
 	// Topic: Getting Computer Information
 
@@ -523,28 +515,6 @@ func (p ProcessInfo) DisableAutomaticTermination(reason string) {
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/enableAutomaticTermination(_:)
 func (p ProcessInfo) EnableAutomaticTermination(reason string) {
 	objc.Send[struct{}](p.ID, objc.Sel("enableAutomaticTermination:"), objc.String(reason))
-}
-
-// Returns a Boolean value indicating whether the version of the operating
-// system on which the process is executing is the same or later than the
-// given version.
-//
-// version: The operating system version to test against.
-//
-// # Return Value
-//
-// true if the operating system on which the process is executing is the same
-// or later than the given version; otherwise false.
-//
-// # Discussion
-//
-// This method accounts for major, minor, and update versions of the operating
-// system.
-//
-// See: https://developer.apple.com/documentation/Foundation/ProcessInfo/isOperatingSystemAtLeast(_:)
-func (p ProcessInfo) IsOperatingSystemAtLeastVersion(version NSOperatingSystemVersion) bool {
-	rv := objc.Send[bool](p.ID, objc.Sel("isOperatingSystemAtLeastVersion:"), version)
-	return rv
 }
 
 // Indicates whether the device supports the requested performance tier.
@@ -734,15 +704,6 @@ func (p ProcessInfo) IsiOSAppOnVision() bool {
 	return rv
 }
 
-// IsiOSAppOnVisionChecked calls IsiOSAppOnVision if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (p ProcessInfo) IsiOSAppOnVisionChecked() (bool, error) {
-	if !objc.RespondsToSelector(p.ID, objc.Sel("isiOSAppOnVision")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "isiOSAppOnVision"}
-	}
-	return p.IsiOSAppOnVision(), nil
-}
-
 // The identifier of the process (often called process ID).
 //
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/processIdentifier
@@ -828,14 +789,6 @@ func (p ProcessInfo) HostName() string {
 func (p ProcessInfo) OperatingSystemVersionString() string {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("operatingSystemVersionString"))
 	return NSStringFromID(rv).String()
-}
-
-// The version of the operating system on which the process is executing.
-//
-// See: https://developer.apple.com/documentation/Foundation/ProcessInfo/operatingSystemVersion
-func (p ProcessInfo) OperatingSystemVersion() NSOperatingSystemVersion {
-	rv := objc.Send[NSOperatingSystemVersion](p.ID, objc.Sel("operatingSystemVersion"))
-	return NSOperatingSystemVersion(rv)
 }
 
 // The number of processing cores available on the computer.

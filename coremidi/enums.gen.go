@@ -82,6 +82,8 @@ func (e KMIDI) String() string {
 	}
 }
 
+const KMIDIInvalidUniqueID int32 = 0
+
 type KmidithruconnectionMaxendpoints uint32
 
 const (
@@ -195,7 +197,8 @@ type MIDINotificationMessageID int32
 
 const (
 	// KMIDIMsgIOError: A driver I/O error occurred.
-	KMIDIMsgIOError MIDINotificationMessageID = 7
+	KMIDIMsgIOError       MIDINotificationMessageID = 7
+	KMIDIMsgInternalStart MIDINotificationMessageID = 4096
 	// KMIDIMsgObjectAdded: The system added a device, entity, or endpoint.
 	KMIDIMsgObjectAdded MIDINotificationMessageID = 2
 	// KMIDIMsgObjectRemoved: The system removed a device, entity, or endpoint.
@@ -214,6 +217,8 @@ func (e MIDINotificationMessageID) String() string {
 	switch e {
 	case KMIDIMsgIOError:
 		return "KMIDIMsgIOError"
+	case KMIDIMsgInternalStart:
+		return "KMIDIMsgInternalStart"
 	case KMIDIMsgObjectAdded:
 		return "KMIDIMsgObjectAdded"
 	case KMIDIMsgObjectRemoved:
@@ -450,11 +455,6 @@ func (e MIDIUMPProtocolOptions) String() string {
 		return fmt.Sprintf("MIDIUMPProtocolOptions(%d)", e)
 	}
 }
-
-const (
-	// KMIDIInvalidUniqueID: An invalid identifier.
-	KMIDIInvalidUniqueID MIDIUniqueID = 0
-)
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUtilityStatus
 type MIDIUtilityStatus uint32

@@ -230,12 +230,8 @@ func NewNSDateComponentsFormatterWithCoder(coder INSCoder) DateComponentsFormatt
 	return DateComponentsFormatterFromID(rv)
 }
 
-// Deprecated: Use [NewNSDateComponentsFormatterWithCoder] instead.
-//
-//go:fix inline
-func NewDateComponentsFormatterWithCoder(coder INSCoder) DateComponentsFormatter {
-	return NewNSDateComponentsFormatterWithCoder(coder)
-}
+// Deprecated: use NewNSDateComponentsFormatterWithCoder instead.
+var NewDateComponentsFormatterWithCoder = NewNSDateComponentsFormatterWithCoder
 
 // Returns a formatted string based on the specified date component
 // information.

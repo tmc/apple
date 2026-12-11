@@ -186,12 +186,8 @@ func NewMPSNDArray() MPSNDArray {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNDArray] instead.
-//
-//go:fix inline
-func NewNDArray() MPSNDArray {
-	return NewMPSNDArray()
-}
+// Deprecated: use NewMPSNDArray instead.
+var NewNDArray = NewMPSNDArray
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(buffer:offset:descriptor:)
 func NewMPSNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSNDArrayDescriptor) MPSNDArray {
@@ -200,12 +196,8 @@ func NewMPSNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint
 	return MPSNDArrayFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayWithBufferOffsetDescriptor] instead.
-//
-//go:fix inline
-func NewNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSNDArrayDescriptor) MPSNDArray {
-	return NewMPSNDArrayWithBufferOffsetDescriptor(buffer, offset, descriptor)
-}
+// Deprecated: use NewMPSNDArrayWithBufferOffsetDescriptor instead.
+var NewNDArrayWithBufferOffsetDescriptor = NewMPSNDArrayWithBufferOffsetDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(device:descriptor:)
 func NewMPSNDArrayWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSNDArrayDescriptor) MPSNDArray {
@@ -214,12 +206,8 @@ func NewMPSNDArrayWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSND
 	return MPSNDArrayFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayWithDeviceDescriptor] instead.
-//
-//go:fix inline
-func NewNDArrayWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSNDArrayDescriptor) MPSNDArray {
-	return NewMPSNDArrayWithDeviceDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSNDArrayWithDeviceDescriptor instead.
+var NewNDArrayWithDeviceDescriptor = NewMPSNDArrayWithDeviceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(device:scalar:)
 func NewMPSNDArrayWithDeviceScalar(device metal.MTLDevice, value float64) MPSNDArray {
@@ -228,12 +216,8 @@ func NewMPSNDArrayWithDeviceScalar(device metal.MTLDevice, value float64) MPSNDA
 	return MPSNDArrayFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayWithDeviceScalar] instead.
-//
-//go:fix inline
-func NewNDArrayWithDeviceScalar(device metal.MTLDevice, value float64) MPSNDArray {
-	return NewMPSNDArrayWithDeviceScalar(device, value)
-}
+// Deprecated: use NewMPSNDArrayWithDeviceScalar instead.
+var NewNDArrayWithDeviceScalar = NewMPSNDArrayWithDeviceScalar
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(buffer:offset:descriptor:)
 func (n MPSNDArray) InitWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSNDArrayDescriptor) MPSNDArray {

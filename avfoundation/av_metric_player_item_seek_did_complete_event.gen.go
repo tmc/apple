@@ -97,12 +97,8 @@ func NewAVMetricPlayerItemSeekDidCompleteEvent() AVMetricPlayerItemSeekDidComple
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricPlayerItemSeekDidCompleteEvent] instead.
-//
-//go:fix inline
-func NewMetricPlayerItemSeekDidCompleteEvent() AVMetricPlayerItemSeekDidCompleteEvent {
-	return NewAVMetricPlayerItemSeekDidCompleteEvent()
-}
+// Deprecated: use NewAVMetricPlayerItemSeekDidCompleteEvent instead.
+var NewMetricPlayerItemSeekDidCompleteEvent = NewAVMetricPlayerItemSeekDidCompleteEvent
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlayerItemSeekDidCompleteEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemSeekDidCompleteEvent {
@@ -111,12 +107,8 @@ func NewAVMetricPlayerItemSeekDidCompleteEventWithCoder(coder foundation.INSCode
 	return AVMetricPlayerItemSeekDidCompleteEventFromID(rv)
 }
 
-// Deprecated: Use [NewAVMetricPlayerItemSeekDidCompleteEventWithCoder] instead.
-//
-//go:fix inline
-func NewMetricPlayerItemSeekDidCompleteEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemSeekDidCompleteEvent {
-	return NewAVMetricPlayerItemSeekDidCompleteEventWithCoder(coder)
-}
+// Deprecated: use NewAVMetricPlayerItemSeekDidCompleteEventWithCoder instead.
+var NewMetricPlayerItemSeekDidCompleteEventWithCoder = NewAVMetricPlayerItemSeekDidCompleteEventWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemSeekDidCompleteEvent/didSeekInBuffer
 func (m AVMetricPlayerItemSeekDidCompleteEvent) DidSeekInBuffer() bool {

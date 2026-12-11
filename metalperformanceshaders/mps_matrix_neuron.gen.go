@@ -143,12 +143,8 @@ func NewMPSMatrixNeuron() MPSMatrixNeuron {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixNeuron] instead.
-//
-//go:fix inline
-func NewMatrixNeuron() MPSMatrixNeuron {
-	return NewMPSMatrixNeuron()
-}
+// Deprecated: use NewMPSMatrixNeuron instead.
+var NewMatrixNeuron = NewMPSMatrixNeuron
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixNeuronWithCoder(aDecoder foundation.INSCoder) MPSMatrixNeuron {
@@ -157,12 +153,8 @@ func NewMPSMatrixNeuronWithCoder(aDecoder foundation.INSCoder) MPSMatrixNeuron {
 	return MPSMatrixNeuronFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixNeuronWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixNeuronWithCoder(aDecoder foundation.INSCoder) MPSMatrixNeuron {
-	return NewMPSMatrixNeuronWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixNeuronWithCoder instead.
+var NewMatrixNeuronWithCoder = NewMPSMatrixNeuronWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/init(coder:device:)
 func NewMPSMatrixNeuronWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixNeuron {
@@ -171,12 +163,8 @@ func NewMPSMatrixNeuronWithCoderDevice(aDecoder foundation.INSCoder, device meta
 	return MPSMatrixNeuronFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixNeuronWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixNeuronWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixNeuron {
-	return NewMPSMatrixNeuronWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixNeuronWithCoderDevice instead.
+var NewMatrixNeuronWithCoderDevice = NewMPSMatrixNeuronWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/init(device:)
 func NewMPSMatrixNeuronWithDevice(device metal.MTLDevice) MPSMatrixNeuron {
@@ -185,12 +173,8 @@ func NewMPSMatrixNeuronWithDevice(device metal.MTLDevice) MPSMatrixNeuron {
 	return MPSMatrixNeuronFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixNeuronWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixNeuronWithDevice(device metal.MTLDevice) MPSMatrixNeuron {
-	return NewMPSMatrixNeuronWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixNeuronWithDevice instead.
+var NewMatrixNeuronWithDevice = NewMPSMatrixNeuronWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/encode(commandBuffer:inputMatrix:biasVector:resultMatrix:)
 func (m MPSMatrixNeuron) EncodeToCommandBufferInputMatrixBiasVectorResultMatrix(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, biasVector IMPSVector, resultMatrix IMPSMatrix) {

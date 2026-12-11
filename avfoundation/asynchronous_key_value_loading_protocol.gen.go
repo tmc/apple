@@ -72,7 +72,8 @@ func AVAsynchronousKeyValueLoadingObjectFromID(id objc.ID) AVAsynchronousKeyValu
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousKeyValueLoading/loadValuesAsynchronously(forKeys:completionHandler:)
 func (o AVAsynchronousKeyValueLoadingObject) LoadValuesAsynchronouslyForKeysCompletionHandler(keys []string, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("loadValuesAsynchronouslyForKeys:completionHandler:"), keys, _block1)
 }
 

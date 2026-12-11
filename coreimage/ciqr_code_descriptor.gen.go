@@ -131,12 +131,8 @@ func NewCIQRCodeDescriptor() CIQRCodeDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewCIQRCodeDescriptor] instead.
-//
-//go:fix inline
-func NewQRCodeDescriptor() CIQRCodeDescriptor {
-	return NewCIQRCodeDescriptor()
-}
+// Deprecated: use NewCIQRCodeDescriptor instead.
+var NewQRCodeDescriptor = NewCIQRCodeDescriptor
 
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
 func NewCIQRCodeDescriptorWithCoder(coder foundation.INSCoder) CIQRCodeDescriptor {
@@ -145,12 +141,8 @@ func NewCIQRCodeDescriptorWithCoder(coder foundation.INSCoder) CIQRCodeDescripto
 	return CIQRCodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIQRCodeDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewQRCodeDescriptorWithCoder(coder foundation.INSCoder) CIQRCodeDescriptor {
-	return NewCIQRCodeDescriptorWithCoder(coder)
-}
+// Deprecated: use NewCIQRCodeDescriptorWithCoder instead.
+var NewQRCodeDescriptorWithCoder = NewCIQRCodeDescriptorWithCoder
 
 // Initializes a QR code descriptor for the given payload and parameters.
 //
@@ -174,12 +166,8 @@ func NewCIQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLeve
 	return CIQRCodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel] instead.
-//
-//go:fix inline
-func NewQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel(errorCorrectedPayload foundation.NSData, symbolVersion int, maskPattern uint8, errorCorrectionLevel CIQRCodeErrorCorrectionLevel) CIQRCodeDescriptor {
-	return NewCIQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel(errorCorrectedPayload, symbolVersion, maskPattern, errorCorrectionLevel)
-}
+// Deprecated: use NewCIQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel instead.
+var NewQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel = NewCIQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel
 
 // Initializes a QR code descriptor for the given payload and parameters.
 //
@@ -241,8 +229,8 @@ func (_CIQRCodeDescriptorClass CIQRCodeDescriptorClass) DescriptorWithPayloadSym
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIQRCodeDescriptor/errorCorrectedPayload-swift.property
 func (q CIQRCodeDescriptor) ErrorCorrectedPayload() foundation.NSData {
-	rv := objc.Send[objc.ID](q.ID, objc.Sel("errorCorrectedPayload"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](q.ID, objc.Sel("errorCorrectedPayload"))
+	return foundation.NSData(rv)
 }
 
 // The version of the QR code which corresponds to the size of the QR code

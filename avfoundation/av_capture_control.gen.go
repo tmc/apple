@@ -108,12 +108,8 @@ func NewAVCaptureControl() AVCaptureControl {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureControl] instead.
-//
-//go:fix inline
-func NewCaptureControl() AVCaptureControl {
-	return NewAVCaptureControl()
-}
+// Deprecated: use NewAVCaptureControl instead.
+var NewCaptureControl = NewAVCaptureControl
 
 // A Boolean value that indicates whether this control supports user
 // interaction.

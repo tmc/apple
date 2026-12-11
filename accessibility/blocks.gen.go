@@ -47,8 +47,8 @@ func NewStringFloat64Block(handler StringFloat64Handler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal float64) string {
-		return handler(primitiveVal)
+	block := objc.NewBlock(func(b objc.Block, primitiveVal float64) objc.ID {
+		return objc.String(handler(primitiveVal))
 	})
 	return objc.ID(block), func() { block.Release() }
 }

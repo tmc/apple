@@ -273,12 +273,8 @@ func NewSKTileDefinition() SKTileDefinition {
 	return rv
 }
 
-// Deprecated: Use [NewSKTileDefinition] instead.
-//
-//go:fix inline
-func NewTileDefinition() SKTileDefinition {
-	return NewSKTileDefinition()
-}
+// Deprecated: use NewSKTileDefinition instead.
+var NewTileDefinition = NewSKTileDefinition
 
 // Initializes a new tile definition with a single texture.
 //
@@ -300,12 +296,8 @@ func NewSKTileDefinitionWithTexture(texture ISKTexture) SKTileDefinition {
 	return SKTileDefinitionFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileDefinitionWithTexture] instead.
-//
-//go:fix inline
-func NewTileDefinitionWithTexture(texture ISKTexture) SKTileDefinition {
-	return NewSKTileDefinitionWithTexture(texture)
-}
+// Deprecated: use NewSKTileDefinitionWithTexture instead.
+var NewTileDefinitionWithTexture = NewSKTileDefinitionWithTexture
 
 // Initializes a new tile definition with a single texture and separate normal
 // texture for simulating 3D lighting.
@@ -327,12 +319,8 @@ func NewSKTileDefinitionWithTextureNormalTextureSize(texture ISKTexture, normalT
 	return SKTileDefinitionFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileDefinitionWithTextureNormalTextureSize] instead.
-//
-//go:fix inline
-func NewTileDefinitionWithTextureNormalTextureSize(texture ISKTexture, normalTexture ISKTexture, size corefoundation.CGSize) SKTileDefinition {
-	return NewSKTileDefinitionWithTextureNormalTextureSize(texture, normalTexture, size)
-}
+// Deprecated: use NewSKTileDefinitionWithTextureNormalTextureSize instead.
+var NewTileDefinitionWithTextureNormalTextureSize = NewSKTileDefinitionWithTextureNormalTextureSize
 
 // Initializes a new tile definition of a specified size with a single
 // texture.
@@ -352,12 +340,8 @@ func NewSKTileDefinitionWithTextureSize(texture ISKTexture, size corefoundation.
 	return SKTileDefinitionFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileDefinitionWithTextureSize] instead.
-//
-//go:fix inline
-func NewTileDefinitionWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKTileDefinition {
-	return NewSKTileDefinitionWithTextureSize(texture, size)
-}
+// Deprecated: use NewSKTileDefinitionWithTextureSize instead.
+var NewTileDefinitionWithTextureSize = NewSKTileDefinitionWithTextureSize
 
 // Initializes a new tile definition with arrays of textures and normal
 // textures for animation.
@@ -382,12 +366,8 @@ func NewSKTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(textures []SK
 	return SKTileDefinitionFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame] instead.
-//
-//go:fix inline
-func NewTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(textures []SKTexture, normalTextures []SKTexture, size corefoundation.CGSize, timePerFrame float64) SKTileDefinition {
-	return NewSKTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(textures, normalTextures, size, timePerFrame)
-}
+// Deprecated: use NewSKTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame instead.
+var NewTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame = NewSKTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame
 
 // Initializes a new tile definition with an array of textures for animation.
 //
@@ -408,12 +388,8 @@ func NewSKTileDefinitionWithTexturesSizeTimePerFrame(textures []SKTexture, size 
 	return SKTileDefinitionFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileDefinitionWithTexturesSizeTimePerFrame] instead.
-//
-//go:fix inline
-func NewTileDefinitionWithTexturesSizeTimePerFrame(textures []SKTexture, size corefoundation.CGSize, timePerFrame float64) SKTileDefinition {
-	return NewSKTileDefinitionWithTexturesSizeTimePerFrame(textures, size, timePerFrame)
-}
+// Deprecated: use NewSKTileDefinitionWithTexturesSizeTimePerFrame instead.
+var NewTileDefinitionWithTexturesSizeTimePerFrame = NewSKTileDefinitionWithTexturesSizeTimePerFrame
 
 // Initializes a new tile definition with a single texture.
 //

@@ -153,12 +153,8 @@ func NewNSLinguisticTagger() NSLinguisticTagger {
 	return rv
 }
 
-// Deprecated: Use [NewNSLinguisticTagger] instead.
-//
-//go:fix inline
-func NewLinguisticTagger() NSLinguisticTagger {
-	return NewNSLinguisticTagger()
-}
+// Deprecated: use NewNSLinguisticTagger instead.
+var NewLinguisticTagger = NewNSLinguisticTagger
 
 // Creates a linguistic tagger instance using the specified tag schemes and
 // options.
@@ -185,12 +181,8 @@ func NewNSLinguisticTaggerWithTagSchemesOptions(tagSchemes []string, opts uint) 
 	return NSLinguisticTaggerFromID(rv)
 }
 
-// Deprecated: Use [NewNSLinguisticTaggerWithTagSchemesOptions] instead.
-//
-//go:fix inline
-func NewLinguisticTaggerWithTagSchemesOptions(tagSchemes []string, opts uint) NSLinguisticTagger {
-	return NewNSLinguisticTaggerWithTagSchemesOptions(tagSchemes, opts)
-}
+// Deprecated: use NewNSLinguisticTaggerWithTagSchemesOptions instead.
+var NewLinguisticTaggerWithTagSchemesOptions = NewNSLinguisticTaggerWithTagSchemesOptions
 
 // The string being analyzed by the linguistic tagger.
 //

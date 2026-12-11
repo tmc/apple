@@ -286,8 +286,8 @@ func (c CKShareParticipant) SetRole(value CKShareParticipantRole) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKShare/Participant/dateAddedToShare
 func (c CKShareParticipant) DateAddedToShare() foundation.NSDate {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("dateAddedToShare"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](c.ID, objc.Sel("dateAddedToShare"))
+	return foundation.NSDate(rv)
 }
 
 // Indicates whether the participant was originally a requester who was

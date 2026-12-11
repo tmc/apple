@@ -68,7 +68,8 @@ func AVPlaybackCoordinatorPlaybackControlDelegateObjectFromID(id objc.ID) AVPlay
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlaybackCoordinatorPlaybackControlDelegate/playbackCoordinator(_:didIssue:completionHandler:)-73p3a
 func (o AVPlaybackCoordinatorPlaybackControlDelegateObject) PlaybackCoordinatorDidIssuePlayCommandCompletionHandler(coordinator IAVDelegatingPlaybackCoordinator, playCommand IAVDelegatingPlaybackCoordinatorPlayCommand, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("playbackCoordinator:didIssuePlayCommand:completionHandler:"), coordinator, playCommand, _block2)
 }
 
@@ -93,7 +94,8 @@ func (o AVPlaybackCoordinatorPlaybackControlDelegateObject) PlaybackCoordinatorD
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlaybackCoordinatorPlaybackControlDelegate/playbackCoordinator(_:didIssue:completionHandler:)-56t01
 func (o AVPlaybackCoordinatorPlaybackControlDelegateObject) PlaybackCoordinatorDidIssuePauseCommandCompletionHandler(coordinator IAVDelegatingPlaybackCoordinator, pauseCommand IAVDelegatingPlaybackCoordinatorPauseCommand, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("playbackCoordinator:didIssuePauseCommand:completionHandler:"), coordinator, pauseCommand, _block2)
 }
 
@@ -123,7 +125,8 @@ func (o AVPlaybackCoordinatorPlaybackControlDelegateObject) PlaybackCoordinatorD
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlaybackCoordinatorPlaybackControlDelegate/playbackCoordinator(_:didIssue:completionHandler:)-4fk8y
 func (o AVPlaybackCoordinatorPlaybackControlDelegateObject) PlaybackCoordinatorDidIssueSeekCommandCompletionHandler(coordinator IAVDelegatingPlaybackCoordinator, seekCommand IAVDelegatingPlaybackCoordinatorSeekCommand, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("playbackCoordinator:didIssueSeekCommand:completionHandler:"), coordinator, seekCommand, _block2)
 }
 
@@ -156,6 +159,7 @@ func (o AVPlaybackCoordinatorPlaybackControlDelegateObject) PlaybackCoordinatorD
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlaybackCoordinatorPlaybackControlDelegate/playbackCoordinator(_:didIssue:completionHandler:)-btle
 func (o AVPlaybackCoordinatorPlaybackControlDelegateObject) PlaybackCoordinatorDidIssueBufferingCommandCompletionHandler(coordinator IAVDelegatingPlaybackCoordinator, bufferingCommand IAVDelegatingPlaybackCoordinatorBufferingCommand, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("playbackCoordinator:didIssueBufferingCommand:completionHandler:"), coordinator, bufferingCommand, _block2)
 }

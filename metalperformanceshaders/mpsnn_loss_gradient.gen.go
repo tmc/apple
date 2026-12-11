@@ -160,12 +160,8 @@ func NewMPSNNLossGradient() MPSNNLossGradient {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNLossGradient] instead.
-//
-//go:fix inline
-func NewLossGradient() MPSNNLossGradient {
-	return NewMPSNNLossGradient()
-}
+// Deprecated: use NewMPSNNLossGradient instead.
+var NewLossGradient = NewMPSNNLossGradient
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNLossGradientWithCoder(aDecoder foundation.INSCoder) MPSNNLossGradient {
@@ -174,12 +170,8 @@ func NewMPSNNLossGradientWithCoder(aDecoder foundation.INSCoder) MPSNNLossGradie
 	return MPSNNLossGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNLossGradientWithCoder] instead.
-//
-//go:fix inline
-func NewLossGradientWithCoder(aDecoder foundation.INSCoder) MPSNNLossGradient {
-	return NewMPSNNLossGradientWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNLossGradientWithCoder instead.
+var NewLossGradientWithCoder = NewMPSNNLossGradientWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradient/init(coder:device:)
 func NewMPSNNLossGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNLossGradient {
@@ -188,12 +180,8 @@ func NewMPSNNLossGradientWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSNNLossGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNLossGradientWithCoderDevice] instead.
-//
-//go:fix inline
-func NewLossGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNLossGradient {
-	return NewMPSNNLossGradientWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNLossGradientWithCoderDevice instead.
+var NewLossGradientWithCoderDevice = NewMPSNNLossGradientWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(device:)
 func NewMPSNNLossGradientWithDevice(device metal.MTLDevice) MPSNNLossGradient {
@@ -202,12 +190,8 @@ func NewMPSNNLossGradientWithDevice(device metal.MTLDevice) MPSNNLossGradient {
 	return MPSNNLossGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNLossGradientWithDevice] instead.
-//
-//go:fix inline
-func NewLossGradientWithDevice(device metal.MTLDevice) MPSNNLossGradient {
-	return NewMPSNNLossGradientWithDevice(device)
-}
+// Deprecated: use NewMPSNNLossGradientWithDevice instead.
+var NewLossGradientWithDevice = NewMPSNNLossGradientWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradient/init(device:lossDescriptor:)
 func NewMPSNNLossGradientWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSNNLossGradient {
@@ -216,12 +200,8 @@ func NewMPSNNLossGradientWithDeviceLossDescriptor(device metal.MTLDevice, lossDe
 	return MPSNNLossGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNLossGradientWithDeviceLossDescriptor] instead.
-//
-//go:fix inline
-func NewLossGradientWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSNNLossGradient {
-	return NewMPSNNLossGradientWithDeviceLossDescriptor(device, lossDescriptor)
-}
+// Deprecated: use NewMPSNNLossGradientWithDeviceLossDescriptor instead.
+var NewLossGradientWithDeviceLossDescriptor = NewMPSNNLossGradientWithDeviceLossDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradient/init(device:lossDescriptor:)
 func (l MPSNNLossGradient) InitWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSNNLossGradient {

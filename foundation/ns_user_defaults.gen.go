@@ -479,12 +479,8 @@ func NewNSUserDefaultsWithSuiteName(suitename string) UserDefaults {
 	return UserDefaultsFromID(rv)
 }
 
-// Deprecated: Use [NewNSUserDefaultsWithSuiteName] instead.
-//
-//go:fix inline
-func NewUserDefaultsWithSuiteName(suitename string) UserDefaults {
-	return NewNSUserDefaultsWithSuiteName(suitename)
-}
+// Deprecated: use NewNSUserDefaultsWithSuiteName instead.
+var NewUserDefaultsWithSuiteName = NewNSUserDefaultsWithSuiteName
 
 // Creates a user defaults object initialized with the defaults for the
 // specified user account.
@@ -521,12 +517,8 @@ func NewNSUserDefaultsWithUser(username string) UserDefaults {
 	return UserDefaultsFromID(rv)
 }
 
-// Deprecated: Use [NewNSUserDefaultsWithUser] instead.
-//
-//go:fix inline
-func NewUserDefaultsWithUser(username string) UserDefaults {
-	return NewNSUserDefaultsWithUser(username)
-}
+// Deprecated: use NewNSUserDefaultsWithUser instead.
+var NewUserDefaultsWithUser = NewNSUserDefaultsWithUser
 
 // Creates a new defaults object and initializes it with the settings from the
 // specified database.

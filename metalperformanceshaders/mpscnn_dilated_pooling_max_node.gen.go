@@ -117,12 +117,8 @@ func NewMPSCNNDilatedPoolingMaxNode() MPSCNNDilatedPoolingMaxNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxNode] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxNode() MPSCNNDilatedPoolingMaxNode {
-	return NewMPSCNNDilatedPoolingMaxNode()
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxNode instead.
+var NewCNNDilatedPoolingMaxNode = NewMPSCNNDilatedPoolingMaxNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMaxNode/init(source:filterSize:)
 func NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNDilatedPoolingMaxNode {
@@ -131,12 +127,8 @@ func NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSize(sourceNode IMPSNNImageNo
 	return MPSCNNDilatedPoolingMaxNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSize] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNDilatedPoolingMaxNode {
-	return NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSize(sourceNode, size)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSize instead.
+var NewCNNDilatedPoolingMaxNodeWithSourceFilterSize = NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMaxNode/init(source:filterSize:stride:dilationRate:)
 func NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSizeStrideDilationRate(sourceNode IMPSNNImageNode, size uint, stride uint, dilationRate uint) MPSCNNDilatedPoolingMaxNode {
@@ -145,12 +137,8 @@ func NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSizeStrideDilationRate(source
 	return MPSCNNDilatedPoolingMaxNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSizeStrideDilationRate] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxNodeWithSourceFilterSizeStrideDilationRate(sourceNode IMPSNNImageNode, size uint, stride uint, dilationRate uint) MPSCNNDilatedPoolingMaxNode {
-	return NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSizeStrideDilationRate(sourceNode, size, stride, dilationRate)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSizeStrideDilationRate instead.
+var NewCNNDilatedPoolingMaxNodeWithSourceFilterSizeStrideDilationRate = NewMPSCNNDilatedPoolingMaxNodeWithSourceFilterSizeStrideDilationRate
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMaxNode/init(source:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:dilationRateX:dilationRateY:)
 func NewMPSCNNDilatedPoolingMaxNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYDilationRateXDilationRateY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint, dilationRateX uint, dilationRateY uint) MPSCNNDilatedPoolingMaxNode {
@@ -159,12 +147,8 @@ func NewMPSCNNDilatedPoolingMaxNodeWithSourceKernelWidthKernelHeightStrideInPixe
 	return MPSCNNDilatedPoolingMaxNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDilatedPoolingMaxNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYDilationRateXDilationRateY] instead.
-//
-//go:fix inline
-func NewCNNDilatedPoolingMaxNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYDilationRateXDilationRateY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint, dilationRateX uint, dilationRateY uint) MPSCNNDilatedPoolingMaxNode {
-	return NewMPSCNNDilatedPoolingMaxNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYDilationRateXDilationRateY(sourceNode, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY, dilationRateX, dilationRateY)
-}
+// Deprecated: use NewMPSCNNDilatedPoolingMaxNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYDilationRateXDilationRateY instead.
+var NewCNNDilatedPoolingMaxNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYDilationRateXDilationRateY = NewMPSCNNDilatedPoolingMaxNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYDilationRateXDilationRateY
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMaxNode/init(source:filterSize:)
 func (c MPSCNNDilatedPoolingMaxNode) InitWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNDilatedPoolingMaxNode {

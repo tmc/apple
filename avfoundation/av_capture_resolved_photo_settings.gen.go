@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -92,10 +91,6 @@ func (ac AVCaptureResolvedPhotoSettingsClass) Alloc() AVCaptureResolvedPhotoSett
 //
 //   - [AVCaptureResolvedPhotoSettings.IsFastCapturePrioritizationEnabled]: A Boolean value that indicates whether the system uses fast capture prioritization when capturing the photo.
 //
-// # Examining output dimensions
-//
-//   - [AVCaptureResolvedPhotoSettings.PhotoDimensions]: The size, in pixels, of the photo image (in a processed format, such as JPEG) that the capture delivers.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureResolvedPhotoSettings
 type AVCaptureResolvedPhotoSettings struct {
 	objectivec.Object
@@ -123,10 +118,6 @@ func AVCaptureResolvedPhotoSettingsFromID(id objc.ID) AVCaptureResolvedPhotoSett
 //
 //   - [IAVCaptureResolvedPhotoSettings.IsFastCapturePrioritizationEnabled]: A Boolean value that indicates whether the system uses fast capture prioritization when capturing the photo.
 //
-// # Examining output dimensions
-//
-//   - [IAVCaptureResolvedPhotoSettings.PhotoDimensions]: The size, in pixels, of the photo image (in a processed format, such as JPEG) that the capture delivers.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureResolvedPhotoSettings
 type IAVCaptureResolvedPhotoSettings interface {
 	objectivec.IObject
@@ -142,11 +133,6 @@ type IAVCaptureResolvedPhotoSettings interface {
 
 	// A Boolean value that indicates whether the system uses fast capture prioritization when capturing the photo.
 	IsFastCapturePrioritizationEnabled() bool
-
-	// Topic: Examining output dimensions
-
-	// The size, in pixels, of the photo image (in a processed format, such as JPEG) that the capture delivers.
-	PhotoDimensions() coremedia.CMVideoDimensions
 }
 
 // Init initializes the instance.
@@ -168,12 +154,8 @@ func NewAVCaptureResolvedPhotoSettings() AVCaptureResolvedPhotoSettings {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureResolvedPhotoSettings] instead.
-//
-//go:fix inline
-func NewCaptureResolvedPhotoSettings() AVCaptureResolvedPhotoSettings {
-	return NewAVCaptureResolvedPhotoSettings()
-}
+// Deprecated: use NewAVCaptureResolvedPhotoSettings instead.
+var NewCaptureResolvedPhotoSettings = NewAVCaptureResolvedPhotoSettings
 
 // The unique identifier for the photo capture this settings object
 // corresponds to.
@@ -223,28 +205,4 @@ func (c AVCaptureResolvedPhotoSettings) ExpectedPhotoCount() uint {
 func (c AVCaptureResolvedPhotoSettings) IsFastCapturePrioritizationEnabled() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isFastCapturePrioritizationEnabled"))
 	return rv
-}
-
-// The size, in pixels, of the photo image (in a processed format, such as
-// JPEG) that the capture delivers.
-//
-// # Discussion
-//
-// The output dimensions of a captured image are set at the moment of capture,
-// depending on device orientation and capture session configuration. (For
-// example, when the capture session includes a video output and video
-// stabilization is in use, captured photos are smaller.)
-//
-// This property provides the dimensions of the image to be delivered in the
-// [CaptureOutputDidFinishProcessingPhotoError] method. Use this property in
-// earlier delegate methods to find the size of the image before delivery.
-//
-// If you do not request capture in a processed format (that is, if you
-// request capture in RAW format only), this property’s value has zero width
-// and zero height.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureResolvedPhotoSettings/photoDimensions
-func (c AVCaptureResolvedPhotoSettings) PhotoDimensions() coremedia.CMVideoDimensions {
-	rv := objc.Send[coremedia.CMVideoDimensions](c.ID, objc.Sel("photoDimensions"))
-	return coremedia.CMVideoDimensions(rv)
 }

@@ -128,12 +128,8 @@ func NewMPSCNNGradientKernel() MPSCNNGradientKernel {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNGradientKernel] instead.
-//
-//go:fix inline
-func NewCNNGradientKernel() MPSCNNGradientKernel {
-	return NewMPSCNNGradientKernel()
-}
+// Deprecated: use NewMPSCNNGradientKernel instead.
+var NewCNNGradientKernel = NewMPSCNNGradientKernel
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNGradientKernel {
@@ -142,12 +138,8 @@ func NewMPSCNNGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNGradie
 	return MPSCNNGradientKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGradientKernelWithCoder] instead.
-//
-//go:fix inline
-func NewCNNGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNGradientKernel {
-	return NewMPSCNNGradientKernelWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNGradientKernelWithCoder instead.
+var NewCNNGradientKernelWithCoder = NewMPSCNNGradientKernelWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
 func NewMPSCNNGradientKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGradientKernel {
@@ -156,12 +148,8 @@ func NewMPSCNNGradientKernelWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSCNNGradientKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGradientKernelWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNGradientKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGradientKernel {
-	return NewMPSCNNGradientKernelWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNGradientKernelWithCoderDevice instead.
+var NewCNNGradientKernelWithCoderDevice = NewMPSCNNGradientKernelWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNGradientKernelWithDevice(device metal.MTLDevice) MPSCNNGradientKernel {
@@ -170,12 +158,8 @@ func NewMPSCNNGradientKernelWithDevice(device metal.MTLDevice) MPSCNNGradientKer
 	return MPSCNNGradientKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGradientKernelWithDevice] instead.
-//
-//go:fix inline
-func NewCNNGradientKernelWithDevice(device metal.MTLDevice) MPSCNNGradientKernel {
-	return NewMPSCNNGradientKernelWithDevice(device)
-}
+// Deprecated: use NewMPSCNNGradientKernelWithDevice instead.
+var NewCNNGradientKernelWithDevice = NewMPSCNNGradientKernelWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/encode(commandBuffer:sourceGradient:sourceImage:gradientState:)
 func (c MPSCNNGradientKernel) EncodeToCommandBufferSourceGradientSourceImageGradientState(commandBuffer metal.MTLCommandBuffer, sourceGradient IMPSImage, sourceImage IMPSImage, gradientState IMPSState) IMPSImage {

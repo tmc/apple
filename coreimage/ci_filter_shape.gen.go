@@ -152,12 +152,8 @@ func NewCIFilterShape() CIFilterShape {
 	return rv
 }
 
-// Deprecated: Use [NewCIFilterShape] instead.
-//
-//go:fix inline
-func NewFilterShape() CIFilterShape {
-	return NewCIFilterShape()
-}
+// Deprecated: use NewCIFilterShape instead.
+var NewFilterShape = NewCIFilterShape
 
 // Initializes a filter shape object with a rectangle.
 //
@@ -175,12 +171,8 @@ func NewCIFilterShapeWithRect(r corefoundation.CGRect) CIFilterShape {
 	return CIFilterShapeFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterShapeWithRect] instead.
-//
-//go:fix inline
-func NewFilterShapeWithRect(r corefoundation.CGRect) CIFilterShape {
-	return NewCIFilterShapeWithRect(r)
-}
+// Deprecated: use NewCIFilterShapeWithRect instead.
+var NewFilterShapeWithRect = NewCIFilterShapeWithRect
 
 // Initializes a filter shape object with a rectangle.
 //

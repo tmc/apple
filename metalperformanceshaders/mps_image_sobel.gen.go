@@ -122,12 +122,8 @@ func NewMPSImageSobel() MPSImageSobel {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageSobel] instead.
-//
-//go:fix inline
-func NewImageSobel() MPSImageSobel {
-	return NewMPSImageSobel()
-}
+// Deprecated: use NewMPSImageSobel instead.
+var NewImageSobel = NewMPSImageSobel
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageSobelWithCoder(aDecoder foundation.INSCoder) MPSImageSobel {
@@ -136,12 +132,8 @@ func NewMPSImageSobelWithCoder(aDecoder foundation.INSCoder) MPSImageSobel {
 	return MPSImageSobelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageSobelWithCoder] instead.
-//
-//go:fix inline
-func NewImageSobelWithCoder(aDecoder foundation.INSCoder) MPSImageSobel {
-	return NewMPSImageSobelWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageSobelWithCoder instead.
+var NewImageSobelWithCoder = NewMPSImageSobelWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageSobel/init(coder:device:)
 func NewMPSImageSobelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageSobel {
@@ -150,12 +142,8 @@ func NewMPSImageSobelWithCoderDevice(aDecoder foundation.INSCoder, device metal.
 	return MPSImageSobelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageSobelWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageSobelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageSobel {
-	return NewMPSImageSobelWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageSobelWithCoderDevice instead.
+var NewImageSobelWithCoderDevice = NewMPSImageSobelWithCoderDevice
 
 // Initializes a Sobel filter on a given device using the default color
 // transform.
@@ -178,12 +166,8 @@ func NewMPSImageSobelWithDevice(device metal.MTLDevice) MPSImageSobel {
 	return MPSImageSobelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageSobelWithDevice] instead.
-//
-//go:fix inline
-func NewImageSobelWithDevice(device metal.MTLDevice) MPSImageSobel {
-	return NewMPSImageSobelWithDevice(device)
-}
+// Deprecated: use NewMPSImageSobelWithDevice instead.
+var NewImageSobelWithDevice = NewMPSImageSobelWithDevice
 
 // Initializes a Sobel filter on a given device using a specific color
 // transform.
@@ -207,12 +191,8 @@ func NewMPSImageSobelWithDeviceLinearGrayColorTransform(device metal.MTLDevice, 
 	return MPSImageSobelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageSobelWithDeviceLinearGrayColorTransform] instead.
-//
-//go:fix inline
-func NewImageSobelWithDeviceLinearGrayColorTransform(device metal.MTLDevice, transform *float32) MPSImageSobel {
-	return NewMPSImageSobelWithDeviceLinearGrayColorTransform(device, transform)
-}
+// Deprecated: use NewMPSImageSobelWithDeviceLinearGrayColorTransform instead.
+var NewImageSobelWithDeviceLinearGrayColorTransform = NewMPSImageSobelWithDeviceLinearGrayColorTransform
 
 // Initializes a Sobel filter on a given device using a specific color
 // transform.

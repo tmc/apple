@@ -5,10 +5,8 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVPlayerInterstitialEventController] class.
@@ -55,8 +53,6 @@ func (ac AVPlayerInterstitialEventControllerClass) Alloc() AVPlayerInterstitialE
 //
 // # Configuring the event schedule
 //
-//   - [AVPlayerInterstitialEventController.SetEvents]: The current schedule of interstitial events.
-//   - [AVPlayerInterstitialEventController.CancelCurrentEventWithResumptionOffset]: Cancels the playback of all currently playing and scheduled interstitial events, and resumes playback of primary content.
 //   - [AVPlayerInterstitialEventController.SkipCurrentEvent]: Causes the playback of the currently playing interstital event to be abandoned.
 //
 // # Accessing strings
@@ -86,8 +82,6 @@ func AVPlayerInterstitialEventControllerFromID(id objc.ID) AVPlayerInterstitialE
 //
 // # Configuring the event schedule
 //
-//   - [IAVPlayerInterstitialEventController.SetEvents]: The current schedule of interstitial events.
-//   - [IAVPlayerInterstitialEventController.CancelCurrentEventWithResumptionOffset]: Cancels the playback of all currently playing and scheduled interstitial events, and resumes playback of primary content.
 //   - [IAVPlayerInterstitialEventController.SkipCurrentEvent]: Causes the playback of the currently playing interstital event to be abandoned.
 //
 // # Accessing strings
@@ -103,10 +97,6 @@ type IAVPlayerInterstitialEventController interface {
 
 	// Topic: Configuring the event schedule
 
-	// The current schedule of interstitial events.
-	SetEvents(value []AVPlayerInterstitialEvent)
-	// Cancels the playback of all currently playing and scheduled interstitial events, and resumes playback of primary content.
-	CancelCurrentEventWithResumptionOffset(resumptionOffset coremedia.CMTime)
 	// Causes the playback of the currently playing interstital event to be abandoned.
 	SkipCurrentEvent()
 
@@ -139,12 +129,8 @@ func NewAVPlayerInterstitialEventController() AVPlayerInterstitialEventControlle
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerInterstitialEventController] instead.
-//
-//go:fix inline
-func NewPlayerInterstitialEventController() AVPlayerInterstitialEventController {
-	return NewAVPlayerInterstitialEventController()
-}
+// Deprecated: use NewAVPlayerInterstitialEventController instead.
+var NewPlayerInterstitialEventController = NewAVPlayerInterstitialEventController
 
 // Creates an event controller with a player item.
 //
@@ -158,29 +144,8 @@ func NewAVPlayerInterstitialEventControllerWithPrimaryPlayer(primaryPlayer IAVPl
 	return AVPlayerInterstitialEventControllerFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerInterstitialEventControllerWithPrimaryPlayer] instead.
-//
-//go:fix inline
-func NewPlayerInterstitialEventControllerWithPrimaryPlayer(primaryPlayer IAVPlayer) AVPlayerInterstitialEventController {
-	return NewAVPlayerInterstitialEventControllerWithPrimaryPlayer(primaryPlayer)
-}
-
-// Cancels the playback of all currently playing and scheduled interstitial
-// events, and resumes playback of primary content.
-//
-// resumptionOffset: The time offset at which playback of the primary content resumes after
-// interstitial playback finishes.
-//
-// # Discussion
-//
-// When you cancel interstitial events using this method, the resumption
-// offset value that you specify overrides the events’s
-// [AVPlayerInterstitialEvent.ResumptionOffset] value.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEventController/cancelCurrentEvent(withResumptionOffset:)
-func (p AVPlayerInterstitialEventController) CancelCurrentEventWithResumptionOffset(resumptionOffset coremedia.CMTime) {
-	objc.Send[struct{}](p.ID, objc.Sel("cancelCurrentEventWithResumptionOffset:"), resumptionOffset)
-}
+// Deprecated: use NewAVPlayerInterstitialEventControllerWithPrimaryPlayer instead.
+var NewPlayerInterstitialEventControllerWithPrimaryPlayer = NewAVPlayerInterstitialEventControllerWithPrimaryPlayer
 
 // Causes the playback of the currently playing interstital event to be
 // abandoned.
@@ -208,13 +173,6 @@ func (_AVPlayerInterstitialEventControllerClass AVPlayerInterstitialEventControl
 	return AVPlayerInterstitialEventControllerFromID(rv)
 }
 
-// SetEvents sets the events property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEventController/events
-func (p AVPlayerInterstitialEventController) SetEvents(value []AVPlayerInterstitialEvent) {
-	objc.Send[struct{}](p.ID, objc.Sel("setEvents:"), objectivec.IObjectSliceToNSArray(value))
-}
-
 // The bundle that contains the localized strings to be used by the
 // AVPlayerInterstitialEventController.
 //
@@ -229,8 +187,8 @@ func (p AVPlayerInterstitialEventController) SetEvents(value []AVPlayerInterstit
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEventController/localizedStringsBundle
 func (p AVPlayerInterstitialEventController) LocalizedStringsBundle() foundation.Bundle {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("localizedStringsBundle"))
-	return foundation.BundleFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSBundle](p.ID, objc.Sel("localizedStringsBundle"))
+	return foundation.Bundle(rv)
 }
 func (p AVPlayerInterstitialEventController) SetLocalizedStringsBundle(value foundation.Bundle) {
 	objc.Send[struct{}](p.ID, objc.Sel("setLocalizedStringsBundle:"), value)

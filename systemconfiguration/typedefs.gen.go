@@ -4,12 +4,14 @@ package systemconfiguration
 
 import (
 	"unsafe"
+
+	"github.com/tmc/apple/kernel"
 )
 
 // SCBondInterfaceRef is the reference to an object that represents an Ethernet bond interface.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterface
-type SCBondInterfaceRef uintptr
+type SCBondInterfaceRef = kernel.Pointer
 
 // SCBondStatusRef is the reference to an object that represents the status of an Ethernet bond interface.
 //
@@ -84,4 +86,4 @@ type SCPreferencesRef uintptr
 // SCVLANInterfaceRef is the reference to an object that represents a virtual LAN (VLAN) interface.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterface
-type SCVLANInterfaceRef uintptr
+type SCVLANInterfaceRef = kernel.Pointer

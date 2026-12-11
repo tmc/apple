@@ -132,12 +132,9 @@ type IOBluetoothDeviceInquiryDelegateConfig struct {
 
 // NewIOBluetoothDeviceInquiryDelegate creates an Objective-C object implementing the [IOBluetoothDeviceInquiryDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [IOBluetoothDeviceInquiryDelegateObject] satisfies the [IOBluetoothDeviceInquiryDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -146,143 +143,141 @@ type IOBluetoothDeviceInquiryDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/iobluetooth/iobluetoothdeviceinquirydelegate
 func NewIOBluetoothDeviceInquiryDelegate(config IOBluetoothDeviceInquiryDelegateConfig) IOBluetoothDeviceInquiryDelegateObject {
-	instance, err := delegateClassIOBluetoothDeviceInquiryDelegate.New(&config, []bool{
-		config.DeviceInquiryCompleteErrorAborted != nil,
-		config.DeviceInquiryDeviceFoundDevice != nil,
-		config.DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining != nil,
-		config.DeviceInquiryStarted != nil,
-		config.DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewIOBluetoothDeviceInquiryDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoIOBluetoothDeviceInquiryDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.DeviceInquiryCompleteErrorAborted != nil {
+		fn := config.DeviceInquiryCompleteErrorAborted
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("deviceInquiryComplete:error:aborted:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, error_ kernel.IOReturn, aborted bool) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryComplete:error:aborted:")
+					}
+				}()
+				sender := IOBluetoothDeviceInquiryFromID(senderID)
+				fn(sender, error_, aborted)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.DeviceInquiryDeviceFoundDevice != nil {
+		fn := config.DeviceInquiryDeviceFoundDevice
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("deviceInquiryDeviceFound:device:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, deviceID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryDeviceFound:device:")
+					}
+				}()
+				sender := IOBluetoothDeviceInquiryFromID(senderID)
+				device := IOBluetoothDeviceFromID(deviceID)
+				fn(sender, device)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining != nil {
+		fn := config.DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("deviceInquiryDeviceNameUpdated:device:devicesRemaining:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, deviceID objc.ID, devicesRemaining uint32) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryDeviceNameUpdated:device:devicesRemaining:")
+					}
+				}()
+				sender := IOBluetoothDeviceInquiryFromID(senderID)
+				device := IOBluetoothDeviceFromID(deviceID)
+				fn(sender, device, devicesRemaining)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DeviceInquiryStarted != nil {
+		fn := config.DeviceInquiryStarted
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("deviceInquiryStarted:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryStarted:")
+					}
+				}()
+				sender := IOBluetoothDeviceInquiryFromID(senderID)
+				fn(sender)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining != nil {
+		fn := config.DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("deviceInquiryUpdatingDeviceNamesStarted:devicesRemaining:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, devicesRemaining uint32) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryUpdatingDeviceNamesStarted:devicesRemaining:")
+					}
+				}()
+				sender := IOBluetoothDeviceInquiryFromID(senderID)
+				fn(sender, devicesRemaining)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("IOBluetoothDeviceInquiryDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewIOBluetoothDeviceInquiryDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return IOBluetoothDeviceInquiryDelegateObjectFromID(instance)
 }
-
-// delegateClassIOBluetoothDeviceInquiryDelegate holds the Objective-C classes behind
-// [NewIOBluetoothDeviceInquiryDelegate]. Its methods are shared by every object and find the
-// object's [IOBluetoothDeviceInquiryDelegateConfig] with [objc.DelegateConfig].
-var delegateClassIOBluetoothDeviceInquiryDelegate = objc.NewDelegateClass("IOBluetoothDeviceInquiryDelegate",
-	objc.DelegateMethod{
-		Selector: "deviceInquiryComplete:error:aborted:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, error_ kernel.IOReturn, aborted bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothDeviceInquiryDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DeviceInquiryCompleteErrorAborted == nil {
-				return
-			}
-			fn := _delegateConfig.DeviceInquiryCompleteErrorAborted
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryComplete:error:aborted:")
-				}
-			}()
-			sender := IOBluetoothDeviceInquiryFromID(senderID)
-			fn(sender, error_, aborted)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "deviceInquiryDeviceFound:device:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, deviceID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothDeviceInquiryDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DeviceInquiryDeviceFoundDevice == nil {
-				return
-			}
-			fn := _delegateConfig.DeviceInquiryDeviceFoundDevice
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryDeviceFound:device:")
-				}
-			}()
-			sender := IOBluetoothDeviceInquiryFromID(senderID)
-			device := IOBluetoothDeviceFromID(deviceID)
-			fn(sender, device)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "deviceInquiryDeviceNameUpdated:device:devicesRemaining:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, deviceID objc.ID, devicesRemaining uint32) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothDeviceInquiryDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining == nil {
-				return
-			}
-			fn := _delegateConfig.DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryDeviceNameUpdated:device:devicesRemaining:")
-				}
-			}()
-			sender := IOBluetoothDeviceInquiryFromID(senderID)
-			device := IOBluetoothDeviceFromID(deviceID)
-			fn(sender, device, devicesRemaining)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "deviceInquiryStarted:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothDeviceInquiryDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DeviceInquiryStarted == nil {
-				return
-			}
-			fn := _delegateConfig.DeviceInquiryStarted
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryStarted:")
-				}
-			}()
-			sender := IOBluetoothDeviceInquiryFromID(senderID)
-			fn(sender)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "deviceInquiryUpdatingDeviceNamesStarted:devicesRemaining:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, devicesRemaining uint32) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothDeviceInquiryDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining == nil {
-				return
-			}
-			fn := _delegateConfig.DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("IOBluetoothDeviceInquiryDelegate", "deviceInquiryUpdatingDeviceNamesStarted:devicesRemaining:")
-				}
-			}()
-			sender := IOBluetoothDeviceInquiryFromID(senderID)
-			fn(sender, devicesRemaining)
-			_delegateDone = true
-		},
-	},
-)

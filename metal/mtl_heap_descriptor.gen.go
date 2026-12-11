@@ -168,12 +168,8 @@ func NewMTLHeapDescriptor() MTLHeapDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLHeapDescriptor] instead.
-//
-//go:fix inline
-func NewHeapDescriptor() MTLHeapDescriptor {
-	return NewMTLHeapDescriptor()
-}
+// Deprecated: use NewMTLHeapDescriptor instead.
+var NewHeapDescriptor = NewMTLHeapDescriptor
 
 // The memory placement strategy for any resources you allocate from the heaps
 // you create with this descriptor.

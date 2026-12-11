@@ -162,12 +162,8 @@ func NewNSValueTransformerForName(name NSValueTransformerName) ValueTransformer 
 	return ValueTransformerFromID(rv)
 }
 
-// Deprecated: Use [NewNSValueTransformerForName] instead.
-//
-//go:fix inline
-func NewValueTransformerForName(name NSValueTransformerName) ValueTransformer {
-	return NewNSValueTransformerForName(name)
-}
+// Deprecated: use NewNSValueTransformerForName instead.
+var NewValueTransformerForName = NewNSValueTransformerForName
 
 // Returns the result of transforming a given value.
 //

@@ -121,12 +121,8 @@ func NewMPSMatrixSolveTriangular() MPSMatrixSolveTriangular {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixSolveTriangular] instead.
-//
-//go:fix inline
-func NewMatrixSolveTriangular() MPSMatrixSolveTriangular {
-	return NewMPSMatrixSolveTriangular()
-}
+// Deprecated: use NewMPSMatrixSolveTriangular instead.
+var NewMatrixSolveTriangular = NewMPSMatrixSolveTriangular
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixSolveTriangularWithCoder(aDecoder foundation.INSCoder) MPSMatrixSolveTriangular {
@@ -135,12 +131,8 @@ func NewMPSMatrixSolveTriangularWithCoder(aDecoder foundation.INSCoder) MPSMatri
 	return MPSMatrixSolveTriangularFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixSolveTriangularWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixSolveTriangularWithCoder(aDecoder foundation.INSCoder) MPSMatrixSolveTriangular {
-	return NewMPSMatrixSolveTriangularWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixSolveTriangularWithCoder instead.
+var NewMatrixSolveTriangularWithCoder = NewMPSMatrixSolveTriangularWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixSolveTriangularWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSolveTriangular {
@@ -149,12 +141,8 @@ func NewMPSMatrixSolveTriangularWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSMatrixSolveTriangularFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixSolveTriangularWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixSolveTriangularWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSolveTriangular {
-	return NewMPSMatrixSolveTriangularWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixSolveTriangularWithCoderDevice instead.
+var NewMatrixSolveTriangularWithCoderDevice = NewMPSMatrixSolveTriangularWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -177,12 +165,8 @@ func NewMPSMatrixSolveTriangularWithDevice(device metal.MTLDevice) MPSMatrixSolv
 	return MPSMatrixSolveTriangularFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixSolveTriangularWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixSolveTriangularWithDevice(device metal.MTLDevice) MPSMatrixSolveTriangular {
-	return NewMPSMatrixSolveTriangularWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixSolveTriangularWithDevice instead.
+var NewMatrixSolveTriangularWithDevice = NewMPSMatrixSolveTriangularWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveTriangular/init(device:right:upper:transpose:unit:order:numberOfRightHandSides:alpha:)
 func NewMPSMatrixSolveTriangularWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha(device metal.MTLDevice, right bool, upper bool, transpose bool, unit bool, order uint, numberOfRightHandSides uint, alpha float64) MPSMatrixSolveTriangular {
@@ -191,12 +175,8 @@ func NewMPSMatrixSolveTriangularWithDeviceRightUpperTransposeUnitOrderNumberOfRi
 	return MPSMatrixSolveTriangularFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixSolveTriangularWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha] instead.
-//
-//go:fix inline
-func NewMatrixSolveTriangularWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha(device metal.MTLDevice, right bool, upper bool, transpose bool, unit bool, order uint, numberOfRightHandSides uint, alpha float64) MPSMatrixSolveTriangular {
-	return NewMPSMatrixSolveTriangularWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha(device, right, upper, transpose, unit, order, numberOfRightHandSides, alpha)
-}
+// Deprecated: use NewMPSMatrixSolveTriangularWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha instead.
+var NewMatrixSolveTriangularWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha = NewMPSMatrixSolveTriangularWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveTriangular/init(device:right:upper:transpose:unit:order:numberOfRightHandSides:alpha:)
 func (m MPSMatrixSolveTriangular) InitWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha(device metal.MTLDevice, right bool, upper bool, transpose bool, unit bool, order uint, numberOfRightHandSides uint, alpha float64) MPSMatrixSolveTriangular {

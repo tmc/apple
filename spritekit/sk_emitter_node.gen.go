@@ -226,8 +226,6 @@ func (sc SKEmitterNodeClass) Alloc() SKEmitterNode {
 //
 //   - [SKEmitterNode.Shader]: A custom shader used to determine how particles are rendered.
 //   - [SKEmitterNode.SetShader]
-//   - [SKEmitterNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
-//   - [SKEmitterNode.ValueForAttributeNamed]: Gets the value of a shader attribute.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode
 //
@@ -390,8 +388,6 @@ func SKEmitterNodeFromID(id objc.ID) SKEmitterNode {
 //
 //   - [ISKEmitterNode.Shader]: A custom shader used to determine how particles are rendered.
 //   - [ISKEmitterNode.SetShader]
-//   - [ISKEmitterNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
-//   - [ISKEmitterNode.ValueForAttributeNamed]: Gets the value of a shader attribute.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode
 type ISKEmitterNode interface {
@@ -589,10 +585,6 @@ type ISKEmitterNode interface {
 	// A custom shader used to determine how particles are rendered.
 	Shader() ISKShader
 	SetShader(value ISKShader)
-	// Sets an attribute value for an attached shader.
-	SetValueForAttributeNamed(value ISKAttributeValue, key string)
-	// Gets the value of a shader attribute.
-	ValueForAttributeNamed(key string) ISKAttributeValue
 }
 
 // Init initializes the instance.
@@ -614,12 +606,8 @@ func NewSKEmitterNode() SKEmitterNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKEmitterNode] instead.
-//
-//go:fix inline
-func NewEmitterNode() SKEmitterNode {
-	return NewSKEmitterNode()
-}
+// Deprecated: use NewSKEmitterNode instead.
+var NewEmitterNode = NewSKEmitterNode
 
 // Called when a node is initialized from an .sks file.
 //
@@ -630,12 +618,8 @@ func NewSKEmitterNodeWithCoder(aDecoder foundation.INSCoder) SKEmitterNode {
 	return SKEmitterNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKEmitterNodeWithCoder] instead.
-//
-//go:fix inline
-func NewEmitterNodeWithCoder(aDecoder foundation.INSCoder) SKEmitterNode {
-	return NewSKEmitterNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKEmitterNodeWithCoder instead.
+var NewEmitterNodeWithCoder = NewSKEmitterNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -660,12 +644,8 @@ func NewSKEmitterNodeWithFileNamed(filename string) SKEmitterNode {
 	return SKEmitterNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKEmitterNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewEmitterNodeWithFileNamed(filename string) SKEmitterNode {
-	return NewSKEmitterNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKEmitterNodeWithFileNamed instead.
+var NewEmitterNodeWithFileNamed = NewSKEmitterNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKEmitterNode, error) {
@@ -681,12 +661,8 @@ func NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename string, c
 	return SKEmitterNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKEmitterNode, error) {
-	return NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewEmitterNodeWithFileNamedSecurelyWithClassesAndError = NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError
 
 // Advances the emitter particle simulation.
 //
@@ -726,33 +702,6 @@ func (e SKEmitterNode) AdvanceSimulationTime(sec foundation.NSTimeInterval) {
 // See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/resetSimulation()
 func (e SKEmitterNode) ResetSimulation() {
 	objc.Send[struct{}](e.ID, objc.Sel("resetSimulation"))
-}
-
-// Sets an attribute value for an attached shader.
-//
-// value: An attribute value object containing the scalar or vector value to set in
-// the attached shader.
-//
-// key: The attribute name.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/setValue(_:forAttribute:)
-func (e SKEmitterNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
-	objc.Send[struct{}](e.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
-}
-
-// Gets the value of a shader attribute.
-//
-// key: The attribute name.
-//
-// # Return Value
-//
-// An attribute value object containing the scalar or vector value or `nil` if
-// no such attribute exists.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/value(forAttributeNamed:)
-func (e SKEmitterNode) ValueForAttributeNamed(key string) ISKAttributeValue {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("valueForAttributeNamed:"), objc.String(key))
-	return SKAttributeValueFromID(rv)
 }
 
 // The target node that renders the emitter’s particles.

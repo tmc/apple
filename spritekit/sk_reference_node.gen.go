@@ -149,12 +149,8 @@ func NewSKReferenceNode() SKReferenceNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKReferenceNode] instead.
-//
-//go:fix inline
-func NewReferenceNode() SKReferenceNode {
-	return NewSKReferenceNode()
-}
+// Deprecated: use NewSKReferenceNode instead.
+var NewReferenceNode = NewSKReferenceNode
 
 // A method that initializes a reference node from an archive.
 //
@@ -165,12 +161,8 @@ func NewSKReferenceNodeWithCoder(aDecoder foundation.INSCoder) SKReferenceNode {
 	return SKReferenceNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKReferenceNodeWithCoder] instead.
-//
-//go:fix inline
-func NewReferenceNodeWithCoder(aDecoder foundation.INSCoder) SKReferenceNode {
-	return NewSKReferenceNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKReferenceNodeWithCoder instead.
+var NewReferenceNodeWithCoder = NewSKReferenceNodeWithCoder
 
 // Initializes a reference node from a file in the app’s main bundle.
 //
@@ -191,12 +183,8 @@ func NewSKReferenceNodeWithFileNamed(fileName string) SKReferenceNode {
 	return SKReferenceNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKReferenceNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewReferenceNodeWithFileNamed(fileName string) SKReferenceNode {
-	return NewSKReferenceNodeWithFileNamed(fileName)
-}
+// Deprecated: use NewSKReferenceNodeWithFileNamed instead.
+var NewReferenceNodeWithFileNamed = NewSKReferenceNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKReferenceNode, error) {
@@ -212,12 +200,8 @@ func NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename string,
 	return SKReferenceNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKReferenceNode, error) {
-	return NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewReferenceNodeWithFileNamedSecurelyWithClassesAndError = NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError
 
 // Initializes a reference node from a URL.
 //
@@ -239,12 +223,8 @@ func NewSKReferenceNodeWithURL(url foundation.NSURL) SKReferenceNode {
 	return SKReferenceNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKReferenceNodeWithURL] instead.
-//
-//go:fix inline
-func NewReferenceNodeWithURL(url foundation.NSURL) SKReferenceNode {
-	return NewSKReferenceNodeWithURL(url)
-}
+// Deprecated: use NewSKReferenceNodeWithURL instead.
+var NewReferenceNodeWithURL = NewSKReferenceNodeWithURL
 
 // Initializes a reference node from a URL.
 //

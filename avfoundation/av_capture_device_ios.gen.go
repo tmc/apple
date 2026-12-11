@@ -5,7 +5,6 @@
 package avfoundation
 
 import (
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -29,92 +28,6 @@ import (
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/cancelVideoZoomRamp()
 func (c AVCaptureDevice) CancelVideoZoomRamp() {
 	objc.Send[struct{}](c.ID, objc.Sel("cancelVideoZoomRamp"))
-}
-
-// Converts device-specific white balance RGB gain values to
-// device-independent chromaticity values.
-//
-// whiteBalanceGains: The white balance gain values. You can’t specify a value of
-// [currentWhiteBalanceGains].
-//
-// # Return Value
-//
-// A structure that contains device-independent values.
-//
-// # Discussion
-//
-// Call this method to convert device-specific white balance RGB gain values
-// to device-independent chromaticity (little x, little y) values.
-//
-// Each change in the structure supports values between `1.0` and
-// [AVCaptureDevice.MaxWhiteBalanceGain]. This method throws an exception if
-// you specify an unsupported value.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/chromaticityValues(for:)
-//
-// [currentWhiteBalanceGains]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/currentWhiteBalanceGains
-func (c AVCaptureDevice) ChromaticityValuesForDeviceWhiteBalanceGains(whiteBalanceGains AVCaptureWhiteBalanceGains) AVCaptureWhiteBalanceChromaticityValues {
-	rv := objc.Send[AVCaptureWhiteBalanceChromaticityValues](c.ID, objc.Sel("chromaticityValuesForDeviceWhiteBalanceGains:"), whiteBalanceGains)
-	return AVCaptureWhiteBalanceChromaticityValues(rv)
-}
-
-// Converts device-independent chromaticity values to device-specific white
-// balance RGB gain values.
-//
-// chromaticityValues: The chromaticity values for which to get white balance RGB gain values.
-//
-// # Return Value
-//
-// A structure that contains device-specific RGB gain values.
-//
-// # Discussion
-//
-// This property specifies the current red, green, and blue gain values used
-// for white balance. You can use the values to adjust color casts for a given
-// scene.
-//
-// Each channel supports values between `1.0` and
-// -[AVCaptureDevice.MaxWhiteBalanceGain].
-//
-// This property is key-value observable.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/deviceWhiteBalanceGains(for:)-9gdtw
-func (c AVCaptureDevice) DeviceWhiteBalanceGainsForChromaticityValues(chromaticityValues AVCaptureWhiteBalanceChromaticityValues) AVCaptureWhiteBalanceGains {
-	rv := objc.Send[AVCaptureWhiteBalanceGains](c.ID, objc.Sel("deviceWhiteBalanceGainsForChromaticityValues:"), chromaticityValues)
-	return AVCaptureWhiteBalanceGains(rv)
-}
-
-// Converts device-independent temperature and tint values to device-specific
-// white balance RGB gain values.
-//
-// tempAndTintValues: An [AVCaptureDevice.WhiteBalanceTemperatureAndTintValues] structure
-// containing the temperature and tint values.
-//
-// # Return Value
-//
-// A fully populated [AVCaptureDevice.WhiteBalanceGains] structure containing
-// device-specific RGB gain values.
-//
-// # Discussion
-//
-// Call this method to convert device-independent temperature and tint values
-// to device-specific RGB white balance gain values.
-//
-// You may pass any temperature and tint values and corresponding white
-// balance gains will be produced. Note, though, that some temperature and
-// tint combinations yield out-of-range device RGB values that will cause an
-// exception to be thrown if passed directly to
-// [AVCaptureDevice.SetWhiteBalanceModeLockedWithDeviceWhiteBalanceGainsCompletionHandler].
-// Be sure to verify that the red, green, and blue gain values are within the
-// range of [AVCaptureDevice.MaxWhiteBalanceGain]].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/deviceWhiteBalanceGains(for:)-3wtsa
-//
-// [AVCaptureDevice.WhiteBalanceTemperatureAndTintValues]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/WhiteBalanceTemperatureAndTintValues
-// [AVCaptureDevice.WhiteBalanceGains]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/WhiteBalanceGains
-func (c AVCaptureDevice) DeviceWhiteBalanceGainsForTemperatureAndTintValues(tempAndTintValues AVCaptureWhiteBalanceTemperatureAndTintValues) AVCaptureWhiteBalanceGains {
-	rv := objc.Send[AVCaptureWhiteBalanceGains](c.ID, objc.Sel("deviceWhiteBalanceGainsForTemperatureAndTintValues:"), tempAndTintValues)
-	return AVCaptureWhiteBalanceGains(rv)
 }
 
 // Begins a smooth transition from the current zoom factor to another.
@@ -149,30 +62,6 @@ func (c AVCaptureDevice) RampToVideoZoomFactorWithRate(factor float64, rate floa
 	objc.Send[struct{}](c.ID, objc.Sel("rampToVideoZoomFactor:withRate:"), factor, rate)
 }
 
-// Converts device-specific white balance RGB gain values to
-// device-independent temperature and tint values.
-//
-// whiteBalanceGains: The white balance gain values. You can’t specify a value of
-// [currentWhiteBalanceGains].
-//
-// # Return Value
-//
-// A structure that contains device-independent values.
-//
-// # Discussion
-//
-// Each change in the structure supports values between `1.0` and
-// [AVCaptureDevice.MaxWhiteBalanceGain]. This method throws an exception if
-// you specify an unsupported value.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/temperatureAndTintValues(for:)
-//
-// [currentWhiteBalanceGains]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/currentWhiteBalanceGains
-func (c AVCaptureDevice) TemperatureAndTintValuesForDeviceWhiteBalanceGains(whiteBalanceGains AVCaptureWhiteBalanceGains) AVCaptureWhiteBalanceTemperatureAndTintValues {
-	rv := objc.Send[AVCaptureWhiteBalanceTemperatureAndTintValues](c.ID, objc.Sel("temperatureAndTintValuesForDeviceWhiteBalanceGains:"), whiteBalanceGains)
-	return AVCaptureWhiteBalanceTemperatureAndTintValues(rv)
-}
-
 // Returns the relative extrinsic matrix from one capture device to another.
 //
 // fromDevice: The capture device that represents the source camera.
@@ -201,8 +90,8 @@ func (c AVCaptureDevice) TemperatureAndTintValuesForDeviceWhiteBalanceGains(whit
 // [Data]: https://developer.apple.com/documentation/Foundation/Data
 // [matrix_float4x3]: https://developer.apple.com/documentation/simd/matrix_float4x3
 func (_AVCaptureDeviceClass AVCaptureDeviceClass) ExtrinsicMatrixFromDeviceToDevice(fromDevice IAVCaptureDevice, toDevice IAVCaptureDevice) foundation.NSData {
-	rv := objc.Send[objc.ID](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("extrinsicMatrixFromDevice:toDevice:"), fromDevice, toDevice)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("extrinsicMatrixFromDevice:toDevice:"), fromDevice, toDevice)
+	return foundation.NSData(rv)
 }
 
 // A Boolean value that indicates whether the device consists of two or more
@@ -312,21 +201,6 @@ func (c AVCaptureDevice) DynamicAspectRatio() objc.ID {
 	return rv
 }
 
-// A key-value observable property describing the output dimensions of the
-// video buffer based on the device’s dynamic aspect ratio.
-//
-// # Discussion
-//
-// If the device’s activeFormat’s
-// [AVCaptureDeviceFormat.SupportedDynamicAspectRatios] is an empty array,
-// this property returns {0,0}.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/dynamicDimensions
-func (c AVCaptureDevice) DynamicDimensions() coremedia.CMVideoDimensions {
-	rv := objc.Send[coremedia.CMVideoDimensions](c.ID, objc.Sel("dynamicDimensions"))
-	return coremedia.CMVideoDimensions(rv)
-}
-
 // A value that indicates the capture device’s current system pressure
 // state.
 //
@@ -430,78 +304,6 @@ func (c AVCaptureDevice) ActiveDepthDataFormat() IAVCaptureDeviceFormat {
 }
 func (c AVCaptureDevice) SetActiveDepthDataFormat(value IAVCaptureDeviceFormat) {
 	objc.Send[struct{}](c.ID, objc.Sel("setActiveDepthDataFormat:"), value)
-}
-
-// The minimum frame duration of depth data.
-//
-// # Discussion
-//
-// Use this property to set an upper limit to the frame rate at which the
-// system produces depth data. Lowering the depth data frame rate typically
-// lowers power consumption which increases the time the camera can run before
-// it reaches an elevated system pressure state. Setting a value outside the
-// active depth data format’s supported frame rate range produces an
-// exception.
-//
-// Setting this property to [invalid] resets it to the active depth data
-// format’s default minimum frame duration. Setting this property to
-// [positiveInfinity] results in a depth data frame rate of `0`.
-//
-// This value gets reset whenever either the active video format or the active
-// depth data format changes.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/activeDepthDataMinFrameDuration
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-// [positiveInfinity]: https://developer.apple.com/documentation/CoreMedia/CMTime/positiveInfinity
-func (c AVCaptureDevice) ActiveDepthDataMinFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("activeDepthDataMinFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureDevice) SetActiveDepthDataMinFrameDuration(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setActiveDepthDataMinFrameDuration:"), value)
-}
-
-// The maximum exposure duration, in seconds, defined in the autoexposure
-// algorithm.
-//
-// # Discussion
-//
-// When you set the exposureMode to [AVCaptureExposureModeAutoExpose] or
-// [AVCaptureExposureModeContinuousAutoExposure], the autoexposure algorithm
-// picks a default maximum exposure duration that’s tuned for the current
-// configuration, balancing low light image quality with motion preservation.
-// By querying or key-value observing this property, you can determine the
-// current maximum exposure duration in use.
-//
-// You may also override the default value by setting this property to a value
-// between the format’s [AVCaptureDeviceFormat.MinExposureDuration] and
-// [AVCaptureDeviceFormat.MaxExposureDuration] values. The system throws an
-// exception if you pass an out-of-bounds exposure value.
-//
-// Setting the property to the special value of [invalid] resets the
-// autoexposure maximum duration to the device’s default for your current
-// configuration. When the device’s [AVCaptureDevice.ActiveFormat] or the
-// capture session’s [AVCaptureSession.SessionPreset] changes, this property
-// resets to the default max exposure duration for the new format or session
-// preset.
-//
-// On some devices, the auto exposure algorithm picks a different maximum
-// exposure duration for a given format depending on whether you used the
-// [AVCaptureSession.SessionPreset] or [AVCaptureDevice.ActiveFormat] APIs to
-// set to set the format. To ensure uniform default handling of maximum
-// exposure duration, set the value of a capture input’s
-// [AVCaptureDeviceInput.UnifiedAutoExposureDefaultsEnabled] property to true.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/activeMaxExposureDuration
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVCaptureDevice) ActiveMaxExposureDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("activeMaxExposureDuration"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureDevice) SetActiveMaxExposureDuration(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setActiveMaxExposureDuration:"), value)
 }
 
 // A value that controls the allowable range for automatic focusing.
@@ -648,23 +450,6 @@ func (c AVCaptureDevice) SetAutomaticallyEnablesLowLightBoostWhenAvailable(value
 	objc.Send[struct{}](c.ID, objc.Sel("setAutomaticallyEnablesLowLightBoostWhenAvailable:"), value)
 }
 
-// The current device-specific RGB white balance gain values in use.
-//
-// # Discussion
-//
-// This property specifies the current red, green, and blue gain values used
-// for white balance. You can use the values to adjust color casts for a given
-// scene. Each channel supports values between 1.0 and
-// -[AVCaptureDevice.MaxWhiteBalanceGain].
-//
-// This property is key-value observable.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/deviceWhiteBalanceGains
-func (c AVCaptureDevice) DeviceWhiteBalanceGains() AVCaptureWhiteBalanceGains {
-	rv := objc.Send[AVCaptureWhiteBalanceGains](c.ID, objc.Sel("deviceWhiteBalanceGains"))
-	return AVCaptureWhiteBalanceGains(rv)
-}
-
 // The video zoom factor at which a dual camera device can automatically
 // switch between cameras.
 //
@@ -689,26 +474,6 @@ func (c AVCaptureDevice) DeviceWhiteBalanceGains() AVCaptureWhiteBalanceGains {
 func (c AVCaptureDevice) DualCameraSwitchOverVideoZoomFactor() float64 {
 	rv := objc.Send[float64](c.ID, objc.Sel("dualCameraSwitchOverVideoZoomFactor"))
 	return rv
-}
-
-// The length of time over which exposure takes place.
-//
-// # Discussion
-//
-// The exposure duration is between the active format’s
-// [AVCaptureDeviceFormat.MinExposureDuration] and
-// [AVCaptureDeviceFormat.MaxExposureDuration].
-//
-// To set the exposure duration, call the
-// [AVCaptureDevice.SetExposureModeCustomWithDurationISOCompletionHandler]
-// method.
-//
-// This property is key-value observable.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/exposureDuration
-func (c AVCaptureDevice) ExposureDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("exposureDuration"))
-	return coremedia.CMTime(rv)
 }
 
 // The bias to apply to the target exposure value, in exposure value (EV)
@@ -894,32 +659,6 @@ func (c AVCaptureDevice) IsGlobalToneMappingEnabled() bool {
 }
 func (c AVCaptureDevice) SetGlobalToneMappingEnabled(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setGlobalToneMappingEnabled:"), value)
-}
-
-// The current device-specific white balance values required for a neutral
-// gray white point.
-//
-// # Discussion
-//
-// This property specifies the current red, green, and blue gain values
-// derived from the current scene to deliver a neutral (or gray world) white
-// point for white balance.
-//
-// Gray world values assume you’ve placed a neutral subject (for example, a
-// gray card) in the middle of the subject area, and fills the center 50% of
-// the frame. Apps can read these values and apply them to the device using
-// [AVCaptureDevice.SetWhiteBalanceModeLockedWithDeviceWhiteBalanceGainsCompletionHandler].
-//
-// Each change supports values between `1.0` and
-// [AVCaptureDevice.MaxWhiteBalanceGain]. You can read the value at any time,
-// regardless of white balance mode.
-//
-// This property is key-value observable.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/grayWorldDeviceWhiteBalanceGains
-func (c AVCaptureDevice) GrayWorldDeviceWhiteBalanceGains() AVCaptureWhiteBalanceGains {
-	rv := objc.Send[AVCaptureWhiteBalanceGains](c.ID, objc.Sel("grayWorldDeviceWhiteBalanceGains"))
-	return AVCaptureWhiteBalanceGains(rv)
 }
 
 // The size of the lens diaphragm.

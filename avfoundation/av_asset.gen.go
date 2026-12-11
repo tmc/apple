@@ -199,8 +199,6 @@ type IAVAsset interface {
 	ContainsFragments() bool
 	// A metadata item that indicates the asset’s creation date.
 	CreationDate() IAVMetadataItem
-	// A time value that indicates the asset’s duration.
-	Duration() coremedia.CMTime
 	// A Boolean value that indicates whether you can export this asset using an export session.
 	IsExportable() bool
 	// A Boolean value that indicates whether the asset contains protected content.
@@ -209,10 +207,6 @@ type IAVAsset interface {
 	Lyrics() string
 	// An array of metadata items for all metadata identifiers for which a value is available.
 	Metadata() []AVMetadataItem
-	// A time value that indicates how closely playback follows the latest live stream content.
-	MinimumTimeOffsetFromLive() coremedia.CMTime
-	// The total duration of fragments that currently exist, or may exist in the future.
-	OverallDurationHint() coremedia.CMTime
 	// A Boolean value that indicates whether the asset has playable content.
 	IsPlayable() bool
 	// The default media selections for this asset’s media selection groups.
@@ -254,12 +248,8 @@ func NewAVAsset() AVAsset {
 	return rv
 }
 
-// Deprecated: Use [NewAVAsset] instead.
-//
-//go:fix inline
-func NewAsset() AVAsset {
-	return NewAVAsset()
-}
+// Deprecated: use NewAVAsset instead.
+var NewAsset = NewAVAsset
 
 // Creates an asset that models the media at the specified URL.
 //
@@ -271,12 +261,8 @@ func NewAVAssetWithURL(URL foundation.NSURL) AVAsset {
 	return AVAssetFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetWithURL] instead.
-//
-//go:fix inline
-func NewAssetWithURL(URL foundation.NSURL) AVAsset {
-	return NewAVAssetWithURL(URL)
-}
+// Deprecated: use NewAVAssetWithURL instead.
+var NewAssetWithURL = NewAVAssetWithURL
 
 // Loads a track that contains the specified identifier.
 //
@@ -291,7 +277,8 @@ func NewAssetWithURL(URL foundation.NSURL) AVAsset {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/loadTrack(withTrackID:completionHandler:)
 func (a AVAsset) LoadTrackWithTrackIDCompletionHandler(trackID coremedia.CMPersistentTrackID, completionHandler AVAssetTrackErrorHandler) {
-	_block1, _ := NewAVAssetTrackErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVAssetTrackErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("loadTrackWithTrackID:completionHandler:"), trackID, _block1)
 }
 
@@ -308,7 +295,8 @@ func (a AVAsset) LoadTrackWithTrackIDCompletionHandler(trackID coremedia.CMPersi
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/loadTracks(withMediaType:completionHandler:)
 func (a AVAsset) LoadTracksWithMediaTypeCompletionHandler(mediaType AVMediaType, completionHandler AVAssetTrackArrayErrorHandler) {
-	_block1, _ := NewAVAssetTrackArrayErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVAssetTrackArrayErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("loadTracksWithMediaType:completionHandler:"), mediaType, _block1)
 }
 
@@ -325,7 +313,8 @@ func (a AVAsset) LoadTracksWithMediaTypeCompletionHandler(mediaType AVMediaType,
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/loadTracks(withMediaCharacteristic:completionHandler:)
 func (a AVAsset) LoadTracksWithMediaCharacteristicCompletionHandler(mediaCharacteristic AVMediaCharacteristic, completionHandler AVAssetTrackArrayErrorHandler) {
-	_block1, _ := NewAVAssetTrackArrayErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVAssetTrackArrayErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("loadTracksWithMediaCharacteristic:completionHandler:"), mediaCharacteristic, _block1)
 }
 
@@ -335,7 +324,8 @@ func (a AVAsset) LoadTracksWithMediaCharacteristicCompletionHandler(mediaCharact
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/findUnusedTrackID(completionHandler:)
 func (a AVAsset) FindUnusedTrackIDWithCompletionHandler(completionHandler CMPersistentTrackIDErrorHandler) {
-	_block0, _ := NewCMPersistentTrackIDErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewCMPersistentTrackIDErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("findUnusedTrackIDWithCompletionHandler:"), _block0)
 }
 
@@ -353,7 +343,8 @@ func (a AVAsset) FindUnusedTrackIDWithCompletionHandler(completionHandler CMPers
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/loadMetadata(for:completionHandler:)
 func (a AVAsset) LoadMetadataForFormatCompletionHandler(format AVMetadataFormat, completionHandler AVMetadataItemArrayErrorHandler) {
-	_block1, _ := NewAVMetadataItemArrayErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVMetadataItemArrayErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("loadMetadataForFormat:completionHandler:"), format, _block1)
 }
 
@@ -382,7 +373,8 @@ func (a AVAsset) LoadMetadataForFormatCompletionHandler(format AVMetadataFormat,
 // [legible]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/legible
 // [visual]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/visual
 func (a AVAsset) LoadMediaSelectionGroupForMediaCharacteristicCompletionHandler(mediaCharacteristic AVMediaCharacteristic, completionHandler AVMediaSelectionGroupErrorHandler) {
-	_block1, _ := NewAVMediaSelectionGroupErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVMediaSelectionGroupErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("loadMediaSelectionGroupForMediaCharacteristic:completionHandler:"), mediaCharacteristic, _block1)
 }
 
@@ -426,7 +418,8 @@ func (a AVAsset) LoadMediaSelectionGroupForMediaCharacteristicCompletionHandler(
 // [preferredLanguages]: https://developer.apple.com/documentation/Foundation/Locale/preferredLanguages
 // [commonKeyArtwork]: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/commonKeyArtwork
 func (a AVAsset) LoadChapterMetadataGroupsBestMatchingPreferredLanguagesCompletionHandler(preferredLanguages []string, completionHandler AVTimedMetadataGroupArrayErrorHandler) {
-	_block1, _ := NewAVTimedMetadataGroupArrayErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewAVTimedMetadataGroupArrayErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("loadChapterMetadataGroupsBestMatchingPreferredLanguages:completionHandler:"), preferredLanguages, _block1)
 }
 
@@ -463,7 +456,8 @@ func (a AVAsset) CancelLoading() {
 //
 // [commonKeyArtwork]: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/commonKeyArtwork
 func (a AVAsset) LoadChapterMetadataGroupsWithTitleLocaleContainingItemsWithCommonKeysCompletionHandler(locale foundation.NSLocale, commonKeys []string, completionHandler AVTimedMetadataGroupArrayErrorHandler) {
-	_block2, _ := NewAVTimedMetadataGroupArrayErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewAVTimedMetadataGroupArrayErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](a.ID, objc.Sel("loadChapterMetadataGroupsWithTitleLocale:containingItemsWithCommonKeys:completionHandler:"), locale, commonKeys, _block2)
 }
 
@@ -626,25 +620,6 @@ func (a AVAsset) CreationDate() IAVMetadataItem {
 	return AVMetadataItemFromID(objc.ID(rv))
 }
 
-// A time value that indicates the asset’s duration.
-//
-// # Discussion
-//
-// If you initialized the asset by passing the
-// [AVURLAssetPreferPreciseDurationAndTimingKey] initialization option, this
-// property value provides the asset’s precise duration; otherwise, it
-// provides a best-available estimate. You can determine the value’s
-// accuracy by querying the asset’s
-// [AVAsset.ProvidesPreciseDurationAndTiming] property.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/duration
-//
-// [AVURLAssetPreferPreciseDurationAndTimingKey]: https://developer.apple.com/documentation/AVFoundation/AVURLAssetPreferPreciseDurationAndTimingKey
-func (a AVAsset) Duration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("duration"))
-	return coremedia.CMTime(rv)
-}
-
 // A Boolean value that indicates whether you can export this asset using an
 // export session.
 //
@@ -698,39 +673,6 @@ func (a AVAsset) Metadata() []AVMetadataItem {
 	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
 		return AVMetadataItemFromID(id)
 	})
-}
-
-// A time value that indicates how closely playback follows the latest live
-// stream content.
-//
-// # Discussion
-//
-// This property value is only valid when working with live streaming content.
-// For non-live assets, this property value is [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/minimumTimeOffsetFromLive
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAsset) MinimumTimeOffsetFromLive() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("minimumTimeOffsetFromLive"))
-	return coremedia.CMTime(rv)
-}
-
-// The total duration of fragments that currently exist, or may exist in the
-// future.
-//
-// # Discussion
-//
-// For QuickTime movie files and MPEG-4 files, the asset retrieves this value
-// from the `mehd` box of the `mvex` box, if present. If no total fragment
-// duration hint is available, the value of this property is [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/overallDurationHint
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAsset) OverallDurationHint() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("overallDurationHint"))
-	return coremedia.CMTime(rv)
 }
 
 // A Boolean value that indicates whether the asset has playable content.

@@ -165,12 +165,8 @@ func NewMTLStructMember() MTLStructMember {
 	return rv
 }
 
-// Deprecated: Use [NewMTLStructMember] instead.
-//
-//go:fix inline
-func NewStructMember() MTLStructMember {
-	return NewMTLStructMember()
-}
+// Deprecated: use NewMTLStructMember instead.
+var NewStructMember = NewMTLStructMember
 
 // Provides a description of the underlying array when the struct member holds
 // an array.

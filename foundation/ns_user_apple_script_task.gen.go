@@ -115,12 +115,8 @@ func NewNSUserAppleScriptTask() NSUserAppleScriptTask {
 	return rv
 }
 
-// Deprecated: Use [NewNSUserAppleScriptTask] instead.
-//
-//go:fix inline
-func NewUserAppleScriptTask() NSUserAppleScriptTask {
-	return NewNSUserAppleScriptTask()
-}
+// Deprecated: use NewNSUserAppleScriptTask instead.
+var NewUserAppleScriptTask = NewNSUserAppleScriptTask
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -154,12 +150,8 @@ func NewNSUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, er
 	return NSUserAppleScriptTaskFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSUserAppleScriptTaskWithURLError] instead.
-//
-//go:fix inline
-func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, error) {
-	return NewNSUserAppleScriptTaskWithURLError(url)
-}
+// Deprecated: use NewNSUserAppleScriptTaskWithURLError instead.
+var NewUserAppleScriptTaskWithURLError = NewNSUserAppleScriptTaskWithURLError
 
 // Execute the AppleScript script by sending it the specified Apple event.
 //

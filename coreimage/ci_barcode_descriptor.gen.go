@@ -97,12 +97,8 @@ func NewCIBarcodeDescriptor() CIBarcodeDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewCIBarcodeDescriptor] instead.
-//
-//go:fix inline
-func NewBarcodeDescriptor() CIBarcodeDescriptor {
-	return NewCIBarcodeDescriptor()
-}
+// Deprecated: use NewCIBarcodeDescriptor instead.
+var NewBarcodeDescriptor = NewCIBarcodeDescriptor
 
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
 func NewCIBarcodeDescriptorWithCoder(coder foundation.INSCoder) CIBarcodeDescriptor {
@@ -111,12 +107,8 @@ func NewCIBarcodeDescriptorWithCoder(coder foundation.INSCoder) CIBarcodeDescrip
 	return CIBarcodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIBarcodeDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewBarcodeDescriptorWithCoder(coder foundation.INSCoder) CIBarcodeDescriptor {
-	return NewCIBarcodeDescriptorWithCoder(coder)
-}
+// Deprecated: use NewCIBarcodeDescriptorWithCoder instead.
+var NewBarcodeDescriptorWithCoder = NewCIBarcodeDescriptorWithCoder
 
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
 func (b CIBarcodeDescriptor) InitWithCoder(coder foundation.INSCoder) CIBarcodeDescriptor {

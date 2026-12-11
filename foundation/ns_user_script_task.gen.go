@@ -128,12 +128,8 @@ func NewNSUserScriptTask() NSUserScriptTask {
 	return rv
 }
 
-// Deprecated: Use [NewNSUserScriptTask] instead.
-//
-//go:fix inline
-func NewUserScriptTask() NSUserScriptTask {
-	return NewNSUserScriptTask()
-}
+// Deprecated: use NewNSUserScriptTask instead.
+var NewUserScriptTask = NewNSUserScriptTask
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -167,12 +163,8 @@ func NewNSUserScriptTaskWithURLError(url INSURL) (NSUserScriptTask, error) {
 	return NSUserScriptTaskFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSUserScriptTaskWithURLError] instead.
-//
-//go:fix inline
-func NewUserScriptTaskWithURLError(url INSURL) (NSUserScriptTask, error) {
-	return NewNSUserScriptTaskWithURLError(url)
-}
+// Deprecated: use NewNSUserScriptTaskWithURLError instead.
+var NewUserScriptTaskWithURLError = NewNSUserScriptTaskWithURLError
 
 // Return a user script task instance given a URL for a script file.
 //

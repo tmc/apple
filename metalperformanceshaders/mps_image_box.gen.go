@@ -129,12 +129,8 @@ func NewMPSImageBox() MPSImageBox {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageBox] instead.
-//
-//go:fix inline
-func NewImageBox() MPSImageBox {
-	return NewMPSImageBox()
-}
+// Deprecated: use NewMPSImageBox instead.
+var NewImageBox = NewMPSImageBox
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageBoxWithCoder(aDecoder foundation.INSCoder) MPSImageBox {
@@ -143,12 +139,8 @@ func NewMPSImageBoxWithCoder(aDecoder foundation.INSCoder) MPSImageBox {
 	return MPSImageBoxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageBoxWithCoder] instead.
-//
-//go:fix inline
-func NewImageBoxWithCoder(aDecoder foundation.INSCoder) MPSImageBox {
-	return NewMPSImageBoxWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageBoxWithCoder instead.
+var NewImageBoxWithCoder = NewMPSImageBoxWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBox/init(coder:device:)
 func NewMPSImageBoxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBox {
@@ -157,12 +149,8 @@ func NewMPSImageBoxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MT
 	return MPSImageBoxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageBoxWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageBoxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBox {
-	return NewMPSImageBoxWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageBoxWithCoderDevice instead.
+var NewImageBoxWithCoderDevice = NewMPSImageBoxWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageBoxWithDevice(device metal.MTLDevice) MPSImageBox {
@@ -171,12 +159,8 @@ func NewMPSImageBoxWithDevice(device metal.MTLDevice) MPSImageBox {
 	return MPSImageBoxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageBoxWithDevice] instead.
-//
-//go:fix inline
-func NewImageBoxWithDevice(device metal.MTLDevice) MPSImageBox {
-	return NewMPSImageBoxWithDevice(device)
-}
+// Deprecated: use NewMPSImageBoxWithDevice instead.
+var NewImageBoxWithDevice = NewMPSImageBoxWithDevice
 
 // Initializes a box filter.
 //
@@ -197,12 +181,8 @@ func NewMPSImageBoxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, ker
 	return MPSImageBoxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageBoxWithDeviceKernelWidthKernelHeight] instead.
-//
-//go:fix inline
-func NewImageBoxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageBox {
-	return NewMPSImageBoxWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
-}
+// Deprecated: use NewMPSImageBoxWithDeviceKernelWidthKernelHeight instead.
+var NewImageBoxWithDeviceKernelWidthKernelHeight = NewMPSImageBoxWithDeviceKernelWidthKernelHeight
 
 // Initializes a box filter.
 //

@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -154,11 +153,6 @@ func (ac AVCapturePhotoOutputClass) Alloc() AVCapturePhotoOutput {
 //
 //   - [AVCapturePhotoOutput.SupportedFlashModes]: The flash settings this capture output currently supports.
 //
-// # Configuring high-resolution still capture
-//
-//   - [AVCapturePhotoOutput.MaxPhotoDimensions]: The maximum resolution of the requested photo.
-//   - [AVCapturePhotoOutput.SetMaxPhotoDimensions]
-//
 // # Configuring Live Photo capture
 //
 //   - [AVCapturePhotoOutput.PreservesLivePhotoCaptureSuspendedOnSessionStop]: A Boolean value that indicates whether to preserve the suspended state of Live Photo capture when the session stops.
@@ -231,11 +225,6 @@ func AVCapturePhotoOutputFromID(id objc.ID) AVCapturePhotoOutput {
 // # Determining available settings
 //
 //   - [IAVCapturePhotoOutput.SupportedFlashModes]: The flash settings this capture output currently supports.
-//
-// # Configuring high-resolution still capture
-//
-//   - [IAVCapturePhotoOutput.MaxPhotoDimensions]: The maximum resolution of the requested photo.
-//   - [IAVCapturePhotoOutput.SetMaxPhotoDimensions]
 //
 // # Configuring Live Photo capture
 //
@@ -310,12 +299,6 @@ type IAVCapturePhotoOutput interface {
 	// The flash settings this capture output currently supports.
 	SupportedFlashModes() []foundation.NSNumber
 
-	// Topic: Configuring high-resolution still capture
-
-	// The maximum resolution of the requested photo.
-	MaxPhotoDimensions() coremedia.CMVideoDimensions
-	SetMaxPhotoDimensions(value coremedia.CMVideoDimensions)
-
 	// Topic: Configuring Live Photo capture
 
 	// A Boolean value that indicates whether to preserve the suspended state of Live Photo capture when the session stops.
@@ -362,12 +345,8 @@ func NewAVCapturePhotoOutput() AVCapturePhotoOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVCapturePhotoOutput] instead.
-//
-//go:fix inline
-func NewCapturePhotoOutput() AVCapturePhotoOutput {
-	return NewAVCapturePhotoOutput()
-}
+// Deprecated: use NewAVCapturePhotoOutput instead.
+var NewCapturePhotoOutput = NewAVCapturePhotoOutput
 
 // Initiates a photo capture using the specified settings.
 //
@@ -633,31 +612,6 @@ func (c AVCapturePhotoOutput) SupportedFlashModes() []foundation.NSNumber {
 	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSNumber {
 		return foundation.NSNumberFromID(id)
 	})
-}
-
-// The maximum resolution of the requested photo.
-//
-// # Discussion
-//
-// Set a value for this property to request images up to the specified
-// dimensions. Images that a photo output returns may be smaller than the
-// dimensions, but are never be larger. Once set, you can request images with
-// any valid maximum photo dimensions by setting
-// [AVCapturePhotoSettings.MaxPhotoDimensions] on [AVCapturePhotoSettings] on
-// a per photo basis.
-//
-// The dimensions you set must match one returned by
-// [supportedMaxPhotoDimensions] for the current active format.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoOutput/maxPhotoDimensions
-//
-// [supportedMaxPhotoDimensions]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/Format/supportedMaxPhotoDimensions
-func (c AVCapturePhotoOutput) MaxPhotoDimensions() coremedia.CMVideoDimensions {
-	rv := objc.Send[coremedia.CMVideoDimensions](c.ID, objc.Sel("maxPhotoDimensions"))
-	return coremedia.CMVideoDimensions(rv)
-}
-func (c AVCapturePhotoOutput) SetMaxPhotoDimensions(value coremedia.CMVideoDimensions) {
-	objc.Send[struct{}](c.ID, objc.Sel("setMaxPhotoDimensions:"), value)
 }
 
 // A Boolean value that indicates whether to preserve the suspended state of

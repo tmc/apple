@@ -214,12 +214,8 @@ func NewMTLAccelerationStructureCurveGeometryDescriptor() MTLAccelerationStructu
 	return rv
 }
 
-// Deprecated: Use [NewMTLAccelerationStructureCurveGeometryDescriptor] instead.
-//
-//go:fix inline
-func NewAccelerationStructureCurveGeometryDescriptor() MTLAccelerationStructureCurveGeometryDescriptor {
-	return NewMTLAccelerationStructureCurveGeometryDescriptor()
-}
+// Deprecated: use NewMTLAccelerationStructureCurveGeometryDescriptor instead.
+var NewAccelerationStructureCurveGeometryDescriptor = NewMTLAccelerationStructureCurveGeometryDescriptor
 
 // Creates a curve geometry descriptor.
 //

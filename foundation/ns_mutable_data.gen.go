@@ -84,10 +84,6 @@ func (nc NSMutableDataClass) Alloc() NSMutableData {
 //
 //   - [NSMutableData.MutableBytes]: A pointer to the data contained by the mutable data object.
 //
-// # Counting Bytes
-//
-//   - [NSMutableData.SetLength]: The number of bytes contained in the mutable data object.
-//
 // # Adding Bytes
 //
 //   - [NSMutableData.AppendBytesLength]: Appends to the receiver a given number of bytes from a given buffer.
@@ -136,10 +132,6 @@ func NSMutableDataFromID(id objc.ID) NSMutableData {
 //
 //   - [INSMutableData.MutableBytes]: A pointer to the data contained by the mutable data object.
 //
-// # Counting Bytes
-//
-//   - [INSMutableData.SetLength]: The number of bytes contained in the mutable data object.
-//
 // # Adding Bytes
 //
 //   - [INSMutableData.AppendBytesLength]: Appends to the receiver a given number of bytes from a given buffer.
@@ -173,11 +165,6 @@ type INSMutableData interface {
 
 	// A pointer to the data contained by the mutable data object.
 	MutableBytes() unsafe.Pointer
-
-	// Topic: Counting Bytes
-
-	// The number of bytes contained in the mutable data object.
-	SetLength(value uint)
 
 	// Topic: Adding Bytes
 
@@ -226,12 +213,8 @@ func NewNSMutableData() NSMutableData {
 	return rv
 }
 
-// Deprecated: Use [NewNSMutableData] instead.
-//
-//go:fix inline
-func NewMutableData() NSMutableData {
-	return NewNSMutableData()
-}
+// Deprecated: use NewNSMutableData instead.
+var NewMutableData = NewNSMutableData
 
 // Initializes a data object with the given Base64 encoded data.
 //
@@ -261,12 +244,8 @@ func NewNSMutableDataWithBase64EncodedDataOptions(base64Data INSData, options NS
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithBase64EncodedDataOptions] instead.
-//
-//go:fix inline
-func NewMutableDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSMutableData {
-	return NewNSMutableDataWithBase64EncodedDataOptions(base64Data, options)
-}
+// Deprecated: use NewNSMutableDataWithBase64EncodedDataOptions instead.
+var NewMutableDataWithBase64EncodedDataOptions = NewNSMutableDataWithBase64EncodedDataOptions
 
 // Initializes a data object with the given Base64 encoded string.
 //
@@ -296,12 +275,8 @@ func NewNSMutableDataWithBase64EncodedStringOptions(base64String string, options
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithBase64EncodedStringOptions] instead.
-//
-//go:fix inline
-func NewMutableDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSMutableData {
-	return NewNSMutableDataWithBase64EncodedStringOptions(base64String, options)
-}
+// Deprecated: use NewNSMutableDataWithBase64EncodedStringOptions instead.
+var NewMutableDataWithBase64EncodedStringOptions = NewNSMutableDataWithBase64EncodedStringOptions
 
 // Initializes a data object initialized with the given Base64 encoded string.
 //
@@ -327,12 +302,8 @@ func NewNSMutableDataWithBase64Encoding(base64String string) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithBase64Encoding] instead.
-//
-//go:fix inline
-func NewMutableDataWithBase64Encoding(base64String string) NSMutableData {
-	return NewNSMutableDataWithBase64Encoding(base64String)
-}
+// Deprecated: use NewNSMutableDataWithBase64Encoding instead.
+var NewMutableDataWithBase64Encoding = NewNSMutableDataWithBase64Encoding
 
 // Initializes a data object filled with a given number of bytes copied from a
 // given buffer.
@@ -350,12 +321,8 @@ func NewNSMutableDataWithBytesLength(bytes []byte) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithBytesLength] instead.
-//
-//go:fix inline
-func NewMutableDataWithBytesLength(bytes []byte) NSMutableData {
-	return NewNSMutableDataWithBytesLength(bytes)
-}
+// Deprecated: use NewNSMutableDataWithBytesLength instead.
+var NewMutableDataWithBytesLength = NewNSMutableDataWithBytesLength
 
 // Initializes a data object filled with a given number of bytes of data from
 // a given buffer.
@@ -385,12 +352,8 @@ func NewNSMutableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NS
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithBytesNoCopyLength] instead.
-//
-//go:fix inline
-func NewMutableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSMutableData {
-	return NewNSMutableDataWithBytesNoCopyLength(bytes, length)
-}
+// Deprecated: use NewNSMutableDataWithBytesNoCopyLength instead.
+var NewMutableDataWithBytesNoCopyLength = NewNSMutableDataWithBytesNoCopyLength
 
 // Initializes a newly allocated data object by adding the given number of
 // bytes from the given buffer.
@@ -411,12 +374,8 @@ func NewNSMutableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, len
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithBytesNoCopyLengthFreeWhenDone] instead.
-//
-//go:fix inline
-func NewMutableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSMutableData {
-	return NewNSMutableDataWithBytesNoCopyLengthFreeWhenDone(bytes, length, b)
-}
+// Deprecated: use NewNSMutableDataWithBytesNoCopyLengthFreeWhenDone instead.
+var NewMutableDataWithBytesNoCopyLengthFreeWhenDone = NewNSMutableDataWithBytesNoCopyLengthFreeWhenDone
 
 // Returns an initialized mutable data object capable of holding the specified
 // number of bytes.
@@ -448,12 +407,8 @@ func NewNSMutableDataWithCapacity(capacity uint) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithCapacity] instead.
-//
-//go:fix inline
-func NewMutableDataWithCapacity(capacity uint) NSMutableData {
-	return NewNSMutableDataWithCapacity(capacity)
-}
+// Deprecated: use NewNSMutableDataWithCapacity instead.
+var NewMutableDataWithCapacity = NewNSMutableDataWithCapacity
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(coder:)
 func NewNSMutableDataWithCoder(coder INSCoder) NSMutableData {
@@ -462,12 +417,8 @@ func NewNSMutableDataWithCoder(coder INSCoder) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithCoder] instead.
-//
-//go:fix inline
-func NewMutableDataWithCoder(coder INSCoder) NSMutableData {
-	return NewNSMutableDataWithCoder(coder)
-}
+// Deprecated: use NewNSMutableDataWithCoder instead.
+var NewMutableDataWithCoder = NewNSMutableDataWithCoder
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -490,12 +441,8 @@ func NewNSMutableDataWithContentsOfFile(path string) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithContentsOfFile] instead.
-//
-//go:fix inline
-func NewMutableDataWithContentsOfFile(path string) NSMutableData {
-	return NewNSMutableDataWithContentsOfFile(path)
-}
+// Deprecated: use NewNSMutableDataWithContentsOfFile instead.
+var NewMutableDataWithContentsOfFile = NewNSMutableDataWithContentsOfFile
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -528,12 +475,8 @@ func NewNSMutableDataWithContentsOfFileOptionsError(path string, readOptionsMask
 	return NSMutableDataFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSMutableDataWithContentsOfFileOptionsError] instead.
-//
-//go:fix inline
-func NewMutableDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
-	return NewNSMutableDataWithContentsOfFileOptionsError(path, readOptionsMask)
-}
+// Deprecated: use NewNSMutableDataWithContentsOfFileOptionsError instead.
+var NewMutableDataWithContentsOfFileOptionsError = NewNSMutableDataWithContentsOfFileOptionsError
 
 // Initializes a data object with the contents of the mapped file specified by
 // a given path.
@@ -552,12 +495,8 @@ func NewNSMutableDataWithContentsOfMappedFile(path string) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithContentsOfMappedFile] instead.
-//
-//go:fix inline
-func NewMutableDataWithContentsOfMappedFile(path string) NSMutableData {
-	return NewNSMutableDataWithContentsOfMappedFile(path)
-}
+// Deprecated: use NewNSMutableDataWithContentsOfMappedFile instead.
+var NewMutableDataWithContentsOfMappedFile = NewNSMutableDataWithContentsOfMappedFile
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:)
 func NewNSMutableDataWithContentsOfURL(url INSURL) NSMutableData {
@@ -566,12 +505,8 @@ func NewNSMutableDataWithContentsOfURL(url INSURL) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithContentsOfURL] instead.
-//
-//go:fix inline
-func NewMutableDataWithContentsOfURL(url INSURL) NSMutableData {
-	return NewNSMutableDataWithContentsOfURL(url)
-}
+// Deprecated: use NewNSMutableDataWithContentsOfURL instead.
+var NewMutableDataWithContentsOfURL = NewNSMutableDataWithContentsOfURL
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:options:)
 func NewNSMutableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
@@ -588,12 +523,8 @@ func NewNSMutableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask N
 	return NSMutableDataFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSMutableDataWithContentsOfURLOptionsError] instead.
-//
-//go:fix inline
-func NewMutableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
-	return NewNSMutableDataWithContentsOfURLOptionsError(url, readOptionsMask)
-}
+// Deprecated: use NewNSMutableDataWithContentsOfURLOptionsError instead.
+var NewMutableDataWithContentsOfURLOptionsError = NewNSMutableDataWithContentsOfURLOptionsError
 
 // Initializes a data object with the contents of another data object.
 //
@@ -610,12 +541,8 @@ func NewNSMutableDataWithData(data INSData) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithData] instead.
-//
-//go:fix inline
-func NewMutableDataWithData(data INSData) NSMutableData {
-	return NewNSMutableDataWithData(data)
-}
+// Deprecated: use NewNSMutableDataWithData instead.
+var NewMutableDataWithData = NewNSMutableDataWithData
 
 // Initializes and returns a mutable data object containing a given number of
 // zeroed bytes.
@@ -634,12 +561,8 @@ func NewNSMutableDataWithLength(length uint) NSMutableData {
 	return NSMutableDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableDataWithLength] instead.
-//
-//go:fix inline
-func NewMutableDataWithLength(length uint) NSMutableData {
-	return NewNSMutableDataWithLength(length)
-}
+// Deprecated: use NewNSMutableDataWithLength instead.
+var NewMutableDataWithLength = NewNSMutableDataWithLength
 
 // Returns an initialized mutable data object capable of holding the specified
 // number of bytes.
@@ -937,11 +860,4 @@ func (_NSMutableDataClass NSMutableDataClass) DataWithLength(length uint) NSMuta
 func (m NSMutableData) MutableBytes() unsafe.Pointer {
 	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("mutableBytes"))
 	return rv
-}
-
-// SetLength sets the length property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSMutableData/length
-func (m NSMutableData) SetLength(value uint) {
-	objc.Send[struct{}](m.ID, objc.Sel("setLength:"), value)
 }

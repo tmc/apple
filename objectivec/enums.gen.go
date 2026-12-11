@@ -51,10 +51,10 @@ func (e ObjCClearResident) String() string {
 	}
 }
 
-type ObjCSync uint
+type ObjCSync int32
 
 const (
-	OBJC_SYNC_NOT_OWNING_THREAD_ERROR ObjCSync = 0
+	OBJC_SYNC_NOT_OWNING_THREAD_ERROR ObjCSync = -1
 	OBJC_SYNC_SUCCESS                 ObjCSync = 0
 )
 
@@ -62,6 +62,8 @@ func (e ObjCSync) String() string {
 	switch e {
 	case OBJC_SYNC_NOT_OWNING_THREAD_ERROR:
 		return "OBJC_SYNC_NOT_OWNING_THREAD_ERROR"
+	case OBJC_SYNC_SUCCESS:
+		return "OBJC_SYNC_SUCCESS"
 	default:
 		return fmt.Sprintf("ObjCSync(%d)", e)
 	}

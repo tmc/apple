@@ -116,12 +116,8 @@ func NewAVCaptureSystemZoomSlider() AVCaptureSystemZoomSlider {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureSystemZoomSlider] instead.
-//
-//go:fix inline
-func NewCaptureSystemZoomSlider() AVCaptureSystemZoomSlider {
-	return NewAVCaptureSystemZoomSlider()
-}
+// Deprecated: use NewAVCaptureSystemZoomSlider instead.
+var NewCaptureSystemZoomSlider = NewAVCaptureSystemZoomSlider
 
 // Creates a slider to control the video zoom factor of a capture device.
 //
@@ -139,12 +135,8 @@ func NewAVCaptureSystemZoomSliderWithDevice(device IAVCaptureDevice) AVCaptureSy
 	return AVCaptureSystemZoomSliderFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureSystemZoomSliderWithDevice] instead.
-//
-//go:fix inline
-func NewCaptureSystemZoomSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemZoomSlider {
-	return NewAVCaptureSystemZoomSliderWithDevice(device)
-}
+// Deprecated: use NewAVCaptureSystemZoomSliderWithDevice instead.
+var NewCaptureSystemZoomSliderWithDevice = NewAVCaptureSystemZoomSliderWithDevice
 
 // Creates a slider to control the video zoom factor of a capture device.
 //
@@ -179,7 +171,8 @@ func (c AVCaptureSystemZoomSlider) InitWithDevice(device IAVCaptureDevice) AVCap
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSystemZoomSlider/init(device:action:)
 func (c AVCaptureSystemZoomSlider) InitWithDeviceAction(device IAVCaptureDevice, action Float64Handler) AVCaptureSystemZoomSlider {
-	_block1, _ := NewFloat64Block(action)
+	_block1, _cleanup1 := NewFloat64Block(action)
+	defer _cleanup1()
 	rv := objc.Send[AVCaptureSystemZoomSlider](c.ID, objc.Sel("initWithDevice:action:"), device, _block1)
 	return rv
 }

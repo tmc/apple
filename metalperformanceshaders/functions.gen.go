@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 )
@@ -101,6 +102,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the MetalPerformanceShaders C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the MetalPerformanceShaders C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the MetalPerformanceShaders symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -171,6 +186,8 @@ func TryMPSGetPreferredDevice(options MPSDeviceOptions) (metal.MTLDeviceObject, 
 // It panics if MPSGetPreferredDevice is unavailable at run time;
 // use [TryMPSGetPreferredDevice] to get an error instead.
 //
+// Introduced in macOS 10.14.4.
+//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSGetPreferredDevice(_:)
 func MPSGetPreferredDevice(options MPSDeviceOptions) metal.MTLDeviceObject {
 	result, callErr := TryMPSGetPreferredDevice(options)
@@ -205,22 +222,25 @@ func MPSHintTemporaryMemoryHighWaterMark(cmdBuf metal.MTLCommandBufferObject, by
 	}
 }
 
-var _mPSImageBatchIncrementReadCount func(batch *MPSImageBatch, amount int) uint
+var _mPSImageBatchIncrementReadCountSymbol uintptr
 var _mPSImageBatchIncrementReadCountErr error
 
 // TryMPSImageBatchIncrementReadCount is like [MPSImageBatchIncrementReadCount] but returns an error
 // instead of panicking if MPSImageBatchIncrementReadCount is unavailable at run time.
 func TryMPSImageBatchIncrementReadCount(batch *MPSImageBatch, amount int) (uint, error) {
-	if _mPSImageBatchIncrementReadCount == nil {
+	if _mPSImageBatchIncrementReadCountSymbol == 0 {
 		return 0, symbolCallError("MPSImageBatchIncrementReadCount", "10.13.4", _mPSImageBatchIncrementReadCountErr)
 	}
-	return _mPSImageBatchIncrementReadCount(batch, amount), nil
+	_r1 := appleffi.Call2(_mPSImageBatchIncrementReadCountSymbol, uintptr(unsafe.Pointer(batch)), uintptr(amount))
+	return uint(_r1), nil
 }
 
 // MPSImageBatchIncrementReadCount increments or decrements the read count of an image batch by a specified amount.
 //
 // It panics if MPSImageBatchIncrementReadCount is unavailable at run time;
 // use [TryMPSImageBatchIncrementReadCount] to get an error instead.
+//
+// Introduced in macOS 10.13.4.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBatchIncrementReadCount(_:_:)
 func MPSImageBatchIncrementReadCount(batch *MPSImageBatch, amount int) uint {
@@ -231,22 +251,25 @@ func MPSImageBatchIncrementReadCount(batch *MPSImageBatch, amount int) uint {
 	return result
 }
 
-var _mPSImageBatchIterate func(batch *MPSImageBatch, iteratorBlock int) int
+var _mPSImageBatchIterateSymbol uintptr
 var _mPSImageBatchIterateErr error
 
 // TryMPSImageBatchIterate is like [MPSImageBatchIterate] but returns an error
 // instead of panicking if MPSImageBatchIterate is unavailable at run time.
 func TryMPSImageBatchIterate(batch *MPSImageBatch, iteratorBlock int) (int, error) {
-	if _mPSImageBatchIterate == nil {
+	if _mPSImageBatchIterateSymbol == 0 {
 		return 0, symbolCallError("MPSImageBatchIterate", "10.15", _mPSImageBatchIterateErr)
 	}
-	return _mPSImageBatchIterate(batch, iteratorBlock), nil
+	_r1 := appleffi.Call2(_mPSImageBatchIterateSymbol, uintptr(unsafe.Pointer(batch)), uintptr(iteratorBlock))
+	return int(_r1), nil
 }
 
 // MPSImageBatchIterate executes a callback block once for each unique image in a batch.
 //
 // It panics if MPSImageBatchIterate is unavailable at run time;
 // use [TryMPSImageBatchIterate] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBatchIterate(_:_:)
 func MPSImageBatchIterate(batch *MPSImageBatch, iteratorBlock int) int {
@@ -257,22 +280,25 @@ func MPSImageBatchIterate(batch *MPSImageBatch, iteratorBlock int) int {
 	return result
 }
 
-var _mPSImageBatchResourceSize func(batch *MPSImageBatch) uint
+var _mPSImageBatchResourceSizeSymbol uintptr
 var _mPSImageBatchResourceSizeErr error
 
 // TryMPSImageBatchResourceSize is like [MPSImageBatchResourceSize] but returns an error
 // instead of panicking if MPSImageBatchResourceSize is unavailable at run time.
 func TryMPSImageBatchResourceSize(batch *MPSImageBatch) (uint, error) {
-	if _mPSImageBatchResourceSize == nil {
+	if _mPSImageBatchResourceSizeSymbol == 0 {
 		return 0, symbolCallError("MPSImageBatchResourceSize", "10.14", _mPSImageBatchResourceSizeErr)
 	}
-	return _mPSImageBatchResourceSize(batch), nil
+	_r1 := appleffi.Call1(_mPSImageBatchResourceSizeSymbol, uintptr(unsafe.Pointer(batch)))
+	return uint(_r1), nil
 }
 
 // MPSImageBatchResourceSize returns the number of bytes used to allocate the specified image batch.
 //
 // It panics if MPSImageBatchResourceSize is unavailable at run time;
 // use [TryMPSImageBatchResourceSize] to get an error instead.
+//
+// Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBatchResourceSize(_:)
 func MPSImageBatchResourceSize(batch *MPSImageBatch) uint {
@@ -300,6 +326,8 @@ func TryMPSImageBatchSynchronize(batch *MPSImageBatch, cmdBuf metal.MTLCommandBu
 //
 // It panics if MPSImageBatchSynchronize is unavailable at run time;
 // use [TryMPSImageBatchSynchronize] to get an error instead.
+//
+// Introduced in macOS 10.13.4.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBatchSynchronize(_:_:)
 func MPSImageBatchSynchronize(batch *MPSImageBatch, cmdBuf metal.MTLCommandBufferObject) {
@@ -333,22 +361,25 @@ func MPSSetHeapCacheDuration(cmdBuf metal.MTLCommandBufferObject, seconds float6
 	}
 }
 
-var _mPSStateBatchIncrementReadCount func(batch *MPSStateBatch, amount int) uint
+var _mPSStateBatchIncrementReadCountSymbol uintptr
 var _mPSStateBatchIncrementReadCountErr error
 
 // TryMPSStateBatchIncrementReadCount is like [MPSStateBatchIncrementReadCount] but returns an error
 // instead of panicking if MPSStateBatchIncrementReadCount is unavailable at run time.
 func TryMPSStateBatchIncrementReadCount(batch *MPSStateBatch, amount int) (uint, error) {
-	if _mPSStateBatchIncrementReadCount == nil {
+	if _mPSStateBatchIncrementReadCountSymbol == 0 {
 		return 0, symbolCallError("MPSStateBatchIncrementReadCount", "10.13.4", _mPSStateBatchIncrementReadCountErr)
 	}
-	return _mPSStateBatchIncrementReadCount(batch, amount), nil
+	_r1 := appleffi.Call2(_mPSStateBatchIncrementReadCountSymbol, uintptr(unsafe.Pointer(batch)), uintptr(amount))
+	return uint(_r1), nil
 }
 
 // MPSStateBatchIncrementReadCount increments or decrements the read count of a state batch by a specified amount.
 //
 // It panics if MPSStateBatchIncrementReadCount is unavailable at run time;
 // use [TryMPSStateBatchIncrementReadCount] to get an error instead.
+//
+// Introduced in macOS 10.13.4.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateBatchIncrementReadCount(_:_:)
 func MPSStateBatchIncrementReadCount(batch *MPSStateBatch, amount int) uint {
@@ -359,22 +390,25 @@ func MPSStateBatchIncrementReadCount(batch *MPSStateBatch, amount int) uint {
 	return result
 }
 
-var _mPSStateBatchResourceSize func(batch *MPSStateBatch) uint
+var _mPSStateBatchResourceSizeSymbol uintptr
 var _mPSStateBatchResourceSizeErr error
 
 // TryMPSStateBatchResourceSize is like [MPSStateBatchResourceSize] but returns an error
 // instead of panicking if MPSStateBatchResourceSize is unavailable at run time.
 func TryMPSStateBatchResourceSize(batch *MPSStateBatch) (uint, error) {
-	if _mPSStateBatchResourceSize == nil {
+	if _mPSStateBatchResourceSizeSymbol == 0 {
 		return 0, symbolCallError("MPSStateBatchResourceSize", "10.14", _mPSStateBatchResourceSizeErr)
 	}
-	return _mPSStateBatchResourceSize(batch), nil
+	_r1 := appleffi.Call1(_mPSStateBatchResourceSizeSymbol, uintptr(unsafe.Pointer(batch)))
+	return uint(_r1), nil
 }
 
 // MPSStateBatchResourceSize returns the number of bytes used to allocate the specified state batch.
 //
 // It panics if MPSStateBatchResourceSize is unavailable at run time;
 // use [TryMPSStateBatchResourceSize] to get an error instead.
+//
+// Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateBatchResourceSize(_:)
 func MPSStateBatchResourceSize(batch *MPSStateBatch) uint {
@@ -403,6 +437,8 @@ func TryMPSStateBatchSynchronize(batch *MPSStateBatch, cmdBuf metal.MTLCommandBu
 // It panics if MPSStateBatchSynchronize is unavailable at run time;
 // use [TryMPSStateBatchSynchronize] to get an error instead.
 //
+// Introduced in macOS 10.13.4.
+//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateBatchSynchronize(_:_:)
 func MPSStateBatchSynchronize(batch *MPSStateBatch, cmdBuf metal.MTLCommandBufferObject) {
 	if callErr := TryMPSStateBatchSynchronize(batch, cmdBuf); callErr != nil {
@@ -427,6 +463,8 @@ func TryMPSSupportsMTLDevice(device metal.MTLDeviceObject) (bool, error) {
 // It panics if MPSSupportsMTLDevice is unavailable at run time;
 // use [TryMPSSupportsMTLDevice] to get an error instead.
 //
+// Introduced in macOS 10.13.
+//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSupportsMTLDevice(_:)
 func MPSSupportsMTLDevice(device metal.MTLDeviceObject) bool {
 	result, callErr := TryMPSSupportsMTLDevice(device)
@@ -443,13 +481,13 @@ func init() {
 	registerFunc(&_mPSGetImageType, &_mPSGetImageTypeErr, frameworkHandle, "MPSGetImageType", "")
 	registerFunc(&_mPSGetPreferredDevice, &_mPSGetPreferredDeviceErr, frameworkHandle, "MPSGetPreferredDevice", "10.14.4")
 	registerFunc(&_mPSHintTemporaryMemoryHighWaterMark, &_mPSHintTemporaryMemoryHighWaterMarkErr, frameworkHandle, "MPSHintTemporaryMemoryHighWaterMark", "")
-	registerFunc(&_mPSImageBatchIncrementReadCount, &_mPSImageBatchIncrementReadCountErr, frameworkHandle, "MPSImageBatchIncrementReadCount", "10.13.4")
-	registerFunc(&_mPSImageBatchIterate, &_mPSImageBatchIterateErr, frameworkHandle, "MPSImageBatchIterate", "10.15")
-	registerFunc(&_mPSImageBatchResourceSize, &_mPSImageBatchResourceSizeErr, frameworkHandle, "MPSImageBatchResourceSize", "10.14")
+	registerSymbol(&_mPSImageBatchIncrementReadCountSymbol, &_mPSImageBatchIncrementReadCountErr, frameworkHandle, "MPSImageBatchIncrementReadCount", "10.13.4")
+	registerSymbol(&_mPSImageBatchIterateSymbol, &_mPSImageBatchIterateErr, frameworkHandle, "MPSImageBatchIterate", "10.15")
+	registerSymbol(&_mPSImageBatchResourceSizeSymbol, &_mPSImageBatchResourceSizeErr, frameworkHandle, "MPSImageBatchResourceSize", "10.14")
 	registerFunc(&_mPSImageBatchSynchronize, &_mPSImageBatchSynchronizeErr, frameworkHandle, "MPSImageBatchSynchronize", "10.13.4")
 	registerFunc(&_mPSSetHeapCacheDuration, &_mPSSetHeapCacheDurationErr, frameworkHandle, "MPSSetHeapCacheDuration", "")
-	registerFunc(&_mPSStateBatchIncrementReadCount, &_mPSStateBatchIncrementReadCountErr, frameworkHandle, "MPSStateBatchIncrementReadCount", "10.13.4")
-	registerFunc(&_mPSStateBatchResourceSize, &_mPSStateBatchResourceSizeErr, frameworkHandle, "MPSStateBatchResourceSize", "10.14")
+	registerSymbol(&_mPSStateBatchIncrementReadCountSymbol, &_mPSStateBatchIncrementReadCountErr, frameworkHandle, "MPSStateBatchIncrementReadCount", "10.13.4")
+	registerSymbol(&_mPSStateBatchResourceSizeSymbol, &_mPSStateBatchResourceSizeErr, frameworkHandle, "MPSStateBatchResourceSize", "10.14")
 	registerFunc(&_mPSStateBatchSynchronize, &_mPSStateBatchSynchronizeErr, frameworkHandle, "MPSStateBatchSynchronize", "10.13.4")
 	registerFunc(&_mPSSupportsMTLDevice, &_mPSSupportsMTLDeviceErr, frameworkHandle, "MPSSupportsMTLDevice", "10.13")
 }

@@ -102,12 +102,8 @@ func NewMTLRenderPassColorAttachmentDescriptor() MTLRenderPassColorAttachmentDes
 	return rv
 }
 
-// Deprecated: Use [NewMTLRenderPassColorAttachmentDescriptor] instead.
-//
-//go:fix inline
-func NewRenderPassColorAttachmentDescriptor() MTLRenderPassColorAttachmentDescriptor {
-	return NewMTLRenderPassColorAttachmentDescriptor()
-}
+// Deprecated: use NewMTLRenderPassColorAttachmentDescriptor instead.
+var NewRenderPassColorAttachmentDescriptor = NewMTLRenderPassColorAttachmentDescriptor
 
 // The color to use when clearing the color attachment.
 //

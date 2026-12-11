@@ -339,12 +339,8 @@ func NewNSData() NSData {
 	return rv
 }
 
-// Deprecated: Use [NewNSData] instead.
-//
-//go:fix inline
-func NewData() NSData {
-	return NewNSData()
-}
+// Deprecated: use NewNSData instead.
+var NewData = NewNSData
 
 // Initializes a data object with the given Base64 encoded data.
 //
@@ -374,12 +370,8 @@ func NewNSDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBas
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithBase64EncodedDataOptions] instead.
-//
-//go:fix inline
-func NewDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSData {
-	return NewNSDataWithBase64EncodedDataOptions(base64Data, options)
-}
+// Deprecated: use NewNSDataWithBase64EncodedDataOptions instead.
+var NewDataWithBase64EncodedDataOptions = NewNSDataWithBase64EncodedDataOptions
 
 // Initializes a data object with the given Base64 encoded string.
 //
@@ -409,12 +401,8 @@ func NewNSDataWithBase64EncodedStringOptions(base64String string, options NSData
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithBase64EncodedStringOptions] instead.
-//
-//go:fix inline
-func NewDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSData {
-	return NewNSDataWithBase64EncodedStringOptions(base64String, options)
-}
+// Deprecated: use NewNSDataWithBase64EncodedStringOptions instead.
+var NewDataWithBase64EncodedStringOptions = NewNSDataWithBase64EncodedStringOptions
 
 // Initializes a data object initialized with the given Base64 encoded string.
 //
@@ -440,12 +428,8 @@ func NewNSDataWithBase64Encoding(base64String string) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithBase64Encoding] instead.
-//
-//go:fix inline
-func NewDataWithBase64Encoding(base64String string) NSData {
-	return NewNSDataWithBase64Encoding(base64String)
-}
+// Deprecated: use NewNSDataWithBase64Encoding instead.
+var NewDataWithBase64Encoding = NewNSDataWithBase64Encoding
 
 // Initializes a data object filled with a given number of bytes copied from a
 // given buffer.
@@ -463,12 +447,8 @@ func NewNSDataWithBytesLength(bytes []byte) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithBytesLength] instead.
-//
-//go:fix inline
-func NewDataWithBytesLength(bytes []byte) NSData {
-	return NewNSDataWithBytesLength(bytes)
-}
+// Deprecated: use NewNSDataWithBytesLength instead.
+var NewDataWithBytesLength = NewNSDataWithBytesLength
 
 // Initializes a data object filled with a given number of bytes of data from
 // a given buffer.
@@ -498,12 +478,8 @@ func NewNSDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithBytesNoCopyLength] instead.
-//
-//go:fix inline
-func NewDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSData {
-	return NewNSDataWithBytesNoCopyLength(bytes, length)
-}
+// Deprecated: use NewNSDataWithBytesNoCopyLength instead.
+var NewDataWithBytesNoCopyLength = NewNSDataWithBytesNoCopyLength
 
 // Initializes a newly allocated data object by adding the given number of
 // bytes from the given buffer.
@@ -524,12 +500,8 @@ func NewNSDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uin
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithBytesNoCopyLengthFreeWhenDone] instead.
-//
-//go:fix inline
-func NewDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSData {
-	return NewNSDataWithBytesNoCopyLengthFreeWhenDone(bytes, length, b)
-}
+// Deprecated: use NewNSDataWithBytesNoCopyLengthFreeWhenDone instead.
+var NewDataWithBytesNoCopyLengthFreeWhenDone = NewNSDataWithBytesNoCopyLengthFreeWhenDone
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(coder:)
 func NewNSDataWithCoder(coder INSCoder) NSData {
@@ -538,12 +510,8 @@ func NewNSDataWithCoder(coder INSCoder) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithCoder] instead.
-//
-//go:fix inline
-func NewDataWithCoder(coder INSCoder) NSData {
-	return NewNSDataWithCoder(coder)
-}
+// Deprecated: use NewNSDataWithCoder instead.
+var NewDataWithCoder = NewNSDataWithCoder
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -566,12 +534,8 @@ func NewNSDataWithContentsOfFile(path string) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithContentsOfFile] instead.
-//
-//go:fix inline
-func NewDataWithContentsOfFile(path string) NSData {
-	return NewNSDataWithContentsOfFile(path)
-}
+// Deprecated: use NewNSDataWithContentsOfFile instead.
+var NewDataWithContentsOfFile = NewNSDataWithContentsOfFile
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -604,12 +568,8 @@ func NewNSDataWithContentsOfFileOptionsError(path string, readOptionsMask NSData
 	return NSDataFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSDataWithContentsOfFileOptionsError] instead.
-//
-//go:fix inline
-func NewDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSData, error) {
-	return NewNSDataWithContentsOfFileOptionsError(path, readOptionsMask)
-}
+// Deprecated: use NewNSDataWithContentsOfFileOptionsError instead.
+var NewDataWithContentsOfFileOptionsError = NewNSDataWithContentsOfFileOptionsError
 
 // Initializes a data object with the contents of the mapped file specified by
 // a given path.
@@ -628,12 +588,8 @@ func NewNSDataWithContentsOfMappedFile(path string) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithContentsOfMappedFile] instead.
-//
-//go:fix inline
-func NewDataWithContentsOfMappedFile(path string) NSData {
-	return NewNSDataWithContentsOfMappedFile(path)
-}
+// Deprecated: use NewNSDataWithContentsOfMappedFile instead.
+var NewDataWithContentsOfMappedFile = NewNSDataWithContentsOfMappedFile
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:)
 func NewNSDataWithContentsOfURL(url INSURL) NSData {
@@ -642,12 +598,8 @@ func NewNSDataWithContentsOfURL(url INSURL) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithContentsOfURL] instead.
-//
-//go:fix inline
-func NewDataWithContentsOfURL(url INSURL) NSData {
-	return NewNSDataWithContentsOfURL(url)
-}
+// Deprecated: use NewNSDataWithContentsOfURL instead.
+var NewDataWithContentsOfURL = NewNSDataWithContentsOfURL
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:options:)
 func NewNSDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSData, error) {
@@ -664,12 +616,8 @@ func NewNSDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataRe
 	return NSDataFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSDataWithContentsOfURLOptionsError] instead.
-//
-//go:fix inline
-func NewDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSData, error) {
-	return NewNSDataWithContentsOfURLOptionsError(url, readOptionsMask)
-}
+// Deprecated: use NewNSDataWithContentsOfURLOptionsError instead.
+var NewDataWithContentsOfURLOptionsError = NewNSDataWithContentsOfURLOptionsError
 
 // Initializes a data object with the contents of another data object.
 //
@@ -686,12 +634,8 @@ func NewNSDataWithData(data INSData) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataWithData] instead.
-//
-//go:fix inline
-func NewDataWithData(data INSData) NSData {
-	return NewNSDataWithData(data)
-}
+// Deprecated: use NewNSDataWithData instead.
+var NewDataWithData = NewNSDataWithData
 
 // Initializes a data object filled with a given number of bytes copied from a
 // given buffer.

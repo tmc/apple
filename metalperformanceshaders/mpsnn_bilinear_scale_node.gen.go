@@ -5,7 +5,6 @@ package metalperformanceshaders
 import (
 	"sync"
 
-	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 )
 
@@ -85,37 +84,5 @@ func NewMPSNNBilinearScaleNode() MPSNNBilinearScaleNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNBilinearScaleNode] instead.
-//
-//go:fix inline
-func NewBilinearScaleNode() MPSNNBilinearScaleNode {
-	return NewMPSNNBilinearScaleNode()
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNScaleNode/init(source:outputSize:)
-func NewMPSNNBilinearScaleNodeWithSourceOutputSize(sourceNode IMPSNNImageNode, size metal.MTLSize) MPSNNBilinearScaleNode {
-	instance := getMPSNNBilinearScaleNodeClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:outputSize:"), sourceNode, size)
-	return MPSNNBilinearScaleNodeFromID(rv)
-}
-
-// Deprecated: Use [NewMPSNNBilinearScaleNodeWithSourceOutputSize] instead.
-//
-//go:fix inline
-func NewBilinearScaleNodeWithSourceOutputSize(sourceNode IMPSNNImageNode, size metal.MTLSize) MPSNNBilinearScaleNode {
-	return NewMPSNNBilinearScaleNodeWithSourceOutputSize(sourceNode, size)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNScaleNode/init(source:transformProvider:outputSize:)
-func NewMPSNNBilinearScaleNodeWithSourceTransformProviderOutputSize(sourceNode IMPSNNImageNode, transformProvider MPSImageTransformProvider, size metal.MTLSize) MPSNNBilinearScaleNode {
-	instance := getMPSNNBilinearScaleNodeClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:transformProvider:outputSize:"), sourceNode, transformProvider, size)
-	return MPSNNBilinearScaleNodeFromID(rv)
-}
-
-// Deprecated: Use [NewMPSNNBilinearScaleNodeWithSourceTransformProviderOutputSize] instead.
-//
-//go:fix inline
-func NewBilinearScaleNodeWithSourceTransformProviderOutputSize(sourceNode IMPSNNImageNode, transformProvider MPSImageTransformProvider, size metal.MTLSize) MPSNNBilinearScaleNode {
-	return NewMPSNNBilinearScaleNodeWithSourceTransformProviderOutputSize(sourceNode, transformProvider, size)
-}
+// Deprecated: use NewMPSNNBilinearScaleNode instead.
+var NewBilinearScaleNode = NewMPSNNBilinearScaleNode

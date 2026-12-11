@@ -127,12 +127,8 @@ func NewMPSCNNGroupNormalization() MPSCNNGroupNormalization {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalization] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalization() MPSCNNGroupNormalization {
-	return NewMPSCNNGroupNormalization()
-}
+// Deprecated: use NewMPSCNNGroupNormalization instead.
+var NewCNNGroupNormalization = NewMPSCNNGroupNormalization
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNGroupNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNGroupNormalization {
@@ -141,12 +137,8 @@ func NewMPSCNNGroupNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNGr
 	return MPSCNNGroupNormalizationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationWithCoder] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNGroupNormalization {
-	return NewMPSCNNGroupNormalizationWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationWithCoder instead.
+var NewCNNGroupNormalizationWithCoder = NewMPSCNNGroupNormalizationWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalization/init(coder:device:)
 func NewMPSCNNGroupNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGroupNormalization {
@@ -155,12 +147,8 @@ func NewMPSCNNGroupNormalizationWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSCNNGroupNormalizationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGroupNormalization {
-	return NewMPSCNNGroupNormalizationWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationWithCoderDevice instead.
+var NewCNNGroupNormalizationWithCoderDevice = NewMPSCNNGroupNormalizationWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNGroupNormalizationWithDevice(device metal.MTLDevice) MPSCNNGroupNormalization {
@@ -169,12 +157,8 @@ func NewMPSCNNGroupNormalizationWithDevice(device metal.MTLDevice) MPSCNNGroupNo
 	return MPSCNNGroupNormalizationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationWithDevice] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationWithDevice(device metal.MTLDevice) MPSCNNGroupNormalization {
-	return NewMPSCNNGroupNormalizationWithDevice(device)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationWithDevice instead.
+var NewCNNGroupNormalizationWithDevice = NewMPSCNNGroupNormalizationWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalization/init(device:dataSource:)
 func NewMPSCNNGroupNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalization {
@@ -183,12 +167,8 @@ func NewMPSCNNGroupNormalizationWithDeviceDataSource(device metal.MTLDevice, dat
 	return MPSCNNGroupNormalizationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationWithDeviceDataSource] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalization {
-	return NewMPSCNNGroupNormalizationWithDeviceDataSource(device, dataSource)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationWithDeviceDataSource instead.
+var NewCNNGroupNormalizationWithDeviceDataSource = NewMPSCNNGroupNormalizationWithDeviceDataSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalization/init(device:dataSource:)
 func (c MPSCNNGroupNormalization) InitWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalization {

@@ -229,12 +229,8 @@ func NewMPSNNGraph() MPSNNGraph {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNGraph] instead.
-//
-//go:fix inline
-func NewGraph() MPSNNGraph {
-	return NewMPSNNGraph()
-}
+// Deprecated: use NewMPSNNGraph instead.
+var NewGraph = NewMPSNNGraph
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNGraphWithCoder(aDecoder foundation.INSCoder) MPSNNGraph {
@@ -243,12 +239,8 @@ func NewMPSNNGraphWithCoder(aDecoder foundation.INSCoder) MPSNNGraph {
 	return MPSNNGraphFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGraphWithCoder] instead.
-//
-//go:fix inline
-func NewGraphWithCoder(aDecoder foundation.INSCoder) MPSNNGraph {
-	return NewMPSNNGraphWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNGraphWithCoder instead.
+var NewGraphWithCoder = NewMPSNNGraphWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(coder:device:)
 func NewMPSNNGraphWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGraph {
@@ -257,12 +249,8 @@ func NewMPSNNGraphWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTL
 	return MPSNNGraphFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGraphWithCoderDevice] instead.
-//
-//go:fix inline
-func NewGraphWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGraph {
-	return NewMPSNNGraphWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNGraphWithCoderDevice instead.
+var NewGraphWithCoderDevice = NewMPSNNGraphWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -285,12 +273,8 @@ func NewMPSNNGraphWithDevice(device metal.MTLDevice) MPSNNGraph {
 	return MPSNNGraphFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGraphWithDevice] instead.
-//
-//go:fix inline
-func NewGraphWithDevice(device metal.MTLDevice) MPSNNGraph {
-	return NewMPSNNGraphWithDevice(device)
-}
+// Deprecated: use NewMPSNNGraphWithDevice instead.
+var NewGraphWithDevice = NewMPSNNGraphWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(device:resultImage:)
 func NewMPSNNGraphWithDeviceResultImage(device metal.MTLDevice, resultImage IMPSNNImageNode) MPSNNGraph {
@@ -299,12 +283,8 @@ func NewMPSNNGraphWithDeviceResultImage(device metal.MTLDevice, resultImage IMPS
 	return MPSNNGraphFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGraphWithDeviceResultImage] instead.
-//
-//go:fix inline
-func NewGraphWithDeviceResultImage(device metal.MTLDevice, resultImage IMPSNNImageNode) MPSNNGraph {
-	return NewMPSNNGraphWithDeviceResultImage(device, resultImage)
-}
+// Deprecated: use NewMPSNNGraphWithDeviceResultImage instead.
+var NewGraphWithDeviceResultImage = NewMPSNNGraphWithDeviceResultImage
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(device:resultImage:resultImageIsNeeded:)
 func NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded(device metal.MTLDevice, resultImage IMPSNNImageNode, resultIsNeeded bool) MPSNNGraph {
@@ -313,12 +293,8 @@ func NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded(device metal.MTLDevic
 	return MPSNNGraphFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded] instead.
-//
-//go:fix inline
-func NewGraphWithDeviceResultImageResultImageIsNeeded(device metal.MTLDevice, resultImage IMPSNNImageNode, resultIsNeeded bool) MPSNNGraph {
-	return NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded(device, resultImage, resultIsNeeded)
-}
+// Deprecated: use NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded instead.
+var NewGraphWithDeviceResultImageResultImageIsNeeded = NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(device:resultImages:resultsAreNeeded:)
 func NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded(device metal.MTLDevice, resultImages []MPSNNImageNode, areResultsNeeded *bool) MPSNNGraph {
@@ -327,12 +303,8 @@ func NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded(device metal.MTLDevice,
 	return MPSNNGraphFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded] instead.
-//
-//go:fix inline
-func NewGraphWithDeviceResultImagesResultsAreNeeded(device metal.MTLDevice, resultImages []MPSNNImageNode, areResultsNeeded *bool) MPSNNGraph {
-	return NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded(device, resultImages, areResultsNeeded)
-}
+// Deprecated: use NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded instead.
+var NewGraphWithDeviceResultImagesResultsAreNeeded = NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(device:resultImage:resultImageIsNeeded:)
 func (g MPSNNGraph) InitWithDeviceResultImageResultImageIsNeeded(device metal.MTLDevice, resultImage IMPSNNImageNode, resultIsNeeded bool) MPSNNGraph {
@@ -360,7 +332,8 @@ func (g MPSNNGraph) EncodeToCommandBufferSourceImagesSourceStatesIntermediateIma
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/executeAsync(withSourceImages:completionHandler:)
 func (g MPSNNGraph) ExecuteAsyncWithSourceImagesCompletionHandler(sourceImages []MPSImage, handler MPSImageErrorHandler) IMPSImage {
-	_block1, _ := NewMPSImageErrorBlock(handler)
+	_block1, _cleanup1 := NewMPSImageErrorBlock(handler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("executeAsyncWithSourceImages:completionHandler:"), sourceImages, _block1)
 	return MPSImageFromID(rv)
 }

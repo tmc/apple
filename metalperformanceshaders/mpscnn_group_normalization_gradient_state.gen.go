@@ -106,12 +106,8 @@ func NewMPSCNNGroupNormalizationGradientState() MPSCNNGroupNormalizationGradient
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationGradientState] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationGradientState() MPSCNNGroupNormalizationGradientState {
-	return NewMPSCNNGroupNormalizationGradientState()
-}
+// Deprecated: use NewMPSCNNGroupNormalizationGradientState instead.
+var NewCNNGroupNormalizationGradientState = NewMPSCNNGroupNormalizationGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSCNNGroupNormalizationGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNGroupNormalizationGradientState {
@@ -120,12 +116,8 @@ func NewMPSCNNGroupNormalizationGradientStateWithDeviceBufferSize(device metal.M
 	return MPSCNNGroupNormalizationGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationGradientStateWithDeviceBufferSize] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNGroupNormalizationGradientState {
-	return NewMPSCNNGroupNormalizationGradientStateWithDeviceBufferSize(device, bufferSize)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationGradientStateWithDeviceBufferSize instead.
+var NewCNNGroupNormalizationGradientStateWithDeviceBufferSize = NewMPSCNNGroupNormalizationGradientStateWithDeviceBufferSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSCNNGroupNormalizationGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNGroupNormalizationGradientState {
@@ -134,12 +126,8 @@ func NewMPSCNNGroupNormalizationGradientStateWithDeviceResourceList(device metal
 	return MPSCNNGroupNormalizationGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationGradientStateWithDeviceResourceList] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNGroupNormalizationGradientState {
-	return NewMPSCNNGroupNormalizationGradientStateWithDeviceResourceList(device, resourceList)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationGradientStateWithDeviceResourceList instead.
+var NewCNNGroupNormalizationGradientStateWithDeviceResourceList = NewMPSCNNGroupNormalizationGradientStateWithDeviceResourceList
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSCNNGroupNormalizationGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNGroupNormalizationGradientState {
@@ -148,12 +136,8 @@ func NewMPSCNNGroupNormalizationGradientStateWithDeviceTextureDescriptor(device 
 	return MPSCNNGroupNormalizationGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationGradientStateWithDeviceTextureDescriptor] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNGroupNormalizationGradientState {
-	return NewMPSCNNGroupNormalizationGradientStateWithDeviceTextureDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationGradientStateWithDeviceTextureDescriptor instead.
+var NewCNNGroupNormalizationGradientStateWithDeviceTextureDescriptor = NewMPSCNNGroupNormalizationGradientStateWithDeviceTextureDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSCNNGroupNormalizationGradientStateWithResource(resource metal.MTLResource) MPSCNNGroupNormalizationGradientState {
@@ -162,12 +146,8 @@ func NewMPSCNNGroupNormalizationGradientStateWithResource(resource metal.MTLReso
 	return MPSCNNGroupNormalizationGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationGradientStateWithResource] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationGradientStateWithResource(resource metal.MTLResource) MPSCNNGroupNormalizationGradientState {
-	return NewMPSCNNGroupNormalizationGradientStateWithResource(resource)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationGradientStateWithResource instead.
+var NewCNNGroupNormalizationGradientStateWithResource = NewMPSCNNGroupNormalizationGradientStateWithResource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSCNNGroupNormalizationGradientStateWithResources(resources []objectivec.IObject) MPSCNNGroupNormalizationGradientState {
@@ -176,12 +156,8 @@ func NewMPSCNNGroupNormalizationGradientStateWithResources(resources []objective
 	return MPSCNNGroupNormalizationGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNGroupNormalizationGradientStateWithResources] instead.
-//
-//go:fix inline
-func NewCNNGroupNormalizationGradientStateWithResources(resources []objectivec.IObject) MPSCNNGroupNormalizationGradientState {
-	return NewMPSCNNGroupNormalizationGradientStateWithResources(resources)
-}
+// Deprecated: use NewMPSCNNGroupNormalizationGradientStateWithResources instead.
+var NewCNNGroupNormalizationGradientStateWithResources = NewMPSCNNGroupNormalizationGradientStateWithResources
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalizationGradientState/beta
 func (c MPSCNNGroupNormalizationGradientState) Beta() metal.MTLBuffer {

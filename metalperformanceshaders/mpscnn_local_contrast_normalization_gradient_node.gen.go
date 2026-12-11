@@ -147,12 +147,8 @@ func NewMPSCNNLocalContrastNormalizationGradientNode() MPSCNNLocalContrastNormal
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientNode] instead.
-//
-//go:fix inline
-func NewCNNLocalContrastNormalizationGradientNode() MPSCNNLocalContrastNormalizationGradientNode {
-	return NewMPSCNNLocalContrastNormalizationGradientNode()
-}
+// Deprecated: use NewMPSCNNLocalContrastNormalizationGradientNode instead.
+var NewCNNLocalContrastNormalizationGradientNode = NewMPSCNNLocalContrastNormalizationGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelWidth:kernelHeight:)
 func NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradientNode {
@@ -161,12 +157,8 @@ func NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImag
 	return MPSCNNLocalContrastNormalizationGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight] instead.
-//
-//go:fix inline
-func NewCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradientNode {
-	return NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight(sourceGradient, sourceImage, gradientState, kernelWidth, kernelHeight)
-}
+// Deprecated: use NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight instead.
+var NewCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight = NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelWidth:kernelHeight:)
 func (c MPSCNNLocalContrastNormalizationGradientNode) InitWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradientNode {

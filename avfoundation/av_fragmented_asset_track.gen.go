@@ -91,9 +91,5 @@ func NewAVFragmentedAssetTrack() AVFragmentedAssetTrack {
 	return rv
 }
 
-// Deprecated: Use [NewAVFragmentedAssetTrack] instead.
-//
-//go:fix inline
-func NewFragmentedAssetTrack() AVFragmentedAssetTrack {
-	return NewAVFragmentedAssetTrack()
-}
+// Deprecated: use NewAVFragmentedAssetTrack instead.
+var NewFragmentedAssetTrack = NewAVFragmentedAssetTrack

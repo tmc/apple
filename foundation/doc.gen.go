@@ -74,11 +74,11 @@
 //   - [NSCoder] - An abstract class that serves as the basis for objects that enable archiving and distribution of other objects.
 //   - [NSURL] - An object that represents the location of a resource, such as an item on a remote server or the path to a local file.
 //   - [NSAttributedString] - A string of text that manages data, layout, and stylistic information for ranges of characters to support rendering.
-//   - [NSNumber] - An object wrapper for primitive scalar numeric values.
 //   - [NSArray] - A static ordered collection of objects.
+//   - [NSNumber] - An object wrapper for primitive scalar numeric values.
 //   - [NSDecimalNumber] - An object for representing and performing arithmetic on base-10 numbers.
+//   - [NSFileManager] - A convenient interface to the contents of the file system, and the primary means of interacting with it.
 //   - [NSNumberFormatter] - A formatter that converts between numeric values and their textual representations.
-//   - [NSOrderedSet] - A static, ordered collection of unique objects.
 //   - [NSBundle] - A representation of the code and resources stored in a bundle directory on disk.
 //
 // [App Extension Support]: https://developer.apple.com/documentation/foundation/app-extension-support

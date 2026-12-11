@@ -98,12 +98,8 @@ func NewAVAggregateAssetDownloadTask() AVAggregateAssetDownloadTask {
 	return rv
 }
 
-// Deprecated: Use [NewAVAggregateAssetDownloadTask] instead.
-//
-//go:fix inline
-func NewAggregateAssetDownloadTask() AVAggregateAssetDownloadTask {
-	return NewAVAggregateAssetDownloadTask()
-}
+// Deprecated: use NewAVAggregateAssetDownloadTask instead.
+var NewAggregateAssetDownloadTask = NewAVAggregateAssetDownloadTask
 
 // The asset the parent task downloads.
 //

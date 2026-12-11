@@ -108,12 +108,8 @@ func NewAVAssetDownloadContentConfiguration() AVAssetDownloadContentConfiguratio
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetDownloadContentConfiguration] instead.
-//
-//go:fix inline
-func NewAssetDownloadContentConfiguration() AVAssetDownloadContentConfiguration {
-	return NewAVAssetDownloadContentConfiguration()
-}
+// Deprecated: use NewAVAssetDownloadContentConfiguration instead.
+var NewAssetDownloadContentConfiguration = NewAVAssetDownloadContentConfiguration
 
 // The variant qualifiers for this configuration.
 //

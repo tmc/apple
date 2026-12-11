@@ -108,12 +108,8 @@ func NewNSScriptCoercionHandler() NSScriptCoercionHandler {
 	return rv
 }
 
-// Deprecated: Use [NewNSScriptCoercionHandler] instead.
-//
-//go:fix inline
-func NewScriptCoercionHandler() NSScriptCoercionHandler {
-	return NewNSScriptCoercionHandler()
-}
+// Deprecated: use NewNSScriptCoercionHandler instead.
+var NewScriptCoercionHandler = NewNSScriptCoercionHandler
 
 // Returns an object of a given class representing a given value.
 //

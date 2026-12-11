@@ -117,12 +117,8 @@ func NewMPSCNNSpatialNormalizationNode() MPSCNNSpatialNormalizationNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNSpatialNormalizationNode] instead.
-//
-//go:fix inline
-func NewCNNSpatialNormalizationNode() MPSCNNSpatialNormalizationNode {
-	return NewMPSCNNSpatialNormalizationNode()
-}
+// Deprecated: use NewMPSCNNSpatialNormalizationNode instead.
+var NewCNNSpatialNormalizationNode = NewMPSCNNSpatialNormalizationNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationNode/init(source:)
 func NewMPSCNNSpatialNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNSpatialNormalizationNode {
@@ -131,12 +127,8 @@ func NewMPSCNNSpatialNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPS
 	return MPSCNNSpatialNormalizationNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSpatialNormalizationNodeWithSource] instead.
-//
-//go:fix inline
-func NewCNNSpatialNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNSpatialNormalizationNode {
-	return NewMPSCNNSpatialNormalizationNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSCNNSpatialNormalizationNodeWithSource instead.
+var NewCNNSpatialNormalizationNodeWithSource = NewMPSCNNSpatialNormalizationNodeWithSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationNode/init(source:kernelSize:)
 func NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNSpatialNormalizationNode {
@@ -145,12 +137,8 @@ func NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImag
 	return MPSCNNSpatialNormalizationNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize] instead.
-//
-//go:fix inline
-func NewCNNSpatialNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNSpatialNormalizationNode {
-	return NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize(sourceNode, kernelSize)
-}
+// Deprecated: use NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize instead.
+var NewCNNSpatialNormalizationNodeWithSourceKernelSize = NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationNode/init(source:kernelSize:)
 func (c MPSCNNSpatialNormalizationNode) InitWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNSpatialNormalizationNode {

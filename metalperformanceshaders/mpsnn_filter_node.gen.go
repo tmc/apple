@@ -140,12 +140,8 @@ func NewMPSNNFilterNode() MPSNNFilterNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNFilterNode] instead.
-//
-//go:fix inline
-func NewFilterNode() MPSNNFilterNode {
-	return NewMPSNNFilterNode()
-}
+// Deprecated: use NewMPSNNFilterNode instead.
+var NewFilterNode = NewMPSNNFilterNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNFilterNode/gradientFilter(withSource:)
 func (f MPSNNFilterNode) GradientFilterWithSource(gradientImage IMPSNNImageNode) IMPSNNGradientFilterNode {
@@ -177,7 +173,8 @@ func (f MPSNNFilterNode) GradientFiltersWithSources(gradientImages []MPSNNImageN
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNFilterNode/trainingGraph(withSourceGradient:nodeHandler:)
 func (f MPSNNFilterNode) TrainingGraphWithSourceGradientNodeHandler(gradientImage IMPSNNImageNode, nodeHandler MPSNNFilterNodeMPSNNFilterNodeMPSNNImageNodeMPSNNImageNodeHandler) []MPSNNFilterNode {
-	_block1, _ := NewMPSNNFilterNodeMPSNNFilterNodeMPSNNImageNodeMPSNNImageNodeBlock(nodeHandler)
+	_block1, _cleanup1 := NewMPSNNFilterNodeMPSNNFilterNodeMPSNNImageNodeMPSNNImageNodeBlock(nodeHandler)
+	defer _cleanup1()
 	rv := objc.Send[[]objc.ID](f.ID, objc.Sel("trainingGraphWithSourceGradient:nodeHandler:"), gradientImage, _block1)
 	return objc.ConvertSlice(rv, func(id objc.ID) MPSNNFilterNode {
 		return MPSNNFilterNodeFromID(id)

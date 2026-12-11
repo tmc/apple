@@ -4,10 +4,12 @@ package accessibility
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -100,6 +102,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the Accessibility C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the Accessibility C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the Accessibility symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -126,22 +142,25 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _aXAnimatedImagesEnabled func() bool
+var _aXAnimatedImagesEnabledSymbol uintptr
 var _aXAnimatedImagesEnabledErr error
 
 // TryAXAnimatedImagesEnabled is like [AXAnimatedImagesEnabled] but returns an error
 // instead of panicking if AXAnimatedImagesEnabled is unavailable at run time.
 func TryAXAnimatedImagesEnabled() (bool, error) {
-	if _aXAnimatedImagesEnabled == nil {
+	if _aXAnimatedImagesEnabledSymbol == 0 {
 		return false, symbolCallError("AXAnimatedImagesEnabled", "14.0", _aXAnimatedImagesEnabledErr)
 	}
-	return _aXAnimatedImagesEnabled(), nil
+	_r1 := appleffi.Call0(_aXAnimatedImagesEnabledSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXAnimatedImagesEnabled.
 //
 // It panics if AXAnimatedImagesEnabled is unavailable at run time;
 // use [TryAXAnimatedImagesEnabled] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXAnimatedImagesEnabled
 func AXAnimatedImagesEnabled() bool {
@@ -152,22 +171,25 @@ func AXAnimatedImagesEnabled() bool {
 	return result
 }
 
-var _aXAssistiveAccessEnabled func() bool
+var _aXAssistiveAccessEnabledSymbol uintptr
 var _aXAssistiveAccessEnabledErr error
 
 // TryAXAssistiveAccessEnabled is like [AXAssistiveAccessEnabled] but returns an error
 // instead of panicking if AXAssistiveAccessEnabled is unavailable at run time.
 func TryAXAssistiveAccessEnabled() (bool, error) {
-	if _aXAssistiveAccessEnabled == nil {
+	if _aXAssistiveAccessEnabledSymbol == 0 {
 		return false, symbolCallError("AXAssistiveAccessEnabled", "15.0", _aXAssistiveAccessEnabledErr)
 	}
-	return _aXAssistiveAccessEnabled(), nil
+	_r1 := appleffi.Call0(_aXAssistiveAccessEnabledSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXAssistiveAccessEnabled a Boolean value that indicates whether Assistive Access is running.
 //
 // It panics if AXAssistiveAccessEnabled is unavailable at run time;
 // use [TryAXAssistiveAccessEnabled] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AccessibilitySettings/isAssistiveAccessEnabled
 func AXAssistiveAccessEnabled() bool {
@@ -178,22 +200,25 @@ func AXAssistiveAccessEnabled() bool {
 	return result
 }
 
-var _aXNameFromColor func(color coregraphics.CGColorRef) *foundation.NSString
+var _aXNameFromColorSymbol uintptr
 var _aXNameFromColorErr error
 
 // TryAXNameFromColor is like [AXNameFromColor] but returns an error
 // instead of panicking if AXNameFromColor is unavailable at run time.
 func TryAXNameFromColor(color coregraphics.CGColorRef) (*foundation.NSString, error) {
-	if _aXNameFromColor == nil {
+	if _aXNameFromColorSymbol == 0 {
 		return nil, symbolCallError("AXNameFromColor", "11.0", _aXNameFromColorErr)
 	}
-	return _aXNameFromColor(color), nil
+	_r1 := appleffi.Call1(_aXNameFromColorSymbol, uintptr(color))
+	return *(*(*foundation.NSString))(unsafe.Pointer(&_r1)), nil
 }
 
 // AXNameFromColor returns a localized description of the color to use in accessibility attributes.
 //
 // It panics if AXNameFromColor is unavailable at run time;
 // use [TryAXNameFromColor] to get an error instead.
+//
+// Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXNameFromColor(_:)
 func AXNameFromColor(color coregraphics.CGColorRef) *foundation.NSString {
@@ -204,16 +229,16 @@ func AXNameFromColor(color coregraphics.CGColorRef) *foundation.NSString {
 	return result
 }
 
-var _aXOpenSettingsFeature func(feature AXSettingsFeature)
+var _aXOpenSettingsFeatureSymbol uintptr
 var _aXOpenSettingsFeatureErr error
 
 // TryAXOpenSettingsFeature is like [AXOpenSettingsFeature] but returns an error
 // instead of panicking if AXOpenSettingsFeature is unavailable at run time.
 func TryAXOpenSettingsFeature(feature AXSettingsFeature) error {
-	if _aXOpenSettingsFeature == nil {
+	if _aXOpenSettingsFeatureSymbol == 0 {
 		return symbolCallError("AXOpenSettingsFeature", "15.0", _aXOpenSettingsFeatureErr)
 	}
-	_aXOpenSettingsFeature(feature)
+	appleffi.Call1(_aXOpenSettingsFeatureSymbol, uintptr(feature))
 	return nil
 }
 
@@ -222,6 +247,8 @@ func TryAXOpenSettingsFeature(feature AXSettingsFeature) error {
 // It panics if AXOpenSettingsFeature is unavailable at run time;
 // use [TryAXOpenSettingsFeature] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/Accessibility/AXOpenSettingsFeature
 func AXOpenSettingsFeature(feature AXSettingsFeature) {
 	if callErr := TryAXOpenSettingsFeature(feature); callErr != nil {
@@ -229,22 +256,25 @@ func AXOpenSettingsFeature(feature AXSettingsFeature) {
 	}
 }
 
-var _aXOpenSettingsFeatureIsSupported func(feature AXSettingsFeature) bool
+var _aXOpenSettingsFeatureIsSupportedSymbol uintptr
 var _aXOpenSettingsFeatureIsSupportedErr error
 
 // TryAXOpenSettingsFeatureIsSupported is like [AXOpenSettingsFeatureIsSupported] but returns an error
 // instead of panicking if AXOpenSettingsFeatureIsSupported is unavailable at run time.
 func TryAXOpenSettingsFeatureIsSupported(feature AXSettingsFeature) (bool, error) {
-	if _aXOpenSettingsFeatureIsSupported == nil {
+	if _aXOpenSettingsFeatureIsSupportedSymbol == 0 {
 		return false, symbolCallError("AXOpenSettingsFeatureIsSupported", "26.4", _aXOpenSettingsFeatureIsSupportedErr)
 	}
-	return _aXOpenSettingsFeatureIsSupported(feature), nil
+	_r1 := appleffi.Call1(_aXOpenSettingsFeatureIsSupportedSymbol, uintptr(feature))
+	return byte(_r1) != 0, nil
 }
 
 // AXOpenSettingsFeatureIsSupported.
 //
 // It panics if AXOpenSettingsFeatureIsSupported is unavailable at run time;
 // use [TryAXOpenSettingsFeatureIsSupported] to get an error instead.
+//
+// Introduced in macOS 26.4.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXOpenSettingsFeatureIsSupported
 func AXOpenSettingsFeatureIsSupported(feature AXSettingsFeature) bool {
@@ -255,22 +285,25 @@ func AXOpenSettingsFeatureIsSupported(feature AXSettingsFeature) bool {
 	return result
 }
 
-var _aXPrefersActionSliderAlternative func() bool
+var _aXPrefersActionSliderAlternativeSymbol uintptr
 var _aXPrefersActionSliderAlternativeErr error
 
 // TryAXPrefersActionSliderAlternative is like [AXPrefersActionSliderAlternative] but returns an error
 // instead of panicking if AXPrefersActionSliderAlternative is unavailable at run time.
 func TryAXPrefersActionSliderAlternative() (bool, error) {
-	if _aXPrefersActionSliderAlternative == nil {
+	if _aXPrefersActionSliderAlternativeSymbol == 0 {
 		return false, symbolCallError("AXPrefersActionSliderAlternative", "26.1", _aXPrefersActionSliderAlternativeErr)
 	}
-	return _aXPrefersActionSliderAlternative(), nil
+	_r1 := appleffi.Call0(_aXPrefersActionSliderAlternativeSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXPrefersActionSliderAlternative.
 //
 // It panics if AXPrefersActionSliderAlternative is unavailable at run time;
 // use [TryAXPrefersActionSliderAlternative] to get an error instead.
+//
+// Introduced in macOS 26.1.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXPrefersActionSliderAlternative
 func AXPrefersActionSliderAlternative() bool {
@@ -281,22 +314,25 @@ func AXPrefersActionSliderAlternative() bool {
 	return result
 }
 
-var _aXPrefersHorizontalTextLayout func() bool
+var _aXPrefersHorizontalTextLayoutSymbol uintptr
 var _aXPrefersHorizontalTextLayoutErr error
 
 // TryAXPrefersHorizontalTextLayout is like [AXPrefersHorizontalTextLayout] but returns an error
 // instead of panicking if AXPrefersHorizontalTextLayout is unavailable at run time.
 func TryAXPrefersHorizontalTextLayout() (bool, error) {
-	if _aXPrefersHorizontalTextLayout == nil {
+	if _aXPrefersHorizontalTextLayoutSymbol == 0 {
 		return false, symbolCallError("AXPrefersHorizontalTextLayout", "14.0", _aXPrefersHorizontalTextLayoutErr)
 	}
-	return _aXPrefersHorizontalTextLayout(), nil
+	_r1 := appleffi.Call0(_aXPrefersHorizontalTextLayoutSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXPrefersHorizontalTextLayout.
 //
 // It panics if AXPrefersHorizontalTextLayout is unavailable at run time;
 // use [TryAXPrefersHorizontalTextLayout] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXPrefersHorizontalTextLayout
 func AXPrefersHorizontalTextLayout() bool {
@@ -307,22 +343,25 @@ func AXPrefersHorizontalTextLayout() bool {
 	return result
 }
 
-var _aXPrefersNonBlinkingTextInsertionIndicator func() bool
+var _aXPrefersNonBlinkingTextInsertionIndicatorSymbol uintptr
 var _aXPrefersNonBlinkingTextInsertionIndicatorErr error
 
 // TryAXPrefersNonBlinkingTextInsertionIndicator is like [AXPrefersNonBlinkingTextInsertionIndicator] but returns an error
 // instead of panicking if AXPrefersNonBlinkingTextInsertionIndicator is unavailable at run time.
 func TryAXPrefersNonBlinkingTextInsertionIndicator() (bool, error) {
-	if _aXPrefersNonBlinkingTextInsertionIndicator == nil {
+	if _aXPrefersNonBlinkingTextInsertionIndicatorSymbol == 0 {
 		return false, symbolCallError("AXPrefersNonBlinkingTextInsertionIndicator", "15.0", _aXPrefersNonBlinkingTextInsertionIndicatorErr)
 	}
-	return _aXPrefersNonBlinkingTextInsertionIndicator(), nil
+	_r1 := appleffi.Call0(_aXPrefersNonBlinkingTextInsertionIndicatorSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXPrefersNonBlinkingTextInsertionIndicator.
 //
 // It panics if AXPrefersNonBlinkingTextInsertionIndicator is unavailable at run time;
 // use [TryAXPrefersNonBlinkingTextInsertionIndicator] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXPrefersNonBlinkingTextInsertionIndicator
 func AXPrefersNonBlinkingTextInsertionIndicator() bool {
@@ -333,22 +372,25 @@ func AXPrefersNonBlinkingTextInsertionIndicator() bool {
 	return result
 }
 
-var _aXReduceHighlightingEffectsEnabled func() bool
+var _aXReduceHighlightingEffectsEnabledSymbol uintptr
 var _aXReduceHighlightingEffectsEnabledErr error
 
 // TryAXReduceHighlightingEffectsEnabled is like [AXReduceHighlightingEffectsEnabled] but returns an error
 // instead of panicking if AXReduceHighlightingEffectsEnabled is unavailable at run time.
 func TryAXReduceHighlightingEffectsEnabled() (bool, error) {
-	if _aXReduceHighlightingEffectsEnabled == nil {
+	if _aXReduceHighlightingEffectsEnabledSymbol == 0 {
 		return false, symbolCallError("AXReduceHighlightingEffectsEnabled", "26.4", _aXReduceHighlightingEffectsEnabledErr)
 	}
-	return _aXReduceHighlightingEffectsEnabled(), nil
+	_r1 := appleffi.Call0(_aXReduceHighlightingEffectsEnabledSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXReduceHighlightingEffectsEnabled.
 //
 // It panics if AXReduceHighlightingEffectsEnabled is unavailable at run time;
 // use [TryAXReduceHighlightingEffectsEnabled] to get an error instead.
+//
+// Introduced in macOS 26.4.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AccessibilitySettings/isReduceHighlightingEffectsEnabled
 func AXReduceHighlightingEffectsEnabled() bool {
@@ -359,22 +401,25 @@ func AXReduceHighlightingEffectsEnabled() bool {
 	return result
 }
 
-var _aXShowBordersEnabled func() bool
+var _aXShowBordersEnabledSymbol uintptr
 var _aXShowBordersEnabledErr error
 
 // TryAXShowBordersEnabled is like [AXShowBordersEnabled] but returns an error
 // instead of panicking if AXShowBordersEnabled is unavailable at run time.
 func TryAXShowBordersEnabled() (bool, error) {
-	if _aXShowBordersEnabled == nil {
+	if _aXShowBordersEnabledSymbol == 0 {
 		return false, symbolCallError("AXShowBordersEnabled", "26.1", _aXShowBordersEnabledErr)
 	}
-	return _aXShowBordersEnabled(), nil
+	_r1 := appleffi.Call0(_aXShowBordersEnabledSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXShowBordersEnabled.
 //
 // It panics if AXShowBordersEnabled is unavailable at run time;
 // use [TryAXShowBordersEnabled] to get an error instead.
+//
+// Introduced in macOS 26.1.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXShowBordersEnabled
 func AXShowBordersEnabled() bool {
@@ -389,14 +434,14 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_aXAnimatedImagesEnabled, &_aXAnimatedImagesEnabledErr, frameworkHandle, "AXAnimatedImagesEnabled", "14.0")
-	registerFunc(&_aXAssistiveAccessEnabled, &_aXAssistiveAccessEnabledErr, frameworkHandle, "AXAssistiveAccessEnabled", "15.0")
-	registerFunc(&_aXNameFromColor, &_aXNameFromColorErr, frameworkHandle, "AXNameFromColor", "11.0")
-	registerFunc(&_aXOpenSettingsFeature, &_aXOpenSettingsFeatureErr, frameworkHandle, "AXOpenSettingsFeature", "15.0")
-	registerFunc(&_aXOpenSettingsFeatureIsSupported, &_aXOpenSettingsFeatureIsSupportedErr, frameworkHandle, "AXOpenSettingsFeatureIsSupported", "26.4")
-	registerFunc(&_aXPrefersActionSliderAlternative, &_aXPrefersActionSliderAlternativeErr, frameworkHandle, "AXPrefersActionSliderAlternative", "26.1")
-	registerFunc(&_aXPrefersHorizontalTextLayout, &_aXPrefersHorizontalTextLayoutErr, frameworkHandle, "AXPrefersHorizontalTextLayout", "14.0")
-	registerFunc(&_aXPrefersNonBlinkingTextInsertionIndicator, &_aXPrefersNonBlinkingTextInsertionIndicatorErr, frameworkHandle, "AXPrefersNonBlinkingTextInsertionIndicator", "15.0")
-	registerFunc(&_aXReduceHighlightingEffectsEnabled, &_aXReduceHighlightingEffectsEnabledErr, frameworkHandle, "AXReduceHighlightingEffectsEnabled", "26.4")
-	registerFunc(&_aXShowBordersEnabled, &_aXShowBordersEnabledErr, frameworkHandle, "AXShowBordersEnabled", "26.1")
+	registerSymbol(&_aXAnimatedImagesEnabledSymbol, &_aXAnimatedImagesEnabledErr, frameworkHandle, "AXAnimatedImagesEnabled", "14.0")
+	registerSymbol(&_aXAssistiveAccessEnabledSymbol, &_aXAssistiveAccessEnabledErr, frameworkHandle, "AXAssistiveAccessEnabled", "15.0")
+	registerSymbol(&_aXNameFromColorSymbol, &_aXNameFromColorErr, frameworkHandle, "AXNameFromColor", "11.0")
+	registerSymbol(&_aXOpenSettingsFeatureSymbol, &_aXOpenSettingsFeatureErr, frameworkHandle, "AXOpenSettingsFeature", "15.0")
+	registerSymbol(&_aXOpenSettingsFeatureIsSupportedSymbol, &_aXOpenSettingsFeatureIsSupportedErr, frameworkHandle, "AXOpenSettingsFeatureIsSupported", "26.4")
+	registerSymbol(&_aXPrefersActionSliderAlternativeSymbol, &_aXPrefersActionSliderAlternativeErr, frameworkHandle, "AXPrefersActionSliderAlternative", "26.1")
+	registerSymbol(&_aXPrefersHorizontalTextLayoutSymbol, &_aXPrefersHorizontalTextLayoutErr, frameworkHandle, "AXPrefersHorizontalTextLayout", "14.0")
+	registerSymbol(&_aXPrefersNonBlinkingTextInsertionIndicatorSymbol, &_aXPrefersNonBlinkingTextInsertionIndicatorErr, frameworkHandle, "AXPrefersNonBlinkingTextInsertionIndicator", "15.0")
+	registerSymbol(&_aXReduceHighlightingEffectsEnabledSymbol, &_aXReduceHighlightingEffectsEnabledErr, frameworkHandle, "AXReduceHighlightingEffectsEnabled", "26.4")
+	registerSymbol(&_aXShowBordersEnabledSymbol, &_aXShowBordersEnabledErr, frameworkHandle, "AXShowBordersEnabled", "26.1")
 }

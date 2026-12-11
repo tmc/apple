@@ -126,12 +126,8 @@ func NewAVAssetWriterInputGroup() AVAssetWriterInputGroup {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetWriterInputGroup] instead.
-//
-//go:fix inline
-func NewAssetWriterInputGroup() AVAssetWriterInputGroup {
-	return NewAVAssetWriterInputGroup()
-}
+// Deprecated: use NewAVAssetWriterInputGroup instead.
+var NewAssetWriterInputGroup = NewAVAssetWriterInputGroup
 
 // Creates a group for the asset writer inputs.
 //
@@ -152,12 +148,8 @@ func NewAVAssetWriterInputGroupWithInputsDefaultInput(inputs []AVAssetWriterInpu
 	return AVAssetWriterInputGroupFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetWriterInputGroupWithInputsDefaultInput] instead.
-//
-//go:fix inline
-func NewAssetWriterInputGroupWithInputsDefaultInput(inputs []AVAssetWriterInput, defaultInput IAVAssetWriterInput) AVAssetWriterInputGroup {
-	return NewAVAssetWriterInputGroupWithInputsDefaultInput(inputs, defaultInput)
-}
+// Deprecated: use NewAVAssetWriterInputGroupWithInputsDefaultInput instead.
+var NewAssetWriterInputGroupWithInputsDefaultInput = NewAVAssetWriterInputGroupWithInputsDefaultInput
 
 // Creates a group for the asset writer inputs.
 //

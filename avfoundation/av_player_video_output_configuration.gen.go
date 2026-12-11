@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -51,7 +50,6 @@ func (ac AVPlayerVideoOutputConfigurationClass) Alloc() AVPlayerVideoOutputConfi
 // # Inspecting the configuration
 //
 //   - [AVPlayerVideoOutputConfiguration.SourcePlayerItem]: The player item that’s the source of this configuration.
-//   - [AVPlayerVideoOutputConfiguration.ActivationTime]: The host time this configuration became active on its associated player object.
 //   - [AVPlayerVideoOutputConfiguration.PreferredTransform]: The preferred transform of the visual media.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerVideoOutput/Configuration
@@ -75,7 +73,6 @@ func AVPlayerVideoOutputConfigurationFromID(id objc.ID) AVPlayerVideoOutputConfi
 // # Inspecting the configuration
 //
 //   - [IAVPlayerVideoOutputConfiguration.SourcePlayerItem]: The player item that’s the source of this configuration.
-//   - [IAVPlayerVideoOutputConfiguration.ActivationTime]: The host time this configuration became active on its associated player object.
 //   - [IAVPlayerVideoOutputConfiguration.PreferredTransform]: The preferred transform of the visual media.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerVideoOutput/Configuration
@@ -86,8 +83,6 @@ type IAVPlayerVideoOutputConfiguration interface {
 
 	// The player item that’s the source of this configuration.
 	SourcePlayerItem() IAVPlayerItem
-	// The host time this configuration became active on its associated player object.
-	ActivationTime() coremedia.CMTime
 	// The preferred transform of the visual media.
 	PreferredTransform() corefoundation.CGAffineTransform
 
@@ -114,12 +109,8 @@ func NewAVPlayerVideoOutputConfiguration() AVPlayerVideoOutputConfiguration {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerVideoOutputConfiguration] instead.
-//
-//go:fix inline
-func NewPlayerVideoOutputConfiguration() AVPlayerVideoOutputConfiguration {
-	return NewAVPlayerVideoOutputConfiguration()
-}
+// Deprecated: use NewAVPlayerVideoOutputConfiguration instead.
+var NewPlayerVideoOutputConfiguration = NewAVPlayerVideoOutputConfiguration
 
 // The player item that’s the source of this configuration.
 //
@@ -127,15 +118,6 @@ func NewPlayerVideoOutputConfiguration() AVPlayerVideoOutputConfiguration {
 func (p AVPlayerVideoOutputConfiguration) SourcePlayerItem() IAVPlayerItem {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("sourcePlayerItem"))
 	return AVPlayerItemFromID(objc.ID(rv))
-}
-
-// The host time this configuration became active on its associated player
-// object.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerVideoOutput/Configuration/activationTime
-func (p AVPlayerVideoOutputConfiguration) ActivationTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("activationTime"))
-	return coremedia.CMTime(rv)
 }
 
 // The preferred transform of the visual media.

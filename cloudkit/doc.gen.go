@@ -78,13 +78,13 @@
 // # Key Types
 //
 //   - [CKShare] - A specialized record type that manages a collection of shared records.
+//   - [CKContainer] - A conduit to your app’s databases.
 //   - [CKNotification] - The abstract base class for CloudKit notifications.
 //   - [CKRecord] - A collection of key-value pairs that store your app’s data.
-//   - [CKContainer] - A conduit to your app’s databases.
 //   - [CKNotificationInfo] - An object that describes the configuration of a subscription’s push notifications.
 //   - [CKSyncEngineEvent] - An event that occurs during a sync operation.
-//   - [CKFetchRecordZoneChangesOperation] - An operation that fetches record zone changes.
 //   - [CKDatabase] - An object that represents a collection of record zones and subscriptions.
+//   - [CKFetchRecordZoneChangesOperation] - An operation that fetches record zone changes.
 //   - [CKFetchDatabaseChangesOperation] - An operation that fetches database changes.
 //   - [CKModifyRecordsOperation] - An operation that modifies one or more records.
 //

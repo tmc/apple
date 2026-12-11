@@ -130,12 +130,8 @@ func NewCIColorKernel() CIColorKernel {
 	return rv
 }
 
-// Deprecated: Use [NewCIColorKernel] instead.
-//
-//go:fix inline
-func NewColorKernel() CIColorKernel {
-	return NewCIColorKernel()
-}
+// Deprecated: use NewCIColorKernel instead.
+var NewColorKernel = NewCIColorKernel
 
 // Creates a single kernel object using a Metal Shading Language (MSL) kernel
 // function.
@@ -216,12 +212,8 @@ func NewCIColorKernelWithFunctionNameFromMetalLibraryDataError(name string, data
 	return CIColorKernelFromID(rv), nil
 }
 
-// Deprecated: Use [NewCIColorKernelWithFunctionNameFromMetalLibraryDataError] instead.
-//
-//go:fix inline
-func NewColorKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIColorKernel, error) {
-	return NewCIColorKernelWithFunctionNameFromMetalLibraryDataError(name, data)
-}
+// Deprecated: use NewCIColorKernelWithFunctionNameFromMetalLibraryDataError instead.
+var NewColorKernelWithFunctionNameFromMetalLibraryDataError = NewCIColorKernelWithFunctionNameFromMetalLibraryDataError
 
 // Creates a single kernel object using a Metal Shading Language kernel
 // function with optional pixel format.
@@ -258,12 +250,8 @@ func NewCIColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(
 	return CIColorKernelFromID(rv), nil
 }
 
-// Deprecated: Use [NewCIColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError] instead.
-//
-//go:fix inline
-func NewColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIColorKernel, error) {
-	return NewCIColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name, data, format)
-}
+// Deprecated: use NewCIColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError instead.
+var NewColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError = NewCIColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError
 
 // Creates a color kernel object from the specified kernel source code.
 //
@@ -288,12 +276,8 @@ func NewCIColorKernelWithString(string_ string) CIColorKernel {
 	return CIColorKernelFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorKernelWithString] instead.
-//
-//go:fix inline
-func NewColorKernelWithString(string_ string) CIColorKernel {
-	return NewCIColorKernelWithString(string_)
-}
+// Deprecated: use NewCIColorKernelWithString instead.
+var NewColorKernelWithString = NewCIColorKernelWithString
 
 // Creates a new image using the kernel and specified arguments.
 //

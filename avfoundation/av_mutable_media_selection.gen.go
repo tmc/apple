@@ -99,12 +99,8 @@ func NewAVMutableMediaSelection() AVMutableMediaSelection {
 	return rv
 }
 
-// Deprecated: Use [NewAVMutableMediaSelection] instead.
-//
-//go:fix inline
-func NewMutableMediaSelection() AVMutableMediaSelection {
-	return NewAVMutableMediaSelection()
-}
+// Deprecated: use NewAVMutableMediaSelection instead.
+var NewMutableMediaSelection = NewAVMutableMediaSelection
 
 // Selects the media option in the specified media selection group.
 //

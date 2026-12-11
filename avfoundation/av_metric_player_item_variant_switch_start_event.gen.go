@@ -112,12 +112,8 @@ func NewAVMetricPlayerItemVariantSwitchStartEvent() AVMetricPlayerItemVariantSwi
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricPlayerItemVariantSwitchStartEvent] instead.
-//
-//go:fix inline
-func NewMetricPlayerItemVariantSwitchStartEvent() AVMetricPlayerItemVariantSwitchStartEvent {
-	return NewAVMetricPlayerItemVariantSwitchStartEvent()
-}
+// Deprecated: use NewAVMetricPlayerItemVariantSwitchStartEvent instead.
+var NewMetricPlayerItemVariantSwitchStartEvent = NewAVMetricPlayerItemVariantSwitchStartEvent
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlayerItemVariantSwitchStartEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemVariantSwitchStartEvent {
@@ -126,12 +122,8 @@ func NewAVMetricPlayerItemVariantSwitchStartEventWithCoder(coder foundation.INSC
 	return AVMetricPlayerItemVariantSwitchStartEventFromID(rv)
 }
 
-// Deprecated: Use [NewAVMetricPlayerItemVariantSwitchStartEventWithCoder] instead.
-//
-//go:fix inline
-func NewMetricPlayerItemVariantSwitchStartEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemVariantSwitchStartEvent {
-	return NewAVMetricPlayerItemVariantSwitchStartEventWithCoder(coder)
-}
+// Deprecated: use NewAVMetricPlayerItemVariantSwitchStartEventWithCoder instead.
+var NewMetricPlayerItemVariantSwitchStartEventWithCoder = NewAVMetricPlayerItemVariantSwitchStartEventWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemVariantSwitchStartEvent/fromVariant
 func (m AVMetricPlayerItemVariantSwitchStartEvent) FromVariant() IAVAssetVariant {

@@ -160,12 +160,8 @@ func NewMPSNNArithmeticGradientNode() MPSNNArithmeticGradientNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNArithmeticGradientNode] instead.
-//
-//go:fix inline
-func NewArithmeticGradientNode() MPSNNArithmeticGradientNode {
-	return NewMPSNNArithmeticGradientNode()
-}
+// Deprecated: use NewMPSNNArithmeticGradientNode instead.
+var NewArithmeticGradientNode = NewMPSNNArithmeticGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(gradientImages:forwardFilter:isSecondarySourceFilter:)
 func NewMPSNNArithmeticGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNArithmeticGradientNode {
@@ -174,12 +170,8 @@ func NewMPSNNArithmeticGradientNodeWithGradientImagesForwardFilterIsSecondarySou
 	return MPSNNArithmeticGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNArithmeticGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter] instead.
-//
-//go:fix inline
-func NewArithmeticGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNArithmeticGradientNode {
-	return NewMPSNNArithmeticGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages, filter, isSecondarySourceFilter)
-}
+// Deprecated: use NewMPSNNArithmeticGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter instead.
+var NewArithmeticGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter = NewMPSNNArithmeticGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(sourceGradient:sourceImage:gradientState:isSecondarySourceFilter:)
 func NewMPSNNArithmeticGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNArithmeticGradientNode {
@@ -188,12 +180,8 @@ func NewMPSNNArithmeticGradientNodeWithSourceGradientSourceImageGradientStateIsS
 	return MPSNNArithmeticGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNArithmeticGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter] instead.
-//
-//go:fix inline
-func NewArithmeticGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNArithmeticGradientNode {
-	return NewMPSNNArithmeticGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient, sourceImage, gradientState, isSecondarySourceFilter)
-}
+// Deprecated: use NewMPSNNArithmeticGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter instead.
+var NewArithmeticGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter = NewMPSNNArithmeticGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(gradientImages:forwardFilter:isSecondarySourceFilter:)
 func (a MPSNNArithmeticGradientNode) InitWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNArithmeticGradientNode {

@@ -5,7 +5,6 @@ package metalperformanceshaders
 import (
 	"sync"
 
-	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 )
 
@@ -46,11 +45,6 @@ func (mc MPSNNUnaryReductionNodeClass) Alloc() MPSNNUnaryReductionNode {
 //
 //   - [MPSNNUnaryReductionNode.InitWithSource]
 //
-// # Instance Properties
-//
-//   - [MPSNNUnaryReductionNode.ClipRectSource]
-//   - [MPSNNUnaryReductionNode.SetClipRectSource]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode
 type MPSNNUnaryReductionNode struct {
 	MPSNNFilterNode
@@ -70,11 +64,6 @@ func MPSNNUnaryReductionNodeFromID(id objc.ID) MPSNNUnaryReductionNode {
 //
 //   - [IMPSNNUnaryReductionNode.InitWithSource]
 //
-// # Instance Properties
-//
-//   - [IMPSNNUnaryReductionNode.ClipRectSource]
-//   - [IMPSNNUnaryReductionNode.SetClipRectSource]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode
 type IMPSNNUnaryReductionNode interface {
 	IMPSNNFilterNode
@@ -82,11 +71,6 @@ type IMPSNNUnaryReductionNode interface {
 	// Topic: Initializers
 
 	InitWithSource(sourceNode IMPSNNImageNode) MPSNNUnaryReductionNode
-
-	// Topic: Instance Properties
-
-	ClipRectSource() metal.MTLRegion
-	SetClipRectSource(value metal.MTLRegion)
 }
 
 // Init initializes the instance.
@@ -108,12 +92,8 @@ func NewMPSNNUnaryReductionNode() MPSNNUnaryReductionNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNUnaryReductionNode] instead.
-//
-//go:fix inline
-func NewUnaryReductionNode() MPSNNUnaryReductionNode {
-	return NewMPSNNUnaryReductionNode()
-}
+// Deprecated: use NewMPSNNUnaryReductionNode instead.
+var NewUnaryReductionNode = NewMPSNNUnaryReductionNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
 func NewMPSNNUnaryReductionNodeWithSource(sourceNode IMPSNNImageNode) MPSNNUnaryReductionNode {
@@ -122,12 +102,8 @@ func NewMPSNNUnaryReductionNodeWithSource(sourceNode IMPSNNImageNode) MPSNNUnary
 	return MPSNNUnaryReductionNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNUnaryReductionNodeWithSource] instead.
-//
-//go:fix inline
-func NewUnaryReductionNodeWithSource(sourceNode IMPSNNImageNode) MPSNNUnaryReductionNode {
-	return NewMPSNNUnaryReductionNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSNNUnaryReductionNodeWithSource instead.
+var NewUnaryReductionNodeWithSource = NewMPSNNUnaryReductionNodeWithSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
 func (u MPSNNUnaryReductionNode) InitWithSource(sourceNode IMPSNNImageNode) MPSNNUnaryReductionNode {
@@ -139,13 +115,4 @@ func (u MPSNNUnaryReductionNode) InitWithSource(sourceNode IMPSNNImageNode) MPSN
 func (_MPSNNUnaryReductionNodeClass MPSNNUnaryReductionNodeClass) NodeWithSource(sourceNode IMPSNNImageNode) MPSNNUnaryReductionNode {
 	rv := objc.Send[objc.ID](objc.ID(_MPSNNUnaryReductionNodeClass.class), objc.Sel("nodeWithSource:"), sourceNode)
 	return MPSNNUnaryReductionNodeFromID(rv)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/clipRectSource
-func (u MPSNNUnaryReductionNode) ClipRectSource() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](u.ID, objc.Sel("clipRectSource"))
-	return metal.MTLRegion(rv)
-}
-func (u MPSNNUnaryReductionNode) SetClipRectSource(value metal.MTLRegion) {
-	objc.Send[struct{}](u.ID, objc.Sel("setClipRectSource:"), value)
 }

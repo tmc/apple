@@ -120,12 +120,8 @@ func NewAVMetadataMachineReadableCodeObject() AVMetadataMachineReadableCodeObjec
 	return rv
 }
 
-// Deprecated: Use [NewAVMetadataMachineReadableCodeObject] instead.
-//
-//go:fix inline
-func NewMetadataMachineReadableCodeObject() AVMetadataMachineReadableCodeObject {
-	return NewAVMetadataMachineReadableCodeObject()
-}
+// Deprecated: use NewAVMetadataMachineReadableCodeObject instead.
+var NewMetadataMachineReadableCodeObject = NewAVMetadataMachineReadableCodeObject
 
 // The points defining the (x, y) locations of the corners.
 //

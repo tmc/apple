@@ -97,12 +97,8 @@ func NewMPSNDArrayGather() MPSNDArrayGather {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNDArrayGather] instead.
-//
-//go:fix inline
-func NewNDArrayGather() MPSNDArrayGather {
-	return NewMPSNDArrayGather()
-}
+// Deprecated: use NewMPSNDArrayGather instead.
+var NewNDArrayGather = NewMPSNDArrayGather
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayGatherWithCoder(aDecoder foundation.INSCoder) MPSNDArrayGather {
@@ -111,12 +107,8 @@ func NewMPSNDArrayGatherWithCoder(aDecoder foundation.INSCoder) MPSNDArrayGather
 	return MPSNDArrayGatherFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayGatherWithCoder] instead.
-//
-//go:fix inline
-func NewNDArrayGatherWithCoder(aDecoder foundation.INSCoder) MPSNDArrayGather {
-	return NewMPSNDArrayGatherWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNDArrayGatherWithCoder instead.
+var NewNDArrayGatherWithCoder = NewMPSNDArrayGatherWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/init(coder:device:)
 func NewMPSNDArrayGatherWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayGather {
@@ -125,12 +117,8 @@ func NewMPSNDArrayGatherWithCoderDevice(coder foundation.INSCoder, device metal.
 	return MPSNDArrayGatherFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayGatherWithCoderDevice] instead.
-//
-//go:fix inline
-func NewNDArrayGatherWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayGather {
-	return NewMPSNDArrayGatherWithCoderDevice(coder, device)
-}
+// Deprecated: use NewMPSNDArrayGatherWithCoderDevice instead.
+var NewNDArrayGatherWithCoderDevice = NewMPSNDArrayGatherWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/init(device:)
 func NewMPSNDArrayGatherWithDevice(device metal.MTLDevice) MPSNDArrayGather {
@@ -139,12 +127,8 @@ func NewMPSNDArrayGatherWithDevice(device metal.MTLDevice) MPSNDArrayGather {
 	return MPSNDArrayGatherFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayGatherWithDevice] instead.
-//
-//go:fix inline
-func NewNDArrayGatherWithDevice(device metal.MTLDevice) MPSNDArrayGather {
-	return NewMPSNDArrayGatherWithDevice(device)
-}
+// Deprecated: use NewMPSNDArrayGatherWithDevice instead.
+var NewNDArrayGatherWithDevice = NewMPSNDArrayGatherWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayGatherWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayGather {
@@ -153,12 +137,8 @@ func NewMPSNDArrayGatherWithDeviceSourceCount(device metal.MTLDevice, count uint
 	return MPSNDArrayGatherFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayGatherWithDeviceSourceCount] instead.
-//
-//go:fix inline
-func NewNDArrayGatherWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayGather {
-	return NewMPSNDArrayGatherWithDeviceSourceCount(device, count)
-}
+// Deprecated: use NewMPSNDArrayGatherWithDeviceSourceCount instead.
+var NewNDArrayGatherWithDeviceSourceCount = NewMPSNDArrayGatherWithDeviceSourceCount
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayGather/axis
 func (n MPSNDArrayGather) Axis() uint {

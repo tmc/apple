@@ -101,12 +101,8 @@ func NewNSXPCListenerEndpoint() NSXPCListenerEndpoint {
 	return rv
 }
 
-// Deprecated: Use [NewNSXPCListenerEndpoint] instead.
-//
-//go:fix inline
-func NewXPCListenerEndpoint() NSXPCListenerEndpoint {
-	return NewNSXPCListenerEndpoint()
-}
+// Deprecated: use NewNSXPCListenerEndpoint instead.
+var NewXPCListenerEndpoint = NewNSXPCListenerEndpoint
 
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListenerEndpoint/init(coder:)
 func NewNSXPCListenerEndpointWithCoder(coder INSCoder) NSXPCListenerEndpoint {
@@ -115,12 +111,8 @@ func NewNSXPCListenerEndpointWithCoder(coder INSCoder) NSXPCListenerEndpoint {
 	return NSXPCListenerEndpointFromID(rv)
 }
 
-// Deprecated: Use [NewNSXPCListenerEndpointWithCoder] instead.
-//
-//go:fix inline
-func NewXPCListenerEndpointWithCoder(coder INSCoder) NSXPCListenerEndpoint {
-	return NewNSXPCListenerEndpointWithCoder(coder)
-}
+// Deprecated: use NewNSXPCListenerEndpointWithCoder instead.
+var NewXPCListenerEndpointWithCoder = NewNSXPCListenerEndpointWithCoder
 
 // Encodes the receiver using a given archiver.
 //

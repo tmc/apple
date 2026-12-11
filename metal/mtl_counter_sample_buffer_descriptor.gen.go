@@ -140,12 +140,8 @@ func NewMTLCounterSampleBufferDescriptor() MTLCounterSampleBufferDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLCounterSampleBufferDescriptor] instead.
-//
-//go:fix inline
-func NewCounterSampleBufferDescriptor() MTLCounterSampleBufferDescriptor {
-	return NewMTLCounterSampleBufferDescriptor()
-}
+// Deprecated: use NewMTLCounterSampleBufferDescriptor instead.
+var NewCounterSampleBufferDescriptor = NewMTLCounterSampleBufferDescriptor
 
 // A GPU device’s counter set instance that you want to sample.
 //

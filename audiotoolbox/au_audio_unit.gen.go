@@ -96,7 +96,6 @@ func (ac AUAudioUnitClass) Alloc() AUAudioUnit {
 //
 //   - [AUAudioUnit.ShouldChangeToFormatForBus]: This is called when you set the format on a bus.
 //   - [AUAudioUnit.SetRenderResourcesAllocated]: Sets the Boolean value of the [renderResourcesAllocated](<https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/renderResourcesAllocated>) property.
-//   - [AUAudioUnit.InternalRenderBlock]: The block which you must provide, via a getter, in order to implement rendering.
 //   - [AUAudioUnit.MIDIOutputBufferSizeHint]
 //   - [AUAudioUnit.SetMIDIOutputBufferSizeHint]
 //
@@ -121,8 +120,6 @@ func (ac AUAudioUnitClass) Alloc() AUAudioUnit {
 //
 //   - [AUAudioUnit.IsMusicDeviceOrEffect]: Specifies whether an audio unit responds to MIDI events.
 //   - [AUAudioUnit.VirtualMIDICableCount]: The number of virtual MIDI cables implemented by a music device or effect.
-//   - [AUAudioUnit.ScheduleMIDIEventBlock]: A block used to schedule MIDI events.
-//   - [AUAudioUnit.MIDIOutputEventBlock]
 //   - [AUAudioUnit.SetMIDIOutputEventBlock]
 //   - [AUAudioUnit.MIDIOutputNames]: The names of the MIDI outputs.
 //
@@ -147,8 +144,6 @@ func (ac AUAudioUnitClass) Alloc() AUAudioUnit {
 //   - [AUAudioUnit.DeallocateRenderResources]: Deallocates resources required to render audio.
 //   - [AUAudioUnit.Reset]: Resets transitory rendering state to its initial state.
 //   - [AUAudioUnit.RenderResourcesAllocated]: Determines whether the audio unit has allocated render resources.
-//   - [AUAudioUnit.RenderBlock]: The block that hosts use to ask the audio unit to render audio.
-//   - [AUAudioUnit.ScheduleParameterBlock]: The block that hosts use to schedule parameters.
 //   - [AUAudioUnit.MaximumFramesToRender]: The maximum number of frames that the audio unit can render at once.
 //   - [AUAudioUnit.SetMaximumFramesToRender]
 //   - [AUAudioUnit.TokenByAddingRenderObserver]: Adds a block to be called on each render cycle.
@@ -188,7 +183,6 @@ func (ac AUAudioUnitClass) Alloc() AUAudioUnit {
 //   - [AUAudioUnit.ProfileStateForCableChannel]
 //   - [AUAudioUnit.EnableProfileCableOnChannelError]
 //   - [AUAudioUnit.DisableProfileCableOnChannelError]
-//   - [AUAudioUnit.ProfileChangedBlock]
 //   - [AUAudioUnit.SetProfileChangedBlock]
 //
 // # Configuring the Device
@@ -201,10 +195,8 @@ func (ac AUAudioUnitClass) Alloc() AUAudioUnit {
 //   - [AUAudioUnit.SetInputEnabled]
 //   - [AUAudioUnit.IsOutputEnabled]: A flag enabling audio output from the unit.
 //   - [AUAudioUnit.SetOutputEnabled]
-//   - [AUAudioUnit.InputHandler]: The block that the output unit will call to notify when input is available.
-//   - [AUAudioUnit.SetInputHandler]
-//   - [AUAudioUnit.OutputProvider]: The block that the output unit will call to get audio to send to the output.
-//   - [AUAudioUnit.SetOutputProvider]
+//   - [AUAudioUnit.SetInputHandler]: The block that the output unit will call to notify when input is available.
+//   - [AUAudioUnit.SetOutputProvider]: The block that the output unit will call to get audio to send to the output.
 //   - [AUAudioUnit.DeviceInputLatency]: The audio device’s input latency, in seconds.
 //   - [AUAudioUnit.DeviceOutputLatency]: The audio devic’s output latency, in seconds.
 //   - [AUAudioUnit.StartHardwareAndReturnError]: Starts the audio hardware.
@@ -226,10 +218,8 @@ func (ac AUAudioUnitClass) Alloc() AUAudioUnit {
 //   - [AUAudioUnit.AudioUnitMIDIProtocol]
 //   - [AUAudioUnit.HostMIDIProtocol]
 //   - [AUAudioUnit.SetHostMIDIProtocol]
-//   - [AUAudioUnit.MIDIOutputEventListBlock]
 //   - [AUAudioUnit.SetMIDIOutputEventListBlock]
 //   - [AUAudioUnit.MigrateFromPlugin]
-//   - [AUAudioUnit.ScheduleMIDIEventListBlock]
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit
 type AUAudioUnit struct {
@@ -262,7 +252,6 @@ func AUAudioUnitFromID(id objc.ID) AUAudioUnit {
 //
 //   - [IAUAudioUnit.ShouldChangeToFormatForBus]: This is called when you set the format on a bus.
 //   - [IAUAudioUnit.SetRenderResourcesAllocated]: Sets the Boolean value of the [renderResourcesAllocated](<https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/renderResourcesAllocated>) property.
-//   - [IAUAudioUnit.InternalRenderBlock]: The block which you must provide, via a getter, in order to implement rendering.
 //   - [IAUAudioUnit.MIDIOutputBufferSizeHint]
 //   - [IAUAudioUnit.SetMIDIOutputBufferSizeHint]
 //
@@ -287,8 +276,6 @@ func AUAudioUnitFromID(id objc.ID) AUAudioUnit {
 //
 //   - [IAUAudioUnit.IsMusicDeviceOrEffect]: Specifies whether an audio unit responds to MIDI events.
 //   - [IAUAudioUnit.VirtualMIDICableCount]: The number of virtual MIDI cables implemented by a music device or effect.
-//   - [IAUAudioUnit.ScheduleMIDIEventBlock]: A block used to schedule MIDI events.
-//   - [IAUAudioUnit.MIDIOutputEventBlock]
 //   - [IAUAudioUnit.SetMIDIOutputEventBlock]
 //   - [IAUAudioUnit.MIDIOutputNames]: The names of the MIDI outputs.
 //
@@ -313,8 +300,6 @@ func AUAudioUnitFromID(id objc.ID) AUAudioUnit {
 //   - [IAUAudioUnit.DeallocateRenderResources]: Deallocates resources required to render audio.
 //   - [IAUAudioUnit.Reset]: Resets transitory rendering state to its initial state.
 //   - [IAUAudioUnit.RenderResourcesAllocated]: Determines whether the audio unit has allocated render resources.
-//   - [IAUAudioUnit.RenderBlock]: The block that hosts use to ask the audio unit to render audio.
-//   - [IAUAudioUnit.ScheduleParameterBlock]: The block that hosts use to schedule parameters.
 //   - [IAUAudioUnit.MaximumFramesToRender]: The maximum number of frames that the audio unit can render at once.
 //   - [IAUAudioUnit.SetMaximumFramesToRender]
 //   - [IAUAudioUnit.TokenByAddingRenderObserver]: Adds a block to be called on each render cycle.
@@ -354,7 +339,6 @@ func AUAudioUnitFromID(id objc.ID) AUAudioUnit {
 //   - [IAUAudioUnit.ProfileStateForCableChannel]
 //   - [IAUAudioUnit.EnableProfileCableOnChannelError]
 //   - [IAUAudioUnit.DisableProfileCableOnChannelError]
-//   - [IAUAudioUnit.ProfileChangedBlock]
 //   - [IAUAudioUnit.SetProfileChangedBlock]
 //
 // # Configuring the Device
@@ -367,10 +351,8 @@ func AUAudioUnitFromID(id objc.ID) AUAudioUnit {
 //   - [IAUAudioUnit.SetInputEnabled]
 //   - [IAUAudioUnit.IsOutputEnabled]: A flag enabling audio output from the unit.
 //   - [IAUAudioUnit.SetOutputEnabled]
-//   - [IAUAudioUnit.InputHandler]: The block that the output unit will call to notify when input is available.
-//   - [IAUAudioUnit.SetInputHandler]
-//   - [IAUAudioUnit.OutputProvider]: The block that the output unit will call to get audio to send to the output.
-//   - [IAUAudioUnit.SetOutputProvider]
+//   - [IAUAudioUnit.SetInputHandler]: The block that the output unit will call to notify when input is available.
+//   - [IAUAudioUnit.SetOutputProvider]: The block that the output unit will call to get audio to send to the output.
 //   - [IAUAudioUnit.DeviceInputLatency]: The audio device’s input latency, in seconds.
 //   - [IAUAudioUnit.DeviceOutputLatency]: The audio devic’s output latency, in seconds.
 //   - [IAUAudioUnit.StartHardwareAndReturnError]: Starts the audio hardware.
@@ -392,10 +374,8 @@ func AUAudioUnitFromID(id objc.ID) AUAudioUnit {
 //   - [IAUAudioUnit.AudioUnitMIDIProtocol]
 //   - [IAUAudioUnit.HostMIDIProtocol]
 //   - [IAUAudioUnit.SetHostMIDIProtocol]
-//   - [IAUAudioUnit.MIDIOutputEventListBlock]
 //   - [IAUAudioUnit.SetMIDIOutputEventListBlock]
 //   - [IAUAudioUnit.MigrateFromPlugin]
-//   - [IAUAudioUnit.ScheduleMIDIEventListBlock]
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit
 type IAUAudioUnit interface {
@@ -421,8 +401,6 @@ type IAUAudioUnit interface {
 	ShouldChangeToFormatForBus(format objectivec.IObject, bus IAUAudioUnitBus) bool
 	// Sets the Boolean value of the [renderResourcesAllocated](<https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/renderResourcesAllocated>) property.
 	SetRenderResourcesAllocated(flag bool)
-	// The block which you must provide, via a getter, in order to implement rendering.
-	InternalRenderBlock() IntAudioUnitRenderActionFlagsHandler
 	MIDIOutputBufferSizeHint() int
 	SetMIDIOutputBufferSizeHint(value int)
 
@@ -456,9 +434,6 @@ type IAUAudioUnit interface {
 	IsMusicDeviceOrEffect() bool
 	// The number of virtual MIDI cables implemented by a music device or effect.
 	VirtualMIDICableCount() int
-	// A block used to schedule MIDI events.
-	ScheduleMIDIEventBlock() AUScheduleMIDIEventBlock
-	MIDIOutputEventBlock() IntInt64Handler
 	SetMIDIOutputEventBlock(value IntInt64Handler)
 	// The names of the MIDI outputs.
 	MIDIOutputNames() []string
@@ -492,10 +467,6 @@ type IAUAudioUnit interface {
 	Reset()
 	// Determines whether the audio unit has allocated render resources.
 	RenderResourcesAllocated() bool
-	// The block that hosts use to ask the audio unit to render audio.
-	RenderBlock() IntAudioUnitRenderActionFlagsHandler
-	// The block that hosts use to schedule parameters.
-	ScheduleParameterBlock() Int64Uint32Uint64Float32Handler
 	// The maximum number of frames that the audio unit can render at once.
 	MaximumFramesToRender() AUAudioFrameCount
 	SetMaximumFramesToRender(value AUAudioFrameCount)
@@ -512,9 +483,9 @@ type IAUAudioUnit interface {
 	// Topic: Optimizing Performance
 
 	// The audio unit’s processing latency, in seconds.
-	Latency() foundation.TimeInterval
+	Latency() foundation.NSTimeInterval
 	// The audio unit’s tail time, in seconds.
-	TailTime() foundation.TimeInterval
+	TailTime() foundation.NSTimeInterval
 	// Provides a trade-off between rendering quality and CPU load.
 	RenderQuality() int
 	SetRenderQuality(value int)
@@ -552,8 +523,7 @@ type IAUAudioUnit interface {
 	ProfileStateForCableChannel(cable uint8, channel MIDIChannelNumber) coremidi.MIDICIProfileState
 	EnableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error)
 	DisableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error)
-	ProfileChangedBlock() Uint8Uint8MIDICIProfileBoolHandler
-	SetProfileChangedBlock(value Uint8Uint8MIDICIProfileBoolHandler)
+	SetProfileChangedBlock(value ByteByteMIDICIProfileBoolHandler)
 
 	// Topic: Configuring the Device
 
@@ -572,15 +542,13 @@ type IAUAudioUnit interface {
 	IsOutputEnabled() bool
 	SetOutputEnabled(value bool)
 	// The block that the output unit will call to notify when input is available.
-	InputHandler() AudioUnitRenderActionFlagsAudioTimeStampUint32Int64Handler
 	SetInputHandler(value AudioUnitRenderActionFlagsAudioTimeStampUint32Int64Handler)
 	// The block that the output unit will call to get audio to send to the output.
-	OutputProvider() IntAudioUnitRenderActionFlagsHandler
 	SetOutputProvider(value IntAudioUnitRenderActionFlagsHandler)
 	// The audio device’s input latency, in seconds.
-	DeviceInputLatency() foundation.TimeInterval
+	DeviceInputLatency() foundation.NSTimeInterval
 	// The audio devic’s output latency, in seconds.
-	DeviceOutputLatency() foundation.TimeInterval
+	DeviceOutputLatency() foundation.NSTimeInterval
 	// Starts the audio hardware.
 	StartHardwareAndReturnError() (bool, error)
 	// Stops the audio hardware.
@@ -603,15 +571,11 @@ type IAUAudioUnit interface {
 	AudioUnitMIDIProtocol() int32
 	HostMIDIProtocol() int32
 	SetHostMIDIProtocol(value int32)
-	MIDIOutputEventListBlock() IntInt64Handler
 	SetMIDIOutputEventListBlock(value IntInt64Handler)
 	MigrateFromPlugin() foundation.INSArray
-	ScheduleMIDIEventListBlock() IntInt64Handler
 
 	// The workgroup associated with the audio device underlying this Audio Unit.
 	OsWorkgroup() os.OSWorkgroup
-	// The block that the system calls when the rendering context changes.
-	RenderContextObserver() conststructAudioUnitRenderContextHandler
 }
 
 // Init initializes the instance.
@@ -633,12 +597,8 @@ func NewAUAudioUnit() AUAudioUnit {
 	return rv
 }
 
-// Deprecated: Use [NewAUAudioUnit] instead.
-//
-//go:fix inline
-func NewAudioUnit() AUAudioUnit {
-	return NewAUAudioUnit()
-}
+// Deprecated: use NewAUAudioUnit instead.
+var NewAudioUnit = NewAUAudioUnit
 
 // Synchronously initializes a new audio unit object.
 //
@@ -671,12 +631,8 @@ func NewAUAudioUnitWithComponentDescriptionError(componentDescription AudioCompo
 	return AUAudioUnitFromID(rv), nil
 }
 
-// Deprecated: Use [NewAUAudioUnitWithComponentDescriptionError] instead.
-//
-//go:fix inline
-func NewAudioUnitWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnit, error) {
-	return NewAUAudioUnitWithComponentDescriptionError(componentDescription)
-}
+// Deprecated: use NewAUAudioUnitWithComponentDescriptionError instead.
+var NewAudioUnitWithComponentDescriptionError = NewAUAudioUnitWithComponentDescriptionError
 
 // Synchronously initializes a new audio unit object.
 //
@@ -711,12 +667,8 @@ func NewAUAudioUnitWithComponentDescriptionOptionsError(componentDescription Aud
 	return AUAudioUnitFromID(rv), nil
 }
 
-// Deprecated: Use [NewAUAudioUnitWithComponentDescriptionOptionsError] instead.
-//
-//go:fix inline
-func NewAudioUnitWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnit, error) {
-	return NewAUAudioUnitWithComponentDescriptionOptionsError(componentDescription, options)
-}
+// Deprecated: use NewAUAudioUnitWithComponentDescriptionOptionsError instead.
+var NewAudioUnitWithComponentDescriptionOptionsError = NewAUAudioUnitWithComponentDescriptionOptionsError
 
 // Synchronously initializes a new audio unit object.
 //
@@ -976,7 +928,8 @@ func (a AUAudioUnit) Reset() {
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/token(byAddingRenderObserver:)
 func (a AUAudioUnit) TokenByAddingRenderObserver(observer IntAudioTimeStampUint32Int64Handler) int {
-	_block0, _ := NewIntAudioTimeStampUint32Int64Block(observer)
+	_block0, _cleanup0 := NewIntAudioTimeStampUint32Int64Block(observer)
+	defer _cleanup0()
 	rv := objc.Send[int](a.ID, objc.Sel("tokenByAddingRenderObserver:"), _block0)
 	return rv
 }
@@ -1020,14 +973,14 @@ func (a AUAudioUnit) MessageChannelFor(channelName string) AUMessageChannel {
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/profileState(forCable:channel:)
 func (a AUAudioUnit) ProfileStateForCableChannel(cable uint8, channel MIDIChannelNumber) coremidi.MIDICIProfileState {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("profileStateForCable:channel:"), cable, channel)
-	return coremidi.MIDICIProfileStateFromID(rv)
+	rv := objc.Send[coremidi.MIDICIProfileState](a.ID, objc.Sel("profileStateForCable:channel:"), cable, channel)
+	return coremidi.MIDICIProfileState(rv)
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/enable(_:cable:onChannel:)
 func (a AUAudioUnit) EnableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("enableProfile:cable:onChannel:error:"), profile.ID, cable, channel, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](a.ID, objc.Sel("enableProfile:cable:onChannel:error:"), unsafe.Pointer(profile), cable, channel, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -1042,7 +995,7 @@ func (a AUAudioUnit) EnableProfileCableOnChannelError(profile *coremidi.MIDICIPr
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/disableProfile(_:cable:onChannel:)
 func (a AUAudioUnit) DisableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("disableProfile:cable:onChannel:error:"), profile.ID, cable, channel, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](a.ID, objc.Sel("disableProfile:cable:onChannel:error:"), unsafe.Pointer(profile), cable, channel, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -1111,8 +1064,8 @@ func (a AUAudioUnit) StopHardware() {
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/supportedViewConfigurations(_:)
 func (a AUAudioUnit) SupportedViewConfigurations(availableViewConfigurations []objectivec.IObject) foundation.NSIndexSet {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("supportedViewConfigurations:"), objectivec.IObjectSliceToNSArray(availableViewConfigurations))
-	return foundation.NSIndexSetFromID(rv)
+	rv := objc.Send[foundation.NSIndexSet](a.ID, objc.Sel("supportedViewConfigurations:"), objectivec.IObjectSliceToNSArray(availableViewConfigurations))
+	return foundation.NSIndexSet(rv)
 }
 
 // viewConfiguration is a [*coreaudiokit.AUAudioUnitViewConfiguration].
@@ -1141,8 +1094,9 @@ func (a AUAudioUnit) SelectViewConfiguration(viewConfiguration objectivec.IObjec
 // version 3 units with a view.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/instantiate(with:options:completionHandler:)
-func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions, completionHandler AUAudioUnitErrorHandler) {
-	_block2, _ := NewAUAudioUnitErrorBlock(completionHandler)
+func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions, completionHandler AudioComponentInstanceErrorHandler) {
+	_block2, _cleanup2 := NewAudioComponentInstanceErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_AUAudioUnitClass.class), objc.Sel("instantiateWithComponentDescription:options:completionHandler:"), componentDescription, options, _block2)
 }
 
@@ -1202,16 +1156,6 @@ func (a AUAudioUnit) InputBusses() IAUAudioUnitBusArray {
 func (a AUAudioUnit) OutputBusses() IAUAudioUnitBusArray {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("outputBusses"))
 	return AUAudioUnitBusArrayFromID(objc.ID(rv))
-}
-
-// The block which you must provide, via a getter, in order to implement
-// rendering.
-//
-// See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/internalRenderBlock
-func (a AUAudioUnit) InternalRenderBlock() IntAudioUnitRenderActionFlagsHandler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("internalRenderBlock"))
-	_ = rv
-	return nil
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/midiOutputBufferSizeHint
@@ -1357,33 +1301,7 @@ func (a AUAudioUnit) VirtualMIDICableCount() int {
 	return rv
 }
 
-// A block used to schedule MIDI events.
-//
-// # Discussion
-//
-// As with the render block, a host should fetch this block before beginning
-// to render, if it intends to schedule MIDI events.
-//
-// This property is implemented in the [AUAudioUnit] base class. If the audio
-// unit is not a music device or effect, this property is `nil`.
-//
-// Subclasses should not override this property. When hosts schedule events
-// via this block, they are delivered to the audio unit via the list of render
-// events delivered to the [AUAudioUnit.InternalRenderBlock] implementation.
-//
-// See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/scheduleMIDIEventBlock
-func (a AUAudioUnit) ScheduleMIDIEventBlock() AUScheduleMIDIEventBlock {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("scheduleMIDIEventBlock"))
-	_ = rv
-	return nil
-}
-
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/midiOutputEventBlock
-func (a AUAudioUnit) MIDIOutputEventBlock() IntInt64Handler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("MIDIOutputEventBlock"))
-	_ = rv
-	return nil
-}
 func (a AUAudioUnit) SetMIDIOutputEventBlock(value IntInt64Handler) {
 	block, cleanup := NewIntInt64Block(value)
 	defer cleanup()
@@ -1511,52 +1429,6 @@ func (a AUAudioUnit) RenderResourcesAllocated() bool {
 	return rv
 }
 
-// The block that hosts use to ask the audio unit to render audio.
-//
-// # Discussion
-//
-// Before invoking an audio unit’s rendering functionality, a host should
-// fetch this block and cache the result. The block can then be called from a
-// realtime context without the possibility of blocking and causing an
-// overload at the Core Audio HAL level.
-//
-// This block will call a subclass’s [AUAudioUnit.InternalRenderBlock]
-// implementation, providing all realtime events scheduled for the current
-// render time interval, bracketed by calls to any render observers.
-// Subclasses should override their [AUAudioUnit.InternalRenderBlock]
-// implementation, not this property.
-//
-// This version 3 property is bridged to the version 2 [AudioUnitRender] API.
-//
-// See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/renderBlock
-func (a AUAudioUnit) RenderBlock() IntAudioUnitRenderActionFlagsHandler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("renderBlock"))
-	_ = rv
-	return nil
-}
-
-// The block that hosts use to schedule parameters.
-//
-// # Discussion
-//
-// As with the render block, a host should fetch this block before beginning
-// to render, if it intends to schedule parameters.
-//
-// The block is safe to call from any thread context, including realtime audio
-// render threads. Subclasses should not override this; it is implemented in
-// the base class and will schedule the events to be provided to the
-// [AUAudioUnit.InternalRenderBlock] implementation
-//
-// This version 3 property is bridged to the version 2
-// [AudioUnitScheduleParameters] API.
-//
-// See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/scheduleParameterBlock
-func (a AUAudioUnit) ScheduleParameterBlock() Int64Uint32Uint64Float32Handler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("scheduleParameterBlock"))
-	_ = rv
-	return nil
-}
-
 // The maximum number of frames that the audio unit can render at once.
 //
 // # Discussion
@@ -1597,9 +1469,9 @@ func (a AUAudioUnit) SetMaximumFramesToRender(value AUAudioFrameCount) {
 // `kAudioUnitProperty_Latency` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/latency
-func (a AUAudioUnit) Latency() foundation.TimeInterval {
+func (a AUAudioUnit) Latency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("latency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The audio unit’s tail time, in seconds.
@@ -1615,9 +1487,9 @@ func (a AUAudioUnit) Latency() foundation.TimeInterval {
 // `kAudioUnitProperty_TailTime` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/tailTime
-func (a AUAudioUnit) TailTime() foundation.TimeInterval {
+func (a AUAudioUnit) TailTime() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("tailTime"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // Provides a trade-off between rendering quality and CPU load.
@@ -1816,13 +1688,8 @@ func (a AUAudioUnit) SetChannelMap(value []foundation.NSNumber) {
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/profileChangedBlock
-func (a AUAudioUnit) ProfileChangedBlock() Uint8Uint8MIDICIProfileBoolHandler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("profileChangedBlock"))
-	_ = rv
-	return nil
-}
-func (a AUAudioUnit) SetProfileChangedBlock(value Uint8Uint8MIDICIProfileBoolHandler) {
-	block, cleanup := NewUint8Uint8MIDICIProfileBoolBlock(value)
+func (a AUAudioUnit) SetProfileChangedBlock(value ByteByteMIDICIProfileBoolHandler) {
+	block, cleanup := NewByteByteMIDICIProfileBoolBlock(value)
 	defer cleanup()
 	objc.Send[struct{}](a.ID, objc.Sel("setProfileChangedBlock:"), block)
 }
@@ -1887,11 +1754,6 @@ func (a AUAudioUnit) SetOutputEnabled(value bool) {
 // The block that the output unit will call to notify when input is available.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/inputHandler
-func (a AUAudioUnit) InputHandler() AudioUnitRenderActionFlagsAudioTimeStampUint32Int64Handler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("inputHandler"))
-	_ = rv
-	return nil
-}
 func (a AUAudioUnit) SetInputHandler(value AudioUnitRenderActionFlagsAudioTimeStampUint32Int64Handler) {
 	block, cleanup := NewAudioUnitRenderActionFlagsAudioTimeStampUint32Int64Block(value)
 	defer cleanup()
@@ -1906,11 +1768,6 @@ func (a AUAudioUnit) SetInputHandler(value AudioUnitRenderActionFlagsAudioTimeSt
 // This block must be set if output is enabled.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/outputProvider
-func (a AUAudioUnit) OutputProvider() IntAudioUnitRenderActionFlagsHandler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("outputProvider"))
-	_ = rv
-	return nil
-}
 func (a AUAudioUnit) SetOutputProvider(value IntAudioUnitRenderActionFlagsHandler) {
 	block, cleanup := NewIntAudioUnitRenderActionFlagsBlock(value)
 	defer cleanup()
@@ -1920,17 +1777,17 @@ func (a AUAudioUnit) SetOutputProvider(value IntAudioUnitRenderActionFlagsHandle
 // The audio device’s input latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceInputLatency
-func (a AUAudioUnit) DeviceInputLatency() foundation.TimeInterval {
+func (a AUAudioUnit) DeviceInputLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceInputLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The audio devic’s output latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceOutputLatency
-func (a AUAudioUnit) DeviceOutputLatency() foundation.TimeInterval {
+func (a AUAudioUnit) DeviceOutputLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceOutputLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // A Boolean that indicates whether the audio unit provides a user interface,
@@ -1970,11 +1827,6 @@ func (a AUAudioUnit) SetHostMIDIProtocol(value int32) {
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/midiOutputEventListBlock
-func (a AUAudioUnit) MIDIOutputEventListBlock() IntInt64Handler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("MIDIOutputEventListBlock"))
-	_ = rv
-	return nil
-}
 func (a AUAudioUnit) SetMIDIOutputEventListBlock(value IntInt64Handler) {
 	block, cleanup := NewIntInt64Block(value)
 	defer cleanup()
@@ -1985,13 +1837,6 @@ func (a AUAudioUnit) SetMIDIOutputEventListBlock(value IntInt64Handler) {
 func (a AUAudioUnit) MigrateFromPlugin() foundation.INSArray {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("migrateFromPlugin"))
 	return foundation.NSArrayFromID(objc.ID(rv))
-}
-
-// See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/scheduleMIDIEventListBlock
-func (a AUAudioUnit) ScheduleMIDIEventListBlock() IntInt64Handler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("scheduleMIDIEventListBlock"))
-	_ = rv
-	return nil
 }
 
 // The workgroup associated with the audio device underlying this Audio Unit.
@@ -2014,36 +1859,21 @@ func (a AUAudioUnit) OsWorkgroup() os.OSWorkgroup {
 	return os.OSWorkgroup(rv)
 }
 
-// The block that the system calls when the rendering context changes.
-//
-// # Discussion
-//
-// Implement this property if your Audio Unit creates auxilliary realtime
-// rendering threads. Return a block for the system to call when the rendering
-// context changes.
-//
-// See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/renderContextObserver
-func (a AUAudioUnit) RenderContextObserver() conststructAudioUnitRenderContextHandler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("renderContextObserver"))
-	_ = rv
-	return nil
-}
-
 // InstantiateWithComponentDescriptionOptions is a synchronous wrapper around [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (ac AUAudioUnitClass) InstantiateWithComponentDescriptionOptions(ctx context.Context, componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (*AUAudioUnit, error) {
+func (ac AUAudioUnitClass) InstantiateWithComponentDescriptionOptions(ctx context.Context, componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AudioComponentInstance, error) {
 	type result struct {
-		val *AUAudioUnit
+		val AudioComponentInstance
 		err error
 	}
 	done := make(chan result, 1)
-	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription, options, func(val *AUAudioUnit, err error) {
+	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription, options, func(val AudioComponentInstance, err error) {
 		done <- result{val, err}
 	})
 	select {
 	case r := <-done:
 		return r.val, r.err
 	case <-ctx.Done():
-		return nil, ctx.Err()
+		return *new(AudioComponentInstance), ctx.Err()
 	}
 }

@@ -140,12 +140,8 @@ func NewNSListFormatterWithCoder(coder INSCoder) ListFormatter {
 	return ListFormatterFromID(rv)
 }
 
-// Deprecated: Use [NewNSListFormatterWithCoder] instead.
-//
-//go:fix inline
-func NewListFormatterWithCoder(coder INSCoder) ListFormatter {
-	return NewNSListFormatterWithCoder(coder)
-}
+// Deprecated: use NewNSListFormatterWithCoder instead.
+var NewListFormatterWithCoder = NewNSListFormatterWithCoder
 
 // Creates a formatted string for an array of items.
 //

@@ -248,12 +248,8 @@ func NewMTLIndirectCommandBufferDescriptor() MTLIndirectCommandBufferDescriptor 
 	return rv
 }
 
-// Deprecated: Use [NewMTLIndirectCommandBufferDescriptor] instead.
-//
-//go:fix inline
-func NewIndirectCommandBufferDescriptor() MTLIndirectCommandBufferDescriptor {
-	return NewMTLIndirectCommandBufferDescriptor()
-}
+// Deprecated: use NewMTLIndirectCommandBufferDescriptor instead.
+var NewIndirectCommandBufferDescriptor = NewMTLIndirectCommandBufferDescriptor
 
 // The set of command types that you can encode into the indirect command
 // buffer.

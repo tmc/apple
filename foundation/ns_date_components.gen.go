@@ -337,12 +337,8 @@ func NewNSDateComponents() NSDateComponents {
 	return rv
 }
 
-// Deprecated: Use [NewNSDateComponents] instead.
-//
-//go:fix inline
-func NewDateComponents() NSDateComponents {
-	return NewNSDateComponents()
-}
+// Deprecated: use NewNSDateComponents instead.
+var NewDateComponents = NewNSDateComponents
 
 // See: https://developer.apple.com/documentation/Foundation/NSDateComponents/init(coder:)
 func NewNSDateComponentsWithCoder(coder INSCoder) NSDateComponents {
@@ -351,12 +347,8 @@ func NewNSDateComponentsWithCoder(coder INSCoder) NSDateComponents {
 	return NSDateComponentsFromID(rv)
 }
 
-// Deprecated: Use [NewNSDateComponentsWithCoder] instead.
-//
-//go:fix inline
-func NewDateComponentsWithCoder(coder INSCoder) NSDateComponents {
-	return NewNSDateComponentsWithCoder(coder)
-}
+// Deprecated: use NewNSDateComponentsWithCoder instead.
+var NewDateComponentsWithCoder = NewNSDateComponentsWithCoder
 
 // Returns a Boolean value that indicates whether the current combination of
 // properties represents a date which exists in the specified calendar.

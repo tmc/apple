@@ -55,16 +55,8 @@ func (gc GLKEffectPropertyMaterialClass) Alloc() GLKEffectPropertyMaterial {
 //
 // # Material Properties
 //
-//   - [GLKEffectPropertyMaterial.AmbientColor]: The ambient color of the material.
-//   - [GLKEffectPropertyMaterial.SetAmbientColor]
-//   - [GLKEffectPropertyMaterial.DiffuseColor]: The diffuse color of the material.
-//   - [GLKEffectPropertyMaterial.SetDiffuseColor]
-//   - [GLKEffectPropertyMaterial.EmissiveColor]: The emissive color of the material.
-//   - [GLKEffectPropertyMaterial.SetEmissiveColor]
 //   - [GLKEffectPropertyMaterial.Shininess]: The shininess of the material, used when calculating specular lighting effects.
 //   - [GLKEffectPropertyMaterial.SetShininess]
-//   - [GLKEffectPropertyMaterial.SpecularColor]: The specular color of the material.
-//   - [GLKEffectPropertyMaterial.SetSpecularColor]
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyMaterial
 type GLKEffectPropertyMaterial struct {
@@ -85,16 +77,8 @@ func GLKEffectPropertyMaterialFromID(id objc.ID) GLKEffectPropertyMaterial {
 //
 // # Material Properties
 //
-//   - [IGLKEffectPropertyMaterial.AmbientColor]: The ambient color of the material.
-//   - [IGLKEffectPropertyMaterial.SetAmbientColor]
-//   - [IGLKEffectPropertyMaterial.DiffuseColor]: The diffuse color of the material.
-//   - [IGLKEffectPropertyMaterial.SetDiffuseColor]
-//   - [IGLKEffectPropertyMaterial.EmissiveColor]: The emissive color of the material.
-//   - [IGLKEffectPropertyMaterial.SetEmissiveColor]
 //   - [IGLKEffectPropertyMaterial.Shininess]: The shininess of the material, used when calculating specular lighting effects.
 //   - [IGLKEffectPropertyMaterial.SetShininess]
-//   - [IGLKEffectPropertyMaterial.SpecularColor]: The specular color of the material.
-//   - [IGLKEffectPropertyMaterial.SetSpecularColor]
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyMaterial
 type IGLKEffectPropertyMaterial interface {
@@ -102,21 +86,9 @@ type IGLKEffectPropertyMaterial interface {
 
 	// Topic: Material Properties
 
-	// The ambient color of the material.
-	AmbientColor() GLKVector4
-	SetAmbientColor(value GLKVector4)
-	// The diffuse color of the material.
-	DiffuseColor() GLKVector4
-	SetDiffuseColor(value GLKVector4)
-	// The emissive color of the material.
-	EmissiveColor() GLKVector4
-	SetEmissiveColor(value GLKVector4)
 	// The shininess of the material, used when calculating specular lighting effects.
 	Shininess() unsafe.Pointer
 	SetShininess(value unsafe.Pointer)
-	// The specular color of the material.
-	SpecularColor() GLKVector4
-	SetSpecularColor(value GLKVector4)
 }
 
 // Init initializes the instance.
@@ -138,39 +110,6 @@ func NewGLKEffectPropertyMaterial() GLKEffectPropertyMaterial {
 	return rv
 }
 
-// The ambient color of the material.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyMaterial/ambientColor
-func (g GLKEffectPropertyMaterial) AmbientColor() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("ambientColor"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyMaterial) SetAmbientColor(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setAmbientColor:"), value)
-}
-
-// The diffuse color of the material.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyMaterial/diffuseColor
-func (g GLKEffectPropertyMaterial) DiffuseColor() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("diffuseColor"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyMaterial) SetDiffuseColor(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setDiffuseColor:"), value)
-}
-
-// The emissive color of the material.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyMaterial/emissiveColor
-func (g GLKEffectPropertyMaterial) EmissiveColor() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("emissiveColor"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyMaterial) SetEmissiveColor(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setEmissiveColor:"), value)
-}
-
 // The shininess of the material, used when calculating specular lighting
 // effects.
 //
@@ -181,15 +120,4 @@ func (g GLKEffectPropertyMaterial) Shininess() unsafe.Pointer {
 }
 func (g GLKEffectPropertyMaterial) SetShininess(value unsafe.Pointer) {
 	objc.Send[struct{}](g.ID, objc.Sel("setShininess:"), value)
-}
-
-// The specular color of the material.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyMaterial/specularColor
-func (g GLKEffectPropertyMaterial) SpecularColor() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("specularColor"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyMaterial) SetSpecularColor(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setSpecularColor:"), value)
 }

@@ -146,12 +146,8 @@ func NewIOBluetoothOBEXSession() IOBluetoothOBEXSession {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothOBEXSession] instead.
-//
-//go:fix inline
-func NewBluetoothOBEXSession() IOBluetoothOBEXSession {
-	return NewIOBluetoothOBEXSession()
-}
+// Deprecated: use NewIOBluetoothOBEXSession instead.
+var NewBluetoothOBEXSession = NewIOBluetoothOBEXSession
 
 // Initializes a Bluetooth-based OBEX Session using a Bluetooth device.
 //
@@ -166,12 +162,8 @@ func NewIOBluetoothOBEXSessionWithDeviceChannelID(inDevice IIOBluetoothDevice, i
 	return IOBluetoothOBEXSessionFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothOBEXSessionWithDeviceChannelID] instead.
-//
-//go:fix inline
-func NewBluetoothOBEXSessionWithDeviceChannelID(inDevice IIOBluetoothDevice, inChannelID BluetoothRFCOMMChannelID) IOBluetoothOBEXSession {
-	return NewIOBluetoothOBEXSessionWithDeviceChannelID(inDevice, inChannelID)
-}
+// Deprecated: use NewIOBluetoothOBEXSessionWithDeviceChannelID instead.
+var NewBluetoothOBEXSessionWithDeviceChannelID = NewIOBluetoothOBEXSessionWithDeviceChannelID
 
 // Initializes a Bluetooth-based OBEX Session using an incoming RFCOMM
 // channel.
@@ -192,12 +184,8 @@ func NewIOBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTarg
 	return IOBluetoothOBEXSessionFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon] instead.
-//
-//go:fix inline
-func NewBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon(inChannel IIOBluetoothRFCOMMChannel, inEventSelector objc.SEL, inEventSelectorTarget objectivec.IObject, inUserRefCon uintptr) IOBluetoothOBEXSession {
-	return NewIOBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon(inChannel, inEventSelector, inEventSelectorTarget, inUserRefCon)
-}
+// Deprecated: use NewIOBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon instead.
+var NewBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon = NewIOBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon
 
 // Initializes a Bluetooth-based OBEX Session using an SDP service record.
 //
@@ -208,12 +196,8 @@ func NewIOBluetoothOBEXSessionWithSDPServiceRecord(inSDPServiceRecord IIOBluetoo
 	return IOBluetoothOBEXSessionFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothOBEXSessionWithSDPServiceRecord] instead.
-//
-//go:fix inline
-func NewBluetoothOBEXSessionWithSDPServiceRecord(inSDPServiceRecord IIOBluetoothSDPServiceRecord) IOBluetoothOBEXSession {
-	return NewIOBluetoothOBEXSessionWithSDPServiceRecord(inSDPServiceRecord)
-}
+// Deprecated: use NewIOBluetoothOBEXSessionWithSDPServiceRecord instead.
+var NewBluetoothOBEXSessionWithSDPServiceRecord = NewIOBluetoothOBEXSessionWithSDPServiceRecord
 
 // Initializes a Bluetooth-based OBEX Session using a Bluetooth device.
 //

@@ -101,12 +101,8 @@ func NewMTLRasterizationRateSampleArray() MTLRasterizationRateSampleArray {
 	return rv
 }
 
-// Deprecated: Use [NewMTLRasterizationRateSampleArray] instead.
-//
-//go:fix inline
-func NewRasterizationRateSampleArray() MTLRasterizationRateSampleArray {
-	return NewMTLRasterizationRateSampleArray()
-}
+// Deprecated: use NewMTLRasterizationRateSampleArray instead.
+var NewRasterizationRateSampleArray = NewMTLRasterizationRateSampleArray
 
 // Retrieves the sample value at the specified index.
 //
@@ -121,8 +117,8 @@ func NewRasterizationRateSampleArray() MTLRasterizationRateSampleArray {
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 func (r MTLRasterizationRateSampleArray) ObjectAtIndexedSubscript(index uint) foundation.NSNumber {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("objectAtIndexedSubscript:"), index)
-	return foundation.NSNumberFromID(rv)
+	rv := objc.Send[foundation.NSNumber](r.ID, objc.Sel("objectAtIndexedSubscript:"), index)
+	return foundation.NSNumber(rv)
 }
 
 // Stores a sample value at the specified index.

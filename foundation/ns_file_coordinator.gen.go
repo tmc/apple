@@ -256,12 +256,8 @@ func NewNSFileCoordinator() NSFileCoordinator {
 	return rv
 }
 
-// Deprecated: Use [NewNSFileCoordinator] instead.
-//
-//go:fix inline
-func NewFileCoordinator() NSFileCoordinator {
-	return NewNSFileCoordinator()
-}
+// Deprecated: use NewNSFileCoordinator instead.
+var NewFileCoordinator = NewNSFileCoordinator
 
 // Initializes and returns a file coordinator object using the specified file
 // presenter.
@@ -321,12 +317,8 @@ func NewNSFileCoordinatorWithFilePresenter(filePresenterOrNil NSFilePresenter) N
 	return NSFileCoordinatorFromID(rv)
 }
 
-// Deprecated: Use [NewNSFileCoordinatorWithFilePresenter] instead.
-//
-//go:fix inline
-func NewFileCoordinatorWithFilePresenter(filePresenterOrNil NSFilePresenter) NSFileCoordinator {
-	return NewNSFileCoordinatorWithFilePresenter(filePresenterOrNil)
-}
+// Deprecated: use NewNSFileCoordinatorWithFilePresenter instead.
+var NewFileCoordinatorWithFilePresenter = NewNSFileCoordinatorWithFilePresenter
 
 // Initializes and returns a file coordinator object using the specified file
 // presenter.

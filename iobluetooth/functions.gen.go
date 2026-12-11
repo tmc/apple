@@ -4,11 +4,13 @@ package iobluetooth
 
 import (
 	"fmt"
+	"runtime"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/kernel"
 )
 
@@ -102,6 +104,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the IOBluetooth C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the IOBluetooth C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the IOBluetooth symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -128,6 +144,13 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
 var _iOBluetoothAddSCOAudioDevice func(device IOBluetoothDeviceRef, configDict corefoundation.CFDictionaryRef) int32
 var _iOBluetoothAddSCOAudioDeviceErr error
 
@@ -144,6 +167,8 @@ func TryIOBluetoothAddSCOAudioDevice(device IOBluetoothDeviceRef, configDict cor
 //
 // It panics if IOBluetoothAddSCOAudioDevice is unavailable at run time;
 // use [TryIOBluetoothAddSCOAudioDevice] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -182,16 +207,17 @@ func IOBluetoothFindNumberOfRegistryEntriesOfClassName(deviceType string) int {
 	return result
 }
 
-var _iOBluetoothGetUniqueFileNameAndPath func(inName *foundation.NSString, inPath *foundation.NSString) *foundation.NSString
+var _iOBluetoothGetUniqueFileNameAndPathSymbol uintptr
 var _iOBluetoothGetUniqueFileNameAndPathErr error
 
 // TryIOBluetoothGetUniqueFileNameAndPath is like [IOBluetoothGetUniqueFileNameAndPath] but returns an error
 // instead of panicking if IOBluetoothGetUniqueFileNameAndPath is unavailable at run time.
 func TryIOBluetoothGetUniqueFileNameAndPath(inName *foundation.NSString, inPath *foundation.NSString) (*foundation.NSString, error) {
-	if _iOBluetoothGetUniqueFileNameAndPath == nil {
+	if _iOBluetoothGetUniqueFileNameAndPathSymbol == 0 {
 		return nil, symbolCallError("IOBluetoothGetUniqueFileNameAndPath", "", _iOBluetoothGetUniqueFileNameAndPathErr)
 	}
-	return _iOBluetoothGetUniqueFileNameAndPath(inName, inPath), nil
+	_r1 := appleffi.Call2(_iOBluetoothGetUniqueFileNameAndPathSymbol, uintptr(unsafe.Pointer(inName)), uintptr(unsafe.Pointer(inPath)))
+	return *(*(*foundation.NSString))(unsafe.Pointer(&_r1)), nil
 }
 
 // IOBluetoothGetUniqueFileNameAndPath.
@@ -233,16 +259,17 @@ func IOBluetoothIgnoreHIDDevice(device IOBluetoothDeviceRef) {
 	}
 }
 
-var _iOBluetoothIsFileAppleDesignatedPIMData func(inFileName *foundation.NSString) bool
+var _iOBluetoothIsFileAppleDesignatedPIMDataSymbol uintptr
 var _iOBluetoothIsFileAppleDesignatedPIMDataErr error
 
 // TryIOBluetoothIsFileAppleDesignatedPIMData is like [IOBluetoothIsFileAppleDesignatedPIMData] but returns an error
 // instead of panicking if IOBluetoothIsFileAppleDesignatedPIMData is unavailable at run time.
 func TryIOBluetoothIsFileAppleDesignatedPIMData(inFileName *foundation.NSString) (bool, error) {
-	if _iOBluetoothIsFileAppleDesignatedPIMData == nil {
+	if _iOBluetoothIsFileAppleDesignatedPIMDataSymbol == 0 {
 		return false, symbolCallError("IOBluetoothIsFileAppleDesignatedPIMData", "", _iOBluetoothIsFileAppleDesignatedPIMDataErr)
 	}
-	return _iOBluetoothIsFileAppleDesignatedPIMData(inFileName), nil
+	_r1 := appleffi.Call1(_iOBluetoothIsFileAppleDesignatedPIMDataSymbol, uintptr(unsafe.Pointer(inFileName)))
+	return byte(_r1) != 0, nil
 }
 
 // IOBluetoothIsFileAppleDesignatedPIMData apple designated PIM data is classified as: .vcard, .vcal, .vcf, .vnote, .vmsg, .vcs
@@ -285,16 +312,17 @@ func IOBluetoothL2CAPChannelRegisterForChannelCloseNotification(channel IOBlueto
 	return result
 }
 
-var _iOBluetoothNSStringFromDeviceAddress func(deviceAddress *BluetoothDeviceAddress) *foundation.NSString
+var _iOBluetoothNSStringFromDeviceAddressSymbol uintptr
 var _iOBluetoothNSStringFromDeviceAddressErr error
 
 // TryIOBluetoothNSStringFromDeviceAddress is like [IOBluetoothNSStringFromDeviceAddress] but returns an error
 // instead of panicking if IOBluetoothNSStringFromDeviceAddress is unavailable at run time.
 func TryIOBluetoothNSStringFromDeviceAddress(deviceAddress *BluetoothDeviceAddress) (*foundation.NSString, error) {
-	if _iOBluetoothNSStringFromDeviceAddress == nil {
+	if _iOBluetoothNSStringFromDeviceAddressSymbol == 0 {
 		return nil, symbolCallError("IOBluetoothNSStringFromDeviceAddress", "", _iOBluetoothNSStringFromDeviceAddressErr)
 	}
-	return _iOBluetoothNSStringFromDeviceAddress(deviceAddress), nil
+	_r1 := appleffi.Call1(_iOBluetoothNSStringFromDeviceAddressSymbol, uintptr(unsafe.Pointer(deviceAddress)))
+	return *(*(*foundation.NSString))(unsafe.Pointer(&_r1)), nil
 }
 
 // IOBluetoothNSStringFromDeviceAddress convenience routine to take a device address structure and create an NSString.
@@ -311,16 +339,17 @@ func IOBluetoothNSStringFromDeviceAddress(deviceAddress *BluetoothDeviceAddress)
 	return result
 }
 
-var _iOBluetoothNSStringFromDeviceAddressColon func(deviceAddress *BluetoothDeviceAddress) *foundation.NSString
+var _iOBluetoothNSStringFromDeviceAddressColonSymbol uintptr
 var _iOBluetoothNSStringFromDeviceAddressColonErr error
 
 // TryIOBluetoothNSStringFromDeviceAddressColon is like [IOBluetoothNSStringFromDeviceAddressColon] but returns an error
 // instead of panicking if IOBluetoothNSStringFromDeviceAddressColon is unavailable at run time.
 func TryIOBluetoothNSStringFromDeviceAddressColon(deviceAddress *BluetoothDeviceAddress) (*foundation.NSString, error) {
-	if _iOBluetoothNSStringFromDeviceAddressColon == nil {
+	if _iOBluetoothNSStringFromDeviceAddressColonSymbol == 0 {
 		return nil, symbolCallError("IOBluetoothNSStringFromDeviceAddressColon", "", _iOBluetoothNSStringFromDeviceAddressColonErr)
 	}
-	return _iOBluetoothNSStringFromDeviceAddressColon(deviceAddress), nil
+	_r1 := appleffi.Call1(_iOBluetoothNSStringFromDeviceAddressColonSymbol, uintptr(unsafe.Pointer(deviceAddress)))
+	return *(*(*foundation.NSString))(unsafe.Pointer(&_r1)), nil
 }
 
 // IOBluetoothNSStringFromDeviceAddressColon.
@@ -337,16 +366,17 @@ func IOBluetoothNSStringFromDeviceAddressColon(deviceAddress *BluetoothDeviceAdd
 	return result
 }
 
-var _iOBluetoothNSStringToDeviceAddress func(inNameString *foundation.NSString, outDeviceAddress *BluetoothDeviceAddress) int32
+var _iOBluetoothNSStringToDeviceAddressSymbol uintptr
 var _iOBluetoothNSStringToDeviceAddressErr error
 
 // TryIOBluetoothNSStringToDeviceAddress is like [IOBluetoothNSStringToDeviceAddress] but returns an error
 // instead of panicking if IOBluetoothNSStringToDeviceAddress is unavailable at run time.
 func TryIOBluetoothNSStringToDeviceAddress(inNameString *foundation.NSString, outDeviceAddress *BluetoothDeviceAddress) (int32, error) {
-	if _iOBluetoothNSStringToDeviceAddress == nil {
+	if _iOBluetoothNSStringToDeviceAddressSymbol == 0 {
 		return 0, symbolCallError("IOBluetoothNSStringToDeviceAddress", "", _iOBluetoothNSStringToDeviceAddressErr)
 	}
-	return _iOBluetoothNSStringToDeviceAddress(inNameString, outDeviceAddress), nil
+	_r1 := appleffi.Call2(_iOBluetoothNSStringToDeviceAddressSymbol, uintptr(unsafe.Pointer(inNameString)), uintptr(unsafe.Pointer(outDeviceAddress)))
+	return int32(_r1), nil
 }
 
 // IOBluetoothNSStringToDeviceAddress convenience routine to take an NSString and turn it into a BluetoothDeviceAddress structure.
@@ -363,16 +393,17 @@ func IOBluetoothNSStringToDeviceAddress(inNameString *foundation.NSString, outDe
 	return result
 }
 
-var _iOBluetoothNumberOfAvailableHIDDevices func() int
+var _iOBluetoothNumberOfAvailableHIDDevicesSymbol uintptr
 var _iOBluetoothNumberOfAvailableHIDDevicesErr error
 
 // TryIOBluetoothNumberOfAvailableHIDDevices is like [IOBluetoothNumberOfAvailableHIDDevices] but returns an error
 // instead of panicking if IOBluetoothNumberOfAvailableHIDDevices is unavailable at run time.
 func TryIOBluetoothNumberOfAvailableHIDDevices() (int, error) {
-	if _iOBluetoothNumberOfAvailableHIDDevices == nil {
+	if _iOBluetoothNumberOfAvailableHIDDevicesSymbol == 0 {
 		return 0, symbolCallError("IOBluetoothNumberOfAvailableHIDDevices", "", _iOBluetoothNumberOfAvailableHIDDevicesErr)
 	}
-	return _iOBluetoothNumberOfAvailableHIDDevices(), nil
+	_r1 := appleffi.Call0(_iOBluetoothNumberOfAvailableHIDDevicesSymbol)
+	return int(_r1), nil
 }
 
 // IOBluetoothNumberOfAvailableHIDDevices returns total number of HID devices on the system (Bluetooth + USB)
@@ -389,16 +420,17 @@ func IOBluetoothNumberOfAvailableHIDDevices() int {
 	return result
 }
 
-var _iOBluetoothNumberOfKeyboardHIDDevices func() int
+var _iOBluetoothNumberOfKeyboardHIDDevicesSymbol uintptr
 var _iOBluetoothNumberOfKeyboardHIDDevicesErr error
 
 // TryIOBluetoothNumberOfKeyboardHIDDevices is like [IOBluetoothNumberOfKeyboardHIDDevices] but returns an error
 // instead of panicking if IOBluetoothNumberOfKeyboardHIDDevices is unavailable at run time.
 func TryIOBluetoothNumberOfKeyboardHIDDevices() (int, error) {
-	if _iOBluetoothNumberOfKeyboardHIDDevices == nil {
+	if _iOBluetoothNumberOfKeyboardHIDDevicesSymbol == 0 {
 		return 0, symbolCallError("IOBluetoothNumberOfKeyboardHIDDevices", "", _iOBluetoothNumberOfKeyboardHIDDevicesErr)
 	}
-	return _iOBluetoothNumberOfKeyboardHIDDevices(), nil
+	_r1 := appleffi.Call0(_iOBluetoothNumberOfKeyboardHIDDevicesSymbol)
+	return int(_r1), nil
 }
 
 // IOBluetoothNumberOfKeyboardHIDDevices returns number of keyboard HID devices on the system (Bluetooth + USB)
@@ -415,16 +447,17 @@ func IOBluetoothNumberOfKeyboardHIDDevices() int {
 	return result
 }
 
-var _iOBluetoothNumberOfPointingHIDDevices func() int
+var _iOBluetoothNumberOfPointingHIDDevicesSymbol uintptr
 var _iOBluetoothNumberOfPointingHIDDevicesErr error
 
 // TryIOBluetoothNumberOfPointingHIDDevices is like [IOBluetoothNumberOfPointingHIDDevices] but returns an error
 // instead of panicking if IOBluetoothNumberOfPointingHIDDevices is unavailable at run time.
 func TryIOBluetoothNumberOfPointingHIDDevices() (int, error) {
-	if _iOBluetoothNumberOfPointingHIDDevices == nil {
+	if _iOBluetoothNumberOfPointingHIDDevicesSymbol == 0 {
 		return 0, symbolCallError("IOBluetoothNumberOfPointingHIDDevices", "", _iOBluetoothNumberOfPointingHIDDevicesErr)
 	}
-	return _iOBluetoothNumberOfPointingHIDDevices(), nil
+	_r1 := appleffi.Call0(_iOBluetoothNumberOfPointingHIDDevicesSymbol)
+	return int(_r1), nil
 }
 
 // IOBluetoothNumberOfPointingHIDDevices returns number of “pointing” HID devices on the system (Bluetooth + USB)
@@ -441,16 +474,17 @@ func IOBluetoothNumberOfPointingHIDDevices() int {
 	return result
 }
 
-var _iOBluetoothNumberOfTabletHIDDevices func() int
+var _iOBluetoothNumberOfTabletHIDDevicesSymbol uintptr
 var _iOBluetoothNumberOfTabletHIDDevicesErr error
 
 // TryIOBluetoothNumberOfTabletHIDDevices is like [IOBluetoothNumberOfTabletHIDDevices] but returns an error
 // instead of panicking if IOBluetoothNumberOfTabletHIDDevices is unavailable at run time.
 func TryIOBluetoothNumberOfTabletHIDDevices() (int, error) {
-	if _iOBluetoothNumberOfTabletHIDDevices == nil {
+	if _iOBluetoothNumberOfTabletHIDDevicesSymbol == 0 {
 		return 0, symbolCallError("IOBluetoothNumberOfTabletHIDDevices", "", _iOBluetoothNumberOfTabletHIDDevicesErr)
 	}
-	return _iOBluetoothNumberOfTabletHIDDevices(), nil
+	_r1 := appleffi.Call0(_iOBluetoothNumberOfTabletHIDDevicesSymbol)
+	return int(_r1), nil
 }
 
 // IOBluetoothNumberOfTabletHIDDevices returns number of “Tablet” HID devices on the system (Bluetooth + USB)
@@ -484,6 +518,8 @@ func TryIOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber(inD
 // It panics if IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber is unavailable at run time;
 // use [TryIOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber
@@ -511,6 +547,8 @@ func TryIOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef(inSDPServ
 //
 // It panics if IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef is unavailable at run time;
 // use [TryIOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -540,6 +578,8 @@ func TryIOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel(inRFCOM
 // It panics if IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel is unavailable at run time;
 // use [TryIOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel
@@ -568,37 +608,13 @@ func TryIOBluetoothOBEXSessionOpenTransportConnection(inSessionRef OBEXSessionRe
 // It panics if IOBluetoothOBEXSessionOpenTransportConnection is unavailable at run time;
 // use [TryIOBluetoothOBEXSessionOpenTransportConnection] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSessionOpenTransportConnection
 func IOBluetoothOBEXSessionOpenTransportConnection(inSessionRef OBEXSessionRef, inCallback IOBluetoothOBEXSessionOpenConnectionCallback, inUserRefCon uintptr) OBEXError {
 	result, callErr := TryIOBluetoothOBEXSessionOpenTransportConnection(inSessionRef, inCallback, inUserRefCon)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _iOBluetoothPackData func(ioBuffer unsafe.Pointer, inFormat string) int
-var _iOBluetoothPackDataErr error
-
-// TryIOBluetoothPackData is like [IOBluetoothPackData] but returns an error
-// instead of panicking if IOBluetoothPackData is unavailable at run time.
-func TryIOBluetoothPackData(ioBuffer unsafe.Pointer, inFormat string) (int, error) {
-	if _iOBluetoothPackData == nil {
-		return 0, symbolCallError("IOBluetoothPackData", "", _iOBluetoothPackDataErr)
-	}
-	return _iOBluetoothPackData(ioBuffer, inFormat), nil
-}
-
-// IOBluetoothPackData packs a variable amount of parameters into a buffer according to a printf-style format string.
-//
-// It panics if IOBluetoothPackData is unavailable at run time;
-// use [TryIOBluetoothPackData] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothPackData
-func IOBluetoothPackData(ioBuffer unsafe.Pointer, inFormat string) int {
-	result, callErr := TryIOBluetoothPackData(ioBuffer, inFormat)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -673,37 +689,13 @@ func TryIOBluetoothRemoveSCOAudioDevice(device IOBluetoothDeviceRef) (int32, err
 // It panics if IOBluetoothRemoveSCOAudioDevice is unavailable at run time;
 // use [TryIOBluetoothRemoveSCOAudioDevice] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRemoveSCOAudioDevice
 func IOBluetoothRemoveSCOAudioDevice(device IOBluetoothDeviceRef) int32 {
 	result, callErr := TryIOBluetoothRemoveSCOAudioDevice(device)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _iOBluetoothUnpackData func(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte) int
-var _iOBluetoothUnpackDataErr error
-
-// TryIOBluetoothUnpackData is like [IOBluetoothUnpackData] but returns an error
-// instead of panicking if IOBluetoothUnpackData is unavailable at run time.
-func TryIOBluetoothUnpackData(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte) (int, error) {
-	if _iOBluetoothUnpackData == nil {
-		return 0, symbolCallError("IOBluetoothUnpackData", "", _iOBluetoothUnpackDataErr)
-	}
-	return _iOBluetoothUnpackData(inBufferSize, inBuffer, inFormat), nil
-}
-
-// IOBluetoothUnpackData unpacks a variable amount of data from a buffer into a variable number of parameters according to a printf-style format string.
-//
-// It panics if IOBluetoothUnpackData is unavailable at run time;
-// use [TryIOBluetoothUnpackData] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothUnpackData
-func IOBluetoothUnpackData(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte) int {
-	result, callErr := TryIOBluetoothUnpackData(inBufferSize, inBuffer, inFormat)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -761,16 +753,17 @@ func IOBluetoothUserNotificationUnregister(notificationRef IOBluetoothUserNotifi
 	}
 }
 
-var _oBEXAddApplicationParameterHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddApplicationParameterHeaderSymbol uintptr
 var _oBEXAddApplicationParameterHeaderErr error
 
 // TryOBEXAddApplicationParameterHeader is like [OBEXAddApplicationParameterHeader] but returns an error
 // instead of panicking if OBEXAddApplicationParameterHeader is unavailable at run time.
 func TryOBEXAddApplicationParameterHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddApplicationParameterHeader == nil {
+	if _oBEXAddApplicationParameterHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddApplicationParameterHeader", "", _oBEXAddApplicationParameterHeaderErr)
 	}
-	return _oBEXAddApplicationParameterHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddApplicationParameterHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddApplicationParameterHeader add bytes representing an application parameter to a dictionary of OBEX headers.
@@ -787,16 +780,17 @@ func OBEXAddApplicationParameterHeader(inHeaderData unsafe.Pointer, inHeaderData
 	return result
 }
 
-var _oBEXAddAuthorizationChallengeHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddAuthorizationChallengeHeaderSymbol uintptr
 var _oBEXAddAuthorizationChallengeHeaderErr error
 
 // TryOBEXAddAuthorizationChallengeHeader is like [OBEXAddAuthorizationChallengeHeader] but returns an error
 // instead of panicking if OBEXAddAuthorizationChallengeHeader is unavailable at run time.
 func TryOBEXAddAuthorizationChallengeHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddAuthorizationChallengeHeader == nil {
+	if _oBEXAddAuthorizationChallengeHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddAuthorizationChallengeHeader", "", _oBEXAddAuthorizationChallengeHeaderErr)
 	}
-	return _oBEXAddAuthorizationChallengeHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddAuthorizationChallengeHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddAuthorizationChallengeHeader add an authorization challenge header to a dictionary of OBEXheaders.
@@ -813,16 +807,17 @@ func OBEXAddAuthorizationChallengeHeader(inHeaderData unsafe.Pointer, inHeaderDa
 	return result
 }
 
-var _oBEXAddAuthorizationResponseHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddAuthorizationResponseHeaderSymbol uintptr
 var _oBEXAddAuthorizationResponseHeaderErr error
 
 // TryOBEXAddAuthorizationResponseHeader is like [OBEXAddAuthorizationResponseHeader] but returns an error
 // instead of panicking if OBEXAddAuthorizationResponseHeader is unavailable at run time.
 func TryOBEXAddAuthorizationResponseHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddAuthorizationResponseHeader == nil {
+	if _oBEXAddAuthorizationResponseHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddAuthorizationResponseHeader", "", _oBEXAddAuthorizationResponseHeaderErr)
 	}
-	return _oBEXAddAuthorizationResponseHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddAuthorizationResponseHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddAuthorizationResponseHeader add an authorization Response header to a dictionary of OBEXheaders.
@@ -839,16 +834,17 @@ func OBEXAddAuthorizationResponseHeader(inHeaderData unsafe.Pointer, inHeaderDat
 	return result
 }
 
-var _oBEXAddBodyHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, isEndOfBody bool, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddBodyHeaderSymbol uintptr
 var _oBEXAddBodyHeaderErr error
 
 // TryOBEXAddBodyHeader is like [OBEXAddBodyHeader] but returns an error
 // instead of panicking if OBEXAddBodyHeader is unavailable at run time.
 func TryOBEXAddBodyHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, isEndOfBody bool, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddBodyHeader == nil {
+	if _oBEXAddBodyHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddBodyHeader", "", _oBEXAddBodyHeaderErr)
 	}
-	return _oBEXAddBodyHeader(inHeaderData, inHeaderDataLength, isEndOfBody, dictRef), nil
+	_r1 := appleffi.Call4(_oBEXAddBodyHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), ffiBoolToUintptr(isEndOfBody), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddBodyHeader add bytes of data to a dictionary of OBEXheaders.
@@ -865,16 +861,17 @@ func OBEXAddBodyHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, i
 	return result
 }
 
-var _oBEXAddByteSequenceHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddByteSequenceHeaderSymbol uintptr
 var _oBEXAddByteSequenceHeaderErr error
 
 // TryOBEXAddByteSequenceHeader is like [OBEXAddByteSequenceHeader] but returns an error
 // instead of panicking if OBEXAddByteSequenceHeader is unavailable at run time.
 func TryOBEXAddByteSequenceHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddByteSequenceHeader == nil {
+	if _oBEXAddByteSequenceHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddByteSequenceHeader", "", _oBEXAddByteSequenceHeaderErr)
 	}
-	return _oBEXAddByteSequenceHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddByteSequenceHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddByteSequenceHeader add a byte sequence header to a dictionary of OBEXheaders.
@@ -891,16 +888,17 @@ func OBEXAddByteSequenceHeader(inHeaderData unsafe.Pointer, inHeaderDataLength u
 	return result
 }
 
-var _oBEXAddConnectionIDHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddConnectionIDHeaderSymbol uintptr
 var _oBEXAddConnectionIDHeaderErr error
 
 // TryOBEXAddConnectionIDHeader is like [OBEXAddConnectionIDHeader] but returns an error
 // instead of panicking if OBEXAddConnectionIDHeader is unavailable at run time.
 func TryOBEXAddConnectionIDHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddConnectionIDHeader == nil {
+	if _oBEXAddConnectionIDHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddConnectionIDHeader", "", _oBEXAddConnectionIDHeaderErr)
 	}
-	return _oBEXAddConnectionIDHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddConnectionIDHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddConnectionIDHeader add bytes representing a connection ID to a dictionary of OBEX headers.
@@ -917,16 +915,17 @@ func OBEXAddConnectionIDHeader(inHeaderData unsafe.Pointer, inHeaderDataLength u
 	return result
 }
 
-var _oBEXAddCountHeader func(count uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddCountHeaderSymbol uintptr
 var _oBEXAddCountHeaderErr error
 
 // TryOBEXAddCountHeader is like [OBEXAddCountHeader] but returns an error
 // instead of panicking if OBEXAddCountHeader is unavailable at run time.
 func TryOBEXAddCountHeader(count uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddCountHeader == nil {
+	if _oBEXAddCountHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddCountHeader", "", _oBEXAddCountHeaderErr)
 	}
-	return _oBEXAddCountHeader(count, dictRef), nil
+	_r1 := appleffi.Call2(_oBEXAddCountHeaderSymbol, uintptr(count), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddCountHeader add a CFStringRef to a dictionary of OBEXheaders.
@@ -943,16 +942,17 @@ func OBEXAddCountHeader(count uint32, dictRef corefoundation.CFMutableDictionary
 	return result
 }
 
-var _oBEXAddDescriptionHeader func(description corefoundation.CFStringRef, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddDescriptionHeaderSymbol uintptr
 var _oBEXAddDescriptionHeaderErr error
 
 // TryOBEXAddDescriptionHeader is like [OBEXAddDescriptionHeader] but returns an error
 // instead of panicking if OBEXAddDescriptionHeader is unavailable at run time.
 func TryOBEXAddDescriptionHeader(description corefoundation.CFStringRef, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddDescriptionHeader == nil {
+	if _oBEXAddDescriptionHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddDescriptionHeader", "", _oBEXAddDescriptionHeaderErr)
 	}
-	return _oBEXAddDescriptionHeader(description, dictRef), nil
+	_r1 := appleffi.Call2(_oBEXAddDescriptionHeaderSymbol, uintptr(description), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddDescriptionHeader add a CFStringRef to a dictionary of OBEXheaders.
@@ -969,16 +969,17 @@ func OBEXAddDescriptionHeader(description corefoundation.CFStringRef, dictRef co
 	return result
 }
 
-var _oBEXAddHTTPHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddHTTPHeaderSymbol uintptr
 var _oBEXAddHTTPHeaderErr error
 
 // TryOBEXAddHTTPHeader is like [OBEXAddHTTPHeader] but returns an error
 // instead of panicking if OBEXAddHTTPHeader is unavailable at run time.
 func TryOBEXAddHTTPHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddHTTPHeader == nil {
+	if _oBEXAddHTTPHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddHTTPHeader", "", _oBEXAddHTTPHeaderErr)
 	}
-	return _oBEXAddHTTPHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddHTTPHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddHTTPHeader add bytes of data to a dictionary of OBEXheaders.
@@ -995,16 +996,17 @@ func OBEXAddHTTPHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, d
 	return result
 }
 
-var _oBEXAddLengthHeader func(length uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddLengthHeaderSymbol uintptr
 var _oBEXAddLengthHeaderErr error
 
 // TryOBEXAddLengthHeader is like [OBEXAddLengthHeader] but returns an error
 // instead of panicking if OBEXAddLengthHeader is unavailable at run time.
 func TryOBEXAddLengthHeader(length uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddLengthHeader == nil {
+	if _oBEXAddLengthHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddLengthHeader", "", _oBEXAddLengthHeaderErr)
 	}
-	return _oBEXAddLengthHeader(length, dictRef), nil
+	_r1 := appleffi.Call2(_oBEXAddLengthHeaderSymbol, uintptr(length), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddLengthHeader add a CFStringRef to a dictionary of OBEXheaders.
@@ -1021,16 +1023,17 @@ func OBEXAddLengthHeader(length uint32, dictRef corefoundation.CFMutableDictiona
 	return result
 }
 
-var _oBEXAddNameHeader func(name corefoundation.CFStringRef, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddNameHeaderSymbol uintptr
 var _oBEXAddNameHeaderErr error
 
 // TryOBEXAddNameHeader is like [OBEXAddNameHeader] but returns an error
 // instead of panicking if OBEXAddNameHeader is unavailable at run time.
 func TryOBEXAddNameHeader(name corefoundation.CFStringRef, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddNameHeader == nil {
+	if _oBEXAddNameHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddNameHeader", "", _oBEXAddNameHeaderErr)
 	}
-	return _oBEXAddNameHeader(name, dictRef), nil
+	_r1 := appleffi.Call2(_oBEXAddNameHeaderSymbol, uintptr(name), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddNameHeader add a CFStringRef to a dictionary of OBEXheaders.
@@ -1047,16 +1050,17 @@ func OBEXAddNameHeader(name corefoundation.CFStringRef, dictRef corefoundation.C
 	return result
 }
 
-var _oBEXAddObjectClassHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddObjectClassHeaderSymbol uintptr
 var _oBEXAddObjectClassHeaderErr error
 
 // TryOBEXAddObjectClassHeader is like [OBEXAddObjectClassHeader] but returns an error
 // instead of panicking if OBEXAddObjectClassHeader is unavailable at run time.
 func TryOBEXAddObjectClassHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddObjectClassHeader == nil {
+	if _oBEXAddObjectClassHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddObjectClassHeader", "", _oBEXAddObjectClassHeaderErr)
 	}
-	return _oBEXAddObjectClassHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddObjectClassHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddObjectClassHeader add an object class header to a dictionary of OBEXheaders.
@@ -1073,16 +1077,17 @@ func OBEXAddObjectClassHeader(inHeaderData unsafe.Pointer, inHeaderDataLength ui
 	return result
 }
 
-var _oBEXAddTargetHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddTargetHeaderSymbol uintptr
 var _oBEXAddTargetHeaderErr error
 
 // TryOBEXAddTargetHeader is like [OBEXAddTargetHeader] but returns an error
 // instead of panicking if OBEXAddTargetHeader is unavailable at run time.
 func TryOBEXAddTargetHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddTargetHeader == nil {
+	if _oBEXAddTargetHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddTargetHeader", "", _oBEXAddTargetHeaderErr)
 	}
-	return _oBEXAddTargetHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddTargetHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddTargetHeader add bytes of data to a dictionary of OBEXheaders.
@@ -1099,16 +1104,17 @@ func OBEXAddTargetHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32,
 	return result
 }
 
-var _oBEXAddTime4ByteHeader func(time4Byte uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddTime4ByteHeaderSymbol uintptr
 var _oBEXAddTime4ByteHeaderErr error
 
 // TryOBEXAddTime4ByteHeader is like [OBEXAddTime4ByteHeader] but returns an error
 // instead of panicking if OBEXAddTime4ByteHeader is unavailable at run time.
 func TryOBEXAddTime4ByteHeader(time4Byte uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddTime4ByteHeader == nil {
+	if _oBEXAddTime4ByteHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddTime4ByteHeader", "", _oBEXAddTime4ByteHeaderErr)
 	}
-	return _oBEXAddTime4ByteHeader(time4Byte, dictRef), nil
+	_r1 := appleffi.Call2(_oBEXAddTime4ByteHeaderSymbol, uintptr(time4Byte), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddTime4ByteHeader add a CFStringRef to a dictionary of OBEXheaders.
@@ -1125,16 +1131,17 @@ func OBEXAddTime4ByteHeader(time4Byte uint32, dictRef corefoundation.CFMutableDi
 	return result
 }
 
-var _oBEXAddTimeISOHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddTimeISOHeaderSymbol uintptr
 var _oBEXAddTimeISOHeaderErr error
 
 // TryOBEXAddTimeISOHeader is like [OBEXAddTimeISOHeader] but returns an error
 // instead of panicking if OBEXAddTimeISOHeader is unavailable at run time.
 func TryOBEXAddTimeISOHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddTimeISOHeader == nil {
+	if _oBEXAddTimeISOHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddTimeISOHeader", "", _oBEXAddTimeISOHeaderErr)
 	}
-	return _oBEXAddTimeISOHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddTimeISOHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddTimeISOHeader add bytes to a dictionary of OBEXheaders.
@@ -1151,16 +1158,17 @@ func OBEXAddTimeISOHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32
 	return result
 }
 
-var _oBEXAddTypeHeader func(type_ corefoundation.CFStringRef, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddTypeHeaderSymbol uintptr
 var _oBEXAddTypeHeaderErr error
 
 // TryOBEXAddTypeHeader is like [OBEXAddTypeHeader] but returns an error
 // instead of panicking if OBEXAddTypeHeader is unavailable at run time.
 func TryOBEXAddTypeHeader(type_ corefoundation.CFStringRef, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddTypeHeader == nil {
+	if _oBEXAddTypeHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddTypeHeader", "", _oBEXAddTypeHeaderErr)
 	}
-	return _oBEXAddTypeHeader(type_, dictRef), nil
+	_r1 := appleffi.Call2(_oBEXAddTypeHeaderSymbol, uintptr(type_), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddTypeHeader add a CFStringRef to a dictionary of OBEXheaders.
@@ -1177,16 +1185,17 @@ func OBEXAddTypeHeader(type_ corefoundation.CFStringRef, dictRef corefoundation.
 	return result
 }
 
-var _oBEXAddUserDefinedHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddUserDefinedHeaderSymbol uintptr
 var _oBEXAddUserDefinedHeaderErr error
 
 // TryOBEXAddUserDefinedHeader is like [OBEXAddUserDefinedHeader] but returns an error
 // instead of panicking if OBEXAddUserDefinedHeader is unavailable at run time.
 func TryOBEXAddUserDefinedHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddUserDefinedHeader == nil {
+	if _oBEXAddUserDefinedHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddUserDefinedHeader", "", _oBEXAddUserDefinedHeaderErr)
 	}
-	return _oBEXAddUserDefinedHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddUserDefinedHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddUserDefinedHeader add a user-defined custom header to a dictionary of OBEXheaders.
@@ -1203,16 +1212,17 @@ func OBEXAddUserDefinedHeader(inHeaderData unsafe.Pointer, inHeaderDataLength ui
 	return result
 }
 
-var _oBEXAddWhoHeader func(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) OBEXError
+var _oBEXAddWhoHeaderSymbol uintptr
 var _oBEXAddWhoHeaderErr error
 
 // TryOBEXAddWhoHeader is like [OBEXAddWhoHeader] but returns an error
 // instead of panicking if OBEXAddWhoHeader is unavailable at run time.
 func TryOBEXAddWhoHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, dictRef corefoundation.CFMutableDictionaryRef) (OBEXError, error) {
-	if _oBEXAddWhoHeader == nil {
+	if _oBEXAddWhoHeaderSymbol == 0 {
 		return *new(OBEXError), symbolCallError("OBEXAddWhoHeader", "", _oBEXAddWhoHeaderErr)
 	}
-	return _oBEXAddWhoHeader(inHeaderData, inHeaderDataLength, dictRef), nil
+	_r1 := appleffi.Call3(_oBEXAddWhoHeaderSymbol, uintptr(inHeaderData), uintptr(inHeaderDataLength), uintptr(dictRef))
+	return OBEXError(_r1), nil
 }
 
 // OBEXAddWhoHeader add bytes of data to a dictionary of OBEXheaders.
@@ -1229,22 +1239,98 @@ func OBEXAddWhoHeader(inHeaderData unsafe.Pointer, inHeaderDataLength uint32, di
 	return result
 }
 
-var _oBEXCreateVCard func(inFirstName unsafe.Pointer, inFirstNameLength uint32, inLastName unsafe.Pointer, inLastNameLength uint32, inFriendlyName unsafe.Pointer, inFriendlyNameLength uint32, inNameCharset unsafe.Pointer, inNameCharsetLength uint32, inHomePhone unsafe.Pointer, inHomePhoneLength uint32, inWorkPhone unsafe.Pointer, inWorkPhoneLength uint32, inCellPhone unsafe.Pointer, inCellPhoneLength uint32, inFaxPhone unsafe.Pointer, inFaxPhoneLength uint32, inEMailAddress unsafe.Pointer, inEMailAddressLength uint32, inEMailAddressCharset unsafe.Pointer, inEMailAddressCharsetLength uint32, inOrganization unsafe.Pointer, inOrganizationLength uint32, inOrganizationCharset unsafe.Pointer, inOrganizationCharsetLength uint32, inTitle unsafe.Pointer, inTitleLength uint32, inTitleCharset unsafe.Pointer, inTitleCharsetLength uint32) corefoundation.CFDataRef
+var _oBEXCreateVCardSymbol uintptr
 var _oBEXCreateVCardErr error
 
 // TryOBEXCreateVCard is like [OBEXCreateVCard] but returns an error
 // instead of panicking if OBEXCreateVCard is unavailable at run time.
 func TryOBEXCreateVCard(inFirstName unsafe.Pointer, inFirstNameLength uint32, inLastName unsafe.Pointer, inLastNameLength uint32, inFriendlyName unsafe.Pointer, inFriendlyNameLength uint32, inNameCharset unsafe.Pointer, inNameCharsetLength uint32, inHomePhone unsafe.Pointer, inHomePhoneLength uint32, inWorkPhone unsafe.Pointer, inWorkPhoneLength uint32, inCellPhone unsafe.Pointer, inCellPhoneLength uint32, inFaxPhone unsafe.Pointer, inFaxPhoneLength uint32, inEMailAddress unsafe.Pointer, inEMailAddressLength uint32, inEMailAddressCharset unsafe.Pointer, inEMailAddressCharsetLength uint32, inOrganization unsafe.Pointer, inOrganizationLength uint32, inOrganizationCharset unsafe.Pointer, inOrganizationCharsetLength uint32, inTitle unsafe.Pointer, inTitleLength uint32, inTitleCharset unsafe.Pointer, inTitleCharsetLength uint32) (corefoundation.CFDataRef, error) {
-	if _oBEXCreateVCard == nil {
+	if _oBEXCreateVCardSymbol == 0 {
 		return *new(corefoundation.CFDataRef), symbolCallError("OBEXCreateVCard", "10.0", _oBEXCreateVCardErr)
 	}
-	return _oBEXCreateVCard(inFirstName, inFirstNameLength, inLastName, inLastNameLength, inFriendlyName, inFriendlyNameLength, inNameCharset, inNameCharsetLength, inHomePhone, inHomePhoneLength, inWorkPhone, inWorkPhoneLength, inCellPhone, inCellPhoneLength, inFaxPhone, inFaxPhoneLength, inEMailAddress, inEMailAddressLength, inEMailAddressCharset, inEMailAddressCharsetLength, inOrganization, inOrganizationLength, inOrganizationCharset, inOrganizationCharsetLength, inTitle, inTitleLength, inTitleCharset, inTitleCharsetLength), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inFirstName != nil {
+		_pinner.Pin(inFirstName)
+	}
+	if inLastName != nil {
+		_pinner.Pin(inLastName)
+	}
+	if inFriendlyName != nil {
+		_pinner.Pin(inFriendlyName)
+	}
+	if inNameCharset != nil {
+		_pinner.Pin(inNameCharset)
+	}
+	if inHomePhone != nil {
+		_pinner.Pin(inHomePhone)
+	}
+	if inWorkPhone != nil {
+		_pinner.Pin(inWorkPhone)
+	}
+	if inCellPhone != nil {
+		_pinner.Pin(inCellPhone)
+	}
+	if inFaxPhone != nil {
+		_pinner.Pin(inFaxPhone)
+	}
+	if inEMailAddress != nil {
+		_pinner.Pin(inEMailAddress)
+	}
+	if inEMailAddressCharset != nil {
+		_pinner.Pin(inEMailAddressCharset)
+	}
+	if inOrganization != nil {
+		_pinner.Pin(inOrganization)
+	}
+	if inOrganizationCharset != nil {
+		_pinner.Pin(inOrganizationCharset)
+	}
+	if inTitle != nil {
+		_pinner.Pin(inTitle)
+	}
+	if inTitleCharset != nil {
+		_pinner.Pin(inTitleCharset)
+	}
+	_args[0] = uintptr(inFirstName)
+	_args[1] = uintptr(inFirstNameLength)
+	_args[2] = uintptr(inLastName)
+	_args[3] = uintptr(inLastNameLength)
+	_args[4] = uintptr(inFriendlyName)
+	_args[5] = uintptr(inFriendlyNameLength)
+	_args[6] = uintptr(inNameCharset)
+	_args[7] = uintptr(inNameCharsetLength)
+	_args[8] = uintptr(inHomePhone)
+	_args[9] = uintptr(inHomePhoneLength)
+	_args[10] = uintptr(inWorkPhone)
+	_args[11] = uintptr(inWorkPhoneLength)
+	_args[12] = uintptr(inCellPhone)
+	_args[13] = uintptr(inCellPhoneLength)
+	_args[14] = uintptr(inFaxPhone)
+	_args[15] = uintptr(inFaxPhoneLength)
+	_args[16] = uintptr(inEMailAddress)
+	_args[17] = uintptr(inEMailAddressLength)
+	_args[18] = uintptr(inEMailAddressCharset)
+	_args[19] = uintptr(inEMailAddressCharsetLength)
+	_args[20] = uintptr(inOrganization)
+	_args[21] = uintptr(inOrganizationLength)
+	_args[22] = uintptr(inOrganizationCharset)
+	_args[23] = uintptr(inOrganizationCharsetLength)
+	_args[24] = uintptr(inTitle)
+	_args[25] = uintptr(inTitleLength)
+	_args[26] = uintptr(inTitleCharset)
+	_args[27] = uintptr(inTitleCharsetLength)
+	_r1, _, _ := appleffi.CallWidths(_oBEXCreateVCardSymbol, 28, &_args, 0, 0xcccccccccccccc)
+	return corefoundation.CFDataRef(_r1), nil
 }
 
 // OBEXCreateVCard creates a formatted vCard, ready to be sent over OBEX or whatever.
 //
 // It panics if OBEXCreateVCard is unavailable at run time;
 // use [TryOBEXCreateVCard] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1274,6 +1360,8 @@ func TryOBEXCreateVEvent(inCharset string, inCharsetLength uint32, inEncoding st
 // It panics if OBEXCreateVEvent is unavailable at run time;
 // use [TryOBEXCreateVEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXCreateVEvent
@@ -1285,16 +1373,17 @@ func OBEXCreateVEvent(inCharset string, inCharsetLength uint32, inEncoding strin
 	return result
 }
 
-var _oBEXGetHeaders func(inData unsafe.Pointer, inDataSize uintptr) corefoundation.CFDictionaryRef
+var _oBEXGetHeadersSymbol uintptr
 var _oBEXGetHeadersErr error
 
 // TryOBEXGetHeaders is like [OBEXGetHeaders] but returns an error
 // instead of panicking if OBEXGetHeaders is unavailable at run time.
 func TryOBEXGetHeaders(inData unsafe.Pointer, inDataSize uintptr) (corefoundation.CFDictionaryRef, error) {
-	if _oBEXGetHeaders == nil {
+	if _oBEXGetHeadersSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("OBEXGetHeaders", "", _oBEXGetHeadersErr)
 	}
-	return _oBEXGetHeaders(inData, inDataSize), nil
+	_r1 := appleffi.Call2(_oBEXGetHeadersSymbol, uintptr(inData), inDataSize)
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // OBEXGetHeaders take a data blob and looks for OBEX headers.
@@ -1311,16 +1400,17 @@ func OBEXGetHeaders(inData unsafe.Pointer, inDataSize uintptr) corefoundation.CF
 	return result
 }
 
-var _oBEXHeadersToBytes func(dictionaryOfHeaders corefoundation.CFDictionaryRef) corefoundation.CFMutableDataRef
+var _oBEXHeadersToBytesSymbol uintptr
 var _oBEXHeadersToBytesErr error
 
 // TryOBEXHeadersToBytes is like [OBEXHeadersToBytes] but returns an error
 // instead of panicking if OBEXHeadersToBytes is unavailable at run time.
 func TryOBEXHeadersToBytes(dictionaryOfHeaders corefoundation.CFDictionaryRef) (corefoundation.CFMutableDataRef, error) {
-	if _oBEXHeadersToBytes == nil {
+	if _oBEXHeadersToBytesSymbol == 0 {
 		return *new(corefoundation.CFMutableDataRef), symbolCallError("OBEXHeadersToBytes", "", _oBEXHeadersToBytesErr)
 	}
-	return _oBEXHeadersToBytes(dictionaryOfHeaders), nil
+	_r1 := appleffi.Call1(_oBEXHeadersToBytesSymbol, uintptr(dictionaryOfHeaders))
+	return corefoundation.CFMutableDataRef(_r1), nil
 }
 
 // OBEXHeadersToBytes converts a dictionary of headers to a data pointer, from which you can extract as bytes and pass to the OBEX command/response functions.
@@ -1354,6 +1444,8 @@ func TryOBEXSessionAbort(inSessionRef OBEXSessionRef, inOptionalHeaders unsafe.P
 // It panics if OBEXSessionAbort is unavailable at run time;
 // use [TryOBEXSessionAbort] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionAbort
@@ -1381,6 +1473,8 @@ func TryOBEXSessionAbortResponse(inSessionRef OBEXSessionRef, inResponseOpCode O
 //
 // It panics if OBEXSessionAbortResponse is unavailable at run time;
 // use [TryOBEXSessionAbortResponse] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1410,6 +1504,8 @@ func TryOBEXSessionConnect(inSessionRef OBEXSessionRef, inFlags OBEXFlags, inMax
 // It panics if OBEXSessionConnect is unavailable at run time;
 // use [TryOBEXSessionConnect] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionConnect
@@ -1437,6 +1533,8 @@ func TryOBEXSessionConnectResponse(inSessionRef OBEXSessionRef, inResponseOpCode
 //
 // It panics if OBEXSessionConnectResponse is unavailable at run time;
 // use [TryOBEXSessionConnectResponse] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1466,6 +1564,8 @@ func TryOBEXSessionDelete(inSessionRef OBEXSessionRef) (OBEXError, error) {
 // It panics if OBEXSessionDelete is unavailable at run time;
 // use [TryOBEXSessionDelete] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionDelete
@@ -1493,6 +1593,8 @@ func TryOBEXSessionDisconnect(inSessionRef OBEXSessionRef, inOptionalHeaders uns
 //
 // It panics if OBEXSessionDisconnect is unavailable at run time;
 // use [TryOBEXSessionDisconnect] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1522,6 +1624,8 @@ func TryOBEXSessionDisconnectResponse(inSessionRef OBEXSessionRef, inResponseOpC
 // It panics if OBEXSessionDisconnectResponse is unavailable at run time;
 // use [TryOBEXSessionDisconnectResponse] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionDisconnectResponse
@@ -1549,6 +1653,8 @@ func TryOBEXSessionGet(inSessionRef OBEXSessionRef, inIsFinalChunk bool, inHeade
 //
 // It panics if OBEXSessionGet is unavailable at run time;
 // use [TryOBEXSessionGet] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1578,6 +1684,8 @@ func TryOBEXSessionGetAvailableCommandPayloadLength(inSessionRef OBEXSessionRef,
 // It panics if OBEXSessionGetAvailableCommandPayloadLength is unavailable at run time;
 // use [TryOBEXSessionGetAvailableCommandPayloadLength] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionGetAvailableCommandPayloadLength
@@ -1605,6 +1713,8 @@ func TryOBEXSessionGetAvailableCommandResponsePayloadLength(inSessionRef OBEXSes
 //
 // It panics if OBEXSessionGetAvailableCommandResponsePayloadLength is unavailable at run time;
 // use [TryOBEXSessionGetAvailableCommandResponsePayloadLength] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1634,6 +1744,8 @@ func TryOBEXSessionGetMaxPacketLength(inSessionRef OBEXSessionRef, outLength *OB
 // It panics if OBEXSessionGetMaxPacketLength is unavailable at run time;
 // use [TryOBEXSessionGetMaxPacketLength] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionGetMaxPacketLength
@@ -1661,6 +1773,8 @@ func TryOBEXSessionGetResponse(inSessionRef OBEXSessionRef, inResponseOpCode OBE
 //
 // It panics if OBEXSessionGetResponse is unavailable at run time;
 // use [TryOBEXSessionGetResponse] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1690,6 +1804,8 @@ func TryOBEXSessionHasOpenOBEXConnection(inSessionRef OBEXSessionRef, outIsConne
 // It panics if OBEXSessionHasOpenOBEXConnection is unavailable at run time;
 // use [TryOBEXSessionHasOpenOBEXConnection] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionHasOpenOBEXConnection
@@ -1717,6 +1833,8 @@ func TryOBEXSessionPut(inSessionRef OBEXSessionRef, inIsFinalChunk bool, inHeade
 //
 // It panics if OBEXSessionPut is unavailable at run time;
 // use [TryOBEXSessionPut] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1746,6 +1864,8 @@ func TryOBEXSessionPutResponse(inSessionRef OBEXSessionRef, inResponseOpCode OBE
 // It panics if OBEXSessionPutResponse is unavailable at run time;
 // use [TryOBEXSessionPutResponse] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionPutResponse
@@ -1773,6 +1893,8 @@ func TryOBEXSessionSetPath(inSessionRef OBEXSessionRef, inFlags OBEXFlags, inCon
 //
 // It panics if OBEXSessionSetPath is unavailable at run time;
 // use [TryOBEXSessionSetPath] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1802,6 +1924,8 @@ func TryOBEXSessionSetPathResponse(inSessionRef OBEXSessionRef, inResponseOpCode
 // It panics if OBEXSessionSetPathResponse is unavailable at run time;
 // use [TryOBEXSessionSetPathResponse] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionSetPathResponse
@@ -1830,6 +1954,8 @@ func TryOBEXSessionSetServerCallback(inSessionRef OBEXSessionRef, inCallback OBE
 // It panics if OBEXSessionSetServerCallback is unavailable at run time;
 // use [TryOBEXSessionSetServerCallback] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSessionSetServerCallback
@@ -1847,50 +1973,48 @@ func init() {
 	}
 	registerFunc(&_iOBluetoothAddSCOAudioDevice, &_iOBluetoothAddSCOAudioDeviceErr, frameworkHandle, "IOBluetoothAddSCOAudioDevice", "10.0")
 	registerFunc(&_iOBluetoothFindNumberOfRegistryEntriesOfClassName, &_iOBluetoothFindNumberOfRegistryEntriesOfClassNameErr, frameworkHandle, "IOBluetoothFindNumberOfRegistryEntriesOfClassName", "")
-	registerFunc(&_iOBluetoothGetUniqueFileNameAndPath, &_iOBluetoothGetUniqueFileNameAndPathErr, frameworkHandle, "IOBluetoothGetUniqueFileNameAndPath", "")
+	registerSymbol(&_iOBluetoothGetUniqueFileNameAndPathSymbol, &_iOBluetoothGetUniqueFileNameAndPathErr, frameworkHandle, "IOBluetoothGetUniqueFileNameAndPath", "")
 	registerFunc(&_iOBluetoothIgnoreHIDDevice, &_iOBluetoothIgnoreHIDDeviceErr, frameworkHandle, "IOBluetoothIgnoreHIDDevice", "")
-	registerFunc(&_iOBluetoothIsFileAppleDesignatedPIMData, &_iOBluetoothIsFileAppleDesignatedPIMDataErr, frameworkHandle, "IOBluetoothIsFileAppleDesignatedPIMData", "")
+	registerSymbol(&_iOBluetoothIsFileAppleDesignatedPIMDataSymbol, &_iOBluetoothIsFileAppleDesignatedPIMDataErr, frameworkHandle, "IOBluetoothIsFileAppleDesignatedPIMData", "")
 	registerFunc(&_iOBluetoothL2CAPChannelRegisterForChannelCloseNotification, &_iOBluetoothL2CAPChannelRegisterForChannelCloseNotificationErr, frameworkHandle, "IOBluetoothL2CAPChannelRegisterForChannelCloseNotification", "")
-	registerFunc(&_iOBluetoothNSStringFromDeviceAddress, &_iOBluetoothNSStringFromDeviceAddressErr, frameworkHandle, "IOBluetoothNSStringFromDeviceAddress", "")
-	registerFunc(&_iOBluetoothNSStringFromDeviceAddressColon, &_iOBluetoothNSStringFromDeviceAddressColonErr, frameworkHandle, "IOBluetoothNSStringFromDeviceAddressColon", "")
-	registerFunc(&_iOBluetoothNSStringToDeviceAddress, &_iOBluetoothNSStringToDeviceAddressErr, frameworkHandle, "IOBluetoothNSStringToDeviceAddress", "")
-	registerFunc(&_iOBluetoothNumberOfAvailableHIDDevices, &_iOBluetoothNumberOfAvailableHIDDevicesErr, frameworkHandle, "IOBluetoothNumberOfAvailableHIDDevices", "")
-	registerFunc(&_iOBluetoothNumberOfKeyboardHIDDevices, &_iOBluetoothNumberOfKeyboardHIDDevicesErr, frameworkHandle, "IOBluetoothNumberOfKeyboardHIDDevices", "")
-	registerFunc(&_iOBluetoothNumberOfPointingHIDDevices, &_iOBluetoothNumberOfPointingHIDDevicesErr, frameworkHandle, "IOBluetoothNumberOfPointingHIDDevices", "")
-	registerFunc(&_iOBluetoothNumberOfTabletHIDDevices, &_iOBluetoothNumberOfTabletHIDDevicesErr, frameworkHandle, "IOBluetoothNumberOfTabletHIDDevices", "")
+	registerSymbol(&_iOBluetoothNSStringFromDeviceAddressSymbol, &_iOBluetoothNSStringFromDeviceAddressErr, frameworkHandle, "IOBluetoothNSStringFromDeviceAddress", "")
+	registerSymbol(&_iOBluetoothNSStringFromDeviceAddressColonSymbol, &_iOBluetoothNSStringFromDeviceAddressColonErr, frameworkHandle, "IOBluetoothNSStringFromDeviceAddressColon", "")
+	registerSymbol(&_iOBluetoothNSStringToDeviceAddressSymbol, &_iOBluetoothNSStringToDeviceAddressErr, frameworkHandle, "IOBluetoothNSStringToDeviceAddress", "")
+	registerSymbol(&_iOBluetoothNumberOfAvailableHIDDevicesSymbol, &_iOBluetoothNumberOfAvailableHIDDevicesErr, frameworkHandle, "IOBluetoothNumberOfAvailableHIDDevices", "")
+	registerSymbol(&_iOBluetoothNumberOfKeyboardHIDDevicesSymbol, &_iOBluetoothNumberOfKeyboardHIDDevicesErr, frameworkHandle, "IOBluetoothNumberOfKeyboardHIDDevices", "")
+	registerSymbol(&_iOBluetoothNumberOfPointingHIDDevicesSymbol, &_iOBluetoothNumberOfPointingHIDDevicesErr, frameworkHandle, "IOBluetoothNumberOfPointingHIDDevices", "")
+	registerSymbol(&_iOBluetoothNumberOfTabletHIDDevicesSymbol, &_iOBluetoothNumberOfTabletHIDDevicesErr, frameworkHandle, "IOBluetoothNumberOfTabletHIDDevices", "")
 	registerFunc(&_iOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber, &_iOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumberErr, frameworkHandle, "IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber", "10.0")
 	registerFunc(&_iOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef, &_iOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRefErr, frameworkHandle, "IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef", "10.0")
 	registerFunc(&_iOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel, &_iOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannelErr, frameworkHandle, "IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel", "10.0")
 	registerFunc(&_iOBluetoothOBEXSessionOpenTransportConnection, &_iOBluetoothOBEXSessionOpenTransportConnectionErr, frameworkHandle, "IOBluetoothOBEXSessionOpenTransportConnection", "10.0")
-	registerFunc(&_iOBluetoothPackData, &_iOBluetoothPackDataErr, frameworkHandle, "IOBluetoothPackData", "")
 	registerFunc(&_iOBluetoothPackDataList, &_iOBluetoothPackDataListErr, frameworkHandle, "IOBluetoothPackDataList", "")
 	registerFunc(&_iOBluetoothRemoveIgnoredHIDDevice, &_iOBluetoothRemoveIgnoredHIDDeviceErr, frameworkHandle, "IOBluetoothRemoveIgnoredHIDDevice", "")
 	registerFunc(&_iOBluetoothRemoveSCOAudioDevice, &_iOBluetoothRemoveSCOAudioDeviceErr, frameworkHandle, "IOBluetoothRemoveSCOAudioDevice", "10.0")
-	registerFunc(&_iOBluetoothUnpackData, &_iOBluetoothUnpackDataErr, frameworkHandle, "IOBluetoothUnpackData", "")
 	registerFunc(&_iOBluetoothUnpackDataList, &_iOBluetoothUnpackDataListErr, frameworkHandle, "IOBluetoothUnpackDataList", "")
 	registerFunc(&_iOBluetoothUserNotificationUnregister, &_iOBluetoothUserNotificationUnregisterErr, frameworkHandle, "IOBluetoothUserNotificationUnregister", "")
-	registerFunc(&_oBEXAddApplicationParameterHeader, &_oBEXAddApplicationParameterHeaderErr, frameworkHandle, "OBEXAddApplicationParameterHeader", "")
-	registerFunc(&_oBEXAddAuthorizationChallengeHeader, &_oBEXAddAuthorizationChallengeHeaderErr, frameworkHandle, "OBEXAddAuthorizationChallengeHeader", "")
-	registerFunc(&_oBEXAddAuthorizationResponseHeader, &_oBEXAddAuthorizationResponseHeaderErr, frameworkHandle, "OBEXAddAuthorizationResponseHeader", "")
-	registerFunc(&_oBEXAddBodyHeader, &_oBEXAddBodyHeaderErr, frameworkHandle, "OBEXAddBodyHeader", "")
-	registerFunc(&_oBEXAddByteSequenceHeader, &_oBEXAddByteSequenceHeaderErr, frameworkHandle, "OBEXAddByteSequenceHeader", "")
-	registerFunc(&_oBEXAddConnectionIDHeader, &_oBEXAddConnectionIDHeaderErr, frameworkHandle, "OBEXAddConnectionIDHeader", "")
-	registerFunc(&_oBEXAddCountHeader, &_oBEXAddCountHeaderErr, frameworkHandle, "OBEXAddCountHeader", "")
-	registerFunc(&_oBEXAddDescriptionHeader, &_oBEXAddDescriptionHeaderErr, frameworkHandle, "OBEXAddDescriptionHeader", "")
-	registerFunc(&_oBEXAddHTTPHeader, &_oBEXAddHTTPHeaderErr, frameworkHandle, "OBEXAddHTTPHeader", "")
-	registerFunc(&_oBEXAddLengthHeader, &_oBEXAddLengthHeaderErr, frameworkHandle, "OBEXAddLengthHeader", "")
-	registerFunc(&_oBEXAddNameHeader, &_oBEXAddNameHeaderErr, frameworkHandle, "OBEXAddNameHeader", "")
-	registerFunc(&_oBEXAddObjectClassHeader, &_oBEXAddObjectClassHeaderErr, frameworkHandle, "OBEXAddObjectClassHeader", "")
-	registerFunc(&_oBEXAddTargetHeader, &_oBEXAddTargetHeaderErr, frameworkHandle, "OBEXAddTargetHeader", "")
-	registerFunc(&_oBEXAddTime4ByteHeader, &_oBEXAddTime4ByteHeaderErr, frameworkHandle, "OBEXAddTime4ByteHeader", "")
-	registerFunc(&_oBEXAddTimeISOHeader, &_oBEXAddTimeISOHeaderErr, frameworkHandle, "OBEXAddTimeISOHeader", "")
-	registerFunc(&_oBEXAddTypeHeader, &_oBEXAddTypeHeaderErr, frameworkHandle, "OBEXAddTypeHeader", "")
-	registerFunc(&_oBEXAddUserDefinedHeader, &_oBEXAddUserDefinedHeaderErr, frameworkHandle, "OBEXAddUserDefinedHeader", "")
-	registerFunc(&_oBEXAddWhoHeader, &_oBEXAddWhoHeaderErr, frameworkHandle, "OBEXAddWhoHeader", "")
-	registerFunc(&_oBEXCreateVCard, &_oBEXCreateVCardErr, frameworkHandle, "OBEXCreateVCard", "10.0")
+	registerSymbol(&_oBEXAddApplicationParameterHeaderSymbol, &_oBEXAddApplicationParameterHeaderErr, frameworkHandle, "OBEXAddApplicationParameterHeader", "")
+	registerSymbol(&_oBEXAddAuthorizationChallengeHeaderSymbol, &_oBEXAddAuthorizationChallengeHeaderErr, frameworkHandle, "OBEXAddAuthorizationChallengeHeader", "")
+	registerSymbol(&_oBEXAddAuthorizationResponseHeaderSymbol, &_oBEXAddAuthorizationResponseHeaderErr, frameworkHandle, "OBEXAddAuthorizationResponseHeader", "")
+	registerSymbol(&_oBEXAddBodyHeaderSymbol, &_oBEXAddBodyHeaderErr, frameworkHandle, "OBEXAddBodyHeader", "")
+	registerSymbol(&_oBEXAddByteSequenceHeaderSymbol, &_oBEXAddByteSequenceHeaderErr, frameworkHandle, "OBEXAddByteSequenceHeader", "")
+	registerSymbol(&_oBEXAddConnectionIDHeaderSymbol, &_oBEXAddConnectionIDHeaderErr, frameworkHandle, "OBEXAddConnectionIDHeader", "")
+	registerSymbol(&_oBEXAddCountHeaderSymbol, &_oBEXAddCountHeaderErr, frameworkHandle, "OBEXAddCountHeader", "")
+	registerSymbol(&_oBEXAddDescriptionHeaderSymbol, &_oBEXAddDescriptionHeaderErr, frameworkHandle, "OBEXAddDescriptionHeader", "")
+	registerSymbol(&_oBEXAddHTTPHeaderSymbol, &_oBEXAddHTTPHeaderErr, frameworkHandle, "OBEXAddHTTPHeader", "")
+	registerSymbol(&_oBEXAddLengthHeaderSymbol, &_oBEXAddLengthHeaderErr, frameworkHandle, "OBEXAddLengthHeader", "")
+	registerSymbol(&_oBEXAddNameHeaderSymbol, &_oBEXAddNameHeaderErr, frameworkHandle, "OBEXAddNameHeader", "")
+	registerSymbol(&_oBEXAddObjectClassHeaderSymbol, &_oBEXAddObjectClassHeaderErr, frameworkHandle, "OBEXAddObjectClassHeader", "")
+	registerSymbol(&_oBEXAddTargetHeaderSymbol, &_oBEXAddTargetHeaderErr, frameworkHandle, "OBEXAddTargetHeader", "")
+	registerSymbol(&_oBEXAddTime4ByteHeaderSymbol, &_oBEXAddTime4ByteHeaderErr, frameworkHandle, "OBEXAddTime4ByteHeader", "")
+	registerSymbol(&_oBEXAddTimeISOHeaderSymbol, &_oBEXAddTimeISOHeaderErr, frameworkHandle, "OBEXAddTimeISOHeader", "")
+	registerSymbol(&_oBEXAddTypeHeaderSymbol, &_oBEXAddTypeHeaderErr, frameworkHandle, "OBEXAddTypeHeader", "")
+	registerSymbol(&_oBEXAddUserDefinedHeaderSymbol, &_oBEXAddUserDefinedHeaderErr, frameworkHandle, "OBEXAddUserDefinedHeader", "")
+	registerSymbol(&_oBEXAddWhoHeaderSymbol, &_oBEXAddWhoHeaderErr, frameworkHandle, "OBEXAddWhoHeader", "")
+	registerSymbol(&_oBEXCreateVCardSymbol, &_oBEXCreateVCardErr, frameworkHandle, "OBEXCreateVCard", "10.0")
 	registerFunc(&_oBEXCreateVEvent, &_oBEXCreateVEventErr, frameworkHandle, "OBEXCreateVEvent", "10.0")
-	registerFunc(&_oBEXGetHeaders, &_oBEXGetHeadersErr, frameworkHandle, "OBEXGetHeaders", "")
-	registerFunc(&_oBEXHeadersToBytes, &_oBEXHeadersToBytesErr, frameworkHandle, "OBEXHeadersToBytes", "")
+	registerSymbol(&_oBEXGetHeadersSymbol, &_oBEXGetHeadersErr, frameworkHandle, "OBEXGetHeaders", "")
+	registerSymbol(&_oBEXHeadersToBytesSymbol, &_oBEXHeadersToBytesErr, frameworkHandle, "OBEXHeadersToBytes", "")
 	registerFunc(&_oBEXSessionAbort, &_oBEXSessionAbortErr, frameworkHandle, "OBEXSessionAbort", "10.0")
 	registerFunc(&_oBEXSessionAbortResponse, &_oBEXSessionAbortResponseErr, frameworkHandle, "OBEXSessionAbortResponse", "10.0")
 	registerFunc(&_oBEXSessionConnect, &_oBEXSessionConnectErr, frameworkHandle, "OBEXSessionConnect", "10.0")

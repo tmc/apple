@@ -126,12 +126,8 @@ func NewMTLBlitPassSampleBufferAttachmentDescriptor() MTLBlitPassSampleBufferAtt
 	return rv
 }
 
-// Deprecated: Use [NewMTLBlitPassSampleBufferAttachmentDescriptor] instead.
-//
-//go:fix inline
-func NewBlitPassSampleBufferAttachmentDescriptor() MTLBlitPassSampleBufferAttachmentDescriptor {
-	return NewMTLBlitPassSampleBufferAttachmentDescriptor()
-}
+// Deprecated: use NewMTLBlitPassSampleBufferAttachmentDescriptor instead.
+var NewBlitPassSampleBufferAttachmentDescriptor = NewMTLBlitPassSampleBufferAttachmentDescriptor
 
 // A specialized memory buffer that the GPU uses to store its counter data
 // during the blit pass.

@@ -158,12 +158,8 @@ func NewMPSPolygonAccelerationStructure() MPSPolygonAccelerationStructure {
 	return rv
 }
 
-// Deprecated: Use [NewMPSPolygonAccelerationStructure] instead.
-//
-//go:fix inline
-func NewPolygonAccelerationStructure() MPSPolygonAccelerationStructure {
-	return NewMPSPolygonAccelerationStructure()
-}
+// Deprecated: use NewMPSPolygonAccelerationStructure instead.
+var NewPolygonAccelerationStructure = NewMPSPolygonAccelerationStructure
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSPolygonAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSPolygonAccelerationStructure {
@@ -172,12 +168,8 @@ func NewMPSPolygonAccelerationStructureWithCoder(aDecoder foundation.INSCoder) M
 	return MPSPolygonAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSPolygonAccelerationStructureWithCoder] instead.
-//
-//go:fix inline
-func NewPolygonAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSPolygonAccelerationStructure {
-	return NewMPSPolygonAccelerationStructureWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSPolygonAccelerationStructureWithCoder instead.
+var NewPolygonAccelerationStructureWithCoder = NewMPSPolygonAccelerationStructureWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(coder:device:)
 func NewMPSPolygonAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSPolygonAccelerationStructure {
@@ -186,12 +178,8 @@ func NewMPSPolygonAccelerationStructureWithCoderDevice(aDecoder foundation.INSCo
 	return MPSPolygonAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSPolygonAccelerationStructureWithCoderDevice] instead.
-//
-//go:fix inline
-func NewPolygonAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSPolygonAccelerationStructure {
-	return NewMPSPolygonAccelerationStructureWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSPolygonAccelerationStructureWithCoderDevice instead.
+var NewPolygonAccelerationStructureWithCoderDevice = NewMPSPolygonAccelerationStructureWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(coder:group:)
 func NewMPSPolygonAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, group IMPSAccelerationStructureGroup) MPSPolygonAccelerationStructure {
@@ -200,12 +188,8 @@ func NewMPSPolygonAccelerationStructureWithCoderGroup(aDecoder foundation.INSCod
 	return MPSPolygonAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSPolygonAccelerationStructureWithCoderGroup] instead.
-//
-//go:fix inline
-func NewPolygonAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, group IMPSAccelerationStructureGroup) MPSPolygonAccelerationStructure {
-	return NewMPSPolygonAccelerationStructureWithCoderGroup(aDecoder, group)
-}
+// Deprecated: use NewMPSPolygonAccelerationStructureWithCoderGroup instead.
+var NewPolygonAccelerationStructureWithCoderGroup = NewMPSPolygonAccelerationStructureWithCoderGroup
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(device:)
 func NewMPSPolygonAccelerationStructureWithDevice(device metal.MTLDevice) MPSPolygonAccelerationStructure {
@@ -214,12 +198,8 @@ func NewMPSPolygonAccelerationStructureWithDevice(device metal.MTLDevice) MPSPol
 	return MPSPolygonAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSPolygonAccelerationStructureWithDevice] instead.
-//
-//go:fix inline
-func NewPolygonAccelerationStructureWithDevice(device metal.MTLDevice) MPSPolygonAccelerationStructure {
-	return NewMPSPolygonAccelerationStructureWithDevice(device)
-}
+// Deprecated: use NewMPSPolygonAccelerationStructureWithDevice instead.
+var NewPolygonAccelerationStructureWithDevice = NewMPSPolygonAccelerationStructureWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(group:)
 func NewMPSPolygonAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) MPSPolygonAccelerationStructure {
@@ -228,12 +208,8 @@ func NewMPSPolygonAccelerationStructureWithGroup(group IMPSAccelerationStructure
 	return MPSPolygonAccelerationStructureFromID(rv)
 }
 
-// Deprecated: Use [NewMPSPolygonAccelerationStructureWithGroup] instead.
-//
-//go:fix inline
-func NewPolygonAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) MPSPolygonAccelerationStructure {
-	return NewMPSPolygonAccelerationStructureWithGroup(group)
-}
+// Deprecated: use NewMPSPolygonAccelerationStructureWithGroup instead.
+var NewPolygonAccelerationStructureWithGroup = NewMPSPolygonAccelerationStructureWithGroup
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSPolygonAccelerationStructure/indexBuffer
 func (p MPSPolygonAccelerationStructure) IndexBuffer() metal.MTLBuffer {

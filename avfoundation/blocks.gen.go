@@ -697,7 +697,7 @@ func NewAVMutableMovieTrackErrorBlock(handler AVMutableMovieTrackErrorHandler) (
 	return objc.ID(block), func() { block.Release() }
 }
 
-// AVMutableVideoCompositionErrorHandler handles A block the system calls when it finishes creating the new video composition.
+// AVMutableVideoCompositionErrorHandler handles A callback the system invokes with the created video composition, or an error if a failure occurs.
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
 // Used by:
@@ -768,7 +768,7 @@ func NewAVTimedMetadataGroupArrayErrorBlock(handler AVTimedMetadataGroupArrayErr
 	return objc.ID(block), func() { block.Release() }
 }
 
-// AVVideoCompositionErrorHandler handles A callback the system invokes with the created video composition, or an error if a failure occurs.
+// AVVideoCompositionErrorHandler handles A block the system calls when it finishes creating the new video composition.
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
 // Used by:
@@ -1133,6 +1133,28 @@ func NewFloat64Block(handler Float64Handler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
+// IntErrorHandler handles The completion handler is called on an arbitrary dispatch queue when the replenish operation finishes.
+// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
+//
+// Used by:
+//   - [AVProVideoStorage.ReplenishCapacityWithCompletionHandler]
+type IntErrorHandler = func(int, error)
+
+// NewIntErrorBlock wraps a Go [IntErrorHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [AVProVideoStorage.ReplenishCapacityWithCompletionHandler]
+func NewIntErrorBlock(handler IntErrorHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal int, errID objc.ID) {
+		handler(primitiveVal, foundation.SafeErrorFrom(errID))
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // IntHandler handles The action to perform in response to changes to the control’s value.
 //
 // Used by:
@@ -1169,8 +1191,8 @@ func NewStringIntBlock(handler StringIntHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal int) string {
-		return handler(primitiveVal)
+	block := objc.NewBlock(func(b objc.Block, primitiveVal int) objc.ID {
+		return objc.String(handler(primitiveVal))
 	})
 	return objc.ID(block), func() { block.Release() }
 }

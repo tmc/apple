@@ -66,12 +66,9 @@ type AVCaptureAudioDataOutputSampleBufferDelegateConfig struct {
 
 // NewAVCaptureAudioDataOutputSampleBufferDelegate creates an Objective-C object implementing the [AVCaptureAudioDataOutputSampleBufferDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [AVCaptureAudioDataOutputSampleBufferDelegateObject] satisfies the [AVCaptureAudioDataOutputSampleBufferDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -80,42 +77,48 @@ type AVCaptureAudioDataOutputSampleBufferDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avcaptureaudiodataoutputsamplebufferdelegate
 func NewAVCaptureAudioDataOutputSampleBufferDelegate(config AVCaptureAudioDataOutputSampleBufferDelegateConfig) AVCaptureAudioDataOutputSampleBufferDelegateObject {
-	instance, err := delegateClassAVCaptureAudioDataOutputSampleBufferDelegate.New(&config, []bool{
-		config.CaptureOutputDidOutputSampleBufferFromConnection != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewAVCaptureAudioDataOutputSampleBufferDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoAVCaptureAudioDataOutputSampleBufferDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.CaptureOutputDidOutputSampleBufferFromConnection != nil {
+		fn := config.CaptureOutputDidOutputSampleBufferFromConnection
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("captureOutput:didOutputSampleBuffer:fromConnection:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, sampleBuffer coremedia.CMSampleBufferRef, connectionID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVCaptureAudioDataOutputSampleBufferDelegate", "captureOutput:didOutputSampleBuffer:fromConnection:")
+					}
+				}()
+				output := AVCaptureOutputFromID(outputID)
+				connection := AVCaptureConnectionFromID(connectionID)
+				fn(output, sampleBuffer, connection)
+				_delegateDone = true
+			},
+		})
 	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("AVCaptureAudioDataOutputSampleBufferDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewAVCaptureAudioDataOutputSampleBufferDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVCaptureAudioDataOutputSampleBufferDelegateObjectFromID(instance)
 }
-
-// delegateClassAVCaptureAudioDataOutputSampleBufferDelegate holds the Objective-C classes behind
-// [NewAVCaptureAudioDataOutputSampleBufferDelegate]. Its methods are shared by every object and find the
-// object's [AVCaptureAudioDataOutputSampleBufferDelegateConfig] with [objc.DelegateConfig].
-var delegateClassAVCaptureAudioDataOutputSampleBufferDelegate = objc.NewDelegateClass("AVCaptureAudioDataOutputSampleBufferDelegate",
-	objc.DelegateMethod{
-		Selector: "captureOutput:didOutputSampleBuffer:fromConnection:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, sampleBuffer coremedia.CMSampleBufferRef, connectionID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureAudioDataOutputSampleBufferDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CaptureOutputDidOutputSampleBufferFromConnection == nil {
-				return
-			}
-			fn := _delegateConfig.CaptureOutputDidOutputSampleBufferFromConnection
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVCaptureAudioDataOutputSampleBufferDelegate", "captureOutput:didOutputSampleBuffer:fromConnection:")
-				}
-			}()
-			output := AVCaptureOutputFromID(outputID)
-			connection := AVCaptureConnectionFromID(connectionID)
-			fn(output, sampleBuffer, connection)
-			_delegateDone = true
-		},
-	},
-)

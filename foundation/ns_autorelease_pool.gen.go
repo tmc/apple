@@ -176,12 +176,8 @@ func NewNSAutoreleasePool() NSAutoreleasePool {
 	return rv
 }
 
-// Deprecated: Use [NewNSAutoreleasePool] instead.
-//
-//go:fix inline
-func NewAutoreleasePool() NSAutoreleasePool {
-	return NewNSAutoreleasePool()
-}
+// Deprecated: use NewNSAutoreleasePool instead.
+var NewAutoreleasePool = NewNSAutoreleasePool
 
 // In a reference-counted environment, releases and pops the receiver; in a
 // garbage-collected environment, triggers garbage collection if the memory

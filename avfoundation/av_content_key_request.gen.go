@@ -195,12 +195,8 @@ func NewAVContentKeyRequest() AVContentKeyRequest {
 	return rv
 }
 
-// Deprecated: Use [NewAVContentKeyRequest] instead.
-//
-//go:fix inline
-func NewContentKeyRequest() AVContentKeyRequest {
-	return NewAVContentKeyRequest()
-}
+// Deprecated: use NewAVContentKeyRequest instead.
+var NewContentKeyRequest = NewAVContentKeyRequest
 
 // Obtains encrypted key request data for a specific combination of app and
 // content.
@@ -228,7 +224,8 @@ func NewContentKeyRequest() AVContentKeyRequest {
 //
 // [AVContentKeyRequestProtocolVersionsKey]: https://developer.apple.com/documentation/AVFoundation/AVContentKeyRequestProtocolVersionsKey
 func (c AVContentKeyRequest) MakeStreamingContentKeyRequestDataForAppContentIdentifierOptionsCompletionHandler(appIdentifier foundation.NSData, contentIdentifier foundation.NSData, options foundation.INSDictionary, handler DataErrorHandler) {
-	_block3, _ := NewDataErrorBlock(handler)
+	_block3, _cleanup3 := NewDataErrorBlock(handler)
+	defer _cleanup3()
 	objc.Send[struct{}](c.ID, objc.Sel("makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:"), appIdentifier, contentIdentifier, options, _block3)
 }
 
@@ -363,8 +360,8 @@ func (c AVContentKeyRequest) CanProvidePersistableContentKey() bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeyRequest/error
 func (c AVContentKeyRequest) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSError](c.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // The data used to obtain a key response.
@@ -375,8 +372,8 @@ func (c AVContentKeyRequest) Error() foundation.NSError {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeyRequest/initializationData
 func (c AVContentKeyRequest) InitializationData() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("initializationData"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("initializationData"))
+	return foundation.NSData(rv)
 }
 
 // A Boolean value that indicates whether the content key request renews

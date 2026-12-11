@@ -86,12 +86,8 @@ func NewMPSImageDivide() MPSImageDivide {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageDivide] instead.
-//
-//go:fix inline
-func NewImageDivide() MPSImageDivide {
-	return NewMPSImageDivide()
-}
+// Deprecated: use NewMPSImageDivide instead.
+var NewImageDivide = NewMPSImageDivide
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageDivideWithCoder(aDecoder foundation.INSCoder) MPSImageDivide {
@@ -100,12 +96,8 @@ func NewMPSImageDivideWithCoder(aDecoder foundation.INSCoder) MPSImageDivide {
 	return MPSImageDivideFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageDivideWithCoder] instead.
-//
-//go:fix inline
-func NewImageDivideWithCoder(aDecoder foundation.INSCoder) MPSImageDivide {
-	return NewMPSImageDivideWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageDivideWithCoder instead.
+var NewImageDivideWithCoder = NewMPSImageDivideWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
 func NewMPSImageDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageDivide {
@@ -114,12 +106,8 @@ func NewMPSImageDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal
 	return MPSImageDivideFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageDivideWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageDivide {
-	return NewMPSImageDivideWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageDivideWithCoderDevice instead.
+var NewImageDivideWithCoderDevice = NewMPSImageDivideWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageDivide/init(device:)
 func NewMPSImageDivideWithDevice(device metal.MTLDevice) MPSImageDivide {
@@ -128,9 +116,5 @@ func NewMPSImageDivideWithDevice(device metal.MTLDevice) MPSImageDivide {
 	return MPSImageDivideFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageDivideWithDevice] instead.
-//
-//go:fix inline
-func NewImageDivideWithDevice(device metal.MTLDevice) MPSImageDivide {
-	return NewMPSImageDivideWithDevice(device)
-}
+// Deprecated: use NewMPSImageDivideWithDevice instead.
+var NewImageDivideWithDevice = NewMPSImageDivideWithDevice

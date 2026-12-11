@@ -113,12 +113,8 @@ func NewNSUnitFuelEfficiencyWithCoder(coder INSCoder) UnitFuelEfficiency {
 	return UnitFuelEfficiencyFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitFuelEfficiencyWithCoder] instead.
-//
-//go:fix inline
-func NewUnitFuelEfficiencyWithCoder(coder INSCoder) UnitFuelEfficiency {
-	return NewNSUnitFuelEfficiencyWithCoder(coder)
-}
+// Deprecated: use NewNSUnitFuelEfficiencyWithCoder instead.
+var NewUnitFuelEfficiencyWithCoder = NewNSUnitFuelEfficiencyWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -135,12 +131,8 @@ func NewNSUnitFuelEfficiencyWithSymbol(symbol string) UnitFuelEfficiency {
 	return UnitFuelEfficiencyFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitFuelEfficiencyWithSymbol] instead.
-//
-//go:fix inline
-func NewUnitFuelEfficiencyWithSymbol(symbol string) UnitFuelEfficiency {
-	return NewNSUnitFuelEfficiencyWithSymbol(symbol)
-}
+// Deprecated: use NewNSUnitFuelEfficiencyWithSymbol instead.
+var NewUnitFuelEfficiencyWithSymbol = NewNSUnitFuelEfficiencyWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -165,12 +157,8 @@ func NewNSUnitFuelEfficiencyWithSymbolConverter(symbol string, converter INSUnit
 	return UnitFuelEfficiencyFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitFuelEfficiencyWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewUnitFuelEfficiencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFuelEfficiency {
-	return NewNSUnitFuelEfficiencyWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSUnitFuelEfficiencyWithSymbolConverter instead.
+var NewUnitFuelEfficiencyWithSymbolConverter = NewNSUnitFuelEfficiencyWithSymbolConverter
 
 // The miles per imperial gallon unit of fuel efficiency.
 //

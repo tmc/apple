@@ -133,12 +133,8 @@ func NewAVCaptureAudioFileOutput() AVCaptureAudioFileOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureAudioFileOutput] instead.
-//
-//go:fix inline
-func NewCaptureAudioFileOutput() AVCaptureAudioFileOutput {
-	return NewAVCaptureAudioFileOutput()
-}
+// Deprecated: use NewAVCaptureAudioFileOutput instead.
+var NewCaptureAudioFileOutput = NewAVCaptureAudioFileOutput
 
 // Tells the receiver to start recording to a new file of the specified
 // format, and specifies a delegate that will be notified when recording is

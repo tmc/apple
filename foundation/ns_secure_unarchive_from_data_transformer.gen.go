@@ -114,12 +114,8 @@ func NewNSSecureUnarchiveFromDataTransformer() NSSecureUnarchiveFromDataTransfor
 	return rv
 }
 
-// Deprecated: Use [NewNSSecureUnarchiveFromDataTransformer] instead.
-//
-//go:fix inline
-func NewSecureUnarchiveFromDataTransformer() NSSecureUnarchiveFromDataTransformer {
-	return NewNSSecureUnarchiveFromDataTransformer()
-}
+// Deprecated: use NewNSSecureUnarchiveFromDataTransformer instead.
+var NewSecureUnarchiveFromDataTransformer = NewNSSecureUnarchiveFromDataTransformer
 
 // A list of allowed classes the top-level object in an archive must conform
 // to, for encoding and decoding.

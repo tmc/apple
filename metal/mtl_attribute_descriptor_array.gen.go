@@ -106,12 +106,8 @@ func NewMTLAttributeDescriptorArray() MTLAttributeDescriptorArray {
 	return rv
 }
 
-// Deprecated: Use [NewMTLAttributeDescriptorArray] instead.
-//
-//go:fix inline
-func NewAttributeDescriptorArray() MTLAttributeDescriptorArray {
-	return NewMTLAttributeDescriptorArray()
-}
+// Deprecated: use NewMTLAttributeDescriptorArray instead.
+var NewAttributeDescriptorArray = NewMTLAttributeDescriptorArray
 
 // Returns the state of the specified attribute.
 //

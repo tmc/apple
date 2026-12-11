@@ -155,12 +155,8 @@ func NewCIKernel() CIKernel {
 	return rv
 }
 
-// Deprecated: Use [NewCIKernel] instead.
-//
-//go:fix inline
-func NewKernel() CIKernel {
-	return NewCIKernel()
-}
+// Deprecated: use NewCIKernel instead.
+var NewKernel = NewCIKernel
 
 // Creates a single kernel object using a Metal Shading Language (MSL) kernel
 // function.
@@ -241,12 +237,8 @@ func NewCIKernelWithFunctionNameFromMetalLibraryDataError(name string, data foun
 	return CIKernelFromID(rv), nil
 }
 
-// Deprecated: Use [NewCIKernelWithFunctionNameFromMetalLibraryDataError] instead.
-//
-//go:fix inline
-func NewKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIKernel, error) {
-	return NewCIKernelWithFunctionNameFromMetalLibraryDataError(name, data)
-}
+// Deprecated: use NewCIKernelWithFunctionNameFromMetalLibraryDataError instead.
+var NewKernelWithFunctionNameFromMetalLibraryDataError = NewCIKernelWithFunctionNameFromMetalLibraryDataError
 
 // Creates a single kernel object using a Metal Shading Language kernel
 // function with optional pixel format.
@@ -283,12 +275,8 @@ func NewCIKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name 
 	return CIKernelFromID(rv), nil
 }
 
-// Deprecated: Use [NewCIKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError] instead.
-//
-//go:fix inline
-func NewKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIKernel, error) {
-	return NewCIKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name, data, format)
-}
+// Deprecated: use NewCIKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError instead.
+var NewKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError = NewCIKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError
 
 // Creates a single kernel object.
 //
@@ -316,12 +304,8 @@ func NewCIKernelWithString(string_ string) CIKernel {
 	return CIKernelFromID(rv)
 }
 
-// Deprecated: Use [NewCIKernelWithString] instead.
-//
-//go:fix inline
-func NewKernelWithString(string_ string) CIKernel {
-	return NewCIKernelWithString(string_)
-}
+// Deprecated: use NewCIKernelWithString instead.
+var NewKernelWithString = NewCIKernelWithString
 
 // Sets the selector Core Image uses to query the region of interest for image
 // processing with the kernel.
@@ -414,7 +398,8 @@ func (k CIKernel) SetROISelector(method objc.SEL) {
 // [Core Image Kernel Language Reference]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Reference/CIKernelLangRef/Introduction/Introduction.html#//apple_ref/doc/uid/TP40004397
 // [The Region of Interest]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/CoreImaging/ci_advanced_concepts/ci.advanced_concepts.html#//apple_ref/doc/uid/TP30001185-CH9-SW12
 func (k CIKernel) ApplyWithExtentRoiCallbackArguments(extent corefoundation.CGRect, callback CGRectInt32Handler, args []objectivec.IObject) ICIImage {
-	_block1, _ := NewCGRectInt32Block(callback)
+	_block1, _cleanup1 := NewCGRectInt32Block(callback)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](k.ID, objc.Sel("applyWithExtent:roiCallback:arguments:"), extent, _block1, args)
 	return CIImageFromID(rv)
 }

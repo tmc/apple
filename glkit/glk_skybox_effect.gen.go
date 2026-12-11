@@ -55,12 +55,12 @@ func (gc GLKSkyboxEffectClass) Alloc() GLKSkyboxEffect {
 //
 // At initialization time, your application first creates a compatible context
 // and makes it current. Then, it creates new skybox effect, configures its
-// properties, and calls its [prepareToDraw()] method. Binding the effect
-// causes a shader to be compiled and bound to the current context.
+// properties, and calls its [GLKSkyboxEffect.PrepareToDraw] method. Binding
+// the effect causes a shader to be compiled and bound to the current context.
 //
-// At rendering time, your application calls the effect’s [prepareToDraw()]
-// method to prepare the effect and then calls its [draw()] method to draw the
-// sky box.
+// At rendering time, your application calls the effect’s
+// [GLKSkyboxEffect.PrepareToDraw] method to prepare the effect and then calls
+// its [GLKSkyboxEffect.Draw] method to draw the sky box.
 //
 // # Naming the Effect
 //
@@ -70,8 +70,6 @@ func (gc GLKSkyboxEffectClass) Alloc() GLKSkyboxEffect {
 // # Configuring the Skybox
 //
 //   - [GLKSkyboxEffect.TextureCubeMap]: The texture to apply to the skybox.
-//   - [GLKSkyboxEffect.Center]: The center of the skybox.
-//   - [GLKSkyboxEffect.SetCenter]
 //   - [GLKSkyboxEffect.XSize]: The width of the skybox.
 //   - [GLKSkyboxEffect.SetXSize]
 //   - [GLKSkyboxEffect.YSize]: The height of the skybox.
@@ -84,9 +82,6 @@ func (gc GLKSkyboxEffectClass) Alloc() GLKSkyboxEffect {
 //   - [GLKSkyboxEffect.Transform]: The transform applied before drawing the skybox.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect
-//
-// [draw()]: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect/draw()
-// [prepareToDraw()]: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect/prepareToDraw()
 type GLKSkyboxEffect struct {
 	objectivec.Object
 }
@@ -111,8 +106,6 @@ func GLKSkyboxEffectFromID(id objc.ID) GLKSkyboxEffect {
 // # Configuring the Skybox
 //
 //   - [IGLKSkyboxEffect.TextureCubeMap]: The texture to apply to the skybox.
-//   - [IGLKSkyboxEffect.Center]: The center of the skybox.
-//   - [IGLKSkyboxEffect.SetCenter]
 //   - [IGLKSkyboxEffect.XSize]: The width of the skybox.
 //   - [IGLKSkyboxEffect.SetXSize]
 //   - [IGLKSkyboxEffect.YSize]: The height of the skybox.
@@ -127,6 +120,7 @@ func GLKSkyboxEffectFromID(id objc.ID) GLKSkyboxEffect {
 // See: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect
 type IGLKSkyboxEffect interface {
 	objectivec.IObject
+	GLKNamedEffect
 
 	// Topic: Naming the Effect
 
@@ -138,9 +132,6 @@ type IGLKSkyboxEffect interface {
 
 	// The texture to apply to the skybox.
 	TextureCubeMap() IGLKEffectPropertyTexture
-	// The center of the skybox.
-	Center() GLKVector3
-	SetCenter(value GLKVector3)
 	// The width of the skybox.
 	XSize() unsafe.Pointer
 	SetXSize(value unsafe.Pointer)
@@ -155,9 +146,6 @@ type IGLKSkyboxEffect interface {
 
 	// The transform applied before drawing the skybox.
 	Transform() IGLKEffectPropertyTransform
-
-	// Prepares an effect for OpenGL ES rendering.
-	PrepareToDraw()
 }
 
 // Init initializes the instance.
@@ -177,19 +165,6 @@ func NewGLKSkyboxEffect() GLKSkyboxEffect {
 	class := getGLKSkyboxEffectClass()
 	rv := objc.Send[GLKSkyboxEffect](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-// Prepares an effect for OpenGL ES rendering.
-//
-// # Discussion
-//
-// An effect binds a compiled shader program to the context and returns. Many
-// effects also bind data to other OpenGL state variables—see the
-// appropriate reference for each effect class.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKNamedEffect/prepareToDraw()
-func (g GLKSkyboxEffect) PrepareToDraw() {
-	objc.Send[struct{}](g.ID, objc.Sel("prepareToDraw"))
 }
 
 // A string used to name your effect.
@@ -222,21 +197,6 @@ func (g GLKSkyboxEffect) SetLabel(value string) {
 func (g GLKSkyboxEffect) TextureCubeMap() IGLKEffectPropertyTexture {
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("textureCubeMap"))
 	return GLKEffectPropertyTextureFromID(objc.ID(rv))
-}
-
-// The center of the skybox.
-//
-// # Discussion
-//
-// The property holds the `[x,y,z]` coordinates of the center of the skybox.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect/center
-func (g GLKSkyboxEffect) Center() GLKVector3 {
-	rv := objc.Send[GLKVector3](g.ID, objc.Sel("center"))
-	return GLKVector3(rv)
-}
-func (g GLKSkyboxEffect) SetCenter(value GLKVector3) {
-	objc.Send[struct{}](g.ID, objc.Sel("setCenter:"), value)
 }
 
 // The width of the skybox.

@@ -115,12 +115,8 @@ func NewAVVideoCompositionInstruction() AVVideoCompositionInstruction {
 	return rv
 }
 
-// Deprecated: Use [NewAVVideoCompositionInstruction] instead.
-//
-//go:fix inline
-func NewVideoCompositionInstruction() AVVideoCompositionInstruction {
-	return NewAVVideoCompositionInstruction()
-}
+// Deprecated: use NewAVVideoCompositionInstruction instead.
+var NewVideoCompositionInstruction = NewAVVideoCompositionInstruction
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionInstruction-swift.class/init(coder:)
 func NewAVVideoCompositionInstructionWithCoder(coder foundation.INSCoder) AVVideoCompositionInstruction {
@@ -129,12 +125,8 @@ func NewAVVideoCompositionInstructionWithCoder(coder foundation.INSCoder) AVVide
 	return AVVideoCompositionInstructionFromID(rv)
 }
 
-// Deprecated: Use [NewAVVideoCompositionInstructionWithCoder] instead.
-//
-//go:fix inline
-func NewVideoCompositionInstructionWithCoder(coder foundation.INSCoder) AVVideoCompositionInstruction {
-	return NewAVVideoCompositionInstructionWithCoder(coder)
-}
+// Deprecated: use NewAVVideoCompositionInstructionWithCoder instead.
+var NewVideoCompositionInstructionWithCoder = NewAVVideoCompositionInstructionWithCoder
 
 // A Boolean value that indicates whether the composition contains tweening.
 //
@@ -197,22 +189,6 @@ func (v AVVideoCompositionInstruction) LayerInstructions() []AVVideoCompositionL
 	return objc.ConvertSlice(rv, func(id objc.ID) AVVideoCompositionLayerInstruction {
 		return AVVideoCompositionLayerInstructionFromID(id)
 	})
-}
-
-// The time range to which the instruction applies.
-//
-// # Discussion
-//
-// If the time range is invalid, the video compositor will ignore it. See also
-// the requirements of the [AVVideoCompositionInstruction.TimeRange] property
-// in the array of objects implementing the
-// [AVVideoCompositionInstructionProtocol] protocol as described in the
-// [AVVideoComposition] class’s [AVVideoComposition.Instructions] property.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionInstruction-swift.class/timeRange
-func (v AVVideoCompositionInstruction) TimeRange() coremedia.CMTimeRange {
-	rv := objc.Send[coremedia.CMTimeRange](v.ID, objc.Sel("timeRange"))
-	return coremedia.CMTimeRange(rv)
 }
 
 // A Boolean value that indicates whether the instruction requires post

@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -53,7 +52,6 @@ func (ac AVPlayerItemSegmentClass) Alloc() AVPlayerItemSegment {
 //
 // # Inspecting the segment
 //
-//   - [AVPlayerItemSegment.TimeMapping]: The time mapping for this segment.
 //   - [AVPlayerItemSegment.LoadedTimeRanges]: The time ranges for the segment that have media data is readily available.
 //   - [AVPlayerItemSegment.StartDate]: The date at which a segment starts.
 //   - [AVPlayerItemSegment.InterstitialEvent]: The associated interstitial event for this segment.
@@ -82,7 +80,6 @@ func AVPlayerItemSegmentFromID(id objc.ID) AVPlayerItemSegment {
 //
 // # Inspecting the segment
 //
-//   - [IAVPlayerItemSegment.TimeMapping]: The time mapping for this segment.
 //   - [IAVPlayerItemSegment.LoadedTimeRanges]: The time ranges for the segment that have media data is readily available.
 //   - [IAVPlayerItemSegment.StartDate]: The date at which a segment starts.
 //   - [IAVPlayerItemSegment.InterstitialEvent]: The associated interstitial event for this segment.
@@ -98,8 +95,6 @@ type IAVPlayerItemSegment interface {
 
 	// Topic: Inspecting the segment
 
-	// The time mapping for this segment.
-	TimeMapping() coremedia.CMTimeMapping
 	// The time ranges for the segment that have media data is readily available.
 	LoadedTimeRanges() []foundation.NSValue
 	// The date at which a segment starts.
@@ -127,12 +122,8 @@ func NewAVPlayerItemSegment() AVPlayerItemSegment {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerItemSegment] instead.
-//
-//go:fix inline
-func NewPlayerItemSegment() AVPlayerItemSegment {
-	return NewAVPlayerItemSegment()
-}
+// Deprecated: use NewAVPlayerItemSegment instead.
+var NewPlayerItemSegment = NewAVPlayerItemSegment
 
 // The type content this segment represents.
 //
@@ -140,24 +131,6 @@ func NewPlayerItemSegment() AVPlayerItemSegment {
 func (p AVPlayerItemSegment) SegmentType() AVPlayerItemSegmentType {
 	rv := objc.Send[AVPlayerItemSegmentType](p.ID, objc.Sel("segmentType"))
 	return AVPlayerItemSegmentType(rv)
-}
-
-// The time mapping for this segment.
-//
-// # Discussion
-//
-// The time mapping’s source time range represents the start time and
-// duration in the segment source’s timeline, either the primary item or
-// interstitial event. The target time range represents the start time and
-// duration in the integrated timeline. For interstitial events that occupy a
-// single point, the target’s duration is [zero].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemSegment/timeMapping
-//
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (p AVPlayerItemSegment) TimeMapping() coremedia.CMTimeMapping {
-	rv := objc.Send[coremedia.CMTimeMapping](p.ID, objc.Sel("timeMapping"))
-	return coremedia.CMTimeMapping(rv)
 }
 
 // The time ranges for the segment that have media data is readily available.
@@ -182,8 +155,8 @@ func (p AVPlayerItemSegment) LoadedTimeRanges() []foundation.NSValue {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemSegment/startDate
 func (p AVPlayerItemSegment) StartDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("startDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("startDate"))
+	return foundation.NSDate(rv)
 }
 
 // The associated interstitial event for this segment.

@@ -86,12 +86,8 @@ func NewMPSImageReduceRowMin() MPSImageReduceRowMin {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageReduceRowMin] instead.
-//
-//go:fix inline
-func NewImageReduceRowMin() MPSImageReduceRowMin {
-	return NewMPSImageReduceRowMin()
-}
+// Deprecated: use NewMPSImageReduceRowMin instead.
+var NewImageReduceRowMin = NewMPSImageReduceRowMin
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageReduceRowMinWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMin {
@@ -100,12 +96,8 @@ func NewMPSImageReduceRowMinWithCoder(aDecoder foundation.INSCoder) MPSImageRedu
 	return MPSImageReduceRowMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceRowMinWithCoder] instead.
-//
-//go:fix inline
-func NewImageReduceRowMinWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMin {
-	return NewMPSImageReduceRowMinWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageReduceRowMinWithCoder instead.
+var NewImageReduceRowMinWithCoder = NewMPSImageReduceRowMinWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageReduceRowMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMin {
@@ -114,12 +106,8 @@ func NewMPSImageReduceRowMinWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSImageReduceRowMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceRowMinWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageReduceRowMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMin {
-	return NewMPSImageReduceRowMinWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageReduceRowMinWithCoderDevice instead.
+var NewImageReduceRowMinWithCoderDevice = NewMPSImageReduceRowMinWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceRowMin/init(device:)
 func NewMPSImageReduceRowMinWithDevice(device metal.MTLDevice) MPSImageReduceRowMin {
@@ -128,9 +116,5 @@ func NewMPSImageReduceRowMinWithDevice(device metal.MTLDevice) MPSImageReduceRow
 	return MPSImageReduceRowMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceRowMinWithDevice] instead.
-//
-//go:fix inline
-func NewImageReduceRowMinWithDevice(device metal.MTLDevice) MPSImageReduceRowMin {
-	return NewMPSImageReduceRowMinWithDevice(device)
-}
+// Deprecated: use NewMPSImageReduceRowMinWithDevice instead.
+var NewImageReduceRowMinWithDevice = NewMPSImageReduceRowMinWithDevice

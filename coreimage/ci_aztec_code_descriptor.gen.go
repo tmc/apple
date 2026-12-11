@@ -131,12 +131,8 @@ func NewCIAztecCodeDescriptor() CIAztecCodeDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewCIAztecCodeDescriptor] instead.
-//
-//go:fix inline
-func NewAztecCodeDescriptor() CIAztecCodeDescriptor {
-	return NewCIAztecCodeDescriptor()
-}
+// Deprecated: use NewCIAztecCodeDescriptor instead.
+var NewAztecCodeDescriptor = NewCIAztecCodeDescriptor
 
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
 func NewCIAztecCodeDescriptorWithCoder(coder foundation.INSCoder) CIAztecCodeDescriptor {
@@ -145,12 +141,8 @@ func NewCIAztecCodeDescriptorWithCoder(coder foundation.INSCoder) CIAztecCodeDes
 	return CIAztecCodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIAztecCodeDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewAztecCodeDescriptorWithCoder(coder foundation.INSCoder) CIAztecCodeDescriptor {
-	return NewCIAztecCodeDescriptorWithCoder(coder)
-}
+// Deprecated: use NewCIAztecCodeDescriptorWithCoder instead.
+var NewAztecCodeDescriptorWithCoder = NewCIAztecCodeDescriptorWithCoder
 
 // Initializes an Aztec code descriptor for the given payload and parameters.
 //
@@ -174,12 +166,8 @@ func NewCIAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount(err
 	return CIAztecCodeDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewCIAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount] instead.
-//
-//go:fix inline
-func NewAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount(errorCorrectedPayload foundation.NSData, isCompact bool, layerCount int, dataCodewordCount int) CIAztecCodeDescriptor {
-	return NewCIAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount(errorCorrectedPayload, isCompact, layerCount, dataCodewordCount)
-}
+// Deprecated: use NewCIAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount instead.
+var NewAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount = NewCIAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount
 
 // Initializes an Aztec code descriptor for the given payload and parameters.
 //
@@ -238,8 +226,8 @@ func (_CIAztecCodeDescriptorClass CIAztecCodeDescriptorClass) DescriptorWithPayl
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIAztecCodeDescriptor/errorCorrectedPayload-swift.property
 func (a CIAztecCodeDescriptor) ErrorCorrectedPayload() foundation.NSData {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("errorCorrectedPayload"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](a.ID, objc.Sel("errorCorrectedPayload"))
+	return foundation.NSData(rv)
 }
 
 // A Boolean value telling if the Aztec code is compact.

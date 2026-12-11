@@ -131,12 +131,8 @@ func NewMPSNNOptimizer() MPSNNOptimizer {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNOptimizer] instead.
-//
-//go:fix inline
-func NewOptimizer() MPSNNOptimizer {
-	return NewMPSNNOptimizer()
-}
+// Deprecated: use NewMPSNNOptimizer instead.
+var NewOptimizer = NewMPSNNOptimizer
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNOptimizerWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizer {
@@ -145,12 +141,8 @@ func NewMPSNNOptimizerWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizer {
 	return MPSNNOptimizerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNOptimizerWithCoder] instead.
-//
-//go:fix inline
-func NewOptimizerWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizer {
-	return NewMPSNNOptimizerWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNOptimizerWithCoder instead.
+var NewOptimizerWithCoder = NewMPSNNOptimizerWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSNNOptimizerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizer {
@@ -159,12 +151,8 @@ func NewMPSNNOptimizerWithCoderDevice(aDecoder foundation.INSCoder, device metal
 	return MPSNNOptimizerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNOptimizerWithCoderDevice] instead.
-//
-//go:fix inline
-func NewOptimizerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizer {
-	return NewMPSNNOptimizerWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNOptimizerWithCoderDevice instead.
+var NewOptimizerWithCoderDevice = NewMPSNNOptimizerWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -187,12 +175,8 @@ func NewMPSNNOptimizerWithDevice(device metal.MTLDevice) MPSNNOptimizer {
 	return MPSNNOptimizerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNOptimizerWithDevice] instead.
-//
-//go:fix inline
-func NewOptimizerWithDevice(device metal.MTLDevice) MPSNNOptimizer {
-	return NewMPSNNOptimizerWithDevice(device)
-}
+// Deprecated: use NewMPSNNOptimizerWithDevice instead.
+var NewOptimizerWithDevice = NewMPSNNOptimizerWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizer/setLearningRate(_:)
 func (o MPSNNOptimizer) SetLearningRate(newLearningRate float32) {

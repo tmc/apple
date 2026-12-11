@@ -111,12 +111,8 @@ func NewMPSCNNUpsamplingNearestGradientNode() MPSCNNUpsamplingNearestGradientNod
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNUpsamplingNearestGradientNode] instead.
-//
-//go:fix inline
-func NewCNNUpsamplingNearestGradientNode() MPSCNNUpsamplingNearestGradientNode {
-	return NewMPSCNNUpsamplingNearestGradientNode()
-}
+// Deprecated: use NewMPSCNNUpsamplingNearestGradientNode instead.
+var NewCNNUpsamplingNearestGradientNode = NewMPSCNNUpsamplingNearestGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingNearestGradientNode/init(sourceGradient:sourceImage:gradientState:scaleFactorX:scaleFactorY:)
 func NewMPSCNNUpsamplingNearestGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, scaleFactorX float64, scaleFactorY float64) MPSCNNUpsamplingNearestGradientNode {
@@ -125,12 +121,8 @@ func NewMPSCNNUpsamplingNearestGradientNodeWithSourceGradientSourceImageGradient
 	return MPSCNNUpsamplingNearestGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNUpsamplingNearestGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY] instead.
-//
-//go:fix inline
-func NewCNNUpsamplingNearestGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, scaleFactorX float64, scaleFactorY float64) MPSCNNUpsamplingNearestGradientNode {
-	return NewMPSCNNUpsamplingNearestGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY(sourceGradient, sourceImage, gradientState, scaleFactorX, scaleFactorY)
-}
+// Deprecated: use NewMPSCNNUpsamplingNearestGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY instead.
+var NewCNNUpsamplingNearestGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY = NewMPSCNNUpsamplingNearestGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingNearestGradientNode/init(sourceGradient:sourceImage:gradientState:scaleFactorX:scaleFactorY:)
 func (c MPSCNNUpsamplingNearestGradientNode) InitWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, scaleFactorX float64, scaleFactorY float64) MPSCNNUpsamplingNearestGradientNode {

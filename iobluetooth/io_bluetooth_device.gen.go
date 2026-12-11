@@ -320,12 +320,8 @@ func NewIOBluetoothDevice() IOBluetoothDevice {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothDevice] instead.
-//
-//go:fix inline
-func NewBluetoothDevice() IOBluetoothDevice {
-	return NewIOBluetoothDevice()
-}
+// Deprecated: use NewIOBluetoothDevice instead.
+var NewBluetoothDevice = NewIOBluetoothDevice
 
 // Returns the IOBluetoothDevice object for the given BluetoothDeviceAddress
 //
@@ -347,12 +343,8 @@ func NewIOBluetoothDeviceWithAddress(address *BluetoothDeviceAddress) IOBluetoot
 	return IOBluetoothDeviceFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothDeviceWithAddress] instead.
-//
-//go:fix inline
-func NewBluetoothDeviceWithAddress(address *BluetoothDeviceAddress) IOBluetoothDevice {
-	return NewIOBluetoothDeviceWithAddress(address)
-}
+// Deprecated: use NewIOBluetoothDeviceWithAddress instead.
+var NewBluetoothDeviceWithAddress = NewIOBluetoothDeviceWithAddress
 
 // Returns the IOBluetoothDevice object for the given BluetoothDeviceAddress
 //
@@ -375,12 +367,8 @@ func NewIOBluetoothDeviceWithAddressString(address string) IOBluetoothDevice {
 	return IOBluetoothDeviceFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothDeviceWithAddressString] instead.
-//
-//go:fix inline
-func NewBluetoothDeviceWithAddressString(address string) IOBluetoothDevice {
-	return NewIOBluetoothDeviceWithAddressString(address)
-}
+// Deprecated: use NewIOBluetoothDeviceWithAddressString instead.
+var NewBluetoothDeviceWithAddressString = NewIOBluetoothDeviceWithAddressString
 
 // Adds the target device to the user’s favorite devices list.
 //
@@ -483,8 +471,8 @@ func (b IOBluetoothDevice) GetEncryptionMode() BluetoothHCIEncryptionMode {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/getLastInquiryUpdate()
 func (b IOBluetoothDevice) GetLastInquiryUpdate() foundation.NSDate {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("getLastInquiryUpdate"))
-	return foundation.NSDateFromID(rv)
+	rv := objc.Send[foundation.NSDate](b.ID, objc.Sel("getLastInquiryUpdate"))
+	return foundation.NSDate(rv)
 }
 
 // Get the date/time of the last SDP query.
@@ -496,8 +484,8 @@ func (b IOBluetoothDevice) GetLastInquiryUpdate() foundation.NSDate {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/getLastServicesUpdate()
 func (b IOBluetoothDevice) GetLastServicesUpdate() foundation.NSDate {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("getLastServicesUpdate"))
-	return foundation.NSDateFromID(rv)
+	rv := objc.Send[foundation.NSDate](b.ID, objc.Sel("getLastServicesUpdate"))
+	return foundation.NSDate(rv)
 }
 
 // Get the link type for the baseband connection.
@@ -1134,8 +1122,8 @@ func (b IOBluetoothDevice) RawRSSI() BluetoothHCIRSSIValue {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/recentAccessDate()
 func (b IOBluetoothDevice) RecentAccessDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("recentAccessDate"))
-	return foundation.NSDateFromID(rv)
+	rv := objc.Send[foundation.NSDate](b.ID, objc.Sel("recentAccessDate"))
+	return foundation.NSDate(rv)
 }
 
 // Allows a client to register for device disconnect notification.
@@ -1509,8 +1497,8 @@ func (b IOBluetoothDevice) IsHandsFreeDevice() bool {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/lastNameUpdate
 func (b IOBluetoothDevice) LastNameUpdate() foundation.NSDate {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("lastNameUpdate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](b.ID, objc.Sel("lastNameUpdate"))
+	return foundation.NSDate(rv)
 }
 
 // Get the human readable name of the remote device.

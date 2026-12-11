@@ -199,9 +199,7 @@ func (mc MPSImageClass) Alloc() MPSImage {
 //
 // # Methods to Read and Write Raw Data
 //
-//   - [MPSImage.ReadBytesDataLayoutBytesPerRowRegionFeatureChannelInfoImageIndex]
 //   - [MPSImage.ReadBytesDataLayoutImageIndex]
-//   - [MPSImage.WriteBytesDataLayoutBytesPerRowRegionFeatureChannelInfoImageIndex]
 //   - [MPSImage.WriteBytesDataLayoutImageIndex]
 //
 // # Properties
@@ -229,12 +227,9 @@ func (mc MPSImageClass) Alloc() MPSImage {
 //
 //   - [MPSImage.BatchRepresentation]
 //   - [MPSImage.BatchRepresentationWithSubRange]
-//   - [MPSImage.ReadBytesDataLayoutBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex]
 //   - [MPSImage.ResourceSize]
 //   - [MPSImage.SubImageWithFeatureChannelRange]
 //   - [MPSImage.SynchronizeOnCommandBuffer]
-//   - [MPSImage.WriteBytesDataLayoutBytesPerColumnBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex]
-//   - [MPSImage.WriteBytesDataLayoutBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage
 //
@@ -272,9 +267,7 @@ func MPSImageFromID(id objc.ID) MPSImage {
 //
 // # Methods to Read and Write Raw Data
 //
-//   - [IMPSImage.ReadBytesDataLayoutBytesPerRowRegionFeatureChannelInfoImageIndex]
 //   - [IMPSImage.ReadBytesDataLayoutImageIndex]
-//   - [IMPSImage.WriteBytesDataLayoutBytesPerRowRegionFeatureChannelInfoImageIndex]
 //   - [IMPSImage.WriteBytesDataLayoutImageIndex]
 //
 // # Properties
@@ -302,12 +295,9 @@ func MPSImageFromID(id objc.ID) MPSImage {
 //
 //   - [IMPSImage.BatchRepresentation]
 //   - [IMPSImage.BatchRepresentationWithSubRange]
-//   - [IMPSImage.ReadBytesDataLayoutBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex]
 //   - [IMPSImage.ResourceSize]
 //   - [IMPSImage.SubImageWithFeatureChannelRange]
 //   - [IMPSImage.SynchronizeOnCommandBuffer]
-//   - [IMPSImage.WriteBytesDataLayoutBytesPerColumnBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex]
-//   - [IMPSImage.WriteBytesDataLayoutBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage
 type IMPSImage interface {
@@ -328,9 +318,7 @@ type IMPSImage interface {
 
 	// Topic: Methods to Read and Write Raw Data
 
-	ReadBytesDataLayoutBytesPerRowRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerRow uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint)
 	ReadBytesDataLayoutImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, imageIndex uint)
-	WriteBytesDataLayoutBytesPerRowRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerRow uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint)
 	WriteBytesDataLayoutImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, imageIndex uint)
 
 	// Topic: Properties
@@ -370,12 +358,9 @@ type IMPSImage interface {
 
 	BatchRepresentation() MPSImageBatch
 	BatchRepresentationWithSubRange(subRange foundation.NSRange) MPSImageBatch
-	ReadBytesDataLayoutBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerRow uint, bytesPerImage uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint)
 	ResourceSize() uint
 	SubImageWithFeatureChannelRange(range_ foundation.NSRange) IMPSImage
 	SynchronizeOnCommandBuffer(commandBuffer metal.MTLCommandBuffer)
-	WriteBytesDataLayoutBytesPerColumnBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerColumn uint, bytesPerRow uint, bytesPerImage uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint)
-	WriteBytesDataLayoutBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerRow uint, bytesPerImage uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint)
 }
 
 // Init initializes the instance.
@@ -397,12 +382,8 @@ func NewMPSImage() MPSImage {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImage] instead.
-//
-//go:fix inline
-func NewImage() MPSImage {
-	return NewMPSImage()
-}
+// Deprecated: use NewMPSImage instead.
+var NewImage = NewMPSImage
 
 // Initializes an empty image.
 //
@@ -426,12 +407,8 @@ func NewMPSImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescripto
 	return MPSImageFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageWithDeviceImageDescriptor] instead.
-//
-//go:fix inline
-func NewImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescriptor IMPSImageDescriptor) MPSImage {
-	return NewMPSImageWithDeviceImageDescriptor(device, imageDescriptor)
-}
+// Deprecated: use NewMPSImageWithDeviceImageDescriptor instead.
+var NewImageWithDeviceImageDescriptor = NewMPSImageWithDeviceImageDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/init(parentImage:sliceRange:featureChannels:)
 func NewMPSImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSImage {
@@ -440,12 +417,8 @@ func NewMPSImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, slice
 	return MPSImageFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageWithParentImageSliceRangeFeatureChannels] instead.
-//
-//go:fix inline
-func NewImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSImage {
-	return NewMPSImageWithParentImageSliceRangeFeatureChannels(parent, sliceRange, featureChannels)
-}
+// Deprecated: use NewMPSImageWithParentImageSliceRangeFeatureChannels instead.
+var NewImageWithParentImageSliceRangeFeatureChannels = NewMPSImageWithParentImageSliceRangeFeatureChannels
 
 // Initializes an image from a texture. The user-allocated texture has been
 // created for a specific number of feature channels and number of images.
@@ -493,12 +466,8 @@ func NewMPSImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChan
 	return MPSImageFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageWithTextureFeatureChannels] instead.
-//
-//go:fix inline
-func NewImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChannels uint) MPSImage {
-	return NewMPSImageWithTextureFeatureChannels(texture, featureChannels)
-}
+// Deprecated: use NewMPSImageWithTextureFeatureChannels instead.
+var NewImageWithTextureFeatureChannels = NewMPSImageWithTextureFeatureChannels
 
 // Initializes an empty image.
 //
@@ -599,19 +568,9 @@ func (i MPSImage) SetPurgeableState(state MPSPurgeableState) MPSPurgeableState {
 	return MPSPurgeableState(rv)
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/readBytes(_:dataLayout:bytesPerRow:region:featureChannelInfo:imageIndex:)
-func (i MPSImage) ReadBytesDataLayoutBytesPerRowRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerRow uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint) {
-	objc.Send[struct{}](i.ID, objc.Sel("readBytes:dataLayout:bytesPerRow:region:featureChannelInfo:imageIndex:"), dataBytes, dataLayout, bytesPerRow, region, featureChannelInfo, imageIndex)
-}
-
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/readBytes(_:dataLayout:imageIndex:)
 func (i MPSImage) ReadBytesDataLayoutImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, imageIndex uint) {
 	objc.Send[struct{}](i.ID, objc.Sel("readBytes:dataLayout:imageIndex:"), dataBytes, dataLayout, imageIndex)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/writeBytes(_:dataLayout:bytesPerRow:region:featureChannelInfo:imageIndex:)
-func (i MPSImage) WriteBytesDataLayoutBytesPerRowRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerRow uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint) {
-	objc.Send[struct{}](i.ID, objc.Sel("writeBytes:dataLayout:bytesPerRow:region:featureChannelInfo:imageIndex:"), dataBytes, dataLayout, bytesPerRow, region, featureChannelInfo, imageIndex)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/writeBytes(_:dataLayout:imageIndex:)
@@ -631,11 +590,6 @@ func (i MPSImage) BatchRepresentationWithSubRange(subRange foundation.NSRange) M
 	return MPSImageBatch(rv)
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/readBytes(_:dataLayout:bytesPerRow:bytesPerImage:region:featureChannelInfo:imageIndex:)
-func (i MPSImage) ReadBytesDataLayoutBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerRow uint, bytesPerImage uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint) {
-	objc.Send[struct{}](i.ID, objc.Sel("readBytes:dataLayout:bytesPerRow:bytesPerImage:region:featureChannelInfo:imageIndex:"), dataBytes, dataLayout, bytesPerRow, bytesPerImage, region, featureChannelInfo, imageIndex)
-}
-
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/resourceSize()
 func (i MPSImage) ResourceSize() uint {
 	rv := objc.Send[uint](i.ID, objc.Sel("resourceSize"))
@@ -651,16 +605,6 @@ func (i MPSImage) SubImageWithFeatureChannelRange(range_ foundation.NSRange) IMP
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/synchronize(on:)
 func (i MPSImage) SynchronizeOnCommandBuffer(commandBuffer metal.MTLCommandBuffer) {
 	objc.Send[struct{}](i.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/writeBytes(_:dataLayout:bytesPerColumn:bytesPerRow:bytesPerImage:region:featureChannelInfo:imageIndex:)
-func (i MPSImage) WriteBytesDataLayoutBytesPerColumnBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerColumn uint, bytesPerRow uint, bytesPerImage uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint) {
-	objc.Send[struct{}](i.ID, objc.Sel("writeBytes:dataLayout:bytesPerColumn:bytesPerRow:bytesPerImage:region:featureChannelInfo:imageIndex:"), dataBytes, dataLayout, bytesPerColumn, bytesPerRow, bytesPerImage, region, featureChannelInfo, imageIndex)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/writeBytes(_:dataLayout:bytesPerRow:bytesPerImage:region:featureChannelInfo:imageIndex:)
-func (i MPSImage) WriteBytesDataLayoutBytesPerRowBytesPerImageRegionFeatureChannelInfoImageIndex(dataBytes unsafe.Pointer, dataLayout MPSDataLayout, bytesPerRow uint, bytesPerImage uint, region metal.MTLRegion, featureChannelInfo MPSImageReadWriteParams, imageIndex uint) {
-	objc.Send[struct{}](i.ID, objc.Sel("writeBytes:dataLayout:bytesPerRow:bytesPerImage:region:featureChannelInfo:imageIndex:"), dataBytes, dataLayout, bytesPerRow, bytesPerImage, region, featureChannelInfo, imageIndex)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/defaultAllocator()

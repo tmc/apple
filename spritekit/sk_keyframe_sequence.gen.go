@@ -210,12 +210,8 @@ func NewSKKeyframeSequence() SKKeyframeSequence {
 	return rv
 }
 
-// Deprecated: Use [NewSKKeyframeSequence] instead.
-//
-//go:fix inline
-func NewKeyframeSequence() SKKeyframeSequence {
-	return NewSKKeyframeSequence()
-}
+// Deprecated: use NewSKKeyframeSequence instead.
+var NewKeyframeSequence = NewSKKeyframeSequence
 
 // Initializes a new keyframe sequence.
 //
@@ -234,12 +230,8 @@ func NewSKKeyframeSequenceWithCapacity(numItems uint) SKKeyframeSequence {
 	return SKKeyframeSequenceFromID(rv)
 }
 
-// Deprecated: Use [NewSKKeyframeSequenceWithCapacity] instead.
-//
-//go:fix inline
-func NewKeyframeSequenceWithCapacity(numItems uint) SKKeyframeSequence {
-	return NewSKKeyframeSequenceWithCapacity(numItems)
-}
+// Deprecated: use NewSKKeyframeSequenceWithCapacity instead.
+var NewKeyframeSequenceWithCapacity = NewSKKeyframeSequenceWithCapacity
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/init(coder:)
 func NewSKKeyframeSequenceWithCoder(aDecoder foundation.INSCoder) SKKeyframeSequence {
@@ -248,12 +240,8 @@ func NewSKKeyframeSequenceWithCoder(aDecoder foundation.INSCoder) SKKeyframeSequ
 	return SKKeyframeSequenceFromID(rv)
 }
 
-// Deprecated: Use [NewSKKeyframeSequenceWithCoder] instead.
-//
-//go:fix inline
-func NewKeyframeSequenceWithCoder(aDecoder foundation.INSCoder) SKKeyframeSequence {
-	return NewSKKeyframeSequenceWithCoder(aDecoder)
-}
+// Deprecated: use NewSKKeyframeSequenceWithCoder instead.
+var NewKeyframeSequenceWithCoder = NewSKKeyframeSequenceWithCoder
 
 // Initializes a keyframe sequence with an initial set of values and times.
 //
@@ -280,12 +268,8 @@ func NewSKKeyframeSequenceWithKeyframeValuesTimes(values foundation.INSArray, ti
 	return SKKeyframeSequenceFromID(rv)
 }
 
-// Deprecated: Use [NewSKKeyframeSequenceWithKeyframeValuesTimes] instead.
-//
-//go:fix inline
-func NewKeyframeSequenceWithKeyframeValuesTimes(values foundation.INSArray, times []foundation.NSNumber) SKKeyframeSequence {
-	return NewSKKeyframeSequenceWithKeyframeValuesTimes(values, times)
-}
+// Deprecated: use NewSKKeyframeSequenceWithKeyframeValuesTimes instead.
+var NewKeyframeSequenceWithKeyframeValuesTimes = NewSKKeyframeSequenceWithKeyframeValuesTimes
 
 // Initializes a keyframe sequence with an initial set of values and times.
 //

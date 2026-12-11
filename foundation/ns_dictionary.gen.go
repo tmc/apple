@@ -512,12 +512,8 @@ func NewNSDictionary() NSDictionary {
 	return rv
 }
 
-// Deprecated: Use [NewNSDictionary] instead.
-//
-//go:fix inline
-func NewDictionary() NSDictionary {
-	return NewNSDictionary()
-}
+// Deprecated: use NewNSDictionary instead.
+var NewDictionary = NewNSDictionary
 
 // Creates a dictionary initialized from data in the provided unarchiver.
 //
@@ -530,12 +526,8 @@ func NewNSDictionaryWithCoder(coder INSCoder) NSDictionary {
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: Use [NewNSDictionaryWithCoder] instead.
-//
-//go:fix inline
-func NewDictionaryWithCoder(coder INSCoder) NSDictionary {
-	return NewNSDictionaryWithCoder(coder)
-}
+// Deprecated: use NewNSDictionaryWithCoder instead.
+var NewDictionaryWithCoder = NewNSDictionaryWithCoder
 
 // Initializes a newly allocated dictionary using the keys and values found at
 // a given URL.
@@ -580,12 +572,8 @@ func NewNSDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
 	return NSDictionaryFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSDictionaryWithContentsOfURLError] instead.
-//
-//go:fix inline
-func NewDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
-	return NewNSDictionaryWithContentsOfURLError(url)
-}
+// Deprecated: use NewNSDictionaryWithContentsOfURLError instead.
+var NewDictionaryWithContentsOfURLError = NewNSDictionaryWithContentsOfURLError
 
 // Initializes a newly allocated dictionary by placing in it the keys and
 // values contained in another given dictionary.
@@ -605,12 +593,8 @@ func NewNSDictionaryWithDictionary(otherDictionary INSDictionary) NSDictionary {
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: Use [NewNSDictionaryWithDictionary] instead.
-//
-//go:fix inline
-func NewDictionaryWithDictionary(otherDictionary INSDictionary) NSDictionary {
-	return NewNSDictionaryWithDictionary(otherDictionary)
-}
+// Deprecated: use NewNSDictionaryWithDictionary instead.
+var NewDictionaryWithDictionary = NewNSDictionaryWithDictionary
 
 // Initializes a newly allocated dictionary using the objects contained in
 // another given dictionary.
@@ -653,12 +637,8 @@ func NewNSDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag 
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: Use [NewNSDictionaryWithDictionaryCopyItems] instead.
-//
-//go:fix inline
-func NewDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag bool) NSDictionary {
-	return NewNSDictionaryWithDictionaryCopyItems(otherDictionary, flag)
-}
+// Deprecated: use NewNSDictionaryWithDictionaryCopyItems instead.
+var NewDictionaryWithDictionaryCopyItems = NewNSDictionaryWithDictionaryCopyItems
 
 // Creates a dictionary containing a given key and value.
 //
@@ -685,12 +665,8 @@ func NewNSDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) N
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: Use [NewNSDictionaryWithObjectForKey] instead.
-//
-//go:fix inline
-func NewDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) NSDictionary {
-	return NewNSDictionaryWithObjectForKey(object, key)
-}
+// Deprecated: use NewNSDictionaryWithObjectForKey instead.
+var NewDictionaryWithObjectForKey = NewNSDictionaryWithObjectForKey
 
 // Initializes a newly allocated dictionary with entries constructed from the
 // specified set of values and keys.
@@ -717,12 +693,8 @@ func NewNSDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSDiction
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: Use [NewNSDictionaryWithObjectsAndKeys] instead.
-//
-//go:fix inline
-func NewDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSDictionary {
-	return NewNSDictionaryWithObjectsAndKeys(firstObject)
-}
+// Deprecated: use NewNSDictionaryWithObjectsAndKeys instead.
+var NewDictionaryWithObjectsAndKeys = NewNSDictionaryWithObjectsAndKeys
 
 // Initializes a newly allocated dictionary with key-value pairs constructed
 // from the provided arrays of keys and objects.
@@ -746,12 +718,8 @@ func NewNSDictionaryWithObjectsForKeys(objects []objectivec.IObject, keys []obje
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: Use [NewNSDictionaryWithObjectsForKeys] instead.
-//
-//go:fix inline
-func NewDictionaryWithObjectsForKeys(objects []objectivec.IObject, keys []objectivec.IObject) NSDictionary {
-	return NewNSDictionaryWithObjectsForKeys(objects, keys)
-}
+// Deprecated: use NewNSDictionaryWithObjectsForKeys instead.
+var NewDictionaryWithObjectsForKeys = NewNSDictionaryWithObjectsForKeys
 
 // Initializes a newly allocated dictionary with key-value pairs constructed
 // from the provided arrays of keys and objects.

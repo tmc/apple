@@ -61,11 +61,6 @@ func (sc SKWarpGeometryGridClass) Alloc() SKWarpGeometryGrid {
 //   - [SKWarpGeometryGrid.NumberOfRows]: The object’s number of rows.
 //   - [SKWarpGeometryGrid.VertexCount]: The object’s total number of vertices.
 //
-// # Accessing or Setting Grid Vertices
-//
-//   - [SKWarpGeometryGrid.DestPositionAtIndex]: Returns the destination position of a vertex.
-//   - [SKWarpGeometryGrid.SourcePositionAtIndex]: Returns the source position of a vertex.
-//
 // See: https://developer.apple.com/documentation/SpriteKit/SKWarpGeometryGrid
 type SKWarpGeometryGrid struct {
 	SKWarpGeometry
@@ -90,11 +85,6 @@ func SKWarpGeometryGridFromID(id objc.ID) SKWarpGeometryGrid {
 //   - [ISKWarpGeometryGrid.NumberOfRows]: The object’s number of rows.
 //   - [ISKWarpGeometryGrid.VertexCount]: The object’s total number of vertices.
 //
-// # Accessing or Setting Grid Vertices
-//
-//   - [ISKWarpGeometryGrid.DestPositionAtIndex]: Returns the destination position of a vertex.
-//   - [ISKWarpGeometryGrid.SourcePositionAtIndex]: Returns the source position of a vertex.
-//
 // See: https://developer.apple.com/documentation/SpriteKit/SKWarpGeometryGrid
 type ISKWarpGeometryGrid interface {
 	ISKWarpGeometry
@@ -107,13 +97,6 @@ type ISKWarpGeometryGrid interface {
 	NumberOfRows() int
 	// The object’s total number of vertices.
 	VertexCount() int
-
-	// Topic: Accessing or Setting Grid Vertices
-
-	// Returns the destination position of a vertex.
-	DestPositionAtIndex(index int) [2]float32
-	// Returns the source position of a vertex.
-	SourcePositionAtIndex(index int) [2]float32
 }
 
 // Init initializes the instance.
@@ -135,12 +118,8 @@ func NewSKWarpGeometryGrid() SKWarpGeometryGrid {
 	return rv
 }
 
-// Deprecated: Use [NewSKWarpGeometryGrid] instead.
-//
-//go:fix inline
-func NewWarpGeometryGrid() SKWarpGeometryGrid {
-	return NewSKWarpGeometryGrid()
-}
+// Deprecated: use NewSKWarpGeometryGrid instead.
+var NewWarpGeometryGrid = NewSKWarpGeometryGrid
 
 // Tells you when to intialize a grid that was loaded from an archive.
 //
@@ -151,12 +130,8 @@ func NewSKWarpGeometryGridWithCoder(aDecoder foundation.INSCoder) SKWarpGeometry
 	return SKWarpGeometryGridFromID(rv)
 }
 
-// Deprecated: Use [NewSKWarpGeometryGridWithCoder] instead.
-//
-//go:fix inline
-func NewWarpGeometryGridWithCoder(aDecoder foundation.INSCoder) SKWarpGeometryGrid {
-	return NewSKWarpGeometryGridWithCoder(aDecoder)
-}
+// Deprecated: use NewSKWarpGeometryGridWithCoder instead.
+var NewWarpGeometryGridWithCoder = NewSKWarpGeometryGridWithCoder
 
 // Creates a warp geometry grid of a specified size.
 //
@@ -184,50 +159,8 @@ func NewSKWarpGeometryGridWithColumnsRows(cols int, rows int) SKWarpGeometryGrid
 	return SKWarpGeometryGridFromID(rv)
 }
 
-// Deprecated: Use [NewSKWarpGeometryGridWithColumnsRows] instead.
-//
-//go:fix inline
-func NewWarpGeometryGridWithColumnsRows(cols int, rows int) SKWarpGeometryGrid {
-	return NewSKWarpGeometryGridWithColumnsRows(cols, rows)
-}
-
-// Returns the destination position of a vertex.
-//
-// index: The index of the position vertex to query.
-//
-// # Return Value
-//
-// The normalized position of the specified vertex in `destPositions`.
-//
-// # Discussion
-//
-// The specified index must be between 0 and the warp geometry grid’s
-// [SKWarpGeometryGrid.VertexCount] `- 1`.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKWarpGeometryGrid/destPosition(at:)
-func (w SKWarpGeometryGrid) DestPositionAtIndex(index int) [2]float32 {
-	rv := objc.Send[[2]float32](w.ID, objc.Sel("destPositionAtIndex:"), index)
-	return [2]float32(rv)
-}
-
-// Returns the source position of a vertex.
-//
-// index: The index of the position vertex to query.
-//
-// # Return Value
-//
-// The normalized position of the specified vertex in `sourcePositions`.
-//
-// # Discussion
-//
-// The specified index must be between 0 and the warp geometry grid’s
-// [SKWarpGeometryGrid.VertexCount] `- 1`.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKWarpGeometryGrid/sourcePosition(at:)
-func (w SKWarpGeometryGrid) SourcePositionAtIndex(index int) [2]float32 {
-	rv := objc.Send[[2]float32](w.ID, objc.Sel("sourcePositionAtIndex:"), index)
-	return [2]float32(rv)
-}
+// Deprecated: use NewSKWarpGeometryGridWithColumnsRows instead.
+var NewWarpGeometryGridWithColumnsRows = NewSKWarpGeometryGridWithColumnsRows
 
 // The object’s number of columns.
 //

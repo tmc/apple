@@ -211,6 +211,6 @@ func (c CKAsset) InitWithFileURL(fileURL foundation.NSURL) CKAsset {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKAsset/fileURL
 func (c CKAsset) FileURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("fileURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("fileURL"))
+	return foundation.NSURL(rv)
 }

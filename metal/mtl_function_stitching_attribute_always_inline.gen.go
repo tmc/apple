@@ -93,11 +93,7 @@ func NewMTLFunctionStitchingAttributeAlwaysInline() MTLFunctionStitchingAttribut
 	return rv
 }
 
-// Deprecated: Use [NewMTLFunctionStitchingAttributeAlwaysInline] instead.
-//
-//go:fix inline
-func NewFunctionStitchingAttributeAlwaysInline() MTLFunctionStitchingAttributeAlwaysInline {
-	return NewMTLFunctionStitchingAttributeAlwaysInline()
-}
+// Deprecated: use NewMTLFunctionStitchingAttributeAlwaysInline instead.
+var NewFunctionStitchingAttributeAlwaysInline = NewMTLFunctionStitchingAttributeAlwaysInline
 
 // Protocol methods for MTLFunctionStitchingAttribute

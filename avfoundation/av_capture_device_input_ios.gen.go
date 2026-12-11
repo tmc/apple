@@ -5,7 +5,6 @@
 package avfoundation
 
 import (
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -97,42 +96,4 @@ func (c AVCaptureDeviceInput) UnifiedAutoExposureDefaultsEnabled() bool {
 }
 func (c AVCaptureDeviceInput) SetUnifiedAutoExposureDefaultsEnabled(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setUnifiedAutoExposureDefaultsEnabled:"), value)
-}
-
-// A time value that acts as a modifier to a capture device’s active video
-// minimum frame duration.
-//
-// # Discussion
-//
-// A capture device’s [AVCaptureDevice.ActiveVideoMinFrameDuration] property
-// is the reciprocal of its active maximum frame rate. To limit the maximum
-// frame rate of the capture device, you may set
-// [AVCaptureDevice.ActiveVideoMinFrameDuration] to a value supported by the
-// device’s [AVCaptureDevice.ActiveFormat]. Changes you make to the
-// device’s [AVCaptureDevice.ActiveVideoMinFrameDuration] value take effect
-// immediately without disrupting preview. Therefore, [AVCaptureSession] must
-// always allocate sufficient resources to allow the device to run at its
-// active format’s maximum frame rate.
-//
-// If you wish to use a particular device format but run it only at lower
-// frame rates (for instance, only run a 1080p240 fps format at a maximum
-// frame rate of 60), set the input’s
-// [AVCaptureDeviceInput.VideoMinFrameDurationOverride] property to the
-// reciprocal of the maximum frame rate you intend to use before starting the
-// session (or within a [AVCaptureSession.BeginConfiguration] /
-// [AVCaptureSession.CommitConfiguration] block while running the session).
-//
-// This property’s default value is [invalid]. When you remove a device
-// input from a session and then add it back, this property reverts to its
-// default value.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeviceInput/videoMinFrameDurationOverride
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVCaptureDeviceInput) VideoMinFrameDurationOverride() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("videoMinFrameDurationOverride"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureDeviceInput) SetVideoMinFrameDurationOverride(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setVideoMinFrameDurationOverride:"), value)
 }

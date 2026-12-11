@@ -92,12 +92,8 @@ func NewMPSCNNNeuronAbsolute() MPSCNNNeuronAbsolute {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNNeuronAbsolute] instead.
-//
-//go:fix inline
-func NewCNNNeuronAbsolute() MPSCNNNeuronAbsolute {
-	return NewMPSCNNNeuronAbsolute()
-}
+// Deprecated: use NewMPSCNNNeuronAbsolute instead.
+var NewCNNNeuronAbsolute = NewMPSCNNNeuronAbsolute
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNNeuronAbsoluteWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronAbsolute {
@@ -106,12 +102,8 @@ func NewMPSCNNNeuronAbsoluteWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuron
 	return MPSCNNNeuronAbsoluteFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronAbsoluteWithCoder] instead.
-//
-//go:fix inline
-func NewCNNNeuronAbsoluteWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronAbsolute {
-	return NewMPSCNNNeuronAbsoluteWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNNeuronAbsoluteWithCoder instead.
+var NewCNNNeuronAbsoluteWithCoder = NewMPSCNNNeuronAbsoluteWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
 func NewMPSCNNNeuronAbsoluteWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronAbsolute {
@@ -120,12 +112,8 @@ func NewMPSCNNNeuronAbsoluteWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSCNNNeuronAbsoluteFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronAbsoluteWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNNeuronAbsoluteWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronAbsolute {
-	return NewMPSCNNNeuronAbsoluteWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNNeuronAbsoluteWithCoderDevice instead.
+var NewCNNNeuronAbsoluteWithCoderDevice = NewMPSCNNNeuronAbsoluteWithCoderDevice
 
 // Initializes an absolute neuron filter.
 //
@@ -142,12 +130,8 @@ func NewMPSCNNNeuronAbsoluteWithDevice(device metal.MTLDevice) MPSCNNNeuronAbsol
 	return MPSCNNNeuronAbsoluteFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronAbsoluteWithDevice] instead.
-//
-//go:fix inline
-func NewCNNNeuronAbsoluteWithDevice(device metal.MTLDevice) MPSCNNNeuronAbsolute {
-	return NewMPSCNNNeuronAbsoluteWithDevice(device)
-}
+// Deprecated: use NewMPSCNNNeuronAbsoluteWithDevice instead.
+var NewCNNNeuronAbsoluteWithDevice = NewMPSCNNNeuronAbsoluteWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
 func NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronAbsolute {
@@ -156,9 +140,5 @@ func NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor(device metal.MTLDevice, n
 	return MPSCNNNeuronAbsoluteFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor] instead.
-//
-//go:fix inline
-func NewCNNNeuronAbsoluteWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronAbsolute {
-	return NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor(device, neuronDescriptor)
-}
+// Deprecated: use NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor instead.
+var NewCNNNeuronAbsoluteWithDeviceNeuronDescriptor = NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor

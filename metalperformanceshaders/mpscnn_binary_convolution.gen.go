@@ -204,12 +204,8 @@ func NewMPSCNNBinaryConvolution() MPSCNNBinaryConvolution {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolution] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolution() MPSCNNBinaryConvolution {
-	return NewMPSCNNBinaryConvolution()
-}
+// Deprecated: use NewMPSCNNBinaryConvolution instead.
+var NewCNNBinaryConvolution = NewMPSCNNBinaryConvolution
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNBinaryConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryConvolution {
@@ -218,12 +214,8 @@ func NewMPSCNNBinaryConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNBin
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionWithCoder] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryConvolution {
-	return NewMPSCNNBinaryConvolutionWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionWithCoder instead.
+var NewCNNBinaryConvolutionWithCoder = NewMPSCNNBinaryConvolutionWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryConvolution/init(coder:device:)
 func NewMPSCNNBinaryConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryConvolution {
@@ -232,12 +224,8 @@ func NewMPSCNNBinaryConvolutionWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryConvolution {
-	return NewMPSCNNBinaryConvolutionWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionWithCoderDevice instead.
+var NewCNNBinaryConvolutionWithCoderDevice = NewMPSCNNBinaryConvolutionWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNBinaryConvolutionWithDevice(device metal.MTLDevice) MPSCNNBinaryConvolution {
@@ -246,12 +234,8 @@ func NewMPSCNNBinaryConvolutionWithDevice(device metal.MTLDevice) MPSCNNBinaryCo
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionWithDevice] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionWithDevice(device metal.MTLDevice) MPSCNNBinaryConvolution {
-	return NewMPSCNNBinaryConvolutionWithDevice(device)
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionWithDevice instead.
+var NewCNNBinaryConvolutionWithDevice = NewMPSCNNBinaryConvolutionWithDevice
 
 // Initializes a binary convolution kernel.
 //
@@ -262,12 +246,8 @@ func NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputSca
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolution {
-	return NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device, convolutionData, outputBiasTerms, outputScaleTerms, inputBiasTerms, inputScaleTerms, type_, flags)
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags instead.
+var NewCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags = NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags
 
 // Initializes a binary convolution kernel.
 //
@@ -278,12 +258,8 @@ func NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags(devi
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolution {
-	return NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags(device, convolutionData, scaleValue, type_, flags)
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags instead.
+var NewCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags = NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags
 
 // Initializes a binary convolution kernel.
 //

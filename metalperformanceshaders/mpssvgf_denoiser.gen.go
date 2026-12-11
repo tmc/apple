@@ -140,12 +140,8 @@ func NewMPSSVGFDenoiser() MPSSVGFDenoiser {
 	return rv
 }
 
-// Deprecated: Use [NewMPSSVGFDenoiser] instead.
-//
-//go:fix inline
-func NewSVGFDenoiser() MPSSVGFDenoiser {
-	return NewMPSSVGFDenoiser()
-}
+// Deprecated: use NewMPSSVGFDenoiser instead.
+var NewSVGFDenoiser = NewMPSSVGFDenoiser
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/init(device:)
 func NewMPSSVGFDenoiserWithDevice(device metal.MTLDevice) MPSSVGFDenoiser {
@@ -154,12 +150,8 @@ func NewMPSSVGFDenoiserWithDevice(device metal.MTLDevice) MPSSVGFDenoiser {
 	return MPSSVGFDenoiserFromID(rv)
 }
 
-// Deprecated: Use [NewMPSSVGFDenoiserWithDevice] instead.
-//
-//go:fix inline
-func NewSVGFDenoiserWithDevice(device metal.MTLDevice) MPSSVGFDenoiser {
-	return NewMPSSVGFDenoiserWithDevice(device)
-}
+// Deprecated: use NewMPSSVGFDenoiserWithDevice instead.
+var NewSVGFDenoiserWithDevice = NewMPSSVGFDenoiserWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/init(SVGF:textureAllocator:)
 func NewMPSSVGFDenoiserWithSVGFTextureAllocator(svgf IMPSSVGF, textureAllocator MPSSVGFTextureAllocator) MPSSVGFDenoiser {
@@ -168,12 +160,8 @@ func NewMPSSVGFDenoiserWithSVGFTextureAllocator(svgf IMPSSVGF, textureAllocator 
 	return MPSSVGFDenoiserFromID(rv)
 }
 
-// Deprecated: Use [NewMPSSVGFDenoiserWithSVGFTextureAllocator] instead.
-//
-//go:fix inline
-func NewSVGFDenoiserWithSVGFTextureAllocator(svgf IMPSSVGF, textureAllocator MPSSVGFTextureAllocator) MPSSVGFDenoiser {
-	return NewMPSSVGFDenoiserWithSVGFTextureAllocator(svgf, textureAllocator)
-}
+// Deprecated: use NewMPSSVGFDenoiserWithSVGFTextureAllocator instead.
+var NewSVGFDenoiserWithSVGFTextureAllocator = NewMPSSVGFDenoiserWithSVGFTextureAllocator
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/init(SVGF:textureAllocator:)
 func (s MPSSVGFDenoiser) InitWithSVGFTextureAllocator(svgf IMPSSVGF, textureAllocator MPSSVGFTextureAllocator) MPSSVGFDenoiser {

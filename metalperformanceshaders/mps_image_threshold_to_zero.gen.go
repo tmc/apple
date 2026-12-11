@@ -131,12 +131,8 @@ func NewMPSImageThresholdToZero() MPSImageThresholdToZero {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageThresholdToZero] instead.
-//
-//go:fix inline
-func NewImageThresholdToZero() MPSImageThresholdToZero {
-	return NewMPSImageThresholdToZero()
-}
+// Deprecated: use NewMPSImageThresholdToZero instead.
+var NewImageThresholdToZero = NewMPSImageThresholdToZero
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageThresholdToZeroWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdToZero {
@@ -145,12 +141,8 @@ func NewMPSImageThresholdToZeroWithCoder(aDecoder foundation.INSCoder) MPSImageT
 	return MPSImageThresholdToZeroFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdToZeroWithCoder] instead.
-//
-//go:fix inline
-func NewImageThresholdToZeroWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdToZero {
-	return NewMPSImageThresholdToZeroWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageThresholdToZeroWithCoder instead.
+var NewImageThresholdToZeroWithCoder = NewMPSImageThresholdToZeroWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdToZero/init(coder:device:)
 func NewMPSImageThresholdToZeroWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdToZero {
@@ -159,12 +151,8 @@ func NewMPSImageThresholdToZeroWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSImageThresholdToZeroFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdToZeroWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageThresholdToZeroWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdToZero {
-	return NewMPSImageThresholdToZeroWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageThresholdToZeroWithCoderDevice instead.
+var NewImageThresholdToZeroWithCoderDevice = NewMPSImageThresholdToZeroWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageThresholdToZeroWithDevice(device metal.MTLDevice) MPSImageThresholdToZero {
@@ -173,12 +161,8 @@ func NewMPSImageThresholdToZeroWithDevice(device metal.MTLDevice) MPSImageThresh
 	return MPSImageThresholdToZeroFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdToZeroWithDevice] instead.
-//
-//go:fix inline
-func NewImageThresholdToZeroWithDevice(device metal.MTLDevice) MPSImageThresholdToZero {
-	return NewMPSImageThresholdToZeroWithDevice(device)
-}
+// Deprecated: use NewMPSImageThresholdToZeroWithDevice instead.
+var NewImageThresholdToZeroWithDevice = NewMPSImageThresholdToZeroWithDevice
 
 // Initializes the kernel.
 //
@@ -200,12 +184,8 @@ func NewMPSImageThresholdToZeroWithDeviceThresholdValueLinearGrayColorTransform(
 	return MPSImageThresholdToZeroFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdToZeroWithDeviceThresholdValueLinearGrayColorTransform] instead.
-//
-//go:fix inline
-func NewImageThresholdToZeroWithDeviceThresholdValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, transform *float32) MPSImageThresholdToZero {
-	return NewMPSImageThresholdToZeroWithDeviceThresholdValueLinearGrayColorTransform(device, thresholdValue, transform)
-}
+// Deprecated: use NewMPSImageThresholdToZeroWithDeviceThresholdValueLinearGrayColorTransform instead.
+var NewImageThresholdToZeroWithDeviceThresholdValueLinearGrayColorTransform = NewMPSImageThresholdToZeroWithDeviceThresholdValueLinearGrayColorTransform
 
 // Initializes the kernel.
 //

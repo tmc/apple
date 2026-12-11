@@ -49,8 +49,6 @@ func (mc MPSCNNBinaryKernelClass) Alloc() MPSCNNBinaryKernel {
 //
 // # Instance Properties
 //
-//   - [MPSCNNBinaryKernel.ClipRect]
-//   - [MPSCNNBinaryKernel.SetClipRect]
 //   - [MPSCNNBinaryKernel.DestinationFeatureChannelOffset]
 //   - [MPSCNNBinaryKernel.SetDestinationFeatureChannelOffset]
 //   - [MPSCNNBinaryKernel.DestinationImageAllocator]
@@ -60,16 +58,12 @@ func (mc MPSCNNBinaryKernelClass) Alloc() MPSCNNBinaryKernel {
 //   - [MPSCNNBinaryKernel.SetPadding]
 //   - [MPSCNNBinaryKernel.PrimaryEdgeMode]
 //   - [MPSCNNBinaryKernel.SetPrimaryEdgeMode]
-//   - [MPSCNNBinaryKernel.PrimaryOffset]
-//   - [MPSCNNBinaryKernel.SetPrimaryOffset]
 //   - [MPSCNNBinaryKernel.PrimaryStrideInPixelsX]
 //   - [MPSCNNBinaryKernel.SetPrimaryStrideInPixelsX]
 //   - [MPSCNNBinaryKernel.PrimaryStrideInPixelsY]
 //   - [MPSCNNBinaryKernel.SetPrimaryStrideInPixelsY]
 //   - [MPSCNNBinaryKernel.SecondaryEdgeMode]
 //   - [MPSCNNBinaryKernel.SetSecondaryEdgeMode]
-//   - [MPSCNNBinaryKernel.SecondaryOffset]
-//   - [MPSCNNBinaryKernel.SetSecondaryOffset]
 //   - [MPSCNNBinaryKernel.SecondaryStrideInPixelsX]
 //   - [MPSCNNBinaryKernel.SetSecondaryStrideInPixelsX]
 //   - [MPSCNNBinaryKernel.SecondaryStrideInPixelsY]
@@ -129,8 +123,6 @@ func MPSCNNBinaryKernelFromID(id objc.ID) MPSCNNBinaryKernel {
 //
 // # Instance Properties
 //
-//   - [IMPSCNNBinaryKernel.ClipRect]
-//   - [IMPSCNNBinaryKernel.SetClipRect]
 //   - [IMPSCNNBinaryKernel.DestinationFeatureChannelOffset]
 //   - [IMPSCNNBinaryKernel.SetDestinationFeatureChannelOffset]
 //   - [IMPSCNNBinaryKernel.DestinationImageAllocator]
@@ -140,16 +132,12 @@ func MPSCNNBinaryKernelFromID(id objc.ID) MPSCNNBinaryKernel {
 //   - [IMPSCNNBinaryKernel.SetPadding]
 //   - [IMPSCNNBinaryKernel.PrimaryEdgeMode]
 //   - [IMPSCNNBinaryKernel.SetPrimaryEdgeMode]
-//   - [IMPSCNNBinaryKernel.PrimaryOffset]
-//   - [IMPSCNNBinaryKernel.SetPrimaryOffset]
 //   - [IMPSCNNBinaryKernel.PrimaryStrideInPixelsX]
 //   - [IMPSCNNBinaryKernel.SetPrimaryStrideInPixelsX]
 //   - [IMPSCNNBinaryKernel.PrimaryStrideInPixelsY]
 //   - [IMPSCNNBinaryKernel.SetPrimaryStrideInPixelsY]
 //   - [IMPSCNNBinaryKernel.SecondaryEdgeMode]
 //   - [IMPSCNNBinaryKernel.SetSecondaryEdgeMode]
-//   - [IMPSCNNBinaryKernel.SecondaryOffset]
-//   - [IMPSCNNBinaryKernel.SetSecondaryOffset]
 //   - [IMPSCNNBinaryKernel.SecondaryStrideInPixelsX]
 //   - [IMPSCNNBinaryKernel.SetSecondaryStrideInPixelsX]
 //   - [IMPSCNNBinaryKernel.SecondaryStrideInPixelsY]
@@ -196,8 +184,6 @@ type IMPSCNNBinaryKernel interface {
 
 	// Topic: Instance Properties
 
-	ClipRect() metal.MTLRegion
-	SetClipRect(value metal.MTLRegion)
 	DestinationFeatureChannelOffset() uint
 	SetDestinationFeatureChannelOffset(value uint)
 	DestinationImageAllocator() MPSImageAllocator
@@ -207,16 +193,12 @@ type IMPSCNNBinaryKernel interface {
 	SetPadding(value MPSNNPadding)
 	PrimaryEdgeMode() MPSImageEdgeMode
 	SetPrimaryEdgeMode(value MPSImageEdgeMode)
-	PrimaryOffset() MPSOffset
-	SetPrimaryOffset(value MPSOffset)
 	PrimaryStrideInPixelsX() uint
 	SetPrimaryStrideInPixelsX(value uint)
 	PrimaryStrideInPixelsY() uint
 	SetPrimaryStrideInPixelsY(value uint)
 	SecondaryEdgeMode() MPSImageEdgeMode
 	SetSecondaryEdgeMode(value MPSImageEdgeMode)
-	SecondaryOffset() MPSOffset
-	SetSecondaryOffset(value MPSOffset)
 	SecondaryStrideInPixelsX() uint
 	SetSecondaryStrideInPixelsX(value uint)
 	SecondaryStrideInPixelsY() uint
@@ -277,12 +259,8 @@ func NewMPSCNNBinaryKernel() MPSCNNBinaryKernel {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNBinaryKernel] instead.
-//
-//go:fix inline
-func NewCNNBinaryKernel() MPSCNNBinaryKernel {
-	return NewMPSCNNBinaryKernel()
-}
+// Deprecated: use NewMPSCNNBinaryKernel instead.
+var NewCNNBinaryKernel = NewMPSCNNBinaryKernel
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryKernel {
@@ -291,12 +269,8 @@ func NewMPSCNNBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryKe
 	return MPSCNNBinaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryKernelWithCoder] instead.
-//
-//go:fix inline
-func NewCNNBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryKernel {
-	return NewMPSCNNBinaryKernelWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNBinaryKernelWithCoder instead.
+var NewCNNBinaryKernelWithCoder = NewMPSCNNBinaryKernelWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
 func NewMPSCNNBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryKernel {
@@ -305,12 +279,8 @@ func NewMPSCNNBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device m
 	return MPSCNNBinaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryKernelWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryKernel {
-	return NewMPSCNNBinaryKernelWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNBinaryKernelWithCoderDevice instead.
+var NewCNNBinaryKernelWithCoderDevice = NewMPSCNNBinaryKernelWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(device:)
 func NewMPSCNNBinaryKernelWithDevice(device metal.MTLDevice) MPSCNNBinaryKernel {
@@ -319,12 +289,8 @@ func NewMPSCNNBinaryKernelWithDevice(device metal.MTLDevice) MPSCNNBinaryKernel 
 	return MPSCNNBinaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryKernelWithDevice] instead.
-//
-//go:fix inline
-func NewCNNBinaryKernelWithDevice(device metal.MTLDevice) MPSCNNBinaryKernel {
-	return NewMPSCNNBinaryKernelWithDevice(device)
-}
+// Deprecated: use NewMPSCNNBinaryKernelWithDevice instead.
+var NewCNNBinaryKernelWithDevice = NewMPSCNNBinaryKernelWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/encode(commandBuffer:primaryImage:secondaryImage:)
 func (c MPSCNNBinaryKernel) EncodeToCommandBufferPrimaryImageSecondaryImage(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage) IMPSImage {
@@ -414,15 +380,6 @@ func (c MPSCNNBinaryKernel) TemporaryResultStateBatchForCommandBufferPrimaryImag
 	return MPSStateBatch(rv)
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/clipRect
-func (c MPSCNNBinaryKernel) ClipRect() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](c.ID, objc.Sel("clipRect"))
-	return metal.MTLRegion(rv)
-}
-func (c MPSCNNBinaryKernel) SetClipRect(value metal.MTLRegion) {
-	objc.Send[struct{}](c.ID, objc.Sel("setClipRect:"), value)
-}
-
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/destinationFeatureChannelOffset
 func (c MPSCNNBinaryKernel) DestinationFeatureChannelOffset() uint {
 	rv := objc.Send[uint](c.ID, objc.Sel("destinationFeatureChannelOffset"))
@@ -465,15 +422,6 @@ func (c MPSCNNBinaryKernel) SetPrimaryEdgeMode(value MPSImageEdgeMode) {
 	objc.Send[struct{}](c.ID, objc.Sel("setPrimaryEdgeMode:"), value)
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/primaryOffset
-func (c MPSCNNBinaryKernel) PrimaryOffset() MPSOffset {
-	rv := objc.Send[MPSOffset](c.ID, objc.Sel("primaryOffset"))
-	return MPSOffset(rv)
-}
-func (c MPSCNNBinaryKernel) SetPrimaryOffset(value MPSOffset) {
-	objc.Send[struct{}](c.ID, objc.Sel("setPrimaryOffset:"), value)
-}
-
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/primaryStrideInPixelsX
 func (c MPSCNNBinaryKernel) PrimaryStrideInPixelsX() uint {
 	rv := objc.Send[uint](c.ID, objc.Sel("primaryStrideInPixelsX"))
@@ -499,15 +447,6 @@ func (c MPSCNNBinaryKernel) SecondaryEdgeMode() MPSImageEdgeMode {
 }
 func (c MPSCNNBinaryKernel) SetSecondaryEdgeMode(value MPSImageEdgeMode) {
 	objc.Send[struct{}](c.ID, objc.Sel("setSecondaryEdgeMode:"), value)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/secondaryOffset
-func (c MPSCNNBinaryKernel) SecondaryOffset() MPSOffset {
-	rv := objc.Send[MPSOffset](c.ID, objc.Sel("secondaryOffset"))
-	return MPSOffset(rv)
-}
-func (c MPSCNNBinaryKernel) SetSecondaryOffset(value MPSOffset) {
-	objc.Send[struct{}](c.ID, objc.Sel("setSecondaryOffset:"), value)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/secondaryStrideInPixelsX

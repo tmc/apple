@@ -245,12 +245,9 @@ type NSConnectionDelegateConfig struct {
 
 // NewNSConnectionDelegate creates an Objective-C object implementing the [NSConnectionDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSConnectionDelegateObject] satisfies the [NSConnectionDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -259,97 +256,99 @@ type NSConnectionDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsconnectiondelegate
 func NewNSConnectionDelegate(config NSConnectionDelegateConfig) NSConnectionDelegateObject {
-	instance, err := delegateClassNSConnectionDelegate.New(&config, []bool{
-		config.ConnectionShouldMakeNewConnection != nil,
-		config.ConnectionHandleRequest != nil,
-		config.MakeNewConnectionSender != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSConnectionDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSConnectionDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ConnectionShouldMakeNewConnection != nil {
+		fn := config.ConnectionShouldMakeNewConnection
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connection:shouldMakeNewConnection:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, ancestorID objc.ID, connID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSConnectionDelegate", "connection:shouldMakeNewConnection:")
+					}
+				}()
+				ancestor := NSConnectionFromID(ancestorID)
+				conn := NSConnectionFromID(connID)
+				_delegateResult := fn(ancestor, conn)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.ConnectionHandleRequest != nil {
+		fn := config.ConnectionHandleRequest
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connection:handleRequest:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, doreqID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSConnectionDelegate", "connection:handleRequest:")
+					}
+				}()
+				connection := NSConnectionFromID(connectionID)
+				doreq := NSDistantObjectRequestFromID(doreqID)
+				_delegateResult := fn(connection, doreq)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.MakeNewConnectionSender != nil {
+		fn := config.MakeNewConnectionSender
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("makeNewConnection:sender:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, connID objc.ID, ancestorID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSConnectionDelegate", "makeNewConnection:sender:")
+					}
+				}()
+				conn := NSConnectionFromID(connID)
+				ancestor := NSConnectionFromID(ancestorID)
+				_delegateResult := fn(conn, ancestor)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSConnectionDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSConnectionDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSConnectionDelegateObjectFromID(instance)
 }
-
-// delegateClassNSConnectionDelegate holds the Objective-C classes behind
-// [NewNSConnectionDelegate]. Its methods are shared by every object and find the
-// object's [NSConnectionDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSConnectionDelegate = objc.NewDelegateClass("NSConnectionDelegate",
-	objc.DelegateMethod{
-		Selector: "connection:shouldMakeNewConnection:",
-		Fn: func(self objc.ID, _cmd objc.SEL, ancestorID objc.ID, connID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionShouldMakeNewConnection == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionShouldMakeNewConnection
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSConnectionDelegate", "connection:shouldMakeNewConnection:")
-				}
-			}()
-			ancestor := NSConnectionFromID(ancestorID)
-			conn := NSConnectionFromID(connID)
-			_delegateResult = fn(ancestor, conn)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "connection:handleRequest:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, doreqID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectionHandleRequest == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectionHandleRequest
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSConnectionDelegate", "connection:handleRequest:")
-				}
-			}()
-			connection := NSConnectionFromID(connectionID)
-			doreq := NSDistantObjectRequestFromID(doreqID)
-			_delegateResult = fn(connection, doreq)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "makeNewConnection:sender:",
-		Fn: func(self objc.ID, _cmd objc.SEL, connID objc.ID, ancestorID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSConnectionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.MakeNewConnectionSender == nil {
-				return
-			}
-			fn := _delegateConfig.MakeNewConnectionSender
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSConnectionDelegate", "makeNewConnection:sender:")
-				}
-			}()
-			conn := NSConnectionFromID(connID)
-			ancestor := NSConnectionFromID(ancestorID)
-			_delegateResult = fn(conn, ancestor)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

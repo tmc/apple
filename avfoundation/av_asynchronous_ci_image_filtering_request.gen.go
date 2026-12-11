@@ -7,7 +7,6 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coreimage"
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -66,7 +65,6 @@ func (ac AVAsynchronousCIImageFilteringRequestClass) Alloc() AVAsynchronousCIIma
 //
 // # Getting contextual information for filtering
 //
-//   - [AVAsynchronousCIImageFilteringRequest.CompositionTime]: The time in the video composition corresponding to the frame being processed.
 //   - [AVAsynchronousCIImageFilteringRequest.RenderSize]: The width and height, in pixels, of the frame being processed.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousCIImageFilteringRequest
@@ -93,7 +91,6 @@ func AVAsynchronousCIImageFilteringRequestFromID(id objc.ID) AVAsynchronousCIIma
 //
 // # Getting contextual information for filtering
 //
-//   - [IAVAsynchronousCIImageFilteringRequest.CompositionTime]: The time in the video composition corresponding to the frame being processed.
 //   - [IAVAsynchronousCIImageFilteringRequest.RenderSize]: The width and height, in pixels, of the frame being processed.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousCIImageFilteringRequest
@@ -107,8 +104,6 @@ type IAVAsynchronousCIImageFilteringRequest interface {
 
 	// Topic: Getting contextual information for filtering
 
-	// The time in the video composition corresponding to the frame being processed.
-	CompositionTime() coremedia.CMTime
 	// The width and height, in pixels, of the frame being processed.
 	RenderSize() corefoundation.CGSize
 }
@@ -132,12 +127,8 @@ func NewAVAsynchronousCIImageFilteringRequest() AVAsynchronousCIImageFilteringRe
 	return rv
 }
 
-// Deprecated: Use [NewAVAsynchronousCIImageFilteringRequest] instead.
-//
-//go:fix inline
-func NewAsynchronousCIImageFilteringRequest() AVAsynchronousCIImageFilteringRequest {
-	return NewAVAsynchronousCIImageFilteringRequest()
-}
+// Deprecated: use NewAVAsynchronousCIImageFilteringRequest instead.
+var NewAsynchronousCIImageFilteringRequest = NewAVAsynchronousCIImageFilteringRequest
 
 // The current video frame image.
 //
@@ -164,19 +155,6 @@ func NewAsynchronousCIImageFilteringRequest() AVAsynchronousCIImageFilteringRequ
 func (a AVAsynchronousCIImageFilteringRequest) SourceImage() coreimage.CIImage {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("sourceImage"))
 	return coreimage.CIImageFromID(objc.ID(rv))
-}
-
-// The time in the video composition corresponding to the frame being
-// processed.
-//
-// # Discussion
-//
-// You can use this property to vary the parameters of a filter over time.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousCIImageFilteringRequest/compositionTime
-func (a AVAsynchronousCIImageFilteringRequest) CompositionTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("compositionTime"))
-	return coremedia.CMTime(rv)
 }
 
 // The width and height, in pixels, of the frame being processed.

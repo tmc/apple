@@ -103,12 +103,8 @@ func NewSKPhysicsJointLimit() SKPhysicsJointLimit {
 	return rv
 }
 
-// Deprecated: Use [NewSKPhysicsJointLimit] instead.
-//
-//go:fix inline
-func NewPhysicsJointLimit() SKPhysicsJointLimit {
-	return NewSKPhysicsJointLimit()
-}
+// Deprecated: use NewSKPhysicsJointLimit instead.
+var NewPhysicsJointLimit = NewSKPhysicsJointLimit
 
 // Creates a new limit joint.
 //

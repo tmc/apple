@@ -196,8 +196,8 @@ func (a AXCustomContent) Label() string {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXCustomContent/attributedLabel
 func (a AXCustomContent) AttributedLabel() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("attributedLabel"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](a.ID, objc.Sel("attributedLabel"))
+	return foundation.NSAttributedString(rv)
 }
 
 // A localized string that provides a value for the label.
@@ -218,8 +218,8 @@ func (a AXCustomContent) Value() string {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXCustomContent/attributedValue
 func (a AXCustomContent) AttributedValue() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("attributedValue"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](a.ID, objc.Sel("attributedValue"))
+	return foundation.NSAttributedString(rv)
 }
 
 // An object that determines when to output custom accessibility content.

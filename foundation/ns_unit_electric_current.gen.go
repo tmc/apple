@@ -115,12 +115,8 @@ func NewNSUnitElectricCurrentWithCoder(coder INSCoder) UnitElectricCurrent {
 	return UnitElectricCurrentFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitElectricCurrentWithCoder] instead.
-//
-//go:fix inline
-func NewUnitElectricCurrentWithCoder(coder INSCoder) UnitElectricCurrent {
-	return NewNSUnitElectricCurrentWithCoder(coder)
-}
+// Deprecated: use NewNSUnitElectricCurrentWithCoder instead.
+var NewUnitElectricCurrentWithCoder = NewNSUnitElectricCurrentWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -137,12 +133,8 @@ func NewNSUnitElectricCurrentWithSymbol(symbol string) UnitElectricCurrent {
 	return UnitElectricCurrentFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitElectricCurrentWithSymbol] instead.
-//
-//go:fix inline
-func NewUnitElectricCurrentWithSymbol(symbol string) UnitElectricCurrent {
-	return NewNSUnitElectricCurrentWithSymbol(symbol)
-}
+// Deprecated: use NewNSUnitElectricCurrentWithSymbol instead.
+var NewUnitElectricCurrentWithSymbol = NewNSUnitElectricCurrentWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -167,12 +159,8 @@ func NewNSUnitElectricCurrentWithSymbolConverter(symbol string, converter INSUni
 	return UnitElectricCurrentFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitElectricCurrentWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewUnitElectricCurrentWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCurrent {
-	return NewNSUnitElectricCurrentWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSUnitElectricCurrentWithSymbolConverter instead.
+var NewUnitElectricCurrentWithSymbolConverter = NewNSUnitElectricCurrentWithSymbolConverter
 
 // The megaamperes unit of electric current.
 //

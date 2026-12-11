@@ -45,8 +45,9 @@ func (nc NSSocketPortNameServerClass) Alloc() NSSocketPortNameServer {
 //
 // # Overview
 //
-// Port removal functionality is supported by the [removePortForName:] method
-// and should be used to remove invalid socket ports.
+// Port removal functionality is supported by the
+// [NSSocketPortNameServer.RemovePortForName] method and should be used to
+// remove invalid socket ports.
 //
 // Unlike the other port name servers, [NSSocketPortNameServer] can operate
 // over a network. By registering your socket ports, you make them available
@@ -64,8 +65,6 @@ func (nc NSSocketPortNameServerClass) Alloc() NSSocketPortNameServer {
 //   - [NSSocketPortNameServer.SetDefaultNameServerPortNumber]
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSocketPortNameServer
-//
-// [removePortForName:]: https://developer.apple.com/documentation/Foundation/NSSocketPortNameServer/removePortForName:
 type NSSocketPortNameServer struct {
 	NSPortNameServer
 }
@@ -117,12 +116,8 @@ func NewNSSocketPortNameServer() NSSocketPortNameServer {
 	return rv
 }
 
-// Deprecated: Use [NewNSSocketPortNameServer] instead.
-//
-//go:fix inline
-func NewSocketPortNameServer() NSSocketPortNameServer {
-	return NewNSSocketPortNameServer()
-}
+// Deprecated: use NewNSSocketPortNameServer instead.
+var NewSocketPortNameServer = NewNSSocketPortNameServer
 
 // Returns the port number used to contact the name server.
 //

@@ -50,8 +50,6 @@ func (ac AVAssetSegmentTrackReportClass) Alloc() AVAssetSegmentTrackReport {
 //
 //   - [AVAssetSegmentTrackReport.TrackID]: A persistent unique identifier for a track.
 //   - [AVAssetSegmentTrackReport.MediaType]: The type of media a track contains.
-//   - [AVAssetSegmentTrackReport.Duration]: The duration of a track.
-//   - [AVAssetSegmentTrackReport.EarliestPresentationTimeStamp]: The earliest presentation timestamp (PTS) for this track.
 //   - [AVAssetSegmentTrackReport.FirstVideoSampleInformation]: Information about the first video sample in a track.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetSegmentTrackReport
@@ -75,8 +73,6 @@ func AVAssetSegmentTrackReportFromID(id objc.ID) AVAssetSegmentTrackReport {
 //
 //   - [IAVAssetSegmentTrackReport.TrackID]: A persistent unique identifier for a track.
 //   - [IAVAssetSegmentTrackReport.MediaType]: The type of media a track contains.
-//   - [IAVAssetSegmentTrackReport.Duration]: The duration of a track.
-//   - [IAVAssetSegmentTrackReport.EarliestPresentationTimeStamp]: The earliest presentation timestamp (PTS) for this track.
 //   - [IAVAssetSegmentTrackReport.FirstVideoSampleInformation]: Information about the first video sample in a track.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetSegmentTrackReport
@@ -89,10 +85,6 @@ type IAVAssetSegmentTrackReport interface {
 	TrackID() coremedia.CMPersistentTrackID
 	// The type of media a track contains.
 	MediaType() AVMediaType
-	// The duration of a track.
-	Duration() coremedia.CMTime
-	// The earliest presentation timestamp (PTS) for this track.
-	EarliestPresentationTimeStamp() coremedia.CMTime
 	// Information about the first video sample in a track.
 	FirstVideoSampleInformation() IAVAssetSegmentReportSampleInformation
 }
@@ -116,12 +108,8 @@ func NewAVAssetSegmentTrackReport() AVAssetSegmentTrackReport {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetSegmentTrackReport] instead.
-//
-//go:fix inline
-func NewAssetSegmentTrackReport() AVAssetSegmentTrackReport {
-	return NewAVAssetSegmentTrackReport()
-}
+// Deprecated: use NewAVAssetSegmentTrackReport instead.
+var NewAssetSegmentTrackReport = NewAVAssetSegmentTrackReport
 
 // A persistent unique identifier for a track.
 //
@@ -137,34 +125,6 @@ func (a AVAssetSegmentTrackReport) TrackID() coremedia.CMPersistentTrackID {
 func (a AVAssetSegmentTrackReport) MediaType() AVMediaType {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("mediaType"))
 	return AVMediaType(foundation.NSStringFromID(rv).String())
-}
-
-// The duration of a track.
-//
-// # Discussion
-//
-// The value is [invalid] if there’s no information available.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetSegmentTrackReport/duration
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAssetSegmentTrackReport) Duration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("duration"))
-	return coremedia.CMTime(rv)
-}
-
-// The earliest presentation timestamp (PTS) for this track.
-//
-// # Discussion
-//
-// The value is [invalid] if there’s no information available.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetSegmentTrackReport/earliestPresentationTimeStamp
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAssetSegmentTrackReport) EarliestPresentationTimeStamp() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("earliestPresentationTimeStamp"))
-	return coremedia.CMTime(rv)
 }
 
 // Information about the first video sample in a track.

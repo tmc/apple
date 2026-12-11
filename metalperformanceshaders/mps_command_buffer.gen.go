@@ -136,12 +136,8 @@ func NewMPSCommandBuffer() MPSCommandBuffer {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCommandBuffer] instead.
-//
-//go:fix inline
-func NewCommandBuffer() MPSCommandBuffer {
-	return NewMPSCommandBuffer()
-}
+// Deprecated: use NewMPSCommandBuffer instead.
+var NewCommandBuffer = NewMPSCommandBuffer
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/init(from:)
 func NewMPSCommandBufferFromCommandQueue(commandQueue metal.MTLCommandQueue) MPSCommandBuffer {
@@ -149,12 +145,8 @@ func NewMPSCommandBufferFromCommandQueue(commandQueue metal.MTLCommandQueue) MPS
 	return MPSCommandBufferFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCommandBufferFromCommandQueue] instead.
-//
-//go:fix inline
-func NewCommandBufferFromCommandQueue(commandQueue metal.MTLCommandQueue) MPSCommandBuffer {
-	return NewMPSCommandBufferFromCommandQueue(commandQueue)
-}
+// Deprecated: use NewMPSCommandBufferFromCommandQueue instead.
+var NewCommandBufferFromCommandQueue = NewMPSCommandBufferFromCommandQueue
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/init(commandBuffer:)
 func NewMPSCommandBufferWithCommandBuffer(commandBuffer metal.MTLCommandBuffer) MPSCommandBuffer {
@@ -163,12 +155,8 @@ func NewMPSCommandBufferWithCommandBuffer(commandBuffer metal.MTLCommandBuffer) 
 	return MPSCommandBufferFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCommandBufferWithCommandBuffer] instead.
-//
-//go:fix inline
-func NewCommandBufferWithCommandBuffer(commandBuffer metal.MTLCommandBuffer) MPSCommandBuffer {
-	return NewMPSCommandBufferWithCommandBuffer(commandBuffer)
-}
+// Deprecated: use NewMPSCommandBufferWithCommandBuffer instead.
+var NewCommandBufferWithCommandBuffer = NewMPSCommandBufferWithCommandBuffer
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/init(commandBuffer:)
 func (c MPSCommandBuffer) InitWithCommandBuffer(commandBuffer metal.MTLCommandBuffer) MPSCommandBuffer {

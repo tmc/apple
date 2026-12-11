@@ -97,12 +97,8 @@ func NewMPSImageAreaMin() MPSImageAreaMin {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageAreaMin] instead.
-//
-//go:fix inline
-func NewImageAreaMin() MPSImageAreaMin {
-	return NewMPSImageAreaMin()
-}
+// Deprecated: use NewMPSImageAreaMin instead.
+var NewImageAreaMin = NewMPSImageAreaMin
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageAreaMinWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMin {
@@ -111,12 +107,8 @@ func NewMPSImageAreaMinWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMin {
 	return MPSImageAreaMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAreaMinWithCoder] instead.
-//
-//go:fix inline
-func NewImageAreaMinWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMin {
-	return NewMPSImageAreaMinWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageAreaMinWithCoder instead.
+var NewImageAreaMinWithCoder = NewMPSImageAreaMinWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageAreaMax/init(coder:device:)
 func NewMPSImageAreaMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAreaMin {
@@ -125,12 +117,8 @@ func NewMPSImageAreaMinWithCoderDevice(aDecoder foundation.INSCoder, device meta
 	return MPSImageAreaMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAreaMinWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageAreaMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAreaMin {
-	return NewMPSImageAreaMinWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageAreaMinWithCoderDevice instead.
+var NewImageAreaMinWithCoderDevice = NewMPSImageAreaMinWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageAreaMinWithDevice(device metal.MTLDevice) MPSImageAreaMin {
@@ -139,12 +127,8 @@ func NewMPSImageAreaMinWithDevice(device metal.MTLDevice) MPSImageAreaMin {
 	return MPSImageAreaMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAreaMinWithDevice] instead.
-//
-//go:fix inline
-func NewImageAreaMinWithDevice(device metal.MTLDevice) MPSImageAreaMin {
-	return NewMPSImageAreaMinWithDevice(device)
-}
+// Deprecated: use NewMPSImageAreaMinWithDevice instead.
+var NewImageAreaMinWithDevice = NewMPSImageAreaMinWithDevice
 
 // Initializes the kernel with a specified width and height.
 //
@@ -165,9 +149,5 @@ func NewMPSImageAreaMinWithDeviceKernelWidthKernelHeight(device metal.MTLDevice,
 	return MPSImageAreaMinFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageAreaMinWithDeviceKernelWidthKernelHeight] instead.
-//
-//go:fix inline
-func NewImageAreaMinWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageAreaMin {
-	return NewMPSImageAreaMinWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
-}
+// Deprecated: use NewMPSImageAreaMinWithDeviceKernelWidthKernelHeight instead.
+var NewImageAreaMinWithDeviceKernelWidthKernelHeight = NewMPSImageAreaMinWithDeviceKernelWidthKernelHeight

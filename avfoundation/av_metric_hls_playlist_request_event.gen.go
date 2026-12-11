@@ -106,12 +106,8 @@ func NewAVMetricHLSPlaylistRequestEvent() AVMetricHLSPlaylistRequestEvent {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricHLSPlaylistRequestEvent] instead.
-//
-//go:fix inline
-func NewMetricHLSPlaylistRequestEvent() AVMetricHLSPlaylistRequestEvent {
-	return NewAVMetricHLSPlaylistRequestEvent()
-}
+// Deprecated: use NewAVMetricHLSPlaylistRequestEvent instead.
+var NewMetricHLSPlaylistRequestEvent = NewAVMetricHLSPlaylistRequestEvent
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricHLSPlaylistRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSPlaylistRequestEvent {
@@ -120,12 +116,8 @@ func NewAVMetricHLSPlaylistRequestEventWithCoder(coder foundation.INSCoder) AVMe
 	return AVMetricHLSPlaylistRequestEventFromID(rv)
 }
 
-// Deprecated: Use [NewAVMetricHLSPlaylistRequestEventWithCoder] instead.
-//
-//go:fix inline
-func NewMetricHLSPlaylistRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSPlaylistRequestEvent {
-	return NewAVMetricHLSPlaylistRequestEventWithCoder(coder)
-}
+// Deprecated: use NewAVMetricHLSPlaylistRequestEventWithCoder instead.
+var NewMetricHLSPlaylistRequestEventWithCoder = NewAVMetricHLSPlaylistRequestEventWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSPlaylistRequestEvent/isMultivariantPlaylist
 func (m AVMetricHLSPlaylistRequestEvent) IsMultivariantPlaylist() bool {
@@ -147,6 +139,6 @@ func (m AVMetricHLSPlaylistRequestEvent) MediaType() AVMediaType {
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSPlaylistRequestEvent/url
 func (m AVMetricHLSPlaylistRequestEvent) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("url"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("url"))
+	return foundation.NSURL(rv)
 }

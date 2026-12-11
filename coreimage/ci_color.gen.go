@@ -155,7 +155,7 @@ type ICIColor interface {
 
 	// Create a Core Image color object with a Core Graphics color object.
 	InitWithCGColor(color coregraphics.CGColorRef) CIColor
-	InitWithColor(color objectivec.IObject) CIColor
+	InitWithColor(color unsafe.Pointer) CIColor
 	// Initialize a Core Image color object in the sRGB color space with the specified red, green, blue, and alpha component values.
 	InitWithRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) CIColor
 	// Initialize a Core Image color object with the specified red, green, and blue component values as measured in the specified color space.
@@ -207,12 +207,8 @@ func NewCIColor() CIColor {
 	return rv
 }
 
-// Deprecated: Use [NewCIColor] instead.
-//
-//go:fix inline
-func NewColor() CIColor {
-	return NewCIColor()
-}
+// Deprecated: use NewCIColor instead.
+var NewColor = NewCIColor
 
 // Create a Core Image color object with a Core Graphics color object.
 //
@@ -227,12 +223,8 @@ func NewCIColorWithCGColor(color coregraphics.CGColorRef) CIColor {
 	return CIColorFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorWithCGColor] instead.
-//
-//go:fix inline
-func NewColorWithCGColor(color coregraphics.CGColorRef) CIColor {
-	return NewCIColorWithCGColor(color)
-}
+// Deprecated: use NewCIColorWithCGColor instead.
+var NewColorWithCGColor = NewCIColorWithCGColor
 
 // See: https://developer.apple.com/documentation/CoreImage/CIColor/init(coder:)
 func NewCIColorWithCoder(coder foundation.INSCoder) CIColor {
@@ -241,26 +233,18 @@ func NewCIColorWithCoder(coder foundation.INSCoder) CIColor {
 	return CIColorFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorWithCoder] instead.
-//
-//go:fix inline
-func NewColorWithCoder(coder foundation.INSCoder) CIColor {
-	return NewCIColorWithCoder(coder)
-}
+// Deprecated: use NewCIColorWithCoder instead.
+var NewColorWithCoder = NewCIColorWithCoder
 
 // See: https://developer.apple.com/documentation/CoreImage/CIColor/init(color:)
-func NewCIColorWithColor(color objectivec.IObject) CIColor {
+func NewCIColorWithColor(color unsafe.Pointer) CIColor {
 	instance := getCIColorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithColor:"), color)
 	return CIColorFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorWithColor] instead.
-//
-//go:fix inline
-func NewColorWithColor(color objectivec.IObject) CIColor {
-	return NewCIColorWithColor(color)
-}
+// Deprecated: use NewCIColorWithColor instead.
+var NewColorWithColor = NewCIColorWithColor
 
 // Initialize a Core Image color object in the sRGB color space with the
 // specified red, green, and blue component values.
@@ -286,12 +270,8 @@ func NewCIColorWithRedGreenBlue(red float64, green float64, blue float64) CIColo
 	return CIColorFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorWithRedGreenBlue] instead.
-//
-//go:fix inline
-func NewColorWithRedGreenBlue(red float64, green float64, blue float64) CIColor {
-	return NewCIColorWithRedGreenBlue(red, green, blue)
-}
+// Deprecated: use NewCIColorWithRedGreenBlue instead.
+var NewColorWithRedGreenBlue = NewCIColorWithRedGreenBlue
 
 // Initialize a Core Image color object in the sRGB color space with the
 // specified red, green, blue, and alpha component values.
@@ -319,12 +299,8 @@ func NewCIColorWithRedGreenBlueAlpha(red float64, green float64, blue float64, a
 	return CIColorFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorWithRedGreenBlueAlpha] instead.
-//
-//go:fix inline
-func NewColorWithRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) CIColor {
-	return NewCIColorWithRedGreenBlueAlpha(red, green, blue, alpha)
-}
+// Deprecated: use NewCIColorWithRedGreenBlueAlpha instead.
+var NewColorWithRedGreenBlueAlpha = NewCIColorWithRedGreenBlueAlpha
 
 // Initialize a Core Image color object with the specified red, green, and
 // blue component values as measured in the specified color space.
@@ -356,12 +332,8 @@ func NewCIColorWithRedGreenBlueAlphaColorSpace(red float64, green float64, blue 
 	return CIColorFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorWithRedGreenBlueAlphaColorSpace] instead.
-//
-//go:fix inline
-func NewColorWithRedGreenBlueAlphaColorSpace(red float64, green float64, blue float64, alpha float64, colorSpace coregraphics.CGColorSpaceRef) CIColor {
-	return NewCIColorWithRedGreenBlueAlphaColorSpace(red, green, blue, alpha, colorSpace)
-}
+// Deprecated: use NewCIColorWithRedGreenBlueAlphaColorSpace instead.
+var NewColorWithRedGreenBlueAlphaColorSpace = NewCIColorWithRedGreenBlueAlphaColorSpace
 
 // Initialize a Core Image color object with the specified red, green, and
 // blue component values as measured in the specified color space.
@@ -391,12 +363,8 @@ func NewCIColorWithRedGreenBlueColorSpace(red float64, green float64, blue float
 	return CIColorFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorWithRedGreenBlueColorSpace] instead.
-//
-//go:fix inline
-func NewColorWithRedGreenBlueColorSpace(red float64, green float64, blue float64, colorSpace coregraphics.CGColorSpaceRef) CIColor {
-	return NewCIColorWithRedGreenBlueColorSpace(red, green, blue, colorSpace)
-}
+// Deprecated: use NewCIColorWithRedGreenBlueColorSpace instead.
+var NewColorWithRedGreenBlueColorSpace = NewCIColorWithRedGreenBlueColorSpace
 
 // Create a Core Image color object in the sRGB color space using a string
 // containing the RGBA color component values.
@@ -421,12 +389,8 @@ func NewCIColorWithString(representation string) CIColor {
 	return CIColorFromID(rv)
 }
 
-// Deprecated: Use [NewCIColorWithString] instead.
-//
-//go:fix inline
-func NewColorWithString(representation string) CIColor {
-	return NewCIColorWithString(representation)
-}
+// Deprecated: use NewCIColorWithString instead.
+var NewColorWithString = NewCIColorWithString
 
 // Create a Core Image color object with a Core Graphics color object.
 //
@@ -443,7 +407,7 @@ func (c CIColor) InitWithCGColor(color coregraphics.CGColorRef) CIColor {
 // color is a [*appkit.NSColor].
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIColor/init(color:)
-func (c CIColor) InitWithColor(color objectivec.IObject) CIColor {
+func (c CIColor) InitWithColor(color unsafe.Pointer) CIColor {
 	rv := objc.Send[CIColor](c.ID, objc.Sel("initWithColor:"), color)
 	return rv
 }

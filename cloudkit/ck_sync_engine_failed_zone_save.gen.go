@@ -127,6 +127,6 @@ func (c CKSyncEngineFailedZoneSave) RecordZone() ICKRecordZone {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngineFailedZoneSave/error
 func (c CKSyncEngineFailedZoneSave) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSError](c.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }

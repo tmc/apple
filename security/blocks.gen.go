@@ -32,7 +32,7 @@ func NewSecKeyGeneratePairBlock(handler SecKeyGeneratePairBlock) (objc.ID, func(
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive string, extra0 string, extra1 corefoundation.CFErrorRef) {
+	block := objc.NewBlock(func(b objc.Block, primitive SecKeyRef, extra0 SecKeyRef, extra1 corefoundation.CFErrorRef) {
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -62,7 +62,12 @@ func NewSecProtocolChallengeCompleteBlock(handler SecProtocolChallengeComplete) 
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal objectivec.Object) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal objectivec.Object
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = objectivec.ObjectFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -94,7 +99,12 @@ func NewSecProtocolPreSharedKeySelectionCompleteBlock(handler SecProtocolPreShar
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal objectivec.Object) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal objectivec.Object
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = objectivec.ObjectFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }

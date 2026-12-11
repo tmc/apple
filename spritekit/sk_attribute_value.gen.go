@@ -50,7 +50,7 @@ func (sc SKAttributeValueClass) Alloc() SKAttributeValue {
 // SpriteKit nodes that are rendered with a custom shader can use
 // [SKAttributeValue] objects to pass dynamic values which can change without
 // requiring that shader to be recompiled. An attribute value is passed to a
-// shader using a node’s [setValue(_:forAttribute:)] method using the
+// shader using a node’s [SKNode.SetValueForAttributeNamed] method using the
 // relevant attribute’s name. For example, given a shader with a
 // [SKAttributeType.float] attribute named `a_radius`:
 //
@@ -73,17 +73,10 @@ func (sc SKAttributeValueClass) Alloc() SKAttributeValue {
 //
 //   - [SKAttributeValue.FloatValue]: The receiver’s floating point value.
 //   - [SKAttributeValue.SetFloatValue]
-//   - [SKAttributeValue.VectorFloat2Value]: The receiver’s value as a vector of two floating-point numbers.
-//   - [SKAttributeValue.SetVectorFloat2Value]
-//   - [SKAttributeValue.VectorFloat3Value]: The receiver’s value as a vector of three floating point numbers.
-//   - [SKAttributeValue.SetVectorFloat3Value]
-//   - [SKAttributeValue.VectorFloat4Value]: The receiver’s value as a vector of four floating point numbers.
-//   - [SKAttributeValue.SetVectorFloat4Value]
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue
 //
 // [SKAttributeType.float]: https://developer.apple.com/documentation/SpriteKit/SKAttributeType/float
-// [setValue(_:forAttribute:)]: https://developer.apple.com/documentation/SpriteKit/SKNode/setValue(_:forAttribute:)
 type SKAttributeValue struct {
 	objectivec.Object
 }
@@ -104,12 +97,6 @@ func SKAttributeValueFromID(id objc.ID) SKAttributeValue {
 //
 //   - [ISKAttributeValue.FloatValue]: The receiver’s floating point value.
 //   - [ISKAttributeValue.SetFloatValue]
-//   - [ISKAttributeValue.VectorFloat2Value]: The receiver’s value as a vector of two floating-point numbers.
-//   - [ISKAttributeValue.SetVectorFloat2Value]
-//   - [ISKAttributeValue.VectorFloat3Value]: The receiver’s value as a vector of three floating point numbers.
-//   - [ISKAttributeValue.SetVectorFloat3Value]
-//   - [ISKAttributeValue.VectorFloat4Value]: The receiver’s value as a vector of four floating point numbers.
-//   - [ISKAttributeValue.SetVectorFloat4Value]
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue
 type ISKAttributeValue interface {
@@ -120,15 +107,6 @@ type ISKAttributeValue interface {
 	// The receiver’s floating point value.
 	FloatValue() float32
 	SetFloatValue(value float32)
-	// The receiver’s value as a vector of two floating-point numbers.
-	VectorFloat2Value() [2]float32
-	SetVectorFloat2Value(value [2]float32)
-	// The receiver’s value as a vector of three floating point numbers.
-	VectorFloat3Value() Vector_float3
-	SetVectorFloat3Value(value Vector_float3)
-	// The receiver’s value as a vector of four floating point numbers.
-	VectorFloat4Value() [4]float32
-	SetVectorFloat4Value(value [4]float32)
 
 	EncodeWithCoder(coder foundation.INSCoder)
 }
@@ -152,12 +130,8 @@ func NewSKAttributeValue() SKAttributeValue {
 	return rv
 }
 
-// Deprecated: Use [NewSKAttributeValue] instead.
-//
-//go:fix inline
-func NewAttributeValue() SKAttributeValue {
-	return NewSKAttributeValue()
-}
+// Deprecated: use NewSKAttributeValue instead.
+var NewAttributeValue = NewSKAttributeValue
 
 // Creates and initializes a new attribute value object that holds a floating
 // point number.
@@ -174,12 +148,8 @@ func NewSKAttributeValueWithFloat(value float32) SKAttributeValue {
 	return SKAttributeValueFromID(rv)
 }
 
-// Deprecated: Use [NewSKAttributeValueWithFloat] instead.
-//
-//go:fix inline
-func NewAttributeValueWithFloat(value float32) SKAttributeValue {
-	return NewSKAttributeValueWithFloat(value)
-}
+// Deprecated: use NewSKAttributeValueWithFloat instead.
+var NewAttributeValueWithFloat = NewSKAttributeValueWithFloat
 
 // Creates and initializes a new attribute value object that holds a vector of
 // two floating point numbers.
@@ -196,12 +166,8 @@ func NewSKAttributeValueWithVectorFloat2(value [2]float32) SKAttributeValue {
 	return SKAttributeValueFromID(rv)
 }
 
-// Deprecated: Use [NewSKAttributeValueWithVectorFloat2] instead.
-//
-//go:fix inline
-func NewAttributeValueWithVectorFloat2(value [2]float32) SKAttributeValue {
-	return NewSKAttributeValueWithVectorFloat2(value)
-}
+// Deprecated: use NewSKAttributeValueWithVectorFloat2 instead.
+var NewAttributeValueWithVectorFloat2 = NewSKAttributeValueWithVectorFloat2
 
 // Creates and initializes a new attribute value object that holds a vector of
 // three floating point numbers.
@@ -218,12 +184,8 @@ func NewSKAttributeValueWithVectorFloat3(value Vector_float3) SKAttributeValue {
 	return SKAttributeValueFromID(rv)
 }
 
-// Deprecated: Use [NewSKAttributeValueWithVectorFloat3] instead.
-//
-//go:fix inline
-func NewAttributeValueWithVectorFloat3(value Vector_float3) SKAttributeValue {
-	return NewSKAttributeValueWithVectorFloat3(value)
-}
+// Deprecated: use NewSKAttributeValueWithVectorFloat3 instead.
+var NewAttributeValueWithVectorFloat3 = NewSKAttributeValueWithVectorFloat3
 
 // Creates and initializes a new attribute value object that holds a vector of
 // four floating point numbers.
@@ -240,12 +202,8 @@ func NewSKAttributeValueWithVectorFloat4(value [4]float32) SKAttributeValue {
 	return SKAttributeValueFromID(rv)
 }
 
-// Deprecated: Use [NewSKAttributeValueWithVectorFloat4] instead.
-//
-//go:fix inline
-func NewAttributeValueWithVectorFloat4(value [4]float32) SKAttributeValue {
-	return NewSKAttributeValueWithVectorFloat4(value)
-}
+// Deprecated: use NewSKAttributeValueWithVectorFloat4 instead.
+var NewAttributeValueWithVectorFloat4 = NewSKAttributeValueWithVectorFloat4
 
 func (a SKAttributeValue) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
@@ -265,58 +223,4 @@ func (a SKAttributeValue) FloatValue() float32 {
 }
 func (a SKAttributeValue) SetFloatValue(value float32) {
 	objc.Send[struct{}](a.ID, objc.Sel("setFloatValue:"), value)
-}
-
-// The receiver’s value as a vector of two floating-point numbers.
-//
-// # Discussion
-//
-// If the receiver’s original value is a floating-point number, the second
-// item of the vector is set to 0. If the receiver’s original value is a
-// vector of more than two items, the additional items are truncated.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue/vectorFloat2Value
-func (a SKAttributeValue) VectorFloat2Value() [2]float32 {
-	rv := objc.Send[[2]float32](a.ID, objc.Sel("vectorFloat2Value"))
-	return [2]float32(rv)
-}
-func (a SKAttributeValue) SetVectorFloat2Value(value [2]float32) {
-	objc.Send[struct{}](a.ID, objc.Sel("setVectorFloat2Value:"), value)
-}
-
-// The receiver’s value as a vector of three floating point numbers.
-//
-// # Discussion
-//
-// If the receiver’s original value is a floating-point number or a
-// [vector_float2], the empty items in the vector are set to 0. If the
-// receiver’s original value is a [vector_float4], the last item is
-// truncated.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue/vectorFloat3Value
-//
-// [vector_float2]: https://developer.apple.com/documentation/simd/vector_float2
-// [vector_float4]: https://developer.apple.com/documentation/simd/vector_float4
-func (a SKAttributeValue) VectorFloat3Value() Vector_float3 {
-	rv := objc.Send[Vector_float3](a.ID, objc.Sel("vectorFloat3Value"))
-	return Vector_float3(rv)
-}
-func (a SKAttributeValue) SetVectorFloat3Value(value Vector_float3) {
-	objc.Send[struct{}](a.ID, objc.Sel("setVectorFloat3Value:"), value)
-}
-
-// The receiver’s value as a vector of four floating point numbers.
-//
-// # Discussion
-//
-// If the receiver’s original value is a floating-point number of a vector
-// with a count less than four, the empty items in the vector are set to 0.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue/vectorFloat4Value
-func (a SKAttributeValue) VectorFloat4Value() [4]float32 {
-	rv := objc.Send[[4]float32](a.ID, objc.Sel("vectorFloat4Value"))
-	return [4]float32(rv)
-}
-func (a SKAttributeValue) SetVectorFloat4Value(value [4]float32) {
-	objc.Send[struct{}](a.ID, objc.Sel("setVectorFloat4Value:"), value)
 }

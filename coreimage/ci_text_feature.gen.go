@@ -139,12 +139,8 @@ func NewCITextFeature() CITextFeature {
 	return rv
 }
 
-// Deprecated: Use [NewCITextFeature] instead.
-//
-//go:fix inline
-func NewTextFeature() CITextFeature {
-	return NewCITextFeature()
-}
+// Deprecated: use NewCITextFeature instead.
+var NewTextFeature = NewCITextFeature
 
 // An array containing additional features detected within the feature.
 //

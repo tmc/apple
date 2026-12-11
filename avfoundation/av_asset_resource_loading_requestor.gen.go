@@ -100,12 +100,8 @@ func NewAVAssetResourceLoadingRequestor() AVAssetResourceLoadingRequestor {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetResourceLoadingRequestor] instead.
-//
-//go:fix inline
-func NewAssetResourceLoadingRequestor() AVAssetResourceLoadingRequestor {
-	return NewAVAssetResourceLoadingRequestor()
-}
+// Deprecated: use NewAVAssetResourceLoadingRequestor instead.
+var NewAssetResourceLoadingRequestor = NewAVAssetResourceLoadingRequestor
 
 // A Boolean value that indicates whether the requestor provides expired
 // session reports.

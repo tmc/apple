@@ -84,9 +84,5 @@ func NewAVFragmentedMovieTrack() AVFragmentedMovieTrack {
 	return rv
 }
 
-// Deprecated: Use [NewAVFragmentedMovieTrack] instead.
-//
-//go:fix inline
-func NewFragmentedMovieTrack() AVFragmentedMovieTrack {
-	return NewAVFragmentedMovieTrack()
-}
+// Deprecated: use NewAVFragmentedMovieTrack instead.
+var NewFragmentedMovieTrack = NewAVFragmentedMovieTrack

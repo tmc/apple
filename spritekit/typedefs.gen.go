@@ -15,7 +15,7 @@ type SKFieldForceEvaluator = func(float32, float32, float32, float32, float64) f
 // Vector_float3 is a floating point vector type used to perform physics calculations.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/vector_float3
-type Vector_float3 = [3]float32
+type Vector_float3 = [4]float32
 
 // VectorFloat3 is a Go-name alias for Vector_float3.
 type VectorFloat3 = Vector_float3

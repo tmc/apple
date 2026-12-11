@@ -175,12 +175,8 @@ func NewMPSCNNConvolutionTranspose() MPSCNNConvolutionTranspose {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTranspose] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTranspose() MPSCNNConvolutionTranspose {
-	return NewMPSCNNConvolutionTranspose()
-}
+// Deprecated: use NewMPSCNNConvolutionTranspose instead.
+var NewCNNConvolutionTranspose = NewMPSCNNConvolutionTranspose
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNConvolutionTransposeWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTranspose {
@@ -189,12 +185,8 @@ func NewMPSCNNConvolutionTransposeWithCoder(aDecoder foundation.INSCoder) MPSCNN
 	return MPSCNNConvolutionTransposeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeWithCoder] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTranspose {
-	return NewMPSCNNConvolutionTransposeWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeWithCoder instead.
+var NewCNNConvolutionTransposeWithCoder = NewMPSCNNConvolutionTransposeWithCoder
 
 // Initializes a transposed convolution kernel.
 //
@@ -205,12 +197,8 @@ func NewMPSCNNConvolutionTransposeWithCoderDevice(aDecoder foundation.INSCoder, 
 	return MPSCNNConvolutionTransposeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTranspose {
-	return NewMPSCNNConvolutionTransposeWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeWithCoderDevice instead.
+var NewCNNConvolutionTransposeWithCoderDevice = NewMPSCNNConvolutionTransposeWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNConvolutionTransposeWithDevice(device metal.MTLDevice) MPSCNNConvolutionTranspose {
@@ -219,12 +207,8 @@ func NewMPSCNNConvolutionTransposeWithDevice(device metal.MTLDevice) MPSCNNConvo
 	return MPSCNNConvolutionTransposeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeWithDevice] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeWithDevice(device metal.MTLDevice) MPSCNNConvolutionTranspose {
-	return NewMPSCNNConvolutionTransposeWithDevice(device)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeWithDevice instead.
+var NewCNNConvolutionTransposeWithDevice = NewMPSCNNConvolutionTransposeWithDevice
 
 // Initializes a transposed convolution kernel.
 //
@@ -235,12 +219,8 @@ func NewMPSCNNConvolutionTransposeWithDeviceWeights(device metal.MTLDevice, weig
 	return MPSCNNConvolutionTransposeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeWithDeviceWeights] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTranspose {
-	return NewMPSCNNConvolutionTransposeWithDeviceWeights(device, weights)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeWithDeviceWeights instead.
+var NewCNNConvolutionTransposeWithDeviceWeights = NewMPSCNNConvolutionTransposeWithDeviceWeights
 
 // Initializes a transposed convolution kernel.
 //

@@ -132,12 +132,8 @@ func NewCIBlendKernel() CIBlendKernel {
 	return rv
 }
 
-// Deprecated: Use [NewCIBlendKernel] instead.
-//
-//go:fix inline
-func NewBlendKernel() CIBlendKernel {
-	return NewCIBlendKernel()
-}
+// Deprecated: use NewCIBlendKernel instead.
+var NewBlendKernel = NewCIBlendKernel
 
 // Creates a single kernel object using a Metal Shading Language (MSL) kernel
 // function.
@@ -218,12 +214,8 @@ func NewCIBlendKernelWithFunctionNameFromMetalLibraryDataError(name string, data
 	return CIBlendKernelFromID(rv), nil
 }
 
-// Deprecated: Use [NewCIBlendKernelWithFunctionNameFromMetalLibraryDataError] instead.
-//
-//go:fix inline
-func NewBlendKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIBlendKernel, error) {
-	return NewCIBlendKernelWithFunctionNameFromMetalLibraryDataError(name, data)
-}
+// Deprecated: use NewCIBlendKernelWithFunctionNameFromMetalLibraryDataError instead.
+var NewBlendKernelWithFunctionNameFromMetalLibraryDataError = NewCIBlendKernelWithFunctionNameFromMetalLibraryDataError
 
 // Creates a single kernel object using a Metal Shading Language kernel
 // function with optional pixel format.
@@ -260,12 +252,8 @@ func NewCIBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(
 	return CIBlendKernelFromID(rv), nil
 }
 
-// Deprecated: Use [NewCIBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError] instead.
-//
-//go:fix inline
-func NewBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIBlendKernel, error) {
-	return NewCIBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name, data, format)
-}
+// Deprecated: use NewCIBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError instead.
+var NewBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError = NewCIBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError
 
 // Creates a custom blend kernel from a program string.
 //
@@ -290,12 +278,8 @@ func NewCIBlendKernelWithString(string_ string) CIBlendKernel {
 	return CIBlendKernelFromID(rv)
 }
 
-// Deprecated: Use [NewCIBlendKernelWithString] instead.
-//
-//go:fix inline
-func NewBlendKernelWithString(string_ string) CIBlendKernel {
-	return NewCIBlendKernelWithString(string_)
-}
+// Deprecated: use NewCIBlendKernelWithString instead.
+var NewBlendKernelWithString = NewCIBlendKernelWithString
 
 // Creates a new image using the blend kernel and specified foreground and
 // background images.

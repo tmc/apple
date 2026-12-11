@@ -214,7 +214,8 @@ func (o MTL4CompilerObject) NewLibraryWithDescriptorError(descriptor IMTL4Librar
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newBinaryFunctionWithDescriptor:compilerTaskOptions:completionHandler:
 func (o MTL4CompilerObject) NewBinaryFunctionWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor IMTL4BinaryFunctionDescriptor, compilerTaskOptions IMTL4CompilerTaskOptions, completionHandler MTL4BinaryFunctionErrorHandler) MTL4CompilerTask {
-	_block2, _ := NewMTL4BinaryFunctionErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTL4BinaryFunctionErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newBinaryFunctionWithDescriptor:compilerTaskOptions:completionHandler:"), descriptor, compilerTaskOptions, _block2)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -258,7 +259,8 @@ func (o MTL4CompilerObject) NewBinaryFunctionWithDescriptorCompilerTaskOptionsEr
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newComputePipelineStateWithDescriptor:compilerTaskOptions:completionHandler:
 func (o MTL4CompilerObject) NewComputePipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor IMTL4ComputePipelineDescriptor, compilerTaskOptions IMTL4CompilerTaskOptions, completionHandler MTLComputePipelineStateErrorHandler) MTL4CompilerTask {
-	_block2, _ := NewMTLComputePipelineStateErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLComputePipelineStateErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithDescriptor:compilerTaskOptions:completionHandler:"), descriptor, compilerTaskOptions, _block2)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -306,7 +308,8 @@ func (o MTL4CompilerObject) NewComputePipelineStateWithDescriptorCompilerTaskOpt
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:completionHandler:
 func (o MTL4CompilerObject) NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler(descriptor IMTL4ComputePipelineDescriptor, dynamicLinkingDescriptor IMTL4PipelineStageDynamicLinkingDescriptor, compilerTaskOptions IMTL4CompilerTaskOptions, completionHandler MTLComputePipelineStateErrorHandler) MTL4CompilerTask {
-	_block3, _ := NewMTLComputePipelineStateErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewMTLComputePipelineStateErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:completionHandler:"), descriptor, dynamicLinkingDescriptor, compilerTaskOptions, _block3)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -350,7 +353,8 @@ func (o MTL4CompilerObject) NewComputePipelineStateWithDescriptorDynamicLinkingD
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newDynamicLibrary:completionHandler:
 func (o MTL4CompilerObject) NewDynamicLibraryCompletionHandler(library MTLLibrary, completionHandler MTLDynamicLibraryErrorHandler) MTL4CompilerTask {
-	_block1, _ := NewMTLDynamicLibraryErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTLDynamicLibraryErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newDynamicLibrary:completionHandler:"), library, _block1)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -369,7 +373,8 @@ func (o MTL4CompilerObject) NewDynamicLibraryCompletionHandler(library MTLLibrar
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newDynamicLibraryWithURL:completionHandler:
 func (o MTL4CompilerObject) NewDynamicLibraryWithURLCompletionHandler(url foundation.NSURL, completionHandler MTLDynamicLibraryErrorHandler) MTL4CompilerTask {
-	_block1, _ := NewMTLDynamicLibraryErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTLDynamicLibraryErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newDynamicLibraryWithURL:completionHandler:"), url, _block1)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -386,7 +391,8 @@ func (o MTL4CompilerObject) NewDynamicLibraryWithURLCompletionHandler(url founda
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newLibraryWithDescriptor:completionHandler:
 func (o MTL4CompilerObject) NewLibraryWithDescriptorCompletionHandler(descriptor IMTL4LibraryDescriptor, completionHandler MTLLibraryErrorHandler) MTL4CompilerTask {
-	_block1, _ := NewMTLLibraryErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTLLibraryErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newLibraryWithDescriptor:completionHandler:"), descriptor, _block1)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -404,7 +410,8 @@ func (o MTL4CompilerObject) NewLibraryWithDescriptorCompletionHandler(descriptor
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newMachineLearningPipelineStateWithDescriptor:completionHandler:
 func (o MTL4CompilerObject) NewMachineLearningPipelineStateWithDescriptorCompletionHandler(descriptor IMTL4MachineLearningPipelineDescriptor, completionHandler MTL4MachineLearningPipelineStateErrorHandler) MTL4CompilerTask {
-	_block1, _ := NewMTL4MachineLearningPipelineStateErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMTL4MachineLearningPipelineStateErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newMachineLearningPipelineStateWithDescriptor:completionHandler:"), descriptor, _block1)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -464,7 +471,8 @@ func (o MTL4CompilerObject) NewMachineLearningPipelineStateWithDescriptorError(d
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newRenderPipelineStateBySpecializationWithDescriptor:pipeline:completionHandler:
 func (o MTL4CompilerObject) NewRenderPipelineStateBySpecializationWithDescriptorPipelineCompletionHandler(descriptor IMTL4PipelineDescriptor, pipeline MTLRenderPipelineState, completionHandler MTLRenderPipelineStateErrorHandler) MTL4CompilerTask {
-	_block2, _ := NewMTLRenderPipelineStateErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLRenderPipelineStateErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newRenderPipelineStateBySpecializationWithDescriptor:pipeline:completionHandler:"), descriptor, pipeline, _block2)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -535,7 +543,8 @@ func (o MTL4CompilerObject) NewRenderPipelineStateBySpecializationWithDescriptor
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newRenderPipelineStateWithDescriptor:compilerTaskOptions:completionHandler:
 func (o MTL4CompilerObject) NewRenderPipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor IMTL4PipelineDescriptor, compilerTaskOptions IMTL4CompilerTaskOptions, completionHandler MTLRenderPipelineStateErrorHandler) MTL4CompilerTask {
-	_block2, _ := NewMTLRenderPipelineStateErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLRenderPipelineStateErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:compilerTaskOptions:completionHandler:"), descriptor, compilerTaskOptions, _block2)
 	return MTL4CompilerTaskObjectFromID(rv)
 }
@@ -601,7 +610,8 @@ func (o MTL4CompilerObject) NewRenderPipelineStateWithDescriptorCompilerTaskOpti
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4Compiler/newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:completionHandler:
 func (o MTL4CompilerObject) NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler(descriptor IMTL4PipelineDescriptor, dynamicLinkingDescriptor IMTL4RenderPipelineDynamicLinkingDescriptor, compilerTaskOptions IMTL4CompilerTaskOptions, completionHandler MTLRenderPipelineStateErrorHandler) MTL4CompilerTask {
-	_block3, _ := NewMTLRenderPipelineStateErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewMTLRenderPipelineStateErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:completionHandler:"), descriptor, dynamicLinkingDescriptor, compilerTaskOptions, _block3)
 	return MTL4CompilerTaskObjectFromID(rv)
 }

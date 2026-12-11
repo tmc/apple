@@ -209,12 +209,8 @@ func NewNSInvocation() NSInvocation {
 	return rv
 }
 
-// Deprecated: Use [NewNSInvocation] instead.
-//
-//go:fix inline
-func NewInvocation() NSInvocation {
-	return NewNSInvocation()
-}
+// Deprecated: use NewNSInvocation instead.
+var NewInvocation = NewNSInvocation
 
 // Sets an argument of the receiver.
 //

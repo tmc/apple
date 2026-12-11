@@ -97,12 +97,8 @@ func NewMPSMatrixRandomPhilox() MPSMatrixRandomPhilox {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixRandomPhilox] instead.
-//
-//go:fix inline
-func NewMatrixRandomPhilox() MPSMatrixRandomPhilox {
-	return NewMPSMatrixRandomPhilox()
-}
+// Deprecated: use NewMPSMatrixRandomPhilox instead.
+var NewMatrixRandomPhilox = NewMPSMatrixRandomPhilox
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixRandomPhiloxWithCoder(aDecoder foundation.INSCoder) MPSMatrixRandomPhilox {
@@ -111,12 +107,8 @@ func NewMPSMatrixRandomPhiloxWithCoder(aDecoder foundation.INSCoder) MPSMatrixRa
 	return MPSMatrixRandomPhiloxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixRandomPhiloxWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixRandomPhiloxWithCoder(aDecoder foundation.INSCoder) MPSMatrixRandomPhilox {
-	return NewMPSMatrixRandomPhiloxWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixRandomPhiloxWithCoder instead.
+var NewMatrixRandomPhiloxWithCoder = NewMPSMatrixRandomPhiloxWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomPhilox/init(coder:device:)
 func NewMPSMatrixRandomPhiloxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandomPhilox {
@@ -125,12 +117,8 @@ func NewMPSMatrixRandomPhiloxWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSMatrixRandomPhiloxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixRandomPhiloxWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixRandomPhiloxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandomPhilox {
-	return NewMPSMatrixRandomPhiloxWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixRandomPhiloxWithCoderDevice instead.
+var NewMatrixRandomPhiloxWithCoderDevice = NewMPSMatrixRandomPhiloxWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomPhilox/init(device:)
 func NewMPSMatrixRandomPhiloxWithDevice(device metal.MTLDevice) MPSMatrixRandomPhilox {
@@ -139,12 +127,8 @@ func NewMPSMatrixRandomPhiloxWithDevice(device metal.MTLDevice) MPSMatrixRandomP
 	return MPSMatrixRandomPhiloxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixRandomPhiloxWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixRandomPhiloxWithDevice(device metal.MTLDevice) MPSMatrixRandomPhilox {
-	return NewMPSMatrixRandomPhiloxWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixRandomPhiloxWithDevice instead.
+var NewMatrixRandomPhiloxWithDevice = NewMPSMatrixRandomPhiloxWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomPhilox/init(device:destinationDataType:seed:)
 func NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeed(device metal.MTLDevice, destinationDataType MPSDataType, seed uint) MPSMatrixRandomPhilox {
@@ -153,12 +137,8 @@ func NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeed(device metal.MTLD
 	return MPSMatrixRandomPhiloxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeed] instead.
-//
-//go:fix inline
-func NewMatrixRandomPhiloxWithDeviceDestinationDataTypeSeed(device metal.MTLDevice, destinationDataType MPSDataType, seed uint) MPSMatrixRandomPhilox {
-	return NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeed(device, destinationDataType, seed)
-}
+// Deprecated: use NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeed instead.
+var NewMatrixRandomPhiloxWithDeviceDestinationDataTypeSeed = NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeed
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomPhilox/init(device:destinationDataType:seed:distributionDescriptor:)
 func NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeedDistributionDescriptor(device metal.MTLDevice, destinationDataType MPSDataType, seed uint, distributionDescriptor IMPSMatrixRandomDistributionDescriptor) MPSMatrixRandomPhilox {
@@ -167,12 +147,8 @@ func NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeedDistributionDescri
 	return MPSMatrixRandomPhiloxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeedDistributionDescriptor] instead.
-//
-//go:fix inline
-func NewMatrixRandomPhiloxWithDeviceDestinationDataTypeSeedDistributionDescriptor(device metal.MTLDevice, destinationDataType MPSDataType, seed uint, distributionDescriptor IMPSMatrixRandomDistributionDescriptor) MPSMatrixRandomPhilox {
-	return NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeedDistributionDescriptor(device, destinationDataType, seed, distributionDescriptor)
-}
+// Deprecated: use NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeedDistributionDescriptor instead.
+var NewMatrixRandomPhiloxWithDeviceDestinationDataTypeSeedDistributionDescriptor = NewMPSMatrixRandomPhiloxWithDeviceDestinationDataTypeSeedDistributionDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomPhilox/init(device:destinationDataType:seed:)
 func (m MPSMatrixRandomPhilox) InitWithDeviceDestinationDataTypeSeed(device metal.MTLDevice, destinationDataType MPSDataType, seed uint) MPSMatrixRandomPhilox {

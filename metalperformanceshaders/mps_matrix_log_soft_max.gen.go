@@ -86,12 +86,8 @@ func NewMPSMatrixLogSoftMax() MPSMatrixLogSoftMax {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixLogSoftMax] instead.
-//
-//go:fix inline
-func NewMatrixLogSoftMax() MPSMatrixLogSoftMax {
-	return NewMPSMatrixLogSoftMax()
-}
+// Deprecated: use NewMPSMatrixLogSoftMax instead.
+var NewMatrixLogSoftMax = NewMPSMatrixLogSoftMax
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixLogSoftMax {
@@ -100,12 +96,8 @@ func NewMPSMatrixLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixLogS
 	return MPSMatrixLogSoftMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixLogSoftMaxWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixLogSoftMax {
-	return NewMPSMatrixLogSoftMaxWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixLogSoftMaxWithCoder instead.
+var NewMatrixLogSoftMaxWithCoder = NewMPSMatrixLogSoftMaxWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/init(coder:device:)
 func NewMPSMatrixLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixLogSoftMax {
@@ -114,12 +106,8 @@ func NewMPSMatrixLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device 
 	return MPSMatrixLogSoftMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixLogSoftMaxWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixLogSoftMax {
-	return NewMPSMatrixLogSoftMaxWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixLogSoftMaxWithCoderDevice instead.
+var NewMatrixLogSoftMaxWithCoderDevice = NewMPSMatrixLogSoftMaxWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/init(device:)
 func NewMPSMatrixLogSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixLogSoftMax {
@@ -128,9 +116,5 @@ func NewMPSMatrixLogSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixLogSoftMa
 	return MPSMatrixLogSoftMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixLogSoftMaxWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixLogSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixLogSoftMax {
-	return NewMPSMatrixLogSoftMaxWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixLogSoftMaxWithDevice instead.
+var NewMatrixLogSoftMaxWithDevice = NewMPSMatrixLogSoftMaxWithDevice

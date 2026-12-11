@@ -106,9 +106,5 @@ func NewNSMessagePortWithCoder(coder INSCoder) MessagePort {
 	return MessagePortFromID(rv)
 }
 
-// Deprecated: Use [NewNSMessagePortWithCoder] instead.
-//
-//go:fix inline
-func NewMessagePortWithCoder(coder INSCoder) MessagePort {
-	return NewNSMessagePortWithCoder(coder)
-}
+// Deprecated: use NewNSMessagePortWithCoder instead.
+var NewMessagePortWithCoder = NewNSMessagePortWithCoder

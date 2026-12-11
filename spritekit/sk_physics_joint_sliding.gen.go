@@ -122,12 +122,8 @@ func NewSKPhysicsJointSliding() SKPhysicsJointSliding {
 	return rv
 }
 
-// Deprecated: Use [NewSKPhysicsJointSliding] instead.
-//
-//go:fix inline
-func NewPhysicsJointSliding() SKPhysicsJointSliding {
-	return NewSKPhysicsJointSliding()
-}
+// Deprecated: use NewSKPhysicsJointSliding instead.
+var NewPhysicsJointSliding = NewSKPhysicsJointSliding
 
 // Creates a new sliding joint.
 //

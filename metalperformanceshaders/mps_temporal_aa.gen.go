@@ -109,12 +109,8 @@ func NewMPSTemporalAA() MPSTemporalAA {
 	return rv
 }
 
-// Deprecated: Use [NewMPSTemporalAA] instead.
-//
-//go:fix inline
-func NewTemporalAA() MPSTemporalAA {
-	return NewMPSTemporalAA()
-}
+// Deprecated: use NewMPSTemporalAA instead.
+var NewTemporalAA = NewMPSTemporalAA
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSTemporalAAWithCoder(aDecoder foundation.INSCoder) MPSTemporalAA {
@@ -123,12 +119,8 @@ func NewMPSTemporalAAWithCoder(aDecoder foundation.INSCoder) MPSTemporalAA {
 	return MPSTemporalAAFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporalAAWithCoder] instead.
-//
-//go:fix inline
-func NewTemporalAAWithCoder(aDecoder foundation.INSCoder) MPSTemporalAA {
-	return NewMPSTemporalAAWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSTemporalAAWithCoder instead.
+var NewTemporalAAWithCoder = NewMPSTemporalAAWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporalAA/init(coder:device:)
 func NewMPSTemporalAAWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSTemporalAA {
@@ -137,12 +129,8 @@ func NewMPSTemporalAAWithCoderDevice(aDecoder foundation.INSCoder, device metal.
 	return MPSTemporalAAFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporalAAWithCoderDevice] instead.
-//
-//go:fix inline
-func NewTemporalAAWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSTemporalAA {
-	return NewMPSTemporalAAWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSTemporalAAWithCoderDevice instead.
+var NewTemporalAAWithCoderDevice = NewMPSTemporalAAWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporalAA/init(device:)
 func NewMPSTemporalAAWithDevice(device metal.MTLDevice) MPSTemporalAA {
@@ -151,12 +139,8 @@ func NewMPSTemporalAAWithDevice(device metal.MTLDevice) MPSTemporalAA {
 	return MPSTemporalAAFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporalAAWithDevice] instead.
-//
-//go:fix inline
-func NewTemporalAAWithDevice(device metal.MTLDevice) MPSTemporalAA {
-	return NewMPSTemporalAAWithDevice(device)
-}
+// Deprecated: use NewMPSTemporalAAWithDevice instead.
+var NewTemporalAAWithDevice = NewMPSTemporalAAWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporalAA/encode(to:sourceTexture:previousTexture:destinationTexture:motionVectorTexture:depthTexture:)
 func (t MPSTemporalAA) EncodeToCommandBufferSourceTexturePreviousTextureDestinationTextureMotionVectorTextureDepthTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, previousTexture metal.MTLTexture, destinationTexture metal.MTLTexture, motionVectorTexture metal.MTLTexture, depthTexture metal.MTLTexture) {

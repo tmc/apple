@@ -33,11 +33,6 @@ func NWBrowseDescriptorFromID(id objc.ID) NWBrowseDescriptor {
 	return NWBrowseDescriptor{objectivec.Object{ID: id}}
 }
 
-// NWBrowseResultChange is flags describing ways in which discovered services can change between specific results.
-//
-// See: https://developer.apple.com/documentation/Network/nw_browse_result_change_t
-type NWBrowseResultChange = uint64
-
 // NWBrowseResultEnumerateInterface is a handler that enumerates the interfaces associated with a discovered service.
 //
 // See: https://developer.apple.com/documentation/Network/nw_browse_result_enumerate_interface_t
@@ -191,6 +186,11 @@ func NWEndpointFromID(id objc.ID) NWEndpoint {
 
 type NWError struct {
 	objectivec.Object
+}
+
+// NWErrorFromID constructs a [NWError] from an objc.ID.
+func NWErrorFromID(id objc.ID) NWError {
+	return NWError{objectivec.Object{ID: id}}
 }
 
 // IsZero reports whether the network error is nil.

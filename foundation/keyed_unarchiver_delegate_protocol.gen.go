@@ -150,12 +150,9 @@ type NSKeyedUnarchiverDelegateConfig struct {
 
 // NewNSKeyedUnarchiverDelegate creates an Objective-C object implementing the [NSKeyedUnarchiverDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSKeyedUnarchiverDelegateObject] satisfies the [NSKeyedUnarchiverDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -164,66 +161,70 @@ type NSKeyedUnarchiverDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nskeyedunarchiverdelegate
 func NewNSKeyedUnarchiverDelegate(config NSKeyedUnarchiverDelegateConfig) NSKeyedUnarchiverDelegateObject {
-	instance, err := delegateClassNSKeyedUnarchiverDelegate.New(&config, []bool{
-		config.UnarchiverDidFinish != nil,
-		config.UnarchiverWillFinish != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSKeyedUnarchiverDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSKeyedUnarchiverDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.UnarchiverDidFinish != nil {
+		fn := config.UnarchiverDidFinish
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("unarchiverDidFinish:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, unarchiverID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSKeyedUnarchiverDelegate", "unarchiverDidFinish:")
+					}
+				}()
+				unarchiver := NSKeyedUnarchiverFromID(unarchiverID)
+				fn(unarchiver)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.UnarchiverWillFinish != nil {
+		fn := config.UnarchiverWillFinish
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("unarchiverWillFinish:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, unarchiverID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSKeyedUnarchiverDelegate", "unarchiverWillFinish:")
+					}
+				}()
+				unarchiver := NSKeyedUnarchiverFromID(unarchiverID)
+				fn(unarchiver)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSKeyedUnarchiverDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSKeyedUnarchiverDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSKeyedUnarchiverDelegateObjectFromID(instance)
 }
-
-// delegateClassNSKeyedUnarchiverDelegate holds the Objective-C classes behind
-// [NewNSKeyedUnarchiverDelegate]. Its methods are shared by every object and find the
-// object's [NSKeyedUnarchiverDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSKeyedUnarchiverDelegate = objc.NewDelegateClass("NSKeyedUnarchiverDelegate",
-	objc.DelegateMethod{
-		Selector: "unarchiverDidFinish:",
-		Fn: func(self objc.ID, _cmd objc.SEL, unarchiverID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSKeyedUnarchiverDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UnarchiverDidFinish == nil {
-				return
-			}
-			fn := _delegateConfig.UnarchiverDidFinish
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSKeyedUnarchiverDelegate", "unarchiverDidFinish:")
-				}
-			}()
-			unarchiver := NSKeyedUnarchiverFromID(unarchiverID)
-			fn(unarchiver)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "unarchiverWillFinish:",
-		Fn: func(self objc.ID, _cmd objc.SEL, unarchiverID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSKeyedUnarchiverDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UnarchiverWillFinish == nil {
-				return
-			}
-			fn := _delegateConfig.UnarchiverWillFinish
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSKeyedUnarchiverDelegate", "unarchiverWillFinish:")
-				}
-			}()
-			unarchiver := NSKeyedUnarchiverFromID(unarchiverID)
-			fn(unarchiver)
-			_delegateDone = true
-		},
-	},
-)

@@ -3,6 +3,7 @@
 package metalperformanceshaders
 
 import (
+	"github.com/tmc/apple/accelerate"
 	"github.com/tmc/apple/metal"
 )
 
@@ -13,8 +14,8 @@ import (
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAxisAlignedBoundingBox-c.struct
 type MPSAxisAlignedBoundingBox struct {
-	Min float32
-	Max float32
+	Min accelerate.Simd_float3
+	Max accelerate.Simd_float3
 }
 
 // MPSCustomKernelArgumentCount - A structure that contains the number of destination, source, and broadcaset textures used by a custom kernel.
@@ -32,8 +33,8 @@ type MPSCustomKernelArgumentCount struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCustomKernelInfo
 type MPSCustomKernelInfo struct {
-	ClipOrigin                 uint16
-	ClipSize                   uint16
+	ClipOrigin                 accelerate.Simd_ushort4
+	ClipSize                   accelerate.Simd_ushort4
 	DestinationFeatureChannels uint16
 	DestImageArraySize         uint16
 	SourceImageCount           uint16
@@ -48,12 +49,12 @@ type MPSCustomKernelInfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCustomKernelSourceInfo
 type MPSCustomKernelSourceInfo struct {
-	KernelOrigin         int16
-	KernelPhase          uint16
-	KernelSize           uint16
-	Offset               int16
-	Stride               uint16
-	DilationRate         uint16
+	KernelOrigin         accelerate.Simd_short2
+	KernelPhase          accelerate.Simd_ushort2
+	KernelSize           accelerate.Simd_ushort2
+	Offset               accelerate.Simd_short2
+	Stride               accelerate.Simd_ushort2
+	DilationRate         accelerate.Simd_ushort2
 	FeatureChannelOffset uint16
 	FeatureChannels      uint16
 	ImageArrayOffset     uint16
@@ -67,6 +68,16 @@ type MPSCustomKernelSourceInfo struct {
 type MPSDimensionSlice struct {
 	Start  uint
 	Length uint
+}
+
+// MPSFunctions_AABB
+//
+// [Full Topic]
+// [Full Topic]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFunctions_AABB
+type MPSFunctions_AABB struct {
+	Max accelerate.Simd_float4
+	Min accelerate.Simd_float4 // maximum representable per channel values
+
 }
 
 // MPSImageCoordinate
@@ -84,10 +95,10 @@ type MPSImageCoordinate struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramInfo
 type MPSImageHistogramInfo struct {
-	NumberOfHistogramEntries uint    // Specifies the number of histogram entries (bins) for each channel.
-	HistogramForAlpha        bool    // Specifies whether the histogram for the alpha channel should be computed or not.
-	MinPixelValue            float32 // Specifies the minimum pixel value. Any pixel value less than this will be clipped to this value (for the purposes of histogram calculation), and assigned to the first histogram entry. This minimum value is applied to each of the four channels separately.
-	MaxPixelValue            float32 // Specifies the maximum pixel value.  Any pixel value greater than this will be clipped to this value (for the purposes of histogram calculation), and assigned to the first histogram entry. This maximum value is applied to each of the four channels separately.
+	NumberOfHistogramEntries uint                   // Specifies the number of histogram entries (bins) for each channel.
+	HistogramForAlpha        bool                   // Specifies whether the histogram for the alpha channel should be computed or not.
+	MinPixelValue            accelerate.Simd_float4 // Specifies the minimum pixel value. Any pixel value less than this will be clipped to this value (for the purposes of histogram calculation), and assigned to the first histogram entry. This minimum value is applied to each of the four channels separately.
+	MaxPixelValue            accelerate.Simd_float4 // Specifies the maximum pixel value.  Any pixel value greater than this will be clipped to this value (for the purposes of histogram calculation), and assigned to the first histogram entry. This maximum value is applied to each of the four channels separately.
 
 }
 
@@ -96,7 +107,7 @@ type MPSImageHistogramInfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageKeypointData
 type MPSImageKeypointData struct {
-	KeypointCoordinate uint16
+	KeypointCoordinate accelerate.Simd_ushort2
 	KeypointColorValue float32
 }
 
@@ -173,7 +184,7 @@ type MPSIntersectionDistancePrimitiveIndexBufferIndexCoordinates struct {
 	Distance       float32
 	PrimitiveIndex uint32
 	BufferIndex    uint32
-	Coordinates    float32
+	Coordinates    accelerate.Simd_float2
 }
 
 // MPSIntersectionDistancePrimitiveIndexBufferIndexInstanceIndex
@@ -196,7 +207,7 @@ type MPSIntersectionDistancePrimitiveIndexBufferIndexInstanceIndexCoordinates st
 	PrimitiveIndex uint32
 	BufferIndex    uint32
 	InstanceIndex  uint32
-	Coordinates    float32
+	Coordinates    accelerate.Simd_float2
 }
 
 // MPSIntersectionDistancePrimitiveIndexCoordinates - An intersection result that contains the origin-intersection distance, intersected primitive index, and intersection point coordinates.
@@ -206,7 +217,7 @@ type MPSIntersectionDistancePrimitiveIndexBufferIndexInstanceIndexCoordinates st
 type MPSIntersectionDistancePrimitiveIndexCoordinates struct {
 	Distance       float32
 	PrimitiveIndex uint32
-	Coordinates    float32
+	Coordinates    accelerate.Simd_float2
 }
 
 // MPSIntersectionDistancePrimitiveIndexInstanceIndex - An intersection result that contains the origin-intersection distance, and intersected primitive and instance indices.
@@ -227,7 +238,7 @@ type MPSIntersectionDistancePrimitiveIndexInstanceIndexCoordinates struct {
 	Distance       float32
 	PrimitiveIndex uint32
 	InstanceIndex  uint32
-	Coordinates    float32
+	Coordinates    accelerate.Simd_float2
 }
 
 // MPSMatrixCopyOffsets - A description of matrix copy operations.
@@ -303,8 +314,8 @@ type MPSPackedFloat3 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRayOriginDirection
 type MPSRayOriginDirection struct {
-	Origin    float32
-	Direction float32
+	Origin    accelerate.Simd_float3
+	Direction accelerate.Simd_float3
 }
 
 // MPSRayOriginMaskDirectionMaxDistance - A 3D ray with an origin, a direction, and a mask to filter out intersections.

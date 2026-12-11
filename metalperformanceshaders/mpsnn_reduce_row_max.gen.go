@@ -86,12 +86,8 @@ func NewMPSNNReduceRowMax() MPSNNReduceRowMax {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReduceRowMax] instead.
-//
-//go:fix inline
-func NewReduceRowMax() MPSNNReduceRowMax {
-	return NewMPSNNReduceRowMax()
-}
+// Deprecated: use NewMPSNNReduceRowMax instead.
+var NewReduceRowMax = NewMPSNNReduceRowMax
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMax {
@@ -100,12 +96,8 @@ func NewMPSNNReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowM
 	return MPSNNReduceRowMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceRowMaxWithCoder] instead.
-//
-//go:fix inline
-func NewReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMax {
-	return NewMPSNNReduceRowMaxWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNReduceRowMaxWithCoder instead.
+var NewReduceRowMaxWithCoder = NewMPSNNReduceRowMaxWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowMax/init(coder:device:)
 func NewMPSNNReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMax {
@@ -114,12 +106,8 @@ func NewMPSNNReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSNNReduceRowMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceRowMaxWithCoderDevice] instead.
-//
-//go:fix inline
-func NewReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMax {
-	return NewMPSNNReduceRowMaxWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNReduceRowMaxWithCoderDevice instead.
+var NewReduceRowMaxWithCoderDevice = NewMPSNNReduceRowMaxWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowMax/init(device:)
 func NewMPSNNReduceRowMaxWithDevice(device metal.MTLDevice) MPSNNReduceRowMax {
@@ -128,9 +116,5 @@ func NewMPSNNReduceRowMaxWithDevice(device metal.MTLDevice) MPSNNReduceRowMax {
 	return MPSNNReduceRowMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceRowMaxWithDevice] instead.
-//
-//go:fix inline
-func NewReduceRowMaxWithDevice(device metal.MTLDevice) MPSNNReduceRowMax {
-	return NewMPSNNReduceRowMaxWithDevice(device)
-}
+// Deprecated: use NewMPSNNReduceRowMaxWithDevice instead.
+var NewReduceRowMaxWithDevice = NewMPSNNReduceRowMaxWithDevice

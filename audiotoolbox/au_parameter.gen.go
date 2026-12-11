@@ -162,12 +162,8 @@ func NewAUParameter() AUParameter {
 	return rv
 }
 
-// Deprecated: Use [NewAUParameter] instead.
-//
-//go:fix inline
-func NewParameter() AUParameter {
-	return NewAUParameter()
-}
+// Deprecated: use NewAUParameter instead.
+var NewParameter = NewAUParameter
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameter/init(coder:)
 func NewAUParameterWithCoder(coder foundation.INSCoder) AUParameter {
@@ -176,12 +172,8 @@ func NewAUParameterWithCoder(coder foundation.INSCoder) AUParameter {
 	return AUParameterFromID(rv)
 }
 
-// Deprecated: Use [NewAUParameterWithCoder] instead.
-//
-//go:fix inline
-func NewParameterWithCoder(coder foundation.INSCoder) AUParameter {
-	return NewAUParameterWithCoder(coder)
-}
+// Deprecated: use NewAUParameterWithCoder instead.
+var NewParameterWithCoder = NewAUParameterWithCoder
 
 // Sets the parameter’s value, avoiding redundant notifications to the
 // originator.

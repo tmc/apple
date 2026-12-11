@@ -67,10 +67,6 @@ func (mc MTLRasterizationRateLayerDescriptorClass) Alloc() MTLRasterizationRateL
 // pixels by using the logical size of cells in the map, the horizontal rate
 // from the cell’s column, and the vertical rate from its row.
 //
-// # Creating a layer rasterization rate descriptor
-//
-//   - [MTLRasterizationRateLayerDescriptor.InitWithSampleCount]: Initializes the layer map with an empty grid.
-//
 // # Inspecting the layer rate function parameters
 //
 //   - [MTLRasterizationRateLayerDescriptor.SampleCount]: The number of rows and columns in the layer map.
@@ -96,10 +92,6 @@ func MTLRasterizationRateLayerDescriptorFromID(id objc.ID) MTLRasterizationRateL
 
 // An interface definition for the [MTLRasterizationRateLayerDescriptor] class.
 //
-// # Creating a layer rasterization rate descriptor
-//
-//   - [IMTLRasterizationRateLayerDescriptor.InitWithSampleCount]: Initializes the layer map with an empty grid.
-//
 // # Inspecting the layer rate function parameters
 //
 //   - [IMTLRasterizationRateLayerDescriptor.SampleCount]: The number of rows and columns in the layer map.
@@ -110,11 +102,6 @@ func MTLRasterizationRateLayerDescriptorFromID(id objc.ID) MTLRasterizationRateL
 // See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateLayerDescriptor
 type IMTLRasterizationRateLayerDescriptor interface {
 	objectivec.IObject
-
-	// Topic: Creating a layer rasterization rate descriptor
-
-	// Initializes the layer map with an empty grid.
-	InitWithSampleCount(sampleCount MTLSize) MTLRasterizationRateLayerDescriptor
 
 	// Topic: Inspecting the layer rate function parameters
 
@@ -131,8 +118,6 @@ type IMTLRasterizationRateLayerDescriptor interface {
 	HorizontalSampleStorage() unsafe.Pointer
 	// A pointer to the storage for the layer map’s vertical rasterization rates.
 	VerticalSampleStorage() unsafe.Pointer
-	// Initializes the layer map with the provided grid size and rasterization rates.
-	InitWithSampleCountHorizontalVertical(sampleCount MTLSize, horizontal *float32, vertical *float32) MTLRasterizationRateLayerDescriptor
 }
 
 // Init initializes the instance.
@@ -154,110 +139,8 @@ func NewMTLRasterizationRateLayerDescriptor() MTLRasterizationRateLayerDescripto
 	return rv
 }
 
-// Deprecated: Use [NewMTLRasterizationRateLayerDescriptor] instead.
-//
-//go:fix inline
-func NewRasterizationRateLayerDescriptor() MTLRasterizationRateLayerDescriptor {
-	return NewMTLRasterizationRateLayerDescriptor()
-}
-
-// Initializes the layer map with an empty grid.
-//
-// sampleCount: The size of the grid. Specify the width and height to determine the number
-// of columns and rows in the layer map. The initializer ignores the depth
-// component.
-//
-// # Return Value
-//
-// A layer descriptor with a grid of the specified size. All of the
-// rasterization rates are set to `0.0`.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateLayerDescriptor/init(sampleCount:)
-func NewMTLRasterizationRateLayerDescriptorWithSampleCount(sampleCount MTLSize) MTLRasterizationRateLayerDescriptor {
-	instance := getMTLRasterizationRateLayerDescriptorClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSampleCount:"), sampleCount)
-	return MTLRasterizationRateLayerDescriptorFromID(rv)
-}
-
-// Deprecated: Use [NewMTLRasterizationRateLayerDescriptorWithSampleCount] instead.
-//
-//go:fix inline
-func NewRasterizationRateLayerDescriptorWithSampleCount(sampleCount MTLSize) MTLRasterizationRateLayerDescriptor {
-	return NewMTLRasterizationRateLayerDescriptorWithSampleCount(sampleCount)
-}
-
-// Initializes the layer map with the provided grid size and rasterization
-// rates.
-//
-// sampleCount: The size of the grid. Specify the width and height to determine the number
-// of columns and rows in the layer map. The initializer ignores the depth
-// component.
-//
-// horizontal: The rasterization rates for the layer map’s columns. There needs to be at
-// least as many samples as the width you specified in `sampleCount`.
-//
-// vertical: The rasterization rates for the layer map’s columns. There needs to be at
-// least as many samples as the height you specified in `sampleCount`.
-//
-// # Return Value
-//
-// A layer descriptor with a grid of the specified size. The layer descriptor
-// copies the rasterization rates.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateLayerDescriptor/initWithSampleCount:horizontal:vertical:
-func NewMTLRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical(sampleCount MTLSize, horizontal *float32, vertical *float32) MTLRasterizationRateLayerDescriptor {
-	instance := getMTLRasterizationRateLayerDescriptorClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSampleCount:horizontal:vertical:"), sampleCount, horizontal, vertical)
-	return MTLRasterizationRateLayerDescriptorFromID(rv)
-}
-
-// Deprecated: Use [NewMTLRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical] instead.
-//
-//go:fix inline
-func NewRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical(sampleCount MTLSize, horizontal *float32, vertical *float32) MTLRasterizationRateLayerDescriptor {
-	return NewMTLRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical(sampleCount, horizontal, vertical)
-}
-
-// Initializes the layer map with an empty grid.
-//
-// sampleCount: The size of the grid. Specify the width and height to determine the number
-// of columns and rows in the layer map. The initializer ignores the depth
-// component.
-//
-// # Return Value
-//
-// A layer descriptor with a grid of the specified size. All of the
-// rasterization rates are set to `0.0`.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateLayerDescriptor/init(sampleCount:)
-func (r MTLRasterizationRateLayerDescriptor) InitWithSampleCount(sampleCount MTLSize) MTLRasterizationRateLayerDescriptor {
-	rv := objc.Send[MTLRasterizationRateLayerDescriptor](r.ID, objc.Sel("initWithSampleCount:"), sampleCount)
-	return rv
-}
-
-// Initializes the layer map with the provided grid size and rasterization
-// rates.
-//
-// sampleCount: The size of the grid. Specify the width and height to determine the number
-// of columns and rows in the layer map. The initializer ignores the depth
-// component.
-//
-// horizontal: The rasterization rates for the layer map’s columns. There needs to be at
-// least as many samples as the width you specified in `sampleCount`.
-//
-// vertical: The rasterization rates for the layer map’s columns. There needs to be at
-// least as many samples as the height you specified in `sampleCount`.
-//
-// # Return Value
-//
-// A layer descriptor with a grid of the specified size. The layer descriptor
-// copies the rasterization rates.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateLayerDescriptor/initWithSampleCount:horizontal:vertical:
-func (r MTLRasterizationRateLayerDescriptor) InitWithSampleCountHorizontalVertical(sampleCount MTLSize, horizontal *float32, vertical *float32) MTLRasterizationRateLayerDescriptor {
-	rv := objc.Send[MTLRasterizationRateLayerDescriptor](r.ID, objc.Sel("initWithSampleCount:horizontal:vertical:"), sampleCount, horizontal, vertical)
-	return rv
-}
+// Deprecated: use NewMTLRasterizationRateLayerDescriptor instead.
+var NewRasterizationRateLayerDescriptor = NewMTLRasterizationRateLayerDescriptor
 
 // The number of rows and columns in the layer map.
 //

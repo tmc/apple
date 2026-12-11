@@ -112,12 +112,8 @@ func NewNSUnitAreaWithCoder(coder INSCoder) UnitArea {
 	return UnitAreaFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitAreaWithCoder] instead.
-//
-//go:fix inline
-func NewUnitAreaWithCoder(coder INSCoder) UnitArea {
-	return NewNSUnitAreaWithCoder(coder)
-}
+// Deprecated: use NewNSUnitAreaWithCoder instead.
+var NewUnitAreaWithCoder = NewNSUnitAreaWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -134,12 +130,8 @@ func NewNSUnitAreaWithSymbol(symbol string) UnitArea {
 	return UnitAreaFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitAreaWithSymbol] instead.
-//
-//go:fix inline
-func NewUnitAreaWithSymbol(symbol string) UnitArea {
-	return NewNSUnitAreaWithSymbol(symbol)
-}
+// Deprecated: use NewNSUnitAreaWithSymbol instead.
+var NewUnitAreaWithSymbol = NewNSUnitAreaWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -164,12 +156,8 @@ func NewNSUnitAreaWithSymbolConverter(symbol string, converter INSUnitConverter)
 	return UnitAreaFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitAreaWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewUnitAreaWithSymbolConverter(symbol string, converter INSUnitConverter) UnitArea {
-	return NewNSUnitAreaWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSUnitAreaWithSymbolConverter instead.
+var NewUnitAreaWithSymbolConverter = NewNSUnitAreaWithSymbolConverter
 
 // The square megameters unit of area.
 //

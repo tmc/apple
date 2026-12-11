@@ -454,12 +454,8 @@ func NewNSURLSessionWithConfiguration(configuration INSURLSessionConfiguration) 
 	return URLSessionFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLSessionWithConfiguration] instead.
-//
-//go:fix inline
-func NewURLSessionWithConfiguration(configuration INSURLSessionConfiguration) URLSession {
-	return NewNSURLSessionWithConfiguration(configuration)
-}
+// Deprecated: use NewNSURLSessionWithConfiguration instead.
+var NewURLSessionWithConfiguration = NewNSURLSessionWithConfiguration
 
 // Creates a session with the specified session configuration, delegate, and
 // operation queue.
@@ -490,12 +486,8 @@ func NewNSURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLS
 	return URLSessionFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLSessionWithConfigurationDelegateDelegateQueue] instead.
-//
-//go:fix inline
-func NewURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLSessionConfiguration, delegate NSURLSessionDelegate, queue INSOperationQueue) URLSession {
-	return NewNSURLSessionWithConfigurationDelegateDelegateQueue(configuration, delegate, queue)
-}
+// Deprecated: use NewNSURLSessionWithConfigurationDelegateDelegateQueue instead.
+var NewURLSessionWithConfigurationDelegateDelegateQueue = NewNSURLSessionWithConfigurationDelegateDelegateQueue
 
 // Creates a task that retrieves the contents of the specified URL.
 //

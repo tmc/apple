@@ -561,8 +561,8 @@ func (c AVCapturePhotoSettings) AvailableEmbeddedThumbnailPhotoCodecTypes() []st
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoSettings/livePhotoMovieFileURL
 func (c AVCapturePhotoSettings) LivePhotoMovieFileURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("livePhotoMovieFileURL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("livePhotoMovieFileURL"))
+	return foundation.NSURL(rv)
 }
 func (c AVCapturePhotoSettings) SetLivePhotoMovieFileURL(value foundation.NSURL) {
 	objc.Send[struct{}](c.ID, objc.Sel("setLivePhotoMovieFileURL:"), value)

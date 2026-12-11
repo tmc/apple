@@ -120,12 +120,8 @@ func NewAVContentKeySpecifier() AVContentKeySpecifier {
 	return rv
 }
 
-// Deprecated: Use [NewAVContentKeySpecifier] instead.
-//
-//go:fix inline
-func NewContentKeySpecifier() AVContentKeySpecifier {
-	return NewAVContentKeySpecifier()
-}
+// Deprecated: use NewAVContentKeySpecifier instead.
+var NewContentKeySpecifier = NewAVContentKeySpecifier
 
 // Creates a content key specifier.
 //
@@ -143,12 +139,8 @@ func NewAVContentKeySpecifierForKeySystemIdentifierOptions(keySystem AVContentKe
 	return AVContentKeySpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewAVContentKeySpecifierForKeySystemIdentifierOptions] instead.
-//
-//go:fix inline
-func NewContentKeySpecifierForKeySystemIdentifierOptions(keySystem AVContentKeySystem, contentKeyIdentifier objectivec.IObject, options foundation.INSDictionary) AVContentKeySpecifier {
-	return NewAVContentKeySpecifierForKeySystemIdentifierOptions(keySystem, contentKeyIdentifier, options)
-}
+// Deprecated: use NewAVContentKeySpecifierForKeySystemIdentifierOptions instead.
+var NewContentKeySpecifierForKeySystemIdentifierOptions = NewAVContentKeySpecifierForKeySystemIdentifierOptions
 
 // Creates a content key specifier.
 //

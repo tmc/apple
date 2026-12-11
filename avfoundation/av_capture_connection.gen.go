@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -97,11 +96,7 @@ func (ac AVCaptureConnectionClass) Alloc() AVCaptureConnection {
 // # Configuring a video’s frame rate
 //
 //   - [AVCaptureConnection.IsVideoMinFrameDurationSupported]: A Boolean value that indicates whether the connection supports a minimum frame duration.
-//   - [AVCaptureConnection.VideoMinFrameDuration]: The smallest time interval the connection can apply between consecutive video frames.
-//   - [AVCaptureConnection.SetVideoMinFrameDuration]
 //   - [AVCaptureConnection.IsVideoMaxFrameDurationSupported]: A Boolean value that indicates whether the connection supports a maximum frame duration.
-//   - [AVCaptureConnection.VideoMaxFrameDuration]: The largest time interval the connection can apply between consecutive video frames.
-//   - [AVCaptureConnection.SetVideoMaxFrameDuration]
 //
 // # Interlacing video
 //
@@ -168,11 +163,7 @@ func AVCaptureConnectionFromID(id objc.ID) AVCaptureConnection {
 // # Configuring a video’s frame rate
 //
 //   - [IAVCaptureConnection.IsVideoMinFrameDurationSupported]: A Boolean value that indicates whether the connection supports a minimum frame duration.
-//   - [IAVCaptureConnection.VideoMinFrameDuration]: The smallest time interval the connection can apply between consecutive video frames.
-//   - [IAVCaptureConnection.SetVideoMinFrameDuration]
 //   - [IAVCaptureConnection.IsVideoMaxFrameDurationSupported]: A Boolean value that indicates whether the connection supports a maximum frame duration.
-//   - [IAVCaptureConnection.VideoMaxFrameDuration]: The largest time interval the connection can apply between consecutive video frames.
-//   - [IAVCaptureConnection.SetVideoMaxFrameDuration]
 //
 // # Interlacing video
 //
@@ -239,14 +230,8 @@ type IAVCaptureConnection interface {
 
 	// A Boolean value that indicates whether the connection supports a minimum frame duration.
 	IsVideoMinFrameDurationSupported() bool
-	// The smallest time interval the connection can apply between consecutive video frames.
-	VideoMinFrameDuration() coremedia.CMTime
-	SetVideoMinFrameDuration(value coremedia.CMTime)
 	// A Boolean value that indicates whether the connection supports a maximum frame duration.
 	IsVideoMaxFrameDurationSupported() bool
-	// The largest time interval the connection can apply between consecutive video frames.
-	VideoMaxFrameDuration() coremedia.CMTime
-	SetVideoMaxFrameDuration(value coremedia.CMTime)
 
 	// Topic: Interlacing video
 
@@ -284,12 +269,8 @@ func NewAVCaptureConnection() AVCaptureConnection {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureConnection] instead.
-//
-//go:fix inline
-func NewCaptureConnection() AVCaptureConnection {
-	return NewAVCaptureConnection()
-}
+// Deprecated: use NewAVCaptureConnection instead.
+var NewCaptureConnection = NewAVCaptureConnection
 
 // Creates a capture connection that represents a connection between an input
 // port and a video preview layer.
@@ -322,12 +303,8 @@ func NewAVCaptureConnectionWithInputPortVideoPreviewLayer(port IAVCaptureInputPo
 	return AVCaptureConnectionFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureConnectionWithInputPortVideoPreviewLayer] instead.
-//
-//go:fix inline
-func NewCaptureConnectionWithInputPortVideoPreviewLayer(port IAVCaptureInputPort, layer IAVCaptureVideoPreviewLayer) AVCaptureConnection {
-	return NewAVCaptureConnectionWithInputPortVideoPreviewLayer(port, layer)
-}
+// Deprecated: use NewAVCaptureConnectionWithInputPortVideoPreviewLayer instead.
+var NewCaptureConnectionWithInputPortVideoPreviewLayer = NewAVCaptureConnectionWithInputPortVideoPreviewLayer
 
 // Creates a capture connection that represents a connection between multiple
 // input ports and an output.
@@ -360,12 +337,8 @@ func NewAVCaptureConnectionWithInputPortsOutput(ports []AVCaptureInputPort, outp
 	return AVCaptureConnectionFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureConnectionWithInputPortsOutput] instead.
-//
-//go:fix inline
-func NewCaptureConnectionWithInputPortsOutput(ports []AVCaptureInputPort, output IAVCaptureOutput) AVCaptureConnection {
-	return NewAVCaptureConnectionWithInputPortsOutput(ports, output)
-}
+// Deprecated: use NewAVCaptureConnectionWithInputPortsOutput instead.
+var NewCaptureConnectionWithInputPortsOutput = NewAVCaptureConnectionWithInputPortsOutput
 
 // Creates a capture connection that represents a connection between multiple
 // input ports and an output.
@@ -695,31 +668,6 @@ func (c AVCaptureConnection) IsVideoMinFrameDurationSupported() bool {
 	return rv
 }
 
-// The smallest time interval the connection can apply between consecutive
-// video frames.
-//
-// # Discussion
-//
-// When [AVCaptureConnection.SupportsVideoMinFrameDuration] is true, the value
-// of the property configures the lower bound for the amount of time a video
-// connection separates consecutive frames. The value is equivalent to the
-// reciprocal of the minimum frame rate.
-//
-// You can set an unlimited frame rate with [zero] or [invalid] (which is the
-// default).
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureConnection/videoMinFrameDuration
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (c AVCaptureConnection) VideoMinFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("videoMinFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureConnection) SetVideoMinFrameDuration(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setVideoMinFrameDuration:"), value)
-}
-
 // A Boolean value that indicates whether the connection supports a maximum
 // frame duration.
 //
@@ -733,31 +681,6 @@ func (c AVCaptureConnection) SetVideoMinFrameDuration(value coremedia.CMTime) {
 func (c AVCaptureConnection) IsVideoMaxFrameDurationSupported() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isVideoMaxFrameDurationSupported"))
 	return rv
-}
-
-// The largest time interval the connection can apply between consecutive
-// video frames.
-//
-// # Discussion
-//
-// When [AVCaptureConnection.SupportsVideoMaxFrameDuration] is true, the value
-// of the property configures the upper bound for the amount of time a video
-// connection separates consecutive frames. The value is equivalent to the
-// reciprocal of the minimum frame rate.
-//
-// You can set an unlimited frame rate with [zero] or [invalid] (which is the
-// default).
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureConnection/videoMaxFrameDuration
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (c AVCaptureConnection) VideoMaxFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("videoMaxFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureConnection) SetVideoMaxFrameDuration(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setVideoMaxFrameDuration:"), value)
 }
 
 // A Boolean value that indicates whether the connection supports setting a

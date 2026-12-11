@@ -139,12 +139,8 @@ func NewMPSImageConversion() MPSImageConversion {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageConversion] instead.
-//
-//go:fix inline
-func NewImageConversion() MPSImageConversion {
-	return NewMPSImageConversion()
-}
+// Deprecated: use NewMPSImageConversion instead.
+var NewImageConversion = NewMPSImageConversion
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageConversionWithCoder(aDecoder foundation.INSCoder) MPSImageConversion {
@@ -153,12 +149,8 @@ func NewMPSImageConversionWithCoder(aDecoder foundation.INSCoder) MPSImageConver
 	return MPSImageConversionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageConversionWithCoder] instead.
-//
-//go:fix inline
-func NewImageConversionWithCoder(aDecoder foundation.INSCoder) MPSImageConversion {
-	return NewMPSImageConversionWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageConversionWithCoder instead.
+var NewImageConversionWithCoder = NewMPSImageConversionWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageConversionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConversion {
@@ -167,12 +159,8 @@ func NewMPSImageConversionWithCoderDevice(aDecoder foundation.INSCoder, device m
 	return MPSImageConversionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageConversionWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageConversionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConversion {
-	return NewMPSImageConversionWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageConversionWithCoderDevice instead.
+var NewImageConversionWithCoderDevice = NewMPSImageConversionWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageConversionWithDevice(device metal.MTLDevice) MPSImageConversion {
@@ -181,12 +169,8 @@ func NewMPSImageConversionWithDevice(device metal.MTLDevice) MPSImageConversion 
 	return MPSImageConversionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageConversionWithDevice] instead.
-//
-//go:fix inline
-func NewImageConversionWithDevice(device metal.MTLDevice) MPSImageConversion {
-	return NewMPSImageConversionWithDevice(device)
-}
+// Deprecated: use NewMPSImageConversionWithDevice instead.
+var NewImageConversionWithDevice = NewMPSImageConversionWithDevice
 
 // Initializes a filter that can convert texture color space, alpha, and pixel
 // format.
@@ -220,12 +204,8 @@ func NewMPSImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionIn
 	return MPSImageConversionFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo] instead.
-//
-//go:fix inline
-func NewImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(device metal.MTLDevice, srcAlpha MPSAlphaType, destAlpha MPSAlphaType, backgroundColor *float64, conversionInfo coregraphics.CGColorConversionInfoRef) MPSImageConversion {
-	return NewMPSImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(device, srcAlpha, destAlpha, backgroundColor, conversionInfo)
-}
+// Deprecated: use NewMPSImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo instead.
+var NewImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo = NewMPSImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo
 
 // Initializes a filter that can convert texture color space, alpha, and pixel
 // format.

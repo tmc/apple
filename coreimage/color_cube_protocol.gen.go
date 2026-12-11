@@ -87,8 +87,8 @@ func (o CIColorCubeObject) OutputImage() ICIImage {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIColorCube/cubeData
 func (o CIColorCubeObject) CubeData() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("cubeData"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("cubeData"))
+	return foundation.NSData(rv)
 }
 
 func (o CIColorCubeObject) SetCubeData(value foundation.NSData) {

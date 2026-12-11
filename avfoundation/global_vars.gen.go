@@ -389,6 +389,11 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/didFailToDecodeNotificationErrorKey
 	AVSampleBufferVideoRendererDidFailToDecodeNotificationErrorKey string
+	//
+	// Deprecated: Deprecated since macOS 27.0. Use the result of AVSampleBufferVideoRenderer.Receiver enqueue(_:) and enqueueImmediately(_:) for .requiresFlushToResumeDecoding instead
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRendererRequiresFlushToResumeDecodingDidChangeNotificationRequiresFlushKey
+	AVSampleBufferVideoRendererRequiresFlushToResumeDecodingDidChangeNotificationRequiresFlushKey string
 	// AVStreamingKeyDeliveryContentKeyType is a URL for a content key.
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVStreamingKeyDeliveryContentKeyType
@@ -579,6 +584,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoHeightKey
 	AVVideoHeightKey string
+	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoLogTransferFunctionKey
+	AVVideoLogTransferFunctionKey string
+	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoLogTransferFunction_AppleLog
+	AVVideoLogTransferFunction_AppleLog string
+	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoLogTransferFunction_AppleLog2
+	AVVideoLogTransferFunction_AppleLog2 string
 	// AVVideoMaxKeyFrameIntervalDurationKey is a key to access the maximum interval duration between keyframes.
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoMaxKeyFrameIntervalDurationKey
@@ -774,9 +785,32 @@ var (
 	AVCaptionUseDropFrameTimeCodeKey AVCaptionSettingsKey
 )
 
-var ()
+var (
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio16x9
+	AVCaptureAspectRatio16x9 objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio1x1
+	AVCaptureAspectRatio1x1 objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio3x4
+	AVCaptureAspectRatio3x4 objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio4x3
+	AVCaptureAspectRatio4x3 objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio9x16
+	AVCaptureAspectRatio9x16 objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/critical
+	AVCaptureSystemPressureLevelCritical objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/fair
+	AVCaptureSystemPressureLevelFair objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/nominal
+	AVCaptureSystemPressureLevelNominal objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/serious
+	AVCaptureSystemPressureLevelSerious objc.ID
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/shutdown
+	AVCaptureSystemPressureLevelShutdown objc.ID
+)
 
 var (
+	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/subjectareadidchangenotification
+	AVCaptureDeviceSubjectAreaDidChangeNotification foundation.NSNotificationName
 	// AVCaptureDeviceWasConnectedNotification is a notification the system posts when a new capture device becomes available.
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/wasConnectedNotification
@@ -922,6 +956,8 @@ var (
 	// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/requiresFlushToResumeDecodingDidChangeNotification
 	AVSampleBufferVideoRendererRequiresFlushToResumeDecodingDidChangeNotification foundation.NSNotificationName
 )
+
+var ()
 
 var (
 	// AVCaptureMaxAvailableTorchLevel is a constant that indicates to set the torch to its maximum level.
@@ -2603,6 +2639,8 @@ var ()
 
 var ()
 
+var ()
+
 func init() {
 	if frameworkHandle == 0 {
 		return
@@ -3218,6 +3256,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioTimePitchAlgorithmLowQualityZeroLatency"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioTimePitchAlgorithms.LowQualityZeroLatency = AVAudioTimePitchAlgorithm(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioTimePitchAlgorithmSpectral"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3308,12 +3356,122 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio16x9"); err == nil && ptr != 0 {
+		AVCaptureAspectRatio16x9 = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio1x1"); err == nil && ptr != 0 {
+		AVCaptureAspectRatio1x1 = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio3x4"); err == nil && ptr != 0 {
+		AVCaptureAspectRatio3x4 = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio4x3"); err == nil && ptr != 0 {
+		AVCaptureAspectRatio4x3 = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio9x16"); err == nil && ptr != 0 {
+		AVCaptureAspectRatio9x16 = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceSubjectAreaDidChangeNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceSubjectAreaDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInDualCamera"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceTypes.BuiltInDualCamera = AVCaptureDeviceType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInDualWideCamera"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceTypes.BuiltInDualWideCamera = AVCaptureDeviceType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInDuoCamera"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceTypes.BuiltInDuoCamera = AVCaptureDeviceType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInLiDARDepthCamera"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceTypes.BuiltInLiDARDepthCamera = AVCaptureDeviceType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInMicrophone"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AVCaptureDeviceTypes.BuiltInMicrophone = AVCaptureDeviceType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInTelephotoCamera"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceTypes.BuiltInTelephotoCamera = AVCaptureDeviceType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInTripleCamera"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceTypes.BuiltInTripleCamera = AVCaptureDeviceType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInTrueDepthCamera"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceTypes.BuiltInTrueDepthCamera = AVCaptureDeviceType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInUltraWideCamera"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureDeviceTypes.BuiltInUltraWideCamera = AVCaptureDeviceType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -3622,6 +3780,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSessionPresetInputPriority"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVCaptureSessionPresets.InputPriority = AVCaptureSessionPreset(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSessionPresetLow"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3690,6 +3858,26 @@ func init() {
 				AVCaptureSessionWasInterruptedNotification = foundation.NSNotificationName(objc.GoString(cstr))
 			}
 		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelCritical"); err == nil && ptr != 0 {
+		AVCaptureSystemPressureLevelCritical = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelFair"); err == nil && ptr != 0 {
+		AVCaptureSystemPressureLevelFair = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelNominal"); err == nil && ptr != 0 {
+		AVCaptureSystemPressureLevelNominal = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelSerious"); err == nil && ptr != 0 {
+		AVCaptureSystemPressureLevelSerious = objc.ValueAt[objc.ID](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelShutdown"); err == nil && ptr != 0 {
+		AVCaptureSystemPressureLevelShutdown = objc.ValueAt[objc.ID](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVContentKeyRequestProtocolVersionsKey"); err == nil && ptr != 0 {
@@ -4672,6 +4860,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AVMediaTypes.Metadata = AVMediaType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVMediaTypeMetadataObject"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVMediaTypes.MetadataObject = AVMediaType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -11696,6 +11894,36 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVProVideoStorageBusyReasonAdjustingCapacity"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVProVideoStorageBusyReasons.AdjustingCapacity = AVProVideoStorageBusyReason(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVProVideoStorageBusyReasonCapturing"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVProVideoStorageBusyReasons.Capturing = AVProVideoStorageBusyReason(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVProVideoStorageBusyReasonReplenishing"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVProVideoStorageBusyReasons.Replenishing = AVProVideoStorageBusyReason(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVRouteDetectorMultipleRoutesDetectedDidChangeNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -11822,6 +12050,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AVSampleBufferVideoRendererRequiresFlushToResumeDecodingDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVSampleBufferVideoRendererRequiresFlushToResumeDecodingDidChangeNotificationRequiresFlushKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVSampleBufferVideoRendererRequiresFlushToResumeDecodingDidChangeNotificationRequiresFlushKey = objc.GoString(cstr)
 			}
 		}
 	}
@@ -12586,6 +12824,36 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoLogTransferFunctionKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVVideoLogTransferFunctionKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoLogTransferFunction_AppleLog"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVVideoLogTransferFunction_AppleLog = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoLogTransferFunction_AppleLog2"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVVideoLogTransferFunction_AppleLog2 = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoMaxKeyFrameIntervalDurationKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -13040,6 +13308,8 @@ var AVAssetWriterInputMediaDataLocations struct {
 
 // AVAudioTimePitchAlgorithms provides typed accessors for [AVAudioTimePitchAlgorithm] constants.
 var AVAudioTimePitchAlgorithms struct {
+	// LowQualityZeroLatency: A low-quality and very low computationally intensive pitch algorithm.
+	LowQualityZeroLatency AVAudioTimePitchAlgorithm
 	// Spectral: A highest-quality time pitch algorithm that’s suitable for music.
 	Spectral AVAudioTimePitchAlgorithm
 	// TimeDomain: A modest quality time pitch algorithm that’s suitable for voice.
@@ -13050,8 +13320,24 @@ var AVAudioTimePitchAlgorithms struct {
 
 // AVCaptureDeviceTypes provides typed accessors for [AVCaptureDeviceType] constants.
 var AVCaptureDeviceTypes struct {
+	// BuiltInDualCamera: A built-in camera device type that consists of a wide-angle and telephoto camera.
+	BuiltInDualCamera AVCaptureDeviceType
+	// BuiltInDualWideCamera: A built-in camera device type that consists of two cameras of fixed focal length, one ultrawide angle and one wide angle.
+	BuiltInDualWideCamera AVCaptureDeviceType
+	// BuiltInDuoCamera: A built-in dual camera device type.
+	BuiltInDuoCamera AVCaptureDeviceType
+	// BuiltInLiDARDepthCamera: A device that consists of two cameras, one LiDAR and one YUV.
+	BuiltInLiDARDepthCamera AVCaptureDeviceType
 	// BuiltInMicrophone: A built-in microphone.
 	BuiltInMicrophone AVCaptureDeviceType
+	// BuiltInTelephotoCamera: A built-in camera device type with a longer focal length than a wide-angle camera.
+	BuiltInTelephotoCamera AVCaptureDeviceType
+	// BuiltInTripleCamera: A built-in camera device type that consists of three cameras of fixed focal length, one ultrawide angle, one wide angle, and one telephoto.
+	BuiltInTripleCamera AVCaptureDeviceType
+	// BuiltInTrueDepthCamera: A device that consists of two cameras, one Infrared and one YUV.
+	BuiltInTrueDepthCamera AVCaptureDeviceType
+	// BuiltInUltraWideCamera: A built-in camera device type with a shorter focal length than a wide-angle camera.
+	BuiltInUltraWideCamera AVCaptureDeviceType
 	// BuiltInWideAngleCamera: A built-in wide-angle camera device type.
 	BuiltInWideAngleCamera AVCaptureDeviceType
 	// ContinuityCamera: A Continuity Camera device type.
@@ -13090,6 +13376,8 @@ var AVCaptureReactionTypes struct {
 var AVCaptureSessionPresets struct {
 	// High: A preset suitable for capturing high-quality output.
 	High AVCaptureSessionPreset
+	// InputPriority: A preset that doesn’t specify audio and video output settings for a capture session.
+	InputPriority AVCaptureSessionPreset
 	// Low: A preset suitable for capturing low-quality output.
 	Low AVCaptureSessionPreset
 	// Medium: A preset suitable for capturing medium-quality output.
@@ -13279,6 +13567,8 @@ var AVMediaTypes struct {
 	Haptic AVMediaType
 	// Metadata: The media contains metadata.
 	Metadata AVMediaType
+	// MetadataObject: The media contains metadata objects.
+	MetadataObject AVMediaType
 	// Muxed: The media contains muxed media.
 	Muxed AVMediaType
 	// Subtitle: The media contains subtitles.
@@ -13854,6 +14144,16 @@ var AVPlayerRateDidChangeReasons struct {
 	SetRateCalled AVPlayerRateDidChangeReason
 	// SetRateFailed: An attempt to change the player’s rate fails.
 	SetRateFailed AVPlayerRateDidChangeReason
+}
+
+// AVProVideoStorageBusyReasons provides typed accessors for [AVProVideoStorageBusyReason] constants.
+var AVProVideoStorageBusyReasons struct {
+	// AdjustingCapacity: Pro Video Storage is being created or resized.
+	AdjustingCapacity AVProVideoStorageBusyReason
+	// Capturing: A capture to Pro Video Storage is in progress.
+	Capturing AVProVideoStorageBusyReason
+	// Replenishing: Pro Video Storage capacity is being replenished.
+	Replenishing AVProVideoStorageBusyReason
 }
 
 // AVSemanticSegmentationMatteTypes provides typed accessors for [AVSemanticSegmentationMatteType] constants.

@@ -498,12 +498,17 @@ const (
 	MPSDataTypeAlternateEncodingBit MPSDataType = 0x80000000
 	MPSDataTypeBFloat16             MPSDataType = 2415919120
 	MPSDataTypeBool                 MPSDataType = 2147483656
+	MPSDataTypeComplexBFloat16      MPSDataType = 2432696352
 	MPSDataTypeComplexBit           MPSDataType = 0x1000000
 	MPSDataTypeComplexFloat16       MPSDataType = 285212704
 	MPSDataTypeComplexFloat32       MPSDataType = 285212736
 	MPSDataTypeFloat16              MPSDataType = 268435472
 	// MPSDataTypeFloat32: A 32-bit floating point type (single precision).
-	MPSDataTypeFloat32 MPSDataType = 268435488
+	MPSDataTypeFloat32    MPSDataType = 268435488
+	MPSDataTypeFloat4e2m1 MPSDataType = 270598148
+	MPSDataTypeFloat8e4m3 MPSDataType = 272826376
+	MPSDataTypeFloat8e5m2 MPSDataType = 273809416
+	MPSDataTypeFloat8e8m0 MPSDataType = 276824072
 	// MPSDataTypeFloatBit: A common bit for all floating point data types.
 	MPSDataTypeFloatBit      MPSDataType = 0x10000000
 	MPSDataTypeInt16         MPSDataType = 536870928
@@ -534,6 +539,8 @@ func (e MPSDataType) String() string {
 		return "MPSDataTypeBFloat16"
 	case MPSDataTypeBool:
 		return "MPSDataTypeBool"
+	case MPSDataTypeComplexBFloat16:
+		return "MPSDataTypeComplexBFloat16"
 	case MPSDataTypeComplexBit:
 		return "MPSDataTypeComplexBit"
 	case MPSDataTypeComplexFloat16:
@@ -544,6 +551,14 @@ func (e MPSDataType) String() string {
 		return "MPSDataTypeFloat16"
 	case MPSDataTypeFloat32:
 		return "MPSDataTypeFloat32"
+	case MPSDataTypeFloat4e2m1:
+		return "MPSDataTypeFloat4e2m1"
+	case MPSDataTypeFloat8e4m3:
+		return "MPSDataTypeFloat8e4m3"
+	case MPSDataTypeFloat8e5m2:
+		return "MPSDataTypeFloat8e5m2"
+	case MPSDataTypeFloat8e8m0:
+		return "MPSDataTypeFloat8e8m0"
 	case MPSDataTypeFloatBit:
 		return "MPSDataTypeFloatBit"
 	case MPSDataTypeInt16:
@@ -669,13 +684,41 @@ func (e MPSDeviceOptions) String() string {
 type MPSFColorConversionOptions uint64
 
 const (
-	MPSFColorConversionOptionsPrecisionDefault MPSFColorConversionOptions = 0
+	MPSFColorConversionOptionsNone                 MPSFColorConversionOptions = 0
+	MPSFColorConversionOptionsPrecisionDefault     MPSFColorConversionOptions = 0
+	MPSFColorConversionOptionsPrecisionMask        MPSFColorConversionOptions = 0x3f
+	MPSFColorConversionOptionsReturnGrayscaleAsRGB MPSFColorConversionOptions = 0x100
+	MPSFColorConversionOptionsVerboseLogging       MPSFColorConversionOptions = 0x200
+	MPSFConverisonOptionsPrecisionFloat16          MPSFColorConversionOptions = 11
+	MPSFConverisonOptionsPrecisionFloat32          MPSFColorConversionOptions = 24
+	MPSFConverisonOptionsPrecisionSnorm16          MPSFColorConversionOptions = 15
+	MPSFConverisonOptionsPrecisionSnorm8           MPSFColorConversionOptions = 7
+	MPSFConverisonOptionsPrecisionUnorm16          MPSFColorConversionOptions = 16
+	MPSFConverisonOptionsPrecisionUnorm8           MPSFColorConversionOptions = 8
 )
 
 func (e MPSFColorConversionOptions) String() string {
 	switch e {
-	case MPSFColorConversionOptionsPrecisionDefault:
-		return "MPSFColorConversionOptionsPrecisionDefault"
+	case MPSFColorConversionOptionsNone:
+		return "MPSFColorConversionOptionsNone"
+	case MPSFColorConversionOptionsPrecisionMask:
+		return "MPSFColorConversionOptionsPrecisionMask"
+	case MPSFColorConversionOptionsReturnGrayscaleAsRGB:
+		return "MPSFColorConversionOptionsReturnGrayscaleAsRGB"
+	case MPSFColorConversionOptionsVerboseLogging:
+		return "MPSFColorConversionOptionsVerboseLogging"
+	case MPSFConverisonOptionsPrecisionFloat16:
+		return "MPSFConverisonOptionsPrecisionFloat16"
+	case MPSFConverisonOptionsPrecisionFloat32:
+		return "MPSFConverisonOptionsPrecisionFloat32"
+	case MPSFConverisonOptionsPrecisionSnorm16:
+		return "MPSFConverisonOptionsPrecisionSnorm16"
+	case MPSFConverisonOptionsPrecisionSnorm8:
+		return "MPSFConverisonOptionsPrecisionSnorm8"
+	case MPSFConverisonOptionsPrecisionUnorm16:
+		return "MPSFConverisonOptionsPrecisionUnorm16"
+	case MPSFConverisonOptionsPrecisionUnorm8:
+		return "MPSFConverisonOptionsPrecisionUnorm8"
 	default:
 		return fmt.Sprintf("MPSFColorConversionOptions(%d)", e)
 	}

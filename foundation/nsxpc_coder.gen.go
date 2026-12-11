@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -110,9 +111,9 @@ type INSXPCCoder interface {
 	// Topic: Encoding and Decoding
 
 	// Encodes an object to send over an XPC connection.
-	EncodeXPCObjectForKey(xpcObject objectivec.NSObject, key string)
+	EncodeXPCObjectForKey(xpcObject unsafe.Pointer, key string)
 	// Decodes an object and validates that its type matches the type a service provides over XPC.
-	DecodeXPCObjectOfTypeForKey(type_ xpc.Xpc_type_t, key string) objectivec.Object
+	DecodeXPCObjectOfTypeForKey(type_ xpc.Xpc_type_t, key string) unsafe.Pointer
 }
 
 // Init initializes the instance.
@@ -134,12 +135,8 @@ func NewNSXPCCoder() NSXPCCoder {
 	return rv
 }
 
-// Deprecated: Use [NewNSXPCCoder] instead.
-//
-//go:fix inline
-func NewXPCCoder() NSXPCCoder {
-	return NewNSXPCCoder()
-}
+// Deprecated: use NewNSXPCCoder instead.
+var NewXPCCoder = NewNSXPCCoder
 
 // Encodes an object to send over an XPC connection.
 //
@@ -148,7 +145,7 @@ func NewXPCCoder() NSXPCCoder {
 // key: A string that your app uses to reference the encoded object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCCoder/encodeXPCObject(_:forKey:)
-func (x NSXPCCoder) EncodeXPCObjectForKey(xpcObject objectivec.NSObject, key string) {
+func (x NSXPCCoder) EncodeXPCObjectForKey(xpcObject unsafe.Pointer, key string) {
 	objc.Send[struct{}](x.ID, objc.Sel("encodeXPCObject:forKey:"), xpcObject, objc.String(key))
 }
 
@@ -177,9 +174,9 @@ func (x NSXPCCoder) EncodeXPCObjectForKey(xpcObject objectivec.NSObject, key str
 // See: https://developer.apple.com/documentation/Foundation/NSXPCCoder/decodeXPCObject(ofType:forKey:)
 //
 // [XPC]: https://developer.apple.com/documentation/XPC
-func (x NSXPCCoder) DecodeXPCObjectOfTypeForKey(type_ xpc.Xpc_type_t, key string) objectivec.Object {
-	rv := objc.Send[objc.ID](x.ID, objc.Sel("decodeXPCObjectOfType:forKey:"), type_, objc.String(key))
-	return objectivec.ObjectFromID(rv)
+func (x NSXPCCoder) DecodeXPCObjectOfTypeForKey(type_ xpc.Xpc_type_t, key string) unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](x.ID, objc.Sel("decodeXPCObjectOfType:forKey:"), type_, objc.String(key))
+	return rv
 }
 
 // The connection currently performing encoding or decoding.

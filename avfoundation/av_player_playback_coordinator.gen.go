@@ -161,12 +161,8 @@ func NewAVPlayerPlaybackCoordinator() AVPlayerPlaybackCoordinator {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerPlaybackCoordinator] instead.
-//
-//go:fix inline
-func NewPlayerPlaybackCoordinator() AVPlayerPlaybackCoordinator {
-	return NewAVPlayerPlaybackCoordinator()
-}
+// Deprecated: use NewAVPlayerPlaybackCoordinator instead.
+var NewPlayerPlaybackCoordinator = NewAVPlayerPlaybackCoordinator
 
 // Connects the playback coordinator to the coordination medium
 //

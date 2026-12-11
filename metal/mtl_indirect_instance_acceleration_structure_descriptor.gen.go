@@ -185,12 +185,8 @@ func NewMTLIndirectInstanceAccelerationStructureDescriptor() MTLIndirectInstance
 	return rv
 }
 
-// Deprecated: Use [NewMTLIndirectInstanceAccelerationStructureDescriptor] instead.
-//
-//go:fix inline
-func NewIndirectInstanceAccelerationStructureDescriptor() MTLIndirectInstanceAccelerationStructureDescriptor {
-	return NewMTLIndirectInstanceAccelerationStructureDescriptor()
-}
+// Deprecated: use NewMTLIndirectInstanceAccelerationStructureDescriptor instead.
+var NewIndirectInstanceAccelerationStructureDescriptor = NewMTLIndirectInstanceAccelerationStructureDescriptor
 
 // See: https://developer.apple.com/documentation/Metal/MTLIndirectInstanceAccelerationStructureDescriptor/descriptor
 func (_MTLIndirectInstanceAccelerationStructureDescriptorClass MTLIndirectInstanceAccelerationStructureDescriptorClass) Descriptor() MTLIndirectInstanceAccelerationStructureDescriptor {

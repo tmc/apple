@@ -114,12 +114,8 @@ func NewAVMediaExtensionProperties() AVMediaExtensionProperties {
 	return rv
 }
 
-// Deprecated: Use [NewAVMediaExtensionProperties] instead.
-//
-//go:fix inline
-func NewMediaExtensionProperties() AVMediaExtensionProperties {
-	return NewAVMediaExtensionProperties()
-}
+// Deprecated: use NewAVMediaExtensionProperties instead.
+var NewMediaExtensionProperties = NewAVMediaExtensionProperties
 
 // The name of the Media Extension.
 //
@@ -153,14 +149,14 @@ func (m AVMediaExtensionProperties) ExtensionIdentifier() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMediaExtensionProperties/extensionURL
 func (m AVMediaExtensionProperties) ExtensionURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("extensionURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("extensionURL"))
+	return foundation.NSURL(rv)
 }
 
 // The file URL of the host application for the Media Extension.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMediaExtensionProperties/containingBundleURL
 func (m AVMediaExtensionProperties) ContainingBundleURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("containingBundleURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("containingBundleURL"))
+	return foundation.NSURL(rv)
 }

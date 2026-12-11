@@ -207,12 +207,8 @@ func NewAVMediaSelectionOption() AVMediaSelectionOption {
 	return rv
 }
 
-// Deprecated: Use [NewAVMediaSelectionOption] instead.
-//
-//go:fix inline
-func NewMediaSelectionOption() AVMediaSelectionOption {
-	return NewAVMediaSelectionOption()
-}
+// Deprecated: use NewAVMediaSelectionOption instead.
+var NewMediaSelectionOption = NewAVMediaSelectionOption
 
 // Returns a Boolean value that indicates whether the receiver has media with
 // the given media characteristic.
@@ -443,8 +439,8 @@ func (m AVMediaSelectionOption) DisplayName() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMediaSelectionOption/locale
 func (m AVMediaSelectionOption) Locale() foundation.NSLocale {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("locale"))
-	return foundation.NSLocaleFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSLocale](m.ID, objc.Sel("locale"))
+	return foundation.NSLocale(rv)
 }
 
 // The IETF BCP 47 language tag associated with the option

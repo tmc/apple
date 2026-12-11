@@ -65,8 +65,6 @@ func (gc GLKEffectPropertyFogClass) Alloc() GLKEffectPropertyFog {
 //
 // # Fog Properties
 //
-//   - [GLKEffectPropertyFog.Color]: The color of the fog at maximum density.
-//   - [GLKEffectPropertyFog.SetColor]
 //   - [GLKEffectPropertyFog.Density]: The rate at which the fog exponent increases.
 //   - [GLKEffectPropertyFog.SetDensity]
 //   - [GLKEffectPropertyFog.Start]: The minimum distance in eye coordinates before fog is applied to the fragment color.
@@ -103,8 +101,6 @@ func GLKEffectPropertyFogFromID(id objc.ID) GLKEffectPropertyFog {
 //
 // # Fog Properties
 //
-//   - [IGLKEffectPropertyFog.Color]: The color of the fog at maximum density.
-//   - [IGLKEffectPropertyFog.SetColor]
 //   - [IGLKEffectPropertyFog.Density]: The rate at which the fog exponent increases.
 //   - [IGLKEffectPropertyFog.SetDensity]
 //   - [IGLKEffectPropertyFog.Start]: The minimum distance in eye coordinates before fog is applied to the fragment color.
@@ -119,20 +115,17 @@ type IGLKEffectPropertyFog interface {
 	// Topic: Enabling Fog
 
 	// A Boolean value that indicates whether fog is applied to the fragment color.
-	Enabled() uint8
-	SetEnabled(value uint8)
+	Enabled() unsafe.Pointer
+	SetEnabled(value unsafe.Pointer)
 
 	// Topic: Choosing the Fog Mode
 
 	// The algorithm used to compute the density of the fog applied to the fragment color.
-	Mode() int32
-	SetMode(value int32)
+	Mode() unsafe.Pointer
+	SetMode(value unsafe.Pointer)
 
 	// Topic: Fog Properties
 
-	// The color of the fog at maximum density.
-	Color() GLKVector4
-	SetColor(value GLKVector4)
 	// The rate at which the fog exponent increases.
 	Density() unsafe.Pointer
 	SetDensity(value unsafe.Pointer)
@@ -174,11 +167,11 @@ func NewGLKEffectPropertyFog() GLKEffectPropertyFog {
 // `GL_TRUE`.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyFog/enabled
-func (g GLKEffectPropertyFog) Enabled() uint8 {
-	rv := objc.Send[uint8](g.ID, objc.Sel("enabled"))
+func (g GLKEffectPropertyFog) Enabled() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("enabled"))
 	return rv
 }
-func (g GLKEffectPropertyFog) SetEnabled(value uint8) {
+func (g GLKEffectPropertyFog) SetEnabled(value unsafe.Pointer) {
 	objc.Send[struct{}](g.ID, objc.Sel("setEnabled:"), value)
 }
 
@@ -186,23 +179,12 @@ func (g GLKEffectPropertyFog) SetEnabled(value uint8) {
 // fragment color.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyFog/mode
-func (g GLKEffectPropertyFog) Mode() int32 {
-	rv := objc.Send[int32](g.ID, objc.Sel("mode"))
+func (g GLKEffectPropertyFog) Mode() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("mode"))
 	return rv
 }
-func (g GLKEffectPropertyFog) SetMode(value int32) {
+func (g GLKEffectPropertyFog) SetMode(value unsafe.Pointer) {
 	objc.Send[struct{}](g.ID, objc.Sel("setMode:"), value)
-}
-
-// The color of the fog at maximum density.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyFog/color
-func (g GLKEffectPropertyFog) Color() GLKVector4 {
-	rv := objc.Send[GLKVector4](g.ID, objc.Sel("color"))
-	return GLKVector4(rv)
-}
-func (g GLKEffectPropertyFog) SetColor(value GLKVector4) {
-	objc.Send[struct{}](g.ID, objc.Sel("setColor:"), value)
 }
 
 // The rate at which the fog exponent increases.

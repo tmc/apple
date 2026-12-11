@@ -885,8 +885,8 @@ func (o MTLCommandBufferObject) Device() MTLDevice {
 // [errorOptions]: https://developer.apple.com/documentation/Metal/MTLCommandBuffer/errorOptions
 // [userInfo]: https://developer.apple.com/documentation/Foundation/NSError/userInfo
 func (o MTLCommandBufferObject) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(rv)
+	rv := objc.Send[foundation.NSError](o.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // Settings that determine which information the command buffer records about

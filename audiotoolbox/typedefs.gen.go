@@ -8,6 +8,7 @@ import (
 	"github.com/tmc/apple/coreaudiotypes"
 	"github.com/tmc/apple/coremidi"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/kernel"
 )
 
 // AUAudioChannelCount is a number of audio channels.
@@ -472,7 +473,7 @@ type AudioQueuePropertyListenerProc = func(inUserData unsafe.Pointer, inAQ Audio
 // AudioQueueRef is defines an opaque data type that represents an audio queue.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueRef
-type AudioQueueRef uintptr
+type AudioQueueRef = kernel.Pointer
 
 // AudioQueueTimelineRef is defines an opaque data type that represents an audio queue timeline object.
 //
@@ -491,6 +492,8 @@ type AudioServicesSystemSoundCompletionProc = func(ssID uint32, clientData unsaf
 
 // AudioSessionInterruptionListener is invoked when an audio interruption in iOS begins or ends.
 //
+// Deprecated: Deprecated in iOS 7.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioSessionInterruptionListener
 type AudioSessionInterruptionListener = func(inClientData unsafe.Pointer, inInterruptionState uint32)
 
@@ -501,10 +504,14 @@ type AudioSessionInterruptionType = uint32
 
 // AudioSessionPropertyID is the data type for an audio session property identifier.
 //
+// Deprecated: Deprecated in iOS 7.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioSessionPropertyID
 type AudioSessionPropertyID = uint32
 
 // AudioSessionPropertyListener is invoked when an audio session property changes in iOS.
+//
+// Deprecated: Deprecated in iOS 7.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioSessionPropertyListener
 type AudioSessionPropertyListener = func(inClientData unsafe.Pointer, inID uint32, inDataSize uint32, inData unsafe.Pointer)
@@ -689,6 +696,8 @@ type MIDIChannelNumber = uint8
 
 // MagicCookieInfo is a structure holding magic cookie information.
 //
+// Deprecated: Renamed [AudioCodecMagicCookieInfo],
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MagicCookieInfo
 type MagicCookieInfo = AudioCodecMagicCookieInfo
 
@@ -716,7 +725,7 @@ type MusicDeviceSysExProc = func(unsafe.Pointer, *byte, uint32) int32
 // MusicEventIterator is a music event iterator sequentially handles events on a music track.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIterator
-type MusicEventIterator = uintptr
+type MusicEventIterator = kernel.Pointer
 
 // MusicEventType is mIDI and other music event types, used by music event iterator functions.
 //

@@ -196,12 +196,8 @@ func NewCIVector() CIVector {
 	return rv
 }
 
-// Deprecated: Use [NewCIVector] instead.
-//
-//go:fix inline
-func NewVector() CIVector {
-	return NewCIVector()
-}
+// Deprecated: use NewCIVector instead.
+var NewVector = NewCIVector
 
 // Initialize a Core Image vector object with six values provided by a
 // [CGAffineTransform] structure.
@@ -224,12 +220,8 @@ func NewCIVectorWithCGAffineTransform(t corefoundation.CGAffineTransform) CIVect
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithCGAffineTransform] instead.
-//
-//go:fix inline
-func NewVectorWithCGAffineTransform(t corefoundation.CGAffineTransform) CIVector {
-	return NewCIVectorWithCGAffineTransform(t)
-}
+// Deprecated: use NewCIVectorWithCGAffineTransform instead.
+var NewVectorWithCGAffineTransform = NewCIVectorWithCGAffineTransform
 
 // Initialize a Core Image vector object with two values provided by a
 // [CGPoint] structure.
@@ -252,12 +244,8 @@ func NewCIVectorWithCGPoint(p corefoundation.CGPoint) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithCGPoint] instead.
-//
-//go:fix inline
-func NewVectorWithCGPoint(p corefoundation.CGPoint) CIVector {
-	return NewCIVectorWithCGPoint(p)
-}
+// Deprecated: use NewCIVectorWithCGPoint instead.
+var NewVectorWithCGPoint = NewCIVectorWithCGPoint
 
 // Initialize a Core Image vector object with four values provided by a
 // [CGRect] structure.
@@ -280,12 +268,8 @@ func NewCIVectorWithCGRect(r corefoundation.CGRect) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithCGRect] instead.
-//
-//go:fix inline
-func NewVectorWithCGRect(r corefoundation.CGRect) CIVector {
-	return NewCIVectorWithCGRect(r)
-}
+// Deprecated: use NewCIVectorWithCGRect instead.
+var NewVectorWithCGRect = NewCIVectorWithCGRect
 
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(coder:)
 func NewCIVectorWithCoder(coder foundation.INSCoder) CIVector {
@@ -294,12 +278,8 @@ func NewCIVectorWithCoder(coder foundation.INSCoder) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithCoder] instead.
-//
-//go:fix inline
-func NewVectorWithCoder(coder foundation.INSCoder) CIVector {
-	return NewCIVectorWithCoder(coder)
-}
+// Deprecated: use NewCIVectorWithCoder instead.
+var NewVectorWithCoder = NewCIVectorWithCoder
 
 // Initialize a Core Image vector object with values provided in a string
 // representation.
@@ -318,12 +298,8 @@ func NewCIVectorWithString(representation string) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithString] instead.
-//
-//go:fix inline
-func NewVectorWithString(representation string) CIVector {
-	return NewCIVectorWithString(representation)
-}
+// Deprecated: use NewCIVectorWithString instead.
+var NewVectorWithString = NewCIVectorWithString
 
 // Initialize a Core Image vector object with the specified the values.
 //
@@ -342,12 +318,8 @@ func NewCIVectorWithValuesCount(values []float64, count uintptr) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithValuesCount] instead.
-//
-//go:fix inline
-func NewVectorWithValuesCount(values []float64, count uintptr) CIVector {
-	return NewCIVectorWithValuesCount(values, count)
-}
+// Deprecated: use NewCIVectorWithValuesCount instead.
+var NewVectorWithValuesCount = NewCIVectorWithValuesCount
 
 // Initialize a Core Image vector object with one value.
 //
@@ -364,12 +336,8 @@ func NewCIVectorWithX(x float64) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithX] instead.
-//
-//go:fix inline
-func NewVectorWithX(x float64) CIVector {
-	return NewCIVectorWithX(x)
-}
+// Deprecated: use NewCIVectorWithX instead.
+var NewVectorWithX = NewCIVectorWithX
 
 // Initialize a Core Image vector object with two values.
 //
@@ -388,12 +356,8 @@ func NewCIVectorWithXY(x float64, y float64) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithXY] instead.
-//
-//go:fix inline
-func NewVectorWithXY(x float64, y float64) CIVector {
-	return NewCIVectorWithXY(x, y)
-}
+// Deprecated: use NewCIVectorWithXY instead.
+var NewVectorWithXY = NewCIVectorWithXY
 
 // Initialize a Core Image vector object with three values.
 //
@@ -414,12 +378,8 @@ func NewCIVectorWithXYZ(x float64, y float64, z float64) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithXYZ] instead.
-//
-//go:fix inline
-func NewVectorWithXYZ(x float64, y float64, z float64) CIVector {
-	return NewCIVectorWithXYZ(x, y, z)
-}
+// Deprecated: use NewCIVectorWithXYZ instead.
+var NewVectorWithXYZ = NewCIVectorWithXYZ
 
 // Initialize a Core Image vector object with four values.
 //
@@ -442,12 +402,8 @@ func NewCIVectorWithXYZW(x float64, y float64, z float64, w float64) CIVector {
 	return CIVectorFromID(rv)
 }
 
-// Deprecated: Use [NewCIVectorWithXYZW] instead.
-//
-//go:fix inline
-func NewVectorWithXYZW(x float64, y float64, z float64, w float64) CIVector {
-	return NewCIVectorWithXYZW(x, y, z, w)
-}
+// Deprecated: use NewCIVectorWithXYZW instead.
+var NewVectorWithXYZW = NewCIVectorWithXYZW
 
 // Initialize a Core Image vector object with the specified the values.
 //

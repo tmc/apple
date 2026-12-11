@@ -45,11 +45,6 @@ func (mc MPSNNReduceUnaryClass) Alloc() MPSNNReduceUnary {
 
 // The base class for unary reduction filters.
 //
-// # Instance Properties
-//
-//   - [MPSNNReduceUnary.ClipRectSource]
-//   - [MPSNNReduceUnary.SetClipRectSource]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceUnary
 type MPSNNReduceUnary struct {
 	MPSCNNKernel
@@ -67,19 +62,9 @@ func MPSNNReduceUnaryFromID(id objc.ID) MPSNNReduceUnary {
 
 // An interface definition for the [MPSNNReduceUnary] class.
 //
-// # Instance Properties
-//
-//   - [IMPSNNReduceUnary.ClipRectSource]
-//   - [IMPSNNReduceUnary.SetClipRectSource]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceUnary
 type IMPSNNReduceUnary interface {
 	IMPSCNNKernel
-
-	// Topic: Instance Properties
-
-	ClipRectSource() metal.MTLRegion
-	SetClipRectSource(value metal.MTLRegion)
 }
 
 // Init initializes the instance.
@@ -101,12 +86,8 @@ func NewMPSNNReduceUnary() MPSNNReduceUnary {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReduceUnary] instead.
-//
-//go:fix inline
-func NewReduceUnary() MPSNNReduceUnary {
-	return NewMPSNNReduceUnary()
-}
+// Deprecated: use NewMPSNNReduceUnary instead.
+var NewReduceUnary = NewMPSNNReduceUnary
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceUnary {
@@ -115,12 +96,8 @@ func NewMPSNNReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceUnary
 	return MPSNNReduceUnaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceUnaryWithCoder] instead.
-//
-//go:fix inline
-func NewReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceUnary {
-	return NewMPSNNReduceUnaryWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNReduceUnaryWithCoder instead.
+var NewReduceUnaryWithCoder = NewMPSNNReduceUnaryWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
 func NewMPSNNReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceUnary {
@@ -129,12 +106,8 @@ func NewMPSNNReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device met
 	return MPSNNReduceUnaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceUnaryWithCoderDevice] instead.
-//
-//go:fix inline
-func NewReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceUnary {
-	return NewMPSNNReduceUnaryWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNReduceUnaryWithCoderDevice instead.
+var NewReduceUnaryWithCoderDevice = NewMPSNNReduceUnaryWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSNNReduceUnaryWithDevice(device metal.MTLDevice) MPSNNReduceUnary {
@@ -143,18 +116,5 @@ func NewMPSNNReduceUnaryWithDevice(device metal.MTLDevice) MPSNNReduceUnary {
 	return MPSNNReduceUnaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceUnaryWithDevice] instead.
-//
-//go:fix inline
-func NewReduceUnaryWithDevice(device metal.MTLDevice) MPSNNReduceUnary {
-	return NewMPSNNReduceUnaryWithDevice(device)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceUnary/clipRectSource
-func (r MPSNNReduceUnary) ClipRectSource() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](r.ID, objc.Sel("clipRectSource"))
-	return metal.MTLRegion(rv)
-}
-func (r MPSNNReduceUnary) SetClipRectSource(value metal.MTLRegion) {
-	objc.Send[struct{}](r.ID, objc.Sel("setClipRectSource:"), value)
-}
+// Deprecated: use NewMPSNNReduceUnaryWithDevice instead.
+var NewReduceUnaryWithDevice = NewMPSNNReduceUnaryWithDevice

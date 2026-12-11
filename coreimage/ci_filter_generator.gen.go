@@ -221,12 +221,8 @@ func NewCIFilterGenerator() CIFilterGenerator {
 	return rv
 }
 
-// Deprecated: Use [NewCIFilterGenerator] instead.
-//
-//go:fix inline
-func NewFilterGenerator() CIFilterGenerator {
-	return NewCIFilterGenerator()
-}
+// Deprecated: use NewCIFilterGenerator instead.
+var NewFilterGenerator = NewCIFilterGenerator
 
 // See: https://developer.apple.com/documentation/CoreImage/CIFilterGenerator/init(coder:)
 func NewCIFilterGeneratorWithCoder(coder foundation.INSCoder) CIFilterGenerator {
@@ -235,12 +231,8 @@ func NewCIFilterGeneratorWithCoder(coder foundation.INSCoder) CIFilterGenerator 
 	return CIFilterGeneratorFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterGeneratorWithCoder] instead.
-//
-//go:fix inline
-func NewFilterGeneratorWithCoder(coder foundation.INSCoder) CIFilterGenerator {
-	return NewCIFilterGeneratorWithCoder(coder)
-}
+// Deprecated: use NewCIFilterGeneratorWithCoder instead.
+var NewFilterGeneratorWithCoder = NewCIFilterGeneratorWithCoder
 
 // Initializes a filter generator object with the contents of a filter
 // generator file.
@@ -259,12 +251,8 @@ func NewCIFilterGeneratorWithContentsOfURL(aURL foundation.NSURL) CIFilterGenera
 	return CIFilterGeneratorFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterGeneratorWithContentsOfURL] instead.
-//
-//go:fix inline
-func NewFilterGeneratorWithContentsOfURL(aURL foundation.NSURL) CIFilterGenerator {
-	return NewCIFilterGeneratorWithContentsOfURL(aURL)
-}
+// Deprecated: use NewCIFilterGeneratorWithContentsOfURL instead.
+var NewFilterGeneratorWithContentsOfURL = NewCIFilterGeneratorWithContentsOfURL
 
 // Initializes a filter generator object with the contents of a filter
 // generator file.

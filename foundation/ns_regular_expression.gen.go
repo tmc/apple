@@ -388,12 +388,8 @@ func NewNSRegularExpression() NSRegularExpression {
 	return rv
 }
 
-// Deprecated: Use [NewNSRegularExpression] instead.
-//
-//go:fix inline
-func NewRegularExpression() NSRegularExpression {
-	return NewNSRegularExpression()
-}
+// Deprecated: use NewNSRegularExpression instead.
+var NewRegularExpression = NewNSRegularExpression
 
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(coder:)
 func NewNSRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
@@ -402,12 +398,8 @@ func NewNSRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
 	return NSRegularExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSRegularExpressionWithCoder] instead.
-//
-//go:fix inline
-func NewRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
-	return NewNSRegularExpressionWithCoder(coder)
-}
+// Deprecated: use NewNSRegularExpressionWithCoder instead.
+var NewRegularExpressionWithCoder = NewNSRegularExpressionWithCoder
 
 // Returns an initialized NSRegularExpression instance with the specified
 // regular expression pattern and options.
@@ -441,12 +433,8 @@ func NewNSRegularExpressionWithPatternOptionsError(pattern string, options NSReg
 	return NSRegularExpressionFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSRegularExpressionWithPatternOptionsError] instead.
-//
-//go:fix inline
-func NewRegularExpressionWithPatternOptionsError(pattern string, options NSRegularExpressionOptions) (NSRegularExpression, error) {
-	return NewNSRegularExpressionWithPatternOptionsError(pattern, options)
-}
+// Deprecated: use NewNSRegularExpressionWithPatternOptionsError instead.
+var NewRegularExpressionWithPatternOptionsError = NewNSRegularExpressionWithPatternOptionsError
 
 // Returns an initialized NSRegularExpression instance with the specified
 // regular expression pattern and options.

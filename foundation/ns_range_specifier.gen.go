@@ -131,12 +131,8 @@ func NewNSRangeSpecifier() NSRangeSpecifier {
 	return rv
 }
 
-// Deprecated: Use [NewNSRangeSpecifier] instead.
-//
-//go:fix inline
-func NewRangeSpecifier() NSRangeSpecifier {
-	return NewNSRangeSpecifier()
-}
+// Deprecated: use NewNSRangeSpecifier instead.
+var NewRangeSpecifier = NewNSRangeSpecifier
 
 // See: https://developer.apple.com/documentation/Foundation/NSRangeSpecifier/init(coder:)
 func NewNSRangeSpecifierWithCoder(inCoder INSCoder) NSRangeSpecifier {
@@ -145,12 +141,8 @@ func NewNSRangeSpecifierWithCoder(inCoder INSCoder) NSRangeSpecifier {
 	return NSRangeSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSRangeSpecifierWithCoder] instead.
-//
-//go:fix inline
-func NewRangeSpecifierWithCoder(inCoder INSCoder) NSRangeSpecifier {
-	return NewNSRangeSpecifierWithCoder(inCoder)
-}
+// Deprecated: use NewNSRangeSpecifierWithCoder instead.
+var NewRangeSpecifierWithCoder = NewNSRangeSpecifierWithCoder
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -175,12 +167,8 @@ func NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey(class
 	return NSRangeSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
-//
-//go:fix inline
-func NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRangeSpecifier {
-	return NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
-}
+// Deprecated: use NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
+var NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey
 
 // Returns a range specifier initialized with the given properties.
 //
@@ -213,12 +201,8 @@ func NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartS
 	return NSRangeSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier] instead.
-//
-//go:fix inline
-func NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, startSpec INSScriptObjectSpecifier, endSpec INSScriptObjectSpecifier) NSRangeSpecifier {
-	return NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier(classDesc, container, property, startSpec, endSpec)
-}
+// Deprecated: use NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier instead.
+var NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier = NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -239,12 +223,8 @@ func NewNSRangeSpecifierWithContainerSpecifierKey(container INSScriptObjectSpeci
 	return NSRangeSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSRangeSpecifierWithContainerSpecifierKey] instead.
-//
-//go:fix inline
-func NewRangeSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRangeSpecifier {
-	return NewNSRangeSpecifierWithContainerSpecifierKey(container, property)
-}
+// Deprecated: use NewNSRangeSpecifierWithContainerSpecifierKey instead.
+var NewRangeSpecifierWithContainerSpecifierKey = NewNSRangeSpecifierWithContainerSpecifierKey
 
 // Returns a range specifier initialized with the given properties.
 //

@@ -86,12 +86,8 @@ func NewMPSNNSlice() MPSNNSlice {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNSlice] instead.
-//
-//go:fix inline
-func NewSlice() MPSNNSlice {
-	return NewMPSNNSlice()
-}
+// Deprecated: use NewMPSNNSlice instead.
+var NewSlice = NewMPSNNSlice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
@@ -100,12 +96,8 @@ func NewMPSNNSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
 	return MPSNNSliceFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNSliceWithCoder] instead.
-//
-//go:fix inline
-func NewSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
-	return NewMPSNNSliceWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNSliceWithCoder instead.
+var NewSliceWithCoder = NewMPSNNSliceWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNSlice/init(coder:device:)
 func NewMPSNNSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNSlice {
@@ -114,12 +106,8 @@ func NewMPSNNSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTL
 	return MPSNNSliceFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNSliceWithCoderDevice] instead.
-//
-//go:fix inline
-func NewSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNSlice {
-	return NewMPSNNSliceWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNSliceWithCoderDevice instead.
+var NewSliceWithCoderDevice = NewMPSNNSliceWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNSlice/init(device:)
 func NewMPSNNSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
@@ -128,9 +116,5 @@ func NewMPSNNSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
 	return MPSNNSliceFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNSliceWithDevice] instead.
-//
-//go:fix inline
-func NewSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
-	return NewMPSNNSliceWithDevice(device)
-}
+// Deprecated: use NewMPSNNSliceWithDevice instead.
+var NewSliceWithDevice = NewMPSNNSliceWithDevice

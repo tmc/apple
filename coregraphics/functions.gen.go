@@ -1149,34 +1149,6 @@ func CGColorConversionInfoCreateForToneMapping(from CGColorSpaceRef, source_head
 	return result
 }
 
-var _cGColorConversionInfoCreateFromList func(options corefoundation.CFDictionaryRef, arg1 CGColorSpaceRef, arg2 CGColorConversionInfoTransformType, arg3 CGColorRenderingIntent) CGColorConversionInfoRef
-var _cGColorConversionInfoCreateFromListErr error
-
-// TryCGColorConversionInfoCreateFromList is like [CGColorConversionInfoCreateFromList] but returns an error
-// instead of panicking if CGColorConversionInfoCreateFromList is unavailable at run time.
-func TryCGColorConversionInfoCreateFromList(options corefoundation.CFDictionaryRef, arg1 CGColorSpaceRef, arg2 CGColorConversionInfoTransformType, arg3 CGColorRenderingIntent) (CGColorConversionInfoRef, error) {
-	if _cGColorConversionInfoCreateFromList == nil {
-		return *new(CGColorConversionInfoRef), symbolCallError("CGColorConversionInfoCreateFromList", "10.12", _cGColorConversionInfoCreateFromListErr)
-	}
-	return _cGColorConversionInfoCreateFromList(options, arg1, arg2, arg3), nil
-}
-
-// CGColorConversionInfoCreateFromList creates a conversion between an arbitrary number of specified color spaces.
-//
-// It panics if CGColorConversionInfoCreateFromList is unavailable at run time;
-// use [TryCGColorConversionInfoCreateFromList] to get an error instead.
-//
-// Introduced in macOS 10.12.
-//
-// See: https://developer.apple.com/documentation/CoreGraphics/CGColorConversionInfoCreateFromList
-func CGColorConversionInfoCreateFromList(options corefoundation.CFDictionaryRef, arg1 CGColorSpaceRef, arg2 CGColorConversionInfoTransformType, arg3 CGColorRenderingIntent) CGColorConversionInfoRef {
-	result, callErr := TryCGColorConversionInfoCreateFromList(options, arg1, arg2, arg3)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _cGColorConversionInfoCreateFromListWithArguments func(options corefoundation.CFDictionaryRef, arg1 CGColorSpaceRef, arg2 CGColorConversionInfoTransformType, arg3 CGColorRenderingIntent, arg4 kernel.Va_list) CGColorConversionInfoRef
 var _cGColorConversionInfoCreateFromListWithArgumentsErr error
 
@@ -9108,34 +9080,6 @@ func TryCGEventCreateMouseEvent(source CGEventSourceRef, mouseType CGEventType, 
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/init(mouseEventSource:mouseType:mouseCursorPosition:mouseButton:)
 func CGEventCreateMouseEvent(source CGEventSourceRef, mouseType CGEventType, mouseCursorPosition corefoundation.CGPoint, mouseButton CGMouseButton) CGEventRef {
 	result, callErr := TryCGEventCreateMouseEvent(source, mouseType, mouseCursorPosition, mouseButton)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cGEventCreateScrollWheelEvent func(source CGEventSourceRef, units CGScrollEventUnit, wheelCount uint32, wheel1 int32) CGEventRef
-var _cGEventCreateScrollWheelEventErr error
-
-// TryCGEventCreateScrollWheelEvent is like [CGEventCreateScrollWheelEvent] but returns an error
-// instead of panicking if CGEventCreateScrollWheelEvent is unavailable at run time.
-func TryCGEventCreateScrollWheelEvent(source CGEventSourceRef, units CGScrollEventUnit, wheelCount uint32, wheel1 int32) (CGEventRef, error) {
-	if _cGEventCreateScrollWheelEvent == nil {
-		return *new(CGEventRef), symbolCallError("CGEventCreateScrollWheelEvent", "10.5", _cGEventCreateScrollWheelEventErr)
-	}
-	return _cGEventCreateScrollWheelEvent(source, units, wheelCount, wheel1), nil
-}
-
-// CGEventCreateScrollWheelEvent returns a new Quartz scrolling event.
-//
-// It panics if CGEventCreateScrollWheelEvent is unavailable at run time;
-// use [TryCGEventCreateScrollWheelEvent] to get an error instead.
-//
-// Introduced in macOS 10.5.
-//
-// See: https://developer.apple.com/documentation/CoreGraphics/CGEventCreateScrollWheelEvent
-func CGEventCreateScrollWheelEvent(source CGEventSourceRef, units CGScrollEventUnit, wheelCount uint32, wheel1 int32) CGEventRef {
-	result, callErr := TryCGEventCreateScrollWheelEvent(source, units, wheelCount, wheel1)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -17806,67 +17750,6 @@ func CGPointMakeWithDictionaryRepresentation(dict corefoundation.CFDictionaryRef
 	return result
 }
 
-var _cGPostMouseEvent func(mouseCursorPosition corefoundation.CGPoint, updateMouseCursorPosition int32, buttonCount CGButtonCount, mouseButtonDown int32) CGError
-var _cGPostMouseEventErr error
-
-// TryCGPostMouseEvent is like [CGPostMouseEvent] but returns an error
-// instead of panicking if CGPostMouseEvent is unavailable at run time.
-func TryCGPostMouseEvent(mouseCursorPosition corefoundation.CGPoint, updateMouseCursorPosition int32, buttonCount CGButtonCount, mouseButtonDown int32) (CGError, error) {
-	if _cGPostMouseEvent == nil {
-		return *new(CGError), symbolCallError("CGPostMouseEvent", "10.0", _cGPostMouseEventErr)
-	}
-	return _cGPostMouseEvent(mouseCursorPosition, updateMouseCursorPosition, buttonCount, mouseButtonDown), nil
-}
-
-// CGPostMouseEvent synthesizes a low-level mouse-button event on the local machine.
-//
-// It panics if CGPostMouseEvent is unavailable at run time;
-// use [TryCGPostMouseEvent] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// Deprecated: Deprecated since macOS 10.6.
-//
-// See: https://developer.apple.com/documentation/CoreGraphics/CGPostMouseEvent
-func CGPostMouseEvent(mouseCursorPosition corefoundation.CGPoint, updateMouseCursorPosition int32, buttonCount CGButtonCount, mouseButtonDown int32) CGError {
-	result, callErr := TryCGPostMouseEvent(mouseCursorPosition, updateMouseCursorPosition, buttonCount, mouseButtonDown)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cGPostScrollWheelEventSymbol uintptr
-var _cGPostScrollWheelEventErr error
-
-// TryCGPostScrollWheelEvent is like [CGPostScrollWheelEvent] but returns an error
-// instead of panicking if CGPostScrollWheelEvent is unavailable at run time.
-func TryCGPostScrollWheelEvent(wheelCount CGWheelCount, wheel1 int32) (CGError, error) {
-	if _cGPostScrollWheelEventSymbol == 0 {
-		return *new(CGError), symbolCallError("CGPostScrollWheelEvent", "10.0", _cGPostScrollWheelEventErr)
-	}
-	_r1 := appleffi.Call2(_cGPostScrollWheelEventSymbol, uintptr(wheelCount), uintptr(wheel1))
-	return CGError(_r1), nil
-}
-
-// CGPostScrollWheelEvent synthesizes a low-level scrolling event on the local machine.
-//
-// It panics if CGPostScrollWheelEvent is unavailable at run time;
-// use [TryCGPostScrollWheelEvent] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// Deprecated: Deprecated since macOS 10.6.
-//
-// See: https://developer.apple.com/documentation/CoreGraphics/CGPostScrollWheelEvent
-func CGPostScrollWheelEvent(wheelCount CGWheelCount, wheel1 int32) CGError {
-	result, callErr := TryCGPostScrollWheelEvent(wheelCount, wheel1)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _cGPreflightListenEventAccessSymbol uintptr
 var _cGPreflightListenEventAccessErr error
 
@@ -19775,7 +19658,6 @@ func init() {
 	registerFunc(&_cGColorConversionInfoConvertData, &_cGColorConversionInfoConvertDataErr, frameworkHandle, "CGColorConversionInfoConvertData", "15.0")
 	registerFunc(&_cGColorConversionInfoCreate, &_cGColorConversionInfoCreateErr, frameworkHandle, "CGColorConversionInfoCreate", "10.12")
 	registerFunc(&_cGColorConversionInfoCreateForToneMapping, &_cGColorConversionInfoCreateForToneMappingErr, frameworkHandle, "CGColorConversionInfoCreateForToneMapping", "15.0")
-	registerFunc(&_cGColorConversionInfoCreateFromList, &_cGColorConversionInfoCreateFromListErr, frameworkHandle, "CGColorConversionInfoCreateFromList", "10.12")
 	registerFunc(&_cGColorConversionInfoCreateFromListWithArguments, &_cGColorConversionInfoCreateFromListWithArgumentsErr, frameworkHandle, "CGColorConversionInfoCreateFromListWithArguments", "10.13")
 	registerFunc(&_cGColorConversionInfoCreateWithOptions, &_cGColorConversionInfoCreateWithOptionsErr, frameworkHandle, "CGColorConversionInfoCreateWithOptions", "10.14.6")
 	registerSymbol(&_cGColorConversionInfoGetTypeIDSymbol, &_cGColorConversionInfoGetTypeIDErr, frameworkHandle, "CGColorConversionInfoGetTypeID", "")
@@ -20061,7 +19943,6 @@ func init() {
 	registerFunc(&_cGEventCreateFromData, &_cGEventCreateFromDataErr, frameworkHandle, "CGEventCreateFromData", "10.4")
 	registerFunc(&_cGEventCreateKeyboardEvent, &_cGEventCreateKeyboardEventErr, frameworkHandle, "CGEventCreateKeyboardEvent", "10.4")
 	registerFunc(&_cGEventCreateMouseEvent, &_cGEventCreateMouseEventErr, frameworkHandle, "CGEventCreateMouseEvent", "10.4")
-	registerFunc(&_cGEventCreateScrollWheelEvent, &_cGEventCreateScrollWheelEventErr, frameworkHandle, "CGEventCreateScrollWheelEvent", "10.5")
 	registerFunc(&_cGEventCreateScrollWheelEvent2, &_cGEventCreateScrollWheelEvent2Err, frameworkHandle, "CGEventCreateScrollWheelEvent2", "10.13")
 	registerFunc(&_cGEventCreateSourceFromEvent, &_cGEventCreateSourceFromEventErr, frameworkHandle, "CGEventCreateSourceFromEvent", "10.4")
 	registerFunc(&_cGEventGetDoubleValueField, &_cGEventGetDoubleValueFieldErr, frameworkHandle, "CGEventGetDoubleValueField", "10.4")
@@ -20369,8 +20250,6 @@ func init() {
 	registerFunc(&_cGPointCreateDictionaryRepresentation, &_cGPointCreateDictionaryRepresentationErr, frameworkHandle, "CGPointCreateDictionaryRepresentation", "10.5")
 	registerFunc(&_cGPointEqualToPoint, &_cGPointEqualToPointErr, frameworkHandle, "CGPointEqualToPoint", "10.0")
 	registerSymbol(&_cGPointMakeWithDictionaryRepresentationSymbol, &_cGPointMakeWithDictionaryRepresentationErr, frameworkHandle, "CGPointMakeWithDictionaryRepresentation", "10.5")
-	registerFunc(&_cGPostMouseEvent, &_cGPostMouseEventErr, frameworkHandle, "CGPostMouseEvent", "10.0")
-	registerSymbol(&_cGPostScrollWheelEventSymbol, &_cGPostScrollWheelEventErr, frameworkHandle, "CGPostScrollWheelEvent", "10.0")
 	registerSymbol(&_cGPreflightListenEventAccessSymbol, &_cGPreflightListenEventAccessErr, frameworkHandle, "CGPreflightListenEventAccess", "10.15")
 	registerSymbol(&_cGPreflightPostEventAccessSymbol, &_cGPreflightPostEventAccessErr, frameworkHandle, "CGPreflightPostEventAccess", "10.15")
 	registerSymbol(&_cGPreflightScreenCaptureAccessSymbol, &_cGPreflightScreenCaptureAccessErr, frameworkHandle, "CGPreflightScreenCaptureAccess", "10.15")

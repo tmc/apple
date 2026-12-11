@@ -90,9 +90,5 @@ func NewMTLIntersectionFunctionDescriptor() MTLIntersectionFunctionDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLIntersectionFunctionDescriptor] instead.
-//
-//go:fix inline
-func NewIntersectionFunctionDescriptor() MTLIntersectionFunctionDescriptor {
-	return NewMTLIntersectionFunctionDescriptor()
-}
+// Deprecated: use NewMTLIntersectionFunctionDescriptor instead.
+var NewIntersectionFunctionDescriptor = NewMTLIntersectionFunctionDescriptor

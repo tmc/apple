@@ -137,12 +137,8 @@ func NewAVSpatialVideoConfiguration() AVSpatialVideoConfiguration {
 	return rv
 }
 
-// Deprecated: Use [NewAVSpatialVideoConfiguration] instead.
-//
-//go:fix inline
-func NewSpatialVideoConfiguration() AVSpatialVideoConfiguration {
-	return NewAVSpatialVideoConfiguration()
-}
+// Deprecated: use NewAVSpatialVideoConfiguration instead.
+var NewSpatialVideoConfiguration = NewAVSpatialVideoConfiguration
 
 // Initializes an AVSpatialVideoConfiguration with a format description.
 //
@@ -163,12 +159,8 @@ func NewAVSpatialVideoConfigurationWithFormatDescription(formatDescription corem
 	return AVSpatialVideoConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewAVSpatialVideoConfigurationWithFormatDescription] instead.
-//
-//go:fix inline
-func NewSpatialVideoConfigurationWithFormatDescription(formatDescription coremedia.CMFormatDescriptionRef) AVSpatialVideoConfiguration {
-	return NewAVSpatialVideoConfigurationWithFormatDescription(formatDescription)
-}
+// Deprecated: use NewAVSpatialVideoConfigurationWithFormatDescription instead.
+var NewSpatialVideoConfigurationWithFormatDescription = NewAVSpatialVideoConfigurationWithFormatDescription
 
 // Initializes an AVSpatialVideoConfiguration with a format description.
 //
@@ -218,8 +210,8 @@ func (s AVSpatialVideoConfiguration) SetCameraCalibrationDataLensCollection(valu
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSpatialVideoConfiguration-c.class/cameraSystemBaseline
 func (s AVSpatialVideoConfiguration) CameraSystemBaseline() foundation.NSNumber {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("cameraSystemBaseline"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSNumber](s.ID, objc.Sel("cameraSystemBaseline"))
+	return foundation.NSNumber(rv)
 }
 func (s AVSpatialVideoConfiguration) SetCameraSystemBaseline(value foundation.NSNumber) {
 	objc.Send[struct{}](s.ID, objc.Sel("setCameraSystemBaseline:"), value)
@@ -238,8 +230,8 @@ func (s AVSpatialVideoConfiguration) SetCameraSystemBaseline(value foundation.NS
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSpatialVideoConfiguration-c.class/disparityAdjustment
 func (s AVSpatialVideoConfiguration) DisparityAdjustment() foundation.NSNumber {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("disparityAdjustment"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSNumber](s.ID, objc.Sel("disparityAdjustment"))
+	return foundation.NSNumber(rv)
 }
 func (s AVSpatialVideoConfiguration) SetDisparityAdjustment(value foundation.NSNumber) {
 	objc.Send[struct{}](s.ID, objc.Sel("setDisparityAdjustment:"), value)
@@ -250,8 +242,8 @@ func (s AVSpatialVideoConfiguration) SetDisparityAdjustment(value foundation.NSN
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSpatialVideoConfiguration-c.class/horizontalFieldOfView
 func (s AVSpatialVideoConfiguration) HorizontalFieldOfView() foundation.NSNumber {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("horizontalFieldOfView"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSNumber](s.ID, objc.Sel("horizontalFieldOfView"))
+	return foundation.NSNumber(rv)
 }
 func (s AVSpatialVideoConfiguration) SetHorizontalFieldOfView(value foundation.NSNumber) {
 	objc.Send[struct{}](s.ID, objc.Sel("setHorizontalFieldOfView:"), value)

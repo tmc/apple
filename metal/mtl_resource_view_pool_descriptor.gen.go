@@ -109,12 +109,8 @@ func NewMTLResourceViewPoolDescriptor() MTLResourceViewPoolDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLResourceViewPoolDescriptor] instead.
-//
-//go:fix inline
-func NewResourceViewPoolDescriptor() MTLResourceViewPoolDescriptor {
-	return NewMTLResourceViewPoolDescriptor()
-}
+// Deprecated: use NewMTLResourceViewPoolDescriptor instead.
+var NewResourceViewPoolDescriptor = NewMTLResourceViewPoolDescriptor
 
 // Assigns an optional label you to the resource view pool for debugging
 // purposes.

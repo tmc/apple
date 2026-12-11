@@ -143,12 +143,8 @@ func NewMTLFunctionConstantValues() MTLFunctionConstantValues {
 	return rv
 }
 
-// Deprecated: Use [NewMTLFunctionConstantValues] instead.
-//
-//go:fix inline
-func NewFunctionConstantValues() MTLFunctionConstantValues {
-	return NewMTLFunctionConstantValues()
-}
+// Deprecated: use NewMTLFunctionConstantValues instead.
+var NewFunctionConstantValues = NewMTLFunctionConstantValues
 
 // Sets a value for a function constant at a specific index.
 //

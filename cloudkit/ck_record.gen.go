@@ -558,8 +558,8 @@ func (c CKRecord) SetRecordType(value CKRecordType) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKRecord/creationDate
 func (c CKRecord) CreationDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("creationDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](c.ID, objc.Sel("creationDate"))
+	return foundation.NSDate(rv)
 }
 
 // The ID of the user who creates the record.
@@ -589,8 +589,8 @@ func (c CKRecord) CreatorUserRecordID() ICKRecordID {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKRecord/modificationDate
 func (c CKRecord) ModificationDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("modificationDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](c.ID, objc.Sel("modificationDate"))
+	return foundation.NSDate(rv)
 }
 
 // The ID of the user who most recently modified the record.

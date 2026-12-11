@@ -112,12 +112,8 @@ func NewNSUnitPressureWithCoder(coder INSCoder) UnitPressure {
 	return UnitPressureFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitPressureWithCoder] instead.
-//
-//go:fix inline
-func NewUnitPressureWithCoder(coder INSCoder) UnitPressure {
-	return NewNSUnitPressureWithCoder(coder)
-}
+// Deprecated: use NewNSUnitPressureWithCoder instead.
+var NewUnitPressureWithCoder = NewNSUnitPressureWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -134,12 +130,8 @@ func NewNSUnitPressureWithSymbol(symbol string) UnitPressure {
 	return UnitPressureFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitPressureWithSymbol] instead.
-//
-//go:fix inline
-func NewUnitPressureWithSymbol(symbol string) UnitPressure {
-	return NewNSUnitPressureWithSymbol(symbol)
-}
+// Deprecated: use NewNSUnitPressureWithSymbol instead.
+var NewUnitPressureWithSymbol = NewNSUnitPressureWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -164,12 +156,8 @@ func NewNSUnitPressureWithSymbolConverter(symbol string, converter INSUnitConver
 	return UnitPressureFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitPressureWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewUnitPressureWithSymbolConverter(symbol string, converter INSUnitConverter) UnitPressure {
-	return NewNSUnitPressureWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSUnitPressureWithSymbolConverter instead.
+var NewUnitPressureWithSymbolConverter = NewNSUnitPressureWithSymbolConverter
 
 // The gigapascals unit of pressure.
 //

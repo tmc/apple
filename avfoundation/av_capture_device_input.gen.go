@@ -6,7 +6,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -75,16 +74,12 @@ func (ac AVCaptureDeviceInputClass) Alloc() AVCaptureDeviceInput {
 //
 // # Locking frame duration
 //
-//   - [AVCaptureDeviceInput.ActiveLockedVideoFrameDuration]: The receiver’s locked frame duration (the reciprocal of its frame rate). Setting this property guarantees the intra-frame duration delivered by the device input is precisely the frame duration you request.
-//   - [AVCaptureDeviceInput.SetActiveLockedVideoFrameDuration]
 //   - [AVCaptureDeviceInput.IsLockedVideoFrameDurationSupported]: Indicates whether the device input supports locked frame durations.
 //
 // # Synchronizing with external devices
 //
 //   - [AVCaptureDeviceInput.IsExternalSyncSupported]: Indicates whether the device input supports being configured to follow an external sync device.
-//   - [AVCaptureDeviceInput.FollowExternalSyncDeviceVideoFrameDurationDelegate]: Configures the the device input to follow an external sync device at the given frame duration.
 //   - [AVCaptureDeviceInput.UnfollowExternalSyncDevice]: Discontinues external sync.
-//   - [AVCaptureDeviceInput.ActiveExternalSyncVideoFrameDuration]: The receiver’s external sync frame duration (the reciprocal of its frame rate) when being driven by an external sync device.
 //   - [AVCaptureDeviceInput.ExternalSyncDevice]: The external sync device currently being followed by this input.
 //
 // # Accessing the device
@@ -138,16 +133,12 @@ func AVCaptureDeviceInputFromID(id objc.ID) AVCaptureDeviceInput {
 //
 // # Locking frame duration
 //
-//   - [IAVCaptureDeviceInput.ActiveLockedVideoFrameDuration]: The receiver’s locked frame duration (the reciprocal of its frame rate). Setting this property guarantees the intra-frame duration delivered by the device input is precisely the frame duration you request.
-//   - [IAVCaptureDeviceInput.SetActiveLockedVideoFrameDuration]
 //   - [IAVCaptureDeviceInput.IsLockedVideoFrameDurationSupported]: Indicates whether the device input supports locked frame durations.
 //
 // # Synchronizing with external devices
 //
 //   - [IAVCaptureDeviceInput.IsExternalSyncSupported]: Indicates whether the device input supports being configured to follow an external sync device.
-//   - [IAVCaptureDeviceInput.FollowExternalSyncDeviceVideoFrameDurationDelegate]: Configures the the device input to follow an external sync device at the given frame duration.
 //   - [IAVCaptureDeviceInput.UnfollowExternalSyncDevice]: Discontinues external sync.
-//   - [IAVCaptureDeviceInput.ActiveExternalSyncVideoFrameDuration]: The receiver’s external sync frame duration (the reciprocal of its frame rate) when being driven by an external sync device.
 //   - [IAVCaptureDeviceInput.ExternalSyncDevice]: The external sync device currently being followed by this input.
 //
 // # Accessing the device
@@ -193,9 +184,6 @@ type IAVCaptureDeviceInput interface {
 
 	// Topic: Locking frame duration
 
-	// The receiver’s locked frame duration (the reciprocal of its frame rate). Setting this property guarantees the intra-frame duration delivered by the device input is precisely the frame duration you request.
-	ActiveLockedVideoFrameDuration() coremedia.CMTime
-	SetActiveLockedVideoFrameDuration(value coremedia.CMTime)
 	// Indicates whether the device input supports locked frame durations.
 	IsLockedVideoFrameDurationSupported() bool
 
@@ -203,12 +191,8 @@ type IAVCaptureDeviceInput interface {
 
 	// Indicates whether the device input supports being configured to follow an external sync device.
 	IsExternalSyncSupported() bool
-	// Configures the the device input to follow an external sync device at the given frame duration.
-	FollowExternalSyncDeviceVideoFrameDurationDelegate(externalSyncDevice IAVExternalSyncDevice, frameDuration coremedia.CMTime, delegate AVExternalSyncDeviceDelegate)
 	// Discontinues external sync.
 	UnfollowExternalSyncDevice()
-	// The receiver’s external sync frame duration (the reciprocal of its frame rate) when being driven by an external sync device.
-	ActiveExternalSyncVideoFrameDuration() coremedia.CMTime
 	// The external sync device currently being followed by this input.
 	ExternalSyncDevice() IAVExternalSyncDevice
 
@@ -245,12 +229,8 @@ func NewAVCaptureDeviceInput() AVCaptureDeviceInput {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureDeviceInput] instead.
-//
-//go:fix inline
-func NewCaptureDeviceInput() AVCaptureDeviceInput {
-	return NewAVCaptureDeviceInput()
-}
+// Deprecated: use NewAVCaptureDeviceInput instead.
+var NewCaptureDeviceInput = NewAVCaptureDeviceInput
 
 // Creates an input for the specified capture device.
 //
@@ -271,12 +251,8 @@ func NewAVCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureD
 	return AVCaptureDeviceInputFromID(rv), nil
 }
 
-// Deprecated: Use [NewAVCaptureDeviceInputWithDeviceError] instead.
-//
-//go:fix inline
-func NewCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureDeviceInput, error) {
-	return NewAVCaptureDeviceInputWithDeviceError(device)
-}
+// Deprecated: use NewAVCaptureDeviceInputWithDeviceError instead.
+var NewCaptureDeviceInputWithDeviceError = NewAVCaptureDeviceInputWithDeviceError
 
 // Creates an input for the specified capture device.
 //
@@ -312,57 +288,6 @@ func (c AVCaptureDeviceInput) InitWithDeviceError(device IAVCaptureDevice) (AVCa
 func (c AVCaptureDeviceInput) IsMultichannelAudioModeSupported(multichannelAudioMode AVCaptureMultichannelAudioMode) bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isMultichannelAudioModeSupported:"), multichannelAudioMode)
 	return rv
-}
-
-// Configures the the device input to follow an external sync device at the
-// given frame duration.
-//
-// externalSyncDevice: The [AVExternalSyncDevice] hardware to follow.
-//
-// delegate: The delegate to notify when the connection status changes, or an error
-// occurs.
-//
-// # Discussion
-//
-// Call this method to direct your [AVCaptureDeviceInput] to follow the
-// external sync pulse from a sync device at the given frame duration.
-//
-// Your provided `videoFrameDuration` value must match the sync pulse duration
-// of the external sync device. If it does not, the request times out, the
-// external sync device’s status returns to
-// [AVExternalSyncDeviceStatusReady], and your session stops running, posting
-// a [runtimeErrorNotification] with
-// [AVErrorFollowExternalSyncDeviceTimedOut].
-//
-// The ability to follow an external sync device may change depending on the
-// device configuration. For example,
-// [AVCaptureDeviceInput.FollowExternalSyncDeviceVideoFrameDurationDelegate]
-// cannot be used when [AVCaptureDevice.AutoVideoFrameRateEnabled] is `true`.
-//
-// To stop following an external pulse, call
-// [AVCaptureDeviceInput.UnfollowExternalSyncDevice]. External sync device
-// following is also disabled when your device’s [AVCaptureDeviceFormat]
-// changes.
-//
-// Your provided delegate’s [ExternalSyncDeviceStatusDidChange] method is
-// called with a status of [AVExternalSyncDeviceStatusReady] if the external
-// pulse signal is not close enough to the provided `videoFrameDuration` for
-// successful calibration.
-//
-// Once your [AVExternalSyncDevice.Status] changes to
-// [AVExternalSyncDeviceStatusActiveSync], your input’s
-// `AVCaptureInput/activeExternalSyncVideoFrameDuration` property reports the
-// up-to-date frame duration.
-// `AVCaptureInput/activeExternalSyncVideoFrameDuration` is also reflected in
-// the [AVCaptureDevice.ActiveVideoMinFrameDuration] and
-// [AVCaptureDevice.ActiveVideoMaxFrameDuration] of your input’s associated
-// device.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeviceInput/follow(_:videoFrameDuration:delegate:)
-//
-// [runtimeErrorNotification]: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/runtimeErrorNotification
-func (c AVCaptureDeviceInput) FollowExternalSyncDeviceVideoFrameDurationDelegate(externalSyncDevice IAVExternalSyncDevice, frameDuration coremedia.CMTime, delegate AVExternalSyncDeviceDelegate) {
-	objc.Send[struct{}](c.ID, objc.Sel("followExternalSyncDevice:videoFrameDuration:delegate:"), externalSyncDevice, frameDuration, delegate)
 }
 
 // Discontinues external sync.
@@ -525,32 +450,6 @@ func (c AVCaptureDeviceInput) SetSimulatedAperture(value float32) {
 	objc.Send[struct{}](c.ID, objc.Sel("setSimulatedAperture:"), value)
 }
 
-// The receiver’s locked frame duration (the reciprocal of its frame rate).
-// Setting this property guarantees the intra-frame duration delivered by the
-// device input is precisely the frame duration you request.
-//
-// # Discussion
-//
-// Set this property to run the receiver’s associated [AVCaptureDevice] at
-// precisely your provided frame rate (expressed as a duration). Query
-// [AVCaptureDevice.MinSupportedLockedVideoFrameDuration] to find the minimum
-// value supported by this [AVCaptureDeviceInput]. In order to disable locked
-// video frame duration, set this property to `kCMTimeInvalid`. This property
-// resets itself to `kCMTimeInvalid` when the receiver’s attached
-// [AVCaptureDevice.ActiveFormat] changes. When you set this property, its
-// value is also reflected in the receiver’s
-// [AVCaptureDevice.ActiveVideoMinFrameDuration] and
-// [AVCaptureDevice.ActiveVideoMaxFrameDuration].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeviceInput/activeLockedVideoFrameDuration
-func (c AVCaptureDeviceInput) ActiveLockedVideoFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("activeLockedVideoFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-func (c AVCaptureDeviceInput) SetActiveLockedVideoFrameDuration(value coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("setActiveLockedVideoFrameDuration:"), value)
-}
-
 // Indicates whether the device input supports locked frame durations.
 //
 // # Discussion
@@ -577,20 +476,6 @@ func (c AVCaptureDeviceInput) IsLockedVideoFrameDurationSupported() bool {
 func (c AVCaptureDeviceInput) IsExternalSyncSupported() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isExternalSyncSupported"))
 	return rv
-}
-
-// The receiver’s external sync frame duration (the reciprocal of its frame
-// rate) when being driven by an external sync device.
-//
-// # Discussion
-//
-// Set up your input to follow an external sync device by calling
-// [AVCaptureDeviceInput.FollowExternalSyncDeviceVideoFrameDurationDelegate].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeviceInput/activeExternalSyncVideoFrameDuration
-func (c AVCaptureDeviceInput) ActiveExternalSyncVideoFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("activeExternalSyncVideoFrameDuration"))
-	return coremedia.CMTime(rv)
 }
 
 // The external sync device currently being followed by this input.
@@ -644,27 +529,8 @@ func (c AVCaptureDeviceInput) IsAudioZoomEnabled() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isAudioZoomEnabled"))
 	return rv
 }
-
-// IsAudioZoomEnabledChecked calls IsAudioZoomEnabled if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (c AVCaptureDeviceInput) IsAudioZoomEnabledChecked() (bool, error) {
-	if !objc.RespondsToSelector(c.ID, objc.Sel("isAudioZoomEnabled")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "isAudioZoomEnabled"}
-	}
-	return c.IsAudioZoomEnabled(), nil
-}
 func (c AVCaptureDeviceInput) SetAudioZoomEnabled(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAudioZoomEnabled:"), value)
-}
-
-// SetAudioZoomEnabledChecked calls SetAudioZoomEnabled if the receiver responds to the setter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (c AVCaptureDeviceInput) SetAudioZoomEnabledChecked(value bool) error {
-	if !objc.RespondsToSelector(c.ID, objc.Sel("setAudioZoomEnabled:")) {
-		return &objc.UnrecognizedSelectorError{Selector: "setAudioZoomEnabled:"}
-	}
-	c.SetAudioZoomEnabled(value)
-	return nil
 }
 
 // Whether or not audio zoom is supported.
@@ -677,13 +543,4 @@ func (c AVCaptureDeviceInput) SetAudioZoomEnabledChecked(value bool) error {
 func (c AVCaptureDeviceInput) IsAudioZoomSupported() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isAudioZoomSupported"))
 	return rv
-}
-
-// IsAudioZoomSupportedChecked calls IsAudioZoomSupported if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (c AVCaptureDeviceInput) IsAudioZoomSupportedChecked() (bool, error) {
-	if !objc.RespondsToSelector(c.ID, objc.Sel("isAudioZoomSupported")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "isAudioZoomSupported"}
-	}
-	return c.IsAudioZoomSupported(), nil
 }

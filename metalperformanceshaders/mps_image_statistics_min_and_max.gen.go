@@ -54,11 +54,6 @@ func (mc MPSImageStatisticsMinAndMaxClass) Alloc() MPSImageStatisticsMinAndMax {
 // - Minimum value is written at pixel location `(0, 0)` - Maximum value is
 // written at pixel location `(1, 0)`
 //
-// # Instance Properties
-//
-//   - [MPSImageStatisticsMinAndMax.ClipRectSource]
-//   - [MPSImageStatisticsMinAndMax.SetClipRectSource]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMinAndMax
 type MPSImageStatisticsMinAndMax struct {
 	MPSUnaryImageKernel
@@ -77,19 +72,9 @@ func MPSImageStatisticsMinAndMaxFromID(id objc.ID) MPSImageStatisticsMinAndMax {
 
 // An interface definition for the [MPSImageStatisticsMinAndMax] class.
 //
-// # Instance Properties
-//
-//   - [IMPSImageStatisticsMinAndMax.ClipRectSource]
-//   - [IMPSImageStatisticsMinAndMax.SetClipRectSource]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMinAndMax
 type IMPSImageStatisticsMinAndMax interface {
 	IMPSUnaryImageKernel
-
-	// Topic: Instance Properties
-
-	ClipRectSource() metal.MTLRegion
-	SetClipRectSource(value metal.MTLRegion)
 }
 
 // Init initializes the instance.
@@ -111,12 +96,8 @@ func NewMPSImageStatisticsMinAndMax() MPSImageStatisticsMinAndMax {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageStatisticsMinAndMax] instead.
-//
-//go:fix inline
-func NewImageStatisticsMinAndMax() MPSImageStatisticsMinAndMax {
-	return NewMPSImageStatisticsMinAndMax()
-}
+// Deprecated: use NewMPSImageStatisticsMinAndMax instead.
+var NewImageStatisticsMinAndMax = NewMPSImageStatisticsMinAndMax
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageStatisticsMinAndMaxWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMinAndMax {
@@ -125,12 +106,8 @@ func NewMPSImageStatisticsMinAndMaxWithCoder(aDecoder foundation.INSCoder) MPSIm
 	return MPSImageStatisticsMinAndMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageStatisticsMinAndMaxWithCoder] instead.
-//
-//go:fix inline
-func NewImageStatisticsMinAndMaxWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMinAndMax {
-	return NewMPSImageStatisticsMinAndMaxWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageStatisticsMinAndMaxWithCoder instead.
+var NewImageStatisticsMinAndMaxWithCoder = NewMPSImageStatisticsMinAndMaxWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMinAndMax/init(coder:device:)
 func NewMPSImageStatisticsMinAndMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMinAndMax {
@@ -139,12 +116,8 @@ func NewMPSImageStatisticsMinAndMaxWithCoderDevice(aDecoder foundation.INSCoder,
 	return MPSImageStatisticsMinAndMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageStatisticsMinAndMaxWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageStatisticsMinAndMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMinAndMax {
-	return NewMPSImageStatisticsMinAndMaxWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageStatisticsMinAndMaxWithCoderDevice instead.
+var NewImageStatisticsMinAndMaxWithCoderDevice = NewMPSImageStatisticsMinAndMaxWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMinAndMax/init(device:)
 func NewMPSImageStatisticsMinAndMaxWithDevice(device metal.MTLDevice) MPSImageStatisticsMinAndMax {
@@ -153,18 +126,5 @@ func NewMPSImageStatisticsMinAndMaxWithDevice(device metal.MTLDevice) MPSImageSt
 	return MPSImageStatisticsMinAndMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageStatisticsMinAndMaxWithDevice] instead.
-//
-//go:fix inline
-func NewImageStatisticsMinAndMaxWithDevice(device metal.MTLDevice) MPSImageStatisticsMinAndMax {
-	return NewMPSImageStatisticsMinAndMaxWithDevice(device)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMinAndMax/clipRectSource
-func (i MPSImageStatisticsMinAndMax) ClipRectSource() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](i.ID, objc.Sel("clipRectSource"))
-	return metal.MTLRegion(rv)
-}
-func (i MPSImageStatisticsMinAndMax) SetClipRectSource(value metal.MTLRegion) {
-	objc.Send[struct{}](i.ID, objc.Sel("setClipRectSource:"), value)
-}
+// Deprecated: use NewMPSImageStatisticsMinAndMaxWithDevice instead.
+var NewImageStatisticsMinAndMaxWithDevice = NewMPSImageStatisticsMinAndMaxWithDevice

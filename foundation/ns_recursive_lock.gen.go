@@ -133,12 +133,8 @@ func NewNSRecursiveLock() NSRecursiveLock {
 	return rv
 }
 
-// Deprecated: Use [NewNSRecursiveLock] instead.
-//
-//go:fix inline
-func NewRecursiveLock() NSRecursiveLock {
-	return NewNSRecursiveLock()
-}
+// Deprecated: use NewNSRecursiveLock instead.
+var NewRecursiveLock = NewNSRecursiveLock
 
 // Attempts to acquire a lock before a given date.
 //

@@ -45,11 +45,6 @@ func (mc MPSImageReduceUnaryClass) Alloc() MPSImageReduceUnary {
 
 // The base class for reduction filters that take a single source as input.
 //
-// # Instance Properties
-//
-//   - [MPSImageReduceUnary.ClipRectSource]
-//   - [MPSImageReduceUnary.SetClipRectSource]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceUnary
 type MPSImageReduceUnary struct {
 	MPSUnaryImageKernel
@@ -67,19 +62,9 @@ func MPSImageReduceUnaryFromID(id objc.ID) MPSImageReduceUnary {
 
 // An interface definition for the [MPSImageReduceUnary] class.
 //
-// # Instance Properties
-//
-//   - [IMPSImageReduceUnary.ClipRectSource]
-//   - [IMPSImageReduceUnary.SetClipRectSource]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceUnary
 type IMPSImageReduceUnary interface {
 	IMPSUnaryImageKernel
-
-	// Topic: Instance Properties
-
-	ClipRectSource() metal.MTLRegion
-	SetClipRectSource(value metal.MTLRegion)
 }
 
 // Init initializes the instance.
@@ -101,12 +86,8 @@ func NewMPSImageReduceUnary() MPSImageReduceUnary {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageReduceUnary] instead.
-//
-//go:fix inline
-func NewImageReduceUnary() MPSImageReduceUnary {
-	return NewMPSImageReduceUnary()
-}
+// Deprecated: use NewMPSImageReduceUnary instead.
+var NewImageReduceUnary = NewMPSImageReduceUnary
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSImageReduceUnary {
@@ -115,12 +96,8 @@ func NewMPSImageReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSImageReduc
 	return MPSImageReduceUnaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceUnaryWithCoder] instead.
-//
-//go:fix inline
-func NewImageReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSImageReduceUnary {
-	return NewMPSImageReduceUnaryWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageReduceUnaryWithCoder instead.
+var NewImageReduceUnaryWithCoder = NewMPSImageReduceUnaryWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceUnary {
@@ -129,12 +106,8 @@ func NewMPSImageReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device 
 	return MPSImageReduceUnaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceUnaryWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceUnary {
-	return NewMPSImageReduceUnaryWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageReduceUnaryWithCoderDevice instead.
+var NewImageReduceUnaryWithCoderDevice = NewMPSImageReduceUnaryWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageReduceUnaryWithDevice(device metal.MTLDevice) MPSImageReduceUnary {
@@ -143,18 +116,5 @@ func NewMPSImageReduceUnaryWithDevice(device metal.MTLDevice) MPSImageReduceUnar
 	return MPSImageReduceUnaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceUnaryWithDevice] instead.
-//
-//go:fix inline
-func NewImageReduceUnaryWithDevice(device metal.MTLDevice) MPSImageReduceUnary {
-	return NewMPSImageReduceUnaryWithDevice(device)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceUnary/clipRectSource
-func (i MPSImageReduceUnary) ClipRectSource() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](i.ID, objc.Sel("clipRectSource"))
-	return metal.MTLRegion(rv)
-}
-func (i MPSImageReduceUnary) SetClipRectSource(value metal.MTLRegion) {
-	objc.Send[struct{}](i.ID, objc.Sel("setClipRectSource:"), value)
-}
+// Deprecated: use NewMPSImageReduceUnaryWithDevice instead.
+var NewImageReduceUnaryWithDevice = NewMPSImageReduceUnaryWithDevice

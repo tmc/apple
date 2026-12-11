@@ -86,12 +86,8 @@ func NewMPSCNNDivide() MPSCNNDivide {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNDivide] instead.
-//
-//go:fix inline
-func NewCNNDivide() MPSCNNDivide {
-	return NewMPSCNNDivide()
-}
+// Deprecated: use NewMPSCNNDivide instead.
+var NewCNNDivide = NewMPSCNNDivide
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNDivideWithCoder(aDecoder foundation.INSCoder) MPSCNNDivide {
@@ -100,12 +96,8 @@ func NewMPSCNNDivideWithCoder(aDecoder foundation.INSCoder) MPSCNNDivide {
 	return MPSCNNDivideFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDivideWithCoder] instead.
-//
-//go:fix inline
-func NewCNNDivideWithCoder(aDecoder foundation.INSCoder) MPSCNNDivide {
-	return NewMPSCNNDivideWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNDivideWithCoder instead.
+var NewCNNDivideWithCoder = NewMPSCNNDivideWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
 func NewMPSCNNDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDivide {
@@ -114,12 +106,8 @@ func NewMPSCNNDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal.M
 	return MPSCNNDivideFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDivideWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDivide {
-	return NewMPSCNNDivideWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNDivideWithCoderDevice instead.
+var NewCNNDivideWithCoderDevice = NewMPSCNNDivideWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDivide/init(device:)
 func NewMPSCNNDivideWithDevice(device metal.MTLDevice) MPSCNNDivide {
@@ -128,9 +116,5 @@ func NewMPSCNNDivideWithDevice(device metal.MTLDevice) MPSCNNDivide {
 	return MPSCNNDivideFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDivideWithDevice] instead.
-//
-//go:fix inline
-func NewCNNDivideWithDevice(device metal.MTLDevice) MPSCNNDivide {
-	return NewMPSCNNDivideWithDevice(device)
-}
+// Deprecated: use NewMPSCNNDivideWithDevice instead.
+var NewCNNDivideWithDevice = NewMPSCNNDivideWithDevice

@@ -165,12 +165,8 @@ func NewCIImageAccumulator() CIImageAccumulator {
 	return rv
 }
 
-// Deprecated: Use [NewCIImageAccumulator] instead.
-//
-//go:fix inline
-func NewImageAccumulator() CIImageAccumulator {
-	return NewCIImageAccumulator()
-}
+// Deprecated: use NewCIImageAccumulator instead.
+var NewImageAccumulator = NewCIImageAccumulator
 
 // Initializes an image accumulator with the specified extent and pixel
 // format.
@@ -194,12 +190,8 @@ func NewCIImageAccumulatorWithExtentFormat(extent corefoundation.CGRect, format 
 	return CIImageAccumulatorFromID(rv)
 }
 
-// Deprecated: Use [NewCIImageAccumulatorWithExtentFormat] instead.
-//
-//go:fix inline
-func NewImageAccumulatorWithExtentFormat(extent corefoundation.CGRect, format CIFormat) CIImageAccumulator {
-	return NewCIImageAccumulatorWithExtentFormat(extent, format)
-}
+// Deprecated: use NewCIImageAccumulatorWithExtentFormat instead.
+var NewImageAccumulatorWithExtentFormat = NewCIImageAccumulatorWithExtentFormat
 
 // Initializes an image accumulator with the specified extent, pixel format,
 // and color space.
@@ -228,12 +220,8 @@ func NewCIImageAccumulatorWithExtentFormatColorSpace(extent corefoundation.CGRec
 	return CIImageAccumulatorFromID(rv)
 }
 
-// Deprecated: Use [NewCIImageAccumulatorWithExtentFormatColorSpace] instead.
-//
-//go:fix inline
-func NewImageAccumulatorWithExtentFormatColorSpace(extent corefoundation.CGRect, format CIFormat, colorSpace coregraphics.CGColorSpaceRef) CIImageAccumulator {
-	return NewCIImageAccumulatorWithExtentFormatColorSpace(extent, format, colorSpace)
-}
+// Deprecated: use NewCIImageAccumulatorWithExtentFormatColorSpace instead.
+var NewImageAccumulatorWithExtentFormatColorSpace = NewCIImageAccumulatorWithExtentFormatColorSpace
 
 // Initializes an image accumulator with the specified extent and pixel
 // format.

@@ -2,6 +2,10 @@
 
 package modelio
 
+import (
+	"github.com/tmc/apple/accelerate"
+)
+
 // C struct types
 
 // MDLAxisAlignedBoundingBox - The minimal volume containing an object, used by the [boundingBox(atTime:)](<https://developer.apple.com/documentation/ModelIO/MDLObject/boundingBox(atTime:)>) method.
@@ -9,8 +13,8 @@ package modelio
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/ModelIO/MDLAxisAlignedBoundingBox
 type MDLAxisAlignedBoundingBox struct {
-	MaxBounds float32 // The corner of the bounding box with the highest x-, y-, and z-coordinate values.
-	MinBounds float32 // The corner of the bounding box with the lowest x-, y-, and z-coordinate values.
+	MaxBounds accelerate.Simd_float3 // The corner of the bounding box with the highest x-, y-, and z-coordinate values.
+	MinBounds accelerate.Simd_float3 // The corner of the bounding box with the lowest x-, y-, and z-coordinate values.
 
 }
 
@@ -20,6 +24,7 @@ type MDLAxisAlignedBoundingBox struct {
 // [Full Topic]: https://developer.apple.com/documentation/ModelIO/MDLVoxelIndexExtent
 type MDLVoxelIndexExtent struct {
 	MinimumExtent MDLVoxelIndex // The lowest x, y, and z coordinates in the volume.
+	_             [8]byte
 	MaximumExtent MDLVoxelIndex // The highest x, y, and z coordinates in the volume.
 
 }

@@ -101,12 +101,8 @@ func NewMPSCNNBinaryConvolutionNode() MPSCNNBinaryConvolutionNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionNode] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionNode() MPSCNNBinaryConvolutionNode {
-	return NewMPSCNNBinaryConvolutionNode()
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionNode instead.
+var NewCNNBinaryConvolutionNode = NewMPSCNNBinaryConvolutionNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionNode/init(source:weights:)
 func NewMPSCNNBinaryConvolutionNodeWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNBinaryConvolutionNode {
@@ -115,12 +111,8 @@ func NewMPSCNNBinaryConvolutionNodeWithSourceWeights(sourceNode IMPSNNImageNode,
 	return MPSCNNBinaryConvolutionNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionNodeWithSourceWeights] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionNodeWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNBinaryConvolutionNode {
-	return NewMPSCNNBinaryConvolutionNodeWithSourceWeights(sourceNode, weights)
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionNodeWithSourceWeights instead.
+var NewCNNBinaryConvolutionNodeWithSourceWeights = NewMPSCNNBinaryConvolutionNodeWithSourceWeights
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryConvolutionNode/init(source:weights:outputBiasTerms:outputScaleTerms:inputBiasTerms:inputScaleTerms:type:flags:)
 func NewMPSCNNBinaryConvolutionNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolutionNode {
@@ -129,12 +121,8 @@ func NewMPSCNNBinaryConvolutionNodeWithSourceWeightsOutputBiasTermsOutputScaleTe
 	return MPSCNNBinaryConvolutionNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolutionNode {
-	return NewMPSCNNBinaryConvolutionNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(sourceNode, weights, outputBiasTerms, outputScaleTerms, inputBiasTerms, inputScaleTerms, type_, flags)
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags instead.
+var NewCNNBinaryConvolutionNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags = NewMPSCNNBinaryConvolutionNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryConvolutionNode/init(source:weights:scaleValue:type:flags:)
 func NewMPSCNNBinaryConvolutionNodeWithSourceWeightsScaleValueTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolutionNode {
@@ -143,12 +131,8 @@ func NewMPSCNNBinaryConvolutionNodeWithSourceWeightsScaleValueTypeFlags(sourceNo
 	return MPSCNNBinaryConvolutionNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNBinaryConvolutionNodeWithSourceWeightsScaleValueTypeFlags] instead.
-//
-//go:fix inline
-func NewCNNBinaryConvolutionNodeWithSourceWeightsScaleValueTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolutionNode {
-	return NewMPSCNNBinaryConvolutionNodeWithSourceWeightsScaleValueTypeFlags(sourceNode, weights, scaleValue, type_, flags)
-}
+// Deprecated: use NewMPSCNNBinaryConvolutionNodeWithSourceWeightsScaleValueTypeFlags instead.
+var NewCNNBinaryConvolutionNodeWithSourceWeightsScaleValueTypeFlags = NewMPSCNNBinaryConvolutionNodeWithSourceWeightsScaleValueTypeFlags
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryConvolutionNode/init(source:weights:scaleValue:type:flags:)
 func (c MPSCNNBinaryConvolutionNode) InitWithSourceWeightsScaleValueTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolutionNode {

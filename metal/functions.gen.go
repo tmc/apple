@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -101,6 +102,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the Metal C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the Metal C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the Metal symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -154,6 +169,8 @@ func TryMTLCopyAllDevices() ([]MTLDeviceObject, error) {
 // It panics if MTLCopyAllDevices is unavailable at run time;
 // use [TryMTLCopyAllDevices] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLCopyAllDevices()
 func MTLCopyAllDevices() []MTLDeviceObject {
 	result, callErr := TryMTLCopyAllDevices()
@@ -195,6 +212,8 @@ func TryMTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDev
 // It panics if MTLCopyAllDevicesWithObserver is unavailable at run time;
 // use [TryMTLCopyAllDevicesWithObserver] to get an error instead.
 //
+// Introduced in macOS 10.13.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLCopyAllDevicesWithObserver
 func MTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDeviceNotificationHandler) []MTLDeviceObject {
 	result, callErr := TryMTLCopyAllDevicesWithObserver(observer, handler)
@@ -221,6 +240,8 @@ func TryMTLCreateSystemDefaultDevice() (MTLDeviceObject, error) {
 //
 // It panics if MTLCreateSystemDefaultDevice is unavailable at run time;
 // use [TryMTLCreateSystemDefaultDevice] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLCreateSystemDefaultDevice()
 func MTLCreateSystemDefaultDevice() MTLDeviceObject {
@@ -249,6 +270,8 @@ func TryMTLIOCompressionContextAppendData(context MTLIOCompressionContext, data 
 // It panics if MTLIOCompressionContextAppendData is unavailable at run time;
 // use [TryMTLIOCompressionContextAppendData] to get an error instead.
 //
+// Introduced in macOS 13.0.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLIOCompressionContextAppendData(_:_:_:)
 func MTLIOCompressionContextAppendData(context MTLIOCompressionContext, data unsafe.Pointer, size uintptr) {
 	if callErr := TryMTLIOCompressionContextAppendData(context, data, size); callErr != nil {
@@ -256,16 +279,17 @@ func MTLIOCompressionContextAppendData(context MTLIOCompressionContext, data uns
 	}
 }
 
-var _mTLIOCompressionContextDefaultChunkSize func() uintptr
+var _mTLIOCompressionContextDefaultChunkSizeSymbol uintptr
 var _mTLIOCompressionContextDefaultChunkSizeErr error
 
 // TryMTLIOCompressionContextDefaultChunkSize is like [MTLIOCompressionContextDefaultChunkSize] but returns an error
 // instead of panicking if MTLIOCompressionContextDefaultChunkSize is unavailable at run time.
 func TryMTLIOCompressionContextDefaultChunkSize() (uintptr, error) {
-	if _mTLIOCompressionContextDefaultChunkSize == nil {
+	if _mTLIOCompressionContextDefaultChunkSizeSymbol == 0 {
 		return 0, symbolCallError("MTLIOCompressionContextDefaultChunkSize", "", _mTLIOCompressionContextDefaultChunkSizeErr)
 	}
-	return _mTLIOCompressionContextDefaultChunkSize(), nil
+	_r1 := appleffi.Call0(_mTLIOCompressionContextDefaultChunkSizeSymbol)
+	return _r1, nil
 }
 
 // MTLIOCompressionContextDefaultChunkSize returns a compression chunk size you can use as a default for creating a compression context.
@@ -299,6 +323,8 @@ func TryMTLIOCreateCompressionContext(path string, type_ MTLIOCompressionMethod,
 // It panics if MTLIOCreateCompressionContext is unavailable at run time;
 // use [TryMTLIOCreateCompressionContext] to get an error instead.
 //
+// Introduced in macOS 13.0.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLIOCreateCompressionContext
 func MTLIOCreateCompressionContext(path string, type_ MTLIOCompressionMethod, chunkSize uintptr) MTLIOCompressionContext {
 	result, callErr := TryMTLIOCreateCompressionContext(path, type_, chunkSize)
@@ -324,6 +350,8 @@ func TryMTLIOFlushAndDestroyCompressionContext(context MTLIOCompressionContext) 
 //
 // It panics if MTLIOFlushAndDestroyCompressionContext is unavailable at run time;
 // use [TryMTLIOFlushAndDestroyCompressionContext] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLIOFlushAndDestroyCompressionContext(_:)
 func MTLIOFlushAndDestroyCompressionContext(context MTLIOCompressionContext) MTLIOCompressionStatus {
@@ -352,6 +380,8 @@ func TryMTLRemoveDeviceObserver(observer objectivec.Object) error {
 // It panics if MTLRemoveDeviceObserver is unavailable at run time;
 // use [TryMTLRemoveDeviceObserver] to get an error instead.
 //
+// Introduced in macOS 10.13.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLRemoveDeviceObserver(_:)
 func MTLRemoveDeviceObserver(observer objectivec.Object) {
 	if callErr := TryMTLRemoveDeviceObserver(observer); callErr != nil {
@@ -367,7 +397,7 @@ func init() {
 	registerFunc(&_mTLCopyAllDevicesWithObserver, &_mTLCopyAllDevicesWithObserverErr, frameworkHandle, "MTLCopyAllDevicesWithObserver", "10.13")
 	registerFunc(&_mTLCreateSystemDefaultDevice, &_mTLCreateSystemDefaultDeviceErr, frameworkHandle, "MTLCreateSystemDefaultDevice", "10.11")
 	registerFunc(&_mTLIOCompressionContextAppendData, &_mTLIOCompressionContextAppendDataErr, frameworkHandle, "MTLIOCompressionContextAppendData", "13.0")
-	registerFunc(&_mTLIOCompressionContextDefaultChunkSize, &_mTLIOCompressionContextDefaultChunkSizeErr, frameworkHandle, "MTLIOCompressionContextDefaultChunkSize", "")
+	registerSymbol(&_mTLIOCompressionContextDefaultChunkSizeSymbol, &_mTLIOCompressionContextDefaultChunkSizeErr, frameworkHandle, "MTLIOCompressionContextDefaultChunkSize", "")
 	registerFunc(&_mTLIOCreateCompressionContext, &_mTLIOCreateCompressionContextErr, frameworkHandle, "MTLIOCreateCompressionContext", "13.0")
 	registerFunc(&_mTLIOFlushAndDestroyCompressionContext, &_mTLIOFlushAndDestroyCompressionContextErr, frameworkHandle, "MTLIOFlushAndDestroyCompressionContext", "13.0")
 	registerFunc(&_mTLRemoveDeviceObserver, &_mTLRemoveDeviceObserverErr, frameworkHandle, "MTLRemoveDeviceObserver", "10.13")

@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
 
@@ -44,11 +43,6 @@ func (ac AVMutableAssetDownloadStorageManagementPolicyClass) Alloc() AVMutableAs
 
 // A mutable object that you use to create a new storage management policy.
 //
-// # Managing storage
-//
-//   - [AVMutableAssetDownloadStorageManagementPolicy.SetExpirationDate]: The expiration date for an asset.
-//   - [AVMutableAssetDownloadStorageManagementPolicy.SetPriority]: The eviction priority for a downloaded asset.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableAssetDownloadStorageManagementPolicy
 type AVMutableAssetDownloadStorageManagementPolicy struct {
 	AVAssetDownloadStorageManagementPolicy
@@ -66,21 +60,9 @@ func AVMutableAssetDownloadStorageManagementPolicyFromID(id objc.ID) AVMutableAs
 
 // An interface definition for the [AVMutableAssetDownloadStorageManagementPolicy] class.
 //
-// # Managing storage
-//
-//   - [IAVMutableAssetDownloadStorageManagementPolicy.SetExpirationDate]: The expiration date for an asset.
-//   - [IAVMutableAssetDownloadStorageManagementPolicy.SetPriority]: The eviction priority for a downloaded asset.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableAssetDownloadStorageManagementPolicy
 type IAVMutableAssetDownloadStorageManagementPolicy interface {
 	IAVAssetDownloadStorageManagementPolicy
-
-	// Topic: Managing storage
-
-	// The expiration date for an asset.
-	SetExpirationDate(value foundation.NSDate)
-	// The eviction priority for a downloaded asset.
-	SetPriority(value AVAssetDownloadedAssetEvictionPriority)
 }
 
 // Init initializes the instance.
@@ -102,23 +84,5 @@ func NewAVMutableAssetDownloadStorageManagementPolicy() AVMutableAssetDownloadSt
 	return rv
 }
 
-// Deprecated: Use [NewAVMutableAssetDownloadStorageManagementPolicy] instead.
-//
-//go:fix inline
-func NewMutableAssetDownloadStorageManagementPolicy() AVMutableAssetDownloadStorageManagementPolicy {
-	return NewAVMutableAssetDownloadStorageManagementPolicy()
-}
-
-// SetExpirationDate sets the expirationDate property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAssetDownloadStorageManagementPolicy/expirationDate
-func (m AVMutableAssetDownloadStorageManagementPolicy) SetExpirationDate(value foundation.NSDate) {
-	objc.Send[struct{}](m.ID, objc.Sel("setExpirationDate:"), value)
-}
-
-// SetPriority sets the priority property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAssetDownloadStorageManagementPolicy/priority
-func (m AVMutableAssetDownloadStorageManagementPolicy) SetPriority(value AVAssetDownloadedAssetEvictionPriority) {
-	objc.Send[struct{}](m.ID, objc.Sel("setPriority:"), objc.String(string(value)))
-}
+// Deprecated: use NewAVMutableAssetDownloadStorageManagementPolicy instead.
+var NewMutableAssetDownloadStorageManagementPolicy = NewAVMutableAssetDownloadStorageManagementPolicy

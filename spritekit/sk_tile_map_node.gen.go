@@ -110,8 +110,6 @@ func (sc SKTileMapNodeClass) Alloc() SKTileMapNode {
 //
 //   - [SKTileMapNode.Shader]: Defines a shader which is applied to each tile of the tile map.
 //   - [SKTileMapNode.SetShader]
-//   - [SKTileMapNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
-//   - [SKTileMapNode.ValueForAttributeNamed]: The value of a shader attribute.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileMapNode
 //
@@ -179,8 +177,6 @@ func SKTileMapNodeFromID(id objc.ID) SKTileMapNode {
 //
 //   - [ISKTileMapNode.Shader]: Defines a shader which is applied to each tile of the tile map.
 //   - [ISKTileMapNode.SetShader]
-//   - [ISKTileMapNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
-//   - [ISKTileMapNode.ValueForAttributeNamed]: The value of a shader attribute.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileMapNode
 type ISKTileMapNode interface {
@@ -244,10 +240,6 @@ type ISKTileMapNode interface {
 	// Defines a shader which is applied to each tile of the tile map.
 	Shader() ISKShader
 	SetShader(value ISKShader)
-	// Sets an attribute value for an attached shader.
-	SetValueForAttributeNamed(value ISKAttributeValue, key string)
-	// The value of a shader attribute.
-	ValueForAttributeNamed(key string) ISKAttributeValue
 
 	// When creating a tile map node programmatically, specifies whether the tile map uses automapping behavior like the scene editor.
 	EnableAutomapping() bool
@@ -273,12 +265,8 @@ func NewSKTileMapNode() SKTileMapNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKTileMapNode] instead.
-//
-//go:fix inline
-func NewTileMapNode() SKTileMapNode {
-	return NewSKTileMapNode()
-}
+// Deprecated: use NewSKTileMapNode instead.
+var NewTileMapNode = NewSKTileMapNode
 
 // Called when a node is initialized from an .sks file.
 //
@@ -289,12 +277,8 @@ func NewSKTileMapNodeWithCoder(aDecoder foundation.INSCoder) SKTileMapNode {
 	return SKTileMapNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileMapNodeWithCoder] instead.
-//
-//go:fix inline
-func NewTileMapNodeWithCoder(aDecoder foundation.INSCoder) SKTileMapNode {
-	return NewSKTileMapNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKTileMapNodeWithCoder instead.
+var NewTileMapNodeWithCoder = NewSKTileMapNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -319,12 +303,8 @@ func NewSKTileMapNodeWithFileNamed(filename string) SKTileMapNode {
 	return SKTileMapNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileMapNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewTileMapNodeWithFileNamed(filename string) SKTileMapNode {
-	return NewSKTileMapNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKTileMapNodeWithFileNamed instead.
+var NewTileMapNodeWithFileNamed = NewSKTileMapNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKTileMapNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKTileMapNode, error) {
@@ -340,12 +320,8 @@ func NewSKTileMapNodeWithFileNamedSecurelyWithClassesAndError(filename string, c
 	return SKTileMapNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKTileMapNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewTileMapNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKTileMapNode, error) {
-	return NewSKTileMapNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKTileMapNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewTileMapNodeWithFileNamedSecurelyWithClassesAndError = NewSKTileMapNodeWithFileNamedSecurelyWithClassesAndError
 
 // column: The column index of the tile.
 //
@@ -415,33 +391,6 @@ func (t SKTileMapNode) TileGroupAtColumnRow(column uint, row uint) ISKTileGroup 
 func (t SKTileMapNode) TileRowIndexFromPosition(position corefoundation.CGPoint) uint {
 	rv := objc.Send[uint](t.ID, objc.Sel("tileRowIndexFromPosition:"), position)
 	return rv
-}
-
-// Sets an attribute value for an attached shader.
-//
-// value: An attribute value object containing the scalar or vector value to set in
-// the attached shader.
-//
-// key: The attribute name.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKTileMapNode/setValue(_:forAttribute:)
-func (t SKTileMapNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
-	objc.Send[struct{}](t.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
-}
-
-// The value of a shader attribute.
-//
-// key: The attribute name.
-//
-// # Return Value
-//
-// An attribute value object containing the scalar or vector value or `nil` if
-// no such attribute exists.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKTileMapNode/value(forAttributeNamed:)
-func (t SKTileMapNode) ValueForAttributeNamed(key string) ISKAttributeValue {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("valueForAttributeNamed:"), objc.String(key))
-	return SKAttributeValueFromID(rv)
 }
 
 // Defines the point in the tile map that corresponds to its

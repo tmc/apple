@@ -89,9 +89,5 @@ func NewNSKeyValueSharedObserversSnapshot() NSKeyValueSharedObserversSnapshot {
 	return rv
 }
 
-// Deprecated: Use [NewNSKeyValueSharedObserversSnapshot] instead.
-//
-//go:fix inline
-func NewKeyValueSharedObserversSnapshot() NSKeyValueSharedObserversSnapshot {
-	return NewNSKeyValueSharedObserversSnapshot()
-}
+// Deprecated: use NewNSKeyValueSharedObserversSnapshot instead.
+var NewKeyValueSharedObserversSnapshot = NewNSKeyValueSharedObserversSnapshot

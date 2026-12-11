@@ -369,7 +369,7 @@ type CSIdentityQueryStringComparisonMethod = int
 type CSIdentityRef uintptr
 
 // See: https://developer.apple.com/documentation/coreservices/csidentitystatusupdatedcallback
-type CSIdentityStatusUpdatedCallback = func(CSIdentityRef, corefoundation.CFIndex, corefoundation.CFErrorRef, unsafe.Pointer)
+type CSIdentityStatusUpdatedCallback = func(CSIdentityRef, int, corefoundation.CFErrorRef, unsafe.Pointer)
 
 // See: https://developer.apple.com/documentation/coreservices/callingconventiontype
 type CallingConventionType = uint16

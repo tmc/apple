@@ -7,7 +7,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -88,8 +87,8 @@ func (o NSLayoutManagerDelegateObject) LayoutManagerDidInvalidateLayout(sender I
 // modified glyph information.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManagerDelegate/layoutManager(_:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:)
-func (o NSLayoutManagerDelegateObject) LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange(layoutManager INSLayoutManager, glyphs *coregraphics.CGGlyph, props *NSGlyphProperty, charIndexes *uint, aFont INSFont, glyphRange foundation.NSRange) uint {
-	rv := objc.Send[uint](o.ID, objc.Sel("layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:"), layoutManager, unsafe.Pointer(glyphs), unsafe.Pointer(props), unsafe.Pointer(charIndexes), aFont, glyphRange)
+func (o NSLayoutManagerDelegateObject) LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange(layoutManager INSLayoutManager, glyphs unsafe.Pointer, props *NSGlyphProperty, charIndexes *uint, aFont INSFont, glyphRange foundation.NSRange) uint {
+	rv := objc.Send[uint](o.ID, objc.Sel("layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:"), layoutManager, glyphs, unsafe.Pointer(props), charIndexes, aFont, glyphRange)
 	return rv
 }
 
@@ -377,8 +376,6 @@ type NSLayoutManagerDelegateConfig struct {
 	// Invalidating glyphs and layout
 	// LayoutManagerDidInvalidateLayout — Informs the delegate when the specified layout manager invalidates layout information (not glyph information).
 	LayoutManagerDidInvalidateLayout func(sender NSLayoutManager)
-	// LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange — Enables customization of the initial glyph generation process.
-	LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange func(layoutManager NSLayoutManager, glyphs *coregraphics.CGGlyph, props *NSGlyphProperty, charIndexes *uint, aFont NSFont, glyphRange foundation.NSRange) uint
 
 	// Managing temporary attribute support
 	// LayoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange — Asks the delegate whether to use temporary attributes when drawing the text.
@@ -434,31 +431,6 @@ func NewNSLayoutManagerDelegate(config NSLayoutManagerDelegateConfig) NSLayoutMa
 				sender := NSLayoutManagerFromID(senderID)
 				fn(sender)
 				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange != nil {
-		fn := config.LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, glyphs *coregraphics.CGGlyph, props *NSGlyphProperty, charIndexes *uint, aFontID objc.ID, glyphRange foundation.NSRange) uint {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:")
-					}
-				}()
-				layoutManager := NSLayoutManagerFromID(layoutManagerID)
-				aFont := NSFontFromID(aFontID)
-				_delegateResult := fn(layoutManager, glyphs, props, charIndexes, aFont, glyphRange)
-				_delegateDone = true
-				return _delegateResult
 			},
 		})
 	}

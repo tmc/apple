@@ -191,12 +191,8 @@ func NewSKShader() SKShader {
 	return rv
 }
 
-// Deprecated: Use [NewSKShader] instead.
-//
-//go:fix inline
-func NewShader() SKShader {
-	return NewSKShader()
-}
+// Deprecated: use NewSKShader instead.
+var NewShader = NewSKShader
 
 // Creates a new shader object by loading the source for a fragment shader
 // from a file stored in the app’s bundle.
@@ -215,12 +211,8 @@ func NewSKShaderWithFileNamed(name string) SKShader {
 	return SKShaderFromID(rv)
 }
 
-// Deprecated: Use [NewSKShaderWithFileNamed] instead.
-//
-//go:fix inline
-func NewShaderWithFileNamed(name string) SKShader {
-	return NewSKShaderWithFileNamed(name)
-}
+// Deprecated: use NewSKShaderWithFileNamed instead.
+var NewShaderWithFileNamed = NewSKShaderWithFileNamed
 
 // Initializes a new shader object using the specified source code.
 //
@@ -237,12 +229,8 @@ func NewSKShaderWithSource(source string) SKShader {
 	return SKShaderFromID(rv)
 }
 
-// Deprecated: Use [NewSKShaderWithSource] instead.
-//
-//go:fix inline
-func NewShaderWithSource(source string) SKShader {
-	return NewSKShaderWithSource(source)
-}
+// Deprecated: use NewSKShaderWithSource instead.
+var NewShaderWithSource = NewSKShaderWithSource
 
 // Initializes a new shader object using the specified source and uniform
 // data.
@@ -262,12 +250,8 @@ func NewSKShaderWithSourceUniforms(source string, uniforms []SKUniform) SKShader
 	return SKShaderFromID(rv)
 }
 
-// Deprecated: Use [NewSKShaderWithSourceUniforms] instead.
-//
-//go:fix inline
-func NewShaderWithSourceUniforms(source string, uniforms []SKUniform) SKShader {
-	return NewSKShaderWithSourceUniforms(source, uniforms)
-}
+// Deprecated: use NewSKShaderWithSourceUniforms instead.
+var NewShaderWithSourceUniforms = NewSKShaderWithSourceUniforms
 
 // Initializes a new shader object using the specified source and uniform
 // data.

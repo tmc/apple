@@ -116,12 +116,8 @@ func NewMPSImageGaussianPyramid() MPSImageGaussianPyramid {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageGaussianPyramid] instead.
-//
-//go:fix inline
-func NewImageGaussianPyramid() MPSImageGaussianPyramid {
-	return NewMPSImageGaussianPyramid()
-}
+// Deprecated: use NewMPSImageGaussianPyramid instead.
+var NewImageGaussianPyramid = NewMPSImageGaussianPyramid
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageGaussianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianPyramid {
@@ -130,12 +126,8 @@ func NewMPSImageGaussianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImageG
 	return MPSImageGaussianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianPyramidWithCoder] instead.
-//
-//go:fix inline
-func NewImageGaussianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianPyramid {
-	return NewMPSImageGaussianPyramidWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageGaussianPyramidWithCoder instead.
+var NewImageGaussianPyramidWithCoder = NewMPSImageGaussianPyramidWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(coder:device:)
 func NewMPSImageGaussianPyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianPyramid {
@@ -144,12 +136,8 @@ func NewMPSImageGaussianPyramidWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSImageGaussianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianPyramidWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageGaussianPyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianPyramid {
-	return NewMPSImageGaussianPyramidWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageGaussianPyramidWithCoderDevice instead.
+var NewImageGaussianPyramidWithCoderDevice = NewMPSImageGaussianPyramidWithCoderDevice
 
 // Initializes a downwards 5-tap image pyramid with the default filter kernel
 // and device.
@@ -172,12 +160,8 @@ func NewMPSImageGaussianPyramidWithDevice(device metal.MTLDevice) MPSImageGaussi
 	return MPSImageGaussianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianPyramidWithDevice] instead.
-//
-//go:fix inline
-func NewImageGaussianPyramidWithDevice(device metal.MTLDevice) MPSImageGaussianPyramid {
-	return NewMPSImageGaussianPyramidWithDevice(device)
-}
+// Deprecated: use NewMPSImageGaussianPyramidWithDevice instead.
+var NewImageGaussianPyramidWithDevice = NewMPSImageGaussianPyramidWithDevice
 
 // Initialize a downwards 5-tap image pyramid with a central weight parameter
 // and device.
@@ -199,12 +183,8 @@ func NewMPSImageGaussianPyramidWithDeviceCenterWeight(device metal.MTLDevice, ce
 	return MPSImageGaussianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianPyramidWithDeviceCenterWeight] instead.
-//
-//go:fix inline
-func NewImageGaussianPyramidWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImageGaussianPyramid {
-	return NewMPSImageGaussianPyramidWithDeviceCenterWeight(device, centerWeight)
-}
+// Deprecated: use NewMPSImageGaussianPyramidWithDeviceCenterWeight instead.
+var NewImageGaussianPyramidWithDeviceCenterWeight = NewMPSImageGaussianPyramidWithDeviceCenterWeight
 
 // Initialize a downwards n-tap image pyramid with a custom filter kernel and
 // device.
@@ -229,9 +209,5 @@ func NewMPSImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights(device m
 	return MPSImageGaussianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights] instead.
-//
-//go:fix inline
-func NewImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageGaussianPyramid {
-	return NewMPSImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights(device, kernelWidth, kernelHeight, kernelWeights)
-}
+// Deprecated: use NewMPSImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights instead.
+var NewImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights = NewMPSImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights

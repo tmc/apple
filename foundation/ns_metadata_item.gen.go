@@ -124,12 +124,8 @@ func NewNSMetadataItem() NSMetadataItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSMetadataItem] instead.
-//
-//go:fix inline
-func NewMetadataItem() NSMetadataItem {
-	return NewNSMetadataItem()
-}
+// Deprecated: use NewNSMetadataItem instead.
+var NewMetadataItem = NewNSMetadataItem
 
 // Initializes a metadata item with a given URL.
 //
@@ -146,12 +142,8 @@ func NewNSMetadataItemWithURL(url INSURL) NSMetadataItem {
 	return NSMetadataItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSMetadataItemWithURL] instead.
-//
-//go:fix inline
-func NewMetadataItemWithURL(url INSURL) NSMetadataItem {
-	return NewNSMetadataItemWithURL(url)
-}
+// Deprecated: use NewNSMetadataItemWithURL instead.
+var NewMetadataItemWithURL = NewNSMetadataItemWithURL
 
 // Initializes a metadata item with a given URL.
 //

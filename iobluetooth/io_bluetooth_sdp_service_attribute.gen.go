@@ -131,12 +131,8 @@ func NewIOBluetoothSDPServiceAttribute() IOBluetoothSDPServiceAttribute {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothSDPServiceAttribute] instead.
-//
-//go:fix inline
-func NewBluetoothSDPServiceAttribute() IOBluetoothSDPServiceAttribute {
-	return NewIOBluetoothSDPServiceAttribute()
-}
+// Deprecated: use NewIOBluetoothSDPServiceAttribute instead.
+var NewBluetoothSDPServiceAttribute = NewIOBluetoothSDPServiceAttribute
 
 // Initializes a new service attribute with the given ID and data element.
 //
@@ -155,12 +151,8 @@ func NewIOBluetoothSDPServiceAttributeWithIDAttributeElement(newAttributeID Blue
 	return IOBluetoothSDPServiceAttributeFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPServiceAttributeWithIDAttributeElement] instead.
-//
-//go:fix inline
-func NewBluetoothSDPServiceAttributeWithIDAttributeElement(newAttributeID BluetoothSDPServiceAttributeID, attributeElement IIOBluetoothSDPDataElement) IOBluetoothSDPServiceAttribute {
-	return NewIOBluetoothSDPServiceAttributeWithIDAttributeElement(newAttributeID, attributeElement)
-}
+// Deprecated: use NewIOBluetoothSDPServiceAttributeWithIDAttributeElement instead.
+var NewBluetoothSDPServiceAttributeWithIDAttributeElement = NewIOBluetoothSDPServiceAttributeWithIDAttributeElement
 
 // Initializes a new service attribute with the given ID and element value.
 //
@@ -185,12 +177,8 @@ func NewIOBluetoothSDPServiceAttributeWithIDAttributeElementValue(newAttributeID
 	return IOBluetoothSDPServiceAttributeFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPServiceAttributeWithIDAttributeElementValue] instead.
-//
-//go:fix inline
-func NewBluetoothSDPServiceAttributeWithIDAttributeElementValue(newAttributeID BluetoothSDPServiceAttributeID, attributeElementValue objectivec.NSObject) IOBluetoothSDPServiceAttribute {
-	return NewIOBluetoothSDPServiceAttributeWithIDAttributeElementValue(newAttributeID, attributeElementValue)
-}
+// Deprecated: use NewIOBluetoothSDPServiceAttributeWithIDAttributeElementValue instead.
+var NewBluetoothSDPServiceAttributeWithIDAttributeElementValue = NewIOBluetoothSDPServiceAttributeWithIDAttributeElementValue
 
 // Initializes a new service attribute with the given ID and data element.
 //

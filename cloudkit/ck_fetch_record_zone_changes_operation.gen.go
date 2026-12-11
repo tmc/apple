@@ -97,16 +97,12 @@ func (cc CKFetchRecordZoneChangesOperationClass) Alloc() CKFetchRecordZoneChange
 //
 // # Processing the Zone Change Operation Results
 //
-//   - [CKFetchRecordZoneChangesOperation.RecordChangedBlock]: The closure to execute with the contents of a changed record.
-//   - [CKFetchRecordZoneChangesOperation.SetRecordChangedBlock]
+//   - [CKFetchRecordZoneChangesOperation.SetRecordChangedBlock]: The closure to execute with the contents of a changed record.
 //   - [CKFetchRecordZoneChangesOperation.RecordWithIDWasDeletedBlock]: The closure to execute when a record no longer exists.
 //   - [CKFetchRecordZoneChangesOperation.SetRecordWithIDWasDeletedBlock]
-//   - [CKFetchRecordZoneChangesOperation.RecordZoneChangeTokensUpdatedBlock]: The closure to execute when the change token updates.
-//   - [CKFetchRecordZoneChangesOperation.SetRecordZoneChangeTokensUpdatedBlock]
-//   - [CKFetchRecordZoneChangesOperation.RecordZoneFetchCompletionBlock]: The closure to execute when a record zone’s fetch finishes.
-//   - [CKFetchRecordZoneChangesOperation.SetRecordZoneFetchCompletionBlock]
-//   - [CKFetchRecordZoneChangesOperation.FetchRecordZoneChangesCompletionBlock]: The closure to execute when the operation finishes.
-//   - [CKFetchRecordZoneChangesOperation.SetFetchRecordZoneChangesCompletionBlock]
+//   - [CKFetchRecordZoneChangesOperation.SetRecordZoneChangeTokensUpdatedBlock]: The closure to execute when the change token updates.
+//   - [CKFetchRecordZoneChangesOperation.SetRecordZoneFetchCompletionBlock]: The closure to execute when a record zone’s fetch finishes.
+//   - [CKFetchRecordZoneChangesOperation.SetFetchRecordZoneChangesCompletionBlock]: The closure to execute when the operation finishes.
 //
 // # Instance Properties
 //
@@ -143,16 +139,12 @@ func CKFetchRecordZoneChangesOperationFromID(id objc.ID) CKFetchRecordZoneChange
 //
 // # Processing the Zone Change Operation Results
 //
-//   - [ICKFetchRecordZoneChangesOperation.RecordChangedBlock]: The closure to execute with the contents of a changed record.
-//   - [ICKFetchRecordZoneChangesOperation.SetRecordChangedBlock]
+//   - [ICKFetchRecordZoneChangesOperation.SetRecordChangedBlock]: The closure to execute with the contents of a changed record.
 //   - [ICKFetchRecordZoneChangesOperation.RecordWithIDWasDeletedBlock]: The closure to execute when a record no longer exists.
 //   - [ICKFetchRecordZoneChangesOperation.SetRecordWithIDWasDeletedBlock]
-//   - [ICKFetchRecordZoneChangesOperation.RecordZoneChangeTokensUpdatedBlock]: The closure to execute when the change token updates.
-//   - [ICKFetchRecordZoneChangesOperation.SetRecordZoneChangeTokensUpdatedBlock]
-//   - [ICKFetchRecordZoneChangesOperation.RecordZoneFetchCompletionBlock]: The closure to execute when a record zone’s fetch finishes.
-//   - [ICKFetchRecordZoneChangesOperation.SetRecordZoneFetchCompletionBlock]
-//   - [ICKFetchRecordZoneChangesOperation.FetchRecordZoneChangesCompletionBlock]: The closure to execute when the operation finishes.
-//   - [ICKFetchRecordZoneChangesOperation.SetFetchRecordZoneChangesCompletionBlock]
+//   - [ICKFetchRecordZoneChangesOperation.SetRecordZoneChangeTokensUpdatedBlock]: The closure to execute when the change token updates.
+//   - [ICKFetchRecordZoneChangesOperation.SetRecordZoneFetchCompletionBlock]: The closure to execute when a record zone’s fetch finishes.
+//   - [ICKFetchRecordZoneChangesOperation.SetFetchRecordZoneChangesCompletionBlock]: The closure to execute when the operation finishes.
 //
 // # Instance Properties
 //
@@ -178,19 +170,15 @@ type ICKFetchRecordZoneChangesOperation interface {
 	// Topic: Processing the Zone Change Operation Results
 
 	// The closure to execute with the contents of a changed record.
-	RecordChangedBlock() CKRecordHandler
 	SetRecordChangedBlock(value CKRecordHandler)
 	// The closure to execute when a record no longer exists.
 	RecordWithIDWasDeletedBlock() unsafe.Pointer
 	SetRecordWithIDWasDeletedBlock(value unsafe.Pointer)
 	// The closure to execute when the change token updates.
-	RecordZoneChangeTokensUpdatedBlock() CKRecordZoneIDCKServerChangeTokenDataHandler
 	SetRecordZoneChangeTokensUpdatedBlock(value CKRecordZoneIDCKServerChangeTokenDataHandler)
 	// The closure to execute when a record zone’s fetch finishes.
-	RecordZoneFetchCompletionBlock() CKRecordZoneIDCKServerChangeTokenDataBoolErrorHandler
 	SetRecordZoneFetchCompletionBlock(value CKRecordZoneIDCKServerChangeTokenDataBoolErrorHandler)
 	// The closure to execute when the operation finishes.
-	FetchRecordZoneChangesCompletionBlock() ErrorHandler
 	SetFetchRecordZoneChangesCompletionBlock(value ErrorHandler)
 
 	// Topic: Instance Properties
@@ -315,11 +303,6 @@ func (c CKFetchRecordZoneChangesOperation) SetRecordZoneIDs(value []CKRecordZone
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZoneChangesOperation/recordChangedBlock
 //
 // [desiredKeys]: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZoneChangesOperation/ZoneOptions/desiredKeys
-func (c CKFetchRecordZoneChangesOperation) RecordChangedBlock() CKRecordHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordChangedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchRecordZoneChangesOperation) SetRecordChangedBlock(value CKRecordHandler) {
 	block, cleanup := NewCKRecordBlock(value)
 	defer cleanup()
@@ -357,11 +340,6 @@ func (c CKFetchRecordZoneChangesOperation) SetRecordWithIDWasDeletedBlock(value 
 // Set this property before you execute the operation or submit it to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZoneChangesOperation/recordZoneChangeTokensUpdatedBlock
-func (c CKFetchRecordZoneChangesOperation) RecordZoneChangeTokensUpdatedBlock() CKRecordZoneIDCKServerChangeTokenDataHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordZoneChangeTokensUpdatedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchRecordZoneChangesOperation) SetRecordZoneChangeTokensUpdatedBlock(value CKRecordZoneIDCKServerChangeTokenDataHandler) {
 	block, cleanup := NewCKRecordZoneIDCKServerChangeTokenDataBlock(value)
 	defer cleanup()
@@ -393,11 +371,6 @@ func (c CKFetchRecordZoneChangesOperation) SetRecordZoneChangeTokensUpdatedBlock
 // Set this property before you execute the operation or submit it to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZoneChangesOperation/recordZoneFetchCompletionBlock
-func (c CKFetchRecordZoneChangesOperation) RecordZoneFetchCompletionBlock() CKRecordZoneIDCKServerChangeTokenDataBoolErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordZoneFetchCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchRecordZoneChangesOperation) SetRecordZoneFetchCompletionBlock(value CKRecordZoneIDCKServerChangeTokenDataBoolErrorHandler) {
 	block, cleanup := NewCKRecordZoneIDCKServerChangeTokenDataBoolErrorBlock(value)
 	defer cleanup()
@@ -414,11 +387,6 @@ func (c CKFetchRecordZoneChangesOperation) SetRecordZoneFetchCompletionBlock(val
 // CloudKit successfully retrieves the record zone changes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZoneChangesOperation/fetchRecordZoneChangesCompletionBlock
-func (c CKFetchRecordZoneChangesOperation) FetchRecordZoneChangesCompletionBlock() ErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchRecordZoneChangesCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchRecordZoneChangesOperation) SetFetchRecordZoneChangesCompletionBlock(value ErrorHandler) {
 	block, cleanup := NewErrorBlock(value)
 	defer cleanup()

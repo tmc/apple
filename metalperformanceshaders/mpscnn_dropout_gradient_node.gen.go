@@ -5,7 +5,6 @@ package metalperformanceshaders
 import (
 	"sync"
 
-	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 )
 
@@ -44,14 +43,9 @@ func (mc MPSCNNDropoutGradientNodeClass) Alloc() MPSCNNDropoutGradientNode {
 
 // A representation of a gradient dropout filter.
 //
-// # Initializers
-//
-//   - [MPSCNNDropoutGradientNode.InitWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels]
-//
 // # Instance Properties
 //
 //   - [MPSCNNDropoutGradientNode.KeepProbability]
-//   - [MPSCNNDropoutGradientNode.MaskStrideInPixels]
 //   - [MPSCNNDropoutGradientNode.Seed]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientNode
@@ -71,28 +65,18 @@ func MPSCNNDropoutGradientNodeFromID(id objc.ID) MPSCNNDropoutGradientNode {
 
 // An interface definition for the [MPSCNNDropoutGradientNode] class.
 //
-// # Initializers
-//
-//   - [IMPSCNNDropoutGradientNode.InitWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels]
-//
 // # Instance Properties
 //
 //   - [IMPSCNNDropoutGradientNode.KeepProbability]
-//   - [IMPSCNNDropoutGradientNode.MaskStrideInPixels]
 //   - [IMPSCNNDropoutGradientNode.Seed]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientNode
 type IMPSCNNDropoutGradientNode interface {
 	IMPSNNGradientFilterNode
 
-	// Topic: Initializers
-
-	InitWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradientNode
-
 	// Topic: Instance Properties
 
 	KeepProbability() float32
-	MaskStrideInPixels() metal.MTLSize
 	Seed() uint
 }
 
@@ -115,49 +99,13 @@ func NewMPSCNNDropoutGradientNode() MPSCNNDropoutGradientNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNDropoutGradientNode] instead.
-//
-//go:fix inline
-func NewCNNDropoutGradientNode() MPSCNNDropoutGradientNode {
-	return NewMPSCNNDropoutGradientNode()
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientNode/init(sourceGradient:sourceImage:gradientState:keepProbability:seed:maskStrideInPixels:)
-func NewMPSCNNDropoutGradientNodeWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradientNode {
-	instance := getMPSCNNDropoutGradientNodeClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:keepProbability:seed:maskStrideInPixels:"), sourceGradient, sourceImage, gradientState, keepProbability, seed, maskStrideInPixels)
-	return MPSCNNDropoutGradientNodeFromID(rv)
-}
-
-// Deprecated: Use [NewMPSCNNDropoutGradientNodeWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels] instead.
-//
-//go:fix inline
-func NewCNNDropoutGradientNodeWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradientNode {
-	return NewMPSCNNDropoutGradientNodeWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels(sourceGradient, sourceImage, gradientState, keepProbability, seed, maskStrideInPixels)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientNode/init(sourceGradient:sourceImage:gradientState:keepProbability:seed:maskStrideInPixels:)
-func (c MPSCNNDropoutGradientNode) InitWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradientNode {
-	rv := objc.Send[MPSCNNDropoutGradientNode](c.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:keepProbability:seed:maskStrideInPixels:"), sourceGradient, sourceImage, gradientState, keepProbability, seed, maskStrideInPixels)
-	return rv
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientNode/nodeWithSourceGradient:sourceImage:gradientState:keepProbability:seed:maskStrideInPixels:
-func (_MPSCNNDropoutGradientNodeClass MPSCNNDropoutGradientNodeClass) NodeWithSourceGradientSourceImageGradientStateKeepProbabilitySeedMaskStrideInPixels(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradientNode {
-	rv := objc.Send[objc.ID](objc.ID(_MPSCNNDropoutGradientNodeClass.class), objc.Sel("nodeWithSourceGradient:sourceImage:gradientState:keepProbability:seed:maskStrideInPixels:"), sourceGradient, sourceImage, gradientState, keepProbability, seed, maskStrideInPixels)
-	return MPSCNNDropoutGradientNodeFromID(rv)
-}
+// Deprecated: use NewMPSCNNDropoutGradientNode instead.
+var NewCNNDropoutGradientNode = NewMPSCNNDropoutGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientNode/keepProbability
 func (c MPSCNNDropoutGradientNode) KeepProbability() float32 {
 	rv := objc.Send[float32](c.ID, objc.Sel("keepProbability"))
 	return rv
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientNode/maskStrideInPixels
-func (c MPSCNNDropoutGradientNode) MaskStrideInPixels() metal.MTLSize {
-	rv := objc.Send[metal.MTLSize](c.ID, objc.Sel("maskStrideInPixels"))
-	return metal.MTLSize(rv)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientNode/seed

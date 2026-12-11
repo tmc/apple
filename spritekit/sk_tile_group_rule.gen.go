@@ -138,12 +138,8 @@ func NewSKTileGroupRule() SKTileGroupRule {
 	return rv
 }
 
-// Deprecated: Use [NewSKTileGroupRule] instead.
-//
-//go:fix inline
-func NewTileGroupRule() SKTileGroupRule {
-	return NewSKTileGroupRule()
-}
+// Deprecated: use NewSKTileGroupRule instead.
+var NewTileGroupRule = NewSKTileGroupRule
 
 // Initializes a new tile group rule with adjacency rules and tile
 // definitions.
@@ -163,12 +159,8 @@ func NewSKTileGroupRuleWithAdjacencyTileDefinitions(adjacency SKTileAdjacencyMas
 	return SKTileGroupRuleFromID(rv)
 }
 
-// Deprecated: Use [NewSKTileGroupRuleWithAdjacencyTileDefinitions] instead.
-//
-//go:fix inline
-func NewTileGroupRuleWithAdjacencyTileDefinitions(adjacency SKTileAdjacencyMask, tileDefinitions []SKTileDefinition) SKTileGroupRule {
-	return NewSKTileGroupRuleWithAdjacencyTileDefinitions(adjacency, tileDefinitions)
-}
+// Deprecated: use NewSKTileGroupRuleWithAdjacencyTileDefinitions instead.
+var NewTileGroupRuleWithAdjacencyTileDefinitions = NewSKTileGroupRuleWithAdjacencyTileDefinitions
 
 // Initializes a new tile group rule with adjacency rules and tile
 // definitions.

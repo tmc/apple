@@ -137,12 +137,8 @@ func NewAVCaptureAudioDataOutput() AVCaptureAudioDataOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureAudioDataOutput] instead.
-//
-//go:fix inline
-func NewCaptureAudioDataOutput() AVCaptureAudioDataOutput {
-	return NewAVCaptureAudioDataOutput()
-}
+// Deprecated: use NewAVCaptureAudioDataOutput instead.
+var NewCaptureAudioDataOutput = NewAVCaptureAudioDataOutput
 
 // Specifies the recommended settings for use with an [AVAssetWriterInput].
 //

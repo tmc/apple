@@ -5,7 +5,6 @@ package metalperformanceshaders
 import (
 	"sync"
 
-	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 )
 
@@ -48,12 +47,10 @@ func (mc MPSCNNDropoutNodeClass) Alloc() MPSCNNDropoutNode {
 //
 //   - [MPSCNNDropoutNode.InitWithSource]
 //   - [MPSCNNDropoutNode.InitWithSourceKeepProbability]
-//   - [MPSCNNDropoutNode.InitWithSourceKeepProbabilitySeedMaskStrideInPixels]
 //
 // # Instance Properties
 //
 //   - [MPSCNNDropoutNode.KeepProbability]
-//   - [MPSCNNDropoutNode.MaskStrideInPixels]
 //   - [MPSCNNDropoutNode.Seed]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode
@@ -77,12 +74,10 @@ func MPSCNNDropoutNodeFromID(id objc.ID) MPSCNNDropoutNode {
 //
 //   - [IMPSCNNDropoutNode.InitWithSource]
 //   - [IMPSCNNDropoutNode.InitWithSourceKeepProbability]
-//   - [IMPSCNNDropoutNode.InitWithSourceKeepProbabilitySeedMaskStrideInPixels]
 //
 // # Instance Properties
 //
 //   - [IMPSCNNDropoutNode.KeepProbability]
-//   - [IMPSCNNDropoutNode.MaskStrideInPixels]
 //   - [IMPSCNNDropoutNode.Seed]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode
@@ -93,12 +88,10 @@ type IMPSCNNDropoutNode interface {
 
 	InitWithSource(source IMPSNNImageNode) MPSCNNDropoutNode
 	InitWithSourceKeepProbability(source IMPSNNImageNode, keepProbability float32) MPSCNNDropoutNode
-	InitWithSourceKeepProbabilitySeedMaskStrideInPixels(source IMPSNNImageNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutNode
 
 	// Topic: Instance Properties
 
 	KeepProbability() float32
-	MaskStrideInPixels() metal.MTLSize
 	Seed() uint
 }
 
@@ -121,12 +114,8 @@ func NewMPSCNNDropoutNode() MPSCNNDropoutNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNDropoutNode] instead.
-//
-//go:fix inline
-func NewCNNDropoutNode() MPSCNNDropoutNode {
-	return NewMPSCNNDropoutNode()
-}
+// Deprecated: use NewMPSCNNDropoutNode instead.
+var NewCNNDropoutNode = NewMPSCNNDropoutNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/init(source:)
 func NewMPSCNNDropoutNodeWithSource(source IMPSNNImageNode) MPSCNNDropoutNode {
@@ -135,12 +124,8 @@ func NewMPSCNNDropoutNodeWithSource(source IMPSNNImageNode) MPSCNNDropoutNode {
 	return MPSCNNDropoutNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDropoutNodeWithSource] instead.
-//
-//go:fix inline
-func NewCNNDropoutNodeWithSource(source IMPSNNImageNode) MPSCNNDropoutNode {
-	return NewMPSCNNDropoutNodeWithSource(source)
-}
+// Deprecated: use NewMPSCNNDropoutNodeWithSource instead.
+var NewCNNDropoutNodeWithSource = NewMPSCNNDropoutNodeWithSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/init(source:keepProbability:)
 func NewMPSCNNDropoutNodeWithSourceKeepProbability(source IMPSNNImageNode, keepProbability float32) MPSCNNDropoutNode {
@@ -149,26 +134,8 @@ func NewMPSCNNDropoutNodeWithSourceKeepProbability(source IMPSNNImageNode, keepP
 	return MPSCNNDropoutNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDropoutNodeWithSourceKeepProbability] instead.
-//
-//go:fix inline
-func NewCNNDropoutNodeWithSourceKeepProbability(source IMPSNNImageNode, keepProbability float32) MPSCNNDropoutNode {
-	return NewMPSCNNDropoutNodeWithSourceKeepProbability(source, keepProbability)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/init(source:keepProbability:seed:maskStrideInPixels:)
-func NewMPSCNNDropoutNodeWithSourceKeepProbabilitySeedMaskStrideInPixels(source IMPSNNImageNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutNode {
-	instance := getMPSCNNDropoutNodeClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:keepProbability:seed:maskStrideInPixels:"), source, keepProbability, seed, maskStrideInPixels)
-	return MPSCNNDropoutNodeFromID(rv)
-}
-
-// Deprecated: Use [NewMPSCNNDropoutNodeWithSourceKeepProbabilitySeedMaskStrideInPixels] instead.
-//
-//go:fix inline
-func NewCNNDropoutNodeWithSourceKeepProbabilitySeedMaskStrideInPixels(source IMPSNNImageNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutNode {
-	return NewMPSCNNDropoutNodeWithSourceKeepProbabilitySeedMaskStrideInPixels(source, keepProbability, seed, maskStrideInPixels)
-}
+// Deprecated: use NewMPSCNNDropoutNodeWithSourceKeepProbability instead.
+var NewCNNDropoutNodeWithSourceKeepProbability = NewMPSCNNDropoutNodeWithSourceKeepProbability
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/init(source:)
 func (c MPSCNNDropoutNode) InitWithSource(source IMPSNNImageNode) MPSCNNDropoutNode {
@@ -179,12 +146,6 @@ func (c MPSCNNDropoutNode) InitWithSource(source IMPSNNImageNode) MPSCNNDropoutN
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/init(source:keepProbability:)
 func (c MPSCNNDropoutNode) InitWithSourceKeepProbability(source IMPSNNImageNode, keepProbability float32) MPSCNNDropoutNode {
 	rv := objc.Send[MPSCNNDropoutNode](c.ID, objc.Sel("initWithSource:keepProbability:"), source, keepProbability)
-	return rv
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/init(source:keepProbability:seed:maskStrideInPixels:)
-func (c MPSCNNDropoutNode) InitWithSourceKeepProbabilitySeedMaskStrideInPixels(source IMPSNNImageNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutNode {
-	rv := objc.Send[MPSCNNDropoutNode](c.ID, objc.Sel("initWithSource:keepProbability:seed:maskStrideInPixels:"), source, keepProbability, seed, maskStrideInPixels)
 	return rv
 }
 
@@ -200,22 +161,10 @@ func (_MPSCNNDropoutNodeClass MPSCNNDropoutNodeClass) NodeWithSourceKeepProbabil
 	return MPSCNNDropoutNodeFromID(rv)
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/nodeWithSource:keepProbability:seed:maskStrideInPixels:
-func (_MPSCNNDropoutNodeClass MPSCNNDropoutNodeClass) NodeWithSourceKeepProbabilitySeedMaskStrideInPixels(source IMPSNNImageNode, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutNode {
-	rv := objc.Send[objc.ID](objc.ID(_MPSCNNDropoutNodeClass.class), objc.Sel("nodeWithSource:keepProbability:seed:maskStrideInPixels:"), source, keepProbability, seed, maskStrideInPixels)
-	return MPSCNNDropoutNodeFromID(rv)
-}
-
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/keepProbability
 func (c MPSCNNDropoutNode) KeepProbability() float32 {
 	rv := objc.Send[float32](c.ID, objc.Sel("keepProbability"))
 	return rv
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/maskStrideInPixels
-func (c MPSCNNDropoutNode) MaskStrideInPixels() metal.MTLSize {
-	rv := objc.Send[metal.MTLSize](c.ID, objc.Sel("maskStrideInPixels"))
-	return metal.MTLSize(rv)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutNode/seed

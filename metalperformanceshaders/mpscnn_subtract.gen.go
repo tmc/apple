@@ -86,12 +86,8 @@ func NewMPSCNNSubtract() MPSCNNSubtract {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNSubtract] instead.
-//
-//go:fix inline
-func NewCNNSubtract() MPSCNNSubtract {
-	return NewMPSCNNSubtract()
-}
+// Deprecated: use NewMPSCNNSubtract instead.
+var NewCNNSubtract = NewMPSCNNSubtract
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNSubtractWithCoder(aDecoder foundation.INSCoder) MPSCNNSubtract {
@@ -100,12 +96,8 @@ func NewMPSCNNSubtractWithCoder(aDecoder foundation.INSCoder) MPSCNNSubtract {
 	return MPSCNNSubtractFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSubtractWithCoder] instead.
-//
-//go:fix inline
-func NewCNNSubtractWithCoder(aDecoder foundation.INSCoder) MPSCNNSubtract {
-	return NewMPSCNNSubtractWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNSubtractWithCoder instead.
+var NewCNNSubtractWithCoder = NewMPSCNNSubtractWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
 func NewMPSCNNSubtractWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSubtract {
@@ -114,12 +106,8 @@ func NewMPSCNNSubtractWithCoderDevice(aDecoder foundation.INSCoder, device metal
 	return MPSCNNSubtractFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSubtractWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNSubtractWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSubtract {
-	return NewMPSCNNSubtractWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNSubtractWithCoderDevice instead.
+var NewCNNSubtractWithCoderDevice = NewMPSCNNSubtractWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSubtract/init(device:)
 func NewMPSCNNSubtractWithDevice(device metal.MTLDevice) MPSCNNSubtract {
@@ -128,9 +116,5 @@ func NewMPSCNNSubtractWithDevice(device metal.MTLDevice) MPSCNNSubtract {
 	return MPSCNNSubtractFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSubtractWithDevice] instead.
-//
-//go:fix inline
-func NewCNNSubtractWithDevice(device metal.MTLDevice) MPSCNNSubtract {
-	return NewMPSCNNSubtractWithDevice(device)
-}
+// Deprecated: use NewMPSCNNSubtractWithDevice instead.
+var NewCNNSubtractWithDevice = NewMPSCNNSubtractWithDevice

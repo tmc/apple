@@ -98,12 +98,8 @@ func NewMPSCNNConvolutionGradientNode() MPSCNNConvolutionGradientNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionGradientNode] instead.
-//
-//go:fix inline
-func NewCNNConvolutionGradientNode() MPSCNNConvolutionGradientNode {
-	return NewMPSCNNConvolutionGradientNode()
-}
+// Deprecated: use NewMPSCNNConvolutionGradientNode instead.
+var NewCNNConvolutionGradientNode = NewMPSCNNConvolutionGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradientNode/init(sourceGradient:sourceImage:convolutionGradientState:weights:)
 func NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradientNode {
@@ -112,12 +108,8 @@ func NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGra
 	return MPSCNNConvolutionGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights] instead.
-//
-//go:fix inline
-func NewCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradientNode {
-	return NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient, sourceImage, gradientState, weights)
-}
+// Deprecated: use NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights instead.
+var NewCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights = NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradientNode/init(sourceGradient:sourceImage:convolutionGradientState:weights:)
 func (c MPSCNNConvolutionGradientNode) InitWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradientNode {

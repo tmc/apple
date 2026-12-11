@@ -167,12 +167,8 @@ func NewNSPositionalSpecifier() NSPositionalSpecifier {
 	return rv
 }
 
-// Deprecated: Use [NewNSPositionalSpecifier] instead.
-//
-//go:fix inline
-func NewPositionalSpecifier() NSPositionalSpecifier {
-	return NewNSPositionalSpecifier()
-}
+// Deprecated: use NewNSPositionalSpecifier instead.
+var NewPositionalSpecifier = NewNSPositionalSpecifier
 
 // Initializes a positional specifier with a given position relative to
 // another given specifier.
@@ -193,12 +189,8 @@ func NewNSPositionalSpecifierWithPositionObjectSpecifier(position NSInsertionPos
 	return NSPositionalSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSPositionalSpecifierWithPositionObjectSpecifier] instead.
-//
-//go:fix inline
-func NewPositionalSpecifierWithPositionObjectSpecifier(position NSInsertionPosition, specifier INSScriptObjectSpecifier) NSPositionalSpecifier {
-	return NewNSPositionalSpecifierWithPositionObjectSpecifier(position, specifier)
-}
+// Deprecated: use NewNSPositionalSpecifierWithPositionObjectSpecifier instead.
+var NewPositionalSpecifierWithPositionObjectSpecifier = NewNSPositionalSpecifierWithPositionObjectSpecifier
 
 // Initializes a positional specifier with a given position relative to
 // another given specifier.

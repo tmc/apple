@@ -101,12 +101,8 @@ func NewAVAssetWriterInputPassDescription() AVAssetWriterInputPassDescription {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetWriterInputPassDescription] instead.
-//
-//go:fix inline
-func NewAssetWriterInputPassDescription() AVAssetWriterInputPassDescription {
-	return NewAVAssetWriterInputPassDescription()
-}
+// Deprecated: use NewAVAssetWriterInputPassDescription instead.
+var NewAssetWriterInputPassDescription = NewAVAssetWriterInputPassDescription
 
 // An array of time ranges.
 //
@@ -114,14 +110,13 @@ func NewAssetWriterInputPassDescription() AVAssetWriterInputPassDescription {
 //
 // Each element in the array is an [NSValue] object that wraps a [CMTimeRange]
 // structure that represents one source time range. The value of this property
-// is suitable to pass to the [reset(forReadingTimeRanges:)] method of
-// [AVAssetReaderOutput].
+// is suitable to pass to the [AVAssetReaderOutput.ResetForReadingTimeRanges]
+// method of [AVAssetReaderOutput].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputPassDescription/sourceTimeRanges
 //
 // [CMTimeRange]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange
 // [NSValue]: https://developer.apple.com/documentation/Foundation/NSValue
-// [reset(forReadingTimeRanges:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/reset(forReadingTimeRanges:)
 func (a AVAssetWriterInputPassDescription) SourceTimeRanges() []foundation.NSValue {
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("sourceTimeRanges"))
 	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSValue {

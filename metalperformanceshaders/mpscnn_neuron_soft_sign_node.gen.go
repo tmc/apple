@@ -96,12 +96,8 @@ func NewMPSCNNNeuronSoftSignNode() MPSCNNNeuronSoftSignNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNNeuronSoftSignNode] instead.
-//
-//go:fix inline
-func NewCNNNeuronSoftSignNode() MPSCNNNeuronSoftSignNode {
-	return NewMPSCNNNeuronSoftSignNode()
-}
+// Deprecated: use NewMPSCNNNeuronSoftSignNode instead.
+var NewCNNNeuronSoftSignNode = NewMPSCNNNeuronSoftSignNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftSignNode/init(source:)
 func NewMPSCNNNeuronSoftSignNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftSignNode {
@@ -110,12 +106,8 @@ func NewMPSCNNNeuronSoftSignNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeu
 	return MPSCNNNeuronSoftSignNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronSoftSignNodeWithSource] instead.
-//
-//go:fix inline
-func NewCNNNeuronSoftSignNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftSignNode {
-	return NewMPSCNNNeuronSoftSignNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSCNNNeuronSoftSignNodeWithSource instead.
+var NewCNNNeuronSoftSignNodeWithSource = NewMPSCNNNeuronSoftSignNodeWithSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftSignNode {
@@ -123,12 +115,8 @@ func NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor(sourceNode IMPSNNImageNode,
 	return MPSCNNNeuronSoftSignNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor] instead.
-//
-//go:fix inline
-func NewCNNNeuronSoftSignNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftSignNode {
-	return NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor(sourceNode, descriptor)
-}
+// Deprecated: use NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor instead.
+var NewCNNNeuronSoftSignNodeWithSourceDescriptor = NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftSignNode/init(source:)
 func (c MPSCNNNeuronSoftSignNode) InitWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftSignNode {

@@ -84,9 +84,5 @@ func NewMPSNNGradientFilterNode() MPSNNGradientFilterNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNGradientFilterNode] instead.
-//
-//go:fix inline
-func NewGradientFilterNode() MPSNNGradientFilterNode {
-	return NewMPSNNGradientFilterNode()
-}
+// Deprecated: use NewMPSNNGradientFilterNode instead.
+var NewGradientFilterNode = NewMPSNNGradientFilterNode

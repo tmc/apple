@@ -100,6 +100,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the Dispatch C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the Dispatch C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the Dispatch symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -224,9 +238,6 @@ var _dispatch_data_create_subrangeErr error
 
 var _dispatch_data_get_size func(data uintptr) uintptr
 var _dispatch_data_get_sizeErr error
-
-var _dispatch_debug func(object uintptr, message string)
-var _dispatch_debugErr error
 
 var _dispatch_get_context func(object uintptr) uintptr
 var _dispatch_get_contextErr error
@@ -463,7 +474,6 @@ func init() {
 	registerFunc(&_dispatch_data_create_map, &_dispatch_data_create_mapErr, frameworkHandle, "dispatch_data_create_map", "10.7")
 	registerFunc(&_dispatch_data_create_subrange, &_dispatch_data_create_subrangeErr, frameworkHandle, "dispatch_data_create_subrange", "10.7")
 	registerFunc(&_dispatch_data_get_size, &_dispatch_data_get_sizeErr, frameworkHandle, "dispatch_data_get_size", "10.7")
-	registerFunc(&_dispatch_debug, &_dispatch_debugErr, frameworkHandle, "dispatch_debug", "10.6")
 	registerFunc(&_dispatch_get_context, &_dispatch_get_contextErr, frameworkHandle, "dispatch_get_context", "10.6")
 	registerFunc(&_dispatch_get_global_queue, &_dispatch_get_global_queueErr, frameworkHandle, "dispatch_get_global_queue", "10.6")
 	registerFunc(&_dispatch_get_specific, &_dispatch_get_specificErr, frameworkHandle, "dispatch_get_specific", "10.7")

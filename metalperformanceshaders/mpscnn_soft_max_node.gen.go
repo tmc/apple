@@ -96,12 +96,8 @@ func NewMPSCNNSoftMaxNode() MPSCNNSoftMaxNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNSoftMaxNode] instead.
-//
-//go:fix inline
-func NewCNNSoftMaxNode() MPSCNNSoftMaxNode {
-	return NewMPSCNNSoftMaxNode()
-}
+// Deprecated: use NewMPSCNNSoftMaxNode instead.
+var NewCNNSoftMaxNode = NewMPSCNNSoftMaxNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSoftMaxNode/init(source:)
 func NewMPSCNNSoftMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNSoftMaxNode {
@@ -110,12 +106,8 @@ func NewMPSCNNSoftMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNSoftMaxNod
 	return MPSCNNSoftMaxNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNSoftMaxNodeWithSource] instead.
-//
-//go:fix inline
-func NewCNNSoftMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNSoftMaxNode {
-	return NewMPSCNNSoftMaxNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSCNNSoftMaxNodeWithSource instead.
+var NewCNNSoftMaxNodeWithSource = NewMPSCNNSoftMaxNodeWithSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSoftMaxNode/init(source:)
 func (c MPSCNNSoftMaxNode) InitWithSource(sourceNode IMPSNNImageNode) MPSCNNSoftMaxNode {

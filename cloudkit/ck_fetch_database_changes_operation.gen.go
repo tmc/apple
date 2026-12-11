@@ -97,18 +97,12 @@ func (cc CKFetchDatabaseChangesOperationClass) Alloc() CKFetchDatabaseChangesOpe
 //
 // # Processing the Operation’s Results
 //
-//   - [CKFetchDatabaseChangesOperation.RecordZoneWithIDChangedBlock]: The closure to execute with a single record zone change.
-//   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDChangedBlock]
-//   - [CKFetchDatabaseChangesOperation.RecordZoneWithIDWasDeletedBlock]: The closure to execute when a record zone no longer exists.
-//   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasDeletedBlock]
-//   - [CKFetchDatabaseChangesOperation.RecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock]: The closure to execute when a user-invoked account reset deletes a record zone.
-//   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock]
-//   - [CKFetchDatabaseChangesOperation.RecordZoneWithIDWasPurgedBlock]: The closure to execute when CloudKit purges a record zone.
-//   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasPurgedBlock]
-//   - [CKFetchDatabaseChangesOperation.ChangeTokenUpdatedBlock]: The closure to execute when the change token updates.
-//   - [CKFetchDatabaseChangesOperation.SetChangeTokenUpdatedBlock]
-//   - [CKFetchDatabaseChangesOperation.FetchDatabaseChangesCompletionBlock]: The closure to execute when the operation finishes.
-//   - [CKFetchDatabaseChangesOperation.SetFetchDatabaseChangesCompletionBlock]
+//   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDChangedBlock]: The closure to execute with a single record zone change.
+//   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasDeletedBlock]: The closure to execute when a record zone no longer exists.
+//   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock]: The closure to execute when a user-invoked account reset deletes a record zone.
+//   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasPurgedBlock]: The closure to execute when CloudKit purges a record zone.
+//   - [CKFetchDatabaseChangesOperation.SetChangeTokenUpdatedBlock]: The closure to execute when the change token updates.
+//   - [CKFetchDatabaseChangesOperation.SetFetchDatabaseChangesCompletionBlock]: The closure to execute when the operation finishes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation
 //
@@ -144,18 +138,12 @@ func CKFetchDatabaseChangesOperationFromID(id objc.ID) CKFetchDatabaseChangesOpe
 //
 // # Processing the Operation’s Results
 //
-//   - [ICKFetchDatabaseChangesOperation.RecordZoneWithIDChangedBlock]: The closure to execute with a single record zone change.
-//   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDChangedBlock]
-//   - [ICKFetchDatabaseChangesOperation.RecordZoneWithIDWasDeletedBlock]: The closure to execute when a record zone no longer exists.
-//   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasDeletedBlock]
-//   - [ICKFetchDatabaseChangesOperation.RecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock]: The closure to execute when a user-invoked account reset deletes a record zone.
-//   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock]
-//   - [ICKFetchDatabaseChangesOperation.RecordZoneWithIDWasPurgedBlock]: The closure to execute when CloudKit purges a record zone.
-//   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasPurgedBlock]
-//   - [ICKFetchDatabaseChangesOperation.ChangeTokenUpdatedBlock]: The closure to execute when the change token updates.
-//   - [ICKFetchDatabaseChangesOperation.SetChangeTokenUpdatedBlock]
-//   - [ICKFetchDatabaseChangesOperation.FetchDatabaseChangesCompletionBlock]: The closure to execute when the operation finishes.
-//   - [ICKFetchDatabaseChangesOperation.SetFetchDatabaseChangesCompletionBlock]
+//   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDChangedBlock]: The closure to execute with a single record zone change.
+//   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasDeletedBlock]: The closure to execute when a record zone no longer exists.
+//   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock]: The closure to execute when a user-invoked account reset deletes a record zone.
+//   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasPurgedBlock]: The closure to execute when CloudKit purges a record zone.
+//   - [ICKFetchDatabaseChangesOperation.SetChangeTokenUpdatedBlock]: The closure to execute when the change token updates.
+//   - [ICKFetchDatabaseChangesOperation.SetFetchDatabaseChangesCompletionBlock]: The closure to execute when the operation finishes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation
 type ICKFetchDatabaseChangesOperation interface {
@@ -181,22 +169,16 @@ type ICKFetchDatabaseChangesOperation interface {
 	// Topic: Processing the Operation’s Results
 
 	// The closure to execute with a single record zone change.
-	RecordZoneWithIDChangedBlock() CKRecordZoneIDHandler
 	SetRecordZoneWithIDChangedBlock(value CKRecordZoneIDHandler)
 	// The closure to execute when a record zone no longer exists.
-	RecordZoneWithIDWasDeletedBlock() CKRecordZoneIDHandler
 	SetRecordZoneWithIDWasDeletedBlock(value CKRecordZoneIDHandler)
 	// The closure to execute when a user-invoked account reset deletes a record zone.
-	RecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock() CKRecordZoneIDHandler
 	SetRecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock(value CKRecordZoneIDHandler)
 	// The closure to execute when CloudKit purges a record zone.
-	RecordZoneWithIDWasPurgedBlock() CKRecordZoneIDHandler
 	SetRecordZoneWithIDWasPurgedBlock(value CKRecordZoneIDHandler)
 	// The closure to execute when the change token updates.
-	ChangeTokenUpdatedBlock() CKServerChangeTokenHandler
 	SetChangeTokenUpdatedBlock(value CKServerChangeTokenHandler)
 	// The closure to execute when the operation finishes.
-	FetchDatabaseChangesCompletionBlock() CKServerChangeTokenBoolErrorHandler
 	SetFetchDatabaseChangesCompletionBlock(value CKServerChangeTokenBoolErrorHandler)
 }
 
@@ -334,11 +316,6 @@ func (c CKFetchDatabaseChangesOperation) SetResultsLimit(value uint) {
 // `zoneID`: The ID of the record zone that contains changes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/recordZoneWithIDChangedBlock
-func (c CKFetchDatabaseChangesOperation) RecordZoneWithIDChangedBlock() CKRecordZoneIDHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordZoneWithIDChangedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchDatabaseChangesOperation) SetRecordZoneWithIDChangedBlock(value CKRecordZoneIDHandler) {
 	block, cleanup := NewCKRecordZoneIDBlock(value)
 	defer cleanup()
@@ -354,11 +331,6 @@ func (c CKFetchDatabaseChangesOperation) SetRecordZoneWithIDChangedBlock(value C
 // `zoneID`: The deleted record zone’s ID.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/recordZoneWithIDWasDeletedBlock
-func (c CKFetchDatabaseChangesOperation) RecordZoneWithIDWasDeletedBlock() CKRecordZoneIDHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordZoneWithIDWasDeletedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchDatabaseChangesOperation) SetRecordZoneWithIDWasDeletedBlock(value CKRecordZoneIDHandler) {
 	block, cleanup := NewCKRecordZoneIDBlock(value)
 	defer cleanup()
@@ -379,11 +351,6 @@ func (c CKFetchDatabaseChangesOperation) SetRecordZoneWithIDWasDeletedBlock(valu
 // cached data to iCloud to minimize data loss.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/recordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock
-func (c CKFetchDatabaseChangesOperation) RecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock() CKRecordZoneIDHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchDatabaseChangesOperation) SetRecordZoneWithIDWasDeletedDueToUserEncryptedDataResetBlock(value CKRecordZoneIDHandler) {
 	block, cleanup := NewCKRecordZoneIDBlock(value)
 	defer cleanup()
@@ -399,11 +366,6 @@ func (c CKFetchDatabaseChangesOperation) SetRecordZoneWithIDWasDeletedDueToUserE
 // `zoneID`: The purged record zone’s ID.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/recordZoneWithIDWasPurgedBlock
-func (c CKFetchDatabaseChangesOperation) RecordZoneWithIDWasPurgedBlock() CKRecordZoneIDHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordZoneWithIDWasPurgedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchDatabaseChangesOperation) SetRecordZoneWithIDWasPurgedBlock(value CKRecordZoneIDHandler) {
 	block, cleanup := NewCKRecordZoneIDBlock(value)
 	defer cleanup()
@@ -419,11 +381,6 @@ func (c CKFetchDatabaseChangesOperation) SetRecordZoneWithIDWasPurgedBlock(value
 // subsequent operation.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/changeTokenUpdatedBlock
-func (c CKFetchDatabaseChangesOperation) ChangeTokenUpdatedBlock() CKServerChangeTokenHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("changeTokenUpdatedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchDatabaseChangesOperation) SetChangeTokenUpdatedBlock(value CKServerChangeTokenHandler) {
 	block, cleanup := NewCKServerChangeTokenBlock(value)
 	defer cleanup()
@@ -456,11 +413,6 @@ func (c CKFetchDatabaseChangesOperation) SetChangeTokenUpdatedBlock(value CKServ
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/fetchDatabaseChangesCompletionBlock
 //
 // [CKError.Code.changeTokenExpired]: https://developer.apple.com/documentation/CloudKit/CKError/Code/changeTokenExpired
-func (c CKFetchDatabaseChangesOperation) FetchDatabaseChangesCompletionBlock() CKServerChangeTokenBoolErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchDatabaseChangesCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchDatabaseChangesOperation) SetFetchDatabaseChangesCompletionBlock(value CKServerChangeTokenBoolErrorHandler) {
 	block, cleanup := NewCKServerChangeTokenBoolErrorBlock(value)
 	defer cleanup()

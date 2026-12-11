@@ -863,121 +863,121 @@ var (
 	// KCIFormatA16 is a 16-bit-per-pixel, fixed-point pixel format in which the sole component is alpha.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/A16
-	KCIFormatA16 int
+	KCIFormatA16 CIFormat
 	// KCIFormatA8 is an 8-bit-per-pixel, fixed-point pixel format in which the sole component is alpha.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/A8
-	KCIFormatA8 int
+	KCIFormatA8 CIFormat
 	// KCIFormatABGR8 is a 32-bit-per-pixel, fixed-point pixel format in which the alpha value precedes the blue, green, and red color components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/ABGR8
-	KCIFormatABGR8 int
+	KCIFormatABGR8 CIFormat
 	// KCIFormatARGB8 is a 32-bit-per-pixel, fixed-point pixel format in which the alpha value precedes the red, green, and blue color components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/ARGB8
-	KCIFormatARGB8 int
+	KCIFormatARGB8 CIFormat
 	// KCIFormatAf is a 32-bit-per-pixel, full-width floating-point pixel format in which the sole component is alpha.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/Af
-	KCIFormatAf int
+	KCIFormatAf CIFormat
 	// KCIFormatAh is a 16-bit-per-pixel, half-width floating-point pixel format in which the sole component is alpha.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/Ah
-	KCIFormatAh int
+	KCIFormatAh CIFormat
 	// KCIFormatBGRA8 is a 32-bit-per-pixel, fixed-point pixel format in which the blue, green, and red color components precede the alpha value.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/BGRA8
-	KCIFormatBGRA8 int
+	KCIFormatBGRA8 CIFormat
 	// KCIFormatL16 is a 16-bit-per-pixel, fixed-point pixel format in which the sole component is luminance.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/L16
-	KCIFormatL16 int
+	KCIFormatL16 CIFormat
 	// KCIFormatL8 is an 8-bit-per-pixel, fixed-point pixel format in which the sole component is luminance.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/L8
-	KCIFormatL8 int
+	KCIFormatL8 CIFormat
 	// KCIFormatLA16 is a 32-bit-per-pixel, fixed-point pixel format with only 16-bit luminance and alpha components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/LA16
-	KCIFormatLA16 int
+	KCIFormatLA16 CIFormat
 	// KCIFormatLA8 is a 16-bit-per-pixel, fixed-point pixel format with only 8-bit luminance and alpha components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/LA8
-	KCIFormatLA8 int
+	KCIFormatLA8 CIFormat
 	// KCIFormatLAf is a 64-bit-per-pixel, full-width floating-point pixel format with 32-bit luminance and alpha components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/LAf
-	KCIFormatLAf int
+	KCIFormatLAf CIFormat
 	// KCIFormatLAh is a 32-bit-per-pixel, half-width floating-point pixel format with 16-bit luminance and alpha components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/LAh
-	KCIFormatLAh int
+	KCIFormatLAh CIFormat
 	// KCIFormatLf is a 32-bit-per-pixel, full-width floating-point pixel format in which the sole component is luminance.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/Lf
-	KCIFormatLf int
+	KCIFormatLf CIFormat
 	// KCIFormatLh is a 16-bit-per-pixel, half-width floating-point pixel format in which the sole component is luminance.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/Lh
-	KCIFormatLh int
+	KCIFormatLh CIFormat
 	// KCIFormatR16 is a 16-bit-per-pixel, fixed-point pixel format in which the sole component is a red color value.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/R16
-	KCIFormatR16 int
+	KCIFormatR16 CIFormat
 	// KCIFormatR8 is an 8-bit-per-pixel, fixed-point pixel format in which the sole component is a red color value.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/R8
-	KCIFormatR8 int
+	KCIFormatR8 CIFormat
 	// KCIFormatRG16 is a 32-bit-per-pixel, fixed-point pixel format with only red and green color components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RG16
-	KCIFormatRG16 int
+	KCIFormatRG16 CIFormat
 	// KCIFormatRG8 is a 16-bit-per-pixel, fixed-point pixel format with only red and green color components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RG8
-	KCIFormatRG8 int
+	KCIFormatRG8 CIFormat
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGB10
-	KCIFormatRGB10 int
+	KCIFormatRGB10 CIFormat
 	// KCIFormatRGBA16 is a 64-bit-per-pixel, fixed-point pixel format.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGBA16
-	KCIFormatRGBA16 int
+	KCIFormatRGBA16 CIFormat
 	// KCIFormatRGBA8 is a 32-bit-per-pixel, fixed-point pixel format in which the red, green, and blue color components precede the alpha value.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGBA8
-	KCIFormatRGBA8 int
+	KCIFormatRGBA8 CIFormat
 	// KCIFormatRGBAf is a 128-bit-per-pixel, floating-point pixel format.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGBAf
-	KCIFormatRGBAf int
+	KCIFormatRGBAf CIFormat
 	// KCIFormatRGBAh is a 64-bit-per-pixel, floating-point pixel format.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGBAh
-	KCIFormatRGBAh int
+	KCIFormatRGBAh CIFormat
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGBX16
-	KCIFormatRGBX16 int
+	KCIFormatRGBX16 CIFormat
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGBX8
-	KCIFormatRGBX8 int
+	KCIFormatRGBX8 CIFormat
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/rgbXf
-	KCIFormatRGBXf int
+	KCIFormatRGBXf CIFormat
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/rgbXh
-	KCIFormatRGBXh int
+	KCIFormatRGBXh CIFormat
 	// KCIFormatRGf is a 64-bit-per-pixel, floating-point pixel format with only red and green color components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGf
-	KCIFormatRGf int
+	KCIFormatRGf CIFormat
 	// KCIFormatRGh is a 32-bit-per-pixel, floating-point pixel format with only red and green color components.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/RGh
-	KCIFormatRGh int
+	KCIFormatRGh CIFormat
 	// KCIFormatRf is a 32-bit-per-pixel, floating-point pixel format in which the sole component is a red color value.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/Rf
-	KCIFormatRf int
+	KCIFormatRf CIFormat
 	// KCIFormatRh is a 16-bit-per-pixel, floating-point pixel format in which the sole component is a red color value.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIFormat/Rh
-	KCIFormatRh int
+	KCIFormatRh CIFormat
 )
 
 var (
@@ -2178,131 +2178,131 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatA16"); err == nil && ptr != 0 {
-		KCIFormatA16 = objc.ValueAt[int](ptr)
+		KCIFormatA16 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatA8"); err == nil && ptr != 0 {
-		KCIFormatA8 = objc.ValueAt[int](ptr)
+		KCIFormatA8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatABGR8"); err == nil && ptr != 0 {
-		KCIFormatABGR8 = objc.ValueAt[int](ptr)
+		KCIFormatABGR8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatARGB8"); err == nil && ptr != 0 {
-		KCIFormatARGB8 = objc.ValueAt[int](ptr)
+		KCIFormatARGB8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatAf"); err == nil && ptr != 0 {
-		KCIFormatAf = objc.ValueAt[int](ptr)
+		KCIFormatAf = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatAh"); err == nil && ptr != 0 {
-		KCIFormatAh = objc.ValueAt[int](ptr)
+		KCIFormatAh = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatBGRA8"); err == nil && ptr != 0 {
-		KCIFormatBGRA8 = objc.ValueAt[int](ptr)
+		KCIFormatBGRA8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatL16"); err == nil && ptr != 0 {
-		KCIFormatL16 = objc.ValueAt[int](ptr)
+		KCIFormatL16 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatL8"); err == nil && ptr != 0 {
-		KCIFormatL8 = objc.ValueAt[int](ptr)
+		KCIFormatL8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatLA16"); err == nil && ptr != 0 {
-		KCIFormatLA16 = objc.ValueAt[int](ptr)
+		KCIFormatLA16 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatLA8"); err == nil && ptr != 0 {
-		KCIFormatLA8 = objc.ValueAt[int](ptr)
+		KCIFormatLA8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatLAf"); err == nil && ptr != 0 {
-		KCIFormatLAf = objc.ValueAt[int](ptr)
+		KCIFormatLAf = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatLAh"); err == nil && ptr != 0 {
-		KCIFormatLAh = objc.ValueAt[int](ptr)
+		KCIFormatLAh = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatLf"); err == nil && ptr != 0 {
-		KCIFormatLf = objc.ValueAt[int](ptr)
+		KCIFormatLf = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatLh"); err == nil && ptr != 0 {
-		KCIFormatLh = objc.ValueAt[int](ptr)
+		KCIFormatLh = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatR16"); err == nil && ptr != 0 {
-		KCIFormatR16 = objc.ValueAt[int](ptr)
+		KCIFormatR16 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatR8"); err == nil && ptr != 0 {
-		KCIFormatR8 = objc.ValueAt[int](ptr)
+		KCIFormatR8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRG16"); err == nil && ptr != 0 {
-		KCIFormatRG16 = objc.ValueAt[int](ptr)
+		KCIFormatRG16 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRG8"); err == nil && ptr != 0 {
-		KCIFormatRG8 = objc.ValueAt[int](ptr)
+		KCIFormatRG8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGB10"); err == nil && ptr != 0 {
-		KCIFormatRGB10 = objc.ValueAt[int](ptr)
+		KCIFormatRGB10 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGBA16"); err == nil && ptr != 0 {
-		KCIFormatRGBA16 = objc.ValueAt[int](ptr)
+		KCIFormatRGBA16 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGBA8"); err == nil && ptr != 0 {
-		KCIFormatRGBA8 = objc.ValueAt[int](ptr)
+		KCIFormatRGBA8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGBAf"); err == nil && ptr != 0 {
-		KCIFormatRGBAf = objc.ValueAt[int](ptr)
+		KCIFormatRGBAf = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGBAh"); err == nil && ptr != 0 {
-		KCIFormatRGBAh = objc.ValueAt[int](ptr)
+		KCIFormatRGBAh = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGBX16"); err == nil && ptr != 0 {
-		KCIFormatRGBX16 = objc.ValueAt[int](ptr)
+		KCIFormatRGBX16 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGBX8"); err == nil && ptr != 0 {
-		KCIFormatRGBX8 = objc.ValueAt[int](ptr)
+		KCIFormatRGBX8 = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGBXf"); err == nil && ptr != 0 {
-		KCIFormatRGBXf = objc.ValueAt[int](ptr)
+		KCIFormatRGBXf = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGBXh"); err == nil && ptr != 0 {
-		KCIFormatRGBXh = objc.ValueAt[int](ptr)
+		KCIFormatRGBXh = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGf"); err == nil && ptr != 0 {
-		KCIFormatRGf = objc.ValueAt[int](ptr)
+		KCIFormatRGf = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRGh"); err == nil && ptr != 0 {
-		KCIFormatRGh = objc.ValueAt[int](ptr)
+		KCIFormatRGh = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRf"); err == nil && ptr != 0 {
-		KCIFormatRf = objc.ValueAt[int](ptr)
+		KCIFormatRf = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIFormatRh"); err == nil && ptr != 0 {
-		KCIFormatRh = objc.ValueAt[int](ptr)
+		KCIFormatRh = objc.ValueAt[CIFormat](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIImageApplyCleanAperture"); err == nil && ptr != 0 {

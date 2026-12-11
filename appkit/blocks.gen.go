@@ -818,14 +818,14 @@ func NewNSAttributedStringIObjectBlock(handler NSAttributedStringIObjectHandler)
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 int64) foundation.NSAttributedString {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 int64) objc.ID {
 		var primitive objectivec.IObject
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			obj := objectivec.ObjectFromID(primitiveID)
 			primitive = &obj
 		}
-		return handler(primitive, extra0)
+		return handler(primitive, extra0).ID
 	})
 	return objc.ID(block), func() { block.Release() }
 }
@@ -1033,8 +1033,16 @@ func NewNSStoryboardControllerCreatorBlock(handler NSStoryboardControllerCreator
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal foundation.NSCoder) objc.ID {
-		return handler(primitiveVal).GetID()
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) objc.ID {
+		var primitiveVal foundation.NSCoder
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = foundation.NSCoderFromID(primitiveID)
+		}
+		if r := handler(primitiveVal); r != nil {
+			return r.GetID()
+		}
+		return 0
 	})
 	return objc.ID(block), func() { block.Release() }
 }

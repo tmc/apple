@@ -114,12 +114,8 @@ func NewAVContentKey() AVContentKey {
 	return rv
 }
 
-// Deprecated: Use [NewAVContentKey] instead.
-//
-//go:fix inline
-func NewContentKey() AVContentKey {
-	return NewAVContentKey()
-}
+// Deprecated: use NewAVContentKey instead.
+var NewContentKey = NewAVContentKey
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKey/revoke()
 func (c AVContentKey) Revoke() {

@@ -136,12 +136,8 @@ func NewMPSCNNConvolutionTransposeGradient() MPSCNNConvolutionTransposeGradient 
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradient] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradient() MPSCNNConvolutionTransposeGradient {
-	return NewMPSCNNConvolutionTransposeGradient()
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradient instead.
+var NewCNNConvolutionTransposeGradient = NewMPSCNNConvolutionTransposeGradient
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNConvolutionTransposeGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTransposeGradient {
@@ -150,12 +146,8 @@ func NewMPSCNNConvolutionTransposeGradientWithCoder(aDecoder foundation.INSCoder
 	return MPSCNNConvolutionTransposeGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientWithCoder] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTransposeGradient {
-	return NewMPSCNNConvolutionTransposeGradientWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientWithCoder instead.
+var NewCNNConvolutionTransposeGradientWithCoder = NewMPSCNNConvolutionTransposeGradientWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/init(coder:device:)
 func NewMPSCNNConvolutionTransposeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
@@ -164,12 +156,8 @@ func NewMPSCNNConvolutionTransposeGradientWithCoderDevice(aDecoder foundation.IN
 	return MPSCNNConvolutionTransposeGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
-	return NewMPSCNNConvolutionTransposeGradientWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientWithCoderDevice instead.
+var NewCNNConvolutionTransposeGradientWithCoderDevice = NewMPSCNNConvolutionTransposeGradientWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNConvolutionTransposeGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
@@ -178,12 +166,8 @@ func NewMPSCNNConvolutionTransposeGradientWithDevice(device metal.MTLDevice) MPS
 	return MPSCNNConvolutionTransposeGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientWithDevice] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
-	return NewMPSCNNConvolutionTransposeGradientWithDevice(device)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientWithDevice instead.
+var NewCNNConvolutionTransposeGradientWithDevice = NewMPSCNNConvolutionTransposeGradientWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/init(device:weights:)
 func NewMPSCNNConvolutionTransposeGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradient {
@@ -192,12 +176,8 @@ func NewMPSCNNConvolutionTransposeGradientWithDeviceWeights(device metal.MTLDevi
 	return MPSCNNConvolutionTransposeGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientWithDeviceWeights] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradient {
-	return NewMPSCNNConvolutionTransposeGradientWithDeviceWeights(device, weights)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientWithDeviceWeights instead.
+var NewCNNConvolutionTransposeGradientWithDeviceWeights = NewMPSCNNConvolutionTransposeGradientWithDeviceWeights
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/init(device:weights:)
 func (c MPSCNNConvolutionTransposeGradient) InitWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradient {

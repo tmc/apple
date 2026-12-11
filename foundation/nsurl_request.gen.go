@@ -312,12 +312,8 @@ func NewNSURLRequest() NSURLRequest {
 	return rv
 }
 
-// Deprecated: Use [NewNSURLRequest] instead.
-//
-//go:fix inline
-func NewURLRequest() NSURLRequest {
-	return NewNSURLRequest()
-}
+// Deprecated: use NewNSURLRequest instead.
+var NewURLRequest = NewNSURLRequest
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func NewNSURLRequestWithCoder(coder INSCoder) NSURLRequest {
@@ -326,12 +322,8 @@ func NewNSURLRequestWithCoder(coder INSCoder) NSURLRequest {
 	return NSURLRequestFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLRequestWithCoder] instead.
-//
-//go:fix inline
-func NewURLRequestWithCoder(coder INSCoder) NSURLRequest {
-	return NewNSURLRequestWithCoder(coder)
-}
+// Deprecated: use NewNSURLRequestWithCoder instead.
+var NewURLRequestWithCoder = NewNSURLRequestWithCoder
 
 // Creates a URL request for a specified URL.
 //
@@ -354,12 +346,8 @@ func NewNSURLRequestWithURL(URL INSURL) NSURLRequest {
 	return NSURLRequestFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLRequestWithURL] instead.
-//
-//go:fix inline
-func NewURLRequestWithURL(URL INSURL) NSURLRequest {
-	return NewNSURLRequestWithURL(URL)
-}
+// Deprecated: use NewNSURLRequestWithURL instead.
+var NewURLRequestWithURL = NewNSURLRequestWithURL
 
 // Creates a URL request with the specified URL, cache policy, and timeout
 // values.
@@ -385,12 +373,8 @@ func NewNSURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NS
 	return NSURLRequestFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLRequestWithURLCachePolicyTimeoutInterval] instead.
-//
-//go:fix inline
-func NewURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSURLRequest {
-	return NewNSURLRequestWithURLCachePolicyTimeoutInterval(URL, cachePolicy, timeoutInterval)
-}
+// Deprecated: use NewNSURLRequestWithURLCachePolicyTimeoutInterval instead.
+var NewURLRequestWithURLCachePolicyTimeoutInterval = NewNSURLRequestWithURLCachePolicyTimeoutInterval
 
 // Creates a URL request for a specified URL.
 //
@@ -759,15 +743,6 @@ func (u NSURLRequest) AllowsPersistentDNS() bool {
 func (u NSURLRequest) AllowsUltraConstrainedNetworkAccess() bool {
 	rv := objc.Send[bool](u.ID, objc.Sel("allowsUltraConstrainedNetworkAccess"))
 	return rv
-}
-
-// AllowsUltraConstrainedNetworkAccessChecked calls AllowsUltraConstrainedNetworkAccess if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (u NSURLRequest) AllowsUltraConstrainedNetworkAccessChecked() (bool, error) {
-	if !objc.RespondsToSelector(u.ID, objc.Sel("allowsUltraConstrainedNetworkAccess")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "allowsUltraConstrainedNetworkAccess"}
-	}
-	return u.AllowsUltraConstrainedNetworkAccess(), nil
 }
 
 // # Return Value

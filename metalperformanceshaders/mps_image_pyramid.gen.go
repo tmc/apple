@@ -120,12 +120,8 @@ func NewMPSImagePyramid() MPSImagePyramid {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImagePyramid] instead.
-//
-//go:fix inline
-func NewImagePyramid() MPSImagePyramid {
-	return NewMPSImagePyramid()
-}
+// Deprecated: use NewMPSImagePyramid instead.
+var NewImagePyramid = NewMPSImagePyramid
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImagePyramidWithCoder(aDecoder foundation.INSCoder) MPSImagePyramid {
@@ -134,12 +130,8 @@ func NewMPSImagePyramidWithCoder(aDecoder foundation.INSCoder) MPSImagePyramid {
 	return MPSImagePyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImagePyramidWithCoder] instead.
-//
-//go:fix inline
-func NewImagePyramidWithCoder(aDecoder foundation.INSCoder) MPSImagePyramid {
-	return NewMPSImagePyramidWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImagePyramidWithCoder instead.
+var NewImagePyramidWithCoder = NewMPSImagePyramidWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(coder:device:)
 func NewMPSImagePyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImagePyramid {
@@ -148,12 +140,8 @@ func NewMPSImagePyramidWithCoderDevice(aDecoder foundation.INSCoder, device meta
 	return MPSImagePyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImagePyramidWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImagePyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImagePyramid {
-	return NewMPSImagePyramidWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImagePyramidWithCoderDevice instead.
+var NewImagePyramidWithCoderDevice = NewMPSImagePyramidWithCoderDevice
 
 // Initializes a downwards 5-tap image pyramid with the default filter kernel
 // and device.
@@ -176,12 +164,8 @@ func NewMPSImagePyramidWithDevice(device metal.MTLDevice) MPSImagePyramid {
 	return MPSImagePyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImagePyramidWithDevice] instead.
-//
-//go:fix inline
-func NewImagePyramidWithDevice(device metal.MTLDevice) MPSImagePyramid {
-	return NewMPSImagePyramidWithDevice(device)
-}
+// Deprecated: use NewMPSImagePyramidWithDevice instead.
+var NewImagePyramidWithDevice = NewMPSImagePyramidWithDevice
 
 // Initialize a downwards 5-tap image pyramid with a central weight parameter
 // and device.
@@ -203,12 +187,8 @@ func NewMPSImagePyramidWithDeviceCenterWeight(device metal.MTLDevice, centerWeig
 	return MPSImagePyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImagePyramidWithDeviceCenterWeight] instead.
-//
-//go:fix inline
-func NewImagePyramidWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImagePyramid {
-	return NewMPSImagePyramidWithDeviceCenterWeight(device, centerWeight)
-}
+// Deprecated: use NewMPSImagePyramidWithDeviceCenterWeight instead.
+var NewImagePyramidWithDeviceCenterWeight = NewMPSImagePyramidWithDeviceCenterWeight
 
 // Initialize a downwards n-tap image pyramid with a custom filter kernel and
 // device.
@@ -233,12 +213,8 @@ func NewMPSImagePyramidWithDeviceKernelWidthKernelHeightWeights(device metal.MTL
 	return MPSImagePyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImagePyramidWithDeviceKernelWidthKernelHeightWeights] instead.
-//
-//go:fix inline
-func NewImagePyramidWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImagePyramid {
-	return NewMPSImagePyramidWithDeviceKernelWidthKernelHeightWeights(device, kernelWidth, kernelHeight, kernelWeights)
-}
+// Deprecated: use NewMPSImagePyramidWithDeviceKernelWidthKernelHeightWeights instead.
+var NewImagePyramidWithDeviceKernelWidthKernelHeightWeights = NewMPSImagePyramidWithDeviceKernelWidthKernelHeightWeights
 
 // Initialize a downwards 5-tap image pyramid with a central weight parameter
 // and device.

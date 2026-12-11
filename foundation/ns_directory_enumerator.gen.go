@@ -145,12 +145,8 @@ func NewNSDirectoryEnumerator() NSDirectoryEnumerator {
 	return rv
 }
 
-// Deprecated: Use [NewNSDirectoryEnumerator] instead.
-//
-//go:fix inline
-func NewDirectoryEnumerator() NSDirectoryEnumerator {
-	return NewNSDirectoryEnumerator()
-}
+// Deprecated: use NewNSDirectoryEnumerator instead.
+var NewDirectoryEnumerator = NewNSDirectoryEnumerator
 
 // Causes the receiver to skip recursion into the most recently obtained
 // subdirectory.
@@ -178,13 +174,11 @@ func (d NSDirectoryEnumerator) SkipDescendants() {
 //
 // # Discussion
 //
-// See the description of the [fileAttributes(atPath:traverseLink:)] method of
-// [NSFileManager] for details on obtaining the attributes from the
+// See the description of the [NSFileManager.FileAttributesAtPathTraverseLink]
+// method of [NSFileManager] for details on obtaining the attributes from the
 // dictionary.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/DirectoryEnumerator/directoryAttributes
-//
-// [fileAttributes(atPath:traverseLink:)]: https://developer.apple.com/documentation/Foundation/FileManager/fileAttributes(atPath:traverseLink:)
 func (d NSDirectoryEnumerator) DirectoryAttributes() INSDictionary {
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("directoryAttributes"))
 	return NSDictionaryFromID(objc.ID(rv))
@@ -195,13 +189,11 @@ func (d NSDirectoryEnumerator) DirectoryAttributes() INSDictionary {
 //
 // # Discussion
 //
-// See the description of the [fileAttributes(atPath:traverseLink:)] method of
-// [NSFileManager] for details on obtaining the attributes from the
+// See the description of the [NSFileManager.FileAttributesAtPathTraverseLink]
+// method of [NSFileManager] for details on obtaining the attributes from the
 // dictionary.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/DirectoryEnumerator/fileAttributes
-//
-// [fileAttributes(atPath:traverseLink:)]: https://developer.apple.com/documentation/Foundation/FileManager/fileAttributes(atPath:traverseLink:)
 func (d NSDirectoryEnumerator) FileAttributes() INSDictionary {
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("fileAttributes"))
 	return NSDictionaryFromID(objc.ID(rv))

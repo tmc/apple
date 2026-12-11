@@ -139,12 +139,8 @@ func NewAVMetricEventStream() AVMetricEventStream {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricEventStream] instead.
-//
-//go:fix inline
-func NewMetricEventStream() AVMetricEventStream {
-	return NewAVMetricEventStream()
-}
+// Deprecated: use NewAVMetricEventStream instead.
+var NewMetricEventStream = NewAVMetricEventStream
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEventStream/addPublisher:
 func (m AVMetricEventStream) AddPublisher(publisher AVMetricEventStreamPublisher) bool {

@@ -576,8 +576,8 @@ func (c CKShare) Participants() []CKShareParticipant {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKShare/url
 func (c CKShare) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }
 
 // The permission for anyone with access to the share’s URL.

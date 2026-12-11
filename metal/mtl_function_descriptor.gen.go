@@ -130,12 +130,8 @@ func NewMTLFunctionDescriptor() MTLFunctionDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLFunctionDescriptor] instead.
-//
-//go:fix inline
-func NewFunctionDescriptor() MTLFunctionDescriptor {
-	return NewMTLFunctionDescriptor()
-}
+// Deprecated: use NewMTLFunctionDescriptor instead.
+var NewFunctionDescriptor = NewMTLFunctionDescriptor
 
 // Creates a default function descriptor.
 //

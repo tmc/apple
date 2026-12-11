@@ -2229,13 +2229,15 @@ type MTLFloatingPointConversionRoundingMode int
 
 const (
 	MTLFloatingPointConversionRoundingModeToNearestEven MTLFloatingPointConversionRoundingMode = 0
-	MTLFloatingPointConversionRoundingModeTowardZero    MTLFloatingPointConversionRoundingMode = 0
+	MTLFloatingPointConversionRoundingModeTowardZero    MTLFloatingPointConversionRoundingMode = 1
 )
 
 func (e MTLFloatingPointConversionRoundingMode) String() string {
 	switch e {
 	case MTLFloatingPointConversionRoundingModeToNearestEven:
 		return "MTLFloatingPointConversionRoundingModeToNearestEven"
+	case MTLFloatingPointConversionRoundingModeTowardZero:
+		return "MTLFloatingPointConversionRoundingModeTowardZero"
 	default:
 		return fmt.Sprintf("MTLFloatingPointConversionRoundingMode(%d)", e)
 	}
@@ -2339,6 +2341,7 @@ const (
 	// MTLGPUFamilyApple1: Represents the Apple family 1 GPU features that correspond to the Apple A7 GPUs.
 	MTLGPUFamilyApple1  MTLGPUFamily = 1001
 	MTLGPUFamilyApple10 MTLGPUFamily = 1010
+	MTLGPUFamilyApple11 MTLGPUFamily = 1011
 	// MTLGPUFamilyApple2: Represents the Apple family 2 GPU features that correspond to the Apple A8 GPUs.
 	MTLGPUFamilyApple2 MTLGPUFamily = 1002
 	// MTLGPUFamilyApple3: Represents the Apple family 3 GPU features that correspond to the Apple A9 and A10 GPUs.
@@ -2380,6 +2383,8 @@ func (e MTLGPUFamily) String() string {
 		return "MTLGPUFamilyApple1"
 	case MTLGPUFamilyApple10:
 		return "MTLGPUFamilyApple10"
+	case MTLGPUFamilyApple11:
+		return "MTLGPUFamilyApple11"
 	case MTLGPUFamilyApple2:
 		return "MTLGPUFamilyApple2"
 	case MTLGPUFamilyApple3:
@@ -2760,6 +2765,7 @@ const (
 	// MTLLanguageVersion3_2: Version 3.2 of the Metal shading language.
 	MTLLanguageVersion3_2 MTLLanguageVersion = 196610
 	MTLLanguageVersion4_0 MTLLanguageVersion = 262144
+	MTLLanguageVersion4_1 MTLLanguageVersion = 262145
 	// Deprecated.
 	MTLLanguageVersion1_0 MTLLanguageVersion = 65536
 )
@@ -2788,6 +2794,8 @@ func (e MTLLanguageVersion) String() string {
 		return "MTLLanguageVersion3_2"
 	case MTLLanguageVersion4_0:
 		return "MTLLanguageVersion4_0"
+	case MTLLanguageVersion4_1:
+		return "MTLLanguageVersion4_1"
 	case MTLLanguageVersion1_0:
 		return "MTLLanguageVersion1_0"
 	default:
@@ -3400,6 +3408,18 @@ const (
 	MTLPixelFormatRGB10A2Uint MTLPixelFormat = 91
 	// MTLPixelFormatRGB10A2Unorm: A 32-bit packed pixel format with four normalized unsigned integer components: 10-bit red, 10-bit green, 10-bit blue, and 2-bit alpha.
 	MTLPixelFormatRGB10A2Unorm MTLPixelFormat = 90
+	MTLPixelFormatRGB16Float   MTLPixelFormat = 99
+	MTLPixelFormatRGB16Sint    MTLPixelFormat = 98
+	MTLPixelFormatRGB16Snorm   MTLPixelFormat = 96
+	MTLPixelFormatRGB16Uint    MTLPixelFormat = 97
+	MTLPixelFormatRGB16Unorm   MTLPixelFormat = 95
+	MTLPixelFormatRGB32Float   MTLPixelFormat = 122
+	MTLPixelFormatRGB32Sint    MTLPixelFormat = 121
+	MTLPixelFormatRGB32Uint    MTLPixelFormat = 120
+	MTLPixelFormatRGB8Sint     MTLPixelFormat = 48
+	MTLPixelFormatRGB8Snorm    MTLPixelFormat = 46
+	MTLPixelFormatRGB8Uint     MTLPixelFormat = 47
+	MTLPixelFormatRGB8Unorm    MTLPixelFormat = 45
 	// MTLPixelFormatRGB9E5Float: Packed 32-bit format with floating-point color components: 9 bits each for RGB and 5 bits for an exponent shared by RGB, packed into 32 bits.
 	MTLPixelFormatRGB9E5Float MTLPixelFormat = 93
 	// MTLPixelFormatRGBA16Float: Ordinary format with four 16-bit floating-point components in RGBA order.
@@ -3684,6 +3704,30 @@ func (e MTLPixelFormat) String() string {
 		return "MTLPixelFormatRGB10A2Uint"
 	case MTLPixelFormatRGB10A2Unorm:
 		return "MTLPixelFormatRGB10A2Unorm"
+	case MTLPixelFormatRGB16Float:
+		return "MTLPixelFormatRGB16Float"
+	case MTLPixelFormatRGB16Sint:
+		return "MTLPixelFormatRGB16Sint"
+	case MTLPixelFormatRGB16Snorm:
+		return "MTLPixelFormatRGB16Snorm"
+	case MTLPixelFormatRGB16Uint:
+		return "MTLPixelFormatRGB16Uint"
+	case MTLPixelFormatRGB16Unorm:
+		return "MTLPixelFormatRGB16Unorm"
+	case MTLPixelFormatRGB32Float:
+		return "MTLPixelFormatRGB32Float"
+	case MTLPixelFormatRGB32Sint:
+		return "MTLPixelFormatRGB32Sint"
+	case MTLPixelFormatRGB32Uint:
+		return "MTLPixelFormatRGB32Uint"
+	case MTLPixelFormatRGB8Sint:
+		return "MTLPixelFormatRGB8Sint"
+	case MTLPixelFormatRGB8Snorm:
+		return "MTLPixelFormatRGB8Snorm"
+	case MTLPixelFormatRGB8Uint:
+		return "MTLPixelFormatRGB8Uint"
+	case MTLPixelFormatRGB8Unorm:
+		return "MTLPixelFormatRGB8Unorm"
 	case MTLPixelFormatRGB9E5Float:
 		return "MTLPixelFormatRGB9E5Float"
 	case MTLPixelFormatRGBA16Float:
@@ -4458,14 +4502,26 @@ const (
 	MTLTensorDataTypeFloat16  MTLTensorDataType = 16
 	MTLTensorDataTypeFloat32  MTLTensorDataType = 3
 	MTLTensorDataTypeInt16    MTLTensorDataType = 37
-	MTLTensorDataTypeInt32    MTLTensorDataType = 29
-	MTLTensorDataTypeInt4     MTLTensorDataType = 143
-	MTLTensorDataTypeInt8     MTLTensorDataType = 45
-	MTLTensorDataTypeNone     MTLTensorDataType = 0
-	MTLTensorDataTypeUInt16   MTLTensorDataType = 41
-	MTLTensorDataTypeUInt32   MTLTensorDataType = 33
-	MTLTensorDataTypeUInt4    MTLTensorDataType = 144
-	MTLTensorDataTypeUInt8    MTLTensorDataType = 49
+	// MTLTensorDataTypeInt2: A 2-bit signed integer data type.
+	MTLTensorDataTypeInt2  MTLTensorDataType = 150
+	MTLTensorDataTypeInt32 MTLTensorDataType = 29
+	MTLTensorDataTypeInt4  MTLTensorDataType = 143
+	MTLTensorDataTypeInt8  MTLTensorDataType = 45
+	// MTLTensorDataTypeMetalFloat4E2M1: A 4-bit floating point data type with 2 exponent bits, 1 mantissa bit, and 1 sign bit.
+	MTLTensorDataTypeMetalFloat4E2M1 MTLTensorDataType = 148
+	// MTLTensorDataTypeMetalFloat8E4M3: An 8-bit floating point data type with 4 exponent bits, 3 mantissa bits, and 1 sign bit.
+	MTLTensorDataTypeMetalFloat8E4M3 MTLTensorDataType = 142
+	// MTLTensorDataTypeMetalFloat8E5M2: An 8-bit floating point data type with 5 exponent bits, 2 mantissa bits, and 1 sign bit.
+	MTLTensorDataTypeMetalFloat8E5M2 MTLTensorDataType = 141
+	// MTLTensorDataTypeMetalFloat8UE8M0: An 8-bit floating point data type with 8 exponent bits, 0 mantissa bits, and no sign bit.
+	MTLTensorDataTypeMetalFloat8UE8M0 MTLTensorDataType = 145
+	MTLTensorDataTypeNone             MTLTensorDataType = 0
+	MTLTensorDataTypeUInt16           MTLTensorDataType = 41
+	// MTLTensorDataTypeUInt2: A 2-bit unsigned integer data type.
+	MTLTensorDataTypeUInt2  MTLTensorDataType = 149
+	MTLTensorDataTypeUInt32 MTLTensorDataType = 33
+	MTLTensorDataTypeUInt4  MTLTensorDataType = 144
+	MTLTensorDataTypeUInt8  MTLTensorDataType = 49
 )
 
 func (e MTLTensorDataType) String() string {
@@ -4478,16 +4534,28 @@ func (e MTLTensorDataType) String() string {
 		return "MTLTensorDataTypeFloat32"
 	case MTLTensorDataTypeInt16:
 		return "MTLTensorDataTypeInt16"
+	case MTLTensorDataTypeInt2:
+		return "MTLTensorDataTypeInt2"
 	case MTLTensorDataTypeInt32:
 		return "MTLTensorDataTypeInt32"
 	case MTLTensorDataTypeInt4:
 		return "MTLTensorDataTypeInt4"
 	case MTLTensorDataTypeInt8:
 		return "MTLTensorDataTypeInt8"
+	case MTLTensorDataTypeMetalFloat4E2M1:
+		return "MTLTensorDataTypeMetalFloat4E2M1"
+	case MTLTensorDataTypeMetalFloat8E4M3:
+		return "MTLTensorDataTypeMetalFloat8E4M3"
+	case MTLTensorDataTypeMetalFloat8E5M2:
+		return "MTLTensorDataTypeMetalFloat8E5M2"
+	case MTLTensorDataTypeMetalFloat8UE8M0:
+		return "MTLTensorDataTypeMetalFloat8UE8M0"
 	case MTLTensorDataTypeNone:
 		return "MTLTensorDataTypeNone"
 	case MTLTensorDataTypeUInt16:
 		return "MTLTensorDataTypeUInt16"
+	case MTLTensorDataTypeUInt2:
+		return "MTLTensorDataTypeUInt2"
 	case MTLTensorDataTypeUInt32:
 		return "MTLTensorDataTypeUInt32"
 	case MTLTensorDataTypeUInt4:
@@ -4518,6 +4586,27 @@ func (e MTLTensorError) String() string {
 		return "MTLTensorErrorNone"
 	default:
 		return fmt.Sprintf("MTLTensorError(%d)", e)
+	}
+}
+
+// See: https://developer.apple.com/documentation/Metal/MTLTensorPlaneType
+type MTLTensorPlaneType int
+
+const (
+	// MTLTensorPlaneTypeData: The main data plane, which every tensor has
+	MTLTensorPlaneTypeData MTLTensorPlaneType = 0
+	// MTLTensorPlaneTypeScales: The auxiliary plane that stores scale factors for elements in the data plane.
+	MTLTensorPlaneTypeScales MTLTensorPlaneType = 1
+)
+
+func (e MTLTensorPlaneType) String() string {
+	switch e {
+	case MTLTensorPlaneTypeData:
+		return "MTLTensorPlaneTypeData"
+	case MTLTensorPlaneTypeScales:
+		return "MTLTensorPlaneTypeScales"
+	default:
+		return fmt.Sprintf("MTLTensorPlaneType(%d)", e)
 	}
 }
 

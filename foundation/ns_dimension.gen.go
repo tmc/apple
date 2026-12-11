@@ -217,12 +217,8 @@ func NewNSDimensionWithCoder(coder INSCoder) Dimension {
 	return DimensionFromID(rv)
 }
 
-// Deprecated: Use [NewNSDimensionWithCoder] instead.
-//
-//go:fix inline
-func NewDimensionWithCoder(coder INSCoder) Dimension {
-	return NewNSDimensionWithCoder(coder)
-}
+// Deprecated: use NewNSDimensionWithCoder instead.
+var NewDimensionWithCoder = NewNSDimensionWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -239,12 +235,8 @@ func NewNSDimensionWithSymbol(symbol string) Dimension {
 	return DimensionFromID(rv)
 }
 
-// Deprecated: Use [NewNSDimensionWithSymbol] instead.
-//
-//go:fix inline
-func NewDimensionWithSymbol(symbol string) Dimension {
-	return NewNSDimensionWithSymbol(symbol)
-}
+// Deprecated: use NewNSDimensionWithSymbol instead.
+var NewDimensionWithSymbol = NewNSDimensionWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -269,12 +261,8 @@ func NewNSDimensionWithSymbolConverter(symbol string, converter INSUnitConverter
 	return DimensionFromID(rv)
 }
 
-// Deprecated: Use [NewNSDimensionWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewDimensionWithSymbolConverter(symbol string, converter INSUnitConverter) Dimension {
-	return NewNSDimensionWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSDimensionWithSymbolConverter instead.
+var NewDimensionWithSymbolConverter = NewNSDimensionWithSymbolConverter
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.

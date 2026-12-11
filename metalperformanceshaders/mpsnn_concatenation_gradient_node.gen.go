@@ -96,12 +96,8 @@ func NewMPSNNConcatenationGradientNode() MPSNNConcatenationGradientNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNConcatenationGradientNode] instead.
-//
-//go:fix inline
-func NewConcatenationGradientNode() MPSNNConcatenationGradientNode {
-	return NewMPSNNConcatenationGradientNode()
-}
+// Deprecated: use NewMPSNNConcatenationGradientNode instead.
+var NewConcatenationGradientNode = NewMPSNNConcatenationGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNConcatenationGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState(gradientSourceNode IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNConcatenationGradientNode {
@@ -110,12 +106,8 @@ func NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState
 	return MPSNNConcatenationGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState] instead.
-//
-//go:fix inline
-func NewConcatenationGradientNodeWithSourceGradientSourceImageGradientState(gradientSourceNode IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNConcatenationGradientNode {
-	return NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState(gradientSourceNode, sourceImage, gradientState)
-}
+// Deprecated: use NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState instead.
+var NewConcatenationGradientNodeWithSourceGradientSourceImageGradientState = NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNConcatenationGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func (c MPSNNConcatenationGradientNode) InitWithSourceGradientSourceImageGradientState(gradientSourceNode IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNConcatenationGradientNode {

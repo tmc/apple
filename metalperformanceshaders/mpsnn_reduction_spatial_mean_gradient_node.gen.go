@@ -92,12 +92,8 @@ func NewMPSNNReductionSpatialMeanGradientNode() MPSNNReductionSpatialMeanGradien
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReductionSpatialMeanGradientNode] instead.
-//
-//go:fix inline
-func NewReductionSpatialMeanGradientNode() MPSNNReductionSpatialMeanGradientNode {
-	return NewMPSNNReductionSpatialMeanGradientNode()
-}
+// Deprecated: use NewMPSNNReductionSpatialMeanGradientNode instead.
+var NewReductionSpatialMeanGradientNode = NewMPSNNReductionSpatialMeanGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReductionSpatialMeanGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReductionSpatialMeanGradientNode {
@@ -106,12 +102,8 @@ func NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradie
 	return MPSNNReductionSpatialMeanGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState] instead.
-//
-//go:fix inline
-func NewReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReductionSpatialMeanGradientNode {
-	return NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient, sourceImage, gradientState)
-}
+// Deprecated: use NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState instead.
+var NewReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState = NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReductionSpatialMeanGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func (r MPSNNReductionSpatialMeanGradientNode) InitWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReductionSpatialMeanGradientNode {

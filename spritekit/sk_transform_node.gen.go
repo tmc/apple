@@ -57,13 +57,6 @@ func (sc SKTransformNodeClass) Alloc() SKTransformNode {
 //   - [SKTransformNode.SetXRotation]
 //   - [SKTransformNode.YRotation]
 //   - [SKTransformNode.SetYRotation]
-//   - [SKTransformNode.SetEulerAngles]
-//   - [SKTransformNode.SetRotationMatrix]
-//
-// # Reading the Current Rotation
-//
-//   - [SKTransformNode.EulerAngles]
-//   - [SKTransformNode.RotationMatrix]
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode
 type SKTransformNode struct {
@@ -88,13 +81,6 @@ func SKTransformNodeFromID(id objc.ID) SKTransformNode {
 //   - [ISKTransformNode.SetXRotation]
 //   - [ISKTransformNode.YRotation]
 //   - [ISKTransformNode.SetYRotation]
-//   - [ISKTransformNode.SetEulerAngles]
-//   - [ISKTransformNode.SetRotationMatrix]
-//
-// # Reading the Current Rotation
-//
-//   - [ISKTransformNode.EulerAngles]
-//   - [ISKTransformNode.RotationMatrix]
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode
 type ISKTransformNode interface {
@@ -106,13 +92,6 @@ type ISKTransformNode interface {
 	SetXRotation(value float64)
 	YRotation() float64
 	SetYRotation(value float64)
-	SetEulerAngles(euler Vector_float3)
-	SetRotationMatrix(rotationMatrix [3][4]float32)
-
-	// Topic: Reading the Current Rotation
-
-	EulerAngles() Vector_float3
-	RotationMatrix() [3][4]float32
 }
 
 // Init initializes the instance.
@@ -134,12 +113,8 @@ func NewSKTransformNode() SKTransformNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKTransformNode] instead.
-//
-//go:fix inline
-func NewTransformNode() SKTransformNode {
-	return NewSKTransformNode()
-}
+// Deprecated: use NewSKTransformNode instead.
+var NewTransformNode = NewSKTransformNode
 
 // Called when a node is initialized from an .sks file.
 //
@@ -150,12 +125,8 @@ func NewSKTransformNodeWithCoder(aDecoder foundation.INSCoder) SKTransformNode {
 	return SKTransformNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKTransformNodeWithCoder] instead.
-//
-//go:fix inline
-func NewTransformNodeWithCoder(aDecoder foundation.INSCoder) SKTransformNode {
-	return NewSKTransformNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKTransformNodeWithCoder instead.
+var NewTransformNodeWithCoder = NewSKTransformNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -180,12 +151,8 @@ func NewSKTransformNodeWithFileNamed(filename string) SKTransformNode {
 	return SKTransformNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKTransformNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewTransformNodeWithFileNamed(filename string) SKTransformNode {
-	return NewSKTransformNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKTransformNodeWithFileNamed instead.
+var NewTransformNodeWithFileNamed = NewSKTransformNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKTransformNode, error) {
@@ -201,34 +168,8 @@ func NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError(filename string,
 	return SKTransformNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewTransformNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKTransformNode, error) {
-	return NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
-
-// See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/setEulerAngles(_:)
-func (t SKTransformNode) SetEulerAngles(euler Vector_float3) {
-	objc.Send[struct{}](t.ID, objc.Sel("setEulerAngles:"), euler)
-}
-
-// See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/setRotationMatrix(_:)
-func (t SKTransformNode) SetRotationMatrix(rotationMatrix [3][4]float32) {
-	objc.Send[struct{}](t.ID, objc.Sel("setRotationMatrix:"), rotationMatrix)
-}
-
-// See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/eulerAngles()
-func (t SKTransformNode) EulerAngles() Vector_float3 {
-	rv := objc.Send[Vector_float3](t.ID, objc.Sel("eulerAngles"))
-	return Vector_float3(rv)
-}
-
-// See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/rotationMatrix()
-func (t SKTransformNode) RotationMatrix() [3][4]float32 {
-	rv := objc.Send[[3][4]float32](t.ID, objc.Sel("rotationMatrix"))
-	return [3][4]float32(rv)
-}
+// Deprecated: use NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewTransformNodeWithFileNamedSecurelyWithClassesAndError = NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/xRotation
 func (t SKTransformNode) XRotation() float64 {

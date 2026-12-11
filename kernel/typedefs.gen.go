@@ -1893,9 +1893,6 @@ type DriverType [36]byte
 // See: https://developer.apple.com/documentation/kernel/drivertypeptr
 type DriverTypePtr = unsafe.Pointer
 
-// See: https://developer.apple.com/documentation/kernel/duration
-type Duration = int32
-
 // See: https://developer.apple.com/documentation/kernel/efi_boolean
 type EFI_BOOLEAN = uint8
 
@@ -3886,18 +3883,12 @@ type IOUSBHIDReportDesc [3]byte
 // See: https://developer.apple.com/documentation/kernel/iousbhidreportdescptr
 type IOUSBHIDReportDescPtr = *IOUSBHIDReportDesc
 
-// See: https://developer.apple.com/documentation/kernel/iousbhostcidoorbell
-type IOUSBHostCIDoorbell = uint32
-
 // See: https://developer.apple.com/documentation/kernel/iousbhostcimessage
 // IOUSBHostCIMessage is opaque storage with the size and alignment C gives IOUSBHostCIMessage:
 // 16 bytes. C declares a record here, not a handle, so a
 // pointer-width rendering would hand the framework eight bytes to write
 // 16 into.
 type IOUSBHostCIMessage [16]byte
-
-// See: https://developer.apple.com/documentation/kernel/iousbhostciportstatus
-type IOUSBHostCIPortStatus = uint32
 
 // See: https://developer.apple.com/documentation/kernel/iousbhostciuserclientversion
 type IOUSBHostCIUserClientVersion = int
@@ -10557,7 +10548,7 @@ type Vector_uchar8 = uint8
 type Vector_uint4 = [4]uint32
 
 // See: https://developer.apple.com/documentation/kernel/vector_ushort4
-type Vector_ushort4 = uint16
+type Vector_ushort4 = [4]uint16
 
 // See: https://developer.apple.com/documentation/kernel/vfs_context_bptr_t
 type Vfs_context_bptr_t = uintptr
@@ -12175,9 +12166,6 @@ type Ifmultiaddr = Ifmultiaddr_t
 // IfnetBptr is a Go-name alias for Ifnet_bptr_t.
 type IfnetBptr = Ifnet_bptr_t
 
-// IfnetFamily is a Go-name alias for Ifnet_family_t.
-type IfnetFamily = Ifnet_family_t
-
 // IfnetFilterBptr is a Go-name alias for Ifnet_filter_bptr_t.
 type IfnetFilterBptr = Ifnet_filter_bptr_t
 
@@ -12213,9 +12201,6 @@ type IfnetRefRef = Ifnet_ref_ref_t
 
 // IfnetRef is a Go-name alias for Ifnet_ref_t.
 type IfnetRef = Ifnet_ref_t
-
-// Ifnet is a Go-name alias for Ifnet_t.
-type Ifnet = Ifnet_t
 
 // In6Clat46EvhdlrCode is a Go-name alias for In6_clat46_evhdlr_code_t.
 type In6Clat46EvhdlrCode = In6_clat46_evhdlr_code_t
@@ -12462,9 +12447,6 @@ type KdBuf = Kd_buf
 
 // KdBufArgtype is a Go-name alias for Kd_buf_argtype.
 type KdBufArgtype = Kd_buf_argtype
-
-// KdCallback is a Go-name alias for Kd_callback_t.
-type KdCallback = Kd_callback_t
 
 // KdCallbackType is a Go-name alias for Kd_callback_type.
 type KdCallbackType = Kd_callback_type
@@ -13087,9 +13069,6 @@ type MbufTrafficClass = Mbuf_traffic_class_t
 // MbufTsoRequestFlags is a Go-name alias for Mbuf_tso_request_flags_t.
 type MbufTsoRequestFlags = Mbuf_tso_request_flags_t
 
-// MbufType is a Go-name alias for Mbuf_type_t.
-type MbufType = Mbuf_type_t
-
 // MccEccEvent is a Go-name alias for Mcc_ecc_event_t.
 type MccEccEvent = Mcc_ecc_event_t
 
@@ -13603,9 +13582,6 @@ type ProcessorSetPort = Processor_set_port_t
 // ProcessorSet is a Go-name alias for Processor_set_t.
 type ProcessorSet = Processor_set_t
 
-// Processor is a Go-name alias for Processor_t.
-type Processor = Processor_t
-
 // ProtocolFamily is a Go-name alias for Protocol_family_t.
 type ProtocolFamily = Protocol_family_t
 
@@ -13866,9 +13842,6 @@ type SockoptRefRef = Sockopt_ref_ref_t
 
 // SockoptRef is a Go-name alias for Sockopt_ref_t.
 type SockoptRef = Sockopt_ref_t
-
-// Sockopt is a Go-name alias for Sockopt_t.
-type Sockopt = Sockopt_t
 
 // Speed is a Go-name alias for Speed_t.
 type Speed = Speed_t
@@ -14164,9 +14137,6 @@ type TaskSpecialPort = Task_special_port_t
 // TaskSuspensionToken is a Go-name alias for Task_suspension_token_t.
 type TaskSuspensionToken = Task_suspension_token_t
 
-// Task is a Go-name alias for Task_t.
-type Task = Task_t
-
 // TaskThreadTimesInfoData is a Go-name alias for Task_thread_times_info_data_t.
 type TaskThreadTimesInfoData = Task_thread_times_info_data_t
 
@@ -14253,9 +14223,6 @@ type ThreadBasicInfoData = Thread_basic_info_data_t
 
 // ThreadBasicInfo is a Go-name alias for Thread_basic_info_t.
 type ThreadBasicInfo = Thread_basic_info_t
-
-// ThreadCallOptions is a Go-name alias for Thread_call_options_t.
-type ThreadCallOptions = Thread_call_options_t
 
 // ThreadCallParam is a Go-name alias for Thread_call_param_t.
 type ThreadCallParam = Thread_call_param_t

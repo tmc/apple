@@ -4,12 +4,14 @@ package coreaudio
 
 import (
 	"fmt"
+	"math"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/coreaudiotypes"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/dispatch"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/objc"
 )
 
@@ -103,6 +105,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the CoreAudio C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the CoreAudio C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the CoreAudio symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -129,22 +145,32 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _audioConvertHostTimeToNanos func(inHostTime uint64) uint64
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+var _audioConvertHostTimeToNanosSymbol uintptr
 var _audioConvertHostTimeToNanosErr error
 
 // TryAudioConvertHostTimeToNanos is like [AudioConvertHostTimeToNanos] but returns an error
 // instead of panicking if AudioConvertHostTimeToNanos is unavailable at run time.
 func TryAudioConvertHostTimeToNanos(inHostTime uint64) (uint64, error) {
-	if _audioConvertHostTimeToNanos == nil {
+	if _audioConvertHostTimeToNanosSymbol == 0 {
 		return 0, symbolCallError("AudioConvertHostTimeToNanos", "10.0", _audioConvertHostTimeToNanosErr)
 	}
-	return _audioConvertHostTimeToNanos(inHostTime), nil
+	_r1 := appleffi.Call1(_audioConvertHostTimeToNanosSymbol, uintptr(inHostTime))
+	return uint64(_r1), nil
 }
 
 // AudioConvertHostTimeToNanos.
 //
 // It panics if AudioConvertHostTimeToNanos is unavailable at run time;
 // use [TryAudioConvertHostTimeToNanos] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioConvertHostTimeToNanos(_:)
 func AudioConvertHostTimeToNanos(inHostTime uint64) uint64 {
@@ -155,22 +181,25 @@ func AudioConvertHostTimeToNanos(inHostTime uint64) uint64 {
 	return result
 }
 
-var _audioConvertNanosToHostTime func(inNanos uint64) uint64
+var _audioConvertNanosToHostTimeSymbol uintptr
 var _audioConvertNanosToHostTimeErr error
 
 // TryAudioConvertNanosToHostTime is like [AudioConvertNanosToHostTime] but returns an error
 // instead of panicking if AudioConvertNanosToHostTime is unavailable at run time.
 func TryAudioConvertNanosToHostTime(inNanos uint64) (uint64, error) {
-	if _audioConvertNanosToHostTime == nil {
+	if _audioConvertNanosToHostTimeSymbol == 0 {
 		return 0, symbolCallError("AudioConvertNanosToHostTime", "10.0", _audioConvertNanosToHostTimeErr)
 	}
-	return _audioConvertNanosToHostTime(inNanos), nil
+	_r1 := appleffi.Call1(_audioConvertNanosToHostTimeSymbol, uintptr(inNanos))
+	return uint64(_r1), nil
 }
 
 // AudioConvertNanosToHostTime.
 //
 // It panics if AudioConvertNanosToHostTime is unavailable at run time;
 // use [TryAudioConvertNanosToHostTime] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioConvertNanosToHostTime(_:)
 func AudioConvertNanosToHostTime(inNanos uint64) uint64 {
@@ -197,6 +226,8 @@ func TryAudioDeviceAddIOProc(inDevice AudioDeviceID, inProc AudioDeviceIOProc, i
 //
 // It panics if AudioDeviceAddIOProc is unavailable at run time;
 // use [TryAudioDeviceAddIOProc] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -226,6 +257,8 @@ func TryAudioDeviceAddPropertyListener(inDevice AudioDeviceID, inChannel uint32,
 // It panics if AudioDeviceAddPropertyListener is unavailable at run time;
 // use [TryAudioDeviceAddPropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceAddPropertyListener
@@ -253,6 +286,8 @@ func TryAudioDeviceCreateIOProcID(inDevice AudioObjectID, inProc AudioDeviceIOPr
 //
 // It panics if AudioDeviceCreateIOProcID is unavailable at run time;
 // use [TryAudioDeviceCreateIOProcID] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceCreateIOProcID(_:_:_:_:)
 func AudioDeviceCreateIOProcID(inDevice AudioObjectID, inProc AudioDeviceIOProc, inClientData unsafe.Pointer, outIOProcID *AudioDeviceIOProcID) int32 {
@@ -285,6 +320,8 @@ func TryAudioDeviceCreateIOProcIDWithBlock(outIOProcID *AudioDeviceIOProcID, inD
 // It panics if AudioDeviceCreateIOProcIDWithBlock is unavailable at run time;
 // use [TryAudioDeviceCreateIOProcIDWithBlock] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceCreateIOProcIDWithBlock(_:_:_:_:)
 func AudioDeviceCreateIOProcIDWithBlock(outIOProcID *AudioDeviceIOProcID, inDevice AudioObjectID, inDispatchQueue dispatch.Queue, inIOBlock AudioDeviceIOBlock) int32 {
 	result, callErr := TryAudioDeviceCreateIOProcIDWithBlock(outIOProcID, inDevice, inDispatchQueue, inIOBlock)
@@ -311,6 +348,8 @@ func TryAudioDeviceDestroyIOProcID(inDevice AudioObjectID, inIOProcID AudioDevic
 // It panics if AudioDeviceDestroyIOProcID is unavailable at run time;
 // use [TryAudioDeviceDestroyIOProcID] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceDestroyIOProcID(_:_:)
 func AudioDeviceDestroyIOProcID(inDevice AudioObjectID, inIOProcID AudioDeviceIOProcID) int32 {
 	result, callErr := TryAudioDeviceDestroyIOProcID(inDevice, inIOProcID)
@@ -320,22 +359,25 @@ func AudioDeviceDestroyIOProcID(inDevice AudioObjectID, inIOProcID AudioDeviceIO
 	return result
 }
 
-var _audioDeviceGetCurrentTime func(inDevice AudioObjectID, outTime *coreaudiotypes.AudioTimeStamp) int32
+var _audioDeviceGetCurrentTimeSymbol uintptr
 var _audioDeviceGetCurrentTimeErr error
 
 // TryAudioDeviceGetCurrentTime is like [AudioDeviceGetCurrentTime] but returns an error
 // instead of panicking if AudioDeviceGetCurrentTime is unavailable at run time.
 func TryAudioDeviceGetCurrentTime(inDevice AudioObjectID, outTime *coreaudiotypes.AudioTimeStamp) (int32, error) {
-	if _audioDeviceGetCurrentTime == nil {
+	if _audioDeviceGetCurrentTimeSymbol == 0 {
 		return 0, symbolCallError("AudioDeviceGetCurrentTime", "10.0", _audioDeviceGetCurrentTimeErr)
 	}
-	return _audioDeviceGetCurrentTime(inDevice, outTime), nil
+	_r1 := appleffi.Call2(_audioDeviceGetCurrentTimeSymbol, uintptr(inDevice), uintptr(unsafe.Pointer(outTime)))
+	return int32(_r1), nil
 }
 
 // AudioDeviceGetCurrentTime.
 //
 // It panics if AudioDeviceGetCurrentTime is unavailable at run time;
 // use [TryAudioDeviceGetCurrentTime] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceGetCurrentTime(_:_:)
 func AudioDeviceGetCurrentTime(inDevice AudioObjectID, outTime *coreaudiotypes.AudioTimeStamp) int32 {
@@ -346,22 +388,25 @@ func AudioDeviceGetCurrentTime(inDevice AudioObjectID, outTime *coreaudiotypes.A
 	return result
 }
 
-var _audioDeviceGetNearestStartTime func(inDevice AudioObjectID, ioRequestedStartTime *coreaudiotypes.AudioTimeStamp, inFlags uint32) int32
+var _audioDeviceGetNearestStartTimeSymbol uintptr
 var _audioDeviceGetNearestStartTimeErr error
 
 // TryAudioDeviceGetNearestStartTime is like [AudioDeviceGetNearestStartTime] but returns an error
 // instead of panicking if AudioDeviceGetNearestStartTime is unavailable at run time.
 func TryAudioDeviceGetNearestStartTime(inDevice AudioObjectID, ioRequestedStartTime *coreaudiotypes.AudioTimeStamp, inFlags uint32) (int32, error) {
-	if _audioDeviceGetNearestStartTime == nil {
+	if _audioDeviceGetNearestStartTimeSymbol == 0 {
 		return 0, symbolCallError("AudioDeviceGetNearestStartTime", "10.3", _audioDeviceGetNearestStartTimeErr)
 	}
-	return _audioDeviceGetNearestStartTime(inDevice, ioRequestedStartTime, inFlags), nil
+	_r1 := appleffi.Call3(_audioDeviceGetNearestStartTimeSymbol, uintptr(inDevice), uintptr(unsafe.Pointer(ioRequestedStartTime)), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // AudioDeviceGetNearestStartTime.
 //
 // It panics if AudioDeviceGetNearestStartTime is unavailable at run time;
 // use [TryAudioDeviceGetNearestStartTime] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceGetNearestStartTime(_:_:_:)
 func AudioDeviceGetNearestStartTime(inDevice AudioObjectID, ioRequestedStartTime *coreaudiotypes.AudioTimeStamp, inFlags uint32) int32 {
@@ -372,22 +417,25 @@ func AudioDeviceGetNearestStartTime(inDevice AudioObjectID, ioRequestedStartTime
 	return result
 }
 
-var _audioDeviceGetProperty func(inDevice AudioDeviceID, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioDeviceGetPropertySymbol uintptr
 var _audioDeviceGetPropertyErr error
 
 // TryAudioDeviceGetProperty is like [AudioDeviceGetProperty] but returns an error
 // instead of panicking if AudioDeviceGetProperty is unavailable at run time.
 func TryAudioDeviceGetProperty(inDevice AudioDeviceID, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioDeviceGetProperty == nil {
+	if _audioDeviceGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioDeviceGetProperty", "10.0", _audioDeviceGetPropertyErr)
 	}
-	return _audioDeviceGetProperty(inDevice, inChannel, isInput, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call6(_audioDeviceGetPropertySymbol, uintptr(inDevice), uintptr(inChannel), ffiBoolToUintptr(isInput), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioDeviceGetProperty.
 //
 // It panics if AudioDeviceGetProperty is unavailable at run time;
 // use [TryAudioDeviceGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -400,22 +448,25 @@ func AudioDeviceGetProperty(inDevice AudioDeviceID, inChannel uint32, isInput bo
 	return result
 }
 
-var _audioDeviceGetPropertyInfo func(inDevice AudioDeviceID, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, outSize *uint32, outWritable *bool) int32
+var _audioDeviceGetPropertyInfoSymbol uintptr
 var _audioDeviceGetPropertyInfoErr error
 
 // TryAudioDeviceGetPropertyInfo is like [AudioDeviceGetPropertyInfo] but returns an error
 // instead of panicking if AudioDeviceGetPropertyInfo is unavailable at run time.
 func TryAudioDeviceGetPropertyInfo(inDevice AudioDeviceID, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _audioDeviceGetPropertyInfo == nil {
+	if _audioDeviceGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioDeviceGetPropertyInfo", "10.0", _audioDeviceGetPropertyInfoErr)
 	}
-	return _audioDeviceGetPropertyInfo(inDevice, inChannel, isInput, inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call6(_audioDeviceGetPropertyInfoSymbol, uintptr(inDevice), uintptr(inChannel), ffiBoolToUintptr(isInput), uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioDeviceGetPropertyInfo.
 //
 // It panics if AudioDeviceGetPropertyInfo is unavailable at run time;
 // use [TryAudioDeviceGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -428,22 +479,25 @@ func AudioDeviceGetPropertyInfo(inDevice AudioDeviceID, inChannel uint32, isInpu
 	return result
 }
 
-var _audioDeviceRead func(inDevice AudioDeviceID, inStartTime *coreaudiotypes.AudioTimeStamp, outData *coreaudiotypes.AudioBufferList) int32
+var _audioDeviceReadSymbol uintptr
 var _audioDeviceReadErr error
 
 // TryAudioDeviceRead is like [AudioDeviceRead] but returns an error
 // instead of panicking if AudioDeviceRead is unavailable at run time.
 func TryAudioDeviceRead(inDevice AudioDeviceID, inStartTime *coreaudiotypes.AudioTimeStamp, outData *coreaudiotypes.AudioBufferList) (int32, error) {
-	if _audioDeviceRead == nil {
+	if _audioDeviceReadSymbol == 0 {
 		return 0, symbolCallError("AudioDeviceRead", "10.1", _audioDeviceReadErr)
 	}
-	return _audioDeviceRead(inDevice, inStartTime, outData), nil
+	_r1 := appleffi.Call3(_audioDeviceReadSymbol, uintptr(inDevice), uintptr(unsafe.Pointer(inStartTime)), uintptr(unsafe.Pointer(outData)))
+	return int32(_r1), nil
 }
 
 // AudioDeviceRead.
 //
 // It panics if AudioDeviceRead is unavailable at run time;
 // use [TryAudioDeviceRead] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -473,6 +527,8 @@ func TryAudioDeviceRemoveIOProc(inDevice AudioDeviceID, inProc AudioDeviceIOProc
 // It panics if AudioDeviceRemoveIOProc is unavailable at run time;
 // use [TryAudioDeviceRemoveIOProc] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceRemoveIOProc
@@ -501,6 +557,8 @@ func TryAudioDeviceRemovePropertyListener(inDevice AudioDeviceID, inChannel uint
 // It panics if AudioDeviceRemovePropertyListener is unavailable at run time;
 // use [TryAudioDeviceRemovePropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceRemovePropertyListener
@@ -512,22 +570,25 @@ func AudioDeviceRemovePropertyListener(inDevice AudioDeviceID, inChannel uint32,
 	return result
 }
 
-var _audioDeviceSetProperty func(inDevice AudioDeviceID, inWhen *coreaudiotypes.AudioTimeStamp, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioDeviceSetPropertySymbol uintptr
 var _audioDeviceSetPropertyErr error
 
 // TryAudioDeviceSetProperty is like [AudioDeviceSetProperty] but returns an error
 // instead of panicking if AudioDeviceSetProperty is unavailable at run time.
 func TryAudioDeviceSetProperty(inDevice AudioDeviceID, inWhen *coreaudiotypes.AudioTimeStamp, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioDeviceSetProperty == nil {
+	if _audioDeviceSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioDeviceSetProperty", "10.0", _audioDeviceSetPropertyErr)
 	}
-	return _audioDeviceSetProperty(inDevice, inWhen, inChannel, isInput, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call7(_audioDeviceSetPropertySymbol, uintptr(inDevice), uintptr(unsafe.Pointer(inWhen)), uintptr(inChannel), ffiBoolToUintptr(isInput), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioDeviceSetProperty.
 //
 // It panics if AudioDeviceSetProperty is unavailable at run time;
 // use [TryAudioDeviceSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -557,6 +618,8 @@ func TryAudioDeviceStart(inDevice AudioObjectID, inProcID AudioDeviceIOProcID) (
 // It panics if AudioDeviceStart is unavailable at run time;
 // use [TryAudioDeviceStart] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceStart(_:_:)
 func AudioDeviceStart(inDevice AudioObjectID, inProcID AudioDeviceIOProcID) int32 {
 	result, callErr := TryAudioDeviceStart(inDevice, inProcID)
@@ -582,6 +645,8 @@ func TryAudioDeviceStartAtTime(inDevice AudioObjectID, inProcID AudioDeviceIOPro
 //
 // It panics if AudioDeviceStartAtTime is unavailable at run time;
 // use [TryAudioDeviceStartAtTime] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceStartAtTime(_:_:_:_:)
 func AudioDeviceStartAtTime(inDevice AudioObjectID, inProcID AudioDeviceIOProcID, ioRequestedStartTime *coreaudiotypes.AudioTimeStamp, inFlags uint32) int32 {
@@ -609,6 +674,8 @@ func TryAudioDeviceStop(inDevice AudioObjectID, inProcID AudioDeviceIOProcID) (i
 // It panics if AudioDeviceStop is unavailable at run time;
 // use [TryAudioDeviceStop] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceStop(_:_:)
 func AudioDeviceStop(inDevice AudioObjectID, inProcID AudioDeviceIOProcID) int32 {
 	result, callErr := TryAudioDeviceStop(inDevice, inProcID)
@@ -618,22 +685,25 @@ func AudioDeviceStop(inDevice AudioObjectID, inProcID AudioDeviceIOProcID) int32
 	return result
 }
 
-var _audioDeviceTranslateTime func(inDevice AudioObjectID, inTime *coreaudiotypes.AudioTimeStamp, outTime *coreaudiotypes.AudioTimeStamp) int32
+var _audioDeviceTranslateTimeSymbol uintptr
 var _audioDeviceTranslateTimeErr error
 
 // TryAudioDeviceTranslateTime is like [AudioDeviceTranslateTime] but returns an error
 // instead of panicking if AudioDeviceTranslateTime is unavailable at run time.
 func TryAudioDeviceTranslateTime(inDevice AudioObjectID, inTime *coreaudiotypes.AudioTimeStamp, outTime *coreaudiotypes.AudioTimeStamp) (int32, error) {
-	if _audioDeviceTranslateTime == nil {
+	if _audioDeviceTranslateTimeSymbol == 0 {
 		return 0, symbolCallError("AudioDeviceTranslateTime", "10.0", _audioDeviceTranslateTimeErr)
 	}
-	return _audioDeviceTranslateTime(inDevice, inTime, outTime), nil
+	_r1 := appleffi.Call3(_audioDeviceTranslateTimeSymbol, uintptr(inDevice), uintptr(unsafe.Pointer(inTime)), uintptr(unsafe.Pointer(outTime)))
+	return int32(_r1), nil
 }
 
 // AudioDeviceTranslateTime.
 //
 // It panics if AudioDeviceTranslateTime is unavailable at run time;
 // use [TryAudioDeviceTranslateTime] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceTranslateTime(_:_:_:)
 func AudioDeviceTranslateTime(inDevice AudioObjectID, inTime *coreaudiotypes.AudioTimeStamp, outTime *coreaudiotypes.AudioTimeStamp) int32 {
@@ -644,16 +714,17 @@ func AudioDeviceTranslateTime(inDevice AudioObjectID, inTime *coreaudiotypes.Aud
 	return result
 }
 
-var _audioDriverPlugInClose func(inDevice AudioDeviceID) int32
+var _audioDriverPlugInCloseSymbol uintptr
 var _audioDriverPlugInCloseErr error
 
 // TryAudioDriverPlugInClose is like [AudioDriverPlugInClose] but returns an error
 // instead of panicking if AudioDriverPlugInClose is unavailable at run time.
 func TryAudioDriverPlugInClose(inDevice AudioDeviceID) (int32, error) {
-	if _audioDriverPlugInClose == nil {
+	if _audioDriverPlugInCloseSymbol == 0 {
 		return 0, symbolCallError("AudioDriverPlugInClose", "", _audioDriverPlugInCloseErr)
 	}
-	return _audioDriverPlugInClose(inDevice), nil
+	_r1 := appleffi.Call1(_audioDriverPlugInCloseSymbol, uintptr(inDevice))
+	return int32(_r1), nil
 }
 
 // AudioDriverPlugInClose.
@@ -670,16 +741,17 @@ func AudioDriverPlugInClose(inDevice AudioDeviceID) int32 {
 	return result
 }
 
-var _audioDriverPlugInDeviceGetProperty func(inDevice AudioDeviceID, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioDriverPlugInDeviceGetPropertySymbol uintptr
 var _audioDriverPlugInDeviceGetPropertyErr error
 
 // TryAudioDriverPlugInDeviceGetProperty is like [AudioDriverPlugInDeviceGetProperty] but returns an error
 // instead of panicking if AudioDriverPlugInDeviceGetProperty is unavailable at run time.
 func TryAudioDriverPlugInDeviceGetProperty(inDevice AudioDeviceID, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioDriverPlugInDeviceGetProperty == nil {
+	if _audioDriverPlugInDeviceGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioDriverPlugInDeviceGetProperty", "", _audioDriverPlugInDeviceGetPropertyErr)
 	}
-	return _audioDriverPlugInDeviceGetProperty(inDevice, inChannel, isInput, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call6(_audioDriverPlugInDeviceGetPropertySymbol, uintptr(inDevice), uintptr(inChannel), ffiBoolToUintptr(isInput), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioDriverPlugInDeviceGetProperty.
@@ -696,16 +768,17 @@ func AudioDriverPlugInDeviceGetProperty(inDevice AudioDeviceID, inChannel uint32
 	return result
 }
 
-var _audioDriverPlugInDeviceGetPropertyInfo func(inDevice AudioDeviceID, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, outSize *uint32, outWritable *bool) int32
+var _audioDriverPlugInDeviceGetPropertyInfoSymbol uintptr
 var _audioDriverPlugInDeviceGetPropertyInfoErr error
 
 // TryAudioDriverPlugInDeviceGetPropertyInfo is like [AudioDriverPlugInDeviceGetPropertyInfo] but returns an error
 // instead of panicking if AudioDriverPlugInDeviceGetPropertyInfo is unavailable at run time.
 func TryAudioDriverPlugInDeviceGetPropertyInfo(inDevice AudioDeviceID, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _audioDriverPlugInDeviceGetPropertyInfo == nil {
+	if _audioDriverPlugInDeviceGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioDriverPlugInDeviceGetPropertyInfo", "", _audioDriverPlugInDeviceGetPropertyInfoErr)
 	}
-	return _audioDriverPlugInDeviceGetPropertyInfo(inDevice, inChannel, isInput, inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call6(_audioDriverPlugInDeviceGetPropertyInfoSymbol, uintptr(inDevice), uintptr(inChannel), ffiBoolToUintptr(isInput), uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioDriverPlugInDeviceGetPropertyInfo.
@@ -722,16 +795,17 @@ func AudioDriverPlugInDeviceGetPropertyInfo(inDevice AudioDeviceID, inChannel ui
 	return result
 }
 
-var _audioDriverPlugInDeviceSetProperty func(inDevice AudioDeviceID, inWhen *coreaudiotypes.AudioTimeStamp, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioDriverPlugInDeviceSetPropertySymbol uintptr
 var _audioDriverPlugInDeviceSetPropertyErr error
 
 // TryAudioDriverPlugInDeviceSetProperty is like [AudioDriverPlugInDeviceSetProperty] but returns an error
 // instead of panicking if AudioDriverPlugInDeviceSetProperty is unavailable at run time.
 func TryAudioDriverPlugInDeviceSetProperty(inDevice AudioDeviceID, inWhen *coreaudiotypes.AudioTimeStamp, inChannel uint32, isInput bool, inPropertyID AudioDevicePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioDriverPlugInDeviceSetProperty == nil {
+	if _audioDriverPlugInDeviceSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioDriverPlugInDeviceSetProperty", "", _audioDriverPlugInDeviceSetPropertyErr)
 	}
-	return _audioDriverPlugInDeviceSetProperty(inDevice, inWhen, inChannel, isInput, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call7(_audioDriverPlugInDeviceSetPropertySymbol, uintptr(inDevice), uintptr(unsafe.Pointer(inWhen)), uintptr(inChannel), ffiBoolToUintptr(isInput), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioDriverPlugInDeviceSetProperty.
@@ -748,16 +822,17 @@ func AudioDriverPlugInDeviceSetProperty(inDevice AudioDeviceID, inWhen *coreaudi
 	return result
 }
 
-var _audioDriverPlugInOpen func(inHostInfo *AudioDriverPlugInHostInfo) int32
+var _audioDriverPlugInOpenSymbol uintptr
 var _audioDriverPlugInOpenErr error
 
 // TryAudioDriverPlugInOpen is like [AudioDriverPlugInOpen] but returns an error
 // instead of panicking if AudioDriverPlugInOpen is unavailable at run time.
 func TryAudioDriverPlugInOpen(inHostInfo *AudioDriverPlugInHostInfo) (int32, error) {
-	if _audioDriverPlugInOpen == nil {
+	if _audioDriverPlugInOpenSymbol == 0 {
 		return 0, symbolCallError("AudioDriverPlugInOpen", "", _audioDriverPlugInOpenErr)
 	}
-	return _audioDriverPlugInOpen(inHostInfo), nil
+	_r1 := appleffi.Call1(_audioDriverPlugInOpenSymbol, uintptr(unsafe.Pointer(inHostInfo)))
+	return int32(_r1), nil
 }
 
 // AudioDriverPlugInOpen.
@@ -774,16 +849,17 @@ func AudioDriverPlugInOpen(inHostInfo *AudioDriverPlugInHostInfo) int32 {
 	return result
 }
 
-var _audioDriverPlugInStreamGetProperty func(inDevice AudioDeviceID, inIOAudioStream uint32, inChannel uint32, inPropertyID AudioDevicePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioDriverPlugInStreamGetPropertySymbol uintptr
 var _audioDriverPlugInStreamGetPropertyErr error
 
 // TryAudioDriverPlugInStreamGetProperty is like [AudioDriverPlugInStreamGetProperty] but returns an error
 // instead of panicking if AudioDriverPlugInStreamGetProperty is unavailable at run time.
 func TryAudioDriverPlugInStreamGetProperty(inDevice AudioDeviceID, inIOAudioStream uint32, inChannel uint32, inPropertyID AudioDevicePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioDriverPlugInStreamGetProperty == nil {
+	if _audioDriverPlugInStreamGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioDriverPlugInStreamGetProperty", "", _audioDriverPlugInStreamGetPropertyErr)
 	}
-	return _audioDriverPlugInStreamGetProperty(inDevice, inIOAudioStream, inChannel, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call6(_audioDriverPlugInStreamGetPropertySymbol, uintptr(inDevice), uintptr(inIOAudioStream), uintptr(inChannel), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioDriverPlugInStreamGetProperty.
@@ -800,16 +876,17 @@ func AudioDriverPlugInStreamGetProperty(inDevice AudioDeviceID, inIOAudioStream 
 	return result
 }
 
-var _audioDriverPlugInStreamGetPropertyInfo func(inDevice AudioDeviceID, inIOAudioStream uint32, inChannel uint32, inPropertyID AudioDevicePropertyID, outSize *uint32, outWritable *bool) int32
+var _audioDriverPlugInStreamGetPropertyInfoSymbol uintptr
 var _audioDriverPlugInStreamGetPropertyInfoErr error
 
 // TryAudioDriverPlugInStreamGetPropertyInfo is like [AudioDriverPlugInStreamGetPropertyInfo] but returns an error
 // instead of panicking if AudioDriverPlugInStreamGetPropertyInfo is unavailable at run time.
 func TryAudioDriverPlugInStreamGetPropertyInfo(inDevice AudioDeviceID, inIOAudioStream uint32, inChannel uint32, inPropertyID AudioDevicePropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _audioDriverPlugInStreamGetPropertyInfo == nil {
+	if _audioDriverPlugInStreamGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioDriverPlugInStreamGetPropertyInfo", "", _audioDriverPlugInStreamGetPropertyInfoErr)
 	}
-	return _audioDriverPlugInStreamGetPropertyInfo(inDevice, inIOAudioStream, inChannel, inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call6(_audioDriverPlugInStreamGetPropertyInfoSymbol, uintptr(inDevice), uintptr(inIOAudioStream), uintptr(inChannel), uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioDriverPlugInStreamGetPropertyInfo.
@@ -826,16 +903,17 @@ func AudioDriverPlugInStreamGetPropertyInfo(inDevice AudioDeviceID, inIOAudioStr
 	return result
 }
 
-var _audioDriverPlugInStreamSetProperty func(inDevice AudioDeviceID, inIOAudioStream uint32, inWhen *coreaudiotypes.AudioTimeStamp, inChannel uint32, inPropertyID AudioDevicePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioDriverPlugInStreamSetPropertySymbol uintptr
 var _audioDriverPlugInStreamSetPropertyErr error
 
 // TryAudioDriverPlugInStreamSetProperty is like [AudioDriverPlugInStreamSetProperty] but returns an error
 // instead of panicking if AudioDriverPlugInStreamSetProperty is unavailable at run time.
 func TryAudioDriverPlugInStreamSetProperty(inDevice AudioDeviceID, inIOAudioStream uint32, inWhen *coreaudiotypes.AudioTimeStamp, inChannel uint32, inPropertyID AudioDevicePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioDriverPlugInStreamSetProperty == nil {
+	if _audioDriverPlugInStreamSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioDriverPlugInStreamSetProperty", "", _audioDriverPlugInStreamSetPropertyErr)
 	}
-	return _audioDriverPlugInStreamSetProperty(inDevice, inIOAudioStream, inWhen, inChannel, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call7(_audioDriverPlugInStreamSetPropertySymbol, uintptr(inDevice), uintptr(inIOAudioStream), uintptr(unsafe.Pointer(inWhen)), uintptr(inChannel), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioDriverPlugInStreamSetProperty.
@@ -852,22 +930,25 @@ func AudioDriverPlugInStreamSetProperty(inDevice AudioDeviceID, inIOAudioStream 
 	return result
 }
 
-var _audioGetCurrentHostTime func() uint64
+var _audioGetCurrentHostTimeSymbol uintptr
 var _audioGetCurrentHostTimeErr error
 
 // TryAudioGetCurrentHostTime is like [AudioGetCurrentHostTime] but returns an error
 // instead of panicking if AudioGetCurrentHostTime is unavailable at run time.
 func TryAudioGetCurrentHostTime() (uint64, error) {
-	if _audioGetCurrentHostTime == nil {
+	if _audioGetCurrentHostTimeSymbol == 0 {
 		return 0, symbolCallError("AudioGetCurrentHostTime", "10.0", _audioGetCurrentHostTimeErr)
 	}
-	return _audioGetCurrentHostTime(), nil
+	_r1 := appleffi.Call0(_audioGetCurrentHostTimeSymbol)
+	return uint64(_r1), nil
 }
 
 // AudioGetCurrentHostTime.
 //
 // It panics if AudioGetCurrentHostTime is unavailable at run time;
 // use [TryAudioGetCurrentHostTime] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioGetCurrentHostTime()
 func AudioGetCurrentHostTime() uint64 {
@@ -878,22 +959,26 @@ func AudioGetCurrentHostTime() uint64 {
 	return result
 }
 
-var _audioGetHostClockFrequency func() float64
+var _audioGetHostClockFrequencySymbol uintptr
 var _audioGetHostClockFrequencyErr error
 
 // TryAudioGetHostClockFrequency is like [AudioGetHostClockFrequency] but returns an error
 // instead of panicking if AudioGetHostClockFrequency is unavailable at run time.
 func TryAudioGetHostClockFrequency() (float64, error) {
-	if _audioGetHostClockFrequency == nil {
+	if _audioGetHostClockFrequencySymbol == 0 {
 		return 0.0, symbolCallError("AudioGetHostClockFrequency", "10.0", _audioGetHostClockFrequencyErr)
 	}
-	return _audioGetHostClockFrequency(), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_, _rf1 := appleffi.CallFloat(_audioGetHostClockFrequencySymbol, 0, &_args, 0)
+	return math.Float64frombits(uint64(_rf1)), nil
 }
 
 // AudioGetHostClockFrequency.
 //
 // It panics if AudioGetHostClockFrequency is unavailable at run time;
 // use [TryAudioGetHostClockFrequency] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioGetHostClockFrequency()
 func AudioGetHostClockFrequency() float64 {
@@ -904,22 +989,25 @@ func AudioGetHostClockFrequency() float64 {
 	return result
 }
 
-var _audioGetHostClockMinimumTimeDelta func() uint32
+var _audioGetHostClockMinimumTimeDeltaSymbol uintptr
 var _audioGetHostClockMinimumTimeDeltaErr error
 
 // TryAudioGetHostClockMinimumTimeDelta is like [AudioGetHostClockMinimumTimeDelta] but returns an error
 // instead of panicking if AudioGetHostClockMinimumTimeDelta is unavailable at run time.
 func TryAudioGetHostClockMinimumTimeDelta() (uint32, error) {
-	if _audioGetHostClockMinimumTimeDelta == nil {
+	if _audioGetHostClockMinimumTimeDeltaSymbol == 0 {
 		return 0, symbolCallError("AudioGetHostClockMinimumTimeDelta", "10.0", _audioGetHostClockMinimumTimeDeltaErr)
 	}
-	return _audioGetHostClockMinimumTimeDelta(), nil
+	_r1 := appleffi.Call0(_audioGetHostClockMinimumTimeDeltaSymbol)
+	return uint32(_r1), nil
 }
 
 // AudioGetHostClockMinimumTimeDelta.
 //
 // It panics if AudioGetHostClockMinimumTimeDelta is unavailable at run time;
 // use [TryAudioGetHostClockMinimumTimeDelta] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioGetHostClockMinimumTimeDelta()
 func AudioGetHostClockMinimumTimeDelta() uint32 {
@@ -947,6 +1035,8 @@ func TryAudioHardwareAddPropertyListener(inPropertyID AudioHardwarePropertyID, i
 // It panics if AudioHardwareAddPropertyListener is unavailable at run time;
 // use [TryAudioHardwareAddPropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwareAddPropertyListener
@@ -958,22 +1048,25 @@ func AudioHardwareAddPropertyListener(inPropertyID AudioHardwarePropertyID, inPr
 	return result
 }
 
-var _audioHardwareAddRunLoopSource func(inRunLoopSource corefoundation.CFRunLoopSourceRef) int32
+var _audioHardwareAddRunLoopSourceSymbol uintptr
 var _audioHardwareAddRunLoopSourceErr error
 
 // TryAudioHardwareAddRunLoopSource is like [AudioHardwareAddRunLoopSource] but returns an error
 // instead of panicking if AudioHardwareAddRunLoopSource is unavailable at run time.
 func TryAudioHardwareAddRunLoopSource(inRunLoopSource corefoundation.CFRunLoopSourceRef) (int32, error) {
-	if _audioHardwareAddRunLoopSource == nil {
+	if _audioHardwareAddRunLoopSourceSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareAddRunLoopSource", "10.3", _audioHardwareAddRunLoopSourceErr)
 	}
-	return _audioHardwareAddRunLoopSource(inRunLoopSource), nil
+	_r1 := appleffi.Call1(_audioHardwareAddRunLoopSourceSymbol, uintptr(inRunLoopSource))
+	return int32(_r1), nil
 }
 
 // AudioHardwareAddRunLoopSource.
 //
 // It panics if AudioHardwareAddRunLoopSource is unavailable at run time;
 // use [TryAudioHardwareAddRunLoopSource] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -986,22 +1079,25 @@ func AudioHardwareAddRunLoopSource(inRunLoopSource corefoundation.CFRunLoopSourc
 	return result
 }
 
-var _audioHardwareCreateAggregateDevice func(inDescription corefoundation.CFDictionaryRef, outDeviceID *AudioObjectID) int32
+var _audioHardwareCreateAggregateDeviceSymbol uintptr
 var _audioHardwareCreateAggregateDeviceErr error
 
 // TryAudioHardwareCreateAggregateDevice is like [AudioHardwareCreateAggregateDevice] but returns an error
 // instead of panicking if AudioHardwareCreateAggregateDevice is unavailable at run time.
 func TryAudioHardwareCreateAggregateDevice(inDescription corefoundation.CFDictionaryRef, outDeviceID *AudioObjectID) (int32, error) {
-	if _audioHardwareCreateAggregateDevice == nil {
+	if _audioHardwareCreateAggregateDeviceSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareCreateAggregateDevice", "10.9", _audioHardwareCreateAggregateDeviceErr)
 	}
-	return _audioHardwareCreateAggregateDevice(inDescription, outDeviceID), nil
+	_r1 := appleffi.Call2(_audioHardwareCreateAggregateDeviceSymbol, uintptr(inDescription), uintptr(unsafe.Pointer(outDeviceID)))
+	return int32(_r1), nil
 }
 
 // AudioHardwareCreateAggregateDevice.
 //
 // It panics if AudioHardwareCreateAggregateDevice is unavailable at run time;
 // use [TryAudioHardwareCreateAggregateDevice] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwareCreateAggregateDevice(_:_:)
 func AudioHardwareCreateAggregateDevice(inDescription corefoundation.CFDictionaryRef, outDeviceID *AudioObjectID) int32 {
@@ -1029,6 +1125,8 @@ func TryAudioHardwareCreateProcessTap(inDescription CATapDescription, outTapID *
 // It panics if AudioHardwareCreateProcessTap is unavailable at run time;
 // use [TryAudioHardwareCreateProcessTap] to get an error instead.
 //
+// Introduced in macOS 14.2.
+//
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwareCreateProcessTap(_:_:)
 func AudioHardwareCreateProcessTap(inDescription CATapDescription, outTapID *AudioObjectID) int32 {
 	result, callErr := TryAudioHardwareCreateProcessTap(inDescription, outTapID)
@@ -1038,22 +1136,25 @@ func AudioHardwareCreateProcessTap(inDescription CATapDescription, outTapID *Aud
 	return result
 }
 
-var _audioHardwareDestroyAggregateDevice func(inDeviceID AudioObjectID) int32
+var _audioHardwareDestroyAggregateDeviceSymbol uintptr
 var _audioHardwareDestroyAggregateDeviceErr error
 
 // TryAudioHardwareDestroyAggregateDevice is like [AudioHardwareDestroyAggregateDevice] but returns an error
 // instead of panicking if AudioHardwareDestroyAggregateDevice is unavailable at run time.
 func TryAudioHardwareDestroyAggregateDevice(inDeviceID AudioObjectID) (int32, error) {
-	if _audioHardwareDestroyAggregateDevice == nil {
+	if _audioHardwareDestroyAggregateDeviceSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareDestroyAggregateDevice", "10.9", _audioHardwareDestroyAggregateDeviceErr)
 	}
-	return _audioHardwareDestroyAggregateDevice(inDeviceID), nil
+	_r1 := appleffi.Call1(_audioHardwareDestroyAggregateDeviceSymbol, uintptr(inDeviceID))
+	return int32(_r1), nil
 }
 
 // AudioHardwareDestroyAggregateDevice.
 //
 // It panics if AudioHardwareDestroyAggregateDevice is unavailable at run time;
 // use [TryAudioHardwareDestroyAggregateDevice] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwareDestroyAggregateDevice(_:)
 func AudioHardwareDestroyAggregateDevice(inDeviceID AudioObjectID) int32 {
@@ -1064,22 +1165,25 @@ func AudioHardwareDestroyAggregateDevice(inDeviceID AudioObjectID) int32 {
 	return result
 }
 
-var _audioHardwareDestroyProcessTap func(inTapID AudioObjectID) int32
+var _audioHardwareDestroyProcessTapSymbol uintptr
 var _audioHardwareDestroyProcessTapErr error
 
 // TryAudioHardwareDestroyProcessTap is like [AudioHardwareDestroyProcessTap] but returns an error
 // instead of panicking if AudioHardwareDestroyProcessTap is unavailable at run time.
 func TryAudioHardwareDestroyProcessTap(inTapID AudioObjectID) (int32, error) {
-	if _audioHardwareDestroyProcessTap == nil {
+	if _audioHardwareDestroyProcessTapSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareDestroyProcessTap", "14.2", _audioHardwareDestroyProcessTapErr)
 	}
-	return _audioHardwareDestroyProcessTap(inTapID), nil
+	_r1 := appleffi.Call1(_audioHardwareDestroyProcessTapSymbol, uintptr(inTapID))
+	return int32(_r1), nil
 }
 
 // AudioHardwareDestroyProcessTap.
 //
 // It panics if AudioHardwareDestroyProcessTap is unavailable at run time;
 // use [TryAudioHardwareDestroyProcessTap] to get an error instead.
+//
+// Introduced in macOS 14.2.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwareDestroyProcessTap(_:)
 func AudioHardwareDestroyProcessTap(inTapID AudioObjectID) int32 {
@@ -1090,22 +1194,25 @@ func AudioHardwareDestroyProcessTap(inTapID AudioObjectID) int32 {
 	return result
 }
 
-var _audioHardwareGetProperty func(inPropertyID AudioHardwarePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioHardwareGetPropertySymbol uintptr
 var _audioHardwareGetPropertyErr error
 
 // TryAudioHardwareGetProperty is like [AudioHardwareGetProperty] but returns an error
 // instead of panicking if AudioHardwareGetProperty is unavailable at run time.
 func TryAudioHardwareGetProperty(inPropertyID AudioHardwarePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioHardwareGetProperty == nil {
+	if _audioHardwareGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioHardwareGetProperty", "10.0", _audioHardwareGetPropertyErr)
 	}
-	return _audioHardwareGetProperty(inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call3(_audioHardwareGetPropertySymbol, uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioHardwareGetProperty.
 //
 // It panics if AudioHardwareGetProperty is unavailable at run time;
 // use [TryAudioHardwareGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1118,22 +1225,25 @@ func AudioHardwareGetProperty(inPropertyID AudioHardwarePropertyID, ioPropertyDa
 	return result
 }
 
-var _audioHardwareGetPropertyInfo func(inPropertyID AudioHardwarePropertyID, outSize *uint32, outWritable *bool) int32
+var _audioHardwareGetPropertyInfoSymbol uintptr
 var _audioHardwareGetPropertyInfoErr error
 
 // TryAudioHardwareGetPropertyInfo is like [AudioHardwareGetPropertyInfo] but returns an error
 // instead of panicking if AudioHardwareGetPropertyInfo is unavailable at run time.
 func TryAudioHardwareGetPropertyInfo(inPropertyID AudioHardwarePropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _audioHardwareGetPropertyInfo == nil {
+	if _audioHardwareGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareGetPropertyInfo", "10.0", _audioHardwareGetPropertyInfoErr)
 	}
-	return _audioHardwareGetPropertyInfo(inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call3(_audioHardwareGetPropertyInfoSymbol, uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioHardwareGetPropertyInfo.
 //
 // It panics if AudioHardwareGetPropertyInfo is unavailable at run time;
 // use [TryAudioHardwareGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1163,6 +1273,8 @@ func TryAudioHardwareRemovePropertyListener(inPropertyID AudioHardwarePropertyID
 // It panics if AudioHardwareRemovePropertyListener is unavailable at run time;
 // use [TryAudioHardwareRemovePropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwareRemovePropertyListener
@@ -1174,22 +1286,25 @@ func AudioHardwareRemovePropertyListener(inPropertyID AudioHardwarePropertyID, i
 	return result
 }
 
-var _audioHardwareRemoveRunLoopSource func(inRunLoopSource corefoundation.CFRunLoopSourceRef) int32
+var _audioHardwareRemoveRunLoopSourceSymbol uintptr
 var _audioHardwareRemoveRunLoopSourceErr error
 
 // TryAudioHardwareRemoveRunLoopSource is like [AudioHardwareRemoveRunLoopSource] but returns an error
 // instead of panicking if AudioHardwareRemoveRunLoopSource is unavailable at run time.
 func TryAudioHardwareRemoveRunLoopSource(inRunLoopSource corefoundation.CFRunLoopSourceRef) (int32, error) {
-	if _audioHardwareRemoveRunLoopSource == nil {
+	if _audioHardwareRemoveRunLoopSourceSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareRemoveRunLoopSource", "10.3", _audioHardwareRemoveRunLoopSourceErr)
 	}
-	return _audioHardwareRemoveRunLoopSource(inRunLoopSource), nil
+	_r1 := appleffi.Call1(_audioHardwareRemoveRunLoopSourceSymbol, uintptr(inRunLoopSource))
+	return int32(_r1), nil
 }
 
 // AudioHardwareRemoveRunLoopSource.
 //
 // It panics if AudioHardwareRemoveRunLoopSource is unavailable at run time;
 // use [TryAudioHardwareRemoveRunLoopSource] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -1202,22 +1317,25 @@ func AudioHardwareRemoveRunLoopSource(inRunLoopSource corefoundation.CFRunLoopSo
 	return result
 }
 
-var _audioHardwareSetProperty func(inPropertyID AudioHardwarePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioHardwareSetPropertySymbol uintptr
 var _audioHardwareSetPropertyErr error
 
 // TryAudioHardwareSetProperty is like [AudioHardwareSetProperty] but returns an error
 // instead of panicking if AudioHardwareSetProperty is unavailable at run time.
 func TryAudioHardwareSetProperty(inPropertyID AudioHardwarePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioHardwareSetProperty == nil {
+	if _audioHardwareSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioHardwareSetProperty", "10.0", _audioHardwareSetPropertyErr)
 	}
-	return _audioHardwareSetProperty(inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call3(_audioHardwareSetPropertySymbol, uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioHardwareSetProperty.
 //
 // It panics if AudioHardwareSetProperty is unavailable at run time;
 // use [TryAudioHardwareSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1230,22 +1348,25 @@ func AudioHardwareSetProperty(inPropertyID AudioHardwarePropertyID, inPropertyDa
 	return result
 }
 
-var _audioHardwareUnload func() int32
+var _audioHardwareUnloadSymbol uintptr
 var _audioHardwareUnloadErr error
 
 // TryAudioHardwareUnload is like [AudioHardwareUnload] but returns an error
 // instead of panicking if AudioHardwareUnload is unavailable at run time.
 func TryAudioHardwareUnload() (int32, error) {
-	if _audioHardwareUnload == nil {
+	if _audioHardwareUnloadSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareUnload", "10.1", _audioHardwareUnloadErr)
 	}
-	return _audioHardwareUnload(), nil
+	_r1 := appleffi.Call0(_audioHardwareUnloadSymbol)
+	return int32(_r1), nil
 }
 
 // AudioHardwareUnload.
 //
 // It panics if AudioHardwareUnload is unavailable at run time;
 // use [TryAudioHardwareUnload] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwareUnload()
 func AudioHardwareUnload() int32 {
@@ -1272,6 +1393,8 @@ func TryAudioObjectAddPropertyListener(inObjectID AudioObjectID, inAddress *Audi
 //
 // It panics if AudioObjectAddPropertyListener is unavailable at run time;
 // use [TryAudioObjectAddPropertyListener] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectAddPropertyListener(_:_:_:_:)
 func AudioObjectAddPropertyListener(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inListener AudioObjectPropertyListenerProc, inClientData unsafe.Pointer) int32 {
@@ -1304,6 +1427,8 @@ func TryAudioObjectAddPropertyListenerBlock(inObjectID AudioObjectID, inAddress 
 // It panics if AudioObjectAddPropertyListenerBlock is unavailable at run time;
 // use [TryAudioObjectAddPropertyListenerBlock] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectAddPropertyListenerBlock(_:_:_:_:)
 func AudioObjectAddPropertyListenerBlock(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inDispatchQueue dispatch.Queue, inListener AudioObjectPropertyListenerBlock) int32 {
 	result, callErr := TryAudioObjectAddPropertyListenerBlock(inObjectID, inAddress, inDispatchQueue, inListener)
@@ -1313,22 +1438,25 @@ func AudioObjectAddPropertyListenerBlock(inObjectID AudioObjectID, inAddress *Au
 	return result
 }
 
-var _audioObjectGetPropertyData func(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, ioDataSize *uint32, outData unsafe.Pointer) int32
+var _audioObjectGetPropertyDataSymbol uintptr
 var _audioObjectGetPropertyDataErr error
 
 // TryAudioObjectGetPropertyData is like [AudioObjectGetPropertyData] but returns an error
 // instead of panicking if AudioObjectGetPropertyData is unavailable at run time.
 func TryAudioObjectGetPropertyData(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, ioDataSize *uint32, outData unsafe.Pointer) (int32, error) {
-	if _audioObjectGetPropertyData == nil {
+	if _audioObjectGetPropertyDataSymbol == 0 {
 		return 0, symbolCallError("AudioObjectGetPropertyData", "10.4", _audioObjectGetPropertyDataErr)
 	}
-	return _audioObjectGetPropertyData(inObjectID, inAddress, inQualifierDataSize, inQualifierData, ioDataSize, outData), nil
+	_r1 := appleffi.Call6(_audioObjectGetPropertyDataSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(inQualifierDataSize), uintptr(inQualifierData), uintptr(unsafe.Pointer(ioDataSize)), uintptr(outData))
+	return int32(_r1), nil
 }
 
 // AudioObjectGetPropertyData.
 //
 // It panics if AudioObjectGetPropertyData is unavailable at run time;
 // use [TryAudioObjectGetPropertyData] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectGetPropertyData(_:_:_:_:_:_:)
 func AudioObjectGetPropertyData(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, ioDataSize *uint32, outData unsafe.Pointer) int32 {
@@ -1339,22 +1467,25 @@ func AudioObjectGetPropertyData(inObjectID AudioObjectID, inAddress *AudioObject
 	return result
 }
 
-var _audioObjectGetPropertyDataSize func(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, outDataSize *uint32) int32
+var _audioObjectGetPropertyDataSizeSymbol uintptr
 var _audioObjectGetPropertyDataSizeErr error
 
 // TryAudioObjectGetPropertyDataSize is like [AudioObjectGetPropertyDataSize] but returns an error
 // instead of panicking if AudioObjectGetPropertyDataSize is unavailable at run time.
 func TryAudioObjectGetPropertyDataSize(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, outDataSize *uint32) (int32, error) {
-	if _audioObjectGetPropertyDataSize == nil {
+	if _audioObjectGetPropertyDataSizeSymbol == 0 {
 		return 0, symbolCallError("AudioObjectGetPropertyDataSize", "10.4", _audioObjectGetPropertyDataSizeErr)
 	}
-	return _audioObjectGetPropertyDataSize(inObjectID, inAddress, inQualifierDataSize, inQualifierData, outDataSize), nil
+	_r1 := appleffi.Call5(_audioObjectGetPropertyDataSizeSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(inQualifierDataSize), uintptr(inQualifierData), uintptr(unsafe.Pointer(outDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioObjectGetPropertyDataSize.
 //
 // It panics if AudioObjectGetPropertyDataSize is unavailable at run time;
 // use [TryAudioObjectGetPropertyDataSize] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectGetPropertyDataSize(_:_:_:_:_:)
 func AudioObjectGetPropertyDataSize(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, outDataSize *uint32) int32 {
@@ -1365,22 +1496,25 @@ func AudioObjectGetPropertyDataSize(inObjectID AudioObjectID, inAddress *AudioOb
 	return result
 }
 
-var _audioObjectHasProperty func(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress) bool
+var _audioObjectHasPropertySymbol uintptr
 var _audioObjectHasPropertyErr error
 
 // TryAudioObjectHasProperty is like [AudioObjectHasProperty] but returns an error
 // instead of panicking if AudioObjectHasProperty is unavailable at run time.
 func TryAudioObjectHasProperty(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress) (bool, error) {
-	if _audioObjectHasProperty == nil {
+	if _audioObjectHasPropertySymbol == 0 {
 		return false, symbolCallError("AudioObjectHasProperty", "10.4", _audioObjectHasPropertyErr)
 	}
-	return _audioObjectHasProperty(inObjectID, inAddress), nil
+	_r1 := appleffi.Call2(_audioObjectHasPropertySymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)))
+	return byte(_r1) != 0, nil
 }
 
 // AudioObjectHasProperty.
 //
 // It panics if AudioObjectHasProperty is unavailable at run time;
 // use [TryAudioObjectHasProperty] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectHasProperty(_:_:)
 func AudioObjectHasProperty(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress) bool {
@@ -1391,22 +1525,25 @@ func AudioObjectHasProperty(inObjectID AudioObjectID, inAddress *AudioObjectProp
 	return result
 }
 
-var _audioObjectIsPropertySettable func(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, outIsSettable *bool) int32
+var _audioObjectIsPropertySettableSymbol uintptr
 var _audioObjectIsPropertySettableErr error
 
 // TryAudioObjectIsPropertySettable is like [AudioObjectIsPropertySettable] but returns an error
 // instead of panicking if AudioObjectIsPropertySettable is unavailable at run time.
 func TryAudioObjectIsPropertySettable(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, outIsSettable *bool) (int32, error) {
-	if _audioObjectIsPropertySettable == nil {
+	if _audioObjectIsPropertySettableSymbol == 0 {
 		return 0, symbolCallError("AudioObjectIsPropertySettable", "10.4", _audioObjectIsPropertySettableErr)
 	}
-	return _audioObjectIsPropertySettable(inObjectID, inAddress, outIsSettable), nil
+	_r1 := appleffi.Call3(_audioObjectIsPropertySettableSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(unsafe.Pointer(outIsSettable)))
+	return int32(_r1), nil
 }
 
 // AudioObjectIsPropertySettable.
 //
 // It panics if AudioObjectIsPropertySettable is unavailable at run time;
 // use [TryAudioObjectIsPropertySettable] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectIsPropertySettable(_:_:_:)
 func AudioObjectIsPropertySettable(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, outIsSettable *bool) int32 {
@@ -1433,6 +1570,8 @@ func TryAudioObjectRemovePropertyListener(inObjectID AudioObjectID, inAddress *A
 //
 // It panics if AudioObjectRemovePropertyListener is unavailable at run time;
 // use [TryAudioObjectRemovePropertyListener] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectRemovePropertyListener(_:_:_:_:)
 func AudioObjectRemovePropertyListener(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inListener AudioObjectPropertyListenerProc, inClientData unsafe.Pointer) int32 {
@@ -1465,6 +1604,8 @@ func TryAudioObjectRemovePropertyListenerBlock(inObjectID AudioObjectID, inAddre
 // It panics if AudioObjectRemovePropertyListenerBlock is unavailable at run time;
 // use [TryAudioObjectRemovePropertyListenerBlock] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectRemovePropertyListenerBlock(_:_:_:_:)
 func AudioObjectRemovePropertyListenerBlock(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inDispatchQueue dispatch.Queue, inListener AudioObjectPropertyListenerBlock) int32 {
 	result, callErr := TryAudioObjectRemovePropertyListenerBlock(inObjectID, inAddress, inDispatchQueue, inListener)
@@ -1474,22 +1615,25 @@ func AudioObjectRemovePropertyListenerBlock(inObjectID AudioObjectID, inAddress 
 	return result
 }
 
-var _audioObjectSetPropertyData func(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, inDataSize uint32, inData unsafe.Pointer) int32
+var _audioObjectSetPropertyDataSymbol uintptr
 var _audioObjectSetPropertyDataErr error
 
 // TryAudioObjectSetPropertyData is like [AudioObjectSetPropertyData] but returns an error
 // instead of panicking if AudioObjectSetPropertyData is unavailable at run time.
 func TryAudioObjectSetPropertyData(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, inDataSize uint32, inData unsafe.Pointer) (int32, error) {
-	if _audioObjectSetPropertyData == nil {
+	if _audioObjectSetPropertyDataSymbol == 0 {
 		return 0, symbolCallError("AudioObjectSetPropertyData", "10.4", _audioObjectSetPropertyDataErr)
 	}
-	return _audioObjectSetPropertyData(inObjectID, inAddress, inQualifierDataSize, inQualifierData, inDataSize, inData), nil
+	_r1 := appleffi.Call6(_audioObjectSetPropertyDataSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(inQualifierDataSize), uintptr(inQualifierData), uintptr(inDataSize), uintptr(inData))
+	return int32(_r1), nil
 }
 
 // AudioObjectSetPropertyData.
 //
 // It panics if AudioObjectSetPropertyData is unavailable at run time;
 // use [TryAudioObjectSetPropertyData] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectSetPropertyData(_:_:_:_:_:_:)
 func AudioObjectSetPropertyData(inObjectID AudioObjectID, inAddress *AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, inDataSize uint32, inData unsafe.Pointer) int32 {
@@ -1500,16 +1644,16 @@ func AudioObjectSetPropertyData(inObjectID AudioObjectID, inAddress *AudioObject
 	return result
 }
 
-var _audioObjectShow func(inObjectID AudioObjectID)
+var _audioObjectShowSymbol uintptr
 var _audioObjectShowErr error
 
 // TryAudioObjectShow is like [AudioObjectShow] but returns an error
 // instead of panicking if AudioObjectShow is unavailable at run time.
 func TryAudioObjectShow(inObjectID AudioObjectID) error {
-	if _audioObjectShow == nil {
+	if _audioObjectShowSymbol == 0 {
 		return symbolCallError("AudioObjectShow", "10.4", _audioObjectShowErr)
 	}
-	_audioObjectShow(inObjectID)
+	appleffi.Call1(_audioObjectShowSymbol, uintptr(inObjectID))
 	return nil
 }
 
@@ -1517,6 +1661,8 @@ func TryAudioObjectShow(inObjectID AudioObjectID) error {
 //
 // It panics if AudioObjectShow is unavailable at run time;
 // use [TryAudioObjectShow] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioObjectShow(_:)
 func AudioObjectShow(inObjectID AudioObjectID) {
@@ -1542,6 +1688,8 @@ func TryAudioStreamAddPropertyListener(inStream AudioStreamID, inChannel uint32,
 // It panics if AudioStreamAddPropertyListener is unavailable at run time;
 // use [TryAudioStreamAddPropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioStreamAddPropertyListener
@@ -1553,22 +1701,25 @@ func AudioStreamAddPropertyListener(inStream AudioStreamID, inChannel uint32, in
 	return result
 }
 
-var _audioStreamGetProperty func(inStream AudioStreamID, inChannel uint32, inPropertyID AudioDevicePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioStreamGetPropertySymbol uintptr
 var _audioStreamGetPropertyErr error
 
 // TryAudioStreamGetProperty is like [AudioStreamGetProperty] but returns an error
 // instead of panicking if AudioStreamGetProperty is unavailable at run time.
 func TryAudioStreamGetProperty(inStream AudioStreamID, inChannel uint32, inPropertyID AudioDevicePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioStreamGetProperty == nil {
+	if _audioStreamGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioStreamGetProperty", "10.1", _audioStreamGetPropertyErr)
 	}
-	return _audioStreamGetProperty(inStream, inChannel, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call5(_audioStreamGetPropertySymbol, uintptr(inStream), uintptr(inChannel), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioStreamGetProperty.
 //
 // It panics if AudioStreamGetProperty is unavailable at run time;
 // use [TryAudioStreamGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1581,22 +1732,25 @@ func AudioStreamGetProperty(inStream AudioStreamID, inChannel uint32, inProperty
 	return result
 }
 
-var _audioStreamGetPropertyInfo func(inStream AudioStreamID, inChannel uint32, inPropertyID AudioDevicePropertyID, outSize *uint32, outWritable *bool) int32
+var _audioStreamGetPropertyInfoSymbol uintptr
 var _audioStreamGetPropertyInfoErr error
 
 // TryAudioStreamGetPropertyInfo is like [AudioStreamGetPropertyInfo] but returns an error
 // instead of panicking if AudioStreamGetPropertyInfo is unavailable at run time.
 func TryAudioStreamGetPropertyInfo(inStream AudioStreamID, inChannel uint32, inPropertyID AudioDevicePropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _audioStreamGetPropertyInfo == nil {
+	if _audioStreamGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioStreamGetPropertyInfo", "10.1", _audioStreamGetPropertyInfoErr)
 	}
-	return _audioStreamGetPropertyInfo(inStream, inChannel, inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call5(_audioStreamGetPropertyInfoSymbol, uintptr(inStream), uintptr(inChannel), uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioStreamGetPropertyInfo.
 //
 // It panics if AudioStreamGetPropertyInfo is unavailable at run time;
 // use [TryAudioStreamGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1626,6 +1780,8 @@ func TryAudioStreamRemovePropertyListener(inStream AudioStreamID, inChannel uint
 // It panics if AudioStreamRemovePropertyListener is unavailable at run time;
 // use [TryAudioStreamRemovePropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/AudioStreamRemovePropertyListener
@@ -1637,22 +1793,25 @@ func AudioStreamRemovePropertyListener(inStream AudioStreamID, inChannel uint32,
 	return result
 }
 
-var _audioStreamSetProperty func(inStream AudioStreamID, inWhen *coreaudiotypes.AudioTimeStamp, inChannel uint32, inPropertyID AudioDevicePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioStreamSetPropertySymbol uintptr
 var _audioStreamSetPropertyErr error
 
 // TryAudioStreamSetProperty is like [AudioStreamSetProperty] but returns an error
 // instead of panicking if AudioStreamSetProperty is unavailable at run time.
 func TryAudioStreamSetProperty(inStream AudioStreamID, inWhen *coreaudiotypes.AudioTimeStamp, inChannel uint32, inPropertyID AudioDevicePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioStreamSetProperty == nil {
+	if _audioStreamSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioStreamSetProperty", "10.1", _audioStreamSetPropertyErr)
 	}
-	return _audioStreamSetProperty(inStream, inWhen, inChannel, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call6(_audioStreamSetPropertySymbol, uintptr(inStream), uintptr(unsafe.Pointer(inWhen)), uintptr(inChannel), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioStreamSetProperty.
 //
 // It panics if AudioStreamSetProperty is unavailable at run time;
 // use [TryAudioStreamSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -1669,61 +1828,61 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_audioConvertHostTimeToNanos, &_audioConvertHostTimeToNanosErr, frameworkHandle, "AudioConvertHostTimeToNanos", "10.0")
-	registerFunc(&_audioConvertNanosToHostTime, &_audioConvertNanosToHostTimeErr, frameworkHandle, "AudioConvertNanosToHostTime", "10.0")
+	registerSymbol(&_audioConvertHostTimeToNanosSymbol, &_audioConvertHostTimeToNanosErr, frameworkHandle, "AudioConvertHostTimeToNanos", "10.0")
+	registerSymbol(&_audioConvertNanosToHostTimeSymbol, &_audioConvertNanosToHostTimeErr, frameworkHandle, "AudioConvertNanosToHostTime", "10.0")
 	registerFunc(&_audioDeviceAddIOProc, &_audioDeviceAddIOProcErr, frameworkHandle, "AudioDeviceAddIOProc", "10.0")
 	registerFunc(&_audioDeviceAddPropertyListener, &_audioDeviceAddPropertyListenerErr, frameworkHandle, "AudioDeviceAddPropertyListener", "10.0")
 	registerFunc(&_audioDeviceCreateIOProcID, &_audioDeviceCreateIOProcIDErr, frameworkHandle, "AudioDeviceCreateIOProcID", "10.5")
 	registerFunc(&_audioDeviceCreateIOProcIDWithBlock, &_audioDeviceCreateIOProcIDWithBlockErr, frameworkHandle, "AudioDeviceCreateIOProcIDWithBlock", "10.7")
 	registerFunc(&_audioDeviceDestroyIOProcID, &_audioDeviceDestroyIOProcIDErr, frameworkHandle, "AudioDeviceDestroyIOProcID", "10.5")
-	registerFunc(&_audioDeviceGetCurrentTime, &_audioDeviceGetCurrentTimeErr, frameworkHandle, "AudioDeviceGetCurrentTime", "10.0")
-	registerFunc(&_audioDeviceGetNearestStartTime, &_audioDeviceGetNearestStartTimeErr, frameworkHandle, "AudioDeviceGetNearestStartTime", "10.3")
-	registerFunc(&_audioDeviceGetProperty, &_audioDeviceGetPropertyErr, frameworkHandle, "AudioDeviceGetProperty", "10.0")
-	registerFunc(&_audioDeviceGetPropertyInfo, &_audioDeviceGetPropertyInfoErr, frameworkHandle, "AudioDeviceGetPropertyInfo", "10.0")
-	registerFunc(&_audioDeviceRead, &_audioDeviceReadErr, frameworkHandle, "AudioDeviceRead", "10.1")
+	registerSymbol(&_audioDeviceGetCurrentTimeSymbol, &_audioDeviceGetCurrentTimeErr, frameworkHandle, "AudioDeviceGetCurrentTime", "10.0")
+	registerSymbol(&_audioDeviceGetNearestStartTimeSymbol, &_audioDeviceGetNearestStartTimeErr, frameworkHandle, "AudioDeviceGetNearestStartTime", "10.3")
+	registerSymbol(&_audioDeviceGetPropertySymbol, &_audioDeviceGetPropertyErr, frameworkHandle, "AudioDeviceGetProperty", "10.0")
+	registerSymbol(&_audioDeviceGetPropertyInfoSymbol, &_audioDeviceGetPropertyInfoErr, frameworkHandle, "AudioDeviceGetPropertyInfo", "10.0")
+	registerSymbol(&_audioDeviceReadSymbol, &_audioDeviceReadErr, frameworkHandle, "AudioDeviceRead", "10.1")
 	registerFunc(&_audioDeviceRemoveIOProc, &_audioDeviceRemoveIOProcErr, frameworkHandle, "AudioDeviceRemoveIOProc", "10.0")
 	registerFunc(&_audioDeviceRemovePropertyListener, &_audioDeviceRemovePropertyListenerErr, frameworkHandle, "AudioDeviceRemovePropertyListener", "10.0")
-	registerFunc(&_audioDeviceSetProperty, &_audioDeviceSetPropertyErr, frameworkHandle, "AudioDeviceSetProperty", "10.0")
+	registerSymbol(&_audioDeviceSetPropertySymbol, &_audioDeviceSetPropertyErr, frameworkHandle, "AudioDeviceSetProperty", "10.0")
 	registerFunc(&_audioDeviceStart, &_audioDeviceStartErr, frameworkHandle, "AudioDeviceStart", "10.0")
 	registerFunc(&_audioDeviceStartAtTime, &_audioDeviceStartAtTimeErr, frameworkHandle, "AudioDeviceStartAtTime", "10.3")
 	registerFunc(&_audioDeviceStop, &_audioDeviceStopErr, frameworkHandle, "AudioDeviceStop", "10.0")
-	registerFunc(&_audioDeviceTranslateTime, &_audioDeviceTranslateTimeErr, frameworkHandle, "AudioDeviceTranslateTime", "10.0")
-	registerFunc(&_audioDriverPlugInClose, &_audioDriverPlugInCloseErr, frameworkHandle, "AudioDriverPlugInClose", "")
-	registerFunc(&_audioDriverPlugInDeviceGetProperty, &_audioDriverPlugInDeviceGetPropertyErr, frameworkHandle, "AudioDriverPlugInDeviceGetProperty", "")
-	registerFunc(&_audioDriverPlugInDeviceGetPropertyInfo, &_audioDriverPlugInDeviceGetPropertyInfoErr, frameworkHandle, "AudioDriverPlugInDeviceGetPropertyInfo", "")
-	registerFunc(&_audioDriverPlugInDeviceSetProperty, &_audioDriverPlugInDeviceSetPropertyErr, frameworkHandle, "AudioDriverPlugInDeviceSetProperty", "")
-	registerFunc(&_audioDriverPlugInOpen, &_audioDriverPlugInOpenErr, frameworkHandle, "AudioDriverPlugInOpen", "")
-	registerFunc(&_audioDriverPlugInStreamGetProperty, &_audioDriverPlugInStreamGetPropertyErr, frameworkHandle, "AudioDriverPlugInStreamGetProperty", "")
-	registerFunc(&_audioDriverPlugInStreamGetPropertyInfo, &_audioDriverPlugInStreamGetPropertyInfoErr, frameworkHandle, "AudioDriverPlugInStreamGetPropertyInfo", "")
-	registerFunc(&_audioDriverPlugInStreamSetProperty, &_audioDriverPlugInStreamSetPropertyErr, frameworkHandle, "AudioDriverPlugInStreamSetProperty", "")
-	registerFunc(&_audioGetCurrentHostTime, &_audioGetCurrentHostTimeErr, frameworkHandle, "AudioGetCurrentHostTime", "10.0")
-	registerFunc(&_audioGetHostClockFrequency, &_audioGetHostClockFrequencyErr, frameworkHandle, "AudioGetHostClockFrequency", "10.0")
-	registerFunc(&_audioGetHostClockMinimumTimeDelta, &_audioGetHostClockMinimumTimeDeltaErr, frameworkHandle, "AudioGetHostClockMinimumTimeDelta", "10.0")
+	registerSymbol(&_audioDeviceTranslateTimeSymbol, &_audioDeviceTranslateTimeErr, frameworkHandle, "AudioDeviceTranslateTime", "10.0")
+	registerSymbol(&_audioDriverPlugInCloseSymbol, &_audioDriverPlugInCloseErr, frameworkHandle, "AudioDriverPlugInClose", "")
+	registerSymbol(&_audioDriverPlugInDeviceGetPropertySymbol, &_audioDriverPlugInDeviceGetPropertyErr, frameworkHandle, "AudioDriverPlugInDeviceGetProperty", "")
+	registerSymbol(&_audioDriverPlugInDeviceGetPropertyInfoSymbol, &_audioDriverPlugInDeviceGetPropertyInfoErr, frameworkHandle, "AudioDriverPlugInDeviceGetPropertyInfo", "")
+	registerSymbol(&_audioDriverPlugInDeviceSetPropertySymbol, &_audioDriverPlugInDeviceSetPropertyErr, frameworkHandle, "AudioDriverPlugInDeviceSetProperty", "")
+	registerSymbol(&_audioDriverPlugInOpenSymbol, &_audioDriverPlugInOpenErr, frameworkHandle, "AudioDriverPlugInOpen", "")
+	registerSymbol(&_audioDriverPlugInStreamGetPropertySymbol, &_audioDriverPlugInStreamGetPropertyErr, frameworkHandle, "AudioDriverPlugInStreamGetProperty", "")
+	registerSymbol(&_audioDriverPlugInStreamGetPropertyInfoSymbol, &_audioDriverPlugInStreamGetPropertyInfoErr, frameworkHandle, "AudioDriverPlugInStreamGetPropertyInfo", "")
+	registerSymbol(&_audioDriverPlugInStreamSetPropertySymbol, &_audioDriverPlugInStreamSetPropertyErr, frameworkHandle, "AudioDriverPlugInStreamSetProperty", "")
+	registerSymbol(&_audioGetCurrentHostTimeSymbol, &_audioGetCurrentHostTimeErr, frameworkHandle, "AudioGetCurrentHostTime", "10.0")
+	registerSymbol(&_audioGetHostClockFrequencySymbol, &_audioGetHostClockFrequencyErr, frameworkHandle, "AudioGetHostClockFrequency", "10.0")
+	registerSymbol(&_audioGetHostClockMinimumTimeDeltaSymbol, &_audioGetHostClockMinimumTimeDeltaErr, frameworkHandle, "AudioGetHostClockMinimumTimeDelta", "10.0")
 	registerFunc(&_audioHardwareAddPropertyListener, &_audioHardwareAddPropertyListenerErr, frameworkHandle, "AudioHardwareAddPropertyListener", "10.0")
-	registerFunc(&_audioHardwareAddRunLoopSource, &_audioHardwareAddRunLoopSourceErr, frameworkHandle, "AudioHardwareAddRunLoopSource", "10.3")
-	registerFunc(&_audioHardwareCreateAggregateDevice, &_audioHardwareCreateAggregateDeviceErr, frameworkHandle, "AudioHardwareCreateAggregateDevice", "10.9")
+	registerSymbol(&_audioHardwareAddRunLoopSourceSymbol, &_audioHardwareAddRunLoopSourceErr, frameworkHandle, "AudioHardwareAddRunLoopSource", "10.3")
+	registerSymbol(&_audioHardwareCreateAggregateDeviceSymbol, &_audioHardwareCreateAggregateDeviceErr, frameworkHandle, "AudioHardwareCreateAggregateDevice", "10.9")
 	registerFunc(&_audioHardwareCreateProcessTap, &_audioHardwareCreateProcessTapErr, frameworkHandle, "AudioHardwareCreateProcessTap", "14.2")
-	registerFunc(&_audioHardwareDestroyAggregateDevice, &_audioHardwareDestroyAggregateDeviceErr, frameworkHandle, "AudioHardwareDestroyAggregateDevice", "10.9")
-	registerFunc(&_audioHardwareDestroyProcessTap, &_audioHardwareDestroyProcessTapErr, frameworkHandle, "AudioHardwareDestroyProcessTap", "14.2")
-	registerFunc(&_audioHardwareGetProperty, &_audioHardwareGetPropertyErr, frameworkHandle, "AudioHardwareGetProperty", "10.0")
-	registerFunc(&_audioHardwareGetPropertyInfo, &_audioHardwareGetPropertyInfoErr, frameworkHandle, "AudioHardwareGetPropertyInfo", "10.0")
+	registerSymbol(&_audioHardwareDestroyAggregateDeviceSymbol, &_audioHardwareDestroyAggregateDeviceErr, frameworkHandle, "AudioHardwareDestroyAggregateDevice", "10.9")
+	registerSymbol(&_audioHardwareDestroyProcessTapSymbol, &_audioHardwareDestroyProcessTapErr, frameworkHandle, "AudioHardwareDestroyProcessTap", "14.2")
+	registerSymbol(&_audioHardwareGetPropertySymbol, &_audioHardwareGetPropertyErr, frameworkHandle, "AudioHardwareGetProperty", "10.0")
+	registerSymbol(&_audioHardwareGetPropertyInfoSymbol, &_audioHardwareGetPropertyInfoErr, frameworkHandle, "AudioHardwareGetPropertyInfo", "10.0")
 	registerFunc(&_audioHardwareRemovePropertyListener, &_audioHardwareRemovePropertyListenerErr, frameworkHandle, "AudioHardwareRemovePropertyListener", "10.0")
-	registerFunc(&_audioHardwareRemoveRunLoopSource, &_audioHardwareRemoveRunLoopSourceErr, frameworkHandle, "AudioHardwareRemoveRunLoopSource", "10.3")
-	registerFunc(&_audioHardwareSetProperty, &_audioHardwareSetPropertyErr, frameworkHandle, "AudioHardwareSetProperty", "10.0")
-	registerFunc(&_audioHardwareUnload, &_audioHardwareUnloadErr, frameworkHandle, "AudioHardwareUnload", "10.1")
+	registerSymbol(&_audioHardwareRemoveRunLoopSourceSymbol, &_audioHardwareRemoveRunLoopSourceErr, frameworkHandle, "AudioHardwareRemoveRunLoopSource", "10.3")
+	registerSymbol(&_audioHardwareSetPropertySymbol, &_audioHardwareSetPropertyErr, frameworkHandle, "AudioHardwareSetProperty", "10.0")
+	registerSymbol(&_audioHardwareUnloadSymbol, &_audioHardwareUnloadErr, frameworkHandle, "AudioHardwareUnload", "10.1")
 	registerFunc(&_audioObjectAddPropertyListener, &_audioObjectAddPropertyListenerErr, frameworkHandle, "AudioObjectAddPropertyListener", "10.4")
 	registerFunc(&_audioObjectAddPropertyListenerBlock, &_audioObjectAddPropertyListenerBlockErr, frameworkHandle, "AudioObjectAddPropertyListenerBlock", "10.7")
-	registerFunc(&_audioObjectGetPropertyData, &_audioObjectGetPropertyDataErr, frameworkHandle, "AudioObjectGetPropertyData", "10.4")
-	registerFunc(&_audioObjectGetPropertyDataSize, &_audioObjectGetPropertyDataSizeErr, frameworkHandle, "AudioObjectGetPropertyDataSize", "10.4")
-	registerFunc(&_audioObjectHasProperty, &_audioObjectHasPropertyErr, frameworkHandle, "AudioObjectHasProperty", "10.4")
-	registerFunc(&_audioObjectIsPropertySettable, &_audioObjectIsPropertySettableErr, frameworkHandle, "AudioObjectIsPropertySettable", "10.4")
+	registerSymbol(&_audioObjectGetPropertyDataSymbol, &_audioObjectGetPropertyDataErr, frameworkHandle, "AudioObjectGetPropertyData", "10.4")
+	registerSymbol(&_audioObjectGetPropertyDataSizeSymbol, &_audioObjectGetPropertyDataSizeErr, frameworkHandle, "AudioObjectGetPropertyDataSize", "10.4")
+	registerSymbol(&_audioObjectHasPropertySymbol, &_audioObjectHasPropertyErr, frameworkHandle, "AudioObjectHasProperty", "10.4")
+	registerSymbol(&_audioObjectIsPropertySettableSymbol, &_audioObjectIsPropertySettableErr, frameworkHandle, "AudioObjectIsPropertySettable", "10.4")
 	registerFunc(&_audioObjectRemovePropertyListener, &_audioObjectRemovePropertyListenerErr, frameworkHandle, "AudioObjectRemovePropertyListener", "10.4")
 	registerFunc(&_audioObjectRemovePropertyListenerBlock, &_audioObjectRemovePropertyListenerBlockErr, frameworkHandle, "AudioObjectRemovePropertyListenerBlock", "10.7")
-	registerFunc(&_audioObjectSetPropertyData, &_audioObjectSetPropertyDataErr, frameworkHandle, "AudioObjectSetPropertyData", "10.4")
-	registerFunc(&_audioObjectShow, &_audioObjectShowErr, frameworkHandle, "AudioObjectShow", "10.4")
+	registerSymbol(&_audioObjectSetPropertyDataSymbol, &_audioObjectSetPropertyDataErr, frameworkHandle, "AudioObjectSetPropertyData", "10.4")
+	registerSymbol(&_audioObjectShowSymbol, &_audioObjectShowErr, frameworkHandle, "AudioObjectShow", "10.4")
 	registerFunc(&_audioStreamAddPropertyListener, &_audioStreamAddPropertyListenerErr, frameworkHandle, "AudioStreamAddPropertyListener", "10.1")
-	registerFunc(&_audioStreamGetProperty, &_audioStreamGetPropertyErr, frameworkHandle, "AudioStreamGetProperty", "10.1")
-	registerFunc(&_audioStreamGetPropertyInfo, &_audioStreamGetPropertyInfoErr, frameworkHandle, "AudioStreamGetPropertyInfo", "10.1")
+	registerSymbol(&_audioStreamGetPropertySymbol, &_audioStreamGetPropertyErr, frameworkHandle, "AudioStreamGetProperty", "10.1")
+	registerSymbol(&_audioStreamGetPropertyInfoSymbol, &_audioStreamGetPropertyInfoErr, frameworkHandle, "AudioStreamGetPropertyInfo", "10.1")
 	registerFunc(&_audioStreamRemovePropertyListener, &_audioStreamRemovePropertyListenerErr, frameworkHandle, "AudioStreamRemovePropertyListener", "10.1")
-	registerFunc(&_audioStreamSetProperty, &_audioStreamSetPropertyErr, frameworkHandle, "AudioStreamSetProperty", "10.1")
+	registerSymbol(&_audioStreamSetPropertySymbol, &_audioStreamSetPropertyErr, frameworkHandle, "AudioStreamSetProperty", "10.1")
 }

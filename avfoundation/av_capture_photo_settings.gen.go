@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -73,8 +72,6 @@ func (ac AVCapturePhotoSettingsClass) Alloc() AVCapturePhotoSettings {
 //
 //   - [AVCapturePhotoSettings.FlashMode]: A setting for whether to fire the flash when capturing photos.
 //   - [AVCapturePhotoSettings.SetFlashMode]
-//   - [AVCapturePhotoSettings.MaxPhotoDimensions]: The maximum resolution of the photo to capture.
-//   - [AVCapturePhotoSettings.SetMaxPhotoDimensions]
 //   - [AVCapturePhotoSettings.PhotoQualityPrioritization]: A setting that indicates how to prioritize photo quality against speed of photo delivery.
 //   - [AVCapturePhotoSettings.SetPhotoQualityPrioritization]
 //   - [AVCapturePhotoSettings.IsHighResolutionPhotoEnabled]: A Boolean value that specifies whether to capture still images at the highest resolution supported by the active device and format.
@@ -120,8 +117,6 @@ func AVCapturePhotoSettingsFromID(id objc.ID) AVCapturePhotoSettings {
 //
 //   - [IAVCapturePhotoSettings.FlashMode]: A setting for whether to fire the flash when capturing photos.
 //   - [IAVCapturePhotoSettings.SetFlashMode]
-//   - [IAVCapturePhotoSettings.MaxPhotoDimensions]: The maximum resolution of the photo to capture.
-//   - [IAVCapturePhotoSettings.SetMaxPhotoDimensions]
 //   - [IAVCapturePhotoSettings.PhotoQualityPrioritization]: A setting that indicates how to prioritize photo quality against speed of photo delivery.
 //   - [IAVCapturePhotoSettings.SetPhotoQualityPrioritization]
 //   - [IAVCapturePhotoSettings.IsHighResolutionPhotoEnabled]: A Boolean value that specifies whether to capture still images at the highest resolution supported by the active device and format.
@@ -157,9 +152,6 @@ type IAVCapturePhotoSettings interface {
 	// A setting for whether to fire the flash when capturing photos.
 	FlashMode() AVCaptureFlashMode
 	SetFlashMode(value AVCaptureFlashMode)
-	// The maximum resolution of the photo to capture.
-	MaxPhotoDimensions() coremedia.CMVideoDimensions
-	SetMaxPhotoDimensions(value coremedia.CMVideoDimensions)
 	// A setting that indicates how to prioritize photo quality against speed of photo delivery.
 	PhotoQualityPrioritization() AVCapturePhotoQualityPrioritization
 	SetPhotoQualityPrioritization(value AVCapturePhotoQualityPrioritization)
@@ -202,12 +194,8 @@ func NewAVCapturePhotoSettings() AVCapturePhotoSettings {
 	return rv
 }
 
-// Deprecated: Use [NewAVCapturePhotoSettings] instead.
-//
-//go:fix inline
-func NewCapturePhotoSettings() AVCapturePhotoSettings {
-	return NewAVCapturePhotoSettings()
-}
+// Deprecated: use NewAVCapturePhotoSettings instead.
+var NewCapturePhotoSettings = NewAVCapturePhotoSettings
 
 // Creates a unique photo settings object, copying all settings values from
 // the specified photo settings object.
@@ -238,12 +226,8 @@ func NewAVCapturePhotoSettingsFromPhotoSettings(photoSettings IAVCapturePhotoSet
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: Use [NewAVCapturePhotoSettingsFromPhotoSettings] instead.
-//
-//go:fix inline
-func NewCapturePhotoSettingsFromPhotoSettings(photoSettings IAVCapturePhotoSettings) AVCapturePhotoSettings {
-	return NewAVCapturePhotoSettingsFromPhotoSettings(photoSettings)
-}
+// Deprecated: use NewAVCapturePhotoSettingsFromPhotoSettings instead.
+var NewCapturePhotoSettingsFromPhotoSettings = NewAVCapturePhotoSettingsFromPhotoSettings
 
 // Creates a photo settings object with the specified output format.
 //
@@ -286,12 +270,8 @@ func NewAVCapturePhotoSettingsWithFormat(format foundation.INSDictionary) AVCapt
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: Use [NewAVCapturePhotoSettingsWithFormat] instead.
-//
-//go:fix inline
-func NewCapturePhotoSettingsWithFormat(format foundation.INSDictionary) AVCapturePhotoSettings {
-	return NewAVCapturePhotoSettingsWithFormat(format)
-}
+// Deprecated: use NewAVCapturePhotoSettingsWithFormat instead.
+var NewCapturePhotoSettingsWithFormat = NewAVCapturePhotoSettingsWithFormat
 
 // Creates a photo settings object for RAW-format-only capture with the
 // specified pixel format.
@@ -325,12 +305,8 @@ func NewAVCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType uint32) 
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatType] instead.
-//
-//go:fix inline
-func NewCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType uint32) AVCapturePhotoSettings {
-	return NewAVCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType)
-}
+// Deprecated: use NewAVCapturePhotoSettingsWithRawPixelFormatType instead.
+var NewCapturePhotoSettingsWithRawPixelFormatType = NewAVCapturePhotoSettingsWithRawPixelFormatType
 
 // Creates a photo settings object for capture in both RAW format and a
 // processed format.
@@ -385,12 +361,8 @@ func NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelForm
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat] instead.
-//
-//go:fix inline
-func NewCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormatType uint32, processedFormat foundation.INSDictionary) AVCapturePhotoSettings {
-	return NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormatType, processedFormat)
-}
+// Deprecated: use NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat instead.
+var NewCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat = NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat
 
 // Creates a photo settings object for capture in both RAW format and a
 // processed format with the specified output file types.
@@ -457,12 +429,8 @@ func NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatPr
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType] instead.
-//
-//go:fix inline
-func NewCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(rawPixelFormatType uint32, rawFileType AVFileType, processedFormat foundation.INSDictionary, processedFileType AVFileType) AVCapturePhotoSettings {
-	return NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(rawPixelFormatType, rawFileType, processedFormat, processedFileType)
-}
+// Deprecated: use NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType instead.
+var NewCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType = NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType
 
 // Creates a photo settings object with default settings.
 //
@@ -617,29 +585,6 @@ func (c AVCapturePhotoSettings) FlashMode() AVCaptureFlashMode {
 }
 func (c AVCapturePhotoSettings) SetFlashMode(value AVCaptureFlashMode) {
 	objc.Send[struct{}](c.ID, objc.Sel("setFlashMode:"), value)
-}
-
-// The maximum resolution of the photo to capture.
-//
-// # Discussion
-//
-// Setting a value specifies a maximum for the captured image. The dimensions
-// must match one of the dimensions returned by capture device’s active
-// format’s [supportedMaxPhotoDimensions], and be equal to or smaller than
-// the value of the photo outputs [AVCapturePhotoOutput.MaxPhotoDimensions].
-//
-// This property defaults to the smallest dimensions returned by
-// [supportedMaxPhotoDimensions].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoSettings/maxPhotoDimensions
-//
-// [supportedMaxPhotoDimensions]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/Format/supportedMaxPhotoDimensions
-func (c AVCapturePhotoSettings) MaxPhotoDimensions() coremedia.CMVideoDimensions {
-	rv := objc.Send[coremedia.CMVideoDimensions](c.ID, objc.Sel("maxPhotoDimensions"))
-	return coremedia.CMVideoDimensions(rv)
-}
-func (c AVCapturePhotoSettings) SetMaxPhotoDimensions(value coremedia.CMVideoDimensions) {
-	objc.Send[struct{}](c.ID, objc.Sel("setMaxPhotoDimensions:"), value)
 }
 
 // A setting that indicates how to prioritize photo quality against speed of

@@ -225,12 +225,8 @@ func NewAVDepthData() AVDepthData {
 	return rv
 }
 
-// Deprecated: Use [NewAVDepthData] instead.
-//
-//go:fix inline
-func NewDepthData() AVDepthData {
-	return NewAVDepthData()
-}
+// Deprecated: use NewAVDepthData instead.
+var NewDepthData = NewAVDepthData
 
 // Creates a depth data object from depth information such as that found in an
 // image file.
@@ -264,12 +260,8 @@ func NewAVDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDicti
 	return AVDepthDataFromID(rv), nil
 }
 
-// Deprecated: Use [NewAVDepthDataFromDictionaryRepresentationError] instead.
-//
-//go:fix inline
-func NewDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVDepthData, error) {
-	return NewAVDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary)
-}
+// Deprecated: use NewAVDepthDataFromDictionaryRepresentationError instead.
+var NewDepthDataFromDictionaryRepresentationError = NewAVDepthDataFromDictionaryRepresentationError
 
 // Returns a dictionary representation of the depth data suitable for writing
 // into an image file.

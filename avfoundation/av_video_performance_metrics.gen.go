@@ -91,7 +91,7 @@ type IAVVideoPerformanceMetrics interface {
 	// The total number of full screen frames rendered in a special power-efficient mode that didn’t require compositing with other UI elements.
 	NumberOfFramesDisplayedUsingOptimizedCompositing() int
 	// The accumulated amount of time between the prescribed presentation times of displayed video frames and their actual time of display.
-	TotalAccumulatedFrameDelay() foundation.TimeInterval
+	TotalAccumulatedFrameDelay() foundation.NSTimeInterval
 	// The total number of frames that display if no frames drop.
 	TotalNumberOfFrames() int
 
@@ -122,12 +122,8 @@ func NewAVVideoPerformanceMetrics() AVVideoPerformanceMetrics {
 	return rv
 }
 
-// Deprecated: Use [NewAVVideoPerformanceMetrics] instead.
-//
-//go:fix inline
-func NewVideoPerformanceMetrics() AVVideoPerformanceMetrics {
-	return NewAVVideoPerformanceMetrics()
-}
+// Deprecated: use NewAVVideoPerformanceMetrics instead.
+var NewVideoPerformanceMetrics = NewAVVideoPerformanceMetrics
 
 // The total number of corrupted frames.
 //
@@ -160,9 +156,9 @@ func (v AVVideoPerformanceMetrics) NumberOfFramesDisplayedUsingOptimizedComposit
 // displayed video frames and their actual time of display.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoPerformanceMetrics/totalAccumulatedFrameDelay
-func (v AVVideoPerformanceMetrics) TotalAccumulatedFrameDelay() foundation.TimeInterval {
+func (v AVVideoPerformanceMetrics) TotalAccumulatedFrameDelay() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](v.ID, objc.Sel("totalAccumulatedFrameDelay"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The total number of frames that display if no frames drop.

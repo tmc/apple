@@ -50,11 +50,6 @@ func (cc CWMutableNetworkProfileClass) Alloc() CWMutableNetworkProfile {
 // profile changes, use [CWMutableConfiguration.NetworkProfiles] and
 // [CWInterface.CommitConfigurationAuthorizationError].
 //
-// # Configuring Network Profiles
-//
-//   - [CWMutableNetworkProfile.SetSsidData]: The service set identifier (SSID).
-//   - [CWMutableNetworkProfile.SetSecurity]: The security type.
-//
 // See: https://developer.apple.com/documentation/CoreWLAN/CWMutableNetworkProfile
 type CWMutableNetworkProfile struct {
 	CWNetworkProfile
@@ -72,21 +67,9 @@ func CWMutableNetworkProfileFromID(id objc.ID) CWMutableNetworkProfile {
 
 // An interface definition for the [CWMutableNetworkProfile] class.
 //
-// # Configuring Network Profiles
-//
-//   - [ICWMutableNetworkProfile.SetSsidData]: The service set identifier (SSID).
-//   - [ICWMutableNetworkProfile.SetSecurity]: The security type.
-//
 // See: https://developer.apple.com/documentation/CoreWLAN/CWMutableNetworkProfile
 type ICWMutableNetworkProfile interface {
 	ICWNetworkProfile
-
-	// Topic: Configuring Network Profiles
-
-	// The service set identifier (SSID).
-	SetSsidData(value foundation.NSData)
-	// The security type.
-	SetSecurity(value CWSecurity)
 }
 
 // Init initializes the instance.
@@ -130,18 +113,4 @@ func NewCWMutableNetworkProfileWithNetworkProfile(networkProfile ICWNetworkProfi
 	instance := getCWMutableNetworkProfileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNetworkProfile:"), networkProfile)
 	return CWMutableNetworkProfileFromID(rv)
-}
-
-// SetSsidData sets the ssidData property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/CoreWLAN/CWMutableNetworkProfile/ssidData
-func (c CWMutableNetworkProfile) SetSsidData(value foundation.NSData) {
-	objc.Send[struct{}](c.ID, objc.Sel("setSsidData:"), value)
-}
-
-// SetSecurity sets the security property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/CoreWLAN/CWMutableNetworkProfile/security
-func (c CWMutableNetworkProfile) SetSecurity(value CWSecurity) {
-	objc.Send[struct{}](c.ID, objc.Sel("setSecurity:"), value)
 }

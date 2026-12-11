@@ -290,12 +290,8 @@ func NewNSTextCheckingResult() NSTextCheckingResult {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextCheckingResult] instead.
-//
-//go:fix inline
-func NewTextCheckingResult() NSTextCheckingResult {
-	return NewNSTextCheckingResult()
-}
+// Deprecated: use NewNSTextCheckingResult instead.
+var NewTextCheckingResult = NewNSTextCheckingResult
 
 // See: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/init(coder:)
 func NewNSTextCheckingResultWithCoder(coder INSCoder) NSTextCheckingResult {
@@ -304,12 +300,8 @@ func NewNSTextCheckingResultWithCoder(coder INSCoder) NSTextCheckingResult {
 	return NSTextCheckingResultFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextCheckingResultWithCoder] instead.
-//
-//go:fix inline
-func NewTextCheckingResultWithCoder(coder INSCoder) NSTextCheckingResult {
-	return NewNSTextCheckingResultWithCoder(coder)
-}
+// Deprecated: use NewNSTextCheckingResultWithCoder instead.
+var NewTextCheckingResultWithCoder = NewNSTextCheckingResultWithCoder
 
 // Returns the result type that the range represents.
 //

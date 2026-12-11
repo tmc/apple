@@ -103,12 +103,8 @@ func NewMPSRNNRecurrentImageState() MPSRNNRecurrentImageState {
 	return rv
 }
 
-// Deprecated: Use [NewMPSRNNRecurrentImageState] instead.
-//
-//go:fix inline
-func NewRNNRecurrentImageState() MPSRNNRecurrentImageState {
-	return NewMPSRNNRecurrentImageState()
-}
+// Deprecated: use NewMPSRNNRecurrentImageState instead.
+var NewRNNRecurrentImageState = NewMPSRNNRecurrentImageState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSRNNRecurrentImageStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNRecurrentImageState {
@@ -117,12 +113,8 @@ func NewMPSRNNRecurrentImageStateWithDeviceBufferSize(device metal.MTLDevice, bu
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNRecurrentImageStateWithDeviceBufferSize] instead.
-//
-//go:fix inline
-func NewRNNRecurrentImageStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNRecurrentImageState {
-	return NewMPSRNNRecurrentImageStateWithDeviceBufferSize(device, bufferSize)
-}
+// Deprecated: use NewMPSRNNRecurrentImageStateWithDeviceBufferSize instead.
+var NewRNNRecurrentImageStateWithDeviceBufferSize = NewMPSRNNRecurrentImageStateWithDeviceBufferSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSRNNRecurrentImageStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNRecurrentImageState {
@@ -131,12 +123,8 @@ func NewMPSRNNRecurrentImageStateWithDeviceResourceList(device metal.MTLDevice, 
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNRecurrentImageStateWithDeviceResourceList] instead.
-//
-//go:fix inline
-func NewRNNRecurrentImageStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNRecurrentImageState {
-	return NewMPSRNNRecurrentImageStateWithDeviceResourceList(device, resourceList)
-}
+// Deprecated: use NewMPSRNNRecurrentImageStateWithDeviceResourceList instead.
+var NewRNNRecurrentImageStateWithDeviceResourceList = NewMPSRNNRecurrentImageStateWithDeviceResourceList
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNRecurrentImageState {
@@ -145,12 +133,8 @@ func NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor(device metal.MTLDev
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor] instead.
-//
-//go:fix inline
-func NewRNNRecurrentImageStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNRecurrentImageState {
-	return NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor instead.
+var NewRNNRecurrentImageStateWithDeviceTextureDescriptor = NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSRNNRecurrentImageStateWithResource(resource metal.MTLResource) MPSRNNRecurrentImageState {
@@ -159,12 +143,8 @@ func NewMPSRNNRecurrentImageStateWithResource(resource metal.MTLResource) MPSRNN
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNRecurrentImageStateWithResource] instead.
-//
-//go:fix inline
-func NewRNNRecurrentImageStateWithResource(resource metal.MTLResource) MPSRNNRecurrentImageState {
-	return NewMPSRNNRecurrentImageStateWithResource(resource)
-}
+// Deprecated: use NewMPSRNNRecurrentImageStateWithResource instead.
+var NewRNNRecurrentImageStateWithResource = NewMPSRNNRecurrentImageStateWithResource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSRNNRecurrentImageStateWithResources(resources []objectivec.IObject) MPSRNNRecurrentImageState {
@@ -173,12 +153,8 @@ func NewMPSRNNRecurrentImageStateWithResources(resources []objectivec.IObject) M
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSRNNRecurrentImageStateWithResources] instead.
-//
-//go:fix inline
-func NewRNNRecurrentImageStateWithResources(resources []objectivec.IObject) MPSRNNRecurrentImageState {
-	return NewMPSRNNRecurrentImageStateWithResources(resources)
-}
+// Deprecated: use NewMPSRNNRecurrentImageStateWithResources instead.
+var NewRNNRecurrentImageStateWithResources = NewMPSRNNRecurrentImageStateWithResources
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNRecurrentImageState/getMemoryCellImage(forLayerIndex:)
 func (r MPSRNNRecurrentImageState) GetMemoryCellImageForLayerIndex(layerIndex uint) IMPSImage {

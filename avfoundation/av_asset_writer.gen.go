@@ -87,23 +87,15 @@ func (ac AVAssetWriterClass) Alloc() AVAssetWriter {
 //
 // # Configuring fragment output
 //
-//   - [AVAssetWriter.MovieFragmentInterval]: The interval at which to write movie fragments.
-//   - [AVAssetWriter.SetMovieFragmentInterval]
-//   - [AVAssetWriter.InitialMovieFragmentInterval]: The interval at which to write the initial movie fragment.
-//   - [AVAssetWriter.SetInitialMovieFragmentInterval]
 //   - [AVAssetWriter.InitialMovieFragmentSequenceNumber]: The sequence number of the initial movie fragment.
 //   - [AVAssetWriter.SetInitialMovieFragmentSequenceNumber]
 //   - [AVAssetWriter.ProducesCombinableFragments]: A Boolean value that indicates whether the asset writer outputs movie fragments suitable for combining with others.
 //   - [AVAssetWriter.SetProducesCombinableFragments]
-//   - [AVAssetWriter.OverallDurationHint]: A hint of the final duration of the output file.
-//   - [AVAssetWriter.SetOverallDurationHint]
 //   - [AVAssetWriter.MovieTimeScale]: The time scale of the movie.
 //   - [AVAssetWriter.SetMovieTimeScale]
 //
 // # Managing writing sessions
 //
-//   - [AVAssetWriter.StartSessionAtSourceTime]: Starts an asset-writing session.
-//   - [AVAssetWriter.EndSessionAtSourceTime]: Finishes an asset-writing session.
 //   - [AVAssetWriter.FinishWritingWithCompletionHandler]: Marks all unfinished inputs as finished and completes the writing of the output file.
 //   - [AVAssetWriter.CancelWriting]: Cancels the creation of the output file.
 //
@@ -116,10 +108,6 @@ func (ac AVAssetWriterClass) Alloc() AVAssetWriter {
 //
 //   - [AVAssetWriter.Delegate]: A delegate object that responds to asset-writing events.
 //   - [AVAssetWriter.SetDelegate]
-//   - [AVAssetWriter.PreferredOutputSegmentInterval]: The interval of output segments that you prefer.
-//   - [AVAssetWriter.SetPreferredOutputSegmentInterval]
-//   - [AVAssetWriter.InitialSegmentStartTime]: The start time of the initial segment.
-//   - [AVAssetWriter.SetInitialSegmentStartTime]
 //   - [AVAssetWriter.OutputFileTypeProfile]: A profile for the output file type.
 //   - [AVAssetWriter.SetOutputFileTypeProfile]
 //   - [AVAssetWriter.FlushSegment]: Closes the current segment and outputs it to a delegate method.
@@ -175,23 +163,15 @@ func AVAssetWriterFromID(id objc.ID) AVAssetWriter {
 //
 // # Configuring fragment output
 //
-//   - [IAVAssetWriter.MovieFragmentInterval]: The interval at which to write movie fragments.
-//   - [IAVAssetWriter.SetMovieFragmentInterval]
-//   - [IAVAssetWriter.InitialMovieFragmentInterval]: The interval at which to write the initial movie fragment.
-//   - [IAVAssetWriter.SetInitialMovieFragmentInterval]
 //   - [IAVAssetWriter.InitialMovieFragmentSequenceNumber]: The sequence number of the initial movie fragment.
 //   - [IAVAssetWriter.SetInitialMovieFragmentSequenceNumber]
 //   - [IAVAssetWriter.ProducesCombinableFragments]: A Boolean value that indicates whether the asset writer outputs movie fragments suitable for combining with others.
 //   - [IAVAssetWriter.SetProducesCombinableFragments]
-//   - [IAVAssetWriter.OverallDurationHint]: A hint of the final duration of the output file.
-//   - [IAVAssetWriter.SetOverallDurationHint]
 //   - [IAVAssetWriter.MovieTimeScale]: The time scale of the movie.
 //   - [IAVAssetWriter.SetMovieTimeScale]
 //
 // # Managing writing sessions
 //
-//   - [IAVAssetWriter.StartSessionAtSourceTime]: Starts an asset-writing session.
-//   - [IAVAssetWriter.EndSessionAtSourceTime]: Finishes an asset-writing session.
 //   - [IAVAssetWriter.FinishWritingWithCompletionHandler]: Marks all unfinished inputs as finished and completes the writing of the output file.
 //   - [IAVAssetWriter.CancelWriting]: Cancels the creation of the output file.
 //
@@ -204,10 +184,6 @@ func AVAssetWriterFromID(id objc.ID) AVAssetWriter {
 //
 //   - [IAVAssetWriter.Delegate]: A delegate object that responds to asset-writing events.
 //   - [IAVAssetWriter.SetDelegate]
-//   - [IAVAssetWriter.PreferredOutputSegmentInterval]: The interval of output segments that you prefer.
-//   - [IAVAssetWriter.SetPreferredOutputSegmentInterval]
-//   - [IAVAssetWriter.InitialSegmentStartTime]: The start time of the initial segment.
-//   - [IAVAssetWriter.SetInitialSegmentStartTime]
 //   - [IAVAssetWriter.OutputFileTypeProfile]: A profile for the output file type.
 //   - [IAVAssetWriter.SetOutputFileTypeProfile]
 //   - [IAVAssetWriter.FlushSegment]: Closes the current segment and outputs it to a delegate method.
@@ -262,31 +238,18 @@ type IAVAssetWriter interface {
 
 	// Topic: Configuring fragment output
 
-	// The interval at which to write movie fragments.
-	MovieFragmentInterval() coremedia.CMTime
-	SetMovieFragmentInterval(value coremedia.CMTime)
-	// The interval at which to write the initial movie fragment.
-	InitialMovieFragmentInterval() coremedia.CMTime
-	SetInitialMovieFragmentInterval(value coremedia.CMTime)
 	// The sequence number of the initial movie fragment.
 	InitialMovieFragmentSequenceNumber() int
 	SetInitialMovieFragmentSequenceNumber(value int)
 	// A Boolean value that indicates whether the asset writer outputs movie fragments suitable for combining with others.
 	ProducesCombinableFragments() bool
 	SetProducesCombinableFragments(value bool)
-	// A hint of the final duration of the output file.
-	OverallDurationHint() coremedia.CMTime
-	SetOverallDurationHint(value coremedia.CMTime)
 	// The time scale of the movie.
 	MovieTimeScale() coremedia.CMTimeScale
 	SetMovieTimeScale(value coremedia.CMTimeScale)
 
 	// Topic: Managing writing sessions
 
-	// Starts an asset-writing session.
-	StartSessionAtSourceTime(startTime coremedia.CMTime)
-	// Finishes an asset-writing session.
-	EndSessionAtSourceTime(endTime coremedia.CMTime)
 	// Marks all unfinished inputs as finished and completes the writing of the output file.
 	FinishWritingWithCompletionHandler(handler VoidHandler)
 	// Cancels the creation of the output file.
@@ -304,12 +267,6 @@ type IAVAssetWriter interface {
 	// A delegate object that responds to asset-writing events.
 	Delegate() AVAssetWriterDelegate
 	SetDelegate(value AVAssetWriterDelegate)
-	// The interval of output segments that you prefer.
-	PreferredOutputSegmentInterval() coremedia.CMTime
-	SetPreferredOutputSegmentInterval(value coremedia.CMTime)
-	// The start time of the initial segment.
-	InitialSegmentStartTime() coremedia.CMTime
-	SetInitialSegmentStartTime(value coremedia.CMTime)
 	// A profile for the output file type.
 	OutputFileTypeProfile() AVFileTypeProfile
 	SetOutputFileTypeProfile(value AVFileTypeProfile)
@@ -343,12 +300,8 @@ func NewAVAssetWriter() AVAssetWriter {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetWriter] instead.
-//
-//go:fix inline
-func NewAssetWriter() AVAssetWriter {
-	return NewAVAssetWriter()
-}
+// Deprecated: use NewAVAssetWriter instead.
+var NewAssetWriter = NewAVAssetWriter
 
 // Creates an object that outputs segment data in a specified container
 // format.
@@ -368,12 +321,8 @@ func NewAVAssetWriterWithContentType(outputContentType uniformtypeidentifiers.UT
 	return AVAssetWriterFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetWriterWithContentType] instead.
-//
-//go:fix inline
-func NewAssetWriterWithContentType(outputContentType uniformtypeidentifiers.UTType) AVAssetWriter {
-	return NewAVAssetWriterWithContentType(outputContentType)
-}
+// Deprecated: use NewAVAssetWriterWithContentType instead.
+var NewAssetWriterWithContentType = NewAVAssetWriterWithContentType
 
 // Creates an object that writes media data to a container file at the output
 // URL.
@@ -401,12 +350,8 @@ func NewAVAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFile
 	return AVAssetWriterFromID(rv), nil
 }
 
-// Deprecated: Use [NewAVAssetWriterWithURLFileTypeError] instead.
-//
-//go:fix inline
-func NewAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFileType AVFileType) (AVAssetWriter, error) {
-	return NewAVAssetWriterWithURLFileTypeError(outputURL, outputFileType)
-}
+// Deprecated: use NewAVAssetWriterWithURLFileTypeError instead.
+var NewAssetWriterWithURLFileTypeError = NewAVAssetWriterWithURLFileTypeError
 
 // Creates an object that writes media data to a container file at the output
 // URL.
@@ -528,70 +473,6 @@ func (a AVAssetWriter) AddInputGroup(inputGroup IAVAssetWriterInputGroup) {
 	objc.Send[struct{}](a.ID, objc.Sel("addInputGroup:"), inputGroup)
 }
 
-// Starts an asset-writing session.
-//
-// startTime: The starting asset time for the sample-writing session, in the timeline of
-// the source samples.
-//
-// # Discussion
-//
-// You must call this method after you call [startWriting()], but before you
-// append sample data to asset writer inputs.
-//
-// Each writing session has a start time that, where allowed by the file
-// format you’re writing, defines the mapping from the timeline of source
-// samples to the timeline of the written file. In the case of the QuickTime
-// movie file format, the first session begins at movie time `0`, so a sample
-// you append with timestamp [T] plays at movie time (`T-startTime`). The
-// writer adds samples with timestamps earlier than the start time to the
-// output file, but they don’t display during playback. If the earliest
-// sample for an input has a timestamp later than the start time, the system
-// inserts an empty edit to preserve synchronization between tracks of the
-// output asset.
-//
-// To end a session, call [AVAssetWriter.EndSessionAtSourceTime]or
-// [AVAssetWriter.FinishWritingWithCompletionHandler]
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startSession(atSourceTime:)
-//
-// [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
-func (a AVAssetWriter) StartSessionAtSourceTime(startTime coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("startSessionAtSourceTime:"), startTime)
-}
-
-// Finishes an asset-writing session.
-//
-// endTime: The ending asset time for the session, in the timeline of the source
-// samples.
-//
-// # Discussion
-//
-// Call this method to complete a session that you started with
-// [AVAssetWriter.StartSessionAtSourceTime].
-//
-// The end time defines the moment on the timeline of source samples at which
-// the session ends. In the case of the QuickTime movie file format, each
-// sample-writing session’s start and end time pair corresponds to a period
-// of movie time into which a writer inserts samples. The writer adds samples
-// with timestamps that are later than the session end time to the written
-// file but they aren’t presented during playback. For example, if the first
-// session has duration `D1 = endTime - startTime`, the writer inserts it into
-// the written file at time `0` through [D1]; the second session would insert
-// into the written file at time [D1] through `D1 + D2`, and so on. It’s
-// legal to have a session with no samples; this causes the creation of an
-// empty edit of the prescribed duration.
-//
-// If you don’t explicitly call this method, the system invokes it
-// automatically when you call
-// [AVAssetWriter.FinishWritingWithCompletionHandler]. In that case, the
-// session’s effective end time is the timestamp of the last sample you
-// append.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/endSession(atSourceTime:)
-func (a AVAssetWriter) EndSessionAtSourceTime(endTime coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("endSessionAtSourceTime:"), endTime)
-}
-
 // Marks all unfinished inputs as finished and completes the writing of the
 // output file.
 //
@@ -602,15 +483,14 @@ func (a AVAssetWriter) EndSessionAtSourceTime(endTime coremedia.CMTime) {
 // # Discussion
 //
 // To ensure the asset writer finishes writing all samples, call this method
-// only after all calls to [append(_:)] or [append(_:withPresentationTime:)]
+// only after all calls to [AVAssetWriterInput.AppendSampleBuffer] or
+// [AVAssetWriterInputPixelBufferAdaptor.AppendPixelBufferWithPresentationTime]
 // return.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/finishWriting(completionHandler:)
-//
-// [append(_:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/append(_:)
-// [append(_:withPresentationTime:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputPixelBufferAdaptor/append(_:withPresentationTime:)
 func (a AVAssetWriter) FinishWritingWithCompletionHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("finishWritingWithCompletionHandler:"), _block0)
 }
 
@@ -760,66 +640,11 @@ func (a AVAssetWriter) SetShouldOptimizeForNetworkUse(value bool) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/directoryForTemporaryFiles
 func (a AVAssetWriter) DirectoryForTemporaryFiles() foundation.NSURL {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("directoryForTemporaryFiles"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("directoryForTemporaryFiles"))
+	return foundation.NSURL(rv)
 }
 func (a AVAssetWriter) SetDirectoryForTemporaryFiles(value foundation.NSURL) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDirectoryForTemporaryFiles:"), value)
-}
-
-// The interval at which to write movie fragments.
-//
-// # Discussion
-//
-// Some container formats, such as QuickTime movies, support writing movies in
-// fragments. Using this feature enables you to open and play a partially
-// written movie in the event that an unexpected error or interruption occurs.
-//
-// An asset writer disables this feature by default and sets this value to
-// [invalid]. To enable fragment writing, set a valid [CMTime] value. For best
-// performance when writing to external storage devices, set the movie
-// fragment interval to 10 seconds or greater.
-//
-// You can’t set this value after writing starts.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/movieFragmentInterval
-//
-// [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAssetWriter) MovieFragmentInterval() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("movieFragmentInterval"))
-	return coremedia.CMTime(rv)
-}
-func (a AVAssetWriter) SetMovieFragmentInterval(value coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("setMovieFragmentInterval:"), value)
-}
-
-// The interval at which to write the initial movie fragment.
-//
-// # Discussion
-//
-// When using fragment writing, you can set this property value to indicate
-// the interval at which to write the initial fragment.
-//
-// The default value is [invalid], which indicates to use the interval set in
-// the [AVAssetWriter.MovieFragmentInterval] property. The
-// [AVAssetWriter.MovieFragmentInterval] property is typically set to 10
-// seconds, so if an error occurs before writing the first fragment, the movie
-// file won’t be playable. To avoid this case, your app may want to set a
-// shorter interval, such as 1 second, to write the initial fragment, and then
-// use a 10 second interval for subsequent fragments.
-//
-// You can’t set this property after writing starts.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/initialMovieFragmentInterval
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAssetWriter) InitialMovieFragmentInterval() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("initialMovieFragmentInterval"))
-	return coremedia.CMTime(rv)
-}
-func (a AVAssetWriter) SetInitialMovieFragmentInterval(value coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("setInitialMovieFragmentInterval:"), value)
 }
 
 // The sequence number of the initial movie fragment.
@@ -862,27 +687,6 @@ func (a AVAssetWriter) SetProducesCombinableFragments(value bool) {
 	objc.Send[struct{}](a.ID, objc.Sel("setProducesCombinableFragments:"), value)
 }
 
-// A hint of the final duration of the output file.
-//
-// # Discussion
-//
-// The default value of [invalid] indicates that the asset writer doesn’t
-// write an overall duration hint to the file. The asset writer ignores this
-// value if it doesn’t write movie fragments.
-//
-// You can’t set this property after writing starts.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/overallDurationHint
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAssetWriter) OverallDurationHint() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("overallDurationHint"))
-	return coremedia.CMTime(rv)
-}
-func (a AVAssetWriter) SetOverallDurationHint(value coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("setOverallDurationHint:"), value)
-}
-
 // The time scale of the movie.
 //
 // # Discussion
@@ -917,8 +721,8 @@ func (a AVAssetWriter) Status() AVAssetWriterStatus {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/error
 func (a AVAssetWriter) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSError](a.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // A delegate object that responds to asset-writing events.
@@ -930,48 +734,6 @@ func (a AVAssetWriter) Delegate() AVAssetWriterDelegate {
 }
 func (a AVAssetWriter) SetDelegate(value AVAssetWriterDelegate) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDelegate:"), value)
-}
-
-// The interval of output segments that you prefer.
-//
-// # Discussion
-//
-// The default value is [invalid], which indicates that the asset writer
-// chooses an appropriate default value. You may also set a positive numeric
-// or [indefinite] time. When the value is [indefinite], each call you make to
-// [AVAssetWriter.FlushSegment] outputs a segment data.
-//
-// You can’t change this value after writing starts.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/preferredOutputSegmentInterval
-//
-// [indefinite]: https://developer.apple.com/documentation/CoreMedia/CMTime/indefinite
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (a AVAssetWriter) PreferredOutputSegmentInterval() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("preferredOutputSegmentInterval"))
-	return coremedia.CMTime(rv)
-}
-func (a AVAssetWriter) SetPreferredOutputSegmentInterval(value coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("setPreferredOutputSegmentInterval:"), value)
-}
-
-// The start time of the initial segment.
-//
-// # Discussion
-//
-// This value is relevant only when the
-// [AVAssetWriter.PreferredOutputSegmentInterval] property value is positive
-// numeric, in which case you must set a numeric time.
-//
-// You can’t change this value after writing starts.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/initialSegmentStartTime
-func (a AVAssetWriter) InitialSegmentStartTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("initialSegmentStartTime"))
-	return coremedia.CMTime(rv)
-}
-func (a AVAssetWriter) SetInitialSegmentStartTime(value coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("setInitialSegmentStartTime:"), value)
 }
 
 // A profile for the output file type.
@@ -1003,8 +765,8 @@ func (a AVAssetWriter) SetOutputFileTypeProfile(value AVFileTypeProfile) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/outputURL
 func (a AVAssetWriter) OutputURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("outputURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("outputURL"))
+	return foundation.NSURL(rv)
 }
 
 // The type of container file that the writer outputs.
@@ -1015,9 +777,9 @@ func (a AVAssetWriter) OutputFileType() AVFileType {
 	return AVFileType(foundation.NSStringFromID(rv).String())
 }
 
-// FinishWriting is a synchronous wrapper around [AVAssetWriter.FinishWritingWithCompletionHandler].
+// FinishWritingSync is a synchronous wrapper around [AVAssetWriter.FinishWritingWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (a AVAssetWriter) FinishWriting(ctx context.Context) error {
+func (a AVAssetWriter) FinishWritingSync(ctx context.Context) error {
 	done := make(chan struct{}, 1)
 	a.FinishWritingWithCompletionHandler(func() {
 		done <- struct{}{}

@@ -147,12 +147,8 @@ func NewAVAssetReaderAudioMixOutput() AVAssetReaderAudioMixOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetReaderAudioMixOutput] instead.
-//
-//go:fix inline
-func NewAssetReaderAudioMixOutput() AVAssetReaderAudioMixOutput {
-	return NewAVAssetReaderAudioMixOutput()
-}
+// Deprecated: use NewAVAssetReaderAudioMixOutput instead.
+var NewAssetReaderAudioMixOutput = NewAVAssetReaderAudioMixOutput
 
 // Creates an object that reads mixed audio from the specified audio tracks.
 //
@@ -180,12 +176,8 @@ func NewAVAssetReaderAudioMixOutputWithAudioTracksAudioSettings(audioTracks []AV
 	return AVAssetReaderAudioMixOutputFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetReaderAudioMixOutputWithAudioTracksAudioSettings] instead.
-//
-//go:fix inline
-func NewAssetReaderAudioMixOutputWithAudioTracksAudioSettings(audioTracks []AVAssetTrack, audioSettings foundation.INSDictionary) AVAssetReaderAudioMixOutput {
-	return NewAVAssetReaderAudioMixOutputWithAudioTracksAudioSettings(audioTracks, audioSettings)
-}
+// Deprecated: use NewAVAssetReaderAudioMixOutputWithAudioTracksAudioSettings instead.
+var NewAssetReaderAudioMixOutputWithAudioTracksAudioSettings = NewAVAssetReaderAudioMixOutputWithAudioTracksAudioSettings
 
 // Creates an object that reads mixed audio from the specified audio tracks.
 //

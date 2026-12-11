@@ -4,7 +4,6 @@ package appkit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
@@ -775,7 +774,7 @@ func (t NSTypesetter) LayoutCharactersInRangeForLayoutManagerMaximumNumberOfLine
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/layoutGlyphs(in:startingAtGlyphIndex:maxNumberOfLineFragments:nextGlyphIndex:)
 func (t NSTypesetter) LayoutGlyphsInLayoutManagerStartingAtGlyphIndexMaxNumberOfLineFragmentsNextGlyphIndex(layoutManager INSLayoutManager, startGlyphIndex uint, maxNumLines uint, nextGlyph *uint) {
-	objc.Send[struct{}](t.ID, objc.Sel("layoutGlyphsInLayoutManager:startingAtGlyphIndex:maxNumberOfLineFragments:nextGlyphIndex:"), layoutManager, startGlyphIndex, maxNumLines, unsafe.Pointer(nextGlyph))
+	objc.Send[struct{}](t.ID, objc.Sel("layoutGlyphsInLayoutManager:startingAtGlyphIndex:maxNumberOfLineFragments:nextGlyphIndex:"), layoutManager, startGlyphIndex, maxNumLines, nextGlyph)
 }
 
 // Returns the bounding rectangle for the specified control glyph with the
@@ -1076,7 +1075,7 @@ func (t NSTypesetter) SetAttachmentSizeForGlyphRange(attachmentSize corefoundati
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/setBidiLevels(_:forGlyphRange:)
 func (t NSTypesetter) SetBidiLevelsForGlyphRange(levels *uint8, glyphRange foundation.NSRange) {
-	objc.Send[struct{}](t.ID, objc.Sel("setBidiLevels:forGlyphRange:"), unsafe.Pointer(levels), glyphRange)
+	objc.Send[struct{}](t.ID, objc.Sel("setBidiLevels:forGlyphRange:"), levels, glyphRange)
 }
 
 // Sets whether the specified glyphs exceed the bounds of the line fragment in

@@ -27,7 +27,7 @@
 //
 //   - hfs: Access HFS file-system data structures. ([HFSCatalogFile], [HFSCatalogFolder], [HFSCatalogKey], [HFSCatalogThread], [HFSExtentDescriptor])
 //   - net: Access network-related utilities. ([Ifnet_attach_proto_param], [Ifnet_attach_proto_param_v2], [Ifnet_demux_desc], [Ifnet_init_params])
-//   - sys: Access general system utilities for time, file systems, and system information. ([Vnode_attr])
+//   - sys: Access general system utilities for time, file systems, and system information. ([Vnode_attr], [Vnode_fsparam], [Vnodeopv_desc], [Vnodeopv_entry_desc])
 //
 // # Mach
 //

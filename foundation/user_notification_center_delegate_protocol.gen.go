@@ -44,14 +44,13 @@ func NSUserNotificationCenterDelegateObjectFromID(id objc.ID) NSUserNotification
 // # Discussion
 //
 // This method is always called, regardless of your application state and even
-// if you deliver the user notification yourself using [deliver(_:)].
+// if you deliver the user notification yourself using
+// [NSUserNotificationCenter.DeliverNotification].
 //
 // This delegate method is invoked before the
 // [UserNotificationCenterShouldPresentNotification] delegate method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserNotificationCenterDelegate/userNotificationCenter(_:didDeliver:)
-//
-// [deliver(_:)]: https://developer.apple.com/documentation/Foundation/NSUserNotificationCenter/deliver(_:)
 func (o NSUserNotificationCenterDelegateObject) UserNotificationCenterDidDeliverNotification(center INSUserNotificationCenter, notification INSUserNotification) {
 	objc.Send[struct{}](o.ID, objc.Sel("userNotificationCenter:didDeliverNotification:"), center, notification)
 }
@@ -126,12 +125,9 @@ type NSUserNotificationCenterDelegateConfig struct {
 
 // NewNSUserNotificationCenterDelegate creates an Objective-C object implementing the [NSUserNotificationCenterDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSUserNotificationCenterDelegateObject] satisfies the [NSUserNotificationCenterDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -140,95 +136,97 @@ type NSUserNotificationCenterDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsusernotificationcenterdelegate
 func NewNSUserNotificationCenterDelegate(config NSUserNotificationCenterDelegateConfig) NSUserNotificationCenterDelegateObject {
-	instance, err := delegateClassNSUserNotificationCenterDelegate.New(&config, []bool{
-		config.UserNotificationCenterDidDeliverNotification != nil,
-		config.UserNotificationCenterDidActivateNotification != nil,
-		config.UserNotificationCenterShouldPresentNotification != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSUserNotificationCenterDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSUserNotificationCenterDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.UserNotificationCenterDidDeliverNotification != nil {
+		fn := config.UserNotificationCenterDidDeliverNotification
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("userNotificationCenter:didDeliverNotification:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, centerID objc.ID, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSUserNotificationCenterDelegate", "userNotificationCenter:didDeliverNotification:")
+					}
+				}()
+				center := NSUserNotificationCenterFromID(centerID)
+				notification := NSUserNotificationFromID(notificationID)
+				fn(center, notification)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.UserNotificationCenterDidActivateNotification != nil {
+		fn := config.UserNotificationCenterDidActivateNotification
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("userNotificationCenter:didActivateNotification:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, centerID objc.ID, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSUserNotificationCenterDelegate", "userNotificationCenter:didActivateNotification:")
+					}
+				}()
+				center := NSUserNotificationCenterFromID(centerID)
+				notification := NSUserNotificationFromID(notificationID)
+				fn(center, notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.UserNotificationCenterShouldPresentNotification != nil {
+		fn := config.UserNotificationCenterShouldPresentNotification
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("userNotificationCenter:shouldPresentNotification:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, centerID objc.ID, notificationID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSUserNotificationCenterDelegate", "userNotificationCenter:shouldPresentNotification:")
+					}
+				}()
+				center := NSUserNotificationCenterFromID(centerID)
+				notification := NSUserNotificationFromID(notificationID)
+				_delegateResult := fn(center, notification)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSUserNotificationCenterDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSUserNotificationCenterDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSUserNotificationCenterDelegateObjectFromID(instance)
 }
-
-// delegateClassNSUserNotificationCenterDelegate holds the Objective-C classes behind
-// [NewNSUserNotificationCenterDelegate]. Its methods are shared by every object and find the
-// object's [NSUserNotificationCenterDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSUserNotificationCenterDelegate = objc.NewDelegateClass("NSUserNotificationCenterDelegate",
-	objc.DelegateMethod{
-		Selector: "userNotificationCenter:didDeliverNotification:",
-		Fn: func(self objc.ID, _cmd objc.SEL, centerID objc.ID, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSUserNotificationCenterDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UserNotificationCenterDidDeliverNotification == nil {
-				return
-			}
-			fn := _delegateConfig.UserNotificationCenterDidDeliverNotification
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSUserNotificationCenterDelegate", "userNotificationCenter:didDeliverNotification:")
-				}
-			}()
-			center := NSUserNotificationCenterFromID(centerID)
-			notification := NSUserNotificationFromID(notificationID)
-			fn(center, notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "userNotificationCenter:didActivateNotification:",
-		Fn: func(self objc.ID, _cmd objc.SEL, centerID objc.ID, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSUserNotificationCenterDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UserNotificationCenterDidActivateNotification == nil {
-				return
-			}
-			fn := _delegateConfig.UserNotificationCenterDidActivateNotification
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSUserNotificationCenterDelegate", "userNotificationCenter:didActivateNotification:")
-				}
-			}()
-			center := NSUserNotificationCenterFromID(centerID)
-			notification := NSUserNotificationFromID(notificationID)
-			fn(center, notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "userNotificationCenter:shouldPresentNotification:",
-		Fn: func(self objc.ID, _cmd objc.SEL, centerID objc.ID, notificationID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSUserNotificationCenterDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UserNotificationCenterShouldPresentNotification == nil {
-				return
-			}
-			fn := _delegateConfig.UserNotificationCenterShouldPresentNotification
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSUserNotificationCenterDelegate", "userNotificationCenter:shouldPresentNotification:")
-				}
-			}()
-			center := NSUserNotificationCenterFromID(centerID)
-			notification := NSUserNotificationFromID(notificationID)
-			_delegateResult = fn(center, notification)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

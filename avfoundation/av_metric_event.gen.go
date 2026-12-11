@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -49,7 +48,6 @@ func (ac AVMetricEventClass) Alloc() AVMetricEvent {
 // # Inspecting an event
 //
 //   - [AVMetricEvent.Date]
-//   - [AVMetricEvent.MediaTime]
 //   - [AVMetricEvent.SessionID]
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent
@@ -72,7 +70,6 @@ func AVMetricEventFromID(id objc.ID) AVMetricEvent {
 // # Inspecting an event
 //
 //   - [IAVMetricEvent.Date]
-//   - [IAVMetricEvent.MediaTime]
 //   - [IAVMetricEvent.SessionID]
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent
@@ -82,7 +79,6 @@ type IAVMetricEvent interface {
 	// Topic: Inspecting an event
 
 	Date() foundation.NSDate
-	MediaTime() coremedia.CMTime
 	SessionID() string
 
 	InitWithCoder(coder foundation.INSCoder) AVMetricEvent
@@ -108,12 +104,8 @@ func NewAVMetricEvent() AVMetricEvent {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricEvent] instead.
-//
-//go:fix inline
-func NewMetricEvent() AVMetricEvent {
-	return NewAVMetricEvent()
-}
+// Deprecated: use NewAVMetricEvent instead.
+var NewMetricEvent = NewAVMetricEvent
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricEventWithCoder(coder foundation.INSCoder) AVMetricEvent {
@@ -122,12 +114,8 @@ func NewAVMetricEventWithCoder(coder foundation.INSCoder) AVMetricEvent {
 	return AVMetricEventFromID(rv)
 }
 
-// Deprecated: Use [NewAVMetricEventWithCoder] instead.
-//
-//go:fix inline
-func NewMetricEventWithCoder(coder foundation.INSCoder) AVMetricEvent {
-	return NewAVMetricEventWithCoder(coder)
-}
+// Deprecated: use NewAVMetricEventWithCoder instead.
+var NewMetricEventWithCoder = NewAVMetricEventWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func (m AVMetricEvent) InitWithCoder(coder foundation.INSCoder) AVMetricEvent {
@@ -140,14 +128,8 @@ func (m AVMetricEvent) EncodeWithCoder(coder foundation.INSCoder) {
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/date
 func (m AVMetricEvent) Date() foundation.NSDate {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("date"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-
-// See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/mediaTime
-func (m AVMetricEvent) MediaTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("mediaTime"))
-	return coremedia.CMTime(rv)
+	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("date"))
+	return foundation.NSDate(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/sessionID

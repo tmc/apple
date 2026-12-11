@@ -182,12 +182,8 @@ func NewSKTexture() SKTexture {
 	return rv
 }
 
-// Deprecated: Use [NewSKTexture] instead.
-//
-//go:fix inline
-func NewTexture() SKTexture {
-	return NewSKTexture()
-}
+// Deprecated: use NewSKTexture instead.
+var NewTexture = NewSKTexture
 
 // Gets the size of the texture.
 //
@@ -268,7 +264,8 @@ func (t SKTexture) CGImage() coregraphics.CGImageRef {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTexture/preload(completionHandler:)
 func (t SKTexture) PreloadWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](t.ID, objc.Sel("preloadWithCompletionHandler:"), _block0)
 }
 func (t SKTexture) EncodeWithCoder(coder foundation.INSCoder) {
@@ -289,7 +286,8 @@ func (t SKTexture) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTexture/preload(_:withCompletionHandler:)
 func (_SKTextureClass SKTextureClass) PreloadTexturesWithCompletionHandler(textures []SKTexture, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_SKTextureClass.class), objc.Sel("preloadTextures:withCompletionHandler:"), textures, _block1)
 }
 

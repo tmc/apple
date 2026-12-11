@@ -104,12 +104,8 @@ func NewMPSNDArrayIdentity() MPSNDArrayIdentity {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNDArrayIdentity] instead.
-//
-//go:fix inline
-func NewNDArrayIdentity() MPSNDArrayIdentity {
-	return NewMPSNDArrayIdentity()
-}
+// Deprecated: use NewMPSNDArrayIdentity instead.
+var NewNDArrayIdentity = NewMPSNDArrayIdentity
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayIdentityWithCoder(aDecoder foundation.INSCoder) MPSNDArrayIdentity {
@@ -118,12 +114,8 @@ func NewMPSNDArrayIdentityWithCoder(aDecoder foundation.INSCoder) MPSNDArrayIden
 	return MPSNDArrayIdentityFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayIdentityWithCoder] instead.
-//
-//go:fix inline
-func NewNDArrayIdentityWithCoder(aDecoder foundation.INSCoder) MPSNDArrayIdentity {
-	return NewMPSNDArrayIdentityWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNDArrayIdentityWithCoder instead.
+var NewNDArrayIdentityWithCoder = NewMPSNDArrayIdentityWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/init(coder:device:)
 func NewMPSNDArrayIdentityWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayIdentity {
@@ -132,12 +124,8 @@ func NewMPSNDArrayIdentityWithCoderDevice(coder foundation.INSCoder, device meta
 	return MPSNDArrayIdentityFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayIdentityWithCoderDevice] instead.
-//
-//go:fix inline
-func NewNDArrayIdentityWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayIdentity {
-	return NewMPSNDArrayIdentityWithCoderDevice(coder, device)
-}
+// Deprecated: use NewMPSNDArrayIdentityWithCoderDevice instead.
+var NewNDArrayIdentityWithCoderDevice = NewMPSNDArrayIdentityWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayIdentity/init(device:)
 func NewMPSNDArrayIdentityWithDevice(device metal.MTLDevice) MPSNDArrayIdentity {
@@ -146,12 +134,8 @@ func NewMPSNDArrayIdentityWithDevice(device metal.MTLDevice) MPSNDArrayIdentity 
 	return MPSNDArrayIdentityFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayIdentityWithDevice] instead.
-//
-//go:fix inline
-func NewNDArrayIdentityWithDevice(device metal.MTLDevice) MPSNDArrayIdentity {
-	return NewMPSNDArrayIdentityWithDevice(device)
-}
+// Deprecated: use NewMPSNDArrayIdentityWithDevice instead.
+var NewNDArrayIdentityWithDevice = NewMPSNDArrayIdentityWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayIdentityWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayIdentity {
@@ -160,12 +144,8 @@ func NewMPSNDArrayIdentityWithDeviceSourceCount(device metal.MTLDevice, count ui
 	return MPSNDArrayIdentityFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayIdentityWithDeviceSourceCount] instead.
-//
-//go:fix inline
-func NewNDArrayIdentityWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayIdentity {
-	return NewMPSNDArrayIdentityWithDeviceSourceCount(device, count)
-}
+// Deprecated: use NewMPSNDArrayIdentityWithDeviceSourceCount instead.
+var NewNDArrayIdentityWithDeviceSourceCount = NewMPSNDArrayIdentityWithDeviceSourceCount
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayIdentity/reshape(with:commandBuffer:sourceArray:dimensionCount:dimensionSizes:destinationArray:)
 func (n MPSNDArrayIdentity) ReshapeWithCommandEncoderCommandBufferSourceArrayDimensionCountDimensionSizesDestinationArray(encoder metal.MTLComputeCommandEncoder, cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, numberOfDimensions uint, dimensionSizes *uint, destinationArray IMPSNDArray) IMPSNDArray {

@@ -126,12 +126,8 @@ func NewAVFragmentedMovieMinder() AVFragmentedMovieMinder {
 	return rv
 }
 
-// Deprecated: Use [NewAVFragmentedMovieMinder] instead.
-//
-//go:fix inline
-func NewFragmentedMovieMinder() AVFragmentedMovieMinder {
-	return NewAVFragmentedMovieMinder()
-}
+// Deprecated: use NewAVFragmentedMovieMinder instead.
+var NewFragmentedMovieMinder = NewAVFragmentedMovieMinder
 
 // Creates a fragmented asset minder that monitors the specified asset at the
 // indicated minding interval.
@@ -152,12 +148,8 @@ func NewAVFragmentedMovieMinderWithAssetMindingInterval(asset IAVAsset, mindingI
 	return AVFragmentedMovieMinderFromID(rv)
 }
 
-// Deprecated: Use [NewAVFragmentedMovieMinderWithAssetMindingInterval] instead.
-//
-//go:fix inline
-func NewFragmentedMovieMinderWithAssetMindingInterval(asset IAVAsset, mindingInterval foundation.NSTimeInterval) AVFragmentedMovieMinder {
-	return NewAVFragmentedMovieMinderWithAssetMindingInterval(asset, mindingInterval)
-}
+// Deprecated: use NewAVFragmentedMovieMinderWithAssetMindingInterval instead.
+var NewFragmentedMovieMinderWithAssetMindingInterval = NewAVFragmentedMovieMinderWithAssetMindingInterval
 
 // Creates a movie minder and adds a movie with a minding interval.
 //
@@ -176,12 +168,8 @@ func NewAVFragmentedMovieMinderWithMovieMindingInterval(movie IAVFragmentedMovie
 	return AVFragmentedMovieMinderFromID(rv)
 }
 
-// Deprecated: Use [NewAVFragmentedMovieMinderWithMovieMindingInterval] instead.
-//
-//go:fix inline
-func NewFragmentedMovieMinderWithMovieMindingInterval(movie IAVFragmentedMovie, mindingInterval foundation.NSTimeInterval) AVFragmentedMovieMinder {
-	return NewAVFragmentedMovieMinderWithMovieMindingInterval(movie, mindingInterval)
-}
+// Deprecated: use NewAVFragmentedMovieMinderWithMovieMindingInterval instead.
+var NewFragmentedMovieMinderWithMovieMindingInterval = NewAVFragmentedMovieMinderWithMovieMindingInterval
 
 // Creates a movie minder and adds a movie with a minding interval.
 //

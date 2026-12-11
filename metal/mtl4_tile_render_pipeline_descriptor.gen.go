@@ -51,8 +51,6 @@ func (mc MTL4TileRenderPipelineDescriptorClass) Alloc() MTL4TileRenderPipelineDe
 //   - [MTL4TileRenderPipelineDescriptor.SetMaxTotalThreadsPerThreadgroup]
 //   - [MTL4TileRenderPipelineDescriptor.RasterSampleCount]: Configures the number of samples per pixel used for multisampling.
 //   - [MTL4TileRenderPipelineDescriptor.SetRasterSampleCount]
-//   - [MTL4TileRenderPipelineDescriptor.RequiredThreadsPerThreadgroup]: Sets the required number of threads per threadgroup for tile dispatches.
-//   - [MTL4TileRenderPipelineDescriptor.SetRequiredThreadsPerThreadgroup]
 //   - [MTL4TileRenderPipelineDescriptor.StaticLinkingDescriptor]: Configures an object that contains information about functions to link to the tile render pipeline when Metal builds it.
 //   - [MTL4TileRenderPipelineDescriptor.SetStaticLinkingDescriptor]
 //   - [MTL4TileRenderPipelineDescriptor.SupportBinaryLinking]: Indicates whether the pipeline supports linking binary functions.
@@ -91,8 +89,6 @@ func MTL4TileRenderPipelineDescriptorFromID(id objc.ID) MTL4TileRenderPipelineDe
 //   - [IMTL4TileRenderPipelineDescriptor.SetMaxTotalThreadsPerThreadgroup]
 //   - [IMTL4TileRenderPipelineDescriptor.RasterSampleCount]: Configures the number of samples per pixel used for multisampling.
 //   - [IMTL4TileRenderPipelineDescriptor.SetRasterSampleCount]
-//   - [IMTL4TileRenderPipelineDescriptor.RequiredThreadsPerThreadgroup]: Sets the required number of threads per threadgroup for tile dispatches.
-//   - [IMTL4TileRenderPipelineDescriptor.SetRequiredThreadsPerThreadgroup]
 //   - [IMTL4TileRenderPipelineDescriptor.StaticLinkingDescriptor]: Configures an object that contains information about functions to link to the tile render pipeline when Metal builds it.
 //   - [IMTL4TileRenderPipelineDescriptor.SetStaticLinkingDescriptor]
 //   - [IMTL4TileRenderPipelineDescriptor.SupportBinaryLinking]: Indicates whether the pipeline supports linking binary functions.
@@ -120,9 +116,6 @@ type IMTL4TileRenderPipelineDescriptor interface {
 	// Configures the number of samples per pixel used for multisampling.
 	RasterSampleCount() uint
 	SetRasterSampleCount(value uint)
-	// Sets the required number of threads per threadgroup for tile dispatches.
-	RequiredThreadsPerThreadgroup() MTLSize
-	SetRequiredThreadsPerThreadgroup(value MTLSize)
 	// Configures an object that contains information about functions to link to the tile render pipeline when Metal builds it.
 	StaticLinkingDescriptor() IMTL4StaticLinkingDescriptor
 	SetStaticLinkingDescriptor(value IMTL4StaticLinkingDescriptor)
@@ -198,30 +191,6 @@ func (m MTL4TileRenderPipelineDescriptor) RasterSampleCount() uint {
 }
 func (m MTL4TileRenderPipelineDescriptor) SetRasterSampleCount(value uint) {
 	objc.Send[struct{}](m.ID, objc.Sel("setRasterSampleCount:"), value)
-}
-
-// Sets the required number of threads per threadgroup for tile dispatches.
-//
-// # Discussion
-//
-// This value is typically optional, except in the cases where the tile
-// function that [MTL4TileRenderPipelineDescriptor.TileFunctionDescriptor]
-// references uses [CooperativeTensors]. In this case, you need to provide a
-// non-zero value to this property.
-//
-// Additionally, when you set this value, the `threadsPerTile` argument of any
-// tile dispatch needs to match it.
-//
-// Setting this value to a size of 0 in every dimension disables this
-// property.
-//
-// See: https://developer.apple.com/documentation/Metal/MTL4TileRenderPipelineDescriptor/requiredThreadsPerThreadgroup
-func (m MTL4TileRenderPipelineDescriptor) RequiredThreadsPerThreadgroup() MTLSize {
-	rv := objc.Send[MTLSize](m.ID, objc.Sel("requiredThreadsPerThreadgroup"))
-	return MTLSize(rv)
-}
-func (m MTL4TileRenderPipelineDescriptor) SetRequiredThreadsPerThreadgroup(value MTLSize) {
-	objc.Send[struct{}](m.ID, objc.Sel("setRequiredThreadsPerThreadgroup:"), value)
 }
 
 // Configures an object that contains information about functions to link to

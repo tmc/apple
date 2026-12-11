@@ -267,12 +267,8 @@ func NewNSBackgroundActivityScheduler() NSBackgroundActivityScheduler {
 	return rv
 }
 
-// Deprecated: Use [NewNSBackgroundActivityScheduler] instead.
-//
-//go:fix inline
-func NewBackgroundActivityScheduler() NSBackgroundActivityScheduler {
-	return NewNSBackgroundActivityScheduler()
-}
+// Deprecated: use NewNSBackgroundActivityScheduler instead.
+var NewBackgroundActivityScheduler = NewNSBackgroundActivityScheduler
 
 // Initializes a background activity scheduler object with a specified unique
 // identifier.
@@ -301,12 +297,8 @@ func NewNSBackgroundActivitySchedulerWithIdentifier(identifier string) NSBackgro
 	return NSBackgroundActivitySchedulerFromID(rv)
 }
 
-// Deprecated: Use [NewNSBackgroundActivitySchedulerWithIdentifier] instead.
-//
-//go:fix inline
-func NewBackgroundActivitySchedulerWithIdentifier(identifier string) NSBackgroundActivityScheduler {
-	return NewNSBackgroundActivitySchedulerWithIdentifier(identifier)
-}
+// Deprecated: use NewNSBackgroundActivitySchedulerWithIdentifier instead.
+var NewBackgroundActivitySchedulerWithIdentifier = NewNSBackgroundActivitySchedulerWithIdentifier
 
 // Initializes a background activity scheduler object with a specified unique
 // identifier.

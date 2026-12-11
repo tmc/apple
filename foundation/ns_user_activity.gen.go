@@ -430,8 +430,8 @@ type INSUserActivity interface {
 	// Topic: Sharing map item information
 
 	// Attaches the specified map item to a user activity object.
-	MapItem() objectivec.IObject
-	SetMapItem(value objectivec.IObject)
+	MapItem() unsafe.Pointer
+	SetMapItem(value unsafe.Pointer)
 
 	// Topic: Working with ClassKit
 
@@ -467,12 +467,8 @@ func NewNSUserActivity() NSUserActivity {
 	return rv
 }
 
-// Deprecated: Use [NewNSUserActivity] instead.
-//
-//go:fix inline
-func NewUserActivity() NSUserActivity {
-	return NewNSUserActivity()
-}
+// Deprecated: use NewNSUserActivity instead.
+var NewUserActivity = NewNSUserActivity
 
 // Creates a user activity object with the specified type.
 //
@@ -491,12 +487,8 @@ func NewNSUserActivityWithActivityType(activityType string) NSUserActivity {
 	return NSUserActivityFromID(rv)
 }
 
-// Deprecated: Use [NewNSUserActivityWithActivityType] instead.
-//
-//go:fix inline
-func NewUserActivityWithActivityType(activityType string) NSUserActivity {
-	return NewNSUserActivityWithActivityType(activityType)
-}
+// Deprecated: use NewNSUserActivityWithActivityType instead.
+var NewUserActivityWithActivityType = NewNSUserActivityWithActivityType
 
 // Creates a user activity object with the specified type.
 //
@@ -1134,11 +1126,11 @@ func (u NSUserActivity) DetectedBarcodeDescriptor() objectivec.IObject {
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/mapItem
 //
 // [App Search Programming Guide]: https://developer.apple.com/library/archive/documentation/General/Conceptual/AppSearch/index.html#//apple_ref/doc/uid/TP40016308
-func (u NSUserActivity) MapItem() objectivec.IObject {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("mapItem"))
-	return objectivec.Object{ID: rv}
+func (u NSUserActivity) MapItem() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("mapItem"))
+	return rv
 }
-func (u NSUserActivity) SetMapItem(value objectivec.IObject) {
+func (u NSUserActivity) SetMapItem(value unsafe.Pointer) {
 	objc.Send[struct{}](u.ID, objc.Sel("setMapItem:"), value)
 }
 

@@ -53,9 +53,9 @@ func (uc URLSessionStreamTaskClass) Alloc() URLSessionStreamTask {
 // The [NSURLSessionStreamTask] class provides an interface a TCP/IP
 // connection created via [NSURLSession]. Tasks may be created from an
 // [NSURLSession] using the [NSURLSession.StreamTaskWithHostNamePort] and
-// [streamTask(with:)] methods. They may also be created as a result of an
-// [NSURLSessionDataTask] being upgraded via the HTTP `Upgrade:` response
-// header and appropriate use of the
+// [NSURLSession.StreamTaskWithNetService] methods. They may also be created
+// as a result of an [NSURLSessionDataTask] being upgraded via the HTTP
+// `Upgrade:` response header and appropriate use of the
 // [NSURLSessionConfiguration.HTTPShouldUsePipelining] option of
 // [NSURLSessionConfiguration].
 //
@@ -89,8 +89,6 @@ func (uc URLSessionStreamTaskClass) Alloc() URLSessionStreamTask {
 //   - [URLSessionStreamTask.StartSecureConnection]: Completes any enqueued reads and writes, and establishes a secure connection.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask
-//
-// [streamTask(with:)]: https://developer.apple.com/documentation/Foundation/URLSession/streamTask(with:)
 type URLSessionStreamTask struct {
 	NSURLSessionTask
 }

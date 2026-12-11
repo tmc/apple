@@ -125,12 +125,8 @@ func NewMTLFunctionConstant() MTLFunctionConstant {
 	return rv
 }
 
-// Deprecated: Use [NewMTLFunctionConstant] instead.
-//
-//go:fix inline
-func NewFunctionConstant() MTLFunctionConstant {
-	return NewMTLFunctionConstant()
-}
+// Deprecated: use NewMTLFunctionConstant instead.
+var NewFunctionConstant = NewMTLFunctionConstant
 
 // The name of the function constant.
 //

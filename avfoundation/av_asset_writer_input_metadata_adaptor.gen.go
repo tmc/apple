@@ -103,12 +103,8 @@ func NewAVAssetWriterInputMetadataAdaptor() AVAssetWriterInputMetadataAdaptor {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetWriterInputMetadataAdaptor] instead.
-//
-//go:fix inline
-func NewAssetWriterInputMetadataAdaptor() AVAssetWriterInputMetadataAdaptor {
-	return NewAVAssetWriterInputMetadataAdaptor()
-}
+// Deprecated: use NewAVAssetWriterInputMetadataAdaptor instead.
+var NewAssetWriterInputMetadataAdaptor = NewAVAssetWriterInputMetadataAdaptor
 
 // Creates a metadata group adaptor to append timed metadata groups to write
 // to an output file.
@@ -122,12 +118,8 @@ func NewAVAssetWriterInputMetadataAdaptorWithAssetWriterInput(input IAVAssetWrit
 	return AVAssetWriterInputMetadataAdaptorFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetWriterInputMetadataAdaptorWithAssetWriterInput] instead.
-//
-//go:fix inline
-func NewAssetWriterInputMetadataAdaptorWithAssetWriterInput(input IAVAssetWriterInput) AVAssetWriterInputMetadataAdaptor {
-	return NewAVAssetWriterInputMetadataAdaptorWithAssetWriterInput(input)
-}
+// Deprecated: use NewAVAssetWriterInputMetadataAdaptorWithAssetWriterInput instead.
+var NewAssetWriterInputMetadataAdaptorWithAssetWriterInput = NewAVAssetWriterInputMetadataAdaptorWithAssetWriterInput
 
 // Returns a new metadata adaptor to append timed metadata groups to write to
 // an output file.

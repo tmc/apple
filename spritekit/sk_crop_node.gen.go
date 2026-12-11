@@ -118,12 +118,8 @@ func NewSKCropNode() SKCropNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKCropNode] instead.
-//
-//go:fix inline
-func NewCropNode() SKCropNode {
-	return NewSKCropNode()
-}
+// Deprecated: use NewSKCropNode instead.
+var NewCropNode = NewSKCropNode
 
 // Called when a node is initialized from an .sks file.
 //
@@ -134,12 +130,8 @@ func NewSKCropNodeWithCoder(aDecoder foundation.INSCoder) SKCropNode {
 	return SKCropNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKCropNodeWithCoder] instead.
-//
-//go:fix inline
-func NewCropNodeWithCoder(aDecoder foundation.INSCoder) SKCropNode {
-	return NewSKCropNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKCropNodeWithCoder instead.
+var NewCropNodeWithCoder = NewSKCropNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -164,12 +156,8 @@ func NewSKCropNodeWithFileNamed(filename string) SKCropNode {
 	return SKCropNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKCropNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewCropNodeWithFileNamed(filename string) SKCropNode {
-	return NewSKCropNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKCropNodeWithFileNamed instead.
+var NewCropNodeWithFileNamed = NewSKCropNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKCropNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCropNode, error) {
@@ -185,12 +173,8 @@ func NewSKCropNodeWithFileNamedSecurelyWithClassesAndError(filename string, clas
 	return SKCropNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKCropNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewCropNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCropNode, error) {
-	return NewSKCropNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKCropNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewCropNodeWithFileNamedSecurelyWithClassesAndError = NewSKCropNodeWithFileNamedSecurelyWithClassesAndError
 
 // The node used to determine the crop node’s mask.
 //

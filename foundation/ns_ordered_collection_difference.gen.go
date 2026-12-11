@@ -162,12 +162,8 @@ func NewNSOrderedCollectionDifference() NSOrderedCollectionDifference {
 	return rv
 }
 
-// Deprecated: Use [NewNSOrderedCollectionDifference] instead.
-//
-//go:fix inline
-func NewOrderedCollectionDifference() NSOrderedCollectionDifference {
-	return NewNSOrderedCollectionDifference()
-}
+// Deprecated: use NewNSOrderedCollectionDifference instead.
+var NewOrderedCollectionDifference = NewNSOrderedCollectionDifference
 
 // Creates an ordered collection difference using an array of ordered
 // collection changes.
@@ -181,12 +177,8 @@ func NewNSOrderedCollectionDifferenceWithChanges(changes []NSOrderedCollectionCh
 	return NSOrderedCollectionDifferenceFromID(rv)
 }
 
-// Deprecated: Use [NewNSOrderedCollectionDifferenceWithChanges] instead.
-//
-//go:fix inline
-func NewOrderedCollectionDifferenceWithChanges(changes []NSOrderedCollectionChange) NSOrderedCollectionDifference {
-	return NewNSOrderedCollectionDifferenceWithChanges(changes)
-}
+// Deprecated: use NewNSOrderedCollectionDifferenceWithChanges instead.
+var NewOrderedCollectionDifferenceWithChanges = NewNSOrderedCollectionDifferenceWithChanges
 
 // Creates an ordered collection difference from arrays of inserted and
 // removed objects with corresponding sets of indices.
@@ -208,12 +200,8 @@ func NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndex
 	return NSOrderedCollectionDifferenceFromID(rv)
 }
 
-// Deprecated: Use [NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects] instead.
-//
-//go:fix inline
-func NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects(inserts INSIndexSet, insertedObjects []objectivec.IObject, removes INSIndexSet, removedObjects []objectivec.IObject) NSOrderedCollectionDifference {
-	return NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects(inserts, insertedObjects, removes, removedObjects)
-}
+// Deprecated: use NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects instead.
+var NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects = NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects
 
 // Creates an ordered collection difference from arrays of inserted and
 // removed objects with corresponding sets of indices, in addition to an array
@@ -238,12 +226,8 @@ func NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndex
 	return NSOrderedCollectionDifferenceFromID(rv)
 }
 
-// Deprecated: Use [NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges] instead.
-//
-//go:fix inline
-func NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges(inserts INSIndexSet, insertedObjects []objectivec.IObject, removes INSIndexSet, removedObjects []objectivec.IObject, changes []NSOrderedCollectionChange) NSOrderedCollectionDifference {
-	return NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges(inserts, insertedObjects, removes, removedObjects, changes)
-}
+// Deprecated: use NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges instead.
+var NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges = NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges
 
 // Calculate the difference between two objects in the reverse direction of
 // comparison.

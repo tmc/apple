@@ -467,12 +467,8 @@ func NewNSProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOr
 	return ProgressFromID(rv)
 }
 
-// Deprecated: Use [NewNSProgressWithParentUserInfo] instead.
-//
-//go:fix inline
-func NewProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNil INSDictionary) Progress {
-	return NewNSProgressWithParentUserInfo(parentProgressOrNil, userInfoOrNil)
-}
+// Deprecated: use NewNSProgressWithParentUserInfo instead.
+var NewProgressWithParentUserInfo = NewNSProgressWithParentUserInfo
 
 // Creates and returns a progress instance.
 //
@@ -504,12 +500,8 @@ func NewNSProgressWithTotalUnitCount(unitCount int64) Progress {
 	return ProgressFromID(rv)
 }
 
-// Deprecated: Use [NewNSProgressWithTotalUnitCount] instead.
-//
-//go:fix inline
-func NewProgressWithTotalUnitCount(unitCount int64) Progress {
-	return NewNSProgressWithTotalUnitCount(unitCount)
-}
+// Deprecated: use NewNSProgressWithTotalUnitCount instead.
+var NewProgressWithTotalUnitCount = NewNSProgressWithTotalUnitCount
 
 // Creates a progress instance for the specified progress object with a unit
 // count that’s a portion of the containing object’s total unit count.
@@ -546,12 +538,8 @@ func NewNSProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, pare
 	return ProgressFromID(rv)
 }
 
-// Deprecated: Use [NewNSProgressWithTotalUnitCountParentPendingUnitCount] instead.
-//
-//go:fix inline
-func NewProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, parent INSProgress, portionOfParentTotalUnitCount int64) Progress {
-	return NewNSProgressWithTotalUnitCountParentPendingUnitCount(unitCount, parent, portionOfParentTotalUnitCount)
-}
+// Deprecated: use NewNSProgressWithTotalUnitCountParentPendingUnitCount instead.
+var NewProgressWithTotalUnitCountParentPendingUnitCount = NewNSProgressWithTotalUnitCountParentPendingUnitCount
 
 // Creates a new progress instance.
 //

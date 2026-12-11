@@ -224,12 +224,8 @@ func NewNSScriptSuiteRegistry() NSScriptSuiteRegistry {
 	return rv
 }
 
-// Deprecated: Use [NewNSScriptSuiteRegistry] instead.
-//
-//go:fix inline
-func NewScriptSuiteRegistry() NSScriptSuiteRegistry {
-	return NewNSScriptSuiteRegistry()
-}
+// Deprecated: use NewNSScriptSuiteRegistry instead.
+var NewScriptSuiteRegistry = NewNSScriptSuiteRegistry
 
 // Returns the name of the suite definition associated with the given
 // four-character Apple event code, `code`.

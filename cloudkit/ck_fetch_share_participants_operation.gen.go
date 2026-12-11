@@ -98,10 +98,8 @@ func (cc CKFetchShareParticipantsOperationClass) Alloc() CKFetchShareParticipant
 //
 // # Processing the Operation’s Results
 //
-//   - [CKFetchShareParticipantsOperation.ShareParticipantFetchedBlock]: The closure to execute as the operation generates individual participants.
-//   - [CKFetchShareParticipantsOperation.SetShareParticipantFetchedBlock]
-//   - [CKFetchShareParticipantsOperation.FetchShareParticipantsCompletionBlock]: The closure to execute when the operation finishes.
-//   - [CKFetchShareParticipantsOperation.SetFetchShareParticipantsCompletionBlock]
+//   - [CKFetchShareParticipantsOperation.SetShareParticipantFetchedBlock]: The closure to execute as the operation generates individual participants.
+//   - [CKFetchShareParticipantsOperation.SetFetchShareParticipantsCompletionBlock]: The closure to execute when the operation finishes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchShareParticipantsOperation
 //
@@ -135,10 +133,8 @@ func CKFetchShareParticipantsOperationFromID(id objc.ID) CKFetchShareParticipant
 //
 // # Processing the Operation’s Results
 //
-//   - [ICKFetchShareParticipantsOperation.ShareParticipantFetchedBlock]: The closure to execute as the operation generates individual participants.
-//   - [ICKFetchShareParticipantsOperation.SetShareParticipantFetchedBlock]
-//   - [ICKFetchShareParticipantsOperation.FetchShareParticipantsCompletionBlock]: The closure to execute when the operation finishes.
-//   - [ICKFetchShareParticipantsOperation.SetFetchShareParticipantsCompletionBlock]
+//   - [ICKFetchShareParticipantsOperation.SetShareParticipantFetchedBlock]: The closure to execute as the operation generates individual participants.
+//   - [ICKFetchShareParticipantsOperation.SetFetchShareParticipantsCompletionBlock]: The closure to execute when the operation finishes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchShareParticipantsOperation
 type ICKFetchShareParticipantsOperation interface {
@@ -158,10 +154,8 @@ type ICKFetchShareParticipantsOperation interface {
 	// Topic: Processing the Operation’s Results
 
 	// The closure to execute as the operation generates individual participants.
-	ShareParticipantFetchedBlock() CKShareParticipantHandler
 	SetShareParticipantFetchedBlock(value CKShareParticipantHandler)
 	// The closure to execute when the operation finishes.
-	FetchShareParticipantsCompletionBlock() ErrorHandler
 	SetFetchShareParticipantsCompletionBlock(value ErrorHandler)
 }
 
@@ -259,11 +253,6 @@ func (c CKFetchShareParticipantsOperation) SetUserIdentityLookupInfos(value []CK
 // execute the operation or submit the operation to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchShareParticipantsOperation/shareParticipantFetchedBlock
-func (c CKFetchShareParticipantsOperation) ShareParticipantFetchedBlock() CKShareParticipantHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("shareParticipantFetchedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchShareParticipantsOperation) SetShareParticipantFetchedBlock(value CKShareParticipantHandler) {
 	block, cleanup := NewCKShareParticipantBlock(value)
 	defer cleanup()
@@ -297,11 +286,6 @@ func (c CKFetchShareParticipantsOperation) SetShareParticipantFetchedBlock(value
 //
 // [CKError.Code.partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/Code/partialFailure
 // [CKPartialErrorsByItemIDKey]: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
-func (c CKFetchShareParticipantsOperation) FetchShareParticipantsCompletionBlock() ErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchShareParticipantsCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchShareParticipantsOperation) SetFetchShareParticipantsCompletionBlock(value ErrorHandler) {
 	block, cleanup := NewErrorBlock(value)
 	defer cleanup()

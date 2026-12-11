@@ -179,12 +179,8 @@ func NewIOBluetoothDeviceInquiry() IOBluetoothDeviceInquiry {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothDeviceInquiry] instead.
-//
-//go:fix inline
-func NewBluetoothDeviceInquiry() IOBluetoothDeviceInquiry {
-	return NewIOBluetoothDeviceInquiry()
-}
+// Deprecated: use NewIOBluetoothDeviceInquiry instead.
+var NewBluetoothDeviceInquiry = NewIOBluetoothDeviceInquiry
 
 // Initializes an alloc’d inquiry object, and sets the delegate object, as
 // if -setDelegate: were called on it.
@@ -203,12 +199,8 @@ func NewIOBluetoothDeviceInquiryWithDelegate(delegate objectivec.IObject) IOBlue
 	return IOBluetoothDeviceInquiryFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothDeviceInquiryWithDelegate] instead.
-//
-//go:fix inline
-func NewBluetoothDeviceInquiryWithDelegate(delegate objectivec.IObject) IOBluetoothDeviceInquiry {
-	return NewIOBluetoothDeviceInquiryWithDelegate(delegate)
-}
+// Deprecated: use NewIOBluetoothDeviceInquiryWithDelegate instead.
+var NewBluetoothDeviceInquiryWithDelegate = NewIOBluetoothDeviceInquiryWithDelegate
 
 // Initializes an alloc’d inquiry object, and sets the delegate object, as
 // if -setDelegate: were called on it.

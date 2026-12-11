@@ -2410,17 +2410,11 @@ var _cVOpenGLTextureGetCleanTexCoordsErr error
 
 // TryCVOpenGLTextureGetCleanTexCoords is like [CVOpenGLTextureGetCleanTexCoords] but returns an error
 // instead of panicking if CVOpenGLTextureGetCleanTexCoords is unavailable at run time.
-func TryCVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft float32, lowerRight float32, upperRight float32, upperLeft float32) error {
+func TryCVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft *float32, lowerRight *float32, upperRight *float32, upperLeft *float32) error {
 	if _cVOpenGLTextureGetCleanTexCoordsSymbol == 0 {
 		return symbolCallError("CVOpenGLTextureGetCleanTexCoords", "10.4", _cVOpenGLTextureGetCleanTexCoordsErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	_args[0] = uintptr(image)
-	_args[1] = uintptr(math.Float32bits(lowerLeft))
-	_args[2] = uintptr(math.Float32bits(lowerRight))
-	_args[3] = uintptr(math.Float32bits(upperRight))
-	_args[4] = uintptr(math.Float32bits(upperLeft))
-	appleffi.Call(_cVOpenGLTextureGetCleanTexCoordsSymbol, 5, &_args, 0x1e)
+	appleffi.Call5(_cVOpenGLTextureGetCleanTexCoordsSymbol, uintptr(image), uintptr(unsafe.Pointer(lowerLeft)), uintptr(unsafe.Pointer(lowerRight)), uintptr(unsafe.Pointer(upperRight)), uintptr(unsafe.Pointer(upperLeft)))
 	return nil
 }
 
@@ -2434,7 +2428,7 @@ func TryCVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft flo
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureGetCleanTexCoords(_:_:_:_:_:)
-func CVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft float32, lowerRight float32, upperRight float32, upperLeft float32) {
+func CVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft *float32, lowerRight *float32, upperRight *float32, upperLeft *float32) {
 	if callErr := TryCVOpenGLTextureGetCleanTexCoords(image, lowerLeft, lowerRight, upperRight, upperLeft); callErr != nil {
 		panic(callErr)
 	}

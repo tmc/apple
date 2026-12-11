@@ -90,10 +90,6 @@ func (mc MTL4MeshRenderPipelineDescriptorClass) Alloc() MTL4MeshRenderPipelineDe
 //   - [MTL4MeshRenderPipelineDescriptor.SetPayloadMemoryLength]
 //   - [MTL4MeshRenderPipelineDescriptor.RasterSampleCount]: Sets number of samples this pipeline applies for each fragment.
 //   - [MTL4MeshRenderPipelineDescriptor.SetRasterSampleCount]
-//   - [MTL4MeshRenderPipelineDescriptor.RequiredThreadsPerMeshThreadgroup]: Controls the required number of mesh threads-per-threadgroup when drawing with a mesh shader pipeline you create from this descriptor.
-//   - [MTL4MeshRenderPipelineDescriptor.SetRequiredThreadsPerMeshThreadgroup]
-//   - [MTL4MeshRenderPipelineDescriptor.RequiredThreadsPerObjectThreadgroup]: Controls the required number of object threads-per-threadgroup when drawing with a mesh shader pipeline you create from this descriptor.
-//   - [MTL4MeshRenderPipelineDescriptor.SetRequiredThreadsPerObjectThreadgroup]
 //   - [MTL4MeshRenderPipelineDescriptor.SupportFragmentBinaryLinking]: Indicates whether you can use the render pipeline to create new pipelines by adding binary functions to the fragment shader function’s callable functions list.
 //   - [MTL4MeshRenderPipelineDescriptor.SetSupportFragmentBinaryLinking]
 //   - [MTL4MeshRenderPipelineDescriptor.SupportIndirectCommandBuffers]: Indicates whether the pipeline supports indirect command buffers.
@@ -164,10 +160,6 @@ func MTL4MeshRenderPipelineDescriptorFromID(id objc.ID) MTL4MeshRenderPipelineDe
 //   - [IMTL4MeshRenderPipelineDescriptor.SetPayloadMemoryLength]
 //   - [IMTL4MeshRenderPipelineDescriptor.RasterSampleCount]: Sets number of samples this pipeline applies for each fragment.
 //   - [IMTL4MeshRenderPipelineDescriptor.SetRasterSampleCount]
-//   - [IMTL4MeshRenderPipelineDescriptor.RequiredThreadsPerMeshThreadgroup]: Controls the required number of mesh threads-per-threadgroup when drawing with a mesh shader pipeline you create from this descriptor.
-//   - [IMTL4MeshRenderPipelineDescriptor.SetRequiredThreadsPerMeshThreadgroup]
-//   - [IMTL4MeshRenderPipelineDescriptor.RequiredThreadsPerObjectThreadgroup]: Controls the required number of object threads-per-threadgroup when drawing with a mesh shader pipeline you create from this descriptor.
-//   - [IMTL4MeshRenderPipelineDescriptor.SetRequiredThreadsPerObjectThreadgroup]
 //   - [IMTL4MeshRenderPipelineDescriptor.SupportFragmentBinaryLinking]: Indicates whether you can use the render pipeline to create new pipelines by adding binary functions to the fragment shader function’s callable functions list.
 //   - [IMTL4MeshRenderPipelineDescriptor.SetSupportFragmentBinaryLinking]
 //   - [IMTL4MeshRenderPipelineDescriptor.SupportIndirectCommandBuffers]: Indicates whether the pipeline supports indirect command buffers.
@@ -243,12 +235,6 @@ type IMTL4MeshRenderPipelineDescriptor interface {
 	// Sets number of samples this pipeline applies for each fragment.
 	RasterSampleCount() uint
 	SetRasterSampleCount(value uint)
-	// Controls the required number of mesh threads-per-threadgroup when drawing with a mesh shader pipeline you create from this descriptor.
-	RequiredThreadsPerMeshThreadgroup() MTLSize
-	SetRequiredThreadsPerMeshThreadgroup(value MTLSize)
-	// Controls the required number of object threads-per-threadgroup when drawing with a mesh shader pipeline you create from this descriptor.
-	RequiredThreadsPerObjectThreadgroup() MTLSize
-	SetRequiredThreadsPerObjectThreadgroup(value MTLSize)
 	// Indicates whether you can use the render pipeline to create new pipelines by adding binary functions to the fragment shader function’s callable functions list.
 	SupportFragmentBinaryLinking() bool
 	SetSupportFragmentBinaryLinking(value bool)
@@ -655,58 +641,6 @@ func (m MTL4MeshRenderPipelineDescriptor) RasterSampleCount() uint {
 }
 func (m MTL4MeshRenderPipelineDescriptor) SetRasterSampleCount(value uint) {
 	objc.Send[struct{}](m.ID, objc.Sel("setRasterSampleCount:"), value)
-}
-
-// Controls the required number of mesh threads-per-threadgroup when drawing
-// with a mesh shader pipeline you create from this descriptor.
-//
-// # Discussion
-//
-// This argument is optional, unless this pipeline uses [CooperativeTensors],
-// in which case you are responsible for providing it.
-//
-// When this value is set to non-zero, you are responsible for ensuring the
-// parameter `threadsPerMeshThreadgroup` in any mesh dispatch draw calls that
-// use this mesh render pipeline, such as
-// [DrawMeshThreadgroupsThreadsPerObjectThreadgroupThreadsPerMeshThreadgroup],
-// match it.
-//
-// Setting this value to a size of 0 in every dimension disables this
-// property.
-//
-// See: https://developer.apple.com/documentation/Metal/MTL4MeshRenderPipelineDescriptor/requiredThreadsPerMeshThreadgroup
-func (m MTL4MeshRenderPipelineDescriptor) RequiredThreadsPerMeshThreadgroup() MTLSize {
-	rv := objc.Send[MTLSize](m.ID, objc.Sel("requiredThreadsPerMeshThreadgroup"))
-	return MTLSize(rv)
-}
-func (m MTL4MeshRenderPipelineDescriptor) SetRequiredThreadsPerMeshThreadgroup(value MTLSize) {
-	objc.Send[struct{}](m.ID, objc.Sel("setRequiredThreadsPerMeshThreadgroup:"), value)
-}
-
-// Controls the required number of object threads-per-threadgroup when drawing
-// with a mesh shader pipeline you create from this descriptor.
-//
-// # Discussion
-//
-// This argument is optional, unless this pipeline uses [CooperativeTensors],
-// in which case you are responsible for providing it.
-//
-// When this value is set to non-zero, you are responsible for ensuring the
-// parameter `threadsPerObjectThreadgroup` in any mesh dispatch draw calls
-// that use this mesh render pipeline, such as
-// [DrawMeshThreadgroupsThreadsPerObjectThreadgroupThreadsPerMeshThreadgroup],
-// match it.
-//
-// Setting this value to a size of 0 in every dimension disables this
-// property.
-//
-// See: https://developer.apple.com/documentation/Metal/MTL4MeshRenderPipelineDescriptor/requiredThreadsPerObjectThreadgroup
-func (m MTL4MeshRenderPipelineDescriptor) RequiredThreadsPerObjectThreadgroup() MTLSize {
-	rv := objc.Send[MTLSize](m.ID, objc.Sel("requiredThreadsPerObjectThreadgroup"))
-	return MTLSize(rv)
-}
-func (m MTL4MeshRenderPipelineDescriptor) SetRequiredThreadsPerObjectThreadgroup(value MTLSize) {
-	objc.Send[struct{}](m.ID, objc.Sel("setRequiredThreadsPerObjectThreadgroup:"), value)
 }
 
 // Indicates whether you can use the render pipeline to create new pipelines

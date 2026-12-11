@@ -145,12 +145,8 @@ func NewMPSMatrixFindTopK() MPSMatrixFindTopK {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixFindTopK] instead.
-//
-//go:fix inline
-func NewMatrixFindTopK() MPSMatrixFindTopK {
-	return NewMPSMatrixFindTopK()
-}
+// Deprecated: use NewMPSMatrixFindTopK instead.
+var NewMatrixFindTopK = NewMPSMatrixFindTopK
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixFindTopKWithCoder(aDecoder foundation.INSCoder) MPSMatrixFindTopK {
@@ -159,12 +155,8 @@ func NewMPSMatrixFindTopKWithCoder(aDecoder foundation.INSCoder) MPSMatrixFindTo
 	return MPSMatrixFindTopKFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixFindTopKWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixFindTopKWithCoder(aDecoder foundation.INSCoder) MPSMatrixFindTopK {
-	return NewMPSMatrixFindTopKWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixFindTopKWithCoder instead.
+var NewMatrixFindTopKWithCoder = NewMPSMatrixFindTopKWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFindTopK/init(coder:device:)
 func NewMPSMatrixFindTopKWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFindTopK {
@@ -173,12 +165,8 @@ func NewMPSMatrixFindTopKWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSMatrixFindTopKFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixFindTopKWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixFindTopKWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFindTopK {
-	return NewMPSMatrixFindTopKWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixFindTopKWithCoderDevice instead.
+var NewMatrixFindTopKWithCoderDevice = NewMPSMatrixFindTopKWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -201,12 +189,8 @@ func NewMPSMatrixFindTopKWithDevice(device metal.MTLDevice) MPSMatrixFindTopK {
 	return MPSMatrixFindTopKFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixFindTopKWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixFindTopKWithDevice(device metal.MTLDevice) MPSMatrixFindTopK {
-	return NewMPSMatrixFindTopKWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixFindTopKWithDevice instead.
+var NewMatrixFindTopKWithDevice = NewMPSMatrixFindTopKWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFindTopK/init(device:numberOfTopKValues:)
 func NewMPSMatrixFindTopKWithDeviceNumberOfTopKValues(device metal.MTLDevice, numberOfTopKValues uint) MPSMatrixFindTopK {
@@ -215,12 +199,8 @@ func NewMPSMatrixFindTopKWithDeviceNumberOfTopKValues(device metal.MTLDevice, nu
 	return MPSMatrixFindTopKFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixFindTopKWithDeviceNumberOfTopKValues] instead.
-//
-//go:fix inline
-func NewMatrixFindTopKWithDeviceNumberOfTopKValues(device metal.MTLDevice, numberOfTopKValues uint) MPSMatrixFindTopK {
-	return NewMPSMatrixFindTopKWithDeviceNumberOfTopKValues(device, numberOfTopKValues)
-}
+// Deprecated: use NewMPSMatrixFindTopKWithDeviceNumberOfTopKValues instead.
+var NewMatrixFindTopKWithDeviceNumberOfTopKValues = NewMPSMatrixFindTopKWithDeviceNumberOfTopKValues
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFindTopK/init(device:numberOfTopKValues:)
 func (m MPSMatrixFindTopK) InitWithDeviceNumberOfTopKValues(device metal.MTLDevice, numberOfTopKValues uint) MPSMatrixFindTopK {

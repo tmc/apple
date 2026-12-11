@@ -1160,6 +1160,23 @@ type Codesigning_exit_reason_info struct {
 	Ceri_page_shadow_depth      uint32
 }
 
+// Componentname
+//
+// [Full Topic]
+// [Full Topic]: https://developer.apple.com/documentation/kernel/componentname
+type Componentname struct {
+	Cn_nameiop   uint32
+	Cn_flags     uint32
+	Cn_reserved1 unsafe.Pointer
+	Cn_reserved2 unsafe.Pointer
+	Cn_pnbuf     *byte
+	Cn_pnlen     int32
+	Cn_nameptr   *byte
+	Cn_namelen   int32
+	Cn_hash      uint32
+	Cn_consume   uint32
+}
+
 // Crashinfo_jit_address_range
 //
 // [Full Topic]
@@ -2736,7 +2753,7 @@ type Embedded_panic_header struct {
 	Eph_time_usecs             uint64
 	Eph_device_target_type     [16]int8
 	Eph_device_model_type      [32]int8
-	Eph_panic_info_tracker     unsafe.Pointer
+	Eph_panic_info_tracker     [4]uint32
 }
 
 // Eph_x86_power_state returns the Eph_x86_power_state bitfield.
@@ -7464,7 +7481,7 @@ type Rr_result struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/rslvmulti_req
 type Rslvmulti_req struct {
 	Sa   Pointer
-	Llsa *objc.ID
+	Llsa unsafe.Pointer
 }
 
 // Rt_addrinfo
@@ -8603,7 +8620,7 @@ type Source_version_command struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/specinfo
 type Specinfo struct {
-	Si_hashchain     *objc.ID
+	Si_hashchain     unsafe.Pointer
 	Si_specnext      unsafe.Pointer
 	Si_flags         int
 	Si_rdev          int32
@@ -11001,6 +11018,53 @@ type Vnode_attr struct {
 	Va_recursive_gencount uint64
 	Va_attribution_tag    uint64
 	Va_clone_refcnt       uint32
+}
+
+// Vnode_fsparam
+//
+// [Full Topic]
+// [Full Topic]: https://developer.apple.com/documentation/kernel/vnode_fsparam
+type Vnode_fsparam struct {
+	Vnfs_mp     unsafe.Pointer
+	Vnfs_vtype  Vtype
+	Vnfs_str    *byte
+	Vnfs_dvp    unsafe.Pointer
+	Vnfs_fsnode unsafe.Pointer
+	// C: int (**)(void *)
+	Vnfs_vops       uintptr
+	Vnfs_markroot   int32
+	Vnfs_marksystem int32
+	Vnfs_rdev       int32
+	Vnfs_filesize   int64
+	Vnfs_cnp        *Componentname
+	Vnfs_flags      uint32
+}
+
+// Vnodeopv_desc
+//
+// [Full Topic]
+// [Full Topic]: https://developer.apple.com/documentation/kernel/vnodeopv_desc
+type Vnodeopv_desc struct {
+	// C: int (***)(void *)
+	Opv_desc_vector_p uintptr
+	Opv_desc_ops      *Vnodeopv_entry_desc
+}
+
+// Vnodeopv_entry_desc
+//
+// [Full Topic]
+// [Full Topic]: https://developer.apple.com/documentation/kernel/vnodeopv_entry_desc
+type Vnodeopv_entry_desc struct {
+	Opve_op   unsafe.Pointer
+	Opve_impl unsafe.Pointer
+}
+
+// Vnop_generic_args
+//
+// [Full Topic]
+// [Full Topic]: https://developer.apple.com/documentation/kernel/vnop_generic_args
+type Vnop_generic_args struct {
+	A_desc unsafe.Pointer
 }
 
 // Winsize

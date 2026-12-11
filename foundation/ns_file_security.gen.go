@@ -107,12 +107,8 @@ func NewNSFileSecurity() NSFileSecurity {
 	return rv
 }
 
-// Deprecated: Use [NewNSFileSecurity] instead.
-//
-//go:fix inline
-func NewFileSecurity() NSFileSecurity {
-	return NewNSFileSecurity()
-}
+// Deprecated: use NewNSFileSecurity instead.
+var NewFileSecurity = NewNSFileSecurity
 
 // See: https://developer.apple.com/documentation/Foundation/NSFileSecurity/init(coder:)
 func NewNSFileSecurityWithCoder(coder INSCoder) NSFileSecurity {
@@ -121,12 +117,8 @@ func NewNSFileSecurityWithCoder(coder INSCoder) NSFileSecurity {
 	return NSFileSecurityFromID(rv)
 }
 
-// Deprecated: Use [NewNSFileSecurityWithCoder] instead.
-//
-//go:fix inline
-func NewFileSecurityWithCoder(coder INSCoder) NSFileSecurity {
-	return NewNSFileSecurityWithCoder(coder)
-}
+// Deprecated: use NewNSFileSecurityWithCoder instead.
+var NewFileSecurityWithCoder = NewNSFileSecurityWithCoder
 
 // See: https://developer.apple.com/documentation/Foundation/NSFileSecurity/init(coder:)
 func (f NSFileSecurity) InitWithCoder(coder INSCoder) NSFileSecurity {

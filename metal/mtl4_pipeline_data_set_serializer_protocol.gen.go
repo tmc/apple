@@ -63,9 +63,9 @@ func (o MTL4PipelineDataSetSerializerObject) SerializeAsArchiveAndFlushToURLErro
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4PipelineDataSetSerializer/serializeAsPipelinesScript()
 func (o MTL4PipelineDataSetSerializerObject) SerializeAsPipelinesScriptWithError() (foundation.NSData, error) {
-	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("serializeAsPipelinesScriptWithError:"))
+	rv, err := objc.SendWithError[foundation.NSData](o.ID, objc.Sel("serializeAsPipelinesScriptWithError:"))
 	if err != nil {
 		return foundation.NSData{}, err
 	}
-	return foundation.NSDataFromID(rv), nil
+	return rv, nil
 }

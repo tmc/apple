@@ -92,8 +92,6 @@ func (sc SKFieldNodeClass) Alloc() SKFieldNode {
 //   - [SKFieldNode.SetAnimationSpeed]
 //   - [SKFieldNode.Smoothness]: The smoothness of the noise used to generate the forces.
 //   - [SKFieldNode.SetSmoothness]
-//   - [SKFieldNode.Direction]: The direction of a velocity field node.
-//   - [SKFieldNode.SetDirection]
 //   - [SKFieldNode.Texture]: A normal texture that specifies the velocities at different points in a velocity field node.
 //   - [SKFieldNode.SetTexture]
 //
@@ -140,8 +138,6 @@ func SKFieldNodeFromID(id objc.ID) SKFieldNode {
 //   - [ISKFieldNode.SetAnimationSpeed]
 //   - [ISKFieldNode.Smoothness]: The smoothness of the noise used to generate the forces.
 //   - [ISKFieldNode.SetSmoothness]
-//   - [ISKFieldNode.Direction]: The direction of a velocity field node.
-//   - [ISKFieldNode.SetDirection]
 //   - [ISKFieldNode.Texture]: A normal texture that specifies the velocities at different points in a velocity field node.
 //   - [ISKFieldNode.SetTexture]
 //
@@ -184,9 +180,6 @@ type ISKFieldNode interface {
 	// The smoothness of the noise used to generate the forces.
 	Smoothness() float32
 	SetSmoothness(value float32)
-	// The direction of a velocity field node.
-	Direction() Vector_float3
-	SetDirection(value Vector_float3)
 	// A normal texture that specifies the velocities at different points in a velocity field node.
 	Texture() ISKTexture
 	SetTexture(value ISKTexture)
@@ -211,12 +204,8 @@ func NewSKFieldNode() SKFieldNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKFieldNode] instead.
-//
-//go:fix inline
-func NewFieldNode() SKFieldNode {
-	return NewSKFieldNode()
-}
+// Deprecated: use NewSKFieldNode instead.
+var NewFieldNode = NewSKFieldNode
 
 // Called when a node is initialized from an .sks file.
 //
@@ -227,12 +216,8 @@ func NewSKFieldNodeWithCoder(aDecoder foundation.INSCoder) SKFieldNode {
 	return SKFieldNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKFieldNodeWithCoder] instead.
-//
-//go:fix inline
-func NewFieldNodeWithCoder(aDecoder foundation.INSCoder) SKFieldNode {
-	return NewSKFieldNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKFieldNodeWithCoder instead.
+var NewFieldNodeWithCoder = NewSKFieldNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -257,12 +242,8 @@ func NewSKFieldNodeWithFileNamed(filename string) SKFieldNode {
 	return SKFieldNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKFieldNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewFieldNodeWithFileNamed(filename string) SKFieldNode {
-	return NewSKFieldNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKFieldNodeWithFileNamed instead.
+var NewFieldNodeWithFileNamed = NewSKFieldNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKFieldNode, error) {
@@ -278,12 +259,8 @@ func NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 	return SKFieldNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewFieldNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKFieldNode, error) {
-	return NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewFieldNodeWithFileNamedSecurelyWithClassesAndError = NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError
 
 // Creates a field node that applies a force that resists the motion of
 // physics bodies.
@@ -329,31 +306,6 @@ func (_SKFieldNodeClass SKFieldNodeClass) DragField() SKFieldNode {
 // See: https://developer.apple.com/documentation/SpriteKit/SKFieldNode/electricField()
 func (_SKFieldNodeClass SKFieldNodeClass) ElectricField() SKFieldNode {
 	rv := objc.Send[objc.ID](objc.ID(_SKFieldNodeClass.class), objc.Sel("electricField"))
-	return SKFieldNodeFromID(rv)
-}
-
-// Creates a field node that accelerates physics bodies in a specific
-// direction.
-//
-// direction: The direction and magnitude of the gravitational force. The values
-// represent the acceleration of the field in meters per second squared. For
-// example, to simulate earth’s gravity, specify `(0, -9.8, 0)`. The `z`
-// component on the vector is ignored.
-//
-// # Return Value
-//
-// A new linear gravity field node.
-//
-// # Discussion
-//
-// If the field node is rotated, the direction of its gravity field is also
-// rotated. The calculated force is proportional to the physics body’s mass
-// (meaning that the acceleration applied to all affected physics bodies is a
-// constant).
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKFieldNode/linearGravityField(withVector:)
-func (_SKFieldNodeClass SKFieldNodeClass) LinearGravityFieldWithVector(direction Vector_float3) SKFieldNode {
-	rv := objc.Send[objc.ID](objc.ID(_SKFieldNodeClass.class), objc.Sel("linearGravityFieldWithVector:"), direction)
 	return SKFieldNodeFromID(rv)
 }
 
@@ -510,21 +462,6 @@ func (_SKFieldNodeClass SKFieldNodeClass) VelocityFieldWithTexture(velocityTextu
 	return SKFieldNodeFromID(rv)
 }
 
-// Creates a field node that gives physics bodies a constant velocity.
-//
-// direction: The velocity that any affected physics bodies will have. The `z` component
-// on the vector is ignored.
-//
-// # Return Value
-//
-// A new velocity field node.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKFieldNode/velocityField(withVector:)
-func (_SKFieldNodeClass SKFieldNodeClass) VelocityFieldWithVector(direction Vector_float3) SKFieldNode {
-	rv := objc.Send[objc.ID](objc.ID(_SKFieldNodeClass.class), objc.Sel("velocityFieldWithVector:"), direction)
-	return SKFieldNodeFromID(rv)
-}
-
 // Creates a field node that applies a perpendicular force to physics bodies.
 //
 // # Return Value
@@ -544,41 +481,6 @@ func (_SKFieldNodeClass SKFieldNodeClass) VelocityFieldWithVector(direction Vect
 // See: https://developer.apple.com/documentation/SpriteKit/SKFieldNode/vortexField()
 func (_SKFieldNodeClass SKFieldNodeClass) VortexField() SKFieldNode {
 	rv := objc.Send[objc.ID](objc.ID(_SKFieldNodeClass.class), objc.Sel("vortexField"))
-	return SKFieldNodeFromID(rv)
-}
-
-// Creates a field node that calculates and applies a custom force to the
-// physics body.
-//
-// block: A custom block to be executed when a physics body is affected by the field.
-// Your block should calculate and return the force to be applied to the body.
-//
-// # Return Value
-//
-// A new custom field node.
-//
-// # Discussion
-//
-// The value returned by the custom block is a vector for an impulse force
-// which is applied to the physics body being evaluated for that frame. Only
-// the `x` and `y` components of the return value are used by SpriteKit, the
-// `z` component is ignored.
-//
-// The values passed into the block by the `position` and `velocity` arguments
-// measured in meters: if you need to convert them into points — as used by
-// SpriteKit — multiply the values by 150.
-//
-// The following code shows how to create a custom field to emulate drag. The
-// block returns the negative of the square root of the velocity of the
-// physics body. This decelerates a physics body passing through the
-// [SKFieldNode] object’s region.
-//
-// Listing 1. Creating a custom drag field
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKFieldNode/customField(evaluationBlock:)
-func (_SKFieldNodeClass SKFieldNodeClass) CustomFieldWithEvaluationBlock(block Float32Float32Handler) SKFieldNode {
-	_block0, _ := NewFloat32Float32Block(block)
-	rv := objc.Send[objc.ID](objc.ID(_SKFieldNodeClass.class), objc.Sel("customFieldWithEvaluationBlock:"), _block0)
 	return SKFieldNodeFromID(rv)
 }
 
@@ -741,17 +643,6 @@ func (f SKFieldNode) Smoothness() float32 {
 }
 func (f SKFieldNode) SetSmoothness(value float32) {
 	objc.Send[struct{}](f.ID, objc.Sel("setSmoothness:"), value)
-}
-
-// The direction of a velocity field node.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKFieldNode/direction
-func (f SKFieldNode) Direction() Vector_float3 {
-	rv := objc.Send[Vector_float3](f.ID, objc.Sel("direction"))
-	return Vector_float3(rv)
-}
-func (f SKFieldNode) SetDirection(value Vector_float3) {
-	objc.Send[struct{}](f.ID, objc.Sel("setDirection:"), value)
 }
 
 // A normal texture that specifies the velocities at different points in a

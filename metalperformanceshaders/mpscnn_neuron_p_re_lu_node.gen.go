@@ -97,12 +97,8 @@ func NewMPSCNNNeuronPReLUNode() MPSCNNNeuronPReLUNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPReLUNode] instead.
-//
-//go:fix inline
-func NewCNNNeuronPReLUNode() MPSCNNNeuronPReLUNode {
-	return NewMPSCNNNeuronPReLUNode()
-}
+// Deprecated: use NewMPSCNNNeuronPReLUNode instead.
+var NewCNNNeuronPReLUNode = NewMPSCNNNeuronPReLUNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronPReLUNode/init(source:aData:)
 func NewMPSCNNNeuronPReLUNodeWithSourceAData(sourceNode IMPSNNImageNode, aData foundation.NSData) MPSCNNNeuronPReLUNode {
@@ -111,12 +107,8 @@ func NewMPSCNNNeuronPReLUNodeWithSourceAData(sourceNode IMPSNNImageNode, aData f
 	return MPSCNNNeuronPReLUNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPReLUNodeWithSourceAData] instead.
-//
-//go:fix inline
-func NewCNNNeuronPReLUNodeWithSourceAData(sourceNode IMPSNNImageNode, aData foundation.NSData) MPSCNNNeuronPReLUNode {
-	return NewMPSCNNNeuronPReLUNodeWithSourceAData(sourceNode, aData)
-}
+// Deprecated: use NewMPSCNNNeuronPReLUNodeWithSourceAData instead.
+var NewCNNNeuronPReLUNodeWithSourceAData = NewMPSCNNNeuronPReLUNodeWithSourceAData
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronPReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPReLUNode {
@@ -124,12 +116,8 @@ func NewMPSCNNNeuronPReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, de
 	return MPSCNNNeuronPReLUNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPReLUNodeWithSourceDescriptor] instead.
-//
-//go:fix inline
-func NewCNNNeuronPReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPReLUNode {
-	return NewMPSCNNNeuronPReLUNodeWithSourceDescriptor(sourceNode, descriptor)
-}
+// Deprecated: use NewMPSCNNNeuronPReLUNodeWithSourceDescriptor instead.
+var NewCNNNeuronPReLUNodeWithSourceDescriptor = NewMPSCNNNeuronPReLUNodeWithSourceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronPReLUNode/init(source:aData:)
 func (c MPSCNNNeuronPReLUNode) InitWithSourceAData(sourceNode IMPSNNImageNode, aData foundation.NSData) MPSCNNNeuronPReLUNode {

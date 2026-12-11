@@ -54,11 +54,11 @@ func (nc NSDistantObjectClass) Alloc() NSDistantObject {
 //
 // [NSDistantObject] is a concrete subclass of [NSProxy], adding two useful
 // instance methods of its own: [NSDistantObject.ConnectionForProxy] returns
-// the [NSConnection] object that handles the receiver; [setProtocolForProxy:]
-// establishes the set of methods the real object is known to respond to,
-// saving the network traffic required to determine the argument and return
-// types the first time a particular selector is forwarded to the remote
-// proxy.
+// the [NSConnection] object that handles the receiver;
+// [NSDistantObject.SetProtocolForProxy] establishes the set of methods the
+// real object is known to respond to, saving the network traffic required to
+// determine the argument and return types the first time a particular
+// selector is forwarded to the remote proxy.
 //
 // There are two kinds of distant object: local proxies and remote proxies. A
 // local proxy is created by an [NSConnection] object the first time an object
@@ -69,17 +69,15 @@ func (nc NSDistantObjectClass) Alloc() NSDistantObject {
 // [NSDistantObject] defines methods for an [NSConnection] object to create
 // instances, but they’re intended only for subclasses to override—you
 // should never invoke them directly. Use the
-// [rootProxyForConnectionWithRegisteredName:host:] method of [NSConnection],
-// which sets up all the required state for an object-proxy pair.
+// [NSConnectionClass.RootProxyForConnectionWithRegisteredNameHost] method of
+// [NSConnection], which sets up all the required state for an object-proxy
+// pair.
 //
 // # Getting a Proxy’s NSConnection
 //
 //   - [NSDistantObject.ConnectionForProxy]: Returns the connection used by the receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDistantObject
-//
-// [rootProxyForConnectionWithRegisteredName:host:]: https://developer.apple.com/documentation/Foundation/NSConnection/rootProxyForConnectionWithRegisteredName:host:
-// [setProtocolForProxy:]: https://developer.apple.com/documentation/Foundation/NSDistantObject/setProtocolForProxy:
 type NSDistantObject struct {
 	NSProxy
 }
@@ -129,12 +127,8 @@ func NewNSDistantObject() NSDistantObject {
 	return rv
 }
 
-// Deprecated: Use [NewNSDistantObject] instead.
-//
-//go:fix inline
-func NewDistantObject() NSDistantObject {
-	return NewNSDistantObject()
-}
+// Deprecated: use NewNSDistantObject instead.
+var NewDistantObject = NewNSDistantObject
 
 // See: https://developer.apple.com/documentation/Foundation/NSDistantObject/initWithCoder:
 func NewNSDistantObjectWithCoder(inCoder INSCoder) NSDistantObject {
@@ -143,12 +137,8 @@ func NewNSDistantObjectWithCoder(inCoder INSCoder) NSDistantObject {
 	return NSDistantObjectFromID(rv)
 }
 
-// Deprecated: Use [NewNSDistantObjectWithCoder] instead.
-//
-//go:fix inline
-func NewDistantObjectWithCoder(inCoder INSCoder) NSDistantObject {
-	return NewNSDistantObjectWithCoder(inCoder)
-}
+// Deprecated: use NewNSDistantObjectWithCoder instead.
+var NewDistantObjectWithCoder = NewNSDistantObjectWithCoder
 
 // Initializes an [NSDistantObject] object as a local proxy for a given
 // object.
@@ -166,7 +156,7 @@ func NewDistantObjectWithCoder(inCoder INSCoder) NSDistantObject {
 // # Discussion
 //
 // Other applications connect to the proxy using the [NSConnection]
-// [connectionWithRegisteredName:host:] class method.
+// [NSConnectionClass.ConnectionWithRegisteredNameHost] class method.
 //
 // Local proxies should be considered private to their [NSConnection] objects.
 // Only an [NSConnection] object should use this method to create them, and
@@ -176,20 +166,14 @@ func NewDistantObjectWithCoder(inCoder INSCoder) NSDistantObject {
 // initialized object, which might be different than the original receiver
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDistantObject/initWithLocal:connection:
-//
-// [connectionWithRegisteredName:host:]: https://developer.apple.com/documentation/Foundation/NSConnection/connectionWithRegisteredName:host:
 func NewNSDistantObjectWithLocalConnection(target objectivec.IObject, connection INSConnection) NSDistantObject {
 	instance := getNSDistantObjectClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocal:connection:"), target, connection)
 	return NSDistantObjectFromID(rv)
 }
 
-// Deprecated: Use [NewNSDistantObjectWithLocalConnection] instead.
-//
-//go:fix inline
-func NewDistantObjectWithLocalConnection(target objectivec.IObject, connection INSConnection) NSDistantObject {
-	return NewNSDistantObjectWithLocalConnection(target, connection)
-}
+// Deprecated: use NewNSDistantObjectWithLocalConnection instead.
+var NewDistantObjectWithLocalConnection = NewNSDistantObjectWithLocalConnection
 
 // Initializes a newly allocated NSDistantObject as a remote proxy for
 // `target`, which is an id in another thread or another application’s
@@ -199,7 +183,7 @@ func NewDistantObjectWithLocalConnection(target objectivec.IObject, connection I
 //
 // connection: The connection to set as the [NSConnection] object for the returned
 // proxy—it should have been created using the
-// [connectionWithRegisteredName:host:] class method.
+// [NSConnectionClass.ConnectionWithRegisteredNameHost] class method.
 //
 // # Return Value
 //
@@ -216,20 +200,14 @@ func NewDistantObjectWithLocalConnection(target objectivec.IObject, connection I
 // initialized object, which might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDistantObject/initWithTarget:connection:
-//
-// [connectionWithRegisteredName:host:]: https://developer.apple.com/documentation/Foundation/NSConnection/connectionWithRegisteredName:host:
 func NewNSDistantObjectWithTargetConnection(target objectivec.IObject, connection INSConnection) NSDistantObject {
 	instance := getNSDistantObjectClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:connection:"), target, connection)
 	return NSDistantObjectFromID(rv)
 }
 
-// Deprecated: Use [NewNSDistantObjectWithTargetConnection] instead.
-//
-//go:fix inline
-func NewDistantObjectWithTargetConnection(target objectivec.IObject, connection INSConnection) NSDistantObject {
-	return NewNSDistantObjectWithTargetConnection(target, connection)
-}
+// Deprecated: use NewNSDistantObjectWithTargetConnection instead.
+var NewDistantObjectWithTargetConnection = NewNSDistantObjectWithTargetConnection
 
 // Returns the connection used by the receiver.
 //

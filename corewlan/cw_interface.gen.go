@@ -798,8 +798,8 @@ func (c CWInterface) Ssid() string {
 //
 // See: https://developer.apple.com/documentation/CoreWLAN/CWInterface/ssidData()
 func (c CWInterface) SsidData() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("ssidData"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("ssidData"))
+	return foundation.NSData(rv)
 }
 
 // An array of channels supported by the interface for the active country

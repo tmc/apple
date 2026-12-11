@@ -4,7 +4,6 @@ package metal
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -155,12 +154,8 @@ func NewMTLRasterizationRateMapDescriptor() MTLRasterizationRateMapDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLRasterizationRateMapDescriptor] instead.
-//
-//go:fix inline
-func NewRasterizationRateMapDescriptor() MTLRasterizationRateMapDescriptor {
-	return NewMTLRasterizationRateMapDescriptor()
-}
+// Deprecated: use NewMTLRasterizationRateMapDescriptor instead.
+var NewRasterizationRateMapDescriptor = NewMTLRasterizationRateMapDescriptor
 
 // Returns the layer description for a layer in the rate map.
 //
@@ -195,60 +190,6 @@ func (r MTLRasterizationRateMapDescriptor) LayerAtIndex(layerIndex uint) IMTLRas
 // See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateMapDescriptor/setLayer(_:at:)
 func (r MTLRasterizationRateMapDescriptor) SetLayerAtIndex(layer IMTLRasterizationRateLayerDescriptor, layerIndex uint) {
 	objc.Send[struct{}](r.ID, objc.Sel("setLayer:atIndex:"), layer, layerIndex)
-}
-
-// Creates a rate map descriptor with a given size and identifier.
-//
-// screenSize: The logical size, in pixels, of the viewport coordinate system.
-//
-// # Return Value
-//
-// A descriptor object whose [MTLRasterizationRateMapDescriptor.ScreenSize] is
-// set to the provided size. You need to add at least one layer rate map to
-// the descriptor.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateMapDescriptor/rasterizationRateMapDescriptorWithScreenSize:
-func (_MTLRasterizationRateMapDescriptorClass MTLRasterizationRateMapDescriptorClass) RasterizationRateMapDescriptorWithScreenSize(screenSize MTLSize) MTLRasterizationRateMapDescriptor {
-	rv := objc.Send[objc.ID](objc.ID(_MTLRasterizationRateMapDescriptorClass.class), objc.Sel("rasterizationRateMapDescriptorWithScreenSize:"), screenSize)
-	return MTLRasterizationRateMapDescriptorFromID(rv)
-}
-
-// Creates a rate map descriptor with a single rate layer.
-//
-// screenSize: The logical size, in pixels, of the viewport coordinate system.
-//
-// layer: A descriptor for the rate layer to create.
-//
-// # Return Value
-//
-// A descriptor object whose [MTLRasterizationRateMapDescriptor.ScreenSize] is
-// set to the provided size. Layer 0 in the rate map is set to the provided
-// layer descriptor.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateMapDescriptor/rasterizationRateMapDescriptorWithScreenSize:layer:
-func (_MTLRasterizationRateMapDescriptorClass MTLRasterizationRateMapDescriptorClass) RasterizationRateMapDescriptorWithScreenSizeLayer(screenSize MTLSize, layer IMTLRasterizationRateLayerDescriptor) MTLRasterizationRateMapDescriptor {
-	rv := objc.Send[objc.ID](objc.ID(_MTLRasterizationRateMapDescriptorClass.class), objc.Sel("rasterizationRateMapDescriptorWithScreenSize:layer:"), screenSize, layer)
-	return MTLRasterizationRateMapDescriptorFromID(rv)
-}
-
-// Creates a rate map descriptor with a set of layer descriptors.
-//
-// screenSize: The logical size, in pixels, of the viewport coordinate system.
-//
-// layerCount: The number of array elements in `layers`.
-//
-// layers: An array of rate layer descriptors for the rate map’s layers.
-//
-// # Return Value
-//
-// A descriptor object whose [MTLRasterizationRateMapDescriptor.ScreenSize] is
-// set to the provided size and whose rate map layers are set to the array you
-// provided.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateMapDescriptor/rasterizationRateMapDescriptorWithScreenSize:layerCount:layers:
-func (_MTLRasterizationRateMapDescriptorClass MTLRasterizationRateMapDescriptorClass) RasterizationRateMapDescriptorWithScreenSizeLayerCountLayers(screenSize MTLSize, layerCount uint, layers *objc.ID) MTLRasterizationRateMapDescriptor {
-	rv := objc.Send[objc.ID](objc.ID(_MTLRasterizationRateMapDescriptorClass.class), objc.Sel("rasterizationRateMapDescriptorWithScreenSize:layerCount:layers:"), screenSize, layerCount, unsafe.Pointer(layers))
-	return MTLRasterizationRateMapDescriptorFromID(rv)
 }
 
 // A string used to identify the rate map you create with the descriptor.

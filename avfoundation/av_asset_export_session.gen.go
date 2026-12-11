@@ -6,7 +6,6 @@ import (
 	"context"
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -75,8 +74,6 @@ func (ac AVAssetExportSessionClass) Alloc() AVAssetExportSession {
 //   - [AVAssetExportSession.SetShouldOptimizeForNetworkUse]
 //   - [AVAssetExportSession.CanPerformMultiplePassesOverSourceMediaData]: A Boolean value that indicates whether the export session can perform multiple passes over the source media to achieve better results.
 //   - [AVAssetExportSession.SetCanPerformMultiplePassesOverSourceMediaData]
-//   - [AVAssetExportSession.TimeRange]: The time range of the source asset to export.
-//   - [AVAssetExportSession.SetTimeRange]
 //   - [AVAssetExportSession.FileLengthLimit]: The file length that the output of the session must not exceed.
 //   - [AVAssetExportSession.SetFileLengthLimit]
 //   - [AVAssetExportSession.DirectoryForTemporaryFiles]: A directory suitable to store temporary files that the export process generates.
@@ -117,10 +114,6 @@ func (ac AVAssetExportSessionClass) Alloc() AVAssetExportSession {
 //
 //   - [AVAssetExportSession.EstimateOutputFileLengthWithCompletionHandler]: Starts estimating the output file length of the export while considering the asset, preset, and time range configuration of the export session.
 //   - [AVAssetExportSession.EstimatedOutputFileLength]: The estimated length of the exported file, in bytes.
-//
-// # Estimating duration
-//
-//   - [AVAssetExportSession.MaxDuration]: Provides an estimate of the maximum duration of the exported media.
 //
 // # Accessing the asset
 //
@@ -166,8 +159,6 @@ func AVAssetExportSessionFromID(id objc.ID) AVAssetExportSession {
 //   - [IAVAssetExportSession.SetShouldOptimizeForNetworkUse]
 //   - [IAVAssetExportSession.CanPerformMultiplePassesOverSourceMediaData]: A Boolean value that indicates whether the export session can perform multiple passes over the source media to achieve better results.
 //   - [IAVAssetExportSession.SetCanPerformMultiplePassesOverSourceMediaData]
-//   - [IAVAssetExportSession.TimeRange]: The time range of the source asset to export.
-//   - [IAVAssetExportSession.SetTimeRange]
 //   - [IAVAssetExportSession.FileLengthLimit]: The file length that the output of the session must not exceed.
 //   - [IAVAssetExportSession.SetFileLengthLimit]
 //   - [IAVAssetExportSession.DirectoryForTemporaryFiles]: A directory suitable to store temporary files that the export process generates.
@@ -209,10 +200,6 @@ func AVAssetExportSessionFromID(id objc.ID) AVAssetExportSession {
 //   - [IAVAssetExportSession.EstimateOutputFileLengthWithCompletionHandler]: Starts estimating the output file length of the export while considering the asset, preset, and time range configuration of the export session.
 //   - [IAVAssetExportSession.EstimatedOutputFileLength]: The estimated length of the exported file, in bytes.
 //
-// # Estimating duration
-//
-//   - [IAVAssetExportSession.MaxDuration]: Provides an estimate of the maximum duration of the exported media.
-//
 // # Accessing the asset
 //
 //   - [IAVAssetExportSession.Asset]: An asset that a session exports.
@@ -252,9 +239,6 @@ type IAVAssetExportSession interface {
 	// A Boolean value that indicates whether the export session can perform multiple passes over the source media to achieve better results.
 	CanPerformMultiplePassesOverSourceMediaData() bool
 	SetCanPerformMultiplePassesOverSourceMediaData(value bool)
-	// The time range of the source asset to export.
-	TimeRange() coremedia.CMTimeRange
-	SetTimeRange(value coremedia.CMTimeRange)
 	// The file length that the output of the session must not exceed.
 	FileLengthLimit() int64
 	SetFileLengthLimit(value int64)
@@ -310,11 +294,6 @@ type IAVAssetExportSession interface {
 	// The estimated length of the exported file, in bytes.
 	EstimatedOutputFileLength() int64
 
-	// Topic: Estimating duration
-
-	// Provides an estimate of the maximum duration of the exported media.
-	MaxDuration() coremedia.CMTime
-
 	// Topic: Accessing the asset
 
 	// An asset that a session exports.
@@ -340,12 +319,8 @@ func NewAVAssetExportSession() AVAssetExportSession {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetExportSession] instead.
-//
-//go:fix inline
-func NewAssetExportSession() AVAssetExportSession {
-	return NewAVAssetExportSession()
-}
+// Deprecated: use NewAVAssetExportSession instead.
+var NewAssetExportSession = NewAVAssetExportSession
 
 // Creates an export session with a preset configuration.
 //
@@ -363,12 +338,8 @@ func NewAVAssetExportSessionWithAssetPresetName(asset IAVAsset, presetName strin
 	return AVAssetExportSessionFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetExportSessionWithAssetPresetName] instead.
-//
-//go:fix inline
-func NewAssetExportSessionWithAssetPresetName(asset IAVAsset, presetName string) AVAssetExportSession {
-	return NewAVAssetExportSessionWithAssetPresetName(asset, presetName)
-}
+// Deprecated: use NewAVAssetExportSessionWithAssetPresetName instead.
+var NewAssetExportSessionWithAssetPresetName = NewAVAssetExportSessionWithAssetPresetName
 
 // Creates an export session with a preset configuration.
 //
@@ -393,7 +364,8 @@ func (a AVAssetExportSession) InitWithAssetPresetName(asset IAVAsset, presetName
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/determineCompatibleFileTypes(completionHandler:)
 func (a AVAssetExportSession) DetermineCompatibleFileTypesWithCompletionHandler(handler stringArrayHandler) {
-	_block0, _ := NewstringArrayBlock(handler)
+	_block0, _cleanup0 := NewstringArrayBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("determineCompatibleFileTypesWithCompletionHandler:"), _block0)
 }
 
@@ -408,7 +380,8 @@ func (a AVAssetExportSession) DetermineCompatibleFileTypesWithCompletionHandler(
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/estimateOutputFileLength(completionHandler:)
 func (a AVAssetExportSession) EstimateOutputFileLengthWithCompletionHandler(handler int64_tErrorHandler) {
-	_block0, _ := Newint64_tErrorBlock(handler)
+	_block0, _cleanup0 := Newint64_tErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("estimateOutputFileLengthWithCompletionHandler:"), _block0)
 }
 
@@ -447,7 +420,8 @@ func (_AVAssetExportSessionClass AVAssetExportSessionClass) AllExportPresets() [
 //
 // [Export presets]: https://developer.apple.com/documentation/AVFoundation/export-presets
 func (_AVAssetExportSessionClass AVAssetExportSessionClass) DetermineCompatibilityOfExportPresetWithAssetOutputFileTypeCompletionHandler(presetName string, asset IAVAsset, outputFileType AVFileType, handler BoolHandler) {
-	_block3, _ := NewBoolBlock(handler)
+	_block3, _cleanup3 := NewBoolBlock(handler)
+	defer _cleanup3()
 	objc.Send[struct{}](objc.ID(_AVAssetExportSessionClass.class), objc.Sel("determineCompatibilityOfExportPreset:withAsset:outputFileType:completionHandler:"), objc.String(presetName), asset, outputFileType, _block3)
 }
 
@@ -494,8 +468,8 @@ func (a AVAssetExportSession) PresetName() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/outputURL
 func (a AVAssetExportSession) OutputURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("outputURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("outputURL"))
+	return foundation.NSURL(rv)
 }
 func (a AVAssetExportSession) SetOutputURL(value foundation.NSURL) {
 	objc.Send[struct{}](a.ID, objc.Sel("setOutputURL:"), value)
@@ -577,17 +551,6 @@ func (a AVAssetExportSession) SetCanPerformMultiplePassesOverSourceMediaData(val
 	objc.Send[struct{}](a.ID, objc.Sel("setCanPerformMultiplePassesOverSourceMediaData:"), value)
 }
 
-// The time range of the source asset to export.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/timeRange
-func (a AVAssetExportSession) TimeRange() coremedia.CMTimeRange {
-	rv := objc.Send[coremedia.CMTimeRange](a.ID, objc.Sel("timeRange"))
-	return coremedia.CMTimeRange(rv)
-}
-func (a AVAssetExportSession) SetTimeRange(value coremedia.CMTimeRange) {
-	objc.Send[struct{}](a.ID, objc.Sel("setTimeRange:"), value)
-}
-
 // The file length that the output of the session must not exceed.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/fileLengthLimit
@@ -604,8 +567,8 @@ func (a AVAssetExportSession) SetFileLengthLimit(value int64) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/directoryForTemporaryFiles
 func (a AVAssetExportSession) DirectoryForTemporaryFiles() foundation.NSURL {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("directoryForTemporaryFiles"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("directoryForTemporaryFiles"))
+	return foundation.NSURL(rv)
 }
 func (a AVAssetExportSession) SetDirectoryForTemporaryFiles(value foundation.NSURL) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDirectoryForTemporaryFiles:"), value)
@@ -762,8 +725,8 @@ func (a AVAssetExportSession) Progress() float32 {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/error
 func (a AVAssetExportSession) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSError](a.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // The estimated length of the exported file, in bytes.
@@ -772,14 +735,6 @@ func (a AVAssetExportSession) Error() foundation.NSError {
 func (a AVAssetExportSession) EstimatedOutputFileLength() int64 {
 	rv := objc.Send[int64](a.ID, objc.Sel("estimatedOutputFileLength"))
 	return rv
-}
-
-// Provides an estimate of the maximum duration of the exported media.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/maxDuration
-func (a AVAssetExportSession) MaxDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("maxDuration"))
-	return coremedia.CMTime(rv)
 }
 
 // An asset that a session exports.

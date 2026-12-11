@@ -155,90 +155,6 @@ func ffiBoolToUintptr(b bool) uintptr {
 	return 0
 }
 
-var _aEBuildAppleEvent func(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, result *AEDesc, err *AEBuildError, paramsFmt string) int32
-var _aEBuildAppleEventErr error
-
-// TryAEBuildAppleEvent is like [AEBuildAppleEvent] but returns an error
-// instead of panicking if AEBuildAppleEvent is unavailable at run time.
-func TryAEBuildAppleEvent(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, result *AEDesc, err *AEBuildError, paramsFmt string) (int32, error) {
-	if _aEBuildAppleEvent == nil {
-		return 0, symbolCallError("AEBuildAppleEvent", "10.0", _aEBuildAppleEventErr)
-	}
-	return _aEBuildAppleEvent(theClass, theID, addressType, addressData, addressLength, returnID, transactionID, result, err, paramsFmt), nil
-}
-
-// AEBuildAppleEvent constructs an entire Apple event in a single call.
-//
-// It panics if AEBuildAppleEvent is unavailable at run time;
-// use [TryAEBuildAppleEvent] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/coreservices/1573757-aebuildappleevent
-func AEBuildAppleEvent(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, result *AEDesc, err *AEBuildError, paramsFmt string) int32 {
-	result0, callErr := TryAEBuildAppleEvent(theClass, theID, addressType, addressData, addressLength, returnID, transactionID, result, err, paramsFmt)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result0
-}
-
-var _aEBuildDesc func(dst *AEDesc, err *AEBuildError, src string) int32
-var _aEBuildDescErr error
-
-// TryAEBuildDesc is like [AEBuildDesc] but returns an error
-// instead of panicking if AEBuildDesc is unavailable at run time.
-func TryAEBuildDesc(dst *AEDesc, err *AEBuildError, src string) (int32, error) {
-	if _aEBuildDesc == nil {
-		return 0, symbolCallError("AEBuildDesc", "10.0", _aEBuildDescErr)
-	}
-	return _aEBuildDesc(dst, err, src), nil
-}
-
-// AEBuildDesc provides a facility for compiling AEBuild descriptor strings into Apple event descriptors ([AEDesc]).
-//
-// It panics if AEBuildDesc is unavailable at run time;
-// use [TryAEBuildDesc] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/coreservices/1573758-aebuilddesc
-func AEBuildDesc(dst *AEDesc, err *AEBuildError, src string) int32 {
-	result, callErr := TryAEBuildDesc(dst, err, src)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _aEBuildParameters func(event *AEDesc, err *AEBuildError, format string) int32
-var _aEBuildParametersErr error
-
-// TryAEBuildParameters is like [AEBuildParameters] but returns an error
-// instead of panicking if AEBuildParameters is unavailable at run time.
-func TryAEBuildParameters(event *AEDesc, err *AEBuildError, format string) (int32, error) {
-	if _aEBuildParameters == nil {
-		return 0, symbolCallError("AEBuildParameters", "10.0", _aEBuildParametersErr)
-	}
-	return _aEBuildParameters(event, err, format), nil
-}
-
-// AEBuildParameters adds additional parameters or attributes to an existing Apple event.
-//
-// It panics if AEBuildParameters is unavailable at run time;
-// use [TryAEBuildParameters] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/coreservices/1573755-aebuildparameters
-func AEBuildParameters(event *AEDesc, err *AEBuildError, format string) int32 {
-	result, callErr := TryAEBuildParameters(event, err, format)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _aECallObjectAccessorSymbol uintptr
 var _aECallObjectAccessorErr error
 
@@ -5624,12 +5540,12 @@ func CallComponentFunctionWithStorageProcInfo(storage kernel.Handle, params *Com
 	return result
 }
 
-var _callComponentGetMPWorkFunction func(ci ComponentInstance, workFunction unsafe.Pointer, refCon uintptr) ComponentResult
+var _callComponentGetMPWorkFunction func(ci ComponentInstance, workFunction unsafe.Pointer, refCon *unsafe.Pointer) ComponentResult
 var _callComponentGetMPWorkFunctionErr error
 
 // TryCallComponentGetMPWorkFunction is like [CallComponentGetMPWorkFunction] but returns an error
 // instead of panicking if CallComponentGetMPWorkFunction is unavailable at run time.
-func TryCallComponentGetMPWorkFunction(ci ComponentInstance, workFunction unsafe.Pointer, refCon uintptr) (ComponentResult, error) {
+func TryCallComponentGetMPWorkFunction(ci ComponentInstance, workFunction unsafe.Pointer, refCon *unsafe.Pointer) (ComponentResult, error) {
 	if _callComponentGetMPWorkFunction == nil {
 		return *new(ComponentResult), symbolCallError("CallComponentGetMPWorkFunction", "10.0", _callComponentGetMPWorkFunctionErr)
 	}
@@ -5646,7 +5562,7 @@ func TryCallComponentGetMPWorkFunction(ci ComponentInstance, workFunction unsafe
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1516346-callcomponentgetmpworkfunction
-func CallComponentGetMPWorkFunction(ci ComponentInstance, workFunction unsafe.Pointer, refCon uintptr) ComponentResult {
+func CallComponentGetMPWorkFunction(ci ComponentInstance, workFunction unsafe.Pointer, refCon *unsafe.Pointer) ComponentResult {
 	result, callErr := TryCallComponentGetMPWorkFunction(ci, workFunction, refCon)
 	if callErr != nil {
 		panic(callErr)
@@ -6192,12 +6108,12 @@ func ConvertFromPStringToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iPascalSt
 	return result
 }
 
-var _convertFromTextToUnicode func(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oSourceRead *uint, oUnicodeLen *uint, oUnicodeStr *uint16) int32
+var _convertFromTextToUnicode func(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oSourceRead *uint, oUnicodeLen *uint, oUnicodeStr *uint16) int32
 var _convertFromTextToUnicodeErr error
 
 // TryConvertFromTextToUnicode is like [ConvertFromTextToUnicode] but returns an error
 // instead of panicking if ConvertFromTextToUnicode is unavailable at run time.
-func TryConvertFromTextToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oSourceRead *uint, oUnicodeLen *uint, oUnicodeStr *uint16) (int32, error) {
+func TryConvertFromTextToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oSourceRead *uint, oUnicodeLen *uint, oUnicodeStr *uint16) (int32, error) {
 	if _convertFromTextToUnicode == nil {
 		return 0, symbolCallError("ConvertFromTextToUnicode", "10.0", _convertFromTextToUnicodeErr)
 	}
@@ -6212,7 +6128,7 @@ func TryConvertFromTextToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLe
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1433517-convertfromtexttounicode
-func ConvertFromTextToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oSourceRead *uint, oUnicodeLen *uint, oUnicodeStr *uint16) int32 {
+func ConvertFromTextToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oSourceRead *uint, oUnicodeLen *uint, oUnicodeStr *uint16) int32 {
 	result, callErr := TryConvertFromTextToUnicode(iTextToUnicodeInfo, iSourceLen, iSourceStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oSourceRead, oUnicodeLen, oUnicodeStr)
 	if callErr != nil {
 		panic(callErr)
@@ -6248,12 +6164,12 @@ func ConvertFromUnicodeToPString(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeL
 	return result
 }
 
-var _convertFromUnicodeToScriptCodeRun func(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iScriptRunBufLen uint, oScriptRunOutLen *uint, oScriptCodeRuns *ScriptCodeRun) int32
+var _convertFromUnicodeToScriptCodeRun func(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iScriptRunBufLen uint, oScriptRunOutLen *uint, oScriptCodeRuns *ScriptCodeRun) int32
 var _convertFromUnicodeToScriptCodeRunErr error
 
 // TryConvertFromUnicodeToScriptCodeRun is like [ConvertFromUnicodeToScriptCodeRun] but returns an error
 // instead of panicking if ConvertFromUnicodeToScriptCodeRun is unavailable at run time.
-func TryConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iScriptRunBufLen uint, oScriptRunOutLen *uint, oScriptCodeRuns *ScriptCodeRun) (int32, error) {
+func TryConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iScriptRunBufLen uint, oScriptRunOutLen *uint, oScriptCodeRuns *ScriptCodeRun) (int32, error) {
 	if _convertFromUnicodeToScriptCodeRun == nil {
 		return 0, symbolCallError("ConvertFromUnicodeToScriptCodeRun", "10.0", _convertFromUnicodeToScriptCodeRunErr)
 	}
@@ -6268,7 +6184,7 @@ func TryConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo UnicodeToTextRunInf
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1433662-convertfromunicodetoscriptcoderu
-func ConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iScriptRunBufLen uint, oScriptRunOutLen *uint, oScriptCodeRuns *ScriptCodeRun) int32 {
+func ConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iScriptRunBufLen uint, oScriptRunOutLen *uint, oScriptCodeRuns *ScriptCodeRun) int32 {
 	result, callErr := TryConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, iScriptRunBufLen, oScriptRunOutLen, oScriptCodeRuns)
 	if callErr != nil {
 		panic(callErr)
@@ -6276,12 +6192,12 @@ func ConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo UnicodeToTextRunInfo, 
 	return result
 }
 
-var _convertFromUnicodeToText func(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer) int32
+var _convertFromUnicodeToText func(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer) int32
 var _convertFromUnicodeToTextErr error
 
 // TryConvertFromUnicodeToText is like [ConvertFromUnicodeToText] but returns an error
 // instead of panicking if ConvertFromUnicodeToText is unavailable at run time.
-func TryConvertFromUnicodeToText(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer) (int32, error) {
+func TryConvertFromUnicodeToText(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer) (int32, error) {
 	if _convertFromUnicodeToText == nil {
 		return 0, symbolCallError("ConvertFromUnicodeToText", "10.0", _convertFromUnicodeToTextErr)
 	}
@@ -6296,7 +6212,7 @@ func TryConvertFromUnicodeToText(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeL
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1433542-convertfromunicodetotext
-func ConvertFromUnicodeToText(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer) int32 {
+func ConvertFromUnicodeToText(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer) int32 {
 	result, callErr := TryConvertFromUnicodeToText(iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr)
 	if callErr != nil {
 		panic(callErr)
@@ -6304,12 +6220,12 @@ func ConvertFromUnicodeToText(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen 
 	return result
 }
 
-var _convertFromUnicodeToTextRun func(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iEncodingRunBufLen uint, oEncodingRunOutLen *uint, oEncodingRuns *TextEncodingRun) int32
+var _convertFromUnicodeToTextRun func(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iEncodingRunBufLen uint, oEncodingRunOutLen *uint, oEncodingRuns *TextEncodingRun) int32
 var _convertFromUnicodeToTextRunErr error
 
 // TryConvertFromUnicodeToTextRun is like [ConvertFromUnicodeToTextRun] but returns an error
 // instead of panicking if ConvertFromUnicodeToTextRun is unavailable at run time.
-func TryConvertFromUnicodeToTextRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iEncodingRunBufLen uint, oEncodingRunOutLen *uint, oEncodingRuns *TextEncodingRun) (int32, error) {
+func TryConvertFromUnicodeToTextRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iEncodingRunBufLen uint, oEncodingRunOutLen *uint, oEncodingRuns *TextEncodingRun) (int32, error) {
 	if _convertFromUnicodeToTextRun == nil {
 		return 0, symbolCallError("ConvertFromUnicodeToTextRun", "10.0", _convertFromUnicodeToTextRunErr)
 	}
@@ -6324,7 +6240,7 @@ func TryConvertFromUnicodeToTextRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUn
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1433511-convertfromunicodetotextrun
-func ConvertFromUnicodeToTextRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray uintptr, oOffsetCount *uint, oOffsetArray uintptr, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iEncodingRunBufLen uint, oEncodingRunOutLen *uint, oEncodingRuns *TextEncodingRun) int32 {
+func ConvertFromUnicodeToTextRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iEncodingRunBufLen uint, oEncodingRunOutLen *uint, oEncodingRuns *TextEncodingRun) int32 {
 	result, callErr := TryConvertFromUnicodeToTextRun(iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, iEncodingRunBufLen, oEncodingRunOutLen, oEncodingRuns)
 	if callErr != nil {
 		panic(callErr)
@@ -6399,11 +6315,11 @@ var _coreEndianGetFlipperErr error
 
 // TryCoreEndianGetFlipper is like [CoreEndianGetFlipper] but returns an error
 // instead of panicking if CoreEndianGetFlipper is unavailable at run time.
-func TryCoreEndianGetFlipper(dataDomain uint32, dataType uint32, proc unsafe.Pointer, refcon uintptr) (int32, error) {
+func TryCoreEndianGetFlipper(dataDomain uint32, dataType uint32, proc unsafe.Pointer, refcon *unsafe.Pointer) (int32, error) {
 	if _coreEndianGetFlipperSymbol == 0 {
 		return 0, symbolCallError("CoreEndianGetFlipper", "10.3", _coreEndianGetFlipperErr)
 	}
-	_r1 := appleffi.Call4(_coreEndianGetFlipperSymbol, uintptr(dataDomain), uintptr(dataType), uintptr(proc), refcon)
+	_r1 := appleffi.Call4(_coreEndianGetFlipperSymbol, uintptr(dataDomain), uintptr(dataType), uintptr(proc), uintptr(unsafe.Pointer(refcon)))
 	return int32(_r1), nil
 }
 
@@ -6417,7 +6333,7 @@ func TryCoreEndianGetFlipper(dataDomain uint32, dataType uint32, proc unsafe.Poi
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1575564-coreendiangetflipper
-func CoreEndianGetFlipper(dataDomain uint32, dataType uint32, proc unsafe.Pointer, refcon uintptr) int32 {
+func CoreEndianGetFlipper(dataDomain uint32, dataType uint32, proc unsafe.Pointer, refcon *unsafe.Pointer) int32 {
 	result, callErr := TryCoreEndianGetFlipper(dataDomain, dataType, proc, refcon)
 	if callErr != nil {
 		panic(callErr)
@@ -9495,12 +9411,12 @@ func FSCancelVolumeOperation(volumeOp FSVolumeOperation) int32 {
 	return result
 }
 
-var _fSCatalogSearch func(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) int16
+var _fSCatalogSearch func(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) int16
 var _fSCatalogSearchErr error
 
 // TryFSCatalogSearch is like [FSCatalogSearch] but returns an error
 // instead of panicking if FSCatalogSearch is unavailable at run time.
-func TryFSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) (int16, error) {
+func TryFSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) (int16, error) {
 	if _fSCatalogSearch == nil {
 		return 0, symbolCallError("FSCatalogSearch", "10.0", _fSCatalogSearchErr)
 	}
@@ -9517,7 +9433,7 @@ func TryFSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, max
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565862-fscatalogsearch
-func FSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) int16 {
+func FSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) int16 {
 	result, callErr := TryFSCatalogSearch(iterator, searchCriteria, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names)
 	if callErr != nil {
 		panic(callErr)
@@ -9617,12 +9533,12 @@ func FSCompareFSRefs(ref1 *FSRef, ref2 *FSRef) int16 {
 	return result
 }
 
-var _fSCopyAliasInfo func(inAlias AliasHandle, targetName *kernel.HFSUniStr255, volumeName *kernel.HFSUniStr255, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) int32
+var _fSCopyAliasInfo func(inAlias AliasHandle, targetName *uintptr, volumeName *uintptr, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) int32
 var _fSCopyAliasInfoErr error
 
 // TryFSCopyAliasInfo is like [FSCopyAliasInfo] but returns an error
 // instead of panicking if FSCopyAliasInfo is unavailable at run time.
-func TryFSCopyAliasInfo(inAlias AliasHandle, targetName *kernel.HFSUniStr255, volumeName *kernel.HFSUniStr255, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) (int32, error) {
+func TryFSCopyAliasInfo(inAlias AliasHandle, targetName *uintptr, volumeName *uintptr, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) (int32, error) {
 	if _fSCopyAliasInfo == nil {
 		return 0, symbolCallError("FSCopyAliasInfo", "10.2", _fSCopyAliasInfoErr)
 	}
@@ -9639,7 +9555,7 @@ func TryFSCopyAliasInfo(inAlias AliasHandle, targetName *kernel.HFSUniStr255, vo
 // Deprecated: Deprecated since macOS 10.8. Use [CFURLCreateResourcePropertiesForKeysFromBookmarkData(_:_:_:)](<https://developer.apple.com/documentation/CoreFoundation/CFURLCreateResourcePropertiesForKeysFromBookmarkData(_:_:_:)>) or [CFURLCreateResourcePropertyForKeyFromBookmarkData(_:_:_:)](<https://developer.apple.com/documentation/CoreFoundation/CFURLCreateResourcePropertyForKeyFromBookmarkData(_:_:_:)>).
 //
 // See: https://developer.apple.com/documentation/coreservices/1444271-fscopyaliasinfo
-func FSCopyAliasInfo(inAlias AliasHandle, targetName *kernel.HFSUniStr255, volumeName *kernel.HFSUniStr255, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) int32 {
+func FSCopyAliasInfo(inAlias AliasHandle, targetName *uintptr, volumeName *uintptr, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) int32 {
 	result, callErr := TryFSCopyAliasInfo(inAlias, targetName, volumeName, pathString, whichInfo, info)
 	if callErr != nil {
 		panic(callErr)
@@ -10049,7 +9965,7 @@ var _fSCreateStringFromHFSUniStrErr error
 
 // TryFSCreateStringFromHFSUniStr is like [FSCreateStringFromHFSUniStr] but returns an error
 // instead of panicking if FSCreateStringFromHFSUniStr is unavailable at run time.
-func TryFSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr *kernel.HFSUniStr255) (corefoundation.CFStringRef, error) {
+func TryFSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr *uintptr) (corefoundation.CFStringRef, error) {
 	if _fSCreateStringFromHFSUniStrSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("FSCreateStringFromHFSUniStr", "10.4", _fSCreateStringFromHFSUniStrErr)
 	}
@@ -10067,7 +9983,7 @@ func TryFSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr 
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566957-fscreatestringfromhfsunistr
-func FSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr *kernel.HFSUniStr255) corefoundation.CFStringRef {
+func FSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr *uintptr) corefoundation.CFStringRef {
 	result, callErr := TryFSCreateStringFromHFSUniStr(alloc, uniStr)
 	if callErr != nil {
 		panic(callErr)
@@ -11817,12 +11733,12 @@ func FSGetAsyncUnmountStatus(volumeOp FSVolumeOperation, status *FSUnmountStatus
 	return result
 }
 
-var _fSGetCatalogInfo func(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *kernel.HFSUniStr255, fsSpec FSSpecPtr, parentRef *FSRef) int16
+var _fSGetCatalogInfo func(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *uintptr, fsSpec FSSpecPtr, parentRef *FSRef) int16
 var _fSGetCatalogInfoErr error
 
 // TryFSGetCatalogInfo is like [FSGetCatalogInfo] but returns an error
 // instead of panicking if FSGetCatalogInfo is unavailable at run time.
-func TryFSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *kernel.HFSUniStr255, fsSpec FSSpecPtr, parentRef *FSRef) (int16, error) {
+func TryFSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *uintptr, fsSpec FSSpecPtr, parentRef *FSRef) (int16, error) {
 	if _fSGetCatalogInfo == nil {
 		return 0, symbolCallError("FSGetCatalogInfo", "10.0", _fSGetCatalogInfoErr)
 	}
@@ -11839,7 +11755,7 @@ func TryFSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo 
 // Deprecated: Deprecated since macOS 10.8. In macOS 10.8 and later, use [resourceValues(forKeys:)](<https://developer.apple.com/documentation/Foundation/NSURL/resourceValues(forKeys:)>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565356-fsgetcataloginfo
-func FSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *kernel.HFSUniStr255, fsSpec FSSpecPtr, parentRef *FSRef) int16 {
+func FSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *uintptr, fsSpec FSSpecPtr, parentRef *FSRef) int16 {
 	result, callErr := TryFSGetCatalogInfo(ref, whichInfo, catalogInfo, outName, fsSpec, parentRef)
 	if callErr != nil {
 		panic(callErr)
@@ -11847,12 +11763,12 @@ func FSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FS
 	return result
 }
 
-var _fSGetCatalogInfoBulk func(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) int16
+var _fSGetCatalogInfoBulk func(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) int16
 var _fSGetCatalogInfoBulkErr error
 
 // TryFSGetCatalogInfoBulk is like [FSGetCatalogInfoBulk] but returns an error
 // instead of panicking if FSGetCatalogInfoBulk is unavailable at run time.
-func TryFSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) (int16, error) {
+func TryFSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) (int16, error) {
 	if _fSGetCatalogInfoBulk == nil {
 		return 0, symbolCallError("FSGetCatalogInfoBulk", "10.0", _fSGetCatalogInfoBulkErr)
 	}
@@ -11869,7 +11785,7 @@ func TryFSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObj
 // Deprecated: Deprecated since macOS 10.8. In macOS 10.8 and later, use [contentsOfDirectory(at:includingPropertiesForKeys:options:)](<https://developer.apple.com/documentation/Foundation/FileManager/contentsOfDirectory(at:includingPropertiesForKeys:options:)>) or [enumerator(atPath:)](<https://developer.apple.com/documentation/Foundation/FileManager/enumerator(atPath:)>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566447-fsgetcataloginfobulk
-func FSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) int16 {
+func FSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) int16 {
 	result, callErr := TryFSGetCatalogInfoBulk(iterator, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names)
 	if callErr != nil {
 		panic(callErr)
@@ -11882,7 +11798,7 @@ var _fSGetDataForkNameErr error
 
 // TryFSGetDataForkName is like [FSGetDataForkName] but returns an error
 // instead of panicking if FSGetDataForkName is unavailable at run time.
-func TryFSGetDataForkName(dataForkName *kernel.HFSUniStr255) (int16, error) {
+func TryFSGetDataForkName(dataForkName *uintptr) (int16, error) {
 	if _fSGetDataForkNameSymbol == 0 {
 		return 0, symbolCallError("FSGetDataForkName", "10.0", _fSGetDataForkNameErr)
 	}
@@ -11900,7 +11816,7 @@ func TryFSGetDataForkName(dataForkName *kernel.HFSUniStr255) (int16, error) {
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566760-fsgetdataforkname
-func FSGetDataForkName(dataForkName *kernel.HFSUniStr255) int16 {
+func FSGetDataForkName(dataForkName *uintptr) int16 {
 	result, callErr := TryFSGetDataForkName(dataForkName)
 	if callErr != nil {
 		panic(callErr)
@@ -11913,7 +11829,7 @@ var _fSGetForkCBInfoErr error
 
 // TryFSGetForkCBInfo is like [FSGetForkCBInfo] but returns an error
 // instead of panicking if FSGetForkCBInfo is unavailable at run time.
-func TryFSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterator *int16, actualRefNum *FSIORefNum, forkInfo *FSForkInfo, ref *FSRef, outForkName *kernel.HFSUniStr255) (int16, error) {
+func TryFSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterator *int16, actualRefNum *FSIORefNum, forkInfo *FSForkInfo, ref *FSRef, outForkName *uintptr) (int16, error) {
 	if _fSGetForkCBInfoSymbol == 0 {
 		return 0, symbolCallError("FSGetForkCBInfo", "10.0", _fSGetForkCBInfoErr)
 	}
@@ -11931,7 +11847,7 @@ func TryFSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterato
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565345-fsgetforkcbinfo
-func FSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterator *int16, actualRefNum *FSIORefNum, forkInfo *FSForkInfo, ref *FSRef, outForkName *kernel.HFSUniStr255) int16 {
+func FSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterator *int16, actualRefNum *FSIORefNum, forkInfo *FSForkInfo, ref *FSRef, outForkName *uintptr) int16 {
 	result, callErr := TryFSGetForkCBInfo(desiredRefNum, volume, iterator, actualRefNum, forkInfo, ref, outForkName)
 	if callErr != nil {
 		panic(callErr)
@@ -12006,7 +11922,7 @@ var _fSGetHFSUniStrFromStringErr error
 
 // TryFSGetHFSUniStrFromString is like [FSGetHFSUniStrFromString] but returns an error
 // instead of panicking if FSGetHFSUniStrFromString is unavailable at run time.
-func TryFSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *kernel.HFSUniStr255) (int32, error) {
+func TryFSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *uintptr) (int32, error) {
 	if _fSGetHFSUniStrFromStringSymbol == 0 {
 		return 0, symbolCallError("FSGetHFSUniStrFromString", "10.4", _fSGetHFSUniStrFromStringErr)
 	}
@@ -12024,7 +11940,7 @@ func TryFSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *k
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565877-fsgethfsunistrfromstring
-func FSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *kernel.HFSUniStr255) int32 {
+func FSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *uintptr) int32 {
 	result, callErr := TryFSGetHFSUniStrFromString(theString, uniStr)
 	if callErr != nil {
 		panic(callErr)
@@ -12037,7 +11953,7 @@ var _fSGetResourceForkNameErr error
 
 // TryFSGetResourceForkName is like [FSGetResourceForkName] but returns an error
 // instead of panicking if FSGetResourceForkName is unavailable at run time.
-func TryFSGetResourceForkName(resourceForkName *kernel.HFSUniStr255) (int16, error) {
+func TryFSGetResourceForkName(resourceForkName *uintptr) (int16, error) {
 	if _fSGetResourceForkNameSymbol == 0 {
 		return 0, symbolCallError("FSGetResourceForkName", "10.0", _fSGetResourceForkNameErr)
 	}
@@ -12055,7 +11971,7 @@ func TryFSGetResourceForkName(resourceForkName *kernel.HFSUniStr255) (int16, err
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566158-fsgetresourceforkname
-func FSGetResourceForkName(resourceForkName *kernel.HFSUniStr255) int16 {
+func FSGetResourceForkName(resourceForkName *uintptr) int16 {
 	result, callErr := TryFSGetResourceForkName(resourceForkName)
 	if callErr != nil {
 		panic(callErr)
@@ -12161,7 +12077,7 @@ var _fSGetVolumeInfoErr error
 
 // TryFSGetVolumeInfo is like [FSGetVolumeInfo] but returns an error
 // instead of panicking if FSGetVolumeInfo is unavailable at run time.
-func TryFSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *FSVolumeRefNum, whichInfo FSVolumeInfoBitmap, info *FSVolumeInfo, volumeName *kernel.HFSUniStr255, rootDirectory *FSRef) (int16, error) {
+func TryFSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *FSVolumeRefNum, whichInfo FSVolumeInfoBitmap, info *FSVolumeInfo, volumeName *uintptr, rootDirectory *FSRef) (int16, error) {
 	if _fSGetVolumeInfoSymbol == 0 {
 		return 0, symbolCallError("FSGetVolumeInfo", "10.0", _fSGetVolumeInfoErr)
 	}
@@ -12179,7 +12095,7 @@ func TryFSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *F
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566350-fsgetvolumeinfo
-func FSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *FSVolumeRefNum, whichInfo FSVolumeInfoBitmap, info *FSVolumeInfo, volumeName *kernel.HFSUniStr255, rootDirectory *FSRef) int16 {
+func FSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *FSVolumeRefNum, whichInfo FSVolumeInfoBitmap, info *FSVolumeInfo, volumeName *uintptr, rootDirectory *FSRef) int16 {
 	result, callErr := TryFSGetVolumeInfo(volume, volumeIndex, actualVolume, whichInfo, info, volumeName, rootDirectory)
 	if callErr != nil {
 		panic(callErr)
@@ -12347,7 +12263,7 @@ var _fSIterateForksErr error
 
 // TryFSIterateForks is like [FSIterateForks] but returns an error
 // instead of panicking if FSIterateForks is unavailable at run time.
-func TryFSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *kernel.HFSUniStr255, forkSize *int64, forkPhysicalSize *uint64) (int16, error) {
+func TryFSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *uintptr, forkSize *int64, forkPhysicalSize *uint64) (int16, error) {
 	if _fSIterateForksSymbol == 0 {
 		return 0, symbolCallError("FSIterateForks", "10.0", _fSIterateForksErr)
 	}
@@ -12365,7 +12281,7 @@ func TryFSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *kerne
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565757-fsiterateforks
-func FSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *kernel.HFSUniStr255, forkSize *int64, forkPhysicalSize *uint64) int16 {
+func FSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *uintptr, forkSize *int64, forkPhysicalSize *uint64) int16 {
 	result, callErr := TryFSIterateForks(ref, forkIterator, forkName, forkSize, forkPhysicalSize)
 	if callErr != nil {
 		panic(callErr)
@@ -15627,7 +15543,7 @@ var _getFolderNameUnicodeErr error
 
 // TryGetFolderNameUnicode is like [GetFolderNameUnicode] but returns an error
 // instead of panicking if GetFolderNameUnicode is unavailable at run time.
-func TryGetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefNum *FSVolumeRefNum, name *kernel.HFSUniStr255) (int32, error) {
+func TryGetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefNum *FSVolumeRefNum, name *uintptr) (int32, error) {
 	if _getFolderNameUnicodeSymbol == 0 {
 		return 0, symbolCallError("GetFolderNameUnicode", "10.5", _getFolderNameUnicodeErr)
 	}
@@ -15645,7 +15561,7 @@ func TryGetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefN
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1389375-getfoldernameunicode
-func GetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefNum *FSVolumeRefNum, name *kernel.HFSUniStr255) int32 {
+func GetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefNum *FSVolumeRefNum, name *uintptr) int32 {
 	result, callErr := TryGetFolderNameUnicode(vRefNum, foldType, foundVRefNum, name)
 	if callErr != nil {
 		panic(callErr)
@@ -40613,9 +40529,6 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_aEBuildAppleEvent, &_aEBuildAppleEventErr, frameworkHandle, "AEBuildAppleEvent", "10.0")
-	registerFunc(&_aEBuildDesc, &_aEBuildDescErr, frameworkHandle, "AEBuildDesc", "10.0")
-	registerFunc(&_aEBuildParameters, &_aEBuildParametersErr, frameworkHandle, "AEBuildParameters", "10.0")
 	registerSymbol(&_aECallObjectAccessorSymbol, &_aECallObjectAccessorErr, frameworkHandle, "AECallObjectAccessor", "10.0")
 	registerSymbol(&_aECheckIsRecordSymbol, &_aECheckIsRecordErr, frameworkHandle, "AECheckIsRecord", "10.0")
 	registerSymbol(&_aECoerceDescSymbol, &_aECoerceDescErr, frameworkHandle, "AECoerceDesc", "10.0")

@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -60,10 +59,6 @@ func (ac AVAssetImageGeneratorClass) Alloc() AVAssetImageGenerator {
 //
 //   - [AVAssetImageGenerator.MaximumSize]: The maximum size of images to generate.
 //   - [AVAssetImageGenerator.SetMaximumSize]
-//   - [AVAssetImageGenerator.RequestedTimeToleranceBefore]: A maximum length of time before the requested time to allow image generation to occur.
-//   - [AVAssetImageGenerator.SetRequestedTimeToleranceBefore]
-//   - [AVAssetImageGenerator.RequestedTimeToleranceAfter]: A maximum length of time after the requested time to allow image generation to occur.
-//   - [AVAssetImageGenerator.SetRequestedTimeToleranceAfter]
 //   - [AVAssetImageGenerator.DynamicRangePolicy]: The dynamic range policy to use when generating images.
 //   - [AVAssetImageGenerator.SetDynamicRangePolicy]
 //   - [AVAssetImageGenerator.AppliesPreferredTrackTransform]: A Boolean value that specifies whether to apply the track matrix or matrices when generating an image from the asset.
@@ -110,10 +105,6 @@ func AVAssetImageGeneratorFromID(id objc.ID) AVAssetImageGenerator {
 //
 //   - [IAVAssetImageGenerator.MaximumSize]: The maximum size of images to generate.
 //   - [IAVAssetImageGenerator.SetMaximumSize]
-//   - [IAVAssetImageGenerator.RequestedTimeToleranceBefore]: A maximum length of time before the requested time to allow image generation to occur.
-//   - [IAVAssetImageGenerator.SetRequestedTimeToleranceBefore]
-//   - [IAVAssetImageGenerator.RequestedTimeToleranceAfter]: A maximum length of time after the requested time to allow image generation to occur.
-//   - [IAVAssetImageGenerator.SetRequestedTimeToleranceAfter]
 //   - [IAVAssetImageGenerator.DynamicRangePolicy]: The dynamic range policy to use when generating images.
 //   - [IAVAssetImageGenerator.SetDynamicRangePolicy]
 //   - [IAVAssetImageGenerator.AppliesPreferredTrackTransform]: A Boolean value that specifies whether to apply the track matrix or matrices when generating an image from the asset.
@@ -149,12 +140,6 @@ type IAVAssetImageGenerator interface {
 	// The maximum size of images to generate.
 	MaximumSize() corefoundation.CGSize
 	SetMaximumSize(value corefoundation.CGSize)
-	// A maximum length of time before the requested time to allow image generation to occur.
-	RequestedTimeToleranceBefore() coremedia.CMTime
-	SetRequestedTimeToleranceBefore(value coremedia.CMTime)
-	// A maximum length of time after the requested time to allow image generation to occur.
-	RequestedTimeToleranceAfter() coremedia.CMTime
-	SetRequestedTimeToleranceAfter(value coremedia.CMTime)
 	// The dynamic range policy to use when generating images.
 	DynamicRangePolicy() AVAssetImageGeneratorDynamicRangePolicy
 	SetDynamicRangePolicy(value AVAssetImageGeneratorDynamicRangePolicy)
@@ -203,12 +188,8 @@ func NewAVAssetImageGenerator() AVAssetImageGenerator {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetImageGenerator] instead.
-//
-//go:fix inline
-func NewAssetImageGenerator() AVAssetImageGenerator {
-	return NewAVAssetImageGenerator()
-}
+// Deprecated: use NewAVAssetImageGenerator instead.
+var NewAssetImageGenerator = NewAVAssetImageGenerator
 
 // Creates an object that generates images for times within a video asset.
 //
@@ -221,12 +202,8 @@ func NewAVAssetImageGeneratorWithAsset(asset IAVAsset) AVAssetImageGenerator {
 	return AVAssetImageGeneratorFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetImageGeneratorWithAsset] instead.
-//
-//go:fix inline
-func NewAssetImageGeneratorWithAsset(asset IAVAsset) AVAssetImageGenerator {
-	return NewAVAssetImageGeneratorWithAsset(asset)
-}
+// Deprecated: use NewAVAssetImageGeneratorWithAsset instead.
+var NewAssetImageGeneratorWithAsset = NewAVAssetImageGeneratorWithAsset
 
 // Creates an object that generates images for times within a video asset.
 //
@@ -285,50 +262,6 @@ func (a AVAssetImageGenerator) MaximumSize() corefoundation.CGSize {
 }
 func (a AVAssetImageGenerator) SetMaximumSize(value corefoundation.CGSize) {
 	objc.Send[struct{}](a.ID, objc.Sel("setMaximumSize:"), value)
-}
-
-// A maximum length of time before the requested time to allow image
-// generation to occur.
-//
-// # Discussion
-//
-// The default value is [positiveInfinity]. Set the values of
-// [AVAssetImageGenerator.RequestedTimeToleranceBefore] and
-// [AVAssetImageGenerator.RequestedTimeToleranceAfter] to [zero] to request
-// frame-accurate image generation; this may incur additional decoding delay.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetImageGenerator/requestedTimeToleranceBefore
-//
-// [positiveInfinity]: https://developer.apple.com/documentation/CoreMedia/CMTime/positiveInfinity
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (a AVAssetImageGenerator) RequestedTimeToleranceBefore() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("requestedTimeToleranceBefore"))
-	return coremedia.CMTime(rv)
-}
-func (a AVAssetImageGenerator) SetRequestedTimeToleranceBefore(value coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("setRequestedTimeToleranceBefore:"), value)
-}
-
-// A maximum length of time after the requested time to allow image generation
-// to occur.
-//
-// # Discussion
-//
-// The default value is [positiveInfinity]. Set the values of
-// [AVAssetImageGenerator.RequestedTimeToleranceBefore] and
-// [AVAssetImageGenerator.RequestedTimeToleranceAfter] to [zero] to request
-// frame-accurate image generation; this may incur additional decoding delay.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetImageGenerator/requestedTimeToleranceAfter
-//
-// [positiveInfinity]: https://developer.apple.com/documentation/CoreMedia/CMTime/positiveInfinity
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (a AVAssetImageGenerator) RequestedTimeToleranceAfter() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("requestedTimeToleranceAfter"))
-	return coremedia.CMTime(rv)
-}
-func (a AVAssetImageGenerator) SetRequestedTimeToleranceAfter(value coremedia.CMTime) {
-	objc.Send[struct{}](a.ID, objc.Sel("setRequestedTimeToleranceAfter:"), value)
 }
 
 // The dynamic range policy to use when generating images.

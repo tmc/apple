@@ -88,10 +88,6 @@ func (sc SKPhysicsWorldClass) Alloc() SKPhysicsWorld {
 //   - [SKPhysicsWorld.EnumerateBodiesAtPointUsingBlock]: Enumerates all the physics bodies in the scene that contain a point.
 //   - [SKPhysicsWorld.EnumerateBodiesInRectUsingBlock]: Enumerates all the physics bodies in the scene that intersect the specified rectangle.
 //
-// # Sampling Physics Fields
-//
-//   - [SKPhysicsWorld.SampleFieldsAt]: Samples all of the field nodes in the scene and returns the summation of their forces at that point.
-//
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld
 type SKPhysicsWorld struct {
 	objectivec.Object
@@ -137,10 +133,6 @@ func SKPhysicsWorldFromID(id objc.ID) SKPhysicsWorld {
 //   - [ISKPhysicsWorld.EnumerateBodiesAtPointUsingBlock]: Enumerates all the physics bodies in the scene that contain a point.
 //   - [ISKPhysicsWorld.EnumerateBodiesInRectUsingBlock]: Enumerates all the physics bodies in the scene that intersect the specified rectangle.
 //
-// # Sampling Physics Fields
-//
-//   - [ISKPhysicsWorld.SampleFieldsAt]: Samples all of the field nodes in the scene and returns the summation of their forces at that point.
-//
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld
 type ISKPhysicsWorld interface {
 	objectivec.IObject
@@ -184,11 +176,6 @@ type ISKPhysicsWorld interface {
 	// Enumerates all the physics bodies in the scene that intersect the specified rectangle.
 	EnumerateBodiesInRectUsingBlock(rect corefoundation.CGRect, block SKPhysicsBodyBoolHandler)
 
-	// Topic: Sampling Physics Fields
-
-	// Samples all of the field nodes in the scene and returns the summation of their forces at that point.
-	SampleFieldsAt(position Vector_float3) Vector_float3
-
 	EncodeWithCoder(coder foundation.INSCoder)
 }
 
@@ -211,12 +198,8 @@ func NewSKPhysicsWorld() SKPhysicsWorld {
 	return rv
 }
 
-// Deprecated: Use [NewSKPhysicsWorld] instead.
-//
-//go:fix inline
-func NewPhysicsWorld() SKPhysicsWorld {
-	return NewSKPhysicsWorld()
-}
+// Deprecated: use NewSKPhysicsWorld instead.
+var NewPhysicsWorld = NewSKPhysicsWorld
 
 // Adds a joint to the physics world.
 //
@@ -313,7 +296,8 @@ func (p SKPhysicsWorld) BodyInRect(rect corefoundation.CGRect) ISKPhysicsBody {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/enumerateBodies(alongRayStart:end:using:)
 func (p SKPhysicsWorld) EnumerateBodiesAlongRayStartEndUsingBlock(start corefoundation.CGPoint, end corefoundation.CGPoint, block SKPhysicsBodyCGPointCGVectorBoolHandler) {
-	_block2, _ := NewSKPhysicsBodyCGPointCGVectorBoolBlock(block)
+	_block2, _cleanup2 := NewSKPhysicsBodyCGPointCGVectorBoolBlock(block)
+	defer _cleanup2()
 	objc.Send[struct{}](p.ID, objc.Sel("enumerateBodiesAlongRayStart:end:usingBlock:"), start, end, _block2)
 }
 
@@ -330,7 +314,8 @@ func (p SKPhysicsWorld) EnumerateBodiesAlongRayStartEndUsingBlock(start corefoun
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/enumerateBodies(at:using:)
 func (p SKPhysicsWorld) EnumerateBodiesAtPointUsingBlock(point corefoundation.CGPoint, block SKPhysicsBodyBoolHandler) {
-	_block1, _ := NewSKPhysicsBodyBoolBlock(block)
+	_block1, _cleanup1 := NewSKPhysicsBodyBoolBlock(block)
+	defer _cleanup1()
 	objc.Send[struct{}](p.ID, objc.Sel("enumerateBodiesAtPoint:usingBlock:"), point, _block1)
 }
 
@@ -348,29 +333,9 @@ func (p SKPhysicsWorld) EnumerateBodiesAtPointUsingBlock(point corefoundation.CG
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/enumerateBodies(in:using:)
 func (p SKPhysicsWorld) EnumerateBodiesInRectUsingBlock(rect corefoundation.CGRect, block SKPhysicsBodyBoolHandler) {
-	_block1, _ := NewSKPhysicsBodyBoolBlock(block)
+	_block1, _cleanup1 := NewSKPhysicsBodyBoolBlock(block)
+	defer _cleanup1()
 	objc.Send[struct{}](p.ID, objc.Sel("enumerateBodiesInRect:usingBlock:"), rect, _block1)
-}
-
-// Samples all of the field nodes in the scene and returns the summation of
-// their forces at that point.
-//
-// position: A position in scene coordinates.
-//
-// # Return Value
-//
-// The summation of forces exerted on that point.
-//
-// # Discussion
-//
-// The sample is calculated as if a physics body is placed at that position in
-// the scene. The body is assumed to have a mass of `1.0`, with no charge or
-// velocity. The body is affected by all field nodes.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/sampleFields(at:)
-func (p SKPhysicsWorld) SampleFieldsAt(position Vector_float3) Vector_float3 {
-	rv := objc.Send[Vector_float3](p.ID, objc.Sel("sampleFieldsAt:"), position)
-	return Vector_float3(rv)
 }
 func (p SKPhysicsWorld) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)

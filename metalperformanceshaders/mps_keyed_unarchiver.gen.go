@@ -101,12 +101,8 @@ func NewMPSKeyedUnarchiver() MPSKeyedUnarchiver {
 	return rv
 }
 
-// Deprecated: Use [NewMPSKeyedUnarchiver] instead.
-//
-//go:fix inline
-func NewKeyedUnarchiver() MPSKeyedUnarchiver {
-	return NewMPSKeyedUnarchiver()
-}
+// Deprecated: use NewMPSKeyedUnarchiver instead.
+var NewKeyedUnarchiver = NewMPSKeyedUnarchiver
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/init(forReadingFrom:device:error:)
 func NewMPSKeyedUnarchiverForReadingFromDataDeviceError(data foundation.NSData, device metal.MTLDevice) (MPSKeyedUnarchiver, error) {
@@ -123,12 +119,8 @@ func NewMPSKeyedUnarchiverForReadingFromDataDeviceError(data foundation.NSData, 
 	return MPSKeyedUnarchiverFromID(rv), nil
 }
 
-// Deprecated: Use [NewMPSKeyedUnarchiverForReadingFromDataDeviceError] instead.
-//
-//go:fix inline
-func NewKeyedUnarchiverForReadingFromDataDeviceError(data foundation.NSData, device metal.MTLDevice) (MPSKeyedUnarchiver, error) {
-	return NewMPSKeyedUnarchiverForReadingFromDataDeviceError(data, device)
-}
+// Deprecated: use NewMPSKeyedUnarchiverForReadingFromDataDeviceError instead.
+var NewKeyedUnarchiverForReadingFromDataDeviceError = NewMPSKeyedUnarchiverForReadingFromDataDeviceError
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/init(forReadingWith:device:)
 func NewMPSKeyedUnarchiverForReadingWithDataDevice(data foundation.NSData, device metal.MTLDevice) MPSKeyedUnarchiver {
@@ -137,12 +129,8 @@ func NewMPSKeyedUnarchiverForReadingWithDataDevice(data foundation.NSData, devic
 	return MPSKeyedUnarchiverFromID(rv)
 }
 
-// Deprecated: Use [NewMPSKeyedUnarchiverForReadingWithDataDevice] instead.
-//
-//go:fix inline
-func NewKeyedUnarchiverForReadingWithDataDevice(data foundation.NSData, device metal.MTLDevice) MPSKeyedUnarchiver {
-	return NewMPSKeyedUnarchiverForReadingWithDataDevice(data, device)
-}
+// Deprecated: use NewMPSKeyedUnarchiverForReadingWithDataDevice instead.
+var NewKeyedUnarchiverForReadingWithDataDevice = NewMPSKeyedUnarchiverForReadingWithDataDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/init(device:)
 func NewMPSKeyedUnarchiverWithDevice(device metal.MTLDevice) MPSKeyedUnarchiver {
@@ -151,12 +139,8 @@ func NewMPSKeyedUnarchiverWithDevice(device metal.MTLDevice) MPSKeyedUnarchiver 
 	return MPSKeyedUnarchiverFromID(rv)
 }
 
-// Deprecated: Use [NewMPSKeyedUnarchiverWithDevice] instead.
-//
-//go:fix inline
-func NewKeyedUnarchiverWithDevice(device metal.MTLDevice) MPSKeyedUnarchiver {
-	return NewMPSKeyedUnarchiverWithDevice(device)
-}
+// Deprecated: use NewMPSKeyedUnarchiverWithDevice instead.
+var NewKeyedUnarchiverWithDevice = NewMPSKeyedUnarchiverWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/init(forReadingFrom:device:error:)
 func (k MPSKeyedUnarchiver) InitForReadingFromDataDeviceError(data foundation.NSData, device metal.MTLDevice) (MPSKeyedUnarchiver, error) {

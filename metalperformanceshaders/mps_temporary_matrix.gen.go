@@ -101,12 +101,8 @@ func NewMPSTemporaryMatrix() MPSTemporaryMatrix {
 	return rv
 }
 
-// Deprecated: Use [NewMPSTemporaryMatrix] instead.
-//
-//go:fix inline
-func NewTemporaryMatrix() MPSTemporaryMatrix {
-	return NewMPSTemporaryMatrix()
-}
+// Deprecated: use NewMPSTemporaryMatrix instead.
+var NewTemporaryMatrix = NewMPSTemporaryMatrix
 
 // Initializes a matrix with a buffer.
 //
@@ -136,12 +132,8 @@ func NewMPSTemporaryMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descripto
 	return MPSTemporaryMatrixFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporaryMatrixWithBufferDescriptor] instead.
-//
-//go:fix inline
-func NewTemporaryMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
-	return NewMPSTemporaryMatrixWithBufferDescriptor(buffer, descriptor)
-}
+// Deprecated: use NewMPSTemporaryMatrixWithBufferDescriptor instead.
+var NewTemporaryMatrixWithBufferDescriptor = NewMPSTemporaryMatrixWithBufferDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(buffer:offset:descriptor:)
 func NewMPSTemporaryMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
@@ -150,12 +142,8 @@ func NewMPSTemporaryMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, off
 	return MPSTemporaryMatrixFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporaryMatrixWithBufferOffsetDescriptor] instead.
-//
-//go:fix inline
-func NewTemporaryMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
-	return NewMPSTemporaryMatrixWithBufferOffsetDescriptor(buffer, offset, descriptor)
-}
+// Deprecated: use NewMPSTemporaryMatrixWithBufferOffsetDescriptor instead.
+var NewTemporaryMatrixWithBufferOffsetDescriptor = NewMPSTemporaryMatrixWithBufferOffsetDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryMatrix/init(commandBuffer:matrixDescriptor:)
 func NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor(commandBuffer metal.MTLCommandBuffer, matrixDescriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
@@ -163,12 +151,8 @@ func NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor(commandBuffer metal.
 	return MPSTemporaryMatrixFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor] instead.
-//
-//go:fix inline
-func NewTemporaryMatrixWithCommandBufferMatrixDescriptor(commandBuffer metal.MTLCommandBuffer, matrixDescriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
-	return NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor(commandBuffer, matrixDescriptor)
-}
+// Deprecated: use NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor instead.
+var NewTemporaryMatrixWithCommandBufferMatrixDescriptor = NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(device:descriptor:)
 func NewMPSTemporaryMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
@@ -177,12 +161,8 @@ func NewMPSTemporaryMatrixWithDeviceDescriptor(device metal.MTLDevice, descripto
 	return MPSTemporaryMatrixFromID(rv)
 }
 
-// Deprecated: Use [NewMPSTemporaryMatrixWithDeviceDescriptor] instead.
-//
-//go:fix inline
-func NewTemporaryMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
-	return NewMPSTemporaryMatrixWithDeviceDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSTemporaryMatrixWithDeviceDescriptor instead.
+var NewTemporaryMatrixWithDeviceDescriptor = NewMPSTemporaryMatrixWithDeviceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryMatrix/prefetchStorage(with:matrixDescriptorList:)
 func (_MPSTemporaryMatrixClass MPSTemporaryMatrixClass) PrefetchStorageWithCommandBufferMatrixDescriptorList(commandBuffer metal.MTLCommandBuffer, descriptorList []MPSMatrixDescriptor) {

@@ -14,36 +14,9 @@ import (
 //
 // Used by:
 //   - [SKFieldNode.CustomFieldWithEvaluationBlock]
-type Float32Float32Handler = func(float32, float32, float32, float32, float64) float32
-
-// NewFloat32Float32Block wraps a Go [Float32Float32Handler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [SKFieldNode.CustomFieldWithEvaluationBlock]
-func NewFloat32Float32Block(handler Float32Float32Handler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitive float32, extra0 float32, extra1 float32, extra2 float32, extra3 float64) float32 {
-		return handler(primitive, extra0, extra1, extra2, extra3)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
+type Float32Float32Handler = func(float32, float32, float32, float64) float32
 
 // SKActionTimingFunction handles The signature for the custom timing block.
-
-// NewSKActionTimingFunctionBlock wraps a Go [SKActionTimingFunction] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-func NewSKActionTimingFunctionBlock(handler SKActionTimingFunction) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal float32) float32 {
-		return handler(primitiveVal)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
 
 // SKNodeBoolHandler handles A block to execute on nodes that match the `name` parameter.
 //

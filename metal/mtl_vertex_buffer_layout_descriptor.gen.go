@@ -117,12 +117,8 @@ func NewMTLVertexBufferLayoutDescriptor() MTLVertexBufferLayoutDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLVertexBufferLayoutDescriptor] instead.
-//
-//go:fix inline
-func NewVertexBufferLayoutDescriptor() MTLVertexBufferLayoutDescriptor {
-	return NewMTLVertexBufferLayoutDescriptor()
-}
+// Deprecated: use NewMTLVertexBufferLayoutDescriptor instead.
+var NewVertexBufferLayoutDescriptor = NewMTLVertexBufferLayoutDescriptor
 
 // The circumstances under which the vertex and its attributes are presented
 // to the vertex function.

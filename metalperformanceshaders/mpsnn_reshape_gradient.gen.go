@@ -82,12 +82,8 @@ func NewMPSNNReshapeGradient() MPSNNReshapeGradient {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReshapeGradient] instead.
-//
-//go:fix inline
-func NewReshapeGradient() MPSNNReshapeGradient {
-	return NewMPSNNReshapeGradient()
-}
+// Deprecated: use NewMPSNNReshapeGradient instead.
+var NewReshapeGradient = NewMPSNNReshapeGradient
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReshapeGradientWithCoder(aDecoder foundation.INSCoder) MPSNNReshapeGradient {
@@ -96,12 +92,8 @@ func NewMPSNNReshapeGradientWithCoder(aDecoder foundation.INSCoder) MPSNNReshape
 	return MPSNNReshapeGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReshapeGradientWithCoder] instead.
-//
-//go:fix inline
-func NewReshapeGradientWithCoder(aDecoder foundation.INSCoder) MPSNNReshapeGradient {
-	return NewMPSNNReshapeGradientWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNReshapeGradientWithCoder instead.
+var NewReshapeGradientWithCoder = NewMPSNNReshapeGradientWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshapeGradient/init(coder:device:)
 func NewMPSNNReshapeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReshapeGradient {
@@ -110,12 +102,8 @@ func NewMPSNNReshapeGradientWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSNNReshapeGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReshapeGradientWithCoderDevice] instead.
-//
-//go:fix inline
-func NewReshapeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReshapeGradient {
-	return NewMPSNNReshapeGradientWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNReshapeGradientWithCoderDevice instead.
+var NewReshapeGradientWithCoderDevice = NewMPSNNReshapeGradientWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshapeGradient/init(device:)
 func NewMPSNNReshapeGradientWithDevice(device metal.MTLDevice) MPSNNReshapeGradient {
@@ -124,9 +112,5 @@ func NewMPSNNReshapeGradientWithDevice(device metal.MTLDevice) MPSNNReshapeGradi
 	return MPSNNReshapeGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReshapeGradientWithDevice] instead.
-//
-//go:fix inline
-func NewReshapeGradientWithDevice(device metal.MTLDevice) MPSNNReshapeGradient {
-	return NewMPSNNReshapeGradientWithDevice(device)
-}
+// Deprecated: use NewMPSNNReshapeGradientWithDevice instead.
+var NewReshapeGradientWithDevice = NewMPSNNReshapeGradientWithDevice

@@ -29,7 +29,12 @@ func NewVmnetInterfaceEventCallbackBlock(handler VmnetInterfaceEventCallback) (o
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive Interface_event_t, extra0 objectivec.Object) {
+	block := objc.NewBlock(func(b objc.Block, primitive Interface_event_t, extra0ID objc.ID) {
+		var extra0 objectivec.Object
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = objectivec.ObjectFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -43,7 +48,12 @@ func NewVmnetInterfaceGetIPPortForwardingRulesHandlerBlock(handler VmnetInterfac
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal objectivec.Object) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal objectivec.Object
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = objectivec.ObjectFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -57,7 +67,12 @@ func NewVmnetInterfaceGetPortForwardingRulesHandlerBlock(handler VmnetInterfaceG
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal objectivec.Object) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal objectivec.Object
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = objectivec.ObjectFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -71,7 +86,12 @@ func NewVmnetStartInterfaceCompletionHandlerBlock(handler VmnetStartInterfaceCom
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive Vmnet_return_t, extra0 objectivec.Object) {
+	block := objc.NewBlock(func(b objc.Block, primitive Vmnet_return_t, extra0ID objc.ID) {
+		var extra0 objectivec.Object
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = objectivec.ObjectFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }

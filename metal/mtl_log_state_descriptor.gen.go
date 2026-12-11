@@ -118,12 +118,8 @@ func NewMTLLogStateDescriptor() MTLLogStateDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLLogStateDescriptor] instead.
-//
-//go:fix inline
-func NewLogStateDescriptor() MTLLogStateDescriptor {
-	return NewMTLLogStateDescriptor()
-}
+// Deprecated: use NewMTLLogStateDescriptor instead.
+var NewLogStateDescriptor = NewMTLLogStateDescriptor
 
 // The size of the internal buffer the log state uses, specified in bytes.
 //

@@ -6,6 +6,108 @@ import (
 	"fmt"
 )
 
+type NSASCIIStringEncodingConstants uint
+
+const (
+	// NSASCIIStringEncoding: Strict 7-bit ASCII encoding within 8-bit chars; ASCII values 0…127 only.
+	NSASCIIStringEncoding NSASCIIStringEncodingConstants = 1
+	// NSISO2022JPStringEncoding: ISO 2022 Japanese encoding for email.
+	NSISO2022JPStringEncoding NSASCIIStringEncodingConstants = 21
+	// NSISOLatin1StringEncoding: 8-bit ISO Latin 1 encoding.
+	NSISOLatin1StringEncoding NSASCIIStringEncodingConstants = 5
+	// NSISOLatin2StringEncoding: 8-bit ISO Latin 2 encoding.
+	NSISOLatin2StringEncoding NSASCIIStringEncodingConstants = 9
+	// NSJapaneseEUCStringEncoding: 8-bit EUC encoding for Japanese text.
+	NSJapaneseEUCStringEncoding NSASCIIStringEncodingConstants = 3
+	// NSMacOSRomanStringEncoding: Classic Macintosh Roman encoding.
+	NSMacOSRomanStringEncoding NSASCIIStringEncodingConstants = 30
+	// NSNEXTSTEPStringEncoding: 8-bit ASCII encoding with NEXTSTEP extensions.
+	NSNEXTSTEPStringEncoding NSASCIIStringEncodingConstants = 2
+	// NSNonLossyASCIIStringEncoding: 7-bit verbose ASCII to represent all Unicode characters.
+	NSNonLossyASCIIStringEncoding NSASCIIStringEncodingConstants = 7
+	// NSShiftJISStringEncoding: 8-bit Shift-JIS encoding for Japanese text.
+	NSShiftJISStringEncoding NSASCIIStringEncodingConstants = 8
+	// NSSymbolStringEncoding: 8-bit Adobe Symbol encoding vector.
+	NSSymbolStringEncoding NSASCIIStringEncodingConstants = 6
+	// NSUTF16BigEndianStringEncoding: [NSUTF16StringEncoding] encoding with explicit endianness specified.
+	NSUTF16BigEndianStringEncoding NSASCIIStringEncodingConstants = 0x90000100
+	// NSUTF16LittleEndianStringEncoding: [NSUTF16StringEncoding] encoding with explicit endianness specified.
+	NSUTF16LittleEndianStringEncoding NSASCIIStringEncodingConstants = 0x94000100
+	// NSUTF16StringEncoding: # Discussion
+	NSUTF16StringEncoding NSASCIIStringEncodingConstants = 10
+	// NSUTF32BigEndianStringEncoding: [NSUTF32StringEncoding] encoding with explicit endianness specified.
+	NSUTF32BigEndianStringEncoding NSASCIIStringEncodingConstants = 0x98000100
+	// NSUTF32LittleEndianStringEncoding: [NSUTF32StringEncoding] encoding with explicit endianness specified.
+	NSUTF32LittleEndianStringEncoding NSASCIIStringEncodingConstants = 0x9c000100
+	// NSUTF32StringEncoding: 32-bit UTF encoding.
+	NSUTF32StringEncoding NSASCIIStringEncodingConstants = 0x8c000100
+	// NSUTF8StringEncoding: An 8-bit representation of Unicode characters, suitable for transmission or storage by ASCII-based systems.
+	NSUTF8StringEncoding NSASCIIStringEncodingConstants = 4
+	// NSUnicodeStringEncoding: The canonical Unicode encoding for string objects.
+	NSUnicodeStringEncoding NSASCIIStringEncodingConstants = 10
+	// NSWindowsCP1250StringEncoding: Microsoft Windows codepage 1250; equivalent to WinLatin2.
+	NSWindowsCP1250StringEncoding NSASCIIStringEncodingConstants = 15
+	// NSWindowsCP1251StringEncoding: Microsoft Windows codepage 1251, encoding Cyrillic characters; equivalent to AdobeStandardCyrillic font encoding.
+	NSWindowsCP1251StringEncoding NSASCIIStringEncodingConstants = 11
+	// NSWindowsCP1252StringEncoding: Microsoft Windows codepage 1252; equivalent to WinLatin1.
+	NSWindowsCP1252StringEncoding NSASCIIStringEncodingConstants = 12
+	// NSWindowsCP1253StringEncoding: Microsoft Windows codepage 1253, encoding Greek characters.
+	NSWindowsCP1253StringEncoding NSASCIIStringEncodingConstants = 13
+	// NSWindowsCP1254StringEncoding: Microsoft Windows codepage 1254, encoding Turkish characters.
+	NSWindowsCP1254StringEncoding NSASCIIStringEncodingConstants = 14
+)
+
+func (e NSASCIIStringEncodingConstants) String() string {
+	switch e {
+	case NSASCIIStringEncoding:
+		return "NSASCIIStringEncoding"
+	case NSISO2022JPStringEncoding:
+		return "NSISO2022JPStringEncoding"
+	case NSISOLatin1StringEncoding:
+		return "NSISOLatin1StringEncoding"
+	case NSISOLatin2StringEncoding:
+		return "NSISOLatin2StringEncoding"
+	case NSJapaneseEUCStringEncoding:
+		return "NSJapaneseEUCStringEncoding"
+	case NSMacOSRomanStringEncoding:
+		return "NSMacOSRomanStringEncoding"
+	case NSNEXTSTEPStringEncoding:
+		return "NSNEXTSTEPStringEncoding"
+	case NSNonLossyASCIIStringEncoding:
+		return "NSNonLossyASCIIStringEncoding"
+	case NSShiftJISStringEncoding:
+		return "NSShiftJISStringEncoding"
+	case NSSymbolStringEncoding:
+		return "NSSymbolStringEncoding"
+	case NSUTF16BigEndianStringEncoding:
+		return "NSUTF16BigEndianStringEncoding"
+	case NSUTF16LittleEndianStringEncoding:
+		return "NSUTF16LittleEndianStringEncoding"
+	case NSUTF16StringEncoding:
+		return "NSUTF16StringEncoding"
+	case NSUTF32BigEndianStringEncoding:
+		return "NSUTF32BigEndianStringEncoding"
+	case NSUTF32LittleEndianStringEncoding:
+		return "NSUTF32LittleEndianStringEncoding"
+	case NSUTF32StringEncoding:
+		return "NSUTF32StringEncoding"
+	case NSUTF8StringEncoding:
+		return "NSUTF8StringEncoding"
+	case NSWindowsCP1250StringEncoding:
+		return "NSWindowsCP1250StringEncoding"
+	case NSWindowsCP1251StringEncoding:
+		return "NSWindowsCP1251StringEncoding"
+	case NSWindowsCP1252StringEncoding:
+		return "NSWindowsCP1252StringEncoding"
+	case NSWindowsCP1253StringEncoding:
+		return "NSWindowsCP1253StringEncoding"
+	case NSWindowsCP1254StringEncoding:
+		return "NSWindowsCP1254StringEncoding"
+	default:
+		return fmt.Sprintf("NSASCIIStringEncodingConstants(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/ActivityOptions
 type NSActivityOptions uint64
 
@@ -3751,6 +3853,22 @@ func (e NSPropertyListMutabilityOptions) String() string {
 	}
 }
 
+type NSProprietaryString uint
+
+const (
+	// NSProprietaryStringEncoding: Installation-specific encoding.
+	NSProprietaryStringEncoding NSProprietaryString = 65536
+)
+
+func (e NSProprietaryString) String() string {
+	switch e {
+	case NSProprietaryStringEncoding:
+		return "NSProprietaryStringEncoding"
+	default:
+		return fmt.Sprintf("NSProprietaryString(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/Foundation/QualityOfService
 type QualityOfService int
 
@@ -4354,57 +4472,6 @@ func (e NSStringDrawingOptions) String() string {
 	}
 }
 
-const (
-	// NSASCIIStringEncoding: Strict 7-bit ASCII encoding within 8-bit chars; ASCII values 0…127 only.
-	NSASCIIStringEncoding NSStringEncoding = 1
-	// NSISO2022JPStringEncoding: ISO 2022 Japanese encoding for email.
-	NSISO2022JPStringEncoding NSStringEncoding = 21
-	// NSISOLatin1StringEncoding: 8-bit ISO Latin 1 encoding.
-	NSISOLatin1StringEncoding NSStringEncoding = 5
-	// NSISOLatin2StringEncoding: 8-bit ISO Latin 2 encoding.
-	NSISOLatin2StringEncoding NSStringEncoding = 9
-	// NSJapaneseEUCStringEncoding: 8-bit EUC encoding for Japanese text.
-	NSJapaneseEUCStringEncoding NSStringEncoding = 3
-	// NSMacOSRomanStringEncoding: Classic Macintosh Roman encoding.
-	NSMacOSRomanStringEncoding NSStringEncoding = 30
-	// NSNEXTSTEPStringEncoding: 8-bit ASCII encoding with NEXTSTEP extensions.
-	NSNEXTSTEPStringEncoding NSStringEncoding = 2
-	// NSNonLossyASCIIStringEncoding: 7-bit verbose ASCII to represent all Unicode characters.
-	NSNonLossyASCIIStringEncoding NSStringEncoding = 7
-	// NSProprietaryStringEncoding: Installation-specific encoding.
-	NSProprietaryStringEncoding NSStringEncoding = 65536
-	// NSShiftJISStringEncoding: 8-bit Shift-JIS encoding for Japanese text.
-	NSShiftJISStringEncoding NSStringEncoding = 8
-	// NSSymbolStringEncoding: 8-bit Adobe Symbol encoding vector.
-	NSSymbolStringEncoding NSStringEncoding = 6
-	// NSUTF16BigEndianStringEncoding: [NSUTF16StringEncoding] encoding with explicit endianness specified.
-	NSUTF16BigEndianStringEncoding NSStringEncoding = 0x90000100
-	// NSUTF16LittleEndianStringEncoding: [NSUTF16StringEncoding] encoding with explicit endianness specified.
-	NSUTF16LittleEndianStringEncoding NSStringEncoding = 0x94000100
-	// NSUTF16StringEncoding: # Discussion
-	NSUTF16StringEncoding NSStringEncoding = 10
-	// NSUTF32BigEndianStringEncoding: [NSUTF32StringEncoding] encoding with explicit endianness specified.
-	NSUTF32BigEndianStringEncoding NSStringEncoding = 0x98000100
-	// NSUTF32LittleEndianStringEncoding: [NSUTF32StringEncoding] encoding with explicit endianness specified.
-	NSUTF32LittleEndianStringEncoding NSStringEncoding = 0x9c000100
-	// NSUTF32StringEncoding: 32-bit UTF encoding.
-	NSUTF32StringEncoding NSStringEncoding = 0x8c000100
-	// NSUTF8StringEncoding: An 8-bit representation of Unicode characters, suitable for transmission or storage by ASCII-based systems.
-	NSUTF8StringEncoding NSStringEncoding = 4
-	// NSUnicodeStringEncoding: The canonical Unicode encoding for string objects.
-	NSUnicodeStringEncoding NSStringEncoding = 10
-	// NSWindowsCP1250StringEncoding: Microsoft Windows codepage 1250; equivalent to WinLatin2.
-	NSWindowsCP1250StringEncoding NSStringEncoding = 15
-	// NSWindowsCP1251StringEncoding: Microsoft Windows codepage 1251, encoding Cyrillic characters; equivalent to AdobeStandardCyrillic font encoding.
-	NSWindowsCP1251StringEncoding NSStringEncoding = 11
-	// NSWindowsCP1252StringEncoding: Microsoft Windows codepage 1252; equivalent to WinLatin1.
-	NSWindowsCP1252StringEncoding NSStringEncoding = 12
-	// NSWindowsCP1253StringEncoding: Microsoft Windows codepage 1253, encoding Greek characters.
-	NSWindowsCP1253StringEncoding NSStringEncoding = 13
-	// NSWindowsCP1254StringEncoding: Microsoft Windows codepage 1254, encoding Turkish characters.
-	NSWindowsCP1254StringEncoding NSStringEncoding = 14
-)
-
 // See: https://developer.apple.com/documentation/Foundation/NSString/EncodingConversionOptions
 type NSStringEncodingConversionOptions uint
 
@@ -4543,6 +4610,30 @@ func (e NSTestComparisonOperation) String() string {
 	}
 }
 
+type NSTextCheckingAll uint64
+
+const (
+	// NSTextCheckingAllCustomTypes: Checking types that can be used by clients.
+	NSTextCheckingAllCustomTypes NSTextCheckingAll = 18446744069414584320
+	// NSTextCheckingAllSystemTypes: Checking types supported by the system.
+	NSTextCheckingAllSystemTypes NSTextCheckingAll = 0xffffffff
+	// NSTextCheckingAllTypes: All possible checking types, both system- and user-supported.
+	NSTextCheckingAllTypes NSTextCheckingAll = 18446744073709551615
+)
+
+func (e NSTextCheckingAll) String() string {
+	switch e {
+	case NSTextCheckingAllCustomTypes:
+		return "NSTextCheckingAllCustomTypes"
+	case NSTextCheckingAllSystemTypes:
+		return "NSTextCheckingAllSystemTypes"
+	case NSTextCheckingAllTypes:
+		return "NSTextCheckingAllTypes"
+	default:
+		return fmt.Sprintf("NSTextCheckingAll(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/CheckingType
 type NSTextCheckingType uint64
 
@@ -4607,15 +4698,6 @@ func (e NSTextCheckingType) String() string {
 		return fmt.Sprintf("NSTextCheckingType(%d)", e)
 	}
 }
-
-const (
-	// NSTextCheckingAllCustomTypes: Checking types that can be used by clients.
-	NSTextCheckingAllCustomTypes NSTextCheckingTypes = 18446744069414584320
-	// NSTextCheckingAllSystemTypes: Checking types supported by the system.
-	NSTextCheckingAllSystemTypes NSTextCheckingTypes = 0xffffffff
-	// NSTextCheckingAllTypes: All possible checking types, both system- and user-supported.
-	NSTextCheckingAllTypes NSTextCheckingTypes = 18446744073709551615
-)
 
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/NameStyle
 type NSTimeZoneNameStyle int
@@ -5818,13 +5900,16 @@ const (
 	NSXMLNodeLoadExternalEntitiesSameOriginOnly NSXMLNodeOptions = 32768
 	NSXMLNodeNeverEscapeContents                NSXMLNodeOptions = 32
 	NSXMLNodeOptionsNone                        NSXMLNodeOptions = 0
+	NSXMLNodePreserveAll                        NSXMLNodeOptions = 4293918750
 	NSXMLNodePreserveAttributeOrder             NSXMLNodeOptions = 2097152
 	NSXMLNodePreserveCDATA                      NSXMLNodeOptions = 16777216
 	NSXMLNodePreserveCharacterReferences        NSXMLNodeOptions = 134217728
 	NSXMLNodePreserveDTD                        NSXMLNodeOptions = 67108864
+	NSXMLNodePreserveEmptyElements              NSXMLNodeOptions = 6
 	NSXMLNodePreserveEntities                   NSXMLNodeOptions = 4194304
 	NSXMLNodePreserveNamespaceOrder             NSXMLNodeOptions = 1048576
 	NSXMLNodePreservePrefixes                   NSXMLNodeOptions = 8388608
+	NSXMLNodePreserveQuotes                     NSXMLNodeOptions = 24
 	NSXMLNodePreserveWhitespace                 NSXMLNodeOptions = 33554432
 	NSXMLNodePrettyPrint                        NSXMLNodeOptions = 131072
 	NSXMLNodePromoteSignificantWhitespace       NSXMLNodeOptions = 268435456
@@ -5860,6 +5945,8 @@ func (e NSXMLNodeOptions) String() string {
 		return "NSXMLNodeNeverEscapeContents"
 	case NSXMLNodeOptionsNone:
 		return "NSXMLNodeOptionsNone"
+	case NSXMLNodePreserveAll:
+		return "NSXMLNodePreserveAll"
 	case NSXMLNodePreserveAttributeOrder:
 		return "NSXMLNodePreserveAttributeOrder"
 	case NSXMLNodePreserveCDATA:
@@ -5868,12 +5955,16 @@ func (e NSXMLNodeOptions) String() string {
 		return "NSXMLNodePreserveCharacterReferences"
 	case NSXMLNodePreserveDTD:
 		return "NSXMLNodePreserveDTD"
+	case NSXMLNodePreserveEmptyElements:
+		return "NSXMLNodePreserveEmptyElements"
 	case NSXMLNodePreserveEntities:
 		return "NSXMLNodePreserveEntities"
 	case NSXMLNodePreserveNamespaceOrder:
 		return "NSXMLNodePreserveNamespaceOrder"
 	case NSXMLNodePreservePrefixes:
 		return "NSXMLNodePreservePrefixes"
+	case NSXMLNodePreserveQuotes:
+		return "NSXMLNodePreserveQuotes"
 	case NSXMLNodePreserveWhitespace:
 		return "NSXMLNodePreserveWhitespace"
 	case NSXMLNodePrettyPrint:

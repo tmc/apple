@@ -4,6 +4,7 @@ package cloudkit
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -75,7 +76,7 @@ type ICKShareBlockedIdentity interface {
 	// Topic: Instance Properties
 
 	// A displayable [CNContact] representing the blocked user.
-	Contact() objectivec.IObject
+	Contact() unsafe.Pointer
 	// The identity of the user who has been blocked from requesting access to the share.
 	UserIdentity() ICKUserIdentity
 
@@ -115,9 +116,9 @@ func (c CKShareBlockedIdentity) EncodeWithCoder(coder foundation.INSCoder) {
 // UI.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKShare/BlockedIdentity/contact
-func (c CKShareBlockedIdentity) Contact() objectivec.IObject {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("contact"))
-	return objectivec.Object{ID: rv}
+func (c CKShareBlockedIdentity) Contact() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("contact"))
+	return rv
 }
 
 // The identity of the user who has been blocked from requesting access to the

@@ -22,11 +22,6 @@ type MIDICIProfileResponderDelegate interface {
 	//
 	// See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProfileResponderDelegate/connectInitiator(_:with:)
 	ConnectInitiatorWithDeviceInfo(initiatorMUID MIDICIInitiatiorMUID, deviceInfo IMIDICIDeviceInfo) bool
-
-	// Provides an opportunity to perform an action after the system disconnects the initiator.
-	//
-	// See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProfileResponderDelegate/initiatorDisconnected(_:)
-	InitiatorDisconnected(initiatorMUID MIDICIInitiatiorMUID)
 }
 
 // MIDICIProfileResponderDelegateObject wraps an existing Objective-C object that conforms to the MIDICIProfileResponderDelegate protocol.
@@ -57,16 +52,6 @@ func MIDICIProfileResponderDelegateObjectFromID(id objc.ID) MIDICIProfileRespond
 func (o MIDICIProfileResponderDelegateObject) ConnectInitiatorWithDeviceInfo(initiatorMUID MIDICIInitiatiorMUID, deviceInfo IMIDICIDeviceInfo) bool {
 	rv := objc.Send[bool](o.ID, objc.Sel("connectInitiator:withDeviceInfo:"), initiatorMUID, deviceInfo)
 	return rv
-}
-
-// Provides an opportunity to perform an action after the system disconnects
-// the initiator.
-//
-// initiatorMUID: The MIDI-CI initiator identifier.
-//
-// See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProfileResponderDelegate/initiatorDisconnected(_:)
-func (o MIDICIProfileResponderDelegateObject) InitiatorDisconnected(initiatorMUID MIDICIInitiatiorMUID) {
-	objc.Send[struct{}](o.ID, objc.Sel("initiatorDisconnected:"), initiatorMUID)
 }
 
 // Processes MIDI data for a profile and channel.
@@ -126,12 +111,9 @@ type MIDICIProfileResponderDelegateConfig struct {
 
 // NewMIDICIProfileResponderDelegate creates an Objective-C object implementing the [MIDICIProfileResponderDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [MIDICIProfileResponderDelegateObject] satisfies the [MIDICIProfileResponderDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -140,118 +122,118 @@ type MIDICIProfileResponderDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate
 func NewMIDICIProfileResponderDelegate(config MIDICIProfileResponderDelegateConfig) MIDICIProfileResponderDelegateObject {
-	instance, err := delegateClassMIDICIProfileResponderDelegate.New(&config, []bool{
-		config.ConnectInitiatorWithDeviceInfo != nil,
-		config.InitiatorDisconnected != nil,
-		config.HandleDataForProfileOnChannelData != nil,
-		config.WillSetProfileOnChannelEnabled != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewMIDICIProfileResponderDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoMIDICIProfileResponderDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ConnectInitiatorWithDeviceInfo != nil {
+		fn := config.ConnectInitiatorWithDeviceInfo
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("connectInitiator:withDeviceInfo:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, initiatorMUID MIDICIInitiatiorMUID, deviceInfoID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("MIDICIProfileResponderDelegate", "connectInitiator:withDeviceInfo:")
+					}
+				}()
+				deviceInfo := MIDICIDeviceInfoFromID(deviceInfoID)
+				_delegateResult := fn(initiatorMUID, deviceInfo)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.InitiatorDisconnected != nil {
+		fn := config.InitiatorDisconnected
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("initiatorDisconnected:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, initiatorMUID MIDICIInitiatiorMUID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("MIDICIProfileResponderDelegate", "initiatorDisconnected:")
+					}
+				}()
+				fn(initiatorMUID)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.HandleDataForProfileOnChannelData != nil {
+		fn := config.HandleDataForProfileOnChannelData
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("handleDataForProfile:onChannel:data:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, aProfileID objc.ID, channel MIDIChannelNumber, inDataID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("MIDICIProfileResponderDelegate", "handleDataForProfile:onChannel:data:")
+					}
+				}()
+				aProfile := MIDICIProfileFromID(aProfileID)
+				inData := foundation.NSDataFromID(inDataID)
+				fn(aProfile, channel, inData)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.WillSetProfileOnChannelEnabled != nil {
+		fn := config.WillSetProfileOnChannelEnabled
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("willSetProfile:onChannel:enabled:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, aProfileID objc.ID, channel MIDIChannelNumber, shouldEnable bool) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("MIDICIProfileResponderDelegate", "willSetProfile:onChannel:enabled:")
+					}
+				}()
+				aProfile := MIDICIProfileFromID(aProfileID)
+				_delegateResult := fn(aProfile, channel, shouldEnable)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("MIDICIProfileResponderDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewMIDICIProfileResponderDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return MIDICIProfileResponderDelegateObjectFromID(instance)
 }
-
-// delegateClassMIDICIProfileResponderDelegate holds the Objective-C classes behind
-// [NewMIDICIProfileResponderDelegate]. Its methods are shared by every object and find the
-// object's [MIDICIProfileResponderDelegateConfig] with [objc.DelegateConfig].
-var delegateClassMIDICIProfileResponderDelegate = objc.NewDelegateClass("MIDICIProfileResponderDelegate",
-	objc.DelegateMethod{
-		Selector: "connectInitiator:withDeviceInfo:",
-		Fn: func(self objc.ID, _cmd objc.SEL, initiatorMUID MIDICIInitiatiorMUID, deviceInfoID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*MIDICIProfileResponderDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ConnectInitiatorWithDeviceInfo == nil {
-				return
-			}
-			fn := _delegateConfig.ConnectInitiatorWithDeviceInfo
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("MIDICIProfileResponderDelegate", "connectInitiator:withDeviceInfo:")
-				}
-			}()
-			deviceInfo := MIDICIDeviceInfoFromID(deviceInfoID)
-			_delegateResult = fn(initiatorMUID, deviceInfo)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "initiatorDisconnected:",
-		Fn: func(self objc.ID, _cmd objc.SEL, initiatorMUID MIDICIInitiatiorMUID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*MIDICIProfileResponderDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.InitiatorDisconnected == nil {
-				return
-			}
-			fn := _delegateConfig.InitiatorDisconnected
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("MIDICIProfileResponderDelegate", "initiatorDisconnected:")
-				}
-			}()
-			fn(initiatorMUID)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "handleDataForProfile:onChannel:data:",
-		Fn: func(self objc.ID, _cmd objc.SEL, aProfileID objc.ID, channel MIDIChannelNumber, inDataID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*MIDICIProfileResponderDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.HandleDataForProfileOnChannelData == nil {
-				return
-			}
-			fn := _delegateConfig.HandleDataForProfileOnChannelData
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("MIDICIProfileResponderDelegate", "handleDataForProfile:onChannel:data:")
-				}
-			}()
-			aProfile := MIDICIProfileFromID(aProfileID)
-			inData := foundation.NSDataFromID(inDataID)
-			fn(aProfile, channel, inData)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "willSetProfile:onChannel:enabled:",
-		Fn: func(self objc.ID, _cmd objc.SEL, aProfileID objc.ID, channel MIDIChannelNumber, shouldEnable bool) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*MIDICIProfileResponderDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillSetProfileOnChannelEnabled == nil {
-				return
-			}
-			fn := _delegateConfig.WillSetProfileOnChannelEnabled
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("MIDICIProfileResponderDelegate", "willSetProfile:onChannel:enabled:")
-				}
-			}()
-			aProfile := MIDICIProfileFromID(aProfileID)
-			_delegateResult = fn(aProfile, channel, shouldEnable)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

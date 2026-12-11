@@ -118,8 +118,8 @@ func (o CIColorCubesMixedWithMaskObject) SetColorSpace(value coregraphics.CGColo
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIColorCubesMixedWithMask/cube0Data
 func (o CIColorCubesMixedWithMaskObject) Cube0Data() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("cube0Data"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("cube0Data"))
+	return foundation.NSData(rv)
 }
 
 func (o CIColorCubesMixedWithMaskObject) SetCube0Data(value foundation.NSData) {
@@ -147,8 +147,8 @@ func (o CIColorCubesMixedWithMaskObject) SetCube0Data(value foundation.NSData) {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIColorCubesMixedWithMask/cube1Data
 func (o CIColorCubesMixedWithMaskObject) Cube1Data() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("cube1Data"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("cube1Data"))
+	return foundation.NSData(rv)
 }
 
 func (o CIColorCubesMixedWithMaskObject) SetCube1Data(value foundation.NSData) {

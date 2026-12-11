@@ -102,12 +102,8 @@ func NewAVMetricErrorEvent() AVMetricErrorEvent {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricErrorEvent] instead.
-//
-//go:fix inline
-func NewMetricErrorEvent() AVMetricErrorEvent {
-	return NewAVMetricErrorEvent()
-}
+// Deprecated: use NewAVMetricErrorEvent instead.
+var NewMetricErrorEvent = NewAVMetricErrorEvent
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricErrorEventWithCoder(coder foundation.INSCoder) AVMetricErrorEvent {
@@ -116,19 +112,15 @@ func NewAVMetricErrorEventWithCoder(coder foundation.INSCoder) AVMetricErrorEven
 	return AVMetricErrorEventFromID(rv)
 }
 
-// Deprecated: Use [NewAVMetricErrorEventWithCoder] instead.
-//
-//go:fix inline
-func NewMetricErrorEventWithCoder(coder foundation.INSCoder) AVMetricErrorEvent {
-	return NewAVMetricErrorEventWithCoder(coder)
-}
+// Deprecated: use NewAVMetricErrorEventWithCoder instead.
+var NewMetricErrorEventWithCoder = NewAVMetricErrorEventWithCoder
 
 // Returns the error event.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricErrorEvent/error
 func (m AVMetricErrorEvent) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSError](m.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // A Boolean value that indicates whether the error was recoverable.

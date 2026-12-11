@@ -356,12 +356,8 @@ func NewNSXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
 	return XMLNodeFromID(rv)
 }
 
-// Deprecated: Use [NewNSXMLNodeWithKind] instead.
-//
-//go:fix inline
-func NewXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
-	return NewNSXMLNodeWithKind(kind)
-}
+// Deprecated: use NewNSXMLNodeWithKind instead.
+var NewXMLNodeWithKind = NewNSXMLNodeWithKind
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind and one or more initialization options.
@@ -398,12 +394,8 @@ func NewNSXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) X
 	return XMLNodeFromID(rv)
 }
 
-// Deprecated: Use [NewNSXMLNodeWithKindOptions] instead.
-//
-//go:fix inline
-func NewXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLNode {
-	return NewNSXMLNodeWithKindOptions(kind, options)
-}
+// Deprecated: use NewNSXMLNodeWithKindOptions instead.
+var NewXMLNodeWithKindOptions = NewNSXMLNodeWithKindOptions
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind.

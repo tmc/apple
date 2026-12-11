@@ -423,8 +423,8 @@ func (c CKNotification) SoundName() string {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKNotification/badge
 func (c CKNotification) Badge() foundation.NSNumber {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("badge"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSNumber](c.ID, objc.Sel("badge"))
+	return foundation.NSNumber(rv)
 }
 
 // The name of the action group that corresponds to this notification.

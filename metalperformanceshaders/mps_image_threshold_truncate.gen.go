@@ -129,12 +129,8 @@ func NewMPSImageThresholdTruncate() MPSImageThresholdTruncate {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageThresholdTruncate] instead.
-//
-//go:fix inline
-func NewImageThresholdTruncate() MPSImageThresholdTruncate {
-	return NewMPSImageThresholdTruncate()
-}
+// Deprecated: use NewMPSImageThresholdTruncate instead.
+var NewImageThresholdTruncate = NewMPSImageThresholdTruncate
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageThresholdTruncateWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdTruncate {
@@ -143,12 +139,8 @@ func NewMPSImageThresholdTruncateWithCoder(aDecoder foundation.INSCoder) MPSImag
 	return MPSImageThresholdTruncateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdTruncateWithCoder] instead.
-//
-//go:fix inline
-func NewImageThresholdTruncateWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdTruncate {
-	return NewMPSImageThresholdTruncateWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageThresholdTruncateWithCoder instead.
+var NewImageThresholdTruncateWithCoder = NewMPSImageThresholdTruncateWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdTruncate/init(coder:device:)
 func NewMPSImageThresholdTruncateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdTruncate {
@@ -157,12 +149,8 @@ func NewMPSImageThresholdTruncateWithCoderDevice(aDecoder foundation.INSCoder, d
 	return MPSImageThresholdTruncateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdTruncateWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageThresholdTruncateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdTruncate {
-	return NewMPSImageThresholdTruncateWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageThresholdTruncateWithCoderDevice instead.
+var NewImageThresholdTruncateWithCoderDevice = NewMPSImageThresholdTruncateWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageThresholdTruncateWithDevice(device metal.MTLDevice) MPSImageThresholdTruncate {
@@ -171,12 +159,8 @@ func NewMPSImageThresholdTruncateWithDevice(device metal.MTLDevice) MPSImageThre
 	return MPSImageThresholdTruncateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdTruncateWithDevice] instead.
-//
-//go:fix inline
-func NewImageThresholdTruncateWithDevice(device metal.MTLDevice) MPSImageThresholdTruncate {
-	return NewMPSImageThresholdTruncateWithDevice(device)
-}
+// Deprecated: use NewMPSImageThresholdTruncateWithDevice instead.
+var NewImageThresholdTruncateWithDevice = NewMPSImageThresholdTruncateWithDevice
 
 // Initializes the kernel.
 //
@@ -198,12 +182,8 @@ func NewMPSImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransfor
 	return MPSImageThresholdTruncateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform] instead.
-//
-//go:fix inline
-func NewImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, transform *float32) MPSImageThresholdTruncate {
-	return NewMPSImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform(device, thresholdValue, transform)
-}
+// Deprecated: use NewMPSImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform instead.
+var NewImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform = NewMPSImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform
 
 // Initializes the kernel.
 //

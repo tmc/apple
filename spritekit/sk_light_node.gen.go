@@ -175,12 +175,8 @@ func NewSKLightNode() SKLightNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKLightNode] instead.
-//
-//go:fix inline
-func NewLightNode() SKLightNode {
-	return NewSKLightNode()
-}
+// Deprecated: use NewSKLightNode instead.
+var NewLightNode = NewSKLightNode
 
 // Called when a node is initialized from an .sks file.
 //
@@ -191,12 +187,8 @@ func NewSKLightNodeWithCoder(aDecoder foundation.INSCoder) SKLightNode {
 	return SKLightNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKLightNodeWithCoder] instead.
-//
-//go:fix inline
-func NewLightNodeWithCoder(aDecoder foundation.INSCoder) SKLightNode {
-	return NewSKLightNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKLightNodeWithCoder instead.
+var NewLightNodeWithCoder = NewSKLightNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -221,12 +213,8 @@ func NewSKLightNodeWithFileNamed(filename string) SKLightNode {
 	return SKLightNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKLightNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewLightNodeWithFileNamed(filename string) SKLightNode {
-	return NewSKLightNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKLightNodeWithFileNamed instead.
+var NewLightNodeWithFileNamed = NewSKLightNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLightNode, error) {
@@ -242,12 +230,8 @@ func NewSKLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 	return SKLightNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKLightNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLightNode, error) {
-	return NewSKLightNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKLightNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewLightNodeWithFileNamedSecurelyWithClassesAndError = NewSKLightNodeWithFileNamedSecurelyWithClassesAndError
 
 // A Boolean value that indicates whether the node is casting light.
 //

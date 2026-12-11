@@ -4,9 +4,7 @@ package avfoundation
 
 import (
 	"sync"
-	"unsafe"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -86,8 +84,6 @@ type IAVPlayerVideoOutput interface {
 
 	// Creates a video output from a specification.
 	InitWithSpecification(specification IAVVideoOutputSpecification) AVPlayerVideoOutput
-
-	CopyTaggedBufferGroupForHostTimePresentationTimeStampActiveConfiguration(hostTime coremedia.CMTime, presentationTimeStampOut *coremedia.CMTime, activeConfigurationOut *objc.ID) coremedia.CMTaggedBufferGroupRef
 }
 
 // Init initializes the instance.
@@ -109,12 +105,8 @@ func NewAVPlayerVideoOutput() AVPlayerVideoOutput {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerVideoOutput] instead.
-//
-//go:fix inline
-func NewPlayerVideoOutput() AVPlayerVideoOutput {
-	return NewAVPlayerVideoOutput()
-}
+// Deprecated: use NewAVPlayerVideoOutput instead.
+var NewPlayerVideoOutput = NewAVPlayerVideoOutput
 
 // Creates a video output from a specification.
 //
@@ -125,12 +117,8 @@ func NewAVPlayerVideoOutputWithSpecification(specification IAVVideoOutputSpecifi
 	return AVPlayerVideoOutputFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerVideoOutputWithSpecification] instead.
-//
-//go:fix inline
-func NewPlayerVideoOutputWithSpecification(specification IAVVideoOutputSpecification) AVPlayerVideoOutput {
-	return NewAVPlayerVideoOutputWithSpecification(specification)
-}
+// Deprecated: use NewAVPlayerVideoOutputWithSpecification instead.
+var NewPlayerVideoOutputWithSpecification = NewAVPlayerVideoOutputWithSpecification
 
 // Creates a video output from a specification.
 //
@@ -138,10 +126,4 @@ func NewPlayerVideoOutputWithSpecification(specification IAVVideoOutputSpecifica
 func (p AVPlayerVideoOutput) InitWithSpecification(specification IAVVideoOutputSpecification) AVPlayerVideoOutput {
 	rv := objc.Send[AVPlayerVideoOutput](p.ID, objc.Sel("initWithSpecification:"), specification)
 	return rv
-}
-
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerVideoOutput/copyTaggedBufferGroupForHostTime:presentationTimeStamp:activeConfiguration:
-func (p AVPlayerVideoOutput) CopyTaggedBufferGroupForHostTimePresentationTimeStampActiveConfiguration(hostTime coremedia.CMTime, presentationTimeStampOut *coremedia.CMTime, activeConfigurationOut *objc.ID) coremedia.CMTaggedBufferGroupRef {
-	rv := objc.Send[coremedia.CMTaggedBufferGroupRef](p.ID, objc.Sel("copyTaggedBufferGroupForHostTime:presentationTimeStamp:activeConfiguration:"), hostTime, unsafe.Pointer(presentationTimeStampOut), unsafe.Pointer(activeConfigurationOut))
-	return coremedia.CMTaggedBufferGroupRef(rv)
 }

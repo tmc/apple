@@ -118,12 +118,8 @@ func NewMTLRenderPassStencilAttachmentDescriptor() MTLRenderPassStencilAttachmen
 	return rv
 }
 
-// Deprecated: Use [NewMTLRenderPassStencilAttachmentDescriptor] instead.
-//
-//go:fix inline
-func NewRenderPassStencilAttachmentDescriptor() MTLRenderPassStencilAttachmentDescriptor {
-	return NewMTLRenderPassStencilAttachmentDescriptor()
-}
+// Deprecated: use NewMTLRenderPassStencilAttachmentDescriptor instead.
+var NewRenderPassStencilAttachmentDescriptor = NewMTLRenderPassStencilAttachmentDescriptor
 
 // The filter used for stencil multisample resolve.
 //

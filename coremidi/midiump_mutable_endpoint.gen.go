@@ -134,7 +134,8 @@ func NewMIDIUMPMutableEndpoint() MIDIUMPMutableEndpoint {
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPMutableEndpoint/init(name:deviceInfo:productInstanceID:midiProtocol:destinationCallback:)
 func NewMIDIUMPMutableEndpointWithNameDeviceInfoProductInstanceIDMIDIProtocolDestinationCallback(name string, deviceInfo IMIDI2DeviceInfo, productInstanceID string, MIDIProtocol MIDIProtocolID, destinationCallback MIDIEventListUnsafePointerHandler) MIDIUMPMutableEndpoint {
-	_block4, _ := NewMIDIEventListUnsafePointerBlock(destinationCallback)
+	_block4, _cleanup4 := NewMIDIEventListUnsafePointerBlock(destinationCallback)
+	defer _cleanup4()
 	instance := getMIDIUMPMutableEndpointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:deviceInfo:productInstanceID:MIDIProtocol:destinationCallback:"), objc.String(name), deviceInfo, objc.String(productInstanceID), MIDIProtocol, _block4)
 	return MIDIUMPMutableEndpointFromID(rv)
@@ -142,7 +143,8 @@ func NewMIDIUMPMutableEndpointWithNameDeviceInfoProductInstanceIDMIDIProtocolDes
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPMutableEndpoint/init(name:deviceInfo:productInstanceID:midiProtocol:destinationCallback:)
 func (m MIDIUMPMutableEndpoint) InitWithNameDeviceInfoProductInstanceIDMIDIProtocolDestinationCallback(name string, deviceInfo IMIDI2DeviceInfo, productInstanceID string, MIDIProtocol MIDIProtocolID, destinationCallback MIDIEventListUnsafePointerHandler) MIDIUMPMutableEndpoint {
-	_block4, _ := NewMIDIEventListUnsafePointerBlock(destinationCallback)
+	_block4, _cleanup4 := NewMIDIEventListUnsafePointerBlock(destinationCallback)
+	defer _cleanup4()
 	rv := objc.Send[MIDIUMPMutableEndpoint](m.ID, objc.Sel("initWithName:deviceInfo:productInstanceID:MIDIProtocol:destinationCallback:"), objc.String(name), deviceInfo, objc.String(productInstanceID), MIDIProtocol, _block4)
 	return rv
 }

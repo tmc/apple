@@ -100,8 +100,8 @@ type IAVMetricPlayerItemPlaybackSummaryEvent interface {
 	PlaybackDuration() int
 	RecoverableErrorCount() int
 	StallCount() int
-	TimeSpentInInitialStartup() foundation.TimeInterval
-	TimeSpentRecoveringFromStall() foundation.TimeInterval
+	TimeSpentInInitialStartup() foundation.NSTimeInterval
+	TimeSpentRecoveringFromStall() foundation.NSTimeInterval
 	TimeWeightedAverageBitrate() int
 	TimeWeightedPeakBitrate() int
 	VariantSwitchCount() int
@@ -126,12 +126,8 @@ func NewAVMetricPlayerItemPlaybackSummaryEvent() AVMetricPlayerItemPlaybackSumma
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricPlayerItemPlaybackSummaryEvent] instead.
-//
-//go:fix inline
-func NewMetricPlayerItemPlaybackSummaryEvent() AVMetricPlayerItemPlaybackSummaryEvent {
-	return NewAVMetricPlayerItemPlaybackSummaryEvent()
-}
+// Deprecated: use NewAVMetricPlayerItemPlaybackSummaryEvent instead.
+var NewMetricPlayerItemPlaybackSummaryEvent = NewAVMetricPlayerItemPlaybackSummaryEvent
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemPlaybackSummaryEvent {
@@ -140,12 +136,8 @@ func NewAVMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCode
 	return AVMetricPlayerItemPlaybackSummaryEventFromID(rv)
 }
 
-// Deprecated: Use [NewAVMetricPlayerItemPlaybackSummaryEventWithCoder] instead.
-//
-//go:fix inline
-func NewMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemPlaybackSummaryEvent {
-	return NewAVMetricPlayerItemPlaybackSummaryEventWithCoder(coder)
-}
+// Deprecated: use NewAVMetricPlayerItemPlaybackSummaryEventWithCoder instead.
+var NewMetricPlayerItemPlaybackSummaryEventWithCoder = NewAVMetricPlayerItemPlaybackSummaryEventWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/errorEvent
 func (m AVMetricPlayerItemPlaybackSummaryEvent) ErrorEvent() IAVMetricErrorEvent {
@@ -178,15 +170,15 @@ func (m AVMetricPlayerItemPlaybackSummaryEvent) StallCount() int {
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/timeSpentInInitialStartup
-func (m AVMetricPlayerItemPlaybackSummaryEvent) TimeSpentInInitialStartup() foundation.TimeInterval {
+func (m AVMetricPlayerItemPlaybackSummaryEvent) TimeSpentInInitialStartup() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("timeSpentInInitialStartup"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/timeSpentRecoveringFromStall
-func (m AVMetricPlayerItemPlaybackSummaryEvent) TimeSpentRecoveringFromStall() foundation.TimeInterval {
+func (m AVMetricPlayerItemPlaybackSummaryEvent) TimeSpentRecoveringFromStall() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("timeSpentRecoveringFromStall"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/timeWeightedAverageBitrate

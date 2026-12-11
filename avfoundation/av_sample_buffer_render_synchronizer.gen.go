@@ -3,7 +3,6 @@
 package avfoundation
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/coremedia"
@@ -58,16 +57,12 @@ func (ac AVSampleBufferRenderSynchronizerClass) Alloc() AVSampleBufferRenderSync
 //
 //   - [AVSampleBufferRenderSynchronizer.Renderers]: An array of queued sample buffer renderers currently attached to the synchronizer.
 //   - [AVSampleBufferRenderSynchronizer.AddRenderer]: Adds a renderer to the list of renderers under the synchronizer’s control.
-//   - [AVSampleBufferRenderSynchronizer.RemoveRendererAtTimeCompletionHandler]: Removes a renderer from the synchronizer.
 //
 // # Accessing time information
 //
-//   - [AVSampleBufferRenderSynchronizer.CurrentTime]: Returns the current time of the synchronizer.
 //   - [AVSampleBufferRenderSynchronizer.Timebase]: The synchronizer’s rendering timebase which determines how it interprets timestamps.
 //   - [AVSampleBufferRenderSynchronizer.Rate]: The current playback rate.
 //   - [AVSampleBufferRenderSynchronizer.SetRate]
-//   - [AVSampleBufferRenderSynchronizer.SetRateTime]: Sets the renderer’s time and rate.
-//   - [AVSampleBufferRenderSynchronizer.SetRateTimeAtHostTime]: Sets the playback rate and the relationship between the current time and host time.
 //   - [AVSampleBufferRenderSynchronizer.DelaysRateChangeUntilHasSufficientMediaData]: A Boolean value that Indicates whether the playback should start immediately on rate change requests.
 //   - [AVSampleBufferRenderSynchronizer.SetDelaysRateChangeUntilHasSufficientMediaData]
 //
@@ -98,16 +93,12 @@ func AVSampleBufferRenderSynchronizerFromID(id objc.ID) AVSampleBufferRenderSync
 //
 //   - [IAVSampleBufferRenderSynchronizer.Renderers]: An array of queued sample buffer renderers currently attached to the synchronizer.
 //   - [IAVSampleBufferRenderSynchronizer.AddRenderer]: Adds a renderer to the list of renderers under the synchronizer’s control.
-//   - [IAVSampleBufferRenderSynchronizer.RemoveRendererAtTimeCompletionHandler]: Removes a renderer from the synchronizer.
 //
 // # Accessing time information
 //
-//   - [IAVSampleBufferRenderSynchronizer.CurrentTime]: Returns the current time of the synchronizer.
 //   - [IAVSampleBufferRenderSynchronizer.Timebase]: The synchronizer’s rendering timebase which determines how it interprets timestamps.
 //   - [IAVSampleBufferRenderSynchronizer.Rate]: The current playback rate.
 //   - [IAVSampleBufferRenderSynchronizer.SetRate]
-//   - [IAVSampleBufferRenderSynchronizer.SetRateTime]: Sets the renderer’s time and rate.
-//   - [IAVSampleBufferRenderSynchronizer.SetRateTimeAtHostTime]: Sets the playback rate and the relationship between the current time and host time.
 //   - [IAVSampleBufferRenderSynchronizer.DelaysRateChangeUntilHasSufficientMediaData]: A Boolean value that Indicates whether the playback should start immediately on rate change requests.
 //   - [IAVSampleBufferRenderSynchronizer.SetDelaysRateChangeUntilHasSufficientMediaData]
 //
@@ -126,22 +117,14 @@ type IAVSampleBufferRenderSynchronizer interface {
 	Renderers() []objectivec.IObject
 	// Adds a renderer to the list of renderers under the synchronizer’s control.
 	AddRenderer(renderer AVQueuedSampleBufferRendering)
-	// Removes a renderer from the synchronizer.
-	RemoveRendererAtTimeCompletionHandler(renderer AVQueuedSampleBufferRendering, time coremedia.CMTime, completionHandler BoolHandler)
 
 	// Topic: Accessing time information
 
-	// Returns the current time of the synchronizer.
-	CurrentTime() coremedia.CMTime
 	// The synchronizer’s rendering timebase which determines how it interprets timestamps.
 	Timebase() coremedia.CMTimebaseRef
 	// The current playback rate.
 	Rate() float32
 	SetRate(value float32)
-	// Sets the renderer’s time and rate.
-	SetRateTime(rate float32, time coremedia.CMTime)
-	// Sets the playback rate and the relationship between the current time and host time.
-	SetRateTimeAtHostTime(rate float32, time coremedia.CMTime, hostTime coremedia.CMTime)
 	// A Boolean value that Indicates whether the playback should start immediately on rate change requests.
 	DelaysRateChangeUntilHasSufficientMediaData() bool
 	SetDelaysRateChangeUntilHasSufficientMediaData(value bool)
@@ -173,12 +156,8 @@ func NewAVSampleBufferRenderSynchronizer() AVSampleBufferRenderSynchronizer {
 	return rv
 }
 
-// Deprecated: Use [NewAVSampleBufferRenderSynchronizer] instead.
-//
-//go:fix inline
-func NewSampleBufferRenderSynchronizer() AVSampleBufferRenderSynchronizer {
-	return NewAVSampleBufferRenderSynchronizer()
-}
+// Deprecated: use NewAVSampleBufferRenderSynchronizer instead.
+var NewSampleBufferRenderSynchronizer = NewAVSampleBufferRenderSynchronizer
 
 // Adds a renderer to the list of renderers under the synchronizer’s
 // control.
@@ -193,99 +172,6 @@ func NewSampleBufferRenderSynchronizer() AVSampleBufferRenderSynchronizer {
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRenderSynchronizer/addRenderer(_:)
 func (s AVSampleBufferRenderSynchronizer) AddRenderer(renderer AVQueuedSampleBufferRendering) {
 	objc.Send[struct{}](s.ID, objc.Sel("addRenderer:"), renderer)
-}
-
-// Removes a renderer from the synchronizer.
-//
-// time: The time on the timebase’s timeline at which the renderer should be
-// removed. If the time is in the past, the renderer is immediately removed.
-//
-// completionHandler: An optional block to invoke when the renderer is removed from the
-// synchronizer. The block takes one argument:
-//
-// didRemoveRenderer: A Boolean value indicating the whether the renderer was
-// removed.
-//
-// # Discussion
-//
-// This method removes the renderer asynchronously. The method can be called
-// more than once, with a subsequent scheduled removal replacing a previously
-// scheduled removal. This method can be called while
-// [AVSampleBufferRenderSynchronizer.Rate] is not `0.0`.
-//
-// Clients may provide an optional `completionHandler` to be notified when the
-// scheduled removal is complete. If provided, the completion handler will
-// always be called with the following values for `didRemoveRenderer`:
-//
-// - If the renderer has not been added to this synchronizer,
-// `didRemoveRenderer` is [NO]. - If the removal of a particular renderer is
-// scheduled after the same renderer’s removal was previous scheduled but
-// not yet occurred, the previously scheduled removal’s completion handler
-// is and `didRemoveRenderer` set to [NO]. - When the renderer is removed due
-// to a scheduled removal, the completion handler is called and
-// `didRemoveRenderer` set to YES.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRenderSynchronizer/removeRenderer(_:at:completionHandler:)
-func (s AVSampleBufferRenderSynchronizer) RemoveRendererAtTimeCompletionHandler(renderer AVQueuedSampleBufferRendering, time coremedia.CMTime, completionHandler BoolHandler) {
-	_block2, _ := NewBoolBlock(completionHandler)
-	objc.Send[struct{}](s.ID, objc.Sel("removeRenderer:atTime:completionHandler:"), renderer, time, _block2)
-}
-
-// Returns the current time of the synchronizer.
-//
-// # Return Value
-//
-// A [CMTime] object.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRenderSynchronizer/currentTime()
-//
-// [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
-func (s AVSampleBufferRenderSynchronizer) CurrentTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("currentTime"))
-	return coremedia.CMTime(rv)
-}
-
-// Sets the renderer’s time and rate.
-//
-// rate: The new timebase rate. This value must be greater than or equal to `0.0`.
-//
-// time: The new timebase time. This value must be greater than or equal to [zero],
-// or [invalid].
-//
-// # Discussion
-//
-// This method first sets the new time and then the new rendering rate. A
-// `rate` value of `0.0` means that playback has stopped while a `rate` value
-// of `1.0` indicates playback should be at the natural rate of the media.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRenderSynchronizer/setRate(_:time:)
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (s AVSampleBufferRenderSynchronizer) SetRateTime(rate float32, time coremedia.CMTime) {
-	objc.Send[struct{}](s.ID, objc.Sel("setRate:time:"), rate, time)
-}
-
-// Sets the playback rate and the relationship between the current time and
-// host time.
-//
-// rate: A new timebase rate. This value must be greater than or equal to `0.0`.
-//
-// time: A new timebase time. This value must be greater than or equal to [zero], or
-// [invalid].
-//
-// hostTime: A new host time. This value must be greater than or equal to [zero], or
-// [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRenderSynchronizer/setRate(_:time:atHostTime:)
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (s AVSampleBufferRenderSynchronizer) SetRateTimeAtHostTime(rate float32, time coremedia.CMTime, hostTime coremedia.CMTime) {
-	objc.Send[struct{}](s.ID, objc.Sel("setRate:time:atHostTime:"), rate, time, hostTime)
 }
 
 // Requests invocation of a block when specified times are traversed during
@@ -318,7 +204,8 @@ func (s AVSampleBufferRenderSynchronizer) SetRateTimeAtHostTime(rate float32, ti
 //
 // [NSObject]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class
 func (s AVSampleBufferRenderSynchronizer) AddBoundaryTimeObserverForTimesQueueUsingBlock(times []foundation.NSValue, queue dispatch.Queue, block VoidHandler) objectivec.IObject {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("addBoundaryTimeObserverForTimes:queue:usingBlock:"), times, uintptr(queue.Handle()), _block2)
 	return objectivec.Object{ID: rv}
 }
@@ -408,19 +295,4 @@ func (s AVSampleBufferRenderSynchronizer) DelaysRateChangeUntilHasSufficientMedi
 }
 func (s AVSampleBufferRenderSynchronizer) SetDelaysRateChangeUntilHasSufficientMediaData(value bool) {
 	objc.Send[struct{}](s.ID, objc.Sel("setDelaysRateChangeUntilHasSufficientMediaData:"), value)
-}
-
-// RemoveRendererAtTime is a synchronous wrapper around [AVSampleBufferRenderSynchronizer.RemoveRendererAtTimeCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s AVSampleBufferRenderSynchronizer) RemoveRendererAtTime(ctx context.Context, renderer AVQueuedSampleBufferRendering, time coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	s.RemoveRendererAtTimeCompletionHandler(renderer, time, func(val bool) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
-	}
 }

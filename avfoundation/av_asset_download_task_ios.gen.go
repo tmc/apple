@@ -13,6 +13,6 @@ import (
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTask/destinationURL
 func (a AVAssetDownloadTask) DestinationURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("destinationURL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("destinationURL"))
+	return foundation.NSURL(rv)
 }

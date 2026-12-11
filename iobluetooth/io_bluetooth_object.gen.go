@@ -81,9 +81,5 @@ func NewIOBluetoothObject() IOBluetoothObject {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothObject] instead.
-//
-//go:fix inline
-func NewBluetoothObject() IOBluetoothObject {
-	return NewIOBluetoothObject()
-}
+// Deprecated: use NewIOBluetoothObject instead.
+var NewBluetoothObject = NewIOBluetoothObject

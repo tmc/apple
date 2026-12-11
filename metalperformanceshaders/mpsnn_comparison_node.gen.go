@@ -96,12 +96,8 @@ func NewMPSNNComparisonNode() MPSNNComparisonNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNComparisonNode] instead.
-//
-//go:fix inline
-func NewComparisonNode() MPSNNComparisonNode {
-	return NewMPSNNComparisonNode()
-}
+// Deprecated: use NewMPSNNComparisonNode instead.
+var NewComparisonNode = NewMPSNNComparisonNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
 func NewMPSNNComparisonNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNComparisonNode {
@@ -110,12 +106,8 @@ func NewMPSNNComparisonNodeWithLeftSourceRightSource(left IMPSNNImageNode, right
 	return MPSNNComparisonNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNComparisonNodeWithLeftSourceRightSource] instead.
-//
-//go:fix inline
-func NewComparisonNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNComparisonNode {
-	return NewMPSNNComparisonNodeWithLeftSourceRightSource(left, right)
-}
+// Deprecated: use NewMPSNNComparisonNodeWithLeftSourceRightSource instead.
+var NewComparisonNodeWithLeftSourceRightSource = NewMPSNNComparisonNodeWithLeftSourceRightSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
 func NewMPSNNComparisonNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNComparisonNode {
@@ -124,12 +116,8 @@ func NewMPSNNComparisonNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNCompar
 	return MPSNNComparisonNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNComparisonNodeWithSources] instead.
-//
-//go:fix inline
-func NewComparisonNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNComparisonNode {
-	return NewMPSNNComparisonNodeWithSources(sourceNodes)
-}
+// Deprecated: use NewMPSNNComparisonNodeWithSources instead.
+var NewComparisonNodeWithSources = NewMPSNNComparisonNodeWithSources
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNComparisonNode/comparisonType
 func (c MPSNNComparisonNode) ComparisonType() MPSNNComparisonType {

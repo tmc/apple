@@ -98,10 +98,8 @@ func (cc CKFetchShareMetadataOperationClass) Alloc() CKFetchShareMetadataOperati
 //
 // # Processing the Operation’s Results
 //
-//   - [CKFetchShareMetadataOperation.PerShareMetadataBlock]: The closure to execute as the operation fetches individual shares.
-//   - [CKFetchShareMetadataOperation.SetPerShareMetadataBlock]
-//   - [CKFetchShareMetadataOperation.FetchShareMetadataCompletionBlock]: The closure to execute when the operation finishes.
-//   - [CKFetchShareMetadataOperation.SetFetchShareMetadataCompletionBlock]
+//   - [CKFetchShareMetadataOperation.SetPerShareMetadataBlock]: The closure to execute as the operation fetches individual shares.
+//   - [CKFetchShareMetadataOperation.SetFetchShareMetadataCompletionBlock]: The closure to execute when the operation finishes.
 //
 // # Instance Properties
 //
@@ -144,10 +142,8 @@ func CKFetchShareMetadataOperationFromID(id objc.ID) CKFetchShareMetadataOperati
 //
 // # Processing the Operation’s Results
 //
-//   - [ICKFetchShareMetadataOperation.PerShareMetadataBlock]: The closure to execute as the operation fetches individual shares.
-//   - [ICKFetchShareMetadataOperation.SetPerShareMetadataBlock]
-//   - [ICKFetchShareMetadataOperation.FetchShareMetadataCompletionBlock]: The closure to execute when the operation finishes.
-//   - [ICKFetchShareMetadataOperation.SetFetchShareMetadataCompletionBlock]
+//   - [ICKFetchShareMetadataOperation.SetPerShareMetadataBlock]: The closure to execute as the operation fetches individual shares.
+//   - [ICKFetchShareMetadataOperation.SetFetchShareMetadataCompletionBlock]: The closure to execute when the operation finishes.
 //
 // # Instance Properties
 //
@@ -175,10 +171,8 @@ type ICKFetchShareMetadataOperation interface {
 	// Topic: Processing the Operation’s Results
 
 	// The closure to execute as the operation fetches individual shares.
-	PerShareMetadataBlock() URLCKShareMetadataErrorHandler
 	SetPerShareMetadataBlock(value URLCKShareMetadataErrorHandler)
 	// The closure to execute when the operation finishes.
-	FetchShareMetadataCompletionBlock() ErrorHandler
 	SetFetchShareMetadataCompletionBlock(value ErrorHandler)
 
 	// Topic: Instance Properties
@@ -302,11 +296,6 @@ func (c CKFetchShareMetadataOperation) SetShouldFetchRootRecord(value bool) {
 // execute the operation or submit the operation to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchShareMetadataOperation/perShareMetadataBlock
-func (c CKFetchShareMetadataOperation) PerShareMetadataBlock() URLCKShareMetadataErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("perShareMetadataBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchShareMetadataOperation) SetPerShareMetadataBlock(value URLCKShareMetadataErrorHandler) {
 	block, cleanup := NewURLCKShareMetadataErrorBlock(value)
 	defer cleanup()
@@ -340,11 +329,6 @@ func (c CKFetchShareMetadataOperation) SetPerShareMetadataBlock(value URLCKShare
 //
 // [CKError.Code.partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/Code/partialFailure
 // [CKPartialErrorsByItemIDKey]: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
-func (c CKFetchShareMetadataOperation) FetchShareMetadataCompletionBlock() ErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchShareMetadataCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchShareMetadataOperation) SetFetchShareMetadataCompletionBlock(value ErrorHandler) {
 	block, cleanup := NewErrorBlock(value)
 	defer cleanup()

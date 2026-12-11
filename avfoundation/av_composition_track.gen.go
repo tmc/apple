@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -55,27 +54,10 @@ func (ac AVCompositionTrackClass) Alloc() AVCompositionTrack {
 //   - [AVCompositionTrack.IsDecodable]: A Boolean value that indicates whether the track is decodable in the current environment.
 //   - [AVCompositionTrack.IsEnabled]: A Boolean value that indicates whether the track’s container enables it.
 //   - [AVCompositionTrack.IsSelfContained]: A Boolean value that indicates whether this track references sample data only within its container file.
-//   - [AVCompositionTrack.HasMediaCharacteristic]: Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
-//
-// # Accessing temporal information
-//
-//   - [AVCompositionTrack.SamplePresentationTimeForTrackTime]: Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
 //
 // # Managing format descriptions
 //
 //   - [AVCompositionTrack.FormatDescriptionReplacements]: The replacement format descriptions.
-//
-// # Accessing metadata
-//
-//   - [AVCompositionTrack.MetadataForFormat]: Returns metadata items that a track contains for the specified format.
-//
-// # Accessing track segments
-//
-//   - [AVCompositionTrack.SegmentForTrackTime]: Returns a segment whose target time range contains, or is closest to, the specified track time.
-//
-// # Accessing track associations
-//
-//   - [AVCompositionTrack.AssociatedTracksOfType]: Returns an array of associated tracks that have the specified association type.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrack
 type AVCompositionTrack struct {
@@ -100,27 +82,10 @@ func AVCompositionTrackFromID(id objc.ID) AVCompositionTrack {
 //   - [IAVCompositionTrack.IsDecodable]: A Boolean value that indicates whether the track is decodable in the current environment.
 //   - [IAVCompositionTrack.IsEnabled]: A Boolean value that indicates whether the track’s container enables it.
 //   - [IAVCompositionTrack.IsSelfContained]: A Boolean value that indicates whether this track references sample data only within its container file.
-//   - [IAVCompositionTrack.HasMediaCharacteristic]: Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
-//
-// # Accessing temporal information
-//
-//   - [IAVCompositionTrack.SamplePresentationTimeForTrackTime]: Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
 //
 // # Managing format descriptions
 //
 //   - [IAVCompositionTrack.FormatDescriptionReplacements]: The replacement format descriptions.
-//
-// # Accessing metadata
-//
-//   - [IAVCompositionTrack.MetadataForFormat]: Returns metadata items that a track contains for the specified format.
-//
-// # Accessing track segments
-//
-//   - [IAVCompositionTrack.SegmentForTrackTime]: Returns a segment whose target time range contains, or is closest to, the specified track time.
-//
-// # Accessing track associations
-//
-//   - [IAVCompositionTrack.AssociatedTracksOfType]: Returns an array of associated tracks that have the specified association type.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrack
 type IAVCompositionTrack interface {
@@ -136,33 +101,11 @@ type IAVCompositionTrack interface {
 	IsEnabled() bool
 	// A Boolean value that indicates whether this track references sample data only within its container file.
 	IsSelfContained() bool
-	// Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
-	HasMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) bool
-
-	// Topic: Accessing temporal information
-
-	// Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
-	SamplePresentationTimeForTrackTime(trackTime coremedia.CMTime) coremedia.CMTime
 
 	// Topic: Managing format descriptions
 
 	// The replacement format descriptions.
 	FormatDescriptionReplacements() []AVCompositionTrackFormatDescriptionReplacement
-
-	// Topic: Accessing metadata
-
-	// Returns metadata items that a track contains for the specified format.
-	MetadataForFormat(format AVMetadataFormat) []AVMetadataItem
-
-	// Topic: Accessing track segments
-
-	// Returns a segment whose target time range contains, or is closest to, the specified track time.
-	SegmentForTrackTime(trackTime coremedia.CMTime) IAVCompositionTrackSegment
-
-	// Topic: Accessing track associations
-
-	// Returns an array of associated tracks that have the specified association type.
-	AssociatedTracksOfType(trackAssociationType AVTrackAssociationType) []AVAssetTrack
 }
 
 // Init initializes the instance.
@@ -184,105 +127,8 @@ func NewAVCompositionTrack() AVCompositionTrack {
 	return rv
 }
 
-// Deprecated: Use [NewAVCompositionTrack] instead.
-//
-//go:fix inline
-func NewCompositionTrack() AVCompositionTrack {
-	return NewAVCompositionTrack()
-}
-
-// Returns a Boolean value that indicates whether the track references media
-// with the specified media characteristic.
-//
-// mediaCharacteristic: The media characteristic of interest.
-//
-// # Return Value
-//
-// true if the track references media with the specified characteristic;
-// otherwise, false.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrack/hasMediaCharacteristic(_:)
-func (c AVCompositionTrack) HasMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) bool {
-	rv := objc.Send[bool](c.ID, objc.Sel("hasMediaCharacteristic:"), objc.String(string(mediaCharacteristic)))
-	return rv
-}
-
-// Maps the specified track time through the appropriate time mapping and
-// returns the resulting sample presentation time.
-//
-// trackTime: The track time for which to request the sample presentation time.
-//
-// # Return Value
-//
-// The sample presentation time corresponding to the specified time; otherwise
-// [invalid] if the time is out of range.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrack/samplePresentationTime(forTrackTime:)
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVCompositionTrack) SamplePresentationTimeForTrackTime(trackTime coremedia.CMTime) coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("samplePresentationTimeForTrackTime:"), trackTime)
-	return coremedia.CMTime(rv)
-}
-
-// Returns metadata items that a track contains for the specified format.
-//
-// format: The format of the metadata items to retrieve.
-//
-// # Return Value
-//
-// An array of metadata items matching the specified format, or an empty array
-// if none are found.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrack/metadata(forFormat:)
-func (c AVCompositionTrack) MetadataForFormat(format AVMetadataFormat) []AVMetadataItem {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("metadataForFormat:"), objc.String(string(format)))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
-		return AVMetadataItemFromID(id)
-	})
-}
-
-// Returns a segment whose target time range contains, or is closest to, the
-// specified track time.
-//
-// trackTime: The track time of the segment to return.
-//
-// # Return Value
-//
-// The [AVCompositionTrackSegment] associated with the track time.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrack/segment(forTrackTime:)
-func (c AVCompositionTrack) SegmentForTrackTime(trackTime coremedia.CMTime) IAVCompositionTrackSegment {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("segmentForTrackTime:"), trackTime)
-	return AVCompositionTrackSegmentFromID(rv)
-}
-
-// Returns an array of associated tracks that have the specified association
-// type.
-//
-// trackAssociationType: The requested track association type.
-//
-// # Return Value
-//
-// An array of tracks matching the specified track association type, or an
-// empty array if none are found.
-//
-// # Discussion
-//
-// Apple discourages using this method in iOS 15, tvOS 15, macOS 12, and
-// watchOS 8 or later. Load associated tracks asynchronously using
-// [AVAssetTrack.LoadAssociatedTracksOfTypeCompletionHandler] instead.
-//
-// You can call this method without blocking the current thread after you’ve
-// loaded the [AVAssetTrack.AvailableTrackAssociationTypes] property.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrack/associatedTracks(ofType:)
-func (c AVCompositionTrack) AssociatedTracksOfType(trackAssociationType AVTrackAssociationType) []AVAssetTrack {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("associatedTracksOfType:"), objc.String(string(trackAssociationType)))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrack {
-		return AVAssetTrackFromID(id)
-	})
-}
+// Deprecated: use NewAVCompositionTrack instead.
+var NewCompositionTrack = NewAVCompositionTrack
 
 // A Boolean value that indicates whether the track is playable in the current
 // environment.

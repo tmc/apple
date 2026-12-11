@@ -117,12 +117,8 @@ func NewAVSampleBufferGeneratorBatch() AVSampleBufferGeneratorBatch {
 	return rv
 }
 
-// Deprecated: Use [NewAVSampleBufferGeneratorBatch] instead.
-//
-//go:fix inline
-func NewSampleBufferGeneratorBatch() AVSampleBufferGeneratorBatch {
-	return NewAVSampleBufferGeneratorBatch()
-}
+// Deprecated: use NewAVSampleBufferGeneratorBatch instead.
+var NewSampleBufferGeneratorBatch = NewAVSampleBufferGeneratorBatch
 
 // Loads sample data asynchronously for all sample buffers within a batch.
 //
@@ -135,7 +131,8 @@ func NewSampleBufferGeneratorBatch() AVSampleBufferGeneratorBatch {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferGeneratorBatch/makeDataReady(completionHandler:)
 func (s AVSampleBufferGeneratorBatch) MakeDataReadyWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](s.ID, objc.Sel("makeDataReadyWithCompletionHandler:"), _block0)
 }
 

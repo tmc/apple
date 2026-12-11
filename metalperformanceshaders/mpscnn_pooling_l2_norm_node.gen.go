@@ -84,12 +84,8 @@ func NewMPSCNNPoolingL2NormNode() MPSCNNPoolingL2NormNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNPoolingL2NormNode] instead.
-//
-//go:fix inline
-func NewCNNPoolingL2NormNode() MPSCNNPoolingL2NormNode {
-	return NewMPSCNNPoolingL2NormNode()
-}
+// Deprecated: use NewMPSCNNPoolingL2NormNode instead.
+var NewCNNPoolingL2NormNode = NewMPSCNNPoolingL2NormNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:filterSize:)
 func NewMPSCNNPoolingL2NormNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNPoolingL2NormNode {
@@ -98,12 +94,8 @@ func NewMPSCNNPoolingL2NormNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, 
 	return MPSCNNPoolingL2NormNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingL2NormNodeWithSourceFilterSize] instead.
-//
-//go:fix inline
-func NewCNNPoolingL2NormNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNPoolingL2NormNode {
-	return NewMPSCNNPoolingL2NormNodeWithSourceFilterSize(sourceNode, size)
-}
+// Deprecated: use NewMPSCNNPoolingL2NormNodeWithSourceFilterSize instead.
+var NewCNNPoolingL2NormNodeWithSourceFilterSize = NewMPSCNNPoolingL2NormNodeWithSourceFilterSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:filterSize:stride:)
 func NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride(sourceNode IMPSNNImageNode, size uint, stride uint) MPSCNNPoolingL2NormNode {
@@ -112,12 +104,8 @@ func NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride(sourceNode IMPSNNImage
 	return MPSCNNPoolingL2NormNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride] instead.
-//
-//go:fix inline
-func NewCNNPoolingL2NormNodeWithSourceFilterSizeStride(sourceNode IMPSNNImageNode, size uint, stride uint) MPSCNNPoolingL2NormNode {
-	return NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride(sourceNode, size, stride)
-}
+// Deprecated: use NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride instead.
+var NewCNNPoolingL2NormNodeWithSourceFilterSizeStride = NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
 func NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2NormNode {
@@ -126,9 +114,5 @@ func NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXS
 	return MPSCNNPoolingL2NormNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
-//
-//go:fix inline
-func NewCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2NormNode {
-	return NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
-}
+// Deprecated: use NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY instead.
+var NewCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY = NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY

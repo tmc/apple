@@ -117,12 +117,8 @@ func NewNSMetadataQueryAttributeValueTuple() NSMetadataQueryAttributeValueTuple 
 	return rv
 }
 
-// Deprecated: Use [NewNSMetadataQueryAttributeValueTuple] instead.
-//
-//go:fix inline
-func NewMetadataQueryAttributeValueTuple() NSMetadataQueryAttributeValueTuple {
-	return NewNSMetadataQueryAttributeValueTuple()
-}
+// Deprecated: use NewNSMetadataQueryAttributeValueTuple instead.
+var NewMetadataQueryAttributeValueTuple = NewNSMetadataQueryAttributeValueTuple
 
 // The attribute name for the tuple’s value.
 //

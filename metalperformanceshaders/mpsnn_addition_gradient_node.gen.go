@@ -85,12 +85,8 @@ func NewMPSNNAdditionGradientNode() MPSNNAdditionGradientNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNAdditionGradientNode] instead.
-//
-//go:fix inline
-func NewAdditionGradientNode() MPSNNAdditionGradientNode {
-	return NewMPSNNAdditionGradientNode()
-}
+// Deprecated: use NewMPSNNAdditionGradientNode instead.
+var NewAdditionGradientNode = NewMPSNNAdditionGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(gradientImages:forwardFilter:isSecondarySourceFilter:)
 func NewMPSNNAdditionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNAdditionGradientNode {
@@ -99,12 +95,8 @@ func NewMPSNNAdditionGradientNodeWithGradientImagesForwardFilterIsSecondarySourc
 	return MPSNNAdditionGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNAdditionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter] instead.
-//
-//go:fix inline
-func NewAdditionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNAdditionGradientNode {
-	return NewMPSNNAdditionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages, filter, isSecondarySourceFilter)
-}
+// Deprecated: use NewMPSNNAdditionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter instead.
+var NewAdditionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter = NewMPSNNAdditionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(sourceGradient:sourceImage:gradientState:isSecondarySourceFilter:)
 func NewMPSNNAdditionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNAdditionGradientNode {
@@ -113,9 +105,5 @@ func NewMPSNNAdditionGradientNodeWithSourceGradientSourceImageGradientStateIsSec
 	return MPSNNAdditionGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNAdditionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter] instead.
-//
-//go:fix inline
-func NewAdditionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNAdditionGradientNode {
-	return NewMPSNNAdditionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient, sourceImage, gradientState, isSecondarySourceFilter)
-}
+// Deprecated: use NewMPSNNAdditionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter instead.
+var NewAdditionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter = NewMPSNNAdditionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter

@@ -126,12 +126,8 @@ func NewMTLComputePipelineReflection() MTLComputePipelineReflection {
 	return rv
 }
 
-// Deprecated: Use [NewMTLComputePipelineReflection] instead.
-//
-//go:fix inline
-func NewComputePipelineReflection() MTLComputePipelineReflection {
-	return NewMTLComputePipelineReflection()
-}
+// Deprecated: use NewMTLComputePipelineReflection instead.
+var NewComputePipelineReflection = NewMTLComputePipelineReflection
 
 // An array of instances that describe the arguments of a compute function.
 //

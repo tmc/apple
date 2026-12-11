@@ -195,12 +195,8 @@ func NewNSCharacterSet() NSCharacterSet {
 	return rv
 }
 
-// Deprecated: Use [NewNSCharacterSet] instead.
-//
-//go:fix inline
-func NewCharacterSet() NSCharacterSet {
-	return NewNSCharacterSet()
-}
+// Deprecated: use NewNSCharacterSet instead.
+var NewCharacterSet = NewNSCharacterSet
 
 // Returns a character set containing characters determined by a given bitmap
 // representation.
@@ -236,12 +232,8 @@ func NewNSCharacterSetWithBitmapRepresentation(data INSData) NSCharacterSet {
 	return NSCharacterSetFromID(rv)
 }
 
-// Deprecated: Use [NewNSCharacterSetWithBitmapRepresentation] instead.
-//
-//go:fix inline
-func NewCharacterSetWithBitmapRepresentation(data INSData) NSCharacterSet {
-	return NewNSCharacterSetWithBitmapRepresentation(data)
-}
+// Deprecated: use NewNSCharacterSetWithBitmapRepresentation instead.
+var NewCharacterSetWithBitmapRepresentation = NewNSCharacterSetWithBitmapRepresentation
 
 // Returns a character set containing the characters in a given string.
 //
@@ -258,12 +250,8 @@ func NewNSCharacterSetWithCharactersInString(aString string) NSCharacterSet {
 	return NSCharacterSetFromID(rv)
 }
 
-// Deprecated: Use [NewNSCharacterSetWithCharactersInString] instead.
-//
-//go:fix inline
-func NewCharacterSetWithCharactersInString(aString string) NSCharacterSet {
-	return NewNSCharacterSetWithCharactersInString(aString)
-}
+// Deprecated: use NewNSCharacterSetWithCharactersInString instead.
+var NewCharacterSetWithCharactersInString = NewNSCharacterSetWithCharactersInString
 
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(coder:)
 func NewNSCharacterSetWithCoder(coder INSCoder) NSCharacterSet {
@@ -272,12 +260,8 @@ func NewNSCharacterSetWithCoder(coder INSCoder) NSCharacterSet {
 	return NSCharacterSetFromID(rv)
 }
 
-// Deprecated: Use [NewNSCharacterSetWithCoder] instead.
-//
-//go:fix inline
-func NewCharacterSetWithCoder(coder INSCoder) NSCharacterSet {
-	return NewNSCharacterSetWithCoder(coder)
-}
+// Deprecated: use NewNSCharacterSetWithCoder instead.
+var NewCharacterSetWithCoder = NewNSCharacterSetWithCoder
 
 // Returns a character set read from the bitmap representation stored in the
 // file a given path.
@@ -307,12 +291,8 @@ func NewNSCharacterSetWithContentsOfFile(fName string) NSCharacterSet {
 	return NSCharacterSetFromID(rv)
 }
 
-// Deprecated: Use [NewNSCharacterSetWithContentsOfFile] instead.
-//
-//go:fix inline
-func NewCharacterSetWithContentsOfFile(fName string) NSCharacterSet {
-	return NewNSCharacterSetWithContentsOfFile(fName)
-}
+// Deprecated: use NewNSCharacterSetWithContentsOfFile instead.
+var NewCharacterSetWithContentsOfFile = NewNSCharacterSetWithContentsOfFile
 
 // Returns a character set containing characters with Unicode values in a
 // given range.
@@ -337,12 +317,8 @@ func NewNSCharacterSetWithRange(aRange NSRange) NSCharacterSet {
 	return NSCharacterSetFromID(rv)
 }
 
-// Deprecated: Use [NewNSCharacterSetWithRange] instead.
-//
-//go:fix inline
-func NewCharacterSetWithRange(aRange NSRange) NSCharacterSet {
-	return NewNSCharacterSetWithRange(aRange)
-}
+// Deprecated: use NewNSCharacterSetWithRange instead.
+var NewCharacterSetWithRange = NewNSCharacterSetWithRange
 
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(coder:)
 func (c NSCharacterSet) InitWithCoder(coder INSCoder) NSCharacterSet {

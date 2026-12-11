@@ -179,12 +179,8 @@ func NewNSPredicate() NSPredicate {
 	return rv
 }
 
-// Deprecated: Use [NewNSPredicate] instead.
-//
-//go:fix inline
-func NewPredicate() NSPredicate {
-	return NewNSPredicate()
-}
+// Deprecated: use NewNSPredicate instead.
+var NewPredicate = NewNSPredicate
 
 // Creates a predicate with a metadata query string.
 //
@@ -203,12 +199,8 @@ func NewNSPredicateFromMetadataQueryString(queryString string) NSPredicate {
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSPredicateFromMetadataQueryString] instead.
-//
-//go:fix inline
-func NewPredicateFromMetadataQueryString(queryString string) NSPredicate {
-	return NewNSPredicateFromMetadataQueryString(queryString)
-}
+// Deprecated: use NewNSPredicateFromMetadataQueryString instead.
+var NewPredicateFromMetadataQueryString = NewNSPredicateFromMetadataQueryString
 
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(coder:)
 func NewNSPredicateWithCoder(coder INSCoder) NSPredicate {
@@ -217,12 +209,8 @@ func NewNSPredicateWithCoder(coder INSCoder) NSPredicate {
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSPredicateWithCoder] instead.
-//
-//go:fix inline
-func NewPredicateWithCoder(coder INSCoder) NSPredicate {
-	return NewNSPredicateWithCoder(coder)
-}
+// Deprecated: use NewNSPredicateWithCoder instead.
+var NewPredicateWithCoder = NewNSPredicateWithCoder
 
 // Creates a predicate by substituting the values in a specified array into a
 // format string and parsing the result.
@@ -250,12 +238,8 @@ func NewNSPredicateWithFormatArgumentArray(predicateFormat string, arguments INS
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSPredicateWithFormatArgumentArray] instead.
-//
-//go:fix inline
-func NewPredicateWithFormatArgumentArray(predicateFormat string, arguments INSArray) NSPredicate {
-	return NewNSPredicateWithFormatArgumentArray(predicateFormat, arguments)
-}
+// Deprecated: use NewNSPredicateWithFormatArgumentArray instead.
+var NewPredicateWithFormatArgumentArray = NewNSPredicateWithFormatArgumentArray
 
 // Creates a predicate by substituting the values in an argument list into a
 // format string and parsing the result.
@@ -283,12 +267,8 @@ func NewNSPredicateWithFormatArguments(predicateFormat string, argList kernel.Va
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSPredicateWithFormatArguments] instead.
-//
-//go:fix inline
-func NewPredicateWithFormatArguments(predicateFormat string, argList kernel.VaList) NSPredicate {
-	return NewNSPredicateWithFormatArguments(predicateFormat, argList)
-}
+// Deprecated: use NewNSPredicateWithFormatArguments instead.
+var NewPredicateWithFormatArguments = NewNSPredicateWithFormatArguments
 
 // Creates and returns a predicate that always evaluates to a specified
 // Boolean value.
@@ -305,12 +285,8 @@ func NewNSPredicateWithValue(value bool) NSPredicate {
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSPredicateWithValue] instead.
-//
-//go:fix inline
-func NewPredicateWithValue(value bool) NSPredicate {
-	return NewNSPredicateWithValue(value)
-}
+// Deprecated: use NewNSPredicateWithValue instead.
+var NewPredicateWithValue = NewNSPredicateWithValue
 
 // Returns a copy of the predicate and substitutes the predicates variables
 // with specified values from a specified substitution variables dictionary.
@@ -411,16 +387,6 @@ func (p NSPredicate) AllowEvaluationWithValidatorError(validator NSPredicateVali
 	}
 	return rv, nil
 
-}
-
-// AllowEvaluationWithValidatorErrorChecked calls AllowEvaluationWithValidatorError if the receiver responds to allowEvaluationWithValidator:error:.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (p NSPredicate) AllowEvaluationWithValidatorErrorChecked(validator NSPredicateValidating) (bool, error) {
-	if !objc.RespondsToSelector(p.ID, objc.Sel("allowEvaluationWithValidator:error:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "allowEvaluationWithValidator:error:"}
-		return false, err
-	}
-	return p.AllowEvaluationWithValidatorError(validator)
 }
 
 // Encodes the receiver using a given archiver.

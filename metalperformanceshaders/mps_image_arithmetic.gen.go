@@ -51,12 +51,8 @@ func (mc MPSImageArithmeticClass) Alloc() MPSImageArithmetic {
 //   - [MPSImageArithmetic.SetBias]
 //   - [MPSImageArithmetic.PrimaryScale]
 //   - [MPSImageArithmetic.SetPrimaryScale]
-//   - [MPSImageArithmetic.PrimaryStrideInPixels]
-//   - [MPSImageArithmetic.SetPrimaryStrideInPixels]
 //   - [MPSImageArithmetic.SecondaryScale]
 //   - [MPSImageArithmetic.SetSecondaryScale]
-//   - [MPSImageArithmetic.SecondaryStrideInPixels]
-//   - [MPSImageArithmetic.SetSecondaryStrideInPixels]
 //   - [MPSImageArithmetic.MaximumValue]
 //   - [MPSImageArithmetic.SetMaximumValue]
 //   - [MPSImageArithmetic.MinimumValue]
@@ -85,12 +81,8 @@ func MPSImageArithmeticFromID(id objc.ID) MPSImageArithmetic {
 //   - [IMPSImageArithmetic.SetBias]
 //   - [IMPSImageArithmetic.PrimaryScale]
 //   - [IMPSImageArithmetic.SetPrimaryScale]
-//   - [IMPSImageArithmetic.PrimaryStrideInPixels]
-//   - [IMPSImageArithmetic.SetPrimaryStrideInPixels]
 //   - [IMPSImageArithmetic.SecondaryScale]
 //   - [IMPSImageArithmetic.SetSecondaryScale]
-//   - [IMPSImageArithmetic.SecondaryStrideInPixels]
-//   - [IMPSImageArithmetic.SetSecondaryStrideInPixels]
 //   - [IMPSImageArithmetic.MaximumValue]
 //   - [IMPSImageArithmetic.SetMaximumValue]
 //   - [IMPSImageArithmetic.MinimumValue]
@@ -106,12 +98,8 @@ type IMPSImageArithmetic interface {
 	SetBias(value float32)
 	PrimaryScale() float32
 	SetPrimaryScale(value float32)
-	PrimaryStrideInPixels() metal.MTLSize
-	SetPrimaryStrideInPixels(value metal.MTLSize)
 	SecondaryScale() float32
 	SetSecondaryScale(value float32)
-	SecondaryStrideInPixels() metal.MTLSize
-	SetSecondaryStrideInPixels(value metal.MTLSize)
 	MaximumValue() float32
 	SetMaximumValue(value float32)
 	MinimumValue() float32
@@ -137,12 +125,8 @@ func NewMPSImageArithmetic() MPSImageArithmetic {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageArithmetic] instead.
-//
-//go:fix inline
-func NewImageArithmetic() MPSImageArithmetic {
-	return NewMPSImageArithmetic()
-}
+// Deprecated: use NewMPSImageArithmetic instead.
+var NewImageArithmetic = NewMPSImageArithmetic
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageArithmeticWithCoder(aDecoder foundation.INSCoder) MPSImageArithmetic {
@@ -151,12 +135,8 @@ func NewMPSImageArithmeticWithCoder(aDecoder foundation.INSCoder) MPSImageArithm
 	return MPSImageArithmeticFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageArithmeticWithCoder] instead.
-//
-//go:fix inline
-func NewImageArithmeticWithCoder(aDecoder foundation.INSCoder) MPSImageArithmetic {
-	return NewMPSImageArithmeticWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageArithmeticWithCoder instead.
+var NewImageArithmeticWithCoder = NewMPSImageArithmeticWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
 func NewMPSImageArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageArithmetic {
@@ -165,12 +145,8 @@ func NewMPSImageArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device m
 	return MPSImageArithmeticFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageArithmeticWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageArithmetic {
-	return NewMPSImageArithmeticWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageArithmeticWithCoderDevice instead.
+var NewImageArithmeticWithCoderDevice = NewMPSImageArithmeticWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(device:)
 func NewMPSImageArithmeticWithDevice(device metal.MTLDevice) MPSImageArithmetic {
@@ -179,12 +155,8 @@ func NewMPSImageArithmeticWithDevice(device metal.MTLDevice) MPSImageArithmetic 
 	return MPSImageArithmeticFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageArithmeticWithDevice] instead.
-//
-//go:fix inline
-func NewImageArithmeticWithDevice(device metal.MTLDevice) MPSImageArithmetic {
-	return NewMPSImageArithmeticWithDevice(device)
-}
+// Deprecated: use NewMPSImageArithmeticWithDevice instead.
+var NewImageArithmeticWithDevice = NewMPSImageArithmeticWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageArithmetic/bias
 func (i MPSImageArithmetic) Bias() float32 {
@@ -204,15 +176,6 @@ func (i MPSImageArithmetic) SetPrimaryScale(value float32) {
 	objc.Send[struct{}](i.ID, objc.Sel("setPrimaryScale:"), value)
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageArithmetic/primaryStrideInPixels
-func (i MPSImageArithmetic) PrimaryStrideInPixels() metal.MTLSize {
-	rv := objc.Send[metal.MTLSize](i.ID, objc.Sel("primaryStrideInPixels"))
-	return metal.MTLSize(rv)
-}
-func (i MPSImageArithmetic) SetPrimaryStrideInPixels(value metal.MTLSize) {
-	objc.Send[struct{}](i.ID, objc.Sel("setPrimaryStrideInPixels:"), value)
-}
-
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageArithmetic/secondaryScale
 func (i MPSImageArithmetic) SecondaryScale() float32 {
 	rv := objc.Send[float32](i.ID, objc.Sel("secondaryScale"))
@@ -220,15 +183,6 @@ func (i MPSImageArithmetic) SecondaryScale() float32 {
 }
 func (i MPSImageArithmetic) SetSecondaryScale(value float32) {
 	objc.Send[struct{}](i.ID, objc.Sel("setSecondaryScale:"), value)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageArithmetic/secondaryStrideInPixels
-func (i MPSImageArithmetic) SecondaryStrideInPixels() metal.MTLSize {
-	rv := objc.Send[metal.MTLSize](i.ID, objc.Sel("secondaryStrideInPixels"))
-	return metal.MTLSize(rv)
-}
-func (i MPSImageArithmetic) SetSecondaryStrideInPixels(value metal.MTLSize) {
-	objc.Send[struct{}](i.ID, objc.Sel("setSecondaryStrideInPixels:"), value)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageArithmetic/maximumValue

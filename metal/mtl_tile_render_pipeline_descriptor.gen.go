@@ -97,8 +97,6 @@ func (mc MTLTileRenderPipelineDescriptorClass) Alloc() MTLTileRenderPipelineDesc
 //
 //   - [MTLTileRenderPipelineDescriptor.PreloadedLibraries]
 //   - [MTLTileRenderPipelineDescriptor.SetPreloadedLibraries]
-//   - [MTLTileRenderPipelineDescriptor.RequiredThreadsPerThreadgroup]
-//   - [MTLTileRenderPipelineDescriptor.SetRequiredThreadsPerThreadgroup]
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTileRenderPipelineDescriptor
 type MTLTileRenderPipelineDescriptor struct {
@@ -169,8 +167,6 @@ func MTLTileRenderPipelineDescriptorFromID(id objc.ID) MTLTileRenderPipelineDesc
 //
 //   - [IMTLTileRenderPipelineDescriptor.PreloadedLibraries]
 //   - [IMTLTileRenderPipelineDescriptor.SetPreloadedLibraries]
-//   - [IMTLTileRenderPipelineDescriptor.RequiredThreadsPerThreadgroup]
-//   - [IMTLTileRenderPipelineDescriptor.SetRequiredThreadsPerThreadgroup]
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTileRenderPipelineDescriptor
 type IMTLTileRenderPipelineDescriptor interface {
@@ -240,8 +236,6 @@ type IMTLTileRenderPipelineDescriptor interface {
 
 	PreloadedLibraries() []objectivec.IObject
 	SetPreloadedLibraries(value []objectivec.IObject)
-	RequiredThreadsPerThreadgroup() MTLSize
-	SetRequiredThreadsPerThreadgroup(value MTLSize)
 }
 
 // Init initializes the instance.
@@ -263,12 +257,8 @@ func NewMTLTileRenderPipelineDescriptor() MTLTileRenderPipelineDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLTileRenderPipelineDescriptor] instead.
-//
-//go:fix inline
-func NewTileRenderPipelineDescriptor() MTLTileRenderPipelineDescriptor {
-	return NewMTLTileRenderPipelineDescriptor()
-}
+// Deprecated: use NewMTLTileRenderPipelineDescriptor instead.
+var NewTileRenderPipelineDescriptor = NewMTLTileRenderPipelineDescriptor
 
 // Specifies the default rendering pipeline state values for the descriptor.
 //
@@ -468,21 +458,4 @@ func (t MTLTileRenderPipelineDescriptor) PreloadedLibraries() []objectivec.IObje
 }
 func (t MTLTileRenderPipelineDescriptor) SetPreloadedLibraries(value []objectivec.IObject) {
 	objc.Send[struct{}](t.ID, objc.Sel("setPreloadedLibraries:"), objectivec.IObjectSliceToNSArray(value))
-}
-
-// # Discussion
-//
-// Sets the required threads-per-threadgroup during tile dispatches. The
-// `threadsPerTile` argument of any tile dispatch must match to this value if
-// it is set. Optional, unless the pipeline is going to use CooperativeTensors
-// in which case this must be set. Setting this to a size of 0 in every
-// dimension disables this property
-//
-// See: https://developer.apple.com/documentation/Metal/MTLTileRenderPipelineDescriptor/requiredThreadsPerThreadgroup
-func (t MTLTileRenderPipelineDescriptor) RequiredThreadsPerThreadgroup() MTLSize {
-	rv := objc.Send[MTLSize](t.ID, objc.Sel("requiredThreadsPerThreadgroup"))
-	return MTLSize(rv)
-}
-func (t MTLTileRenderPipelineDescriptor) SetRequiredThreadsPerThreadgroup(value MTLSize) {
-	objc.Send[struct{}](t.ID, objc.Sel("setRequiredThreadsPerThreadgroup:"), value)
 }

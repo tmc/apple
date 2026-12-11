@@ -113,19 +113,15 @@ func NewAVCoordinatedPlaybackParticipant() AVCoordinatedPlaybackParticipant {
 	return rv
 }
 
-// Deprecated: Use [NewAVCoordinatedPlaybackParticipant] instead.
-//
-//go:fix inline
-func NewCoordinatedPlaybackParticipant() AVCoordinatedPlaybackParticipant {
-	return NewAVCoordinatedPlaybackParticipant()
-}
+// Deprecated: use NewAVCoordinatedPlaybackParticipant instead.
+var NewCoordinatedPlaybackParticipant = NewAVCoordinatedPlaybackParticipant
 
 // A unique identifier for the participant.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackParticipant/identifier
 func (c AVCoordinatedPlaybackParticipant) Identifier() foundation.NSUUID {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("identifier"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSUUID](c.ID, objc.Sel("identifier"))
+	return foundation.NSUUID(rv)
 }
 
 // A Boolean value that indicates whether the participant is ready to start

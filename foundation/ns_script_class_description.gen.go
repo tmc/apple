@@ -249,12 +249,8 @@ func NewNSScriptClassDescription() NSScriptClassDescription {
 	return rv
 }
 
-// Deprecated: Use [NewNSScriptClassDescription] instead.
-//
-//go:fix inline
-func NewScriptClassDescription() NSScriptClassDescription {
-	return NewNSScriptClassDescription()
-}
+// Deprecated: use NewNSScriptClassDescription instead.
+var NewScriptClassDescription = NewNSScriptClassDescription
 
 // Returns the class description for the specified class or, if it is not
 // scriptable, for the first superclass that is.
@@ -273,12 +269,8 @@ func NewNSScriptClassDescriptionForClass(aClass objc.Class) NSScriptClassDescrip
 	return NSScriptClassDescriptionFromID(rv)
 }
 
-// Deprecated: Use [NewNSScriptClassDescriptionForClass] instead.
-//
-//go:fix inline
-func NewScriptClassDescriptionForClass(aClass objc.Class) NSScriptClassDescription {
-	return NewNSScriptClassDescriptionForClass(aClass)
-}
+// Deprecated: use NewNSScriptClassDescriptionForClass instead.
+var NewScriptClassDescriptionForClass = NewNSScriptClassDescriptionForClass
 
 // Initializes and returns a newly allocated instance of
 // [NSScriptClassDescription].
@@ -311,12 +303,8 @@ func NewNSScriptClassDescriptionWithSuiteNameClassNameDictionary(suiteName strin
 	return NSScriptClassDescriptionFromID(rv)
 }
 
-// Deprecated: Use [NewNSScriptClassDescriptionWithSuiteNameClassNameDictionary] instead.
-//
-//go:fix inline
-func NewScriptClassDescriptionWithSuiteNameClassNameDictionary(suiteName string, className string, classDeclaration INSDictionary) NSScriptClassDescription {
-	return NewNSScriptClassDescriptionWithSuiteNameClassNameDictionary(suiteName, className, classDeclaration)
-}
+// Deprecated: use NewNSScriptClassDescriptionWithSuiteNameClassNameDictionary instead.
+var NewScriptClassDescriptionWithSuiteNameClassNameDictionary = NewNSScriptClassDescriptionWithSuiteNameClassNameDictionary
 
 // Initializes and returns a newly allocated instance of
 // [NSScriptClassDescription].

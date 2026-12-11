@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -47,8 +46,6 @@ func (ac AVDelegatingPlaybackCoordinatorPlayCommandClass) Alloc() AVDelegatingPl
 // # Accessing command details
 //
 //   - [AVDelegatingPlaybackCoordinatorPlayCommand.Rate]: A rate to use when starting playback.
-//   - [AVDelegatingPlaybackCoordinatorPlayCommand.ItemTime]: A time in the item timeline to use to begin playback.
-//   - [AVDelegatingPlaybackCoordinatorPlayCommand.HostClockTime]: A host clock time to use to begin playback.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorPlayCommand
 type AVDelegatingPlaybackCoordinatorPlayCommand struct {
@@ -70,8 +67,6 @@ func AVDelegatingPlaybackCoordinatorPlayCommandFromID(id objc.ID) AVDelegatingPl
 // # Accessing command details
 //
 //   - [IAVDelegatingPlaybackCoordinatorPlayCommand.Rate]: A rate to use when starting playback.
-//   - [IAVDelegatingPlaybackCoordinatorPlayCommand.ItemTime]: A time in the item timeline to use to begin playback.
-//   - [IAVDelegatingPlaybackCoordinatorPlayCommand.HostClockTime]: A host clock time to use to begin playback.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorPlayCommand
 type IAVDelegatingPlaybackCoordinatorPlayCommand interface {
@@ -81,10 +76,6 @@ type IAVDelegatingPlaybackCoordinatorPlayCommand interface {
 
 	// A rate to use when starting playback.
 	Rate() float32
-	// A time in the item timeline to use to begin playback.
-	ItemTime() coremedia.CMTime
-	// A host clock time to use to begin playback.
-	HostClockTime() coremedia.CMTime
 }
 
 // Init initializes the instance.
@@ -106,12 +97,8 @@ func NewAVDelegatingPlaybackCoordinatorPlayCommand() AVDelegatingPlaybackCoordin
 	return rv
 }
 
-// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorPlayCommand] instead.
-//
-//go:fix inline
-func NewDelegatingPlaybackCoordinatorPlayCommand() AVDelegatingPlaybackCoordinatorPlayCommand {
-	return NewAVDelegatingPlaybackCoordinatorPlayCommand()
-}
+// Deprecated: use NewAVDelegatingPlaybackCoordinatorPlayCommand instead.
+var NewDelegatingPlaybackCoordinatorPlayCommand = NewAVDelegatingPlaybackCoordinatorPlayCommand
 
 // A rate to use when starting playback.
 //
@@ -123,20 +110,4 @@ func NewDelegatingPlaybackCoordinatorPlayCommand() AVDelegatingPlaybackCoordinat
 func (d AVDelegatingPlaybackCoordinatorPlayCommand) Rate() float32 {
 	rv := objc.Send[float32](d.ID, objc.Sel("rate"))
 	return rv
-}
-
-// A time in the item timeline to use to begin playback.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorPlayCommand/itemTime
-func (d AVDelegatingPlaybackCoordinatorPlayCommand) ItemTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](d.ID, objc.Sel("itemTime"))
-	return coremedia.CMTime(rv)
-}
-
-// A host clock time to use to begin playback.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorPlayCommand/hostClockTime
-func (d AVDelegatingPlaybackCoordinatorPlayCommand) HostClockTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](d.ID, objc.Sel("hostClockTime"))
-	return coremedia.CMTime(rv)
 }

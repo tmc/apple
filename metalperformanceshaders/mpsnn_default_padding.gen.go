@@ -103,12 +103,8 @@ func NewMPSNNDefaultPadding() MPSNNDefaultPadding {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNDefaultPadding] instead.
-//
-//go:fix inline
-func NewDefaultPadding() MPSNNDefaultPadding {
-	return NewMPSNNDefaultPadding()
-}
+// Deprecated: use NewMPSNNDefaultPadding instead.
+var NewDefaultPadding = NewMPSNNDefaultPadding
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNDefaultPadding/init(method:)
 func NewMPSNNDefaultPaddingWithMethod(method MPSNNPaddingMethod) MPSNNDefaultPadding {
@@ -116,12 +112,8 @@ func NewMPSNNDefaultPaddingWithMethod(method MPSNNPaddingMethod) MPSNNDefaultPad
 	return MPSNNDefaultPaddingFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNDefaultPaddingWithMethod] instead.
-//
-//go:fix inline
-func NewDefaultPaddingWithMethod(method MPSNNPaddingMethod) MPSNNDefaultPadding {
-	return NewMPSNNDefaultPaddingWithMethod(method)
-}
+// Deprecated: use NewMPSNNDefaultPaddingWithMethod instead.
+var NewDefaultPaddingWithMethod = NewMPSNNDefaultPaddingWithMethod
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNDefaultPadding/label()
 func (d MPSNNDefaultPadding) Label() string {

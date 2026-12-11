@@ -252,12 +252,8 @@ func NewCIFilter() CIFilter {
 	return rv
 }
 
-// Deprecated: Use [NewCIFilter] instead.
-//
-//go:fix inline
-func NewFilter() CIFilter {
-	return NewCIFilter()
-}
+// Deprecated: use NewCIFilter instead.
+var NewFilter = NewCIFilter
 
 // Creates a filter from a Core Video pixel buffer.
 //
@@ -300,12 +296,8 @@ func NewCIFilterWithCVPixelBufferPropertiesOptions(pixelBuffer corevideo.CVImage
 	return CIFilterFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterWithCVPixelBufferPropertiesOptions] instead.
-//
-//go:fix inline
-func NewFilterWithCVPixelBufferPropertiesOptions(pixelBuffer corevideo.CVImageBufferRef, properties foundation.INSDictionary, options foundation.INSDictionary) CIFilter {
-	return NewCIFilterWithCVPixelBufferPropertiesOptions(pixelBuffer, properties, options)
-}
+// Deprecated: use NewCIFilterWithCVPixelBufferPropertiesOptions instead.
+var NewFilterWithCVPixelBufferPropertiesOptions = NewCIFilterWithCVPixelBufferPropertiesOptions
 
 // See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/init(coder:)
 func NewCIFilterWithCoder(coder foundation.INSCoder) CIFilter {
@@ -314,12 +306,8 @@ func NewCIFilterWithCoder(coder foundation.INSCoder) CIFilter {
 	return CIFilterFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterWithCoder] instead.
-//
-//go:fix inline
-func NewFilterWithCoder(coder foundation.INSCoder) CIFilter {
-	return NewCIFilterWithCoder(coder)
-}
+// Deprecated: use NewCIFilterWithCoder instead.
+var NewFilterWithCoder = NewCIFilterWithCoder
 
 // Creates a filter that allows the processing of RAW images.
 //
@@ -356,12 +344,8 @@ func NewCIFilterWithImageDataOptions(data foundation.NSData, options foundation.
 	return CIFilterFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterWithImageDataOptions] instead.
-//
-//go:fix inline
-func NewFilterWithImageDataOptions(data foundation.NSData, options foundation.INSDictionary) CIFilter {
-	return NewCIFilterWithImageDataOptions(data, options)
-}
+// Deprecated: use NewCIFilterWithImageDataOptions instead.
+var NewFilterWithImageDataOptions = NewCIFilterWithImageDataOptions
 
 // Creates a filter that allows the processing of RAW images.
 //
@@ -398,12 +382,8 @@ func NewCIFilterWithImageURLOptions(url foundation.NSURL, options foundation.INS
 	return CIFilterFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterWithImageURLOptions] instead.
-//
-//go:fix inline
-func NewFilterWithImageURLOptions(url foundation.NSURL, options foundation.INSDictionary) CIFilter {
-	return NewCIFilterWithImageURLOptions(url, options)
-}
+// Deprecated: use NewCIFilterWithImageURLOptions instead.
+var NewFilterWithImageURLOptions = NewCIFilterWithImageURLOptions
 
 // Creates a [CIFilter] object for a specific kind of filter.
 //
@@ -431,12 +411,8 @@ func NewCIFilterWithName(name string) CIFilter {
 	return CIFilterFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterWithName] instead.
-//
-//go:fix inline
-func NewFilterWithName(name string) CIFilter {
-	return NewCIFilterWithName(name)
-}
+// Deprecated: use NewCIFilterWithName instead.
+var NewFilterWithName = NewCIFilterWithName
 
 // Creates a [CIFilter] object for a specific kind of filter and initializes
 // the input values.
@@ -468,12 +444,8 @@ func NewCIFilterWithNameWithInputParameters(name string, params foundation.INSDi
 	return CIFilterFromID(rv)
 }
 
-// Deprecated: Use [NewCIFilterWithNameWithInputParameters] instead.
-//
-//go:fix inline
-func NewFilterWithNameWithInputParameters(name string, params foundation.INSDictionary) CIFilter {
-	return NewCIFilterWithNameWithInputParameters(name, params)
-}
+// Deprecated: use NewCIFilterWithNameWithInputParameters instead.
+var NewFilterWithNameWithInputParameters = NewCIFilterWithNameWithInputParameters
 
 // Sets all input values for a filter to default values.
 //
@@ -763,8 +735,8 @@ func (_CIFilterClass CIFilterClass) LocalizedDescriptionForFilterName(filterName
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/localizedReferenceDocumentation(forFilterName:)
 func (_CIFilterClass CIFilterClass) LocalizedReferenceDocumentationForFilterName(filterName string) foundation.NSURL {
-	rv := objc.Send[objc.ID](objc.ID(_CIFilterClass.class), objc.Sel("localizedReferenceDocumentationForFilterName:"), objc.String(filterName))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](objc.ID(_CIFilterClass.class), objc.Sel("localizedReferenceDocumentationForFilterName:"), objc.String(filterName))
+	return foundation.NSURL(rv)
 }
 
 // See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/areaAlphaWeightedHistogram()

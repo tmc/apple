@@ -121,12 +121,8 @@ func NewNSDecimalNumberHandler() NSDecimalNumberHandler {
 	return rv
 }
 
-// Deprecated: Use [NewNSDecimalNumberHandler] instead.
-//
-//go:fix inline
-func NewDecimalNumberHandler() NSDecimalNumberHandler {
-	return NewNSDecimalNumberHandler()
-}
+// Deprecated: use NewNSDecimalNumberHandler instead.
+var NewDecimalNumberHandler = NewNSDecimalNumberHandler
 
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalNumberHandler/init(coder:)
 func NewNSDecimalNumberHandlerWithCoder(coder INSCoder) NSDecimalNumberHandler {
@@ -135,12 +131,8 @@ func NewNSDecimalNumberHandlerWithCoder(coder INSCoder) NSDecimalNumberHandler {
 	return NSDecimalNumberHandlerFromID(rv)
 }
 
-// Deprecated: Use [NewNSDecimalNumberHandlerWithCoder] instead.
-//
-//go:fix inline
-func NewDecimalNumberHandlerWithCoder(coder INSCoder) NSDecimalNumberHandler {
-	return NewNSDecimalNumberHandlerWithCoder(coder)
-}
+// Deprecated: use NewNSDecimalNumberHandlerWithCoder instead.
+var NewDecimalNumberHandlerWithCoder = NewNSDecimalNumberHandlerWithCoder
 
 // Returns an [NSDecimalNumberHandler] object initialized so it behaves as
 // specified by the method’s arguments.
@@ -184,12 +176,8 @@ func NewNSDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverfl
 	return NSDecimalNumberHandlerFromID(rv)
 }
 
-// Deprecated: Use [NewNSDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero] instead.
-//
-//go:fix inline
-func NewDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero(roundingMode NSRoundingMode, scale int16, exact bool, overflow bool, underflow bool, divideByZero bool) NSDecimalNumberHandler {
-	return NewNSDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero(roundingMode, scale, exact, overflow, underflow, divideByZero)
-}
+// Deprecated: use NewNSDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero instead.
+var NewDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero = NewNSDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero
 
 // Returns an [NSDecimalNumberHandler] object initialized so it behaves as
 // specified by the method’s arguments.

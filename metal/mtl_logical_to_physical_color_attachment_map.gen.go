@@ -104,12 +104,8 @@ func NewMTLLogicalToPhysicalColorAttachmentMap() MTLLogicalToPhysicalColorAttach
 	return rv
 }
 
-// Deprecated: Use [NewMTLLogicalToPhysicalColorAttachmentMap] instead.
-//
-//go:fix inline
-func NewLogicalToPhysicalColorAttachmentMap() MTLLogicalToPhysicalColorAttachmentMap {
-	return NewMTLLogicalToPhysicalColorAttachmentMap()
-}
+// Deprecated: use NewMTLLogicalToPhysicalColorAttachmentMap instead.
+var NewLogicalToPhysicalColorAttachmentMap = NewMTLLogicalToPhysicalColorAttachmentMap
 
 // See: https://developer.apple.com/documentation/Metal/MTLLogicalToPhysicalColorAttachmentMap/reset()
 func (l MTLLogicalToPhysicalColorAttachmentMap) Reset() {

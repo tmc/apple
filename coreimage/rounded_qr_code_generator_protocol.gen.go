@@ -145,8 +145,8 @@ func (o CIRoundedQRCodeGeneratorObject) SetCorrectionLevel(value string) {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIRoundedQRCodeGenerator/message
 func (o CIRoundedQRCodeGeneratorObject) Message() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("message"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("message"))
+	return foundation.NSData(rv)
 }
 
 func (o CIRoundedQRCodeGeneratorObject) SetMessage(value foundation.NSData) {

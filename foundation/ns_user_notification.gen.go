@@ -291,12 +291,8 @@ func NewNSUserNotification() NSUserNotification {
 	return rv
 }
 
-// Deprecated: Use [NewNSUserNotification] instead.
-//
-//go:fix inline
-func NewUserNotification() NSUserNotification {
-	return NewNSUserNotification()
-}
+// Deprecated: use NewNSUserNotification instead.
+var NewUserNotification = NewNSUserNotification
 
 // Specifies the title of the notification.
 //
@@ -503,8 +499,9 @@ func (u NSUserNotification) SetDeliveryDate(value INSDate) {
 // The notification center will set this value if a notification is put in the
 // scheduled list and the delivery time arrives.
 //
-// If the notification is delivered directly using the [deliver(_:)] method of
-// the [NSUserNotificationCenter] class, this value is set to the
+// If the notification is delivered directly using the
+// [NSUserNotificationCenter.DeliverNotification] method of the
+// [NSUserNotificationCenter] class, this value is set to the
 // [NSUserNotification.DeliveryDate] value. If the
 // [NSUserNotification.DeliveryDate] value `nil` this value is set to the
 // current date.
@@ -512,8 +509,6 @@ func (u NSUserNotification) SetDeliveryDate(value INSDate) {
 // This value is used to sort the list of notifications in the user interface.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserNotification/actualDeliveryDate
-//
-// [deliver(_:)]: https://developer.apple.com/documentation/Foundation/NSUserNotificationCenter/deliver(_:)
 func (u NSUserNotification) ActualDeliveryDate() INSDate {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("actualDeliveryDate"))
 	return NSDateFromID(objc.ID(rv))

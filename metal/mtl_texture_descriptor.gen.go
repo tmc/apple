@@ -235,12 +235,8 @@ func NewMTLTextureDescriptor() MTLTextureDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLTextureDescriptor] instead.
-//
-//go:fix inline
-func NewTextureDescriptor() MTLTextureDescriptor {
-	return NewMTLTextureDescriptor()
-}
+// Deprecated: use NewMTLTextureDescriptor instead.
+var NewTextureDescriptor = NewMTLTextureDescriptor
 
 // Creates a texture descriptor object for a 2D texture.
 //

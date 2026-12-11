@@ -234,12 +234,8 @@ func NewIOBluetoothHandsFreeDevice() IOBluetoothHandsFreeDevice {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothHandsFreeDevice] instead.
-//
-//go:fix inline
-func NewBluetoothHandsFreeDevice() IOBluetoothHandsFreeDevice {
-	return NewIOBluetoothHandsFreeDevice()
-}
+// Deprecated: use NewIOBluetoothHandsFreeDevice instead.
+var NewBluetoothHandsFreeDevice = NewIOBluetoothHandsFreeDevice
 
 // Creates an object to manage phone calls on a hands-free Bluetooth device.
 //
@@ -255,12 +251,8 @@ func NewIOBluetoothHandsFreeDeviceWithDeviceDelegate(device IIOBluetoothDevice, 
 	return IOBluetoothHandsFreeDeviceFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothHandsFreeDeviceWithDeviceDelegate] instead.
-//
-//go:fix inline
-func NewBluetoothHandsFreeDeviceWithDeviceDelegate(device IIOBluetoothDevice, delegate objectivec.IObject) IOBluetoothHandsFreeDevice {
-	return NewIOBluetoothHandsFreeDeviceWithDeviceDelegate(device, delegate)
-}
+// Deprecated: use NewIOBluetoothHandsFreeDeviceWithDeviceDelegate instead.
+var NewBluetoothHandsFreeDeviceWithDeviceDelegate = NewIOBluetoothHandsFreeDeviceWithDeviceDelegate
 
 // Accepts an incoming call.
 //

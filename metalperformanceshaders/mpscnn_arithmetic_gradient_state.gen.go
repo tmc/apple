@@ -86,12 +86,8 @@ func NewMPSCNNArithmeticGradientState() MPSCNNArithmeticGradientState {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientState] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientState() MPSCNNArithmeticGradientState {
-	return NewMPSCNNArithmeticGradientState()
-}
+// Deprecated: use NewMPSCNNArithmeticGradientState instead.
+var NewCNNArithmeticGradientState = NewMPSCNNArithmeticGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSCNNArithmeticGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNArithmeticGradientState {
@@ -100,12 +96,8 @@ func NewMPSCNNArithmeticGradientStateWithDeviceBufferSize(device metal.MTLDevice
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithDeviceBufferSize] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNArithmeticGradientState {
-	return NewMPSCNNArithmeticGradientStateWithDeviceBufferSize(device, bufferSize)
-}
+// Deprecated: use NewMPSCNNArithmeticGradientStateWithDeviceBufferSize instead.
+var NewCNNArithmeticGradientStateWithDeviceBufferSize = NewMPSCNNArithmeticGradientStateWithDeviceBufferSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSCNNArithmeticGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNArithmeticGradientState {
@@ -114,12 +106,8 @@ func NewMPSCNNArithmeticGradientStateWithDeviceResourceList(device metal.MTLDevi
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithDeviceResourceList] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNArithmeticGradientState {
-	return NewMPSCNNArithmeticGradientStateWithDeviceResourceList(device, resourceList)
-}
+// Deprecated: use NewMPSCNNArithmeticGradientStateWithDeviceResourceList instead.
+var NewCNNArithmeticGradientStateWithDeviceResourceList = NewMPSCNNArithmeticGradientStateWithDeviceResourceList
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNArithmeticGradientState {
@@ -128,12 +116,8 @@ func NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor(device metal.MT
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNArithmeticGradientState {
-	return NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor instead.
+var NewCNNArithmeticGradientStateWithDeviceTextureDescriptor = NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSCNNArithmeticGradientStateWithResource(resource metal.MTLResource) MPSCNNArithmeticGradientState {
@@ -142,12 +126,8 @@ func NewMPSCNNArithmeticGradientStateWithResource(resource metal.MTLResource) MP
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithResource] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientStateWithResource(resource metal.MTLResource) MPSCNNArithmeticGradientState {
-	return NewMPSCNNArithmeticGradientStateWithResource(resource)
-}
+// Deprecated: use NewMPSCNNArithmeticGradientStateWithResource instead.
+var NewCNNArithmeticGradientStateWithResource = NewMPSCNNArithmeticGradientStateWithResource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSCNNArithmeticGradientStateWithResources(resources []objectivec.IObject) MPSCNNArithmeticGradientState {
@@ -156,9 +136,5 @@ func NewMPSCNNArithmeticGradientStateWithResources(resources []objectivec.IObjec
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithResources] instead.
-//
-//go:fix inline
-func NewCNNArithmeticGradientStateWithResources(resources []objectivec.IObject) MPSCNNArithmeticGradientState {
-	return NewMPSCNNArithmeticGradientStateWithResources(resources)
-}
+// Deprecated: use NewMPSCNNArithmeticGradientStateWithResources instead.
+var NewCNNArithmeticGradientStateWithResources = NewMPSCNNArithmeticGradientStateWithResources

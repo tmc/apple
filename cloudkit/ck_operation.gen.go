@@ -106,8 +106,7 @@ func (cc CKOperationClass) Alloc() CKOperation {
 //   - [CKOperation.SetConfiguration]
 //   - [CKOperation.Group]: The operation’s group.
 //   - [CKOperation.SetGroup]
-//   - [CKOperation.LongLivedOperationWasPersistedBlock]: The closure to execute when the server begins to store callbacks for the long-lived operation.
-//   - [CKOperation.SetLongLivedOperationWasPersistedBlock]
+//   - [CKOperation.SetLongLivedOperationWasPersistedBlock]: The closure to execute when the server begins to store callbacks for the long-lived operation.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKOperation
 //
@@ -140,8 +139,7 @@ func CKOperationFromID(id objc.ID) CKOperation {
 //   - [ICKOperation.SetConfiguration]
 //   - [ICKOperation.Group]: The operation’s group.
 //   - [ICKOperation.SetGroup]
-//   - [ICKOperation.LongLivedOperationWasPersistedBlock]: The closure to execute when the server begins to store callbacks for the long-lived operation.
-//   - [ICKOperation.SetLongLivedOperationWasPersistedBlock]
+//   - [ICKOperation.SetLongLivedOperationWasPersistedBlock]: The closure to execute when the server begins to store callbacks for the long-lived operation.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKOperation
 type ICKOperation interface {
@@ -162,7 +160,6 @@ type ICKOperation interface {
 	Group() ICKOperationGroup
 	SetGroup(value ICKOperationGroup)
 	// The closure to execute when the server begins to store callbacks for the long-lived operation.
-	LongLivedOperationWasPersistedBlock() VoidHandler
 	SetLongLivedOperationWasPersistedBlock(value VoidHandler)
 
 	// A Boolean value that indicates whether the operation can send data over the cellular network.
@@ -248,11 +245,6 @@ func (c CKOperation) SetGroup(value ICKOperationGroup) {
 // See: https://developer.apple.com/documentation/CloudKit/CKOperation/longLivedOperationWasPersistedBlock
 //
 // [fetchAllLongLivedOperationIDsWithCompletionHandler:]: https://developer.apple.com/documentation/CloudKit/CKContainer/fetchAllLongLivedOperationIDsWithCompletionHandler:
-func (c CKOperation) LongLivedOperationWasPersistedBlock() VoidHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("longLivedOperationWasPersistedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKOperation) SetLongLivedOperationWasPersistedBlock(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()

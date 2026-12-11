@@ -105,12 +105,8 @@ func NewMTLFunctionReflection() MTLFunctionReflection {
 	return rv
 }
 
-// Deprecated: Use [NewMTLFunctionReflection] instead.
-//
-//go:fix inline
-func NewFunctionReflection() MTLFunctionReflection {
-	return NewMTLFunctionReflection()
-}
+// Deprecated: use NewMTLFunctionReflection instead.
+var NewFunctionReflection = NewMTLFunctionReflection
 
 // Provides a list of inputs and outputs of the function.
 //

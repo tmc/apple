@@ -80,12 +80,8 @@ func NewMPSNNReductionColumnMinNode() MPSNNReductionColumnMinNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReductionColumnMinNode] instead.
-//
-//go:fix inline
-func NewReductionColumnMinNode() MPSNNReductionColumnMinNode {
-	return NewMPSNNReductionColumnMinNode()
-}
+// Deprecated: use NewMPSNNReductionColumnMinNode instead.
+var NewReductionColumnMinNode = NewMPSNNReductionColumnMinNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
 func NewMPSNNReductionColumnMinNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionColumnMinNode {
@@ -94,9 +90,5 @@ func NewMPSNNReductionColumnMinNodeWithSource(sourceNode IMPSNNImageNode) MPSNNR
 	return MPSNNReductionColumnMinNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReductionColumnMinNodeWithSource] instead.
-//
-//go:fix inline
-func NewReductionColumnMinNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionColumnMinNode {
-	return NewMPSNNReductionColumnMinNodeWithSource(sourceNode)
-}
+// Deprecated: use NewMPSNNReductionColumnMinNodeWithSource instead.
+var NewReductionColumnMinNodeWithSource = NewMPSNNReductionColumnMinNodeWithSource

@@ -160,12 +160,8 @@ func NewMPSImageDescriptor() MPSImageDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageDescriptor] instead.
-//
-//go:fix inline
-func NewImageDescriptor() MPSImageDescriptor {
-	return NewMPSImageDescriptor()
-}
+// Deprecated: use NewMPSImageDescriptor instead.
+var NewImageDescriptor = NewMPSImageDescriptor
 
 // Creates an image descriptor for a single image.
 //
@@ -187,12 +183,8 @@ func NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFor
 	return MPSImageDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels] instead.
-//
-//go:fix inline
-func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint) MPSImageDescriptor {
-	return NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat, width, height, featureChannels)
-}
+// Deprecated: use NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels instead.
+var NewImageDescriptorWithChannelFormatWidthHeightFeatureChannels = NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels
 
 // Creates an image descriptor for an image container with options to set
 // texture usage and batch size (number of images).
@@ -219,12 +211,8 @@ func NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfIma
 	return MPSImageDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage] instead.
-//
-//go:fix inline
-func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint, numberOfImages uint, usage metal.MTLTextureUsage) MPSImageDescriptor {
-	return NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage(channelFormat, width, height, featureChannels, numberOfImages, usage)
-}
+// Deprecated: use NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage instead.
+var NewImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage = NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage
 
 // The width of the image.
 //

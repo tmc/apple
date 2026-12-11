@@ -86,12 +86,8 @@ func NewMPSCNNNeuronPower() MPSCNNNeuronPower {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPower] instead.
-//
-//go:fix inline
-func NewCNNNeuronPower() MPSCNNNeuronPower {
-	return NewMPSCNNNeuronPower()
-}
+// Deprecated: use NewMPSCNNNeuronPower instead.
+var NewCNNNeuronPower = NewMPSCNNNeuronPower
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNNeuronPowerWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronPower {
@@ -100,12 +96,8 @@ func NewMPSCNNNeuronPowerWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronPow
 	return MPSCNNNeuronPowerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPowerWithCoder] instead.
-//
-//go:fix inline
-func NewCNNNeuronPowerWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronPower {
-	return NewMPSCNNNeuronPowerWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNNeuronPowerWithCoder instead.
+var NewCNNNeuronPowerWithCoder = NewMPSCNNNeuronPowerWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
 func NewMPSCNNNeuronPowerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronPower {
@@ -114,12 +106,8 @@ func NewMPSCNNNeuronPowerWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSCNNNeuronPowerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPowerWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNNeuronPowerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronPower {
-	return NewMPSCNNNeuronPowerWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNNeuronPowerWithCoderDevice instead.
+var NewCNNNeuronPowerWithCoderDevice = NewMPSCNNNeuronPowerWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNNeuronPowerWithDevice(device metal.MTLDevice) MPSCNNNeuronPower {
@@ -128,12 +116,8 @@ func NewMPSCNNNeuronPowerWithDevice(device metal.MTLDevice) MPSCNNNeuronPower {
 	return MPSCNNNeuronPowerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPowerWithDevice] instead.
-//
-//go:fix inline
-func NewCNNNeuronPowerWithDevice(device metal.MTLDevice) MPSCNNNeuronPower {
-	return NewMPSCNNNeuronPowerWithDevice(device)
-}
+// Deprecated: use NewMPSCNNNeuronPowerWithDevice instead.
+var NewCNNNeuronPowerWithDevice = NewMPSCNNNeuronPowerWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronPower/init(device:a:b:c:)
 func NewMPSCNNNeuronPowerWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronPower {
@@ -142,12 +126,8 @@ func NewMPSCNNNeuronPowerWithDeviceABC(device metal.MTLDevice, a float32, b floa
 	return MPSCNNNeuronPowerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPowerWithDeviceABC] instead.
-//
-//go:fix inline
-func NewCNNNeuronPowerWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronPower {
-	return NewMPSCNNNeuronPowerWithDeviceABC(device, a, b, c)
-}
+// Deprecated: use NewMPSCNNNeuronPowerWithDeviceABC instead.
+var NewCNNNeuronPowerWithDeviceABC = NewMPSCNNNeuronPowerWithDeviceABC
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
 func NewMPSCNNNeuronPowerWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPower {
@@ -156,9 +136,5 @@ func NewMPSCNNNeuronPowerWithDeviceNeuronDescriptor(device metal.MTLDevice, neur
 	return MPSCNNNeuronPowerFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNNeuronPowerWithDeviceNeuronDescriptor] instead.
-//
-//go:fix inline
-func NewCNNNeuronPowerWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPower {
-	return NewMPSCNNNeuronPowerWithDeviceNeuronDescriptor(device, neuronDescriptor)
-}
+// Deprecated: use NewMPSCNNNeuronPowerWithDeviceNeuronDescriptor instead.
+var NewCNNNeuronPowerWithDeviceNeuronDescriptor = NewMPSCNNNeuronPowerWithDeviceNeuronDescriptor

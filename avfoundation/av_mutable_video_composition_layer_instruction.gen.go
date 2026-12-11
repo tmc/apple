@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -46,10 +45,6 @@ func (ac AVMutableVideoCompositionLayerInstructionClass) Alloc() AVMutableVideoC
 // An object used to modify the transform, cropping, and opacity ramps applied
 // to a given track in a mutable composition.
 //
-// # Configuring a track ID
-//
-//   - [AVMutableVideoCompositionLayerInstruction.SetTrackID]: The track identifier of the source track to which the compositor applies the instruction.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionLayerInstruction
 type AVMutableVideoCompositionLayerInstruction struct {
 	AVVideoCompositionLayerInstruction
@@ -68,18 +63,9 @@ func AVMutableVideoCompositionLayerInstructionFromID(id objc.ID) AVMutableVideoC
 
 // An interface definition for the [AVMutableVideoCompositionLayerInstruction] class.
 //
-// # Configuring a track ID
-//
-//   - [IAVMutableVideoCompositionLayerInstruction.SetTrackID]: The track identifier of the source track to which the compositor applies the instruction.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionLayerInstruction
 type IAVMutableVideoCompositionLayerInstruction interface {
 	IAVVideoCompositionLayerInstruction
-
-	// Topic: Configuring a track ID
-
-	// The track identifier of the source track to which the compositor applies the instruction.
-	SetTrackID(value coremedia.CMPersistentTrackID)
 }
 
 // Init initializes the instance.
@@ -101,12 +87,8 @@ func NewAVMutableVideoCompositionLayerInstruction() AVMutableVideoCompositionLay
 	return rv
 }
 
-// Deprecated: Use [NewAVMutableVideoCompositionLayerInstruction] instead.
-//
-//go:fix inline
-func NewMutableVideoCompositionLayerInstruction() AVMutableVideoCompositionLayerInstruction {
-	return NewAVMutableVideoCompositionLayerInstruction()
-}
+// Deprecated: use NewAVMutableVideoCompositionLayerInstruction instead.
+var NewMutableVideoCompositionLayerInstruction = NewAVMutableVideoCompositionLayerInstruction
 
 // Creates a new mutable video composition layer instruction for the given
 // track.
@@ -125,12 +107,8 @@ func NewAVMutableVideoCompositionLayerInstructionWithAssetTrack(track IAVAssetTr
 	return AVMutableVideoCompositionLayerInstructionFromID(rv)
 }
 
-// Deprecated: Use [NewAVMutableVideoCompositionLayerInstructionWithAssetTrack] instead.
-//
-//go:fix inline
-func NewMutableVideoCompositionLayerInstructionWithAssetTrack(track IAVAssetTrack) AVMutableVideoCompositionLayerInstruction {
-	return NewAVMutableVideoCompositionLayerInstructionWithAssetTrack(track)
-}
+// Deprecated: use NewAVMutableVideoCompositionLayerInstructionWithAssetTrack instead.
+var NewMutableVideoCompositionLayerInstructionWithAssetTrack = NewAVMutableVideoCompositionLayerInstructionWithAssetTrack
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction/init(coder:)
 func NewAVMutableVideoCompositionLayerInstructionWithCoder(coder foundation.INSCoder) AVMutableVideoCompositionLayerInstruction {
@@ -139,12 +117,8 @@ func NewAVMutableVideoCompositionLayerInstructionWithCoder(coder foundation.INSC
 	return AVMutableVideoCompositionLayerInstructionFromID(rv)
 }
 
-// Deprecated: Use [NewAVMutableVideoCompositionLayerInstructionWithCoder] instead.
-//
-//go:fix inline
-func NewMutableVideoCompositionLayerInstructionWithCoder(coder foundation.INSCoder) AVMutableVideoCompositionLayerInstruction {
-	return NewAVMutableVideoCompositionLayerInstructionWithCoder(coder)
-}
+// Deprecated: use NewAVMutableVideoCompositionLayerInstructionWithCoder instead.
+var NewMutableVideoCompositionLayerInstructionWithCoder = NewAVMutableVideoCompositionLayerInstructionWithCoder
 
 // Returns a new mutable video composition layer instruction.
 //
@@ -160,11 +134,4 @@ func NewMutableVideoCompositionLayerInstructionWithCoder(coder foundation.INSCod
 func (_AVMutableVideoCompositionLayerInstructionClass AVMutableVideoCompositionLayerInstructionClass) VideoCompositionLayerInstruction() AVMutableVideoCompositionLayerInstruction {
 	rv := objc.Send[objc.ID](objc.ID(_AVMutableVideoCompositionLayerInstructionClass.class), objc.Sel("videoCompositionLayerInstruction"))
 	return AVMutableVideoCompositionLayerInstructionFromID(rv)
-}
-
-// SetTrackID sets the trackID property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionLayerInstruction/trackID
-func (m AVMutableVideoCompositionLayerInstruction) SetTrackID(value coremedia.CMPersistentTrackID) {
-	objc.Send[struct{}](m.ID, objc.Sel("setTrackID:"), value)
 }

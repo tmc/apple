@@ -99,14 +99,14 @@ type ISKAction interface {
 	// Topic: Controlling Action Timing
 
 	// The duration required to complete an action.
-	Duration() foundation.TimeInterval
-	SetDuration(value foundation.TimeInterval)
+	Duration() foundation.NSTimeInterval
+	SetDuration(value foundation.NSTimeInterval)
 	// A setting that controls the speed curve of an animation.
 	TimingMode() SKActionTimingMode
 	SetTimingMode(value SKActionTimingMode)
 	// A block used to customize the timing function.
-	TimingFunction() Float32Float32Handler
-	SetTimingFunction(value Float32Float32Handler)
+	TimingFunction() SKActionTimingFunction
+	SetTimingFunction(value objc.ID)
 	// A speed factor that modifies how fast an action runs.
 	Speed() float64
 	SetSpeed(value float64)
@@ -133,12 +133,8 @@ func NewSKAction() SKAction {
 	return rv
 }
 
-// Deprecated: Use [NewSKAction] instead.
-//
-//go:fix inline
-func NewAction() SKAction {
-	return NewSKAction()
-}
+// Deprecated: use NewSKAction instead.
+var NewAction = NewSKAction
 
 func (a SKAction) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
@@ -154,11 +150,11 @@ func (a SKAction) EncodeWithCoder(coder foundation.INSCoder) {
 // executes.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKAction/duration
-func (a SKAction) Duration() foundation.TimeInterval {
+func (a SKAction) Duration() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (a SKAction) SetDuration(value foundation.TimeInterval) {
+func (a SKAction) SetDuration(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDuration:"), value)
 }
 
@@ -201,15 +197,12 @@ func (a SKAction) SetTimingMode(value SKActionTimingMode) {
 // See: https://developer.apple.com/documentation/SpriteKit/SKAction/timingFunction
 //
 // [simd_smoothstep(_:_:_:)]: https://developer.apple.com/documentation/simd/simd_smoothstep(_:_:_:)-5839l
-func (a SKAction) TimingFunction() Float32Float32Handler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("timingFunction"))
-	_ = rv
-	return nil
+func (a SKAction) TimingFunction() SKActionTimingFunction {
+	rv := objc.Send[SKActionTimingFunction](a.ID, objc.Sel("timingFunction"))
+	return SKActionTimingFunction(rv)
 }
-func (a SKAction) SetTimingFunction(value Float32Float32Handler) {
-	block, cleanup := NewFloat32Float32Block(value)
-	defer cleanup()
-	objc.Send[struct{}](a.ID, objc.Sel("setTimingFunction:"), block)
+func (a SKAction) SetTimingFunction(value objc.ID) {
+	objc.Send[struct{}](a.ID, objc.Sel("setTimingFunction:"), value)
 }
 
 // A speed factor that modifies how fast an action runs.

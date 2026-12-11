@@ -176,12 +176,8 @@ func NewNSSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress(family int
 	return SocketPortFromID(rv)
 }
 
-// Deprecated: Use [NewNSSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress] instead.
-//
-//go:fix inline
-func NewSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress(family int32, type_ int32, protocol_ int32, address INSData) SocketPort {
-	return NewNSSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress(family, type_, protocol_, address)
-}
+// Deprecated: use NewNSSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress instead.
+var NewSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress = NewNSSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress
 
 // Initializes the receiver as a TCP/IP socket of type `SOCK_STREAM` that can
 // connect to a remote host on a specified port.
@@ -207,12 +203,8 @@ func NewNSSocketPortRemoteWithTCPPortHost(port uint16, hostName string) SocketPo
 	return SocketPortFromID(rv)
 }
 
-// Deprecated: Use [NewNSSocketPortRemoteWithTCPPortHost] instead.
-//
-//go:fix inline
-func NewSocketPortRemoteWithTCPPortHost(port uint16, hostName string) SocketPort {
-	return NewNSSocketPortRemoteWithTCPPortHost(port, hostName)
-}
+// Deprecated: use NewNSSocketPortRemoteWithTCPPortHost instead.
+var NewSocketPortRemoteWithTCPPortHost = NewNSSocketPortRemoteWithTCPPortHost
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func NewNSSocketPortWithCoder(coder INSCoder) SocketPort {
@@ -221,12 +213,8 @@ func NewNSSocketPortWithCoder(coder INSCoder) SocketPort {
 	return SocketPortFromID(rv)
 }
 
-// Deprecated: Use [NewNSSocketPortWithCoder] instead.
-//
-//go:fix inline
-func NewSocketPortWithCoder(coder INSCoder) SocketPort {
-	return NewNSSocketPortWithCoder(coder)
-}
+// Deprecated: use NewNSSocketPortWithCoder instead.
+var NewSocketPortWithCoder = NewNSSocketPortWithCoder
 
 // Initializes the receiver as a local socket with the provided arguments.
 //
@@ -259,12 +247,8 @@ func NewNSSocketPortWithProtocolFamilySocketTypeProtocolAddress(family int32, ty
 	return SocketPortFromID(rv)
 }
 
-// Deprecated: Use [NewNSSocketPortWithProtocolFamilySocketTypeProtocolAddress] instead.
-//
-//go:fix inline
-func NewSocketPortWithProtocolFamilySocketTypeProtocolAddress(family int32, type_ int32, protocol_ int32, address INSData) SocketPort {
-	return NewNSSocketPortWithProtocolFamilySocketTypeProtocolAddress(family, type_, protocol_, address)
-}
+// Deprecated: use NewNSSocketPortWithProtocolFamilySocketTypeProtocolAddress instead.
+var NewSocketPortWithProtocolFamilySocketTypeProtocolAddress = NewNSSocketPortWithProtocolFamilySocketTypeProtocolAddress
 
 // Initializes the receiver with a previously created local socket.
 //
@@ -288,12 +272,8 @@ func NewNSSocketPortWithProtocolFamilySocketTypeProtocolSocket(family int32, typ
 	return SocketPortFromID(rv)
 }
 
-// Deprecated: Use [NewNSSocketPortWithProtocolFamilySocketTypeProtocolSocket] instead.
-//
-//go:fix inline
-func NewSocketPortWithProtocolFamilySocketTypeProtocolSocket(family int32, type_ int32, protocol_ int32, sock NSSocketNativeHandle) SocketPort {
-	return NewNSSocketPortWithProtocolFamilySocketTypeProtocolSocket(family, type_, protocol_, sock)
-}
+// Deprecated: use NewNSSocketPortWithProtocolFamilySocketTypeProtocolSocket instead.
+var NewSocketPortWithProtocolFamilySocketTypeProtocolSocket = NewNSSocketPortWithProtocolFamilySocketTypeProtocolSocket
 
 // Initializes the receiver as a local TCP/IP socket of type `SOCK_STREAM`,
 // listening on a specified port number.
@@ -317,12 +297,8 @@ func NewNSSocketPortWithTCPPort(port uint16) SocketPort {
 	return SocketPortFromID(rv)
 }
 
-// Deprecated: Use [NewNSSocketPortWithTCPPort] instead.
-//
-//go:fix inline
-func NewSocketPortWithTCPPort(port uint16) SocketPort {
-	return NewNSSocketPortWithTCPPort(port)
-}
+// Deprecated: use NewNSSocketPortWithTCPPort instead.
+var NewSocketPortWithTCPPort = NewNSSocketPortWithTCPPort
 
 // Initializes the receiver as a local TCP/IP socket of type `SOCK_STREAM`,
 // listening on a specified port number.

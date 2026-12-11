@@ -148,12 +148,8 @@ func NewNSUserUnixTask() NSUserUnixTask {
 	return rv
 }
 
-// Deprecated: Use [NewNSUserUnixTask] instead.
-//
-//go:fix inline
-func NewUserUnixTask() NSUserUnixTask {
-	return NewNSUserUnixTask()
-}
+// Deprecated: use NewNSUserUnixTask instead.
+var NewUserUnixTask = NewNSUserUnixTask
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -187,12 +183,8 @@ func NewNSUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
 	return NSUserUnixTaskFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSUserUnixTaskWithURLError] instead.
-//
-//go:fix inline
-func NewUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
-	return NewNSUserUnixTaskWithURLError(url)
-}
+// Deprecated: use NewNSUserUnixTaskWithURLError instead.
+var NewUserUnixTaskWithURLError = NewNSUserUnixTaskWithURLError
 
 // Execute the unix script with the specified arguments.
 //

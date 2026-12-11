@@ -206,8 +206,8 @@ func (o CIPDF417BarcodeGeneratorObject) SetMaxWidth(value float32) {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIPDF417BarcodeGenerator/message
 func (o CIPDF417BarcodeGeneratorObject) Message() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("message"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("message"))
+	return foundation.NSData(rv)
 }
 
 func (o CIPDF417BarcodeGeneratorObject) SetMessage(value foundation.NSData) {

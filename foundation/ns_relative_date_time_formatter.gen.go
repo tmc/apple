@@ -169,12 +169,8 @@ func NewNSRelativeDateTimeFormatterWithCoder(coder INSCoder) RelativeDateTimeFor
 	return RelativeDateTimeFormatterFromID(rv)
 }
 
-// Deprecated: Use [NewNSRelativeDateTimeFormatterWithCoder] instead.
-//
-//go:fix inline
-func NewRelativeDateTimeFormatterWithCoder(coder INSCoder) RelativeDateTimeFormatter {
-	return NewNSRelativeDateTimeFormatterWithCoder(coder)
-}
+// Deprecated: use NewNSRelativeDateTimeFormatterWithCoder instead.
+var NewRelativeDateTimeFormatterWithCoder = NewNSRelativeDateTimeFormatterWithCoder
 
 // Formats the date interval from the reference date to the specified date
 // using the formatter’s calendar.

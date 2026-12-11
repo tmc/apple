@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -59,8 +58,6 @@ func (ac AVSampleBufferRequestClass) Alloc() AVSampleBufferRequest {
 //   - [AVSampleBufferRequest.SetMaxSampleCount]
 //   - [AVSampleBufferRequest.Mode]: The sample buffer request mode.
 //   - [AVSampleBufferRequest.SetMode]
-//   - [AVSampleBufferRequest.OverrideTime]: The deadline for sample data and output PTS for the sample buffer.
-//   - [AVSampleBufferRequest.SetOverrideTime]
 //   - [AVSampleBufferRequest.PreferredMinSampleCount]: The preferred minimum number of samples to load.
 //   - [AVSampleBufferRequest.SetPreferredMinSampleCount]
 //   - [AVSampleBufferRequest.StartCursor]: The starting cursor position.
@@ -96,8 +93,6 @@ func AVSampleBufferRequestFromID(id objc.ID) AVSampleBufferRequest {
 //   - [IAVSampleBufferRequest.SetMaxSampleCount]
 //   - [IAVSampleBufferRequest.Mode]: The sample buffer request mode.
 //   - [IAVSampleBufferRequest.SetMode]
-//   - [IAVSampleBufferRequest.OverrideTime]: The deadline for sample data and output PTS for the sample buffer.
-//   - [IAVSampleBufferRequest.SetOverrideTime]
 //   - [IAVSampleBufferRequest.PreferredMinSampleCount]: The preferred minimum number of samples to load.
 //   - [IAVSampleBufferRequest.SetPreferredMinSampleCount]
 //   - [IAVSampleBufferRequest.StartCursor]: The starting cursor position.
@@ -125,9 +120,6 @@ type IAVSampleBufferRequest interface {
 	// The sample buffer request mode.
 	Mode() AVSampleBufferRequestMode
 	SetMode(value AVSampleBufferRequestMode)
-	// The deadline for sample data and output PTS for the sample buffer.
-	OverrideTime() coremedia.CMTime
-	SetOverrideTime(value coremedia.CMTime)
 	// The preferred minimum number of samples to load.
 	PreferredMinSampleCount() int
 	SetPreferredMinSampleCount(value int)
@@ -154,12 +146,8 @@ func NewAVSampleBufferRequest() AVSampleBufferRequest {
 	return rv
 }
 
-// Deprecated: Use [NewAVSampleBufferRequest] instead.
-//
-//go:fix inline
-func NewSampleBufferRequest() AVSampleBufferRequest {
-	return NewAVSampleBufferRequest()
-}
+// Deprecated: use NewAVSampleBufferRequest instead.
+var NewSampleBufferRequest = NewAVSampleBufferRequest
 
 // Creates a newly allocated sample buffer request with the specified sample
 // cursor.
@@ -177,12 +165,8 @@ func NewAVSampleBufferRequestWithStartCursor(startCursor IAVSampleCursor) AVSamp
 	return AVSampleBufferRequestFromID(rv)
 }
 
-// Deprecated: Use [NewAVSampleBufferRequestWithStartCursor] instead.
-//
-//go:fix inline
-func NewSampleBufferRequestWithStartCursor(startCursor IAVSampleCursor) AVSampleBufferRequest {
-	return NewAVSampleBufferRequestWithStartCursor(startCursor)
-}
+// Deprecated: use NewAVSampleBufferRequestWithStartCursor instead.
+var NewSampleBufferRequestWithStartCursor = NewAVSampleBufferRequestWithStartCursor
 
 // Creates a newly allocated sample buffer request with the specified sample
 // cursor.
@@ -258,17 +242,6 @@ func (s AVSampleBufferRequest) Mode() AVSampleBufferRequestMode {
 }
 func (s AVSampleBufferRequest) SetMode(value AVSampleBufferRequestMode) {
 	objc.Send[struct{}](s.ID, objc.Sel("setMode:"), value)
-}
-
-// The deadline for sample data and output PTS for the sample buffer.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRequest/overrideTime
-func (s AVSampleBufferRequest) OverrideTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("overrideTime"))
-	return coremedia.CMTime(rv)
-}
-func (s AVSampleBufferRequest) SetOverrideTime(value coremedia.CMTime) {
-	objc.Send[struct{}](s.ID, objc.Sel("setOverrideTime:"), value)
 }
 
 // The preferred minimum number of samples to load.

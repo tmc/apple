@@ -89,8 +89,8 @@ func (o MTL4CounterHeapObject) InvalidateCounterRange(range_ foundation.NSRange)
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4CounterHeap/resolveCounterRange:
 func (o MTL4CounterHeapObject) ResolveCounterRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("resolveCounterRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("resolveCounterRange:"), range_)
+	return rv
 }
 
 // Queries the number of entries in the heap.

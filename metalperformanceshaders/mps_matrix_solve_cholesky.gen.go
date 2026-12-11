@@ -120,12 +120,8 @@ func NewMPSMatrixSolveCholesky() MPSMatrixSolveCholesky {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixSolveCholesky] instead.
-//
-//go:fix inline
-func NewMatrixSolveCholesky() MPSMatrixSolveCholesky {
-	return NewMPSMatrixSolveCholesky()
-}
+// Deprecated: use NewMPSMatrixSolveCholesky instead.
+var NewMatrixSolveCholesky = NewMPSMatrixSolveCholesky
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixSolveCholeskyWithCoder(aDecoder foundation.INSCoder) MPSMatrixSolveCholesky {
@@ -134,12 +130,8 @@ func NewMPSMatrixSolveCholeskyWithCoder(aDecoder foundation.INSCoder) MPSMatrixS
 	return MPSMatrixSolveCholeskyFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixSolveCholeskyWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixSolveCholeskyWithCoder(aDecoder foundation.INSCoder) MPSMatrixSolveCholesky {
-	return NewMPSMatrixSolveCholeskyWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixSolveCholeskyWithCoder instead.
+var NewMatrixSolveCholeskyWithCoder = NewMPSMatrixSolveCholeskyWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixSolveCholeskyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSolveCholesky {
@@ -148,12 +140,8 @@ func NewMPSMatrixSolveCholeskyWithCoderDevice(aDecoder foundation.INSCoder, devi
 	return MPSMatrixSolveCholeskyFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixSolveCholeskyWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixSolveCholeskyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSolveCholesky {
-	return NewMPSMatrixSolveCholeskyWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixSolveCholeskyWithCoderDevice instead.
+var NewMatrixSolveCholeskyWithCoderDevice = NewMPSMatrixSolveCholeskyWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -176,12 +164,8 @@ func NewMPSMatrixSolveCholeskyWithDevice(device metal.MTLDevice) MPSMatrixSolveC
 	return MPSMatrixSolveCholeskyFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixSolveCholeskyWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixSolveCholeskyWithDevice(device metal.MTLDevice) MPSMatrixSolveCholesky {
-	return NewMPSMatrixSolveCholeskyWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixSolveCholeskyWithDevice instead.
+var NewMatrixSolveCholeskyWithDevice = NewMPSMatrixSolveCholeskyWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveCholesky/init(device:upper:order:numberOfRightHandSides:)
 func NewMPSMatrixSolveCholeskyWithDeviceUpperOrderNumberOfRightHandSides(device metal.MTLDevice, upper bool, order uint, numberOfRightHandSides uint) MPSMatrixSolveCholesky {
@@ -190,12 +174,8 @@ func NewMPSMatrixSolveCholeskyWithDeviceUpperOrderNumberOfRightHandSides(device 
 	return MPSMatrixSolveCholeskyFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixSolveCholeskyWithDeviceUpperOrderNumberOfRightHandSides] instead.
-//
-//go:fix inline
-func NewMatrixSolveCholeskyWithDeviceUpperOrderNumberOfRightHandSides(device metal.MTLDevice, upper bool, order uint, numberOfRightHandSides uint) MPSMatrixSolveCholesky {
-	return NewMPSMatrixSolveCholeskyWithDeviceUpperOrderNumberOfRightHandSides(device, upper, order, numberOfRightHandSides)
-}
+// Deprecated: use NewMPSMatrixSolveCholeskyWithDeviceUpperOrderNumberOfRightHandSides instead.
+var NewMatrixSolveCholeskyWithDeviceUpperOrderNumberOfRightHandSides = NewMPSMatrixSolveCholeskyWithDeviceUpperOrderNumberOfRightHandSides
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveCholesky/init(device:upper:order:numberOfRightHandSides:)
 func (m MPSMatrixSolveCholesky) InitWithDeviceUpperOrderNumberOfRightHandSides(device metal.MTLDevice, upper bool, order uint, numberOfRightHandSides uint) MPSMatrixSolveCholesky {

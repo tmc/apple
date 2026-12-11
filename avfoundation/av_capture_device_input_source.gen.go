@@ -110,12 +110,8 @@ func NewAVCaptureDeviceInputSource() AVCaptureDeviceInputSource {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureDeviceInputSource] instead.
-//
-//go:fix inline
-func NewCaptureDeviceInputSource() AVCaptureDeviceInputSource {
-	return NewAVCaptureDeviceInputSource()
-}
+// Deprecated: use NewAVCaptureDeviceInputSource instead.
+var NewCaptureDeviceInputSource = NewAVCaptureDeviceInputSource
 
 // An identifier for an input source.
 //

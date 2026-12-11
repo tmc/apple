@@ -135,12 +135,8 @@ func NewMTLLinkedFunctions() MTLLinkedFunctions {
 	return rv
 }
 
-// Deprecated: Use [NewMTLLinkedFunctions] instead.
-//
-//go:fix inline
-func NewLinkedFunctions() MTLLinkedFunctions {
-	return NewMTLLinkedFunctions()
-}
+// Deprecated: use NewMTLLinkedFunctions instead.
+var NewLinkedFunctions = NewMTLLinkedFunctions
 
 // Creates an empty linked functions object.
 //

@@ -112,12 +112,8 @@ func NewAVCaptureDeskViewApplication() AVCaptureDeskViewApplication {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureDeskViewApplication] instead.
-//
-//go:fix inline
-func NewCaptureDeskViewApplication() AVCaptureDeskViewApplication {
-	return NewAVCaptureDeskViewApplication()
-}
+// Deprecated: use NewAVCaptureDeskViewApplication instead.
+var NewCaptureDeskViewApplication = NewAVCaptureDeskViewApplication
 
 // Launches Desk View with no additional configuration and then performs a
 // completion handler if you specify it.
@@ -137,7 +133,8 @@ func NewCaptureDeskViewApplication() AVCaptureDeskViewApplication {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeskViewApplication/present(completionHandler:)
 func (c AVCaptureDeskViewApplication) PresentWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("presentWithCompletionHandler:"), _block0)
 }
 
@@ -165,7 +162,8 @@ func (c AVCaptureDeskViewApplication) PresentWithCompletionHandler(completionHan
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeskViewApplication/present(launchConfiguration:completionHandler:)
 func (c AVCaptureDeskViewApplication) PresentWithLaunchConfigurationCompletionHandler(launchConfiguration IAVCaptureDeskViewApplicationLaunchConfiguration, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("presentWithLaunchConfiguration:completionHandler:"), launchConfiguration, _block1)
 }
 

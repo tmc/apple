@@ -126,12 +126,8 @@ func NewMTLAccelerationStructureMotionBoundingBoxGeometryDescriptor() MTLAcceler
 	return rv
 }
 
-// Deprecated: Use [NewMTLAccelerationStructureMotionBoundingBoxGeometryDescriptor] instead.
-//
-//go:fix inline
-func NewAccelerationStructureMotionBoundingBoxGeometryDescriptor() MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor {
-	return NewMTLAccelerationStructureMotionBoundingBoxGeometryDescriptor()
-}
+// Deprecated: use NewMTLAccelerationStructureMotionBoundingBoxGeometryDescriptor instead.
+var NewAccelerationStructureMotionBoundingBoxGeometryDescriptor = NewMTLAccelerationStructureMotionBoundingBoxGeometryDescriptor
 
 // Creates a new bounding box descriptor.
 //

@@ -113,12 +113,8 @@ func NewMTLStructType() MTLStructType {
 	return rv
 }
 
-// Deprecated: Use [NewMTLStructType] instead.
-//
-//go:fix inline
-func NewStructType() MTLStructType {
-	return NewMTLStructType()
-}
+// Deprecated: use NewMTLStructType instead.
+var NewStructType = NewMTLStructType
 
 // Provides a representation of a struct member.
 //

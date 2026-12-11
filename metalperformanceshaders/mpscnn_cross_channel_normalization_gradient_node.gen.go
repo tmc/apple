@@ -110,12 +110,8 @@ func NewMPSCNNCrossChannelNormalizationGradientNode() MPSCNNCrossChannelNormaliz
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradientNode] instead.
-//
-//go:fix inline
-func NewCNNCrossChannelNormalizationGradientNode() MPSCNNCrossChannelNormalizationGradientNode {
-	return NewMPSCNNCrossChannelNormalizationGradientNode()
-}
+// Deprecated: use NewMPSCNNCrossChannelNormalizationGradientNode instead.
+var NewCNNCrossChannelNormalizationGradientNode = NewMPSCNNCrossChannelNormalizationGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelSize:)
 func NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNCrossChannelNormalizationGradientNode {
@@ -124,12 +120,8 @@ func NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImage
 	return MPSCNNCrossChannelNormalizationGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize] instead.
-//
-//go:fix inline
-func NewCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNCrossChannelNormalizationGradientNode {
-	return NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient, sourceImage, gradientState, kernelSize)
-}
+// Deprecated: use NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize instead.
+var NewCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize = NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelSize:)
 func (c MPSCNNCrossChannelNormalizationGradientNode) InitWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNCrossChannelNormalizationGradientNode {

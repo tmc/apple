@@ -188,12 +188,8 @@ func NewNSMethodSignature() NSMethodSignature {
 	return rv
 }
 
-// Deprecated: Use [NewNSMethodSignature] instead.
-//
-//go:fix inline
-func NewMethodSignature() NSMethodSignature {
-	return NewNSMethodSignature()
-}
+// Deprecated: use NewNSMethodSignature instead.
+var NewMethodSignature = NewNSMethodSignature
 
 // Returns the type encoding for the argument at a given index.
 //

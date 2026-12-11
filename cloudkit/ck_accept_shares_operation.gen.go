@@ -84,10 +84,8 @@ func (cc CKAcceptSharesOperationClass) Alloc() CKAcceptSharesOperation {
 //
 //   - [CKAcceptSharesOperation.ShareMetadatas]: The share metadatas to process.
 //   - [CKAcceptSharesOperation.SetShareMetadatas]
-//   - [CKAcceptSharesOperation.PerShareCompletionBlock]: The block to execute as CloudKit processes individual shares.
-//   - [CKAcceptSharesOperation.SetPerShareCompletionBlock]
-//   - [CKAcceptSharesOperation.AcceptSharesCompletionBlock]: The closure to execute when the operation finishes.
-//   - [CKAcceptSharesOperation.SetAcceptSharesCompletionBlock]
+//   - [CKAcceptSharesOperation.SetPerShareCompletionBlock]: The block to execute as CloudKit processes individual shares.
+//   - [CKAcceptSharesOperation.SetAcceptSharesCompletionBlock]: The closure to execute when the operation finishes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKAcceptSharesOperation
 //
@@ -118,10 +116,8 @@ func CKAcceptSharesOperationFromID(id objc.ID) CKAcceptSharesOperation {
 //
 //   - [ICKAcceptSharesOperation.ShareMetadatas]: The share metadatas to process.
 //   - [ICKAcceptSharesOperation.SetShareMetadatas]
-//   - [ICKAcceptSharesOperation.PerShareCompletionBlock]: The block to execute as CloudKit processes individual shares.
-//   - [ICKAcceptSharesOperation.SetPerShareCompletionBlock]
-//   - [ICKAcceptSharesOperation.AcceptSharesCompletionBlock]: The closure to execute when the operation finishes.
-//   - [ICKAcceptSharesOperation.SetAcceptSharesCompletionBlock]
+//   - [ICKAcceptSharesOperation.SetPerShareCompletionBlock]: The block to execute as CloudKit processes individual shares.
+//   - [ICKAcceptSharesOperation.SetAcceptSharesCompletionBlock]: The closure to execute when the operation finishes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKAcceptSharesOperation
 type ICKAcceptSharesOperation interface {
@@ -138,10 +134,8 @@ type ICKAcceptSharesOperation interface {
 	ShareMetadatas() []CKShareMetadata
 	SetShareMetadatas(value []CKShareMetadata)
 	// The block to execute as CloudKit processes individual shares.
-	PerShareCompletionBlock() CKShareMetadataCKShareErrorHandler
 	SetPerShareCompletionBlock(value CKShareMetadataCKShareErrorHandler)
 	// The closure to execute when the operation finishes.
-	AcceptSharesCompletionBlock() ErrorHandler
 	SetAcceptSharesCompletionBlock(value ErrorHandler)
 }
 
@@ -240,11 +234,6 @@ func (c CKAcceptSharesOperation) SetShareMetadatas(value []CKShareMetadata) {
 // execute the operation or submit the operation to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKAcceptSharesOperation/perShareCompletionBlock
-func (c CKAcceptSharesOperation) PerShareCompletionBlock() CKShareMetadataCKShareErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("perShareCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKAcceptSharesOperation) SetPerShareCompletionBlock(value CKShareMetadataCKShareErrorHandler) {
 	block, cleanup := NewCKShareMetadataCKShareErrorBlock(value)
 	defer cleanup()
@@ -278,11 +267,6 @@ func (c CKAcceptSharesOperation) SetPerShareCompletionBlock(value CKShareMetadat
 //
 // [CKError.Code.partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/Code/partialFailure
 // [CKPartialErrorsByItemIDKey]: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
-func (c CKAcceptSharesOperation) AcceptSharesCompletionBlock() ErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("acceptSharesCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKAcceptSharesOperation) SetAcceptSharesCompletionBlock(value ErrorHandler) {
 	block, cleanup := NewErrorBlock(value)
 	defer cleanup()

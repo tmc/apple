@@ -228,12 +228,8 @@ func NewNSXPCConnection() NSXPCConnection {
 	return rv
 }
 
-// Deprecated: Use [NewNSXPCConnection] instead.
-//
-//go:fix inline
-func NewXPCConnection() NSXPCConnection {
-	return NewNSXPCConnection()
-}
+// Deprecated: use NewNSXPCConnection instead.
+var NewXPCConnection = NewNSXPCConnection
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in another process, identified by an [NSXPCListenerEndpoint] object.
@@ -247,12 +243,8 @@ func NewNSXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSX
 	return NSXPCConnectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSXPCConnectionWithListenerEndpoint] instead.
-//
-//go:fix inline
-func NewXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPCConnection {
-	return NewNSXPCConnectionWithListenerEndpoint(endpoint)
-}
+// Deprecated: use NewNSXPCConnectionWithListenerEndpoint instead.
+var NewXPCConnectionWithListenerEndpoint = NewNSXPCConnectionWithListenerEndpoint
 
 // Initializes an [NSXPCConnection] object to connect to a LaunchAgent or
 // LaunchDaemon with a name advertised in a `launchd.Plist()`.
@@ -276,12 +268,8 @@ func NewNSXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConn
 	return NSXPCConnectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSXPCConnectionWithMachServiceNameOptions] instead.
-//
-//go:fix inline
-func NewXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnectionOptions) NSXPCConnection {
-	return NewNSXPCConnectionWithMachServiceNameOptions(name, options)
-}
+// Deprecated: use NewNSXPCConnectionWithMachServiceNameOptions instead.
+var NewXPCConnectionWithMachServiceNameOptions = NewNSXPCConnectionWithMachServiceNameOptions
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in an XPC service, identified by a service name.
@@ -298,12 +286,8 @@ func NewNSXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
 	return NSXPCConnectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSXPCConnectionWithServiceName] instead.
-//
-//go:fix inline
-func NewXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
-	return NewNSXPCConnectionWithServiceName(serviceName)
-}
+// Deprecated: use NewNSXPCConnectionWithServiceName instead.
+var NewXPCConnectionWithServiceName = NewNSXPCConnectionWithServiceName
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in another process, identified by an [NSXPCListenerEndpoint] object.

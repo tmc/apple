@@ -66,8 +66,8 @@ func (o AXDataAxisDescriptorObject) SetTitle(value string) {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXDataAxisDescriptor/attributedTitle
 func (o AXDataAxisDescriptorObject) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedString(rv)
 }
 
 func (o AXDataAxisDescriptorObject) SetAttributedTitle(value foundation.NSAttributedString) {

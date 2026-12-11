@@ -109,12 +109,8 @@ func NewAVDelegatingPlaybackCoordinatorBufferingCommand() AVDelegatingPlaybackCo
 	return rv
 }
 
-// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorBufferingCommand] instead.
-//
-//go:fix inline
-func NewDelegatingPlaybackCoordinatorBufferingCommand() AVDelegatingPlaybackCoordinatorBufferingCommand {
-	return NewAVDelegatingPlaybackCoordinatorBufferingCommand()
-}
+// Deprecated: use NewAVDelegatingPlaybackCoordinatorBufferingCommand instead.
+var NewDelegatingPlaybackCoordinatorBufferingCommand = NewAVDelegatingPlaybackCoordinatorBufferingCommand
 
 // The rate at which the coordinator expects the current item to play.
 //
@@ -140,6 +136,6 @@ func (d AVDelegatingPlaybackCoordinatorBufferingCommand) AnticipatedPlaybackRate
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorBufferingCommand/completionDueDate
 func (d AVDelegatingPlaybackCoordinatorBufferingCommand) CompletionDueDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("completionDueDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](d.ID, objc.Sel("completionDueDate"))
+	return foundation.NSDate(rv)
 }

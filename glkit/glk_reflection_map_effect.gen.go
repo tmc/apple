@@ -61,8 +61,6 @@ func (gc GLKReflectionMapEffectClass) Alloc() GLKReflectionMapEffect {
 // # Effect Properties
 //
 //   - [GLKReflectionMapEffect.TextureCubeMap]: The texture map to apply in the reflection stage.
-//   - [GLKReflectionMapEffect.Matrix]: The reflection matrix to apply to the normals of the submitted vertices.
-//   - [GLKReflectionMapEffect.SetMatrix]
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKReflectionMapEffect
 type GLKReflectionMapEffect struct {
@@ -85,8 +83,6 @@ func GLKReflectionMapEffectFromID(id objc.ID) GLKReflectionMapEffect {
 // # Effect Properties
 //
 //   - [IGLKReflectionMapEffect.TextureCubeMap]: The texture map to apply in the reflection stage.
-//   - [IGLKReflectionMapEffect.Matrix]: The reflection matrix to apply to the normals of the submitted vertices.
-//   - [IGLKReflectionMapEffect.SetMatrix]
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKReflectionMapEffect
 type IGLKReflectionMapEffect interface {
@@ -96,9 +92,6 @@ type IGLKReflectionMapEffect interface {
 
 	// The texture map to apply in the reflection stage.
 	TextureCubeMap() IGLKEffectPropertyTexture
-	// The reflection matrix to apply to the normals of the submitted vertices.
-	Matrix() GLKMatrix3
-	SetMatrix(value GLKMatrix3)
 }
 
 // Init initializes the instance.
@@ -120,19 +113,6 @@ func NewGLKReflectionMapEffect() GLKReflectionMapEffect {
 	return rv
 }
 
-// Prepares an effect for OpenGL ES rendering.
-//
-// # Discussion
-//
-// An effect binds a compiled shader program to the context and returns. Many
-// effects also bind data to other OpenGL state variables—see the
-// appropriate reference for each effect class.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKNamedEffect/prepareToDraw()
-func (g GLKReflectionMapEffect) PrepareToDraw() {
-	objc.Send[struct{}](g.ID, objc.Sel("prepareToDraw"))
-}
-
 // The texture map to apply in the reflection stage.
 //
 // # Discussion
@@ -145,15 +125,4 @@ func (g GLKReflectionMapEffect) PrepareToDraw() {
 func (g GLKReflectionMapEffect) TextureCubeMap() IGLKEffectPropertyTexture {
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("textureCubeMap"))
 	return GLKEffectPropertyTextureFromID(objc.ID(rv))
-}
-
-// The reflection matrix to apply to the normals of the submitted vertices.
-//
-// See: https://developer.apple.com/documentation/GLKit/GLKReflectionMapEffect/matrix
-func (g GLKReflectionMapEffect) Matrix() GLKMatrix3 {
-	rv := objc.Send[GLKMatrix3](g.ID, objc.Sel("matrix"))
-	return GLKMatrix3(rv)
-}
-func (g GLKReflectionMapEffect) SetMatrix(value GLKMatrix3) {
-	objc.Send[struct{}](g.ID, objc.Sel("setMatrix:"), value)
 }

@@ -74,10 +74,6 @@ func (mc MPSImageHistogramEqualizationClass) Alloc() MPSImageHistogramEqualizati
 //   - [MPSImageHistogramEqualization.InitWithDeviceHistogramInfo]: Initializes a histogram with specific information.
 //   - [MPSImageHistogramEqualization.EncodeTransformToCommandBufferSourceTextureHistogramHistogramOffset]: Encodes the transform function to a command buffer using a compute command encoder. The transform function computes the equalization lookup table.
 //
-// # Properties
-//
-//   - [MPSImageHistogramEqualization.HistogramInfo]: A structure describing the histogram content.
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramEqualization
 type MPSImageHistogramEqualization struct {
 	MPSUnaryImageKernel
@@ -100,10 +96,6 @@ func MPSImageHistogramEqualizationFromID(id objc.ID) MPSImageHistogramEqualizati
 //   - [IMPSImageHistogramEqualization.InitWithDeviceHistogramInfo]: Initializes a histogram with specific information.
 //   - [IMPSImageHistogramEqualization.EncodeTransformToCommandBufferSourceTextureHistogramHistogramOffset]: Encodes the transform function to a command buffer using a compute command encoder. The transform function computes the equalization lookup table.
 //
-// # Properties
-//
-//   - [IMPSImageHistogramEqualization.HistogramInfo]: A structure describing the histogram content.
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramEqualization
 type IMPSImageHistogramEqualization interface {
 	IMPSUnaryImageKernel
@@ -114,11 +106,6 @@ type IMPSImageHistogramEqualization interface {
 	InitWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramEqualization
 	// Encodes the transform function to a command buffer using a compute command encoder. The transform function computes the equalization lookup table.
 	EncodeTransformToCommandBufferSourceTextureHistogramHistogramOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, histogram metal.MTLBuffer, histogramOffset uint)
-
-	// Topic: Properties
-
-	// A structure describing the histogram content.
-	HistogramInfo() MPSImageHistogramInfo
 }
 
 // Init initializes the instance.
@@ -140,12 +127,8 @@ func NewMPSImageHistogramEqualization() MPSImageHistogramEqualization {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageHistogramEqualization] instead.
-//
-//go:fix inline
-func NewImageHistogramEqualization() MPSImageHistogramEqualization {
-	return NewMPSImageHistogramEqualization()
-}
+// Deprecated: use NewMPSImageHistogramEqualization instead.
+var NewImageHistogramEqualization = NewMPSImageHistogramEqualization
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageHistogramEqualizationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramEqualization {
@@ -154,12 +137,8 @@ func NewMPSImageHistogramEqualizationWithCoder(aDecoder foundation.INSCoder) MPS
 	return MPSImageHistogramEqualizationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageHistogramEqualizationWithCoder] instead.
-//
-//go:fix inline
-func NewImageHistogramEqualizationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramEqualization {
-	return NewMPSImageHistogramEqualizationWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageHistogramEqualizationWithCoder instead.
+var NewImageHistogramEqualizationWithCoder = NewMPSImageHistogramEqualizationWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramEqualization/init(coder:device:)
 func NewMPSImageHistogramEqualizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramEqualization {
@@ -168,12 +147,8 @@ func NewMPSImageHistogramEqualizationWithCoderDevice(aDecoder foundation.INSCode
 	return MPSImageHistogramEqualizationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageHistogramEqualizationWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageHistogramEqualizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramEqualization {
-	return NewMPSImageHistogramEqualizationWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageHistogramEqualizationWithCoderDevice instead.
+var NewImageHistogramEqualizationWithCoderDevice = NewMPSImageHistogramEqualizationWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageHistogramEqualizationWithDevice(device metal.MTLDevice) MPSImageHistogramEqualization {
@@ -182,12 +157,8 @@ func NewMPSImageHistogramEqualizationWithDevice(device metal.MTLDevice) MPSImage
 	return MPSImageHistogramEqualizationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageHistogramEqualizationWithDevice] instead.
-//
-//go:fix inline
-func NewImageHistogramEqualizationWithDevice(device metal.MTLDevice) MPSImageHistogramEqualization {
-	return NewMPSImageHistogramEqualizationWithDevice(device)
-}
+// Deprecated: use NewMPSImageHistogramEqualizationWithDevice instead.
+var NewImageHistogramEqualizationWithDevice = NewMPSImageHistogramEqualizationWithDevice
 
 // Initializes a histogram with specific information.
 //
@@ -206,12 +177,8 @@ func NewMPSImageHistogramEqualizationWithDeviceHistogramInfo(device metal.MTLDev
 	return MPSImageHistogramEqualizationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageHistogramEqualizationWithDeviceHistogramInfo] instead.
-//
-//go:fix inline
-func NewImageHistogramEqualizationWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramEqualization {
-	return NewMPSImageHistogramEqualizationWithDeviceHistogramInfo(device, histogramInfo)
-}
+// Deprecated: use NewMPSImageHistogramEqualizationWithDeviceHistogramInfo instead.
+var NewImageHistogramEqualizationWithDeviceHistogramInfo = NewMPSImageHistogramEqualizationWithDeviceHistogramInfo
 
 // Initializes a histogram with specific information.
 //
@@ -266,16 +233,4 @@ func (i MPSImageHistogramEqualization) InitWithDeviceHistogramInfo(device metal.
 // [copy(with:)]: https://developer.apple.com/documentation/Foundation/NSCopying/copy(with:)
 func (i MPSImageHistogramEqualization) EncodeTransformToCommandBufferSourceTextureHistogramHistogramOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, histogram metal.MTLBuffer, histogramOffset uint) {
 	objc.Send[struct{}](i.ID, objc.Sel("encodeTransformToCommandBuffer:sourceTexture:histogram:histogramOffset:"), commandBuffer, source, histogram, histogramOffset)
-}
-
-// A structure describing the histogram content.
-//
-// # Discussion
-//
-// Returns a structure describing the format of the histogram.
-//
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramEqualization/histogramInfo
-func (i MPSImageHistogramEqualization) HistogramInfo() MPSImageHistogramInfo {
-	rv := objc.Send[MPSImageHistogramInfo](i.ID, objc.Sel("histogramInfo"))
-	return MPSImageHistogramInfo(rv)
 }

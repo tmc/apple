@@ -230,12 +230,8 @@ func NewIOBluetoothSDPDataElement() IOBluetoothSDPDataElement {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothSDPDataElement] instead.
-//
-//go:fix inline
-func NewBluetoothSDPDataElement() IOBluetoothSDPDataElement {
-	return NewIOBluetoothSDPDataElement()
-}
+// Deprecated: use NewIOBluetoothSDPDataElement instead.
+var NewBluetoothSDPDataElement = NewIOBluetoothSDPDataElement
 
 // Initializes a new IOBluetoothSDPDataElement with the given value.
 //
@@ -258,12 +254,8 @@ func NewIOBluetoothSDPDataElementWithElementValue(element objectivec.NSObject) I
 	return IOBluetoothSDPDataElementFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPDataElementWithElementValue] instead.
-//
-//go:fix inline
-func NewBluetoothSDPDataElementWithElementValue(element objectivec.NSObject) IOBluetoothSDPDataElement {
-	return NewIOBluetoothSDPDataElementWithElementValue(element)
-}
+// Deprecated: use NewIOBluetoothSDPDataElementWithElementValue instead.
+var NewBluetoothSDPDataElementWithElementValue = NewIOBluetoothSDPDataElementWithElementValue
 
 // Initializes a new IOBluetoothSDPDataElement with the given attributes.
 //
@@ -298,12 +290,8 @@ func NewIOBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue(newType Bluetoo
 	return IOBluetoothSDPDataElementFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue] instead.
-//
-//go:fix inline
-func NewBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue(newType BluetoothSDPDataElementTypeDescriptor, newSizeDescriptor BluetoothSDPDataElementSizeDescriptor, newSize uint32, newValue objectivec.NSObject) IOBluetoothSDPDataElement {
-	return NewIOBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue(newType, newSizeDescriptor, newSize, newValue)
-}
+// Deprecated: use NewIOBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue instead.
+var NewBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue = NewIOBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue
 
 // Initializes a new IOBluetoothSDPDataElement with the given value.
 //
@@ -435,8 +423,8 @@ func (b IOBluetoothSDPDataElement) GetArrayValue() foundation.INSArray {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPDataElement/getDataValue()
 func (b IOBluetoothSDPDataElement) GetDataValue() foundation.NSData {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("getDataValue"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](b.ID, objc.Sel("getDataValue"))
+	return foundation.NSData(rv)
 }
 
 // If the data element is represented by a number, it returns the value as an
@@ -454,8 +442,8 @@ func (b IOBluetoothSDPDataElement) GetDataValue() foundation.NSData {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPDataElement/getNumberValue()
 func (b IOBluetoothSDPDataElement) GetNumberValue() foundation.NSNumber {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("getNumberValue"))
-	return foundation.NSNumberFromID(rv)
+	rv := objc.Send[foundation.NSNumber](b.ID, objc.Sel("getNumberValue"))
+	return foundation.NSNumber(rv)
 }
 
 // Returns an IOBluetoothSDPDataElementRef representation of the target

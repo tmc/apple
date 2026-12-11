@@ -246,6 +246,6 @@ func (c CWNetworkProfile) Ssid() string {
 //
 // See: https://developer.apple.com/documentation/CoreWLAN/CWNetworkProfile/ssidData
 func (c CWNetworkProfile) SsidData() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("ssidData"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("ssidData"))
+	return foundation.NSData(rv)
 }

@@ -119,12 +119,8 @@ func NewMPSCNNFullyConnected() MPSCNNFullyConnected {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNFullyConnected] instead.
-//
-//go:fix inline
-func NewCNNFullyConnected() MPSCNNFullyConnected {
-	return NewMPSCNNFullyConnected()
-}
+// Deprecated: use NewMPSCNNFullyConnected instead.
+var NewCNNFullyConnected = NewMPSCNNFullyConnected
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSCNNFullyConnected {
@@ -133,12 +129,8 @@ func NewMPSCNNFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSCNNFullyC
 	return MPSCNNFullyConnectedFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNFullyConnectedWithCoder] instead.
-//
-//go:fix inline
-func NewCNNFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSCNNFullyConnected {
-	return NewMPSCNNFullyConnectedWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNFullyConnectedWithCoder instead.
+var NewCNNFullyConnectedWithCoder = NewMPSCNNFullyConnectedWithCoder
 
 // Initializes a fully connected convolution layer.
 //
@@ -149,12 +141,8 @@ func NewMPSCNNFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSCNNFullyConnectedFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNFullyConnectedWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNFullyConnected {
-	return NewMPSCNNFullyConnectedWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNFullyConnectedWithCoderDevice instead.
+var NewCNNFullyConnectedWithCoderDevice = NewMPSCNNFullyConnectedWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNFullyConnectedWithDevice(device metal.MTLDevice) MPSCNNFullyConnected {
@@ -163,12 +151,8 @@ func NewMPSCNNFullyConnectedWithDevice(device metal.MTLDevice) MPSCNNFullyConnec
 	return MPSCNNFullyConnectedFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNFullyConnectedWithDevice] instead.
-//
-//go:fix inline
-func NewCNNFullyConnectedWithDevice(device metal.MTLDevice) MPSCNNFullyConnected {
-	return NewMPSCNNFullyConnectedWithDevice(device)
-}
+// Deprecated: use NewMPSCNNFullyConnectedWithDevice instead.
+var NewCNNFullyConnectedWithDevice = NewMPSCNNFullyConnectedWithDevice
 
 // Initializes a fully connected convolution layer.
 //
@@ -218,12 +202,8 @@ func NewMPSCNNFullyConnectedWithDeviceConvolutionDescriptorKernelWeightsBiasTerm
 	return MPSCNNFullyConnectedFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNFullyConnectedWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags] instead.
-//
-//go:fix inline
-func NewCNNFullyConnectedWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(device metal.MTLDevice, convolutionDescriptor IMPSCNNConvolutionDescriptor, kernelWeights *float32, biasTerms *float32, flags MPSCNNConvolutionFlags) MPSCNNFullyConnected {
-	return NewMPSCNNFullyConnectedWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(device, convolutionDescriptor, kernelWeights, biasTerms, flags)
-}
+// Deprecated: use NewMPSCNNFullyConnectedWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags instead.
+var NewCNNFullyConnectedWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags = NewMPSCNNFullyConnectedWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags
 
 // Initializes a fully connected convolution layer.
 //
@@ -234,9 +214,5 @@ func NewMPSCNNFullyConnectedWithDeviceWeights(device metal.MTLDevice, weights MP
 	return MPSCNNFullyConnectedFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNFullyConnectedWithDeviceWeights] instead.
-//
-//go:fix inline
-func NewCNNFullyConnectedWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNFullyConnected {
-	return NewMPSCNNFullyConnectedWithDeviceWeights(device, weights)
-}
+// Deprecated: use NewMPSCNNFullyConnectedWithDeviceWeights instead.
+var NewCNNFullyConnectedWithDeviceWeights = NewMPSCNNFullyConnectedWithDeviceWeights

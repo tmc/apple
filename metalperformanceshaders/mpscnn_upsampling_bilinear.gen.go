@@ -114,12 +114,8 @@ func NewMPSCNNUpsamplingBilinear() MPSCNNUpsamplingBilinear {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNUpsamplingBilinear] instead.
-//
-//go:fix inline
-func NewCNNUpsamplingBilinear() MPSCNNUpsamplingBilinear {
-	return NewMPSCNNUpsamplingBilinear()
-}
+// Deprecated: use NewMPSCNNUpsamplingBilinear instead.
+var NewCNNUpsamplingBilinear = NewMPSCNNUpsamplingBilinear
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNUpsamplingBilinearWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingBilinear {
@@ -128,12 +124,8 @@ func NewMPSCNNUpsamplingBilinearWithCoder(aDecoder foundation.INSCoder) MPSCNNUp
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithCoder] instead.
-//
-//go:fix inline
-func NewCNNUpsamplingBilinearWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingBilinear {
-	return NewMPSCNNUpsamplingBilinearWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNUpsamplingBilinearWithCoder instead.
+var NewCNNUpsamplingBilinearWithCoder = NewMPSCNNUpsamplingBilinearWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
 func NewMPSCNNUpsamplingBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingBilinear {
@@ -142,12 +134,8 @@ func NewMPSCNNUpsamplingBilinearWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNUpsamplingBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingBilinear {
-	return NewMPSCNNUpsamplingBilinearWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNUpsamplingBilinearWithCoderDevice instead.
+var NewCNNUpsamplingBilinearWithCoderDevice = NewMPSCNNUpsamplingBilinearWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNUpsamplingBilinearWithDevice(device metal.MTLDevice) MPSCNNUpsamplingBilinear {
@@ -156,12 +144,8 @@ func NewMPSCNNUpsamplingBilinearWithDevice(device metal.MTLDevice) MPSCNNUpsampl
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithDevice] instead.
-//
-//go:fix inline
-func NewCNNUpsamplingBilinearWithDevice(device metal.MTLDevice) MPSCNNUpsamplingBilinear {
-	return NewMPSCNNUpsamplingBilinearWithDevice(device)
-}
+// Deprecated: use NewMPSCNNUpsamplingBilinearWithDevice instead.
+var NewCNNUpsamplingBilinearWithDevice = NewMPSCNNUpsamplingBilinearWithDevice
 
 // Initializes a bilinear spatial upsampling filter.
 //
@@ -172,12 +156,8 @@ func NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY] instead.
-//
-//go:fix inline
-func NewCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinear {
-	return NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device, integerScaleFactorX, integerScaleFactorY)
-}
+// Deprecated: use NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY instead.
+var NewCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY = NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinear/init(device:integerScaleFactorX:integerScaleFactorY:alignCorners:)
 func NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint, alignCorners bool) MPSCNNUpsamplingBilinear {
@@ -186,12 +166,8 @@ func NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners] instead.
-//
-//go:fix inline
-func NewCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint, alignCorners bool) MPSCNNUpsamplingBilinear {
-	return NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(device, integerScaleFactorX, integerScaleFactorY, alignCorners)
-}
+// Deprecated: use NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners instead.
+var NewCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners = NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners
 
 // Initializes a bilinear spatial upsampling filter.
 //

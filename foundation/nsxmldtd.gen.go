@@ -89,7 +89,6 @@ func (xc XMLDTDClass) Alloc() XMLDTD {
 //   - [XMLDTD.InsertChildrenAtIndex]: Inserts an array of child nodes at a specified location in the receiver’s list of children.
 //   - [XMLDTD.RemoveChildAtIndex]: Removes the child node at a particular location in the receiver’s list of children.
 //   - [XMLDTD.ReplaceChildAtIndexWithNode]: Replaces a child at a particular index with another child.
-//   - [XMLDTD.SetChildren]: Removes all existing children of the receiver and replaces them with an array of new child nodes.
 //
 // # Getting DTD Nodes by Name
 //
@@ -137,7 +136,6 @@ func NSXMLDTDFromID(id objc.ID) XMLDTD { return XMLDTDFromID(id) }
 //   - [IXMLDTD.InsertChildrenAtIndex]: Inserts an array of child nodes at a specified location in the receiver’s list of children.
 //   - [IXMLDTD.RemoveChildAtIndex]: Removes the child node at a particular location in the receiver’s list of children.
 //   - [IXMLDTD.ReplaceChildAtIndexWithNode]: Replaces a child at a particular index with another child.
-//   - [IXMLDTD.SetChildren]: Removes all existing children of the receiver and replaces them with an array of new child nodes.
 //
 // # Getting DTD Nodes by Name
 //
@@ -178,8 +176,6 @@ type IXMLDTD interface {
 	RemoveChildAtIndex(index uint)
 	// Replaces a child at a particular index with another child.
 	ReplaceChildAtIndexWithNode(index uint, node INSXMLNode)
-	// Removes all existing children of the receiver and replaces them with an array of new child nodes.
-	SetChildren(children []NSXMLNode)
 
 	// Topic: Getting DTD Nodes by Name
 
@@ -249,12 +245,8 @@ func NewNSXMLDTDWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOptions)
 	return XMLDTDFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSXMLDTDWithContentsOfURLOptionsError] instead.
-//
-//go:fix inline
-func NewXMLDTDWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOptions) (XMLDTD, error) {
-	return NewNSXMLDTDWithContentsOfURLOptionsError(url, mask)
-}
+// Deprecated: use NewNSXMLDTDWithContentsOfURLOptionsError instead.
+var NewXMLDTDWithContentsOfURLOptionsError = NewNSXMLDTDWithContentsOfURLOptionsError
 
 // Initializes and returns an [NSXMLDTD] object created from the DTD
 // declarations encapsulated in an [NSData] object
@@ -294,12 +286,8 @@ func NewNSXMLDTDWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (XMLDT
 	return XMLDTDFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSXMLDTDWithDataOptionsError] instead.
-//
-//go:fix inline
-func NewXMLDTDWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (XMLDTD, error) {
-	return NewNSXMLDTDWithDataOptionsError(data, mask)
-}
+// Deprecated: use NewNSXMLDTDWithDataOptionsError instead.
+var NewXMLDTDWithDataOptionsError = NewNSXMLDTDWithDataOptionsError
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind.
@@ -332,12 +320,8 @@ func NewNSXMLDTDWithKind(kind NSXMLNodeKind) XMLDTD {
 	return XMLDTDFromID(rv)
 }
 
-// Deprecated: Use [NewNSXMLDTDWithKind] instead.
-//
-//go:fix inline
-func NewXMLDTDWithKind(kind NSXMLNodeKind) XMLDTD {
-	return NewNSXMLDTDWithKind(kind)
-}
+// Deprecated: use NewNSXMLDTDWithKind instead.
+var NewXMLDTDWithKind = NewNSXMLDTDWithKind
 
 // See: https://developer.apple.com/documentation/Foundation/NSXMLDTD/initWithKind:options:
 func NewNSXMLDTDWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDTD {
@@ -346,12 +330,8 @@ func NewNSXMLDTDWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XM
 	return XMLDTDFromID(rv)
 }
 
-// Deprecated: Use [NewNSXMLDTDWithKindOptions] instead.
-//
-//go:fix inline
-func NewXMLDTDWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDTD {
-	return NewNSXMLDTDWithKindOptions(kind, options)
-}
+// Deprecated: use NewNSXMLDTDWithKindOptions instead.
+var NewXMLDTDWithKindOptions = NewNSXMLDTDWithKindOptions
 
 // Initializes and returns an [NSXMLDTD] object created from the DTD
 // declarations in a URL-referenced source.
@@ -488,21 +468,6 @@ func (x XMLDTD) RemoveChildAtIndex(index uint) {
 // See: https://developer.apple.com/documentation/Foundation/XMLDTD/replaceChild(at:with:)
 func (x XMLDTD) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
 	objc.Send[struct{}](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
-}
-
-// Removes all existing children of the receiver and replaces them with an
-// array of new child nodes.
-//
-// children: An array of [NSXMLNode] objects. To remove all existing children, pass in
-// `nil`.
-//
-// # Discussion
-//
-// Replaced or removed child nodes are released.
-//
-// See: https://developer.apple.com/documentation/Foundation/XMLDTD/setChildren(_:)
-func (x XMLDTD) SetChildren(children []NSXMLNode) {
-	objc.Send[struct{}](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
 }
 
 // Returns the DTD node representing an element declaration for a specified

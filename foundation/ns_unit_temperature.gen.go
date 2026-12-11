@@ -113,12 +113,8 @@ func NewNSUnitTemperatureWithCoder(coder INSCoder) UnitTemperature {
 	return UnitTemperatureFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitTemperatureWithCoder] instead.
-//
-//go:fix inline
-func NewUnitTemperatureWithCoder(coder INSCoder) UnitTemperature {
-	return NewNSUnitTemperatureWithCoder(coder)
-}
+// Deprecated: use NewNSUnitTemperatureWithCoder instead.
+var NewUnitTemperatureWithCoder = NewNSUnitTemperatureWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -135,12 +131,8 @@ func NewNSUnitTemperatureWithSymbol(symbol string) UnitTemperature {
 	return UnitTemperatureFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitTemperatureWithSymbol] instead.
-//
-//go:fix inline
-func NewUnitTemperatureWithSymbol(symbol string) UnitTemperature {
-	return NewNSUnitTemperatureWithSymbol(symbol)
-}
+// Deprecated: use NewNSUnitTemperatureWithSymbol instead.
+var NewUnitTemperatureWithSymbol = NewNSUnitTemperatureWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -165,12 +157,8 @@ func NewNSUnitTemperatureWithSymbolConverter(symbol string, converter INSUnitCon
 	return UnitTemperatureFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitTemperatureWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewUnitTemperatureWithSymbolConverter(symbol string, converter INSUnitConverter) UnitTemperature {
-	return NewNSUnitTemperatureWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSUnitTemperatureWithSymbolConverter instead.
+var NewUnitTemperatureWithSymbolConverter = NewNSUnitTemperatureWithSymbolConverter
 
 // The kelvin unit of temperature.
 //

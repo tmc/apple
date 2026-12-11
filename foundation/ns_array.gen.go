@@ -541,12 +541,8 @@ func NewNSArray() NSArray {
 	return rv
 }
 
-// Deprecated: Use [NewNSArray] instead.
-//
-//go:fix inline
-func NewArray() NSArray {
-	return NewNSArray()
-}
+// Deprecated: use NewNSArray instead.
+var NewArray = NewNSArray
 
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
@@ -570,12 +566,8 @@ func NewNSArrayWithArray(array []objectivec.IObject) NSArray {
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSArrayWithArray] instead.
-//
-//go:fix inline
-func NewArrayWithArray(array []objectivec.IObject) NSArray {
-	return NewNSArrayWithArray(array)
-}
+// Deprecated: use NewNSArrayWithArray instead.
+var NewArrayWithArray = NewNSArrayWithArray
 
 // Initializes a newly allocated array using `anArray` as the source of data
 // objects for the array.
@@ -617,12 +609,8 @@ func NewNSArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSArrayWithArrayCopyItems] instead.
-//
-//go:fix inline
-func NewArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray {
-	return NewNSArrayWithArrayCopyItems(array, flag)
-}
+// Deprecated: use NewNSArrayWithArrayCopyItems instead.
+var NewArrayWithArrayCopyItems = NewNSArrayWithArrayCopyItems
 
 // # Return Value
 //
@@ -635,12 +623,8 @@ func NewNSArrayWithCoder(coder INSCoder) NSArray {
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSArrayWithCoder] instead.
-//
-//go:fix inline
-func NewArrayWithCoder(coder INSCoder) NSArray {
-	return NewNSArrayWithCoder(coder)
-}
+// Deprecated: use NewNSArrayWithCoder instead.
+var NewArrayWithCoder = NewNSArrayWithCoder
 
 // Creates and returns an array containing a given object.
 //
@@ -661,12 +645,8 @@ func NewNSArrayWithObject(anObject objectivec.IObject) NSArray {
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSArrayWithObject] instead.
-//
-//go:fix inline
-func NewArrayWithObject(anObject objectivec.IObject) NSArray {
-	return NewNSArrayWithObject(anObject)
-}
+// Deprecated: use NewNSArrayWithObject instead.
+var NewArrayWithObject = NewNSArrayWithObject
 
 // Initializes a newly allocated array by placing in it the objects in the
 // argument list.
@@ -695,12 +675,8 @@ func NewNSArrayWithObjects(firstObj objectivec.IObject) NSArray {
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSArrayWithObjects] instead.
-//
-//go:fix inline
-func NewArrayWithObjects(firstObj objectivec.IObject) NSArray {
-	return NewNSArrayWithObjects(firstObj)
-}
+// Deprecated: use NewNSArrayWithObjects instead.
+var NewArrayWithObjects = NewNSArrayWithObjects
 
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.

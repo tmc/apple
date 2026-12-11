@@ -100,12 +100,8 @@ func NewNSNull() NSNull {
 	return rv
 }
 
-// Deprecated: Use [NewNSNull] instead.
-//
-//go:fix inline
-func NewNull() NSNull {
-	return NewNSNull()
-}
+// Deprecated: use NewNSNull instead.
+var NewNull = NewNSNull
 
 // See: https://developer.apple.com/documentation/Foundation/NSNull/init(coder:)
 func NewNSNullWithCoder(coder INSCoder) NSNull {
@@ -114,12 +110,8 @@ func NewNSNullWithCoder(coder INSCoder) NSNull {
 	return NSNullFromID(rv)
 }
 
-// Deprecated: Use [NewNSNullWithCoder] instead.
-//
-//go:fix inline
-func NewNullWithCoder(coder INSCoder) NSNull {
-	return NewNSNullWithCoder(coder)
-}
+// Deprecated: use NewNSNullWithCoder instead.
+var NewNullWithCoder = NewNSNullWithCoder
 
 // Encodes the receiver using a given archiver.
 //

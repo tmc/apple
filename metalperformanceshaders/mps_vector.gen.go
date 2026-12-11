@@ -149,12 +149,8 @@ func NewMPSVector() MPSVector {
 	return rv
 }
 
-// Deprecated: Use [NewMPSVector] instead.
-//
-//go:fix inline
-func NewVector() MPSVector {
-	return NewMPSVector()
-}
+// Deprecated: use NewMPSVector instead.
+var NewVector = NewMPSVector
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(buffer:descriptor:)
 func NewMPSVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSVector {
@@ -163,12 +159,8 @@ func NewMPSVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVec
 	return MPSVectorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSVectorWithBufferDescriptor] instead.
-//
-//go:fix inline
-func NewVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSVector {
-	return NewMPSVectorWithBufferDescriptor(buffer, descriptor)
-}
+// Deprecated: use NewMPSVectorWithBufferDescriptor instead.
+var NewVectorWithBufferDescriptor = NewMPSVectorWithBufferDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(buffer:offset:descriptor:)
 func NewMPSVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSVectorDescriptor) MPSVector {
@@ -177,12 +169,8 @@ func NewMPSVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint,
 	return MPSVectorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSVectorWithBufferOffsetDescriptor] instead.
-//
-//go:fix inline
-func NewVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSVectorDescriptor) MPSVector {
-	return NewMPSVectorWithBufferOffsetDescriptor(buffer, offset, descriptor)
-}
+// Deprecated: use NewMPSVectorWithBufferOffsetDescriptor instead.
+var NewVectorWithBufferOffsetDescriptor = NewMPSVectorWithBufferOffsetDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(device:descriptor:)
 func NewMPSVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVectorDescriptor) MPSVector {
@@ -191,12 +179,8 @@ func NewMPSVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVec
 	return MPSVectorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSVectorWithDeviceDescriptor] instead.
-//
-//go:fix inline
-func NewVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVectorDescriptor) MPSVector {
-	return NewMPSVectorWithDeviceDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSVectorWithDeviceDescriptor instead.
+var NewVectorWithDeviceDescriptor = NewMPSVectorWithDeviceDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(buffer:descriptor:)
 func (v MPSVector) InitWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSVector {

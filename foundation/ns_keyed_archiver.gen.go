@@ -83,7 +83,6 @@ func (nc NSKeyedArchiverClass) Alloc() NSKeyedArchiver {
 //   - [NSKeyedArchiver.EncodedData]: The encoded data for the archiver.
 //   - [NSKeyedArchiver.OutputFormat]: The format in which the receiver encodes its data.
 //   - [NSKeyedArchiver.SetOutputFormat]
-//   - [NSKeyedArchiver.SetRequiresSecureCoding]: Indicates whether the archiver requires all archived classes to resist object substitution attacks.
 //
 // # Managing the Delegate
 //
@@ -117,7 +116,6 @@ func NSKeyedArchiverFromID(id objc.ID) NSKeyedArchiver {
 //   - [INSKeyedArchiver.EncodedData]: The encoded data for the archiver.
 //   - [INSKeyedArchiver.OutputFormat]: The format in which the receiver encodes its data.
 //   - [INSKeyedArchiver.SetOutputFormat]
-//   - [INSKeyedArchiver.SetRequiresSecureCoding]: Indicates whether the archiver requires all archived classes to resist object substitution attacks.
 //
 // # Managing the Delegate
 //
@@ -142,8 +140,6 @@ type INSKeyedArchiver interface {
 	// The format in which the receiver encodes its data.
 	OutputFormat() NSPropertyListFormat
 	SetOutputFormat(value NSPropertyListFormat)
-	// Indicates whether the archiver requires all archived classes to resist object substitution attacks.
-	SetRequiresSecureCoding(value bool)
 
 	// Topic: Managing the Delegate
 
@@ -171,12 +167,8 @@ func NewNSKeyedArchiver() NSKeyedArchiver {
 	return rv
 }
 
-// Deprecated: Use [NewNSKeyedArchiver] instead.
-//
-//go:fix inline
-func NewKeyedArchiver() NSKeyedArchiver {
-	return NewNSKeyedArchiver()
-}
+// Deprecated: use NewNSKeyedArchiver instead.
+var NewKeyedArchiver = NewNSKeyedArchiver
 
 // Initializes an archiver to encode data into a given a mutable-data object.
 //
@@ -195,12 +187,8 @@ func NewNSKeyedArchiverForWritingWithMutableData(data INSMutableData) NSKeyedArc
 	return NSKeyedArchiverFromID(rv)
 }
 
-// Deprecated: Use [NewNSKeyedArchiverForWritingWithMutableData] instead.
-//
-//go:fix inline
-func NewKeyedArchiverForWritingWithMutableData(data INSMutableData) NSKeyedArchiver {
-	return NewNSKeyedArchiverForWritingWithMutableData(data)
-}
+// Deprecated: use NewNSKeyedArchiverForWritingWithMutableData instead.
+var NewKeyedArchiverForWritingWithMutableData = NewNSKeyedArchiverForWritingWithMutableData
 
 // Creates an archiver to encode data, and optionally disables secure coding.
 //
@@ -220,12 +208,8 @@ func NewNSKeyedArchiverRequiringSecureCoding(requiresSecureCoding bool) NSKeyedA
 	return NSKeyedArchiverFromID(rv)
 }
 
-// Deprecated: Use [NewNSKeyedArchiverRequiringSecureCoding] instead.
-//
-//go:fix inline
-func NewKeyedArchiverRequiringSecureCoding(requiresSecureCoding bool) NSKeyedArchiver {
-	return NewNSKeyedArchiverRequiringSecureCoding(requiresSecureCoding)
-}
+// Deprecated: use NewNSKeyedArchiverRequiringSecureCoding instead.
+var NewKeyedArchiverRequiringSecureCoding = NewNSKeyedArchiverRequiringSecureCoding
 
 // Creates an archiver to encode data, and optionally disables secure coding.
 //
@@ -346,13 +330,6 @@ func (k NSKeyedArchiver) OutputFormat() NSPropertyListFormat {
 }
 func (k NSKeyedArchiver) SetOutputFormat(value NSPropertyListFormat) {
 	objc.Send[struct{}](k.ID, objc.Sel("setOutputFormat:"), value)
-}
-
-// SetRequiresSecureCoding sets the requiresSecureCoding property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSKeyedArchiver/requiresSecureCoding
-func (k NSKeyedArchiver) SetRequiresSecureCoding(value bool) {
-	objc.Send[struct{}](k.ID, objc.Sel("setRequiresSecureCoding:"), value)
 }
 
 // The archiver’s delegate.

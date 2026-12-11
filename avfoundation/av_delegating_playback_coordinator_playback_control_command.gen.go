@@ -108,12 +108,8 @@ func NewAVDelegatingPlaybackCoordinatorPlaybackControlCommand() AVDelegatingPlay
 	return rv
 }
 
-// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorPlaybackControlCommand] instead.
-//
-//go:fix inline
-func NewDelegatingPlaybackCoordinatorPlaybackControlCommand() AVDelegatingPlaybackCoordinatorPlaybackControlCommand {
-	return NewAVDelegatingPlaybackCoordinatorPlaybackControlCommand()
-}
+// Deprecated: use NewAVDelegatingPlaybackCoordinatorPlaybackControlCommand instead.
+var NewDelegatingPlaybackCoordinatorPlaybackControlCommand = NewAVDelegatingPlaybackCoordinatorPlaybackControlCommand
 
 // An item identifier the coordinator issues the command for.
 //

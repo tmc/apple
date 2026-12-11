@@ -94,12 +94,8 @@ func NewMPSCNNConvolutionTransposeGradientState() MPSCNNConvolutionTransposeGrad
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientState] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientState() MPSCNNConvolutionTransposeGradientState {
-	return NewMPSCNNConvolutionTransposeGradientState()
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientState instead.
+var NewCNNConvolutionTransposeGradientState = NewMPSCNNConvolutionTransposeGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSCNNConvolutionTransposeGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNConvolutionTransposeGradientState {
@@ -108,12 +104,8 @@ func NewMPSCNNConvolutionTransposeGradientStateWithDeviceBufferSize(device metal
 	return MPSCNNConvolutionTransposeGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientStateWithDeviceBufferSize] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNConvolutionTransposeGradientState {
-	return NewMPSCNNConvolutionTransposeGradientStateWithDeviceBufferSize(device, bufferSize)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientStateWithDeviceBufferSize instead.
+var NewCNNConvolutionTransposeGradientStateWithDeviceBufferSize = NewMPSCNNConvolutionTransposeGradientStateWithDeviceBufferSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSCNNConvolutionTransposeGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNConvolutionTransposeGradientState {
@@ -122,12 +114,8 @@ func NewMPSCNNConvolutionTransposeGradientStateWithDeviceResourceList(device met
 	return MPSCNNConvolutionTransposeGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientStateWithDeviceResourceList] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNConvolutionTransposeGradientState {
-	return NewMPSCNNConvolutionTransposeGradientStateWithDeviceResourceList(device, resourceList)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientStateWithDeviceResourceList instead.
+var NewCNNConvolutionTransposeGradientStateWithDeviceResourceList = NewMPSCNNConvolutionTransposeGradientStateWithDeviceResourceList
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSCNNConvolutionTransposeGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNConvolutionTransposeGradientState {
@@ -136,12 +124,8 @@ func NewMPSCNNConvolutionTransposeGradientStateWithDeviceTextureDescriptor(devic
 	return MPSCNNConvolutionTransposeGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientStateWithDeviceTextureDescriptor] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNConvolutionTransposeGradientState {
-	return NewMPSCNNConvolutionTransposeGradientStateWithDeviceTextureDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientStateWithDeviceTextureDescriptor instead.
+var NewCNNConvolutionTransposeGradientStateWithDeviceTextureDescriptor = NewMPSCNNConvolutionTransposeGradientStateWithDeviceTextureDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSCNNConvolutionTransposeGradientStateWithResource(resource metal.MTLResource) MPSCNNConvolutionTransposeGradientState {
@@ -150,12 +134,8 @@ func NewMPSCNNConvolutionTransposeGradientStateWithResource(resource metal.MTLRe
 	return MPSCNNConvolutionTransposeGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientStateWithResource] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientStateWithResource(resource metal.MTLResource) MPSCNNConvolutionTransposeGradientState {
-	return NewMPSCNNConvolutionTransposeGradientStateWithResource(resource)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientStateWithResource instead.
+var NewCNNConvolutionTransposeGradientStateWithResource = NewMPSCNNConvolutionTransposeGradientStateWithResource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSCNNConvolutionTransposeGradientStateWithResources(resources []objectivec.IObject) MPSCNNConvolutionTransposeGradientState {
@@ -164,12 +144,8 @@ func NewMPSCNNConvolutionTransposeGradientStateWithResources(resources []objecti
 	return MPSCNNConvolutionTransposeGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientStateWithResources] instead.
-//
-//go:fix inline
-func NewCNNConvolutionTransposeGradientStateWithResources(resources []objectivec.IObject) MPSCNNConvolutionTransposeGradientState {
-	return NewMPSCNNConvolutionTransposeGradientStateWithResources(resources)
-}
+// Deprecated: use NewMPSCNNConvolutionTransposeGradientStateWithResources instead.
+var NewCNNConvolutionTransposeGradientStateWithResources = NewMPSCNNConvolutionTransposeGradientStateWithResources
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradientState/convolutionTranspose
 func (c MPSCNNConvolutionTransposeGradientState) ConvolutionTranspose() IMPSCNNConvolutionTranspose {

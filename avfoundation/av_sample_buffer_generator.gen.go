@@ -132,12 +132,8 @@ func NewAVSampleBufferGenerator() AVSampleBufferGenerator {
 	return rv
 }
 
-// Deprecated: Use [NewAVSampleBufferGenerator] instead.
-//
-//go:fix inline
-func NewSampleBufferGenerator() AVSampleBufferGenerator {
-	return NewAVSampleBufferGenerator()
-}
+// Deprecated: use NewAVSampleBufferGenerator instead.
+var NewSampleBufferGenerator = NewAVSampleBufferGenerator
 
 // Creates a new sample buffer generator.
 //
@@ -156,12 +152,8 @@ func NewAVSampleBufferGeneratorWithAssetTimebase(asset IAVAsset, timebase coreme
 	return AVSampleBufferGeneratorFromID(rv)
 }
 
-// Deprecated: Use [NewAVSampleBufferGeneratorWithAssetTimebase] instead.
-//
-//go:fix inline
-func NewSampleBufferGeneratorWithAssetTimebase(asset IAVAsset, timebase coremedia.CMTimebaseRef) AVSampleBufferGenerator {
-	return NewAVSampleBufferGeneratorWithAssetTimebase(asset, timebase)
-}
+// Deprecated: use NewAVSampleBufferGeneratorWithAssetTimebase instead.
+var NewSampleBufferGeneratorWithAssetTimebase = NewAVSampleBufferGeneratorWithAssetTimebase
 
 // Creates a new sample buffer generator.
 //
@@ -282,7 +274,8 @@ func (s AVSampleBufferGenerator) CreateSampleBufferForRequestAddingToBatchError(
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferGenerator/notifyOfDataReady(for:completionHandler:)
 func (_AVSampleBufferGeneratorClass AVSampleBufferGeneratorClass) NotifyOfDataReadyForSampleBufferCompletionHandler(sbuf coremedia.CMSampleBufferRef, completionHandler BoolErrorHandler) {
-	_block1, _ := NewBoolErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewBoolErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_AVSampleBufferGeneratorClass.class), objc.Sel("notifyOfDataReadyForSampleBuffer:completionHandler:"), sbuf, _block1)
 }
 

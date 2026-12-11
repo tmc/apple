@@ -219,12 +219,8 @@ func NewNSPortMessageWithSendPortReceivePortComponents(sendPort INSPort, replyPo
 	return PortMessageFromID(rv)
 }
 
-// Deprecated: Use [NewNSPortMessageWithSendPortReceivePortComponents] instead.
-//
-//go:fix inline
-func NewPortMessageWithSendPortReceivePortComponents(sendPort INSPort, replyPort INSPort, components INSArray) PortMessage {
-	return NewNSPortMessageWithSendPortReceivePortComponents(sendPort, replyPort, components)
-}
+// Deprecated: use NewNSPortMessageWithSendPortReceivePortComponents instead.
+var NewPortMessageWithSendPortReceivePortComponents = NewNSPortMessageWithSendPortReceivePortComponents
 
 // Initializes a newly allocated [NSPortMessage] object to send given data on
 // a given port and to receiver replies on another given port.

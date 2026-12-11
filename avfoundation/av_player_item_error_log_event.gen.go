@@ -138,12 +138,8 @@ func NewAVPlayerItemErrorLogEvent() AVPlayerItemErrorLogEvent {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerItemErrorLogEvent] instead.
-//
-//go:fix inline
-func NewPlayerItemErrorLogEvent() AVPlayerItemErrorLogEvent {
-	return NewAVPlayerItemErrorLogEvent()
-}
+// Deprecated: use NewAVPlayerItemErrorLogEvent instead.
+var NewPlayerItemErrorLogEvent = NewAVPlayerItemErrorLogEvent
 
 // The date and time when the error occurred.
 //
@@ -155,8 +151,8 @@ func NewPlayerItemErrorLogEvent() AVPlayerItemErrorLogEvent {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemErrorLogEvent/date
 func (p AVPlayerItemErrorLogEvent) Date() foundation.NSDate {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("date"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("date"))
+	return foundation.NSDate(rv)
 }
 
 // The URI of the playback item that had an error.

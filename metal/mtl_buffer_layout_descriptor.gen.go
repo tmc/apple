@@ -117,12 +117,8 @@ func NewMTLBufferLayoutDescriptor() MTLBufferLayoutDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLBufferLayoutDescriptor] instead.
-//
-//go:fix inline
-func NewBufferLayoutDescriptor() MTLBufferLayoutDescriptor {
-	return NewMTLBufferLayoutDescriptor()
-}
+// Deprecated: use NewMTLBufferLayoutDescriptor instead.
+var NewBufferLayoutDescriptor = NewMTLBufferLayoutDescriptor
 
 // The number of bytes from one buffer entry to the next.
 //

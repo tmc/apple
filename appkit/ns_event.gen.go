@@ -1262,7 +1262,7 @@ func (e NSEvent) EventRef() unsafe.Pointer {
 //
 // [CGEvent]: https://developer.apple.com/documentation/CoreGraphics/CGEvent
 func (e NSEvent) CGEvent() coregraphics.CGEvent {
-	rv := objc.Send[coregraphics.CGEventRef](e.ID, objc.Sel("CGEvent"))
+	rv := objc.Send[coregraphics.CGEvent](e.ID, objc.Sel("CGEvent"))
 	return coregraphics.CGEvent(rv)
 }
 

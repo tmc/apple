@@ -85,12 +85,9 @@ type AVPlayerItemOutputPullDelegateConfig struct {
 
 // NewAVPlayerItemOutputPullDelegate creates an Objective-C object implementing the [AVPlayerItemOutputPullDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [AVPlayerItemOutputPullDelegateObject] satisfies the [AVPlayerItemOutputPullDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -99,66 +96,70 @@ type AVPlayerItemOutputPullDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avplayeritemoutputpulldelegate
 func NewAVPlayerItemOutputPullDelegate(config AVPlayerItemOutputPullDelegateConfig) AVPlayerItemOutputPullDelegateObject {
-	instance, err := delegateClassAVPlayerItemOutputPullDelegate.New(&config, []bool{
-		config.OutputMediaDataWillChange != nil,
-		config.OutputSequenceWasFlushed != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewAVPlayerItemOutputPullDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoAVPlayerItemOutputPullDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.OutputMediaDataWillChange != nil {
+		fn := config.OutputMediaDataWillChange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outputMediaDataWillChange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVPlayerItemOutputPullDelegate", "outputMediaDataWillChange:")
+					}
+				}()
+				sender := AVPlayerItemOutputFromID(senderID)
+				fn(sender)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.OutputSequenceWasFlushed != nil {
+		fn := config.OutputSequenceWasFlushed
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outputSequenceWasFlushed:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVPlayerItemOutputPullDelegate", "outputSequenceWasFlushed:")
+					}
+				}()
+				output := AVPlayerItemOutputFromID(outputID)
+				fn(output)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("AVPlayerItemOutputPullDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewAVPlayerItemOutputPullDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVPlayerItemOutputPullDelegateObjectFromID(instance)
 }
-
-// delegateClassAVPlayerItemOutputPullDelegate holds the Objective-C classes behind
-// [NewAVPlayerItemOutputPullDelegate]. Its methods are shared by every object and find the
-// object's [AVPlayerItemOutputPullDelegateConfig] with [objc.DelegateConfig].
-var delegateClassAVPlayerItemOutputPullDelegate = objc.NewDelegateClass("AVPlayerItemOutputPullDelegate",
-	objc.DelegateMethod{
-		Selector: "outputMediaDataWillChange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVPlayerItemOutputPullDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.OutputMediaDataWillChange == nil {
-				return
-			}
-			fn := _delegateConfig.OutputMediaDataWillChange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVPlayerItemOutputPullDelegate", "outputMediaDataWillChange:")
-				}
-			}()
-			sender := AVPlayerItemOutputFromID(senderID)
-			fn(sender)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outputSequenceWasFlushed:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVPlayerItemOutputPullDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.OutputSequenceWasFlushed == nil {
-				return
-			}
-			fn := _delegateConfig.OutputSequenceWasFlushed
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVPlayerItemOutputPullDelegate", "outputSequenceWasFlushed:")
-				}
-			}()
-			output := AVPlayerItemOutputFromID(outputID)
-			fn(output)
-			_delegateDone = true
-		},
-	},
-)

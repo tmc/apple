@@ -85,12 +85,8 @@ func NewMPSNNSubtractionNode() MPSNNSubtractionNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNSubtractionNode] instead.
-//
-//go:fix inline
-func NewSubtractionNode() MPSNNSubtractionNode {
-	return NewMPSNNSubtractionNode()
-}
+// Deprecated: use NewMPSNNSubtractionNode instead.
+var NewSubtractionNode = NewMPSNNSubtractionNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
 func NewMPSNNSubtractionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNSubtractionNode {
@@ -99,12 +95,8 @@ func NewMPSNNSubtractionNodeWithLeftSourceRightSource(left IMPSNNImageNode, righ
 	return MPSNNSubtractionNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNSubtractionNodeWithLeftSourceRightSource] instead.
-//
-//go:fix inline
-func NewSubtractionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNSubtractionNode {
-	return NewMPSNNSubtractionNodeWithLeftSourceRightSource(left, right)
-}
+// Deprecated: use NewMPSNNSubtractionNodeWithLeftSourceRightSource instead.
+var NewSubtractionNodeWithLeftSourceRightSource = NewMPSNNSubtractionNodeWithLeftSourceRightSource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
 func NewMPSNNSubtractionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNSubtractionNode {
@@ -113,9 +105,5 @@ func NewMPSNNSubtractionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNSubtr
 	return MPSNNSubtractionNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNSubtractionNodeWithSources] instead.
-//
-//go:fix inline
-func NewSubtractionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNSubtractionNode {
-	return NewMPSNNSubtractionNodeWithSources(sourceNodes)
-}
+// Deprecated: use NewMPSNNSubtractionNodeWithSources instead.
+var NewSubtractionNodeWithSources = NewMPSNNSubtractionNodeWithSources

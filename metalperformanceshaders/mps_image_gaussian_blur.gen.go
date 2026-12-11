@@ -116,12 +116,8 @@ func NewMPSImageGaussianBlur() MPSImageGaussianBlur {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageGaussianBlur] instead.
-//
-//go:fix inline
-func NewImageGaussianBlur() MPSImageGaussianBlur {
-	return NewMPSImageGaussianBlur()
-}
+// Deprecated: use NewMPSImageGaussianBlur instead.
+var NewImageGaussianBlur = NewMPSImageGaussianBlur
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageGaussianBlurWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianBlur {
@@ -130,12 +126,8 @@ func NewMPSImageGaussianBlurWithCoder(aDecoder foundation.INSCoder) MPSImageGaus
 	return MPSImageGaussianBlurFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianBlurWithCoder] instead.
-//
-//go:fix inline
-func NewImageGaussianBlurWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianBlur {
-	return NewMPSImageGaussianBlurWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageGaussianBlurWithCoder instead.
+var NewImageGaussianBlurWithCoder = NewMPSImageGaussianBlurWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGaussianBlur/init(coder:device:)
 func NewMPSImageGaussianBlurWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianBlur {
@@ -144,12 +136,8 @@ func NewMPSImageGaussianBlurWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSImageGaussianBlurFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianBlurWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageGaussianBlurWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianBlur {
-	return NewMPSImageGaussianBlurWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageGaussianBlurWithCoderDevice instead.
+var NewImageGaussianBlurWithCoderDevice = NewMPSImageGaussianBlurWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageGaussianBlurWithDevice(device metal.MTLDevice) MPSImageGaussianBlur {
@@ -158,12 +146,8 @@ func NewMPSImageGaussianBlurWithDevice(device metal.MTLDevice) MPSImageGaussianB
 	return MPSImageGaussianBlurFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianBlurWithDevice] instead.
-//
-//go:fix inline
-func NewImageGaussianBlurWithDevice(device metal.MTLDevice) MPSImageGaussianBlur {
-	return NewMPSImageGaussianBlurWithDevice(device)
-}
+// Deprecated: use NewMPSImageGaussianBlurWithDevice instead.
+var NewImageGaussianBlurWithDevice = NewMPSImageGaussianBlurWithDevice
 
 // Initializes a Gaussian blur filter.
 //
@@ -190,12 +174,8 @@ func NewMPSImageGaussianBlurWithDeviceSigma(device metal.MTLDevice, sigma float3
 	return MPSImageGaussianBlurFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageGaussianBlurWithDeviceSigma] instead.
-//
-//go:fix inline
-func NewImageGaussianBlurWithDeviceSigma(device metal.MTLDevice, sigma float32) MPSImageGaussianBlur {
-	return NewMPSImageGaussianBlurWithDeviceSigma(device, sigma)
-}
+// Deprecated: use NewMPSImageGaussianBlurWithDeviceSigma instead.
+var NewImageGaussianBlurWithDeviceSigma = NewMPSImageGaussianBlurWithDeviceSigma
 
 // Initializes a Gaussian blur filter.
 //

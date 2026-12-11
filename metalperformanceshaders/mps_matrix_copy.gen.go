@@ -134,12 +134,8 @@ func NewMPSMatrixCopy() MPSMatrixCopy {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixCopy] instead.
-//
-//go:fix inline
-func NewMatrixCopy() MPSMatrixCopy {
-	return NewMPSMatrixCopy()
-}
+// Deprecated: use NewMPSMatrixCopy instead.
+var NewMatrixCopy = NewMPSMatrixCopy
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixCopyWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopy {
@@ -148,12 +144,8 @@ func NewMPSMatrixCopyWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopy {
 	return MPSMatrixCopyFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixCopyWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixCopyWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopy {
-	return NewMPSMatrixCopyWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixCopyWithCoder instead.
+var NewMatrixCopyWithCoder = NewMPSMatrixCopyWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/init(coder:device:)
 func NewMPSMatrixCopyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopy {
@@ -162,12 +154,8 @@ func NewMPSMatrixCopyWithCoderDevice(aDecoder foundation.INSCoder, device metal.
 	return MPSMatrixCopyFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixCopyWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixCopyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopy {
-	return NewMPSMatrixCopyWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixCopyWithCoderDevice instead.
+var NewMatrixCopyWithCoderDevice = NewMPSMatrixCopyWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -190,12 +178,8 @@ func NewMPSMatrixCopyWithDevice(device metal.MTLDevice) MPSMatrixCopy {
 	return MPSMatrixCopyFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixCopyWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixCopyWithDevice(device metal.MTLDevice) MPSMatrixCopy {
-	return NewMPSMatrixCopyWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixCopyWithDevice instead.
+var NewMatrixCopyWithDevice = NewMPSMatrixCopyWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/init(device:copyRows:copyColumns:sourcesAreTransposed:destinationsAreTransposed:)
 func NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(device metal.MTLDevice, copyRows uint, copyColumns uint, sourcesAreTransposed bool, destinationsAreTransposed bool) MPSMatrixCopy {
@@ -204,12 +188,8 @@ func NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinatio
 	return MPSMatrixCopyFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed] instead.
-//
-//go:fix inline
-func NewMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(device metal.MTLDevice, copyRows uint, copyColumns uint, sourcesAreTransposed bool, destinationsAreTransposed bool) MPSMatrixCopy {
-	return NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(device, copyRows, copyColumns, sourcesAreTransposed, destinationsAreTransposed)
-}
+// Deprecated: use NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed instead.
+var NewMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed = NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/init(device:copyRows:copyColumns:sourcesAreTransposed:destinationsAreTransposed:)
 func (m MPSMatrixCopy) InitWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(device metal.MTLDevice, copyRows uint, copyColumns uint, sourcesAreTransposed bool, destinationsAreTransposed bool) MPSMatrixCopy {

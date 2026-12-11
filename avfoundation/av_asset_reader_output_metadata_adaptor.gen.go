@@ -98,12 +98,8 @@ func NewAVAssetReaderOutputMetadataAdaptor() AVAssetReaderOutputMetadataAdaptor 
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetReaderOutputMetadataAdaptor] instead.
-//
-//go:fix inline
-func NewAssetReaderOutputMetadataAdaptor() AVAssetReaderOutputMetadataAdaptor {
-	return NewAVAssetReaderOutputMetadataAdaptor()
-}
+// Deprecated: use NewAVAssetReaderOutputMetadataAdaptor instead.
+var NewAssetReaderOutputMetadataAdaptor = NewAVAssetReaderOutputMetadataAdaptor
 
 // Creates an object that reads timed metadata groups from an asset reader
 // output.
@@ -124,12 +120,8 @@ func NewAVAssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput(trackOutput
 	return AVAssetReaderOutputMetadataAdaptorFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput] instead.
-//
-//go:fix inline
-func NewAssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput(trackOutput IAVAssetReaderTrackOutput) AVAssetReaderOutputMetadataAdaptor {
-	return NewAVAssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput(trackOutput)
-}
+// Deprecated: use NewAVAssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput instead.
+var NewAssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput = NewAVAssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput
 
 // Returns a new object that reads timed metadata groups from an asset reader
 // output.

@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/objc"
 )
 
@@ -100,6 +101,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the ObjectiveC C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the ObjectiveC C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the ObjectiveC symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -126,22 +141,32 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _nXCompareHashTables func(table1 *NXHashTable, table2 *NXHashTable) bool
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+var _nXCompareHashTablesSymbol uintptr
 var _nXCompareHashTablesErr error
 
 // TryNXCompareHashTables is like [NXCompareHashTables] but returns an error
 // instead of panicking if NXCompareHashTables is unavailable at run time.
 func TryNXCompareHashTables(table1 *NXHashTable, table2 *NXHashTable) (bool, error) {
-	if _nXCompareHashTables == nil {
+	if _nXCompareHashTablesSymbol == 0 {
 		return false, symbolCallError("NXCompareHashTables", "10.0", _nXCompareHashTablesErr)
 	}
-	return _nXCompareHashTables(table1, table2), nil
+	_r1 := appleffi.Call2(_nXCompareHashTablesSymbol, uintptr(unsafe.Pointer(table1)), uintptr(unsafe.Pointer(table2)))
+	return byte(_r1) != 0, nil
 }
 
 // NXCompareHashTables.
 //
 // It panics if NXCompareHashTables is unavailable at run time;
 // use [TryNXCompareHashTables] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -154,22 +179,25 @@ func NXCompareHashTables(table1 *NXHashTable, table2 *NXHashTable) bool {
 	return result
 }
 
-var _nXCopyHashTable func(table *NXHashTable) *NXHashTable
+var _nXCopyHashTableSymbol uintptr
 var _nXCopyHashTableErr error
 
 // TryNXCopyHashTable is like [NXCopyHashTable] but returns an error
 // instead of panicking if NXCopyHashTable is unavailable at run time.
 func TryNXCopyHashTable(table *NXHashTable) (*NXHashTable, error) {
-	if _nXCopyHashTable == nil {
+	if _nXCopyHashTableSymbol == 0 {
 		return nil, symbolCallError("NXCopyHashTable", "10.0", _nXCopyHashTableErr)
 	}
-	return _nXCopyHashTable(table), nil
+	_r1 := appleffi.Call1(_nXCopyHashTableSymbol, uintptr(unsafe.Pointer(table)))
+	return *(*(*NXHashTable))(unsafe.Pointer(&_r1)), nil
 }
 
 // NXCopyHashTable.
 //
 // It panics if NXCopyHashTable is unavailable at run time;
 // use [TryNXCopyHashTable] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -182,22 +210,25 @@ func NXCopyHashTable(table *NXHashTable) *NXHashTable {
 	return result
 }
 
-var _nXCountHashTable func(table *NXHashTable) uint32
+var _nXCountHashTableSymbol uintptr
 var _nXCountHashTableErr error
 
 // TryNXCountHashTable is like [NXCountHashTable] but returns an error
 // instead of panicking if NXCountHashTable is unavailable at run time.
 func TryNXCountHashTable(table *NXHashTable) (uint32, error) {
-	if _nXCountHashTable == nil {
+	if _nXCountHashTableSymbol == 0 {
 		return 0, symbolCallError("NXCountHashTable", "10.0", _nXCountHashTableErr)
 	}
-	return _nXCountHashTable(table), nil
+	_r1 := appleffi.Call1(_nXCountHashTableSymbol, uintptr(unsafe.Pointer(table)))
+	return uint32(_r1), nil
 }
 
 // NXCountHashTable.
 //
 // It panics if NXCountHashTable is unavailable at run time;
 // use [TryNXCountHashTable] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -227,6 +258,8 @@ func TryNXCreateHashTable(prototype NXHashTablePrototype, capacity uint32, info 
 // It panics if NXCreateHashTable is unavailable at run time;
 // use [TryNXCreateHashTable] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/NXCreateHashTable
@@ -255,6 +288,8 @@ func TryNXCreateHashTableFromZone(prototype NXHashTablePrototype, capacity uint3
 // It panics if NXCreateHashTableFromZone is unavailable at run time;
 // use [TryNXCreateHashTableFromZone] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/NXCreateHashTableFromZone
@@ -266,16 +301,16 @@ func NXCreateHashTableFromZone(prototype NXHashTablePrototype, capacity uint32, 
 	return result
 }
 
-var _nXEmptyHashTable func(table *NXHashTable)
+var _nXEmptyHashTableSymbol uintptr
 var _nXEmptyHashTableErr error
 
 // TryNXEmptyHashTable is like [NXEmptyHashTable] but returns an error
 // instead of panicking if NXEmptyHashTable is unavailable at run time.
 func TryNXEmptyHashTable(table *NXHashTable) error {
-	if _nXEmptyHashTable == nil {
+	if _nXEmptyHashTableSymbol == 0 {
 		return symbolCallError("NXEmptyHashTable", "10.0", _nXEmptyHashTableErr)
 	}
-	_nXEmptyHashTable(table)
+	appleffi.Call1(_nXEmptyHashTableSymbol, uintptr(unsafe.Pointer(table)))
 	return nil
 }
 
@@ -283,6 +318,8 @@ func TryNXEmptyHashTable(table *NXHashTable) error {
 //
 // It panics if NXEmptyHashTable is unavailable at run time;
 // use [TryNXEmptyHashTable] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -293,16 +330,16 @@ func NXEmptyHashTable(table *NXHashTable) {
 	}
 }
 
-var _nXFreeHashTable func(table *NXHashTable)
+var _nXFreeHashTableSymbol uintptr
 var _nXFreeHashTableErr error
 
 // TryNXFreeHashTable is like [NXFreeHashTable] but returns an error
 // instead of panicking if NXFreeHashTable is unavailable at run time.
 func TryNXFreeHashTable(table *NXHashTable) error {
-	if _nXFreeHashTable == nil {
+	if _nXFreeHashTableSymbol == 0 {
 		return symbolCallError("NXFreeHashTable", "10.0", _nXFreeHashTableErr)
 	}
-	_nXFreeHashTable(table)
+	appleffi.Call1(_nXFreeHashTableSymbol, uintptr(unsafe.Pointer(table)))
 	return nil
 }
 
@@ -310,6 +347,8 @@ func TryNXFreeHashTable(table *NXHashTable) error {
 //
 // It panics if NXFreeHashTable is unavailable at run time;
 // use [TryNXFreeHashTable] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -320,22 +359,25 @@ func NXFreeHashTable(table *NXHashTable) {
 	}
 }
 
-var _nXHashGet func(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer
+var _nXHashGetSymbol uintptr
 var _nXHashGetErr error
 
 // TryNXHashGet is like [NXHashGet] but returns an error
 // instead of panicking if NXHashGet is unavailable at run time.
 func TryNXHashGet(table *NXHashTable, data unsafe.Pointer) (unsafe.Pointer, error) {
-	if _nXHashGet == nil {
+	if _nXHashGetSymbol == 0 {
 		return nil, symbolCallError("NXHashGet", "10.0", _nXHashGetErr)
 	}
-	return _nXHashGet(table, data), nil
+	_r1 := appleffi.Call2(_nXHashGetSymbol, uintptr(unsafe.Pointer(table)), uintptr(data))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // NXHashGet.
 //
 // It panics if NXHashGet is unavailable at run time;
 // use [TryNXHashGet] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -348,22 +390,25 @@ func NXHashGet(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
-var _nXHashInsert func(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer
+var _nXHashInsertSymbol uintptr
 var _nXHashInsertErr error
 
 // TryNXHashInsert is like [NXHashInsert] but returns an error
 // instead of panicking if NXHashInsert is unavailable at run time.
 func TryNXHashInsert(table *NXHashTable, data unsafe.Pointer) (unsafe.Pointer, error) {
-	if _nXHashInsert == nil {
+	if _nXHashInsertSymbol == 0 {
 		return nil, symbolCallError("NXHashInsert", "10.0", _nXHashInsertErr)
 	}
-	return _nXHashInsert(table, data), nil
+	_r1 := appleffi.Call2(_nXHashInsertSymbol, uintptr(unsafe.Pointer(table)), uintptr(data))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // NXHashInsert.
 //
 // It panics if NXHashInsert is unavailable at run time;
 // use [TryNXHashInsert] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -376,22 +421,25 @@ func NXHashInsert(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
-var _nXHashInsertIfAbsent func(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer
+var _nXHashInsertIfAbsentSymbol uintptr
 var _nXHashInsertIfAbsentErr error
 
 // TryNXHashInsertIfAbsent is like [NXHashInsertIfAbsent] but returns an error
 // instead of panicking if NXHashInsertIfAbsent is unavailable at run time.
 func TryNXHashInsertIfAbsent(table *NXHashTable, data unsafe.Pointer) (unsafe.Pointer, error) {
-	if _nXHashInsertIfAbsent == nil {
+	if _nXHashInsertIfAbsentSymbol == 0 {
 		return nil, symbolCallError("NXHashInsertIfAbsent", "10.0", _nXHashInsertIfAbsentErr)
 	}
-	return _nXHashInsertIfAbsent(table, data), nil
+	_r1 := appleffi.Call2(_nXHashInsertIfAbsentSymbol, uintptr(unsafe.Pointer(table)), uintptr(data))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // NXHashInsertIfAbsent.
 //
 // It panics if NXHashInsertIfAbsent is unavailable at run time;
 // use [TryNXHashInsertIfAbsent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -404,22 +452,25 @@ func NXHashInsertIfAbsent(table *NXHashTable, data unsafe.Pointer) unsafe.Pointe
 	return result
 }
 
-var _nXHashMember func(table *NXHashTable, data unsafe.Pointer) int32
+var _nXHashMemberSymbol uintptr
 var _nXHashMemberErr error
 
 // TryNXHashMember is like [NXHashMember] but returns an error
 // instead of panicking if NXHashMember is unavailable at run time.
 func TryNXHashMember(table *NXHashTable, data unsafe.Pointer) (int32, error) {
-	if _nXHashMember == nil {
+	if _nXHashMemberSymbol == 0 {
 		return 0, symbolCallError("NXHashMember", "10.0", _nXHashMemberErr)
 	}
-	return _nXHashMember(table, data), nil
+	_r1 := appleffi.Call2(_nXHashMemberSymbol, uintptr(unsafe.Pointer(table)), uintptr(data))
+	return int32(_r1), nil
 }
 
 // NXHashMember.
 //
 // It panics if NXHashMember is unavailable at run time;
 // use [TryNXHashMember] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -432,22 +483,25 @@ func NXHashMember(table *NXHashTable, data unsafe.Pointer) int32 {
 	return result
 }
 
-var _nXHashRemove func(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer
+var _nXHashRemoveSymbol uintptr
 var _nXHashRemoveErr error
 
 // TryNXHashRemove is like [NXHashRemove] but returns an error
 // instead of panicking if NXHashRemove is unavailable at run time.
 func TryNXHashRemove(table *NXHashTable, data unsafe.Pointer) (unsafe.Pointer, error) {
-	if _nXHashRemove == nil {
+	if _nXHashRemoveSymbol == 0 {
 		return nil, symbolCallError("NXHashRemove", "10.0", _nXHashRemoveErr)
 	}
-	return _nXHashRemove(table, data), nil
+	_r1 := appleffi.Call2(_nXHashRemoveSymbol, uintptr(unsafe.Pointer(table)), uintptr(data))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // NXHashRemove.
 //
 // It panics if NXHashRemove is unavailable at run time;
 // use [TryNXHashRemove] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -477,6 +531,8 @@ func TryNXInitHashState(table *NXHashTable) (NXHashState, error) {
 // It panics if NXInitHashState is unavailable at run time;
 // use [TryNXInitHashState] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/NXInitHashState
@@ -488,22 +544,25 @@ func NXInitHashState(table *NXHashTable) NXHashState {
 	return result
 }
 
-var _nXNextHashState func(table *NXHashTable, state *NXHashState, data unsafe.Pointer) int32
+var _nXNextHashStateSymbol uintptr
 var _nXNextHashStateErr error
 
 // TryNXNextHashState is like [NXNextHashState] but returns an error
 // instead of panicking if NXNextHashState is unavailable at run time.
 func TryNXNextHashState(table *NXHashTable, state *NXHashState, data unsafe.Pointer) (int32, error) {
-	if _nXNextHashState == nil {
+	if _nXNextHashStateSymbol == 0 {
 		return 0, symbolCallError("NXNextHashState", "10.0", _nXNextHashStateErr)
 	}
-	return _nXNextHashState(table, state, data), nil
+	_r1 := appleffi.Call3(_nXNextHashStateSymbol, uintptr(unsafe.Pointer(table)), uintptr(unsafe.Pointer(state)), uintptr(data))
+	return int32(_r1), nil
 }
 
 // NXNextHashState.
 //
 // It panics if NXNextHashState is unavailable at run time;
 // use [TryNXNextHashState] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -516,16 +575,16 @@ func NXNextHashState(table *NXHashTable, state *NXHashState, data unsafe.Pointer
 	return result
 }
 
-var _nXNoEffectFree func(info unsafe.Pointer, data unsafe.Pointer)
+var _nXNoEffectFreeSymbol uintptr
 var _nXNoEffectFreeErr error
 
 // TryNXNoEffectFree is like [NXNoEffectFree] but returns an error
 // instead of panicking if NXNoEffectFree is unavailable at run time.
 func TryNXNoEffectFree(info unsafe.Pointer, data unsafe.Pointer) error {
-	if _nXNoEffectFree == nil {
+	if _nXNoEffectFreeSymbol == 0 {
 		return symbolCallError("NXNoEffectFree", "10.0", _nXNoEffectFreeErr)
 	}
-	_nXNoEffectFree(info, data)
+	appleffi.Call2(_nXNoEffectFreeSymbol, uintptr(info), uintptr(data))
 	return nil
 }
 
@@ -533,6 +592,8 @@ func TryNXNoEffectFree(info unsafe.Pointer, data unsafe.Pointer) error {
 //
 // It panics if NXNoEffectFree is unavailable at run time;
 // use [TryNXNoEffectFree] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -543,22 +604,25 @@ func NXNoEffectFree(info unsafe.Pointer, data unsafe.Pointer) {
 	}
 }
 
-var _nXPtrHash func(info unsafe.Pointer, data unsafe.Pointer) uintptr
+var _nXPtrHashSymbol uintptr
 var _nXPtrHashErr error
 
 // TryNXPtrHash is like [NXPtrHash] but returns an error
 // instead of panicking if NXPtrHash is unavailable at run time.
 func TryNXPtrHash(info unsafe.Pointer, data unsafe.Pointer) (uintptr, error) {
-	if _nXPtrHash == nil {
+	if _nXPtrHashSymbol == 0 {
 		return 0, symbolCallError("NXPtrHash", "10.0", _nXPtrHashErr)
 	}
-	return _nXPtrHash(info, data), nil
+	_r1 := appleffi.Call2(_nXPtrHashSymbol, uintptr(info), uintptr(data))
+	return _r1, nil
 }
 
 // NXPtrHash.
 //
 // It panics if NXPtrHash is unavailable at run time;
 // use [TryNXPtrHash] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -571,22 +635,25 @@ func NXPtrHash(info unsafe.Pointer, data unsafe.Pointer) uintptr {
 	return result
 }
 
-var _nXPtrIsEqual func(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) int32
+var _nXPtrIsEqualSymbol uintptr
 var _nXPtrIsEqualErr error
 
 // TryNXPtrIsEqual is like [NXPtrIsEqual] but returns an error
 // instead of panicking if NXPtrIsEqual is unavailable at run time.
 func TryNXPtrIsEqual(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) (int32, error) {
-	if _nXPtrIsEqual == nil {
+	if _nXPtrIsEqualSymbol == 0 {
 		return 0, symbolCallError("NXPtrIsEqual", "10.0", _nXPtrIsEqualErr)
 	}
-	return _nXPtrIsEqual(info, data1, data2), nil
+	_r1 := appleffi.Call3(_nXPtrIsEqualSymbol, uintptr(info), uintptr(data1), uintptr(data2))
+	return int32(_r1), nil
 }
 
 // NXPtrIsEqual.
 //
 // It panics if NXPtrIsEqual is unavailable at run time;
 // use [TryNXPtrIsEqual] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -599,16 +666,16 @@ func NXPtrIsEqual(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointe
 	return result
 }
 
-var _nXReallyFree func(info unsafe.Pointer, data unsafe.Pointer)
+var _nXReallyFreeSymbol uintptr
 var _nXReallyFreeErr error
 
 // TryNXReallyFree is like [NXReallyFree] but returns an error
 // instead of panicking if NXReallyFree is unavailable at run time.
 func TryNXReallyFree(info unsafe.Pointer, data unsafe.Pointer) error {
-	if _nXReallyFree == nil {
+	if _nXReallyFreeSymbol == 0 {
 		return symbolCallError("NXReallyFree", "10.0", _nXReallyFreeErr)
 	}
-	_nXReallyFree(info, data)
+	appleffi.Call2(_nXReallyFreeSymbol, uintptr(info), uintptr(data))
 	return nil
 }
 
@@ -616,6 +683,8 @@ func TryNXReallyFree(info unsafe.Pointer, data unsafe.Pointer) error {
 //
 // It panics if NXReallyFree is unavailable at run time;
 // use [TryNXReallyFree] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -626,16 +695,16 @@ func NXReallyFree(info unsafe.Pointer, data unsafe.Pointer) {
 	}
 }
 
-var _nXResetHashTable func(table *NXHashTable)
+var _nXResetHashTableSymbol uintptr
 var _nXResetHashTableErr error
 
 // TryNXResetHashTable is like [NXResetHashTable] but returns an error
 // instead of panicking if NXResetHashTable is unavailable at run time.
 func TryNXResetHashTable(table *NXHashTable) error {
-	if _nXResetHashTable == nil {
+	if _nXResetHashTableSymbol == 0 {
 		return symbolCallError("NXResetHashTable", "10.0", _nXResetHashTableErr)
 	}
-	_nXResetHashTable(table)
+	appleffi.Call1(_nXResetHashTableSymbol, uintptr(unsafe.Pointer(table)))
 	return nil
 }
 
@@ -643,6 +712,8 @@ func TryNXResetHashTable(table *NXHashTable) error {
 //
 // It panics if NXResetHashTable is unavailable at run time;
 // use [TryNXResetHashTable] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -653,22 +724,25 @@ func NXResetHashTable(table *NXHashTable) {
 	}
 }
 
-var _nXStrHash func(info unsafe.Pointer, data unsafe.Pointer) uintptr
+var _nXStrHashSymbol uintptr
 var _nXStrHashErr error
 
 // TryNXStrHash is like [NXStrHash] but returns an error
 // instead of panicking if NXStrHash is unavailable at run time.
 func TryNXStrHash(info unsafe.Pointer, data unsafe.Pointer) (uintptr, error) {
-	if _nXStrHash == nil {
+	if _nXStrHashSymbol == 0 {
 		return 0, symbolCallError("NXStrHash", "10.0", _nXStrHashErr)
 	}
-	return _nXStrHash(info, data), nil
+	_r1 := appleffi.Call2(_nXStrHashSymbol, uintptr(info), uintptr(data))
+	return _r1, nil
 }
 
 // NXStrHash.
 //
 // It panics if NXStrHash is unavailable at run time;
 // use [TryNXStrHash] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -681,22 +755,25 @@ func NXStrHash(info unsafe.Pointer, data unsafe.Pointer) uintptr {
 	return result
 }
 
-var _nXStrIsEqual func(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) int32
+var _nXStrIsEqualSymbol uintptr
 var _nXStrIsEqualErr error
 
 // TryNXStrIsEqual is like [NXStrIsEqual] but returns an error
 // instead of panicking if NXStrIsEqual is unavailable at run time.
 func TryNXStrIsEqual(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) (int32, error) {
-	if _nXStrIsEqual == nil {
+	if _nXStrIsEqualSymbol == 0 {
 		return 0, symbolCallError("NXStrIsEqual", "10.0", _nXStrIsEqualErr)
 	}
-	return _nXStrIsEqual(info, data1, data2), nil
+	_r1 := appleffi.Call3(_nXStrIsEqualSymbol, uintptr(info), uintptr(data1), uintptr(data2))
+	return int32(_r1), nil
 }
 
 // NXStrIsEqual.
 //
 // It panics if NXStrIsEqual is unavailable at run time;
 // use [TryNXStrIsEqual] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.1.
 //
@@ -726,6 +803,8 @@ func TryClass_addIvar(cls objc.Class, name string, size uintptr, alignment uint8
 // It panics if class_addIvar is unavailable at run time;
 // use [TryClass_addIvar] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_addIvar(_:_:_:_:_:)
 func Class_addIvar(cls objc.Class, name string, size uintptr, alignment uint8, types string) bool {
 	result, callErr := TryClass_addIvar(cls, name, size, alignment, types)
@@ -751,6 +830,8 @@ func TryClass_addMethod(cls objc.Class, name SEL, imp IMP, types string) (bool, 
 //
 // It panics if class_addMethod is unavailable at run time;
 // use [TryClass_addMethod] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_addMethod(_:_:_:_:)
 func Class_addMethod(cls objc.Class, name SEL, imp IMP, types string) bool {
@@ -778,6 +859,8 @@ func TryClass_addProperty(cls objc.Class, name string, attributes *Objc_property
 // It panics if class_addProperty is unavailable at run time;
 // use [TryClass_addProperty] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_addProperty(_:_:_:_:)
 func Class_addProperty(cls objc.Class, name string, attributes *Objc_property_attribute_t, attributeCount uint32) bool {
 	result, callErr := TryClass_addProperty(cls, name, attributes, attributeCount)
@@ -787,22 +870,25 @@ func Class_addProperty(cls objc.Class, name string, attributes *Objc_property_at
 	return result
 }
 
-var _class_addProtocol func(cls objc.Class, protocol_ *Protocol) bool
+var _class_addProtocolSymbol uintptr
 var _class_addProtocolErr error
 
 // TryClass_addProtocol is like [Class_addProtocol] but returns an error
 // instead of panicking if class_addProtocol is unavailable at run time.
 func TryClass_addProtocol(cls objc.Class, protocol_ *Protocol) (bool, error) {
-	if _class_addProtocol == nil {
+	if _class_addProtocolSymbol == 0 {
 		return false, symbolCallError("class_addProtocol", "10.5", _class_addProtocolErr)
 	}
-	return _class_addProtocol(cls, protocol_), nil
+	_r1 := appleffi.Call2(_class_addProtocolSymbol, uintptr(cls), uintptr(unsafe.Pointer(protocol_)))
+	return byte(_r1) != 0, nil
 }
 
 // Class_addProtocol adds a protocol to a class.
 //
 // It panics if class_addProtocol is unavailable at run time;
 // use [TryClass_addProtocol] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_addProtocol(_:_:)
 func Class_addProtocol(cls objc.Class, protocol_ *Protocol) bool {
@@ -813,22 +899,25 @@ func Class_addProtocol(cls objc.Class, protocol_ *Protocol) bool {
 	return result
 }
 
-var _class_conformsToProtocol func(cls objc.Class, protocol_ *Protocol) bool
+var _class_conformsToProtocolSymbol uintptr
 var _class_conformsToProtocolErr error
 
 // TryClass_conformsToProtocol is like [Class_conformsToProtocol] but returns an error
 // instead of panicking if class_conformsToProtocol is unavailable at run time.
 func TryClass_conformsToProtocol(cls objc.Class, protocol_ *Protocol) (bool, error) {
-	if _class_conformsToProtocol == nil {
+	if _class_conformsToProtocolSymbol == 0 {
 		return false, symbolCallError("class_conformsToProtocol", "10.5", _class_conformsToProtocolErr)
 	}
-	return _class_conformsToProtocol(cls, protocol_), nil
+	_r1 := appleffi.Call2(_class_conformsToProtocolSymbol, uintptr(cls), uintptr(unsafe.Pointer(protocol_)))
+	return byte(_r1) != 0, nil
 }
 
 // Class_conformsToProtocol returns a Boolean value that indicates whether a class conforms to a given protocol.
 //
 // It panics if class_conformsToProtocol is unavailable at run time;
 // use [TryClass_conformsToProtocol] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_conformsToProtocol(_:_:)
 func Class_conformsToProtocol(cls objc.Class, protocol_ *Protocol) bool {
@@ -839,22 +928,25 @@ func Class_conformsToProtocol(cls objc.Class, protocol_ *Protocol) bool {
 	return result
 }
 
-var _class_copyIvarList func(cls objc.Class, outCount *uint32) Ivar
+var _class_copyIvarListSymbol uintptr
 var _class_copyIvarListErr error
 
 // TryClass_copyIvarList is like [Class_copyIvarList] but returns an error
 // instead of panicking if class_copyIvarList is unavailable at run time.
 func TryClass_copyIvarList(cls objc.Class, outCount *uint32) (Ivar, error) {
-	if _class_copyIvarList == nil {
+	if _class_copyIvarListSymbol == 0 {
 		return *new(Ivar), symbolCallError("class_copyIvarList", "10.5", _class_copyIvarListErr)
 	}
-	return _class_copyIvarList(cls, outCount), nil
+	_r1 := appleffi.Call2(_class_copyIvarListSymbol, uintptr(cls), uintptr(unsafe.Pointer(outCount)))
+	return Ivar(_r1), nil
 }
 
 // Class_copyIvarList describes the instance variables declared by a class.
 //
 // It panics if class_copyIvarList is unavailable at run time;
 // use [TryClass_copyIvarList] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_copyIvarList(_:_:)
 func Class_copyIvarList(cls objc.Class, outCount *uint32) Ivar {
@@ -865,22 +957,25 @@ func Class_copyIvarList(cls objc.Class, outCount *uint32) Ivar {
 	return result
 }
 
-var _class_copyMethodList func(cls objc.Class, outCount *uint32) Method
+var _class_copyMethodListSymbol uintptr
 var _class_copyMethodListErr error
 
 // TryClass_copyMethodList is like [Class_copyMethodList] but returns an error
 // instead of panicking if class_copyMethodList is unavailable at run time.
 func TryClass_copyMethodList(cls objc.Class, outCount *uint32) (Method, error) {
-	if _class_copyMethodList == nil {
+	if _class_copyMethodListSymbol == 0 {
 		return *new(Method), symbolCallError("class_copyMethodList", "10.5", _class_copyMethodListErr)
 	}
-	return _class_copyMethodList(cls, outCount), nil
+	_r1 := appleffi.Call2(_class_copyMethodListSymbol, uintptr(cls), uintptr(unsafe.Pointer(outCount)))
+	return Method(_r1), nil
 }
 
 // Class_copyMethodList describes the instance methods implemented by a class.
 //
 // It panics if class_copyMethodList is unavailable at run time;
 // use [TryClass_copyMethodList] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_copyMethodList(_:_:)
 func Class_copyMethodList(cls objc.Class, outCount *uint32) Method {
@@ -891,22 +986,25 @@ func Class_copyMethodList(cls objc.Class, outCount *uint32) Method {
 	return result
 }
 
-var _class_copyPropertyList func(cls objc.Class, outCount *uint32) *Objc_property_t
+var _class_copyPropertyListSymbol uintptr
 var _class_copyPropertyListErr error
 
 // TryClass_copyPropertyList is like [Class_copyPropertyList] but returns an error
 // instead of panicking if class_copyPropertyList is unavailable at run time.
 func TryClass_copyPropertyList(cls objc.Class, outCount *uint32) (*Objc_property_t, error) {
-	if _class_copyPropertyList == nil {
+	if _class_copyPropertyListSymbol == 0 {
 		return nil, symbolCallError("class_copyPropertyList", "10.5", _class_copyPropertyListErr)
 	}
-	return _class_copyPropertyList(cls, outCount), nil
+	_r1 := appleffi.Call2(_class_copyPropertyListSymbol, uintptr(cls), uintptr(unsafe.Pointer(outCount)))
+	return *(*(*Objc_property_t))(unsafe.Pointer(&_r1)), nil
 }
 
 // Class_copyPropertyList describes the properties declared by a class.
 //
 // It panics if class_copyPropertyList is unavailable at run time;
 // use [TryClass_copyPropertyList] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_copyPropertyList(_:_:)
 func Class_copyPropertyList(cls objc.Class, outCount *uint32) *Objc_property_t {
@@ -917,22 +1015,25 @@ func Class_copyPropertyList(cls objc.Class, outCount *uint32) *Objc_property_t {
 	return result
 }
 
-var _class_copyProtocolList func(cls objc.Class, outCount *uint32) **Protocol
+var _class_copyProtocolListSymbol uintptr
 var _class_copyProtocolListErr error
 
 // TryClass_copyProtocolList is like [Class_copyProtocolList] but returns an error
 // instead of panicking if class_copyProtocolList is unavailable at run time.
 func TryClass_copyProtocolList(cls objc.Class, outCount *uint32) (**Protocol, error) {
-	if _class_copyProtocolList == nil {
+	if _class_copyProtocolListSymbol == 0 {
 		return nil, symbolCallError("class_copyProtocolList", "10.5", _class_copyProtocolListErr)
 	}
-	return _class_copyProtocolList(cls, outCount), nil
+	_r1 := appleffi.Call2(_class_copyProtocolListSymbol, uintptr(cls), uintptr(unsafe.Pointer(outCount)))
+	return *(*(**Protocol))(unsafe.Pointer(&_r1)), nil
 }
 
 // Class_copyProtocolList describes the protocols adopted by a class.
 //
 // It panics if class_copyProtocolList is unavailable at run time;
 // use [TryClass_copyProtocolList] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_copyProtocolList(_:_:)
 func Class_copyProtocolList(cls objc.Class, outCount *uint32) **Protocol {
@@ -960,6 +1061,8 @@ func TryClass_createInstance(cls objc.Class, extraBytes uintptr) (Object, error)
 // It panics if class_createInstance is unavailable at run time;
 // use [TryClass_createInstance] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_createInstance(_:_:)
 func Class_createInstance(cls objc.Class, extraBytes uintptr) Object {
 	result, callErr := TryClass_createInstance(cls, extraBytes)
@@ -986,6 +1089,8 @@ func TryClass_createInstanceFromZone(arg0 objc.Class, idxIvars uintptr, zone uns
 // It panics if class_createInstanceFromZone is unavailable at run time;
 // use [TryClass_createInstanceFromZone] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_createInstanceFromZone
@@ -997,22 +1102,25 @@ func Class_createInstanceFromZone(arg0 objc.Class, idxIvars uintptr, zone unsafe
 	return result
 }
 
-var _class_getClassMethod func(cls objc.Class, name SEL) Method
+var _class_getClassMethodSymbol uintptr
 var _class_getClassMethodErr error
 
 // TryClass_getClassMethod is like [Class_getClassMethod] but returns an error
 // instead of panicking if class_getClassMethod is unavailable at run time.
 func TryClass_getClassMethod(cls objc.Class, name SEL) (Method, error) {
-	if _class_getClassMethod == nil {
+	if _class_getClassMethodSymbol == 0 {
 		return *new(Method), symbolCallError("class_getClassMethod", "10.0", _class_getClassMethodErr)
 	}
-	return _class_getClassMethod(cls, name), nil
+	_r1 := appleffi.Call2(_class_getClassMethodSymbol, uintptr(cls), uintptr(name))
+	return Method(_r1), nil
 }
 
 // Class_getClassMethod returns a pointer to the data structure describing a given class method for a given class.
 //
 // It panics if class_getClassMethod is unavailable at run time;
 // use [TryClass_getClassMethod] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getClassMethod(_:_:)
 func Class_getClassMethod(cls objc.Class, name SEL) Method {
@@ -1023,14 +1131,14 @@ func Class_getClassMethod(cls objc.Class, name SEL) Method {
 	return result
 }
 
-var _class_getClassVariable func(cls objc.Class, name string) Ivar
+var _class_getClassVariable func(cls objc.Class, name string) uintptr
 var _class_getClassVariableErr error
 
 // TryClass_getClassVariable is like [Class_getClassVariable] but returns an error
 // instead of panicking if class_getClassVariable is unavailable at run time.
-func TryClass_getClassVariable(cls objc.Class, name string) (Ivar, error) {
+func TryClass_getClassVariable(cls objc.Class, name string) (uintptr, error) {
 	if _class_getClassVariable == nil {
-		return *new(Ivar), symbolCallError("class_getClassVariable", "10.5", _class_getClassVariableErr)
+		return 0, symbolCallError("class_getClassVariable", "10.5", _class_getClassVariableErr)
 	}
 	return _class_getClassVariable(cls, name), nil
 }
@@ -1040,8 +1148,10 @@ func TryClass_getClassVariable(cls objc.Class, name string) (Ivar, error) {
 // It panics if class_getClassVariable is unavailable at run time;
 // use [TryClass_getClassVariable] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getClassVariable(_:_:)
-func Class_getClassVariable(cls objc.Class, name string) Ivar {
+func Class_getClassVariable(cls objc.Class, name string) uintptr {
 	result, callErr := TryClass_getClassVariable(cls, name)
 	if callErr != nil {
 		panic(callErr)
@@ -1049,22 +1159,25 @@ func Class_getClassVariable(cls objc.Class, name string) Ivar {
 	return result
 }
 
-var _class_getImageName func(cls objc.Class) *byte
+var _class_getImageNameSymbol uintptr
 var _class_getImageNameErr error
 
 // TryClass_getImageName is like [Class_getImageName] but returns an error
 // instead of panicking if class_getImageName is unavailable at run time.
 func TryClass_getImageName(cls objc.Class) (*byte, error) {
-	if _class_getImageName == nil {
+	if _class_getImageNameSymbol == 0 {
 		return nil, symbolCallError("class_getImageName", "10.5", _class_getImageNameErr)
 	}
-	return _class_getImageName(cls), nil
+	_r1 := appleffi.Call1(_class_getImageNameSymbol, uintptr(cls))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Class_getImageName returns the name of the dynamic library a class originated from.
 //
 // It panics if class_getImageName is unavailable at run time;
 // use [TryClass_getImageName] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getImageName(_:)
 func Class_getImageName(cls objc.Class) *byte {
@@ -1075,22 +1188,25 @@ func Class_getImageName(cls objc.Class) *byte {
 	return result
 }
 
-var _class_getInstanceMethod func(cls objc.Class, name SEL) Method
+var _class_getInstanceMethodSymbol uintptr
 var _class_getInstanceMethodErr error
 
 // TryClass_getInstanceMethod is like [Class_getInstanceMethod] but returns an error
 // instead of panicking if class_getInstanceMethod is unavailable at run time.
 func TryClass_getInstanceMethod(cls objc.Class, name SEL) (Method, error) {
-	if _class_getInstanceMethod == nil {
+	if _class_getInstanceMethodSymbol == 0 {
 		return *new(Method), symbolCallError("class_getInstanceMethod", "10.0", _class_getInstanceMethodErr)
 	}
-	return _class_getInstanceMethod(cls, name), nil
+	_r1 := appleffi.Call2(_class_getInstanceMethodSymbol, uintptr(cls), uintptr(name))
+	return Method(_r1), nil
 }
 
 // Class_getInstanceMethod returns a specified instance method for a given class.
 //
 // It panics if class_getInstanceMethod is unavailable at run time;
 // use [TryClass_getInstanceMethod] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getInstanceMethod(_:_:)
 func Class_getInstanceMethod(cls objc.Class, name SEL) Method {
@@ -1101,22 +1217,25 @@ func Class_getInstanceMethod(cls objc.Class, name SEL) Method {
 	return result
 }
 
-var _class_getInstanceSize func(cls objc.Class) uintptr
+var _class_getInstanceSizeSymbol uintptr
 var _class_getInstanceSizeErr error
 
 // TryClass_getInstanceSize is like [Class_getInstanceSize] but returns an error
 // instead of panicking if class_getInstanceSize is unavailable at run time.
 func TryClass_getInstanceSize(cls objc.Class) (uintptr, error) {
-	if _class_getInstanceSize == nil {
+	if _class_getInstanceSizeSymbol == 0 {
 		return 0, symbolCallError("class_getInstanceSize", "10.5", _class_getInstanceSizeErr)
 	}
-	return _class_getInstanceSize(cls), nil
+	_r1 := appleffi.Call1(_class_getInstanceSizeSymbol, uintptr(cls))
+	return _r1, nil
 }
 
 // Class_getInstanceSize returns the size of instances of a class.
 //
 // It panics if class_getInstanceSize is unavailable at run time;
 // use [TryClass_getInstanceSize] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getInstanceSize(_:)
 func Class_getInstanceSize(cls objc.Class) uintptr {
@@ -1127,14 +1246,14 @@ func Class_getInstanceSize(cls objc.Class) uintptr {
 	return result
 }
 
-var _class_getInstanceVariable func(cls objc.Class, name string) Ivar
+var _class_getInstanceVariable func(cls objc.Class, name string) uintptr
 var _class_getInstanceVariableErr error
 
 // TryClass_getInstanceVariable is like [Class_getInstanceVariable] but returns an error
 // instead of panicking if class_getInstanceVariable is unavailable at run time.
-func TryClass_getInstanceVariable(cls objc.Class, name string) (Ivar, error) {
+func TryClass_getInstanceVariable(cls objc.Class, name string) (uintptr, error) {
 	if _class_getInstanceVariable == nil {
-		return *new(Ivar), symbolCallError("class_getInstanceVariable", "10.0", _class_getInstanceVariableErr)
+		return 0, symbolCallError("class_getInstanceVariable", "10.0", _class_getInstanceVariableErr)
 	}
 	return _class_getInstanceVariable(cls, name), nil
 }
@@ -1144,8 +1263,10 @@ func TryClass_getInstanceVariable(cls objc.Class, name string) (Ivar, error) {
 // It panics if class_getInstanceVariable is unavailable at run time;
 // use [TryClass_getInstanceVariable] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getInstanceVariable(_:_:)
-func Class_getInstanceVariable(cls objc.Class, name string) Ivar {
+func Class_getInstanceVariable(cls objc.Class, name string) uintptr {
 	result, callErr := TryClass_getInstanceVariable(cls, name)
 	if callErr != nil {
 		panic(callErr)
@@ -1153,22 +1274,25 @@ func Class_getInstanceVariable(cls objc.Class, name string) Ivar {
 	return result
 }
 
-var _class_getIvarLayout func(cls objc.Class) *uint8
+var _class_getIvarLayoutSymbol uintptr
 var _class_getIvarLayoutErr error
 
 // TryClass_getIvarLayout is like [Class_getIvarLayout] but returns an error
 // instead of panicking if class_getIvarLayout is unavailable at run time.
 func TryClass_getIvarLayout(cls objc.Class) (*uint8, error) {
-	if _class_getIvarLayout == nil {
+	if _class_getIvarLayoutSymbol == 0 {
 		return nil, symbolCallError("class_getIvarLayout", "10.5", _class_getIvarLayoutErr)
 	}
-	return _class_getIvarLayout(cls), nil
+	_r1 := appleffi.Call1(_class_getIvarLayoutSymbol, uintptr(cls))
+	return *(*(*uint8))(unsafe.Pointer(&_r1)), nil
 }
 
 // Class_getIvarLayout returns a description of the [Ivar] layout for a given class.
 //
 // It panics if class_getIvarLayout is unavailable at run time;
 // use [TryClass_getIvarLayout] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getIvarLayout(_:)
 func Class_getIvarLayout(cls objc.Class) *uint8 {
@@ -1196,6 +1320,8 @@ func TryClass_getMethodImplementation(cls objc.Class, name SEL) (IMP, error) {
 // It panics if class_getMethodImplementation is unavailable at run time;
 // use [TryClass_getMethodImplementation] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getMethodImplementation(_:_:)
 func Class_getMethodImplementation(cls objc.Class, name SEL) IMP {
 	result, callErr := TryClass_getMethodImplementation(cls, name)
@@ -1205,22 +1331,25 @@ func Class_getMethodImplementation(cls objc.Class, name SEL) IMP {
 	return result
 }
 
-var _class_getName func(cls objc.Class) *byte
+var _class_getNameSymbol uintptr
 var _class_getNameErr error
 
 // TryClass_getName is like [Class_getName] but returns an error
 // instead of panicking if class_getName is unavailable at run time.
 func TryClass_getName(cls objc.Class) (*byte, error) {
-	if _class_getName == nil {
+	if _class_getNameSymbol == 0 {
 		return nil, symbolCallError("class_getName", "10.5", _class_getNameErr)
 	}
-	return _class_getName(cls), nil
+	_r1 := appleffi.Call1(_class_getNameSymbol, uintptr(cls))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Class_getName returns the name of a class.
 //
 // It panics if class_getName is unavailable at run time;
 // use [TryClass_getName] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getName(_:)
 func Class_getName(cls objc.Class) *byte {
@@ -1248,6 +1377,8 @@ func TryClass_getProperty(cls objc.Class, name string) (unsafe.Pointer, error) {
 // It panics if class_getProperty is unavailable at run time;
 // use [TryClass_getProperty] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getProperty(_:_:)
 func Class_getProperty(cls objc.Class, name string) unsafe.Pointer {
 	result, callErr := TryClass_getProperty(cls, name)
@@ -1257,22 +1388,25 @@ func Class_getProperty(cls objc.Class, name string) unsafe.Pointer {
 	return result
 }
 
-var _class_getSuperclass func(cls objc.Class) objc.Class
+var _class_getSuperclassSymbol uintptr
 var _class_getSuperclassErr error
 
 // TryClass_getSuperclass is like [Class_getSuperclass] but returns an error
 // instead of panicking if class_getSuperclass is unavailable at run time.
 func TryClass_getSuperclass(cls objc.Class) (objc.Class, error) {
-	if _class_getSuperclass == nil {
+	if _class_getSuperclassSymbol == 0 {
 		return 0, symbolCallError("class_getSuperclass", "10.5", _class_getSuperclassErr)
 	}
-	return _class_getSuperclass(cls), nil
+	_r1 := appleffi.Call1(_class_getSuperclassSymbol, uintptr(cls))
+	return objc.Class(_r1), nil
 }
 
 // Class_getSuperclass returns the superclass of a class.
 //
 // It panics if class_getSuperclass is unavailable at run time;
 // use [TryClass_getSuperclass] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getSuperclass(_:)
 func Class_getSuperclass(cls objc.Class) objc.Class {
@@ -1283,22 +1417,25 @@ func Class_getSuperclass(cls objc.Class) objc.Class {
 	return result
 }
 
-var _class_getVersion func(cls objc.Class) int32
+var _class_getVersionSymbol uintptr
 var _class_getVersionErr error
 
 // TryClass_getVersion is like [Class_getVersion] but returns an error
 // instead of panicking if class_getVersion is unavailable at run time.
 func TryClass_getVersion(cls objc.Class) (int32, error) {
-	if _class_getVersion == nil {
+	if _class_getVersionSymbol == 0 {
 		return 0, symbolCallError("class_getVersion", "10.0", _class_getVersionErr)
 	}
-	return _class_getVersion(cls), nil
+	_r1 := appleffi.Call1(_class_getVersionSymbol, uintptr(cls))
+	return int32(_r1), nil
 }
 
 // Class_getVersion returns the version number of a class definition.
 //
 // It panics if class_getVersion is unavailable at run time;
 // use [TryClass_getVersion] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getVersion(_:)
 func Class_getVersion(cls objc.Class) int32 {
@@ -1309,22 +1446,25 @@ func Class_getVersion(cls objc.Class) int32 {
 	return result
 }
 
-var _class_getWeakIvarLayout func(cls objc.Class) *uint8
+var _class_getWeakIvarLayoutSymbol uintptr
 var _class_getWeakIvarLayoutErr error
 
 // TryClass_getWeakIvarLayout is like [Class_getWeakIvarLayout] but returns an error
 // instead of panicking if class_getWeakIvarLayout is unavailable at run time.
 func TryClass_getWeakIvarLayout(cls objc.Class) (*uint8, error) {
-	if _class_getWeakIvarLayout == nil {
+	if _class_getWeakIvarLayoutSymbol == 0 {
 		return nil, symbolCallError("class_getWeakIvarLayout", "10.5", _class_getWeakIvarLayoutErr)
 	}
-	return _class_getWeakIvarLayout(cls), nil
+	_r1 := appleffi.Call1(_class_getWeakIvarLayoutSymbol, uintptr(cls))
+	return *(*(*uint8))(unsafe.Pointer(&_r1)), nil
 }
 
 // Class_getWeakIvarLayout returns a description of the layout of weak [Ivar]s for a given class.
 //
 // It panics if class_getWeakIvarLayout is unavailable at run time;
 // use [TryClass_getWeakIvarLayout] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_getWeakIvarLayout(_:)
 func Class_getWeakIvarLayout(cls objc.Class) *uint8 {
@@ -1335,22 +1475,25 @@ func Class_getWeakIvarLayout(cls objc.Class) *uint8 {
 	return result
 }
 
-var _class_isMetaClass func(cls objc.Class) bool
+var _class_isMetaClassSymbol uintptr
 var _class_isMetaClassErr error
 
 // TryClass_isMetaClass is like [Class_isMetaClass] but returns an error
 // instead of panicking if class_isMetaClass is unavailable at run time.
 func TryClass_isMetaClass(cls objc.Class) (bool, error) {
-	if _class_isMetaClass == nil {
+	if _class_isMetaClassSymbol == 0 {
 		return false, symbolCallError("class_isMetaClass", "10.5", _class_isMetaClassErr)
 	}
-	return _class_isMetaClass(cls), nil
+	_r1 := appleffi.Call1(_class_isMetaClassSymbol, uintptr(cls))
+	return byte(_r1) != 0, nil
 }
 
 // Class_isMetaClass returns a Boolean value that indicates whether a class object is a metaclass.
 //
 // It panics if class_isMetaClass is unavailable at run time;
 // use [TryClass_isMetaClass] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_isMetaClass(_:)
 func Class_isMetaClass(cls objc.Class) bool {
@@ -1377,6 +1520,8 @@ func TryClass_replaceMethod(cls objc.Class, name SEL, imp IMP, types string) (IM
 //
 // It panics if class_replaceMethod is unavailable at run time;
 // use [TryClass_replaceMethod] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_replaceMethod(_:_:_:_:)
 func Class_replaceMethod(cls objc.Class, name SEL, imp IMP, types string) IMP {
@@ -1405,6 +1550,8 @@ func TryClass_replaceProperty(cls objc.Class, name string, attributes *Objc_prop
 // It panics if class_replaceProperty is unavailable at run time;
 // use [TryClass_replaceProperty] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_replaceProperty(_:_:_:_:)
 func Class_replaceProperty(cls objc.Class, name string, attributes *Objc_property_attribute_t, attributeCount uint32) {
 	if callErr := TryClass_replaceProperty(cls, name, attributes, attributeCount); callErr != nil {
@@ -1412,22 +1559,25 @@ func Class_replaceProperty(cls objc.Class, name string, attributes *Objc_propert
 	}
 }
 
-var _class_respondsToSelector func(cls objc.Class, sel SEL) bool
+var _class_respondsToSelectorSymbol uintptr
 var _class_respondsToSelectorErr error
 
 // TryClass_respondsToSelector is like [Class_respondsToSelector] but returns an error
 // instead of panicking if class_respondsToSelector is unavailable at run time.
 func TryClass_respondsToSelector(cls objc.Class, sel SEL) (bool, error) {
-	if _class_respondsToSelector == nil {
+	if _class_respondsToSelectorSymbol == 0 {
 		return false, symbolCallError("class_respondsToSelector", "10.5", _class_respondsToSelectorErr)
 	}
-	return _class_respondsToSelector(cls, sel), nil
+	_r1 := appleffi.Call2(_class_respondsToSelectorSymbol, uintptr(cls), uintptr(sel))
+	return byte(_r1) != 0, nil
 }
 
 // Class_respondsToSelector returns a Boolean value that indicates whether instances of a class respond to a particular selector.
 //
 // It panics if class_respondsToSelector is unavailable at run time;
 // use [TryClass_respondsToSelector] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_respondsToSelector(_:_:)
 func Class_respondsToSelector(cls objc.Class, sel SEL) bool {
@@ -1456,6 +1606,8 @@ func TryClass_setIvarLayout(cls objc.Class, layout []byte) error {
 // It panics if class_setIvarLayout is unavailable at run time;
 // use [TryClass_setIvarLayout] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_setIvarLayout(_:_:)
 func Class_setIvarLayout(cls objc.Class, layout []byte) {
 	if callErr := TryClass_setIvarLayout(cls, layout); callErr != nil {
@@ -1463,16 +1615,16 @@ func Class_setIvarLayout(cls objc.Class, layout []byte) {
 	}
 }
 
-var _class_setVersion func(cls objc.Class, version int32)
+var _class_setVersionSymbol uintptr
 var _class_setVersionErr error
 
 // TryClass_setVersion is like [Class_setVersion] but returns an error
 // instead of panicking if class_setVersion is unavailable at run time.
 func TryClass_setVersion(cls objc.Class, version int32) error {
-	if _class_setVersion == nil {
+	if _class_setVersionSymbol == 0 {
 		return symbolCallError("class_setVersion", "10.0", _class_setVersionErr)
 	}
-	_class_setVersion(cls, version)
+	appleffi.Call2(_class_setVersionSymbol, uintptr(cls), uintptr(version))
 	return nil
 }
 
@@ -1480,6 +1632,8 @@ func TryClass_setVersion(cls objc.Class, version int32) error {
 //
 // It panics if class_setVersion is unavailable at run time;
 // use [TryClass_setVersion] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_setVersion(_:_:)
 func Class_setVersion(cls objc.Class, version int32) {
@@ -1506,6 +1660,8 @@ func TryClass_setWeakIvarLayout(cls objc.Class, layout []byte) error {
 // It panics if class_setWeakIvarLayout is unavailable at run time;
 // use [TryClass_setWeakIvarLayout] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/class_setWeakIvarLayout(_:_:)
 func Class_setWeakIvarLayout(cls objc.Class, layout []byte) {
 	if callErr := TryClass_setWeakIvarLayout(cls, layout); callErr != nil {
@@ -1529,6 +1685,8 @@ func TryImp_getBlock(anImp IMP) (Object, error) {
 //
 // It panics if imp_getBlock is unavailable at run time;
 // use [TryImp_getBlock] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/imp_getBlock(_:)
 func Imp_getBlock(anImp IMP) Object {
@@ -1556,6 +1714,8 @@ func TryImp_implementationWithBlock(block Object) (IMP, error) {
 // It panics if imp_implementationWithBlock is unavailable at run time;
 // use [TryImp_implementationWithBlock] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/imp_implementationWithBlock(_:)
 func Imp_implementationWithBlock(block Object) IMP {
 	result, callErr := TryImp_implementationWithBlock(block)
@@ -1582,6 +1742,8 @@ func TryImp_removeBlock(anImp IMP) (bool, error) {
 // It panics if imp_removeBlock is unavailable at run time;
 // use [TryImp_removeBlock] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/imp_removeBlock(_:)
 func Imp_removeBlock(anImp IMP) bool {
 	result, callErr := TryImp_removeBlock(anImp)
@@ -1591,16 +1753,17 @@ func Imp_removeBlock(anImp IMP) bool {
 	return result
 }
 
-var _ivar_getName func(v Ivar) *byte
+var _ivar_getNameSymbol uintptr
 var _ivar_getNameErr error
 
 // TryIvar_getName is like [Ivar_getName] but returns an error
 // instead of panicking if ivar_getName is unavailable at run time.
-func TryIvar_getName(v Ivar) (*byte, error) {
-	if _ivar_getName == nil {
+func TryIvar_getName(v uintptr) (*byte, error) {
+	if _ivar_getNameSymbol == 0 {
 		return nil, symbolCallError("ivar_getName", "10.5", _ivar_getNameErr)
 	}
-	return _ivar_getName(v), nil
+	_r1 := appleffi.Call1(_ivar_getNameSymbol, v)
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Ivar_getName returns the name of an instance variable.
@@ -1608,8 +1771,10 @@ func TryIvar_getName(v Ivar) (*byte, error) {
 // It panics if ivar_getName is unavailable at run time;
 // use [TryIvar_getName] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/ivar_getName(_:)
-func Ivar_getName(v Ivar) *byte {
+func Ivar_getName(v uintptr) *byte {
 	result, callErr := TryIvar_getName(v)
 	if callErr != nil {
 		panic(callErr)
@@ -1617,16 +1782,17 @@ func Ivar_getName(v Ivar) *byte {
 	return result
 }
 
-var _ivar_getOffset func(v Ivar) int
+var _ivar_getOffsetSymbol uintptr
 var _ivar_getOffsetErr error
 
 // TryIvar_getOffset is like [Ivar_getOffset] but returns an error
 // instead of panicking if ivar_getOffset is unavailable at run time.
-func TryIvar_getOffset(v Ivar) (int, error) {
-	if _ivar_getOffset == nil {
+func TryIvar_getOffset(v uintptr) (int, error) {
+	if _ivar_getOffsetSymbol == 0 {
 		return 0, symbolCallError("ivar_getOffset", "10.5", _ivar_getOffsetErr)
 	}
-	return _ivar_getOffset(v), nil
+	_r1 := appleffi.Call1(_ivar_getOffsetSymbol, v)
+	return int(_r1), nil
 }
 
 // Ivar_getOffset returns the offset of an instance variable.
@@ -1634,8 +1800,10 @@ func TryIvar_getOffset(v Ivar) (int, error) {
 // It panics if ivar_getOffset is unavailable at run time;
 // use [TryIvar_getOffset] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/ivar_getOffset(_:)
-func Ivar_getOffset(v Ivar) int {
+func Ivar_getOffset(v uintptr) int {
 	result, callErr := TryIvar_getOffset(v)
 	if callErr != nil {
 		panic(callErr)
@@ -1643,16 +1811,17 @@ func Ivar_getOffset(v Ivar) int {
 	return result
 }
 
-var _ivar_getTypeEncoding func(v Ivar) *byte
+var _ivar_getTypeEncodingSymbol uintptr
 var _ivar_getTypeEncodingErr error
 
 // TryIvar_getTypeEncoding is like [Ivar_getTypeEncoding] but returns an error
 // instead of panicking if ivar_getTypeEncoding is unavailable at run time.
-func TryIvar_getTypeEncoding(v Ivar) (*byte, error) {
-	if _ivar_getTypeEncoding == nil {
+func TryIvar_getTypeEncoding(v uintptr) (*byte, error) {
+	if _ivar_getTypeEncodingSymbol == 0 {
 		return nil, symbolCallError("ivar_getTypeEncoding", "10.5", _ivar_getTypeEncodingErr)
 	}
-	return _ivar_getTypeEncoding(v), nil
+	_r1 := appleffi.Call1(_ivar_getTypeEncodingSymbol, v)
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Ivar_getTypeEncoding returns the type string of an instance variable.
@@ -1660,8 +1829,10 @@ func TryIvar_getTypeEncoding(v Ivar) (*byte, error) {
 // It panics if ivar_getTypeEncoding is unavailable at run time;
 // use [TryIvar_getTypeEncoding] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/ivar_getTypeEncoding(_:)
-func Ivar_getTypeEncoding(v Ivar) *byte {
+func Ivar_getTypeEncoding(v uintptr) *byte {
 	result, callErr := TryIvar_getTypeEncoding(v)
 	if callErr != nil {
 		panic(callErr)
@@ -1669,22 +1840,25 @@ func Ivar_getTypeEncoding(v Ivar) *byte {
 	return result
 }
 
-var _method_copyArgumentType func(m Method, index uint32) *byte
+var _method_copyArgumentTypeSymbol uintptr
 var _method_copyArgumentTypeErr error
 
 // TryMethod_copyArgumentType is like [Method_copyArgumentType] but returns an error
 // instead of panicking if method_copyArgumentType is unavailable at run time.
 func TryMethod_copyArgumentType(m Method, index uint32) (*byte, error) {
-	if _method_copyArgumentType == nil {
+	if _method_copyArgumentTypeSymbol == 0 {
 		return nil, symbolCallError("method_copyArgumentType", "10.5", _method_copyArgumentTypeErr)
 	}
-	return _method_copyArgumentType(m, index), nil
+	_r1 := appleffi.Call2(_method_copyArgumentTypeSymbol, uintptr(m), uintptr(index))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Method_copyArgumentType returns a string describing a single parameter type of a method.
 //
 // It panics if method_copyArgumentType is unavailable at run time;
 // use [TryMethod_copyArgumentType] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/method_copyArgumentType(_:_:)
 func Method_copyArgumentType(m Method, index uint32) *byte {
@@ -1695,22 +1869,25 @@ func Method_copyArgumentType(m Method, index uint32) *byte {
 	return result
 }
 
-var _method_copyReturnType func(m Method) *byte
+var _method_copyReturnTypeSymbol uintptr
 var _method_copyReturnTypeErr error
 
 // TryMethod_copyReturnType is like [Method_copyReturnType] but returns an error
 // instead of panicking if method_copyReturnType is unavailable at run time.
 func TryMethod_copyReturnType(m Method) (*byte, error) {
-	if _method_copyReturnType == nil {
+	if _method_copyReturnTypeSymbol == 0 {
 		return nil, symbolCallError("method_copyReturnType", "10.5", _method_copyReturnTypeErr)
 	}
-	return _method_copyReturnType(m), nil
+	_r1 := appleffi.Call1(_method_copyReturnTypeSymbol, uintptr(m))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Method_copyReturnType returns a string describing a method’s return type.
 //
 // It panics if method_copyReturnType is unavailable at run time;
 // use [TryMethod_copyReturnType] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/method_copyReturnType(_:)
 func Method_copyReturnType(m Method) *byte {
@@ -1721,16 +1898,16 @@ func Method_copyReturnType(m Method) *byte {
 	return result
 }
 
-var _method_exchangeImplementations func(m1 Method, m2 Method)
+var _method_exchangeImplementationsSymbol uintptr
 var _method_exchangeImplementationsErr error
 
 // TryMethod_exchangeImplementations is like [Method_exchangeImplementations] but returns an error
 // instead of panicking if method_exchangeImplementations is unavailable at run time.
 func TryMethod_exchangeImplementations(m1 Method, m2 Method) error {
-	if _method_exchangeImplementations == nil {
+	if _method_exchangeImplementationsSymbol == 0 {
 		return symbolCallError("method_exchangeImplementations", "10.5", _method_exchangeImplementationsErr)
 	}
-	_method_exchangeImplementations(m1, m2)
+	appleffi.Call2(_method_exchangeImplementationsSymbol, uintptr(m1), uintptr(m2))
 	return nil
 }
 
@@ -1739,6 +1916,8 @@ func TryMethod_exchangeImplementations(m1 Method, m2 Method) error {
 // It panics if method_exchangeImplementations is unavailable at run time;
 // use [TryMethod_exchangeImplementations] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/method_exchangeImplementations(_:_:)
 func Method_exchangeImplementations(m1 Method, m2 Method) {
 	if callErr := TryMethod_exchangeImplementations(m1, m2); callErr != nil {
@@ -1746,16 +1925,16 @@ func Method_exchangeImplementations(m1 Method, m2 Method) {
 	}
 }
 
-var _method_getArgumentType func(m Method, index uint32, dst *byte, dst_len uintptr)
+var _method_getArgumentTypeSymbol uintptr
 var _method_getArgumentTypeErr error
 
 // TryMethod_getArgumentType is like [Method_getArgumentType] but returns an error
 // instead of panicking if method_getArgumentType is unavailable at run time.
 func TryMethod_getArgumentType(m Method, index uint32, dst *byte, dst_len uintptr) error {
-	if _method_getArgumentType == nil {
+	if _method_getArgumentTypeSymbol == 0 {
 		return symbolCallError("method_getArgumentType", "10.5", _method_getArgumentTypeErr)
 	}
-	_method_getArgumentType(m, index, dst, dst_len)
+	appleffi.Call4(_method_getArgumentTypeSymbol, uintptr(m), uintptr(index), uintptr(unsafe.Pointer(dst)), dst_len)
 	return nil
 }
 
@@ -1764,6 +1943,8 @@ func TryMethod_getArgumentType(m Method, index uint32, dst *byte, dst_len uintpt
 // It panics if method_getArgumentType is unavailable at run time;
 // use [TryMethod_getArgumentType] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/method_getArgumentType(_:_:_:_:)
 func Method_getArgumentType(m Method, index uint32, dst *byte, dst_len uintptr) {
 	if callErr := TryMethod_getArgumentType(m, index, dst, dst_len); callErr != nil {
@@ -1771,22 +1952,25 @@ func Method_getArgumentType(m Method, index uint32, dst *byte, dst_len uintptr) 
 	}
 }
 
-var _method_getDescription func(m Method) *Objc_method_description
+var _method_getDescriptionSymbol uintptr
 var _method_getDescriptionErr error
 
 // TryMethod_getDescription is like [Method_getDescription] but returns an error
 // instead of panicking if method_getDescription is unavailable at run time.
 func TryMethod_getDescription(m Method) (*Objc_method_description, error) {
-	if _method_getDescription == nil {
+	if _method_getDescriptionSymbol == 0 {
 		return nil, symbolCallError("method_getDescription", "10.5", _method_getDescriptionErr)
 	}
-	return _method_getDescription(m), nil
+	_r1 := appleffi.Call1(_method_getDescriptionSymbol, uintptr(m))
+	return *(*(*Objc_method_description))(unsafe.Pointer(&_r1)), nil
 }
 
 // Method_getDescription returns a method description structure for a specified method.
 //
 // It panics if method_getDescription is unavailable at run time;
 // use [TryMethod_getDescription] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/method_getDescription(_:)
 func Method_getDescription(m Method) *Objc_method_description {
@@ -1814,6 +1998,8 @@ func TryMethod_getImplementation(m Method) (IMP, error) {
 // It panics if method_getImplementation is unavailable at run time;
 // use [TryMethod_getImplementation] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/method_getImplementation(_:)
 func Method_getImplementation(m Method) IMP {
 	result, callErr := TryMethod_getImplementation(m)
@@ -1823,22 +2009,25 @@ func Method_getImplementation(m Method) IMP {
 	return result
 }
 
-var _method_getName func(m Method) SEL
+var _method_getNameSymbol uintptr
 var _method_getNameErr error
 
 // TryMethod_getName is like [Method_getName] but returns an error
 // instead of panicking if method_getName is unavailable at run time.
 func TryMethod_getName(m Method) (SEL, error) {
-	if _method_getName == nil {
+	if _method_getNameSymbol == 0 {
 		return *new(SEL), symbolCallError("method_getName", "10.5", _method_getNameErr)
 	}
-	return _method_getName(m), nil
+	_r1 := appleffi.Call1(_method_getNameSymbol, uintptr(m))
+	return SEL(_r1), nil
 }
 
 // Method_getName returns the name of a method.
 //
 // It panics if method_getName is unavailable at run time;
 // use [TryMethod_getName] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/method_getName(_:)
 func Method_getName(m Method) SEL {
@@ -1849,22 +2038,25 @@ func Method_getName(m Method) SEL {
 	return result
 }
 
-var _method_getNumberOfArguments func(m Method) uint32
+var _method_getNumberOfArgumentsSymbol uintptr
 var _method_getNumberOfArgumentsErr error
 
 // TryMethod_getNumberOfArguments is like [Method_getNumberOfArguments] but returns an error
 // instead of panicking if method_getNumberOfArguments is unavailable at run time.
 func TryMethod_getNumberOfArguments(m Method) (uint32, error) {
-	if _method_getNumberOfArguments == nil {
+	if _method_getNumberOfArgumentsSymbol == 0 {
 		return 0, symbolCallError("method_getNumberOfArguments", "10.0", _method_getNumberOfArgumentsErr)
 	}
-	return _method_getNumberOfArguments(m), nil
+	_r1 := appleffi.Call1(_method_getNumberOfArgumentsSymbol, uintptr(m))
+	return uint32(_r1), nil
 }
 
 // Method_getNumberOfArguments returns the number of arguments accepted by a method.
 //
 // It panics if method_getNumberOfArguments is unavailable at run time;
 // use [TryMethod_getNumberOfArguments] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/method_getNumberOfArguments(_:)
 func Method_getNumberOfArguments(m Method) uint32 {
@@ -1875,16 +2067,16 @@ func Method_getNumberOfArguments(m Method) uint32 {
 	return result
 }
 
-var _method_getReturnType func(m Method, dst *byte, dst_len uintptr)
+var _method_getReturnTypeSymbol uintptr
 var _method_getReturnTypeErr error
 
 // TryMethod_getReturnType is like [Method_getReturnType] but returns an error
 // instead of panicking if method_getReturnType is unavailable at run time.
 func TryMethod_getReturnType(m Method, dst *byte, dst_len uintptr) error {
-	if _method_getReturnType == nil {
+	if _method_getReturnTypeSymbol == 0 {
 		return symbolCallError("method_getReturnType", "10.5", _method_getReturnTypeErr)
 	}
-	_method_getReturnType(m, dst, dst_len)
+	appleffi.Call3(_method_getReturnTypeSymbol, uintptr(m), uintptr(unsafe.Pointer(dst)), dst_len)
 	return nil
 }
 
@@ -1893,6 +2085,8 @@ func TryMethod_getReturnType(m Method, dst *byte, dst_len uintptr) error {
 // It panics if method_getReturnType is unavailable at run time;
 // use [TryMethod_getReturnType] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/method_getReturnType(_:_:_:)
 func Method_getReturnType(m Method, dst *byte, dst_len uintptr) {
 	if callErr := TryMethod_getReturnType(m, dst, dst_len); callErr != nil {
@@ -1900,22 +2094,25 @@ func Method_getReturnType(m Method, dst *byte, dst_len uintptr) {
 	}
 }
 
-var _method_getTypeEncoding func(m Method) *byte
+var _method_getTypeEncodingSymbol uintptr
 var _method_getTypeEncodingErr error
 
 // TryMethod_getTypeEncoding is like [Method_getTypeEncoding] but returns an error
 // instead of panicking if method_getTypeEncoding is unavailable at run time.
 func TryMethod_getTypeEncoding(m Method) (*byte, error) {
-	if _method_getTypeEncoding == nil {
+	if _method_getTypeEncodingSymbol == 0 {
 		return nil, symbolCallError("method_getTypeEncoding", "10.5", _method_getTypeEncodingErr)
 	}
-	return _method_getTypeEncoding(m), nil
+	_r1 := appleffi.Call1(_method_getTypeEncodingSymbol, uintptr(m))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Method_getTypeEncoding returns a string describing a method’s parameter and return types.
 //
 // It panics if method_getTypeEncoding is unavailable at run time;
 // use [TryMethod_getTypeEncoding] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/method_getTypeEncoding(_:)
 func Method_getTypeEncoding(m Method) *byte {
@@ -1924,31 +2121,6 @@ func Method_getTypeEncoding(m Method) *byte {
 		panic(callErr)
 	}
 	return result
-}
-
-var _method_invoke func()
-var _method_invokeErr error
-
-// TryMethod_invoke is like [Method_invoke] but returns an error
-// instead of panicking if method_invoke is unavailable at run time.
-func TryMethod_invoke() error {
-	if _method_invoke == nil {
-		return symbolCallError("method_invoke", "10.5", _method_invokeErr)
-	}
-	_method_invoke()
-	return nil
-}
-
-// Method_invoke calls the implementation of a specified method.
-//
-// It panics if method_invoke is unavailable at run time;
-// use [TryMethod_invoke] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/method_invoke
-func Method_invoke() {
-	if callErr := TryMethod_invoke(); callErr != nil {
-		panic(callErr)
-	}
 }
 
 var _method_setImplementation func(m Method, imp IMP) IMP
@@ -1968,6 +2140,8 @@ func TryMethod_setImplementation(m Method, imp IMP) (IMP, error) {
 // It panics if method_setImplementation is unavailable at run time;
 // use [TryMethod_setImplementation] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/method_setImplementation(_:_:)
 func Method_setImplementation(m Method, imp IMP) IMP {
 	result, callErr := TryMethod_setImplementation(m, imp)
@@ -1977,22 +2151,25 @@ func Method_setImplementation(m Method, imp IMP) IMP {
 	return result
 }
 
-var _objc_addExceptionHandler func(fn unsafe.Pointer, context unsafe.Pointer) uintptr
+var _objc_addExceptionHandlerSymbol uintptr
 var _objc_addExceptionHandlerErr error
 
 // TryObjc_addExceptionHandler is like [Objc_addExceptionHandler] but returns an error
 // instead of panicking if objc_addExceptionHandler is unavailable at run time.
 func TryObjc_addExceptionHandler(fn unsafe.Pointer, context unsafe.Pointer) (uintptr, error) {
-	if _objc_addExceptionHandler == nil {
+	if _objc_addExceptionHandlerSymbol == 0 {
 		return 0, symbolCallError("objc_addExceptionHandler", "10.5", _objc_addExceptionHandlerErr)
 	}
-	return _objc_addExceptionHandler(fn, context), nil
+	_r1 := appleffi.Call2(_objc_addExceptionHandlerSymbol, uintptr(fn), uintptr(context))
+	return _r1, nil
 }
 
 // Objc_addExceptionHandler.
 //
 // It panics if objc_addExceptionHandler is unavailable at run time;
 // use [TryObjc_addExceptionHandler] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_addExceptionHandler(_:_:)
 func Objc_addExceptionHandler(fn unsafe.Pointer, context unsafe.Pointer) uintptr {
@@ -2003,16 +2180,16 @@ func Objc_addExceptionHandler(fn unsafe.Pointer, context unsafe.Pointer) uintptr
 	return result
 }
 
-var _objc_addLoadImageFunc func(func_ unsafe.Pointer)
+var _objc_addLoadImageFuncSymbol uintptr
 var _objc_addLoadImageFuncErr error
 
 // TryObjc_addLoadImageFunc is like [Objc_addLoadImageFunc] but returns an error
 // instead of panicking if objc_addLoadImageFunc is unavailable at run time.
 func TryObjc_addLoadImageFunc(func_ unsafe.Pointer) error {
-	if _objc_addLoadImageFunc == nil {
+	if _objc_addLoadImageFuncSymbol == 0 {
 		return symbolCallError("objc_addLoadImageFunc", "10.15", _objc_addLoadImageFuncErr)
 	}
-	_objc_addLoadImageFunc(func_)
+	appleffi.Call1(_objc_addLoadImageFuncSymbol, uintptr(func_))
 	return nil
 }
 
@@ -2020,6 +2197,8 @@ func TryObjc_addLoadImageFunc(func_ unsafe.Pointer) error {
 //
 // It panics if objc_addLoadImageFunc is unavailable at run time;
 // use [TryObjc_addLoadImageFunc] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_addLoadImageFunc(_:)
 func Objc_addLoadImageFunc(func_ unsafe.Pointer) {
@@ -2044,6 +2223,8 @@ func TryObjc_allocateClassPair(superclass objc.Class, name string, extraBytes ui
 //
 // It panics if objc_allocateClassPair is unavailable at run time;
 // use [TryObjc_allocateClassPair] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_allocateClassPair(_:_:_:)
 func Objc_allocateClassPair(superclass objc.Class, name string, extraBytes uintptr) objc.Class {
@@ -2071,6 +2252,8 @@ func TryObjc_allocateProtocol(name string) (*Protocol, error) {
 // It panics if objc_allocateProtocol is unavailable at run time;
 // use [TryObjc_allocateProtocol] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_allocateProtocol(_:)
 func Objc_allocateProtocol(name string) *Protocol {
 	result, callErr := TryObjc_allocateProtocol(name)
@@ -2096,6 +2279,8 @@ func TryObjc_begin_catch(exc_buf unsafe.Pointer) (Object, error) {
 //
 // It panics if objc_begin_catch is unavailable at run time;
 // use [TryObjc_begin_catch] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_begin_catch(_:)
 func Objc_begin_catch(exc_buf unsafe.Pointer) Object {
@@ -2123,6 +2308,8 @@ func TryObjc_constructInstance(cls objc.Class, bytes unsafe.Pointer) (Object, er
 // It panics if objc_constructInstance is unavailable at run time;
 // use [TryObjc_constructInstance] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_constructInstance
 func Objc_constructInstance(cls objc.Class, bytes unsafe.Pointer) Object {
 	result, callErr := TryObjc_constructInstance(cls, bytes)
@@ -2132,22 +2319,25 @@ func Objc_constructInstance(cls objc.Class, bytes unsafe.Pointer) Object {
 	return result
 }
 
-var _objc_copyClassList func(outCount *uint32) objc.Class
+var _objc_copyClassListSymbol uintptr
 var _objc_copyClassListErr error
 
 // TryObjc_copyClassList is like [Objc_copyClassList] but returns an error
 // instead of panicking if objc_copyClassList is unavailable at run time.
 func TryObjc_copyClassList(outCount *uint32) (objc.Class, error) {
-	if _objc_copyClassList == nil {
+	if _objc_copyClassListSymbol == 0 {
 		return 0, symbolCallError("objc_copyClassList", "10.7", _objc_copyClassListErr)
 	}
-	return _objc_copyClassList(outCount), nil
+	_r1 := appleffi.Call1(_objc_copyClassListSymbol, uintptr(unsafe.Pointer(outCount)))
+	return objc.Class(_r1), nil
 }
 
 // Objc_copyClassList creates and returns a list of pointers to all registered class definitions.
 //
 // It panics if objc_copyClassList is unavailable at run time;
 // use [TryObjc_copyClassList] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_copyClassList(_:)
 func Objc_copyClassList(outCount *uint32) objc.Class {
@@ -2175,6 +2365,8 @@ func TryObjc_copyClassNamesForImage(image string, outCount *uint32) (**byte, err
 // It panics if objc_copyClassNamesForImage is unavailable at run time;
 // use [TryObjc_copyClassNamesForImage] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_copyClassNamesForImage(_:_:)
 func Objc_copyClassNamesForImage(image string, outCount *uint32) **byte {
 	result, callErr := TryObjc_copyClassNamesForImage(image, outCount)
@@ -2184,22 +2376,25 @@ func Objc_copyClassNamesForImage(image string, outCount *uint32) **byte {
 	return result
 }
 
-var _objc_copyImageNames func(outCount *uint32) **byte
+var _objc_copyImageNamesSymbol uintptr
 var _objc_copyImageNamesErr error
 
 // TryObjc_copyImageNames is like [Objc_copyImageNames] but returns an error
 // instead of panicking if objc_copyImageNames is unavailable at run time.
 func TryObjc_copyImageNames(outCount *uint32) (**byte, error) {
-	if _objc_copyImageNames == nil {
+	if _objc_copyImageNamesSymbol == 0 {
 		return nil, symbolCallError("objc_copyImageNames", "10.5", _objc_copyImageNamesErr)
 	}
-	return _objc_copyImageNames(outCount), nil
+	_r1 := appleffi.Call1(_objc_copyImageNamesSymbol, uintptr(unsafe.Pointer(outCount)))
+	return *(*(**byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Objc_copyImageNames returns the names of all the loaded Objective-C frameworks and dynamic libraries.
 //
 // It panics if objc_copyImageNames is unavailable at run time;
 // use [TryObjc_copyImageNames] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_copyImageNames(_:)
 func Objc_copyImageNames(outCount *uint32) **byte {
@@ -2210,22 +2405,25 @@ func Objc_copyImageNames(outCount *uint32) **byte {
 	return result
 }
 
-var _objc_copyProtocolList func(outCount *uint32) **Protocol
+var _objc_copyProtocolListSymbol uintptr
 var _objc_copyProtocolListErr error
 
 // TryObjc_copyProtocolList is like [Objc_copyProtocolList] but returns an error
 // instead of panicking if objc_copyProtocolList is unavailable at run time.
 func TryObjc_copyProtocolList(outCount *uint32) (**Protocol, error) {
-	if _objc_copyProtocolList == nil {
+	if _objc_copyProtocolListSymbol == 0 {
 		return nil, symbolCallError("objc_copyProtocolList", "10.5", _objc_copyProtocolListErr)
 	}
-	return _objc_copyProtocolList(outCount), nil
+	_r1 := appleffi.Call1(_objc_copyProtocolListSymbol, uintptr(unsafe.Pointer(outCount)))
+	return *(*(**Protocol))(unsafe.Pointer(&_r1)), nil
 }
 
 // Objc_copyProtocolList returns an array of all the protocols known to the runtime.
 //
 // It panics if objc_copyProtocolList is unavailable at run time;
 // use [TryObjc_copyProtocolList] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_copyProtocolList(_:)
 func Objc_copyProtocolList(outCount *uint32) **Protocol {
@@ -2253,6 +2451,8 @@ func TryObjc_destructInstance(obj Object) (unsafe.Pointer, error) {
 // It panics if objc_destructInstance is unavailable at run time;
 // use [TryObjc_destructInstance] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_destructInstance
 func Objc_destructInstance(obj Object) unsafe.Pointer {
 	result, callErr := TryObjc_destructInstance(obj)
@@ -2262,16 +2462,16 @@ func Objc_destructInstance(obj Object) unsafe.Pointer {
 	return result
 }
 
-var _objc_disposeClassPair func(cls objc.Class)
+var _objc_disposeClassPairSymbol uintptr
 var _objc_disposeClassPairErr error
 
 // TryObjc_disposeClassPair is like [Objc_disposeClassPair] but returns an error
 // instead of panicking if objc_disposeClassPair is unavailable at run time.
 func TryObjc_disposeClassPair(cls objc.Class) error {
-	if _objc_disposeClassPair == nil {
+	if _objc_disposeClassPairSymbol == 0 {
 		return symbolCallError("objc_disposeClassPair", "10.5", _objc_disposeClassPairErr)
 	}
-	_objc_disposeClassPair(cls)
+	appleffi.Call1(_objc_disposeClassPairSymbol, uintptr(cls))
 	return nil
 }
 
@@ -2279,6 +2479,8 @@ func TryObjc_disposeClassPair(cls objc.Class) error {
 //
 // It panics if objc_disposeClassPair is unavailable at run time;
 // use [TryObjc_disposeClassPair] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_disposeClassPair(_:)
 func Objc_disposeClassPair(cls objc.Class) {
@@ -2304,6 +2506,8 @@ func TryObjc_duplicateClass(original objc.Class, name string, extraBytes uintptr
 // It panics if objc_duplicateClass is unavailable at run time;
 // use [TryObjc_duplicateClass] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_duplicateClass(_:_:_:)
 func Objc_duplicateClass(original objc.Class, name string, extraBytes uintptr) objc.Class {
 	result, callErr := TryObjc_duplicateClass(original, name, extraBytes)
@@ -2313,16 +2517,16 @@ func Objc_duplicateClass(original objc.Class, name string, extraBytes uintptr) o
 	return result
 }
 
-var _objc_end_catch func()
+var _objc_end_catchSymbol uintptr
 var _objc_end_catchErr error
 
 // TryObjc_end_catch is like [Objc_end_catch] but returns an error
 // instead of panicking if objc_end_catch is unavailable at run time.
 func TryObjc_end_catch() error {
-	if _objc_end_catch == nil {
+	if _objc_end_catchSymbol == 0 {
 		return symbolCallError("objc_end_catch", "10.5", _objc_end_catchErr)
 	}
-	_objc_end_catch()
+	appleffi.Call0(_objc_end_catchSymbol)
 	return nil
 }
 
@@ -2330,6 +2534,8 @@ func TryObjc_end_catch() error {
 //
 // It panics if objc_end_catch is unavailable at run time;
 // use [TryObjc_end_catch] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_end_catch()
 func Objc_end_catch() {
@@ -2356,6 +2562,8 @@ func TryObjc_enumerateClasses(image unsafe.Pointer, namePrefix string, conformin
 // It panics if objc_enumerateClasses is unavailable at run time;
 // use [TryObjc_enumerateClasses] to get an error instead.
 //
+// Introduced in macOS 13.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_enumerateClasses
 func Objc_enumerateClasses(image unsafe.Pointer, namePrefix string, conformingTo *Protocol, subclassing objc.Class, block func(uintptr, *bool)) {
 	if callErr := TryObjc_enumerateClasses(image, namePrefix, conformingTo, subclassing, block); callErr != nil {
@@ -2381,6 +2589,8 @@ func TryObjc_enumerationMutation(obj Object) error {
 // It panics if objc_enumerationMutation is unavailable at run time;
 // use [TryObjc_enumerationMutation] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_enumerationMutation(_:)
 func Objc_enumerationMutation(obj Object) {
 	if callErr := TryObjc_enumerationMutation(obj); callErr != nil {
@@ -2388,16 +2598,16 @@ func Objc_enumerationMutation(obj Object) {
 	}
 }
 
-var _objc_exception_rethrow func()
+var _objc_exception_rethrowSymbol uintptr
 var _objc_exception_rethrowErr error
 
 // TryObjc_exception_rethrow is like [Objc_exception_rethrow] but returns an error
 // instead of panicking if objc_exception_rethrow is unavailable at run time.
 func TryObjc_exception_rethrow() error {
-	if _objc_exception_rethrow == nil {
+	if _objc_exception_rethrowSymbol == 0 {
 		return symbolCallError("objc_exception_rethrow", "10.5", _objc_exception_rethrowErr)
 	}
-	_objc_exception_rethrow()
+	appleffi.Call0(_objc_exception_rethrowSymbol)
 	return nil
 }
 
@@ -2405,6 +2615,8 @@ func TryObjc_exception_rethrow() error {
 //
 // It panics if objc_exception_rethrow is unavailable at run time;
 // use [TryObjc_exception_rethrow] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_exception_rethrow()
 func Objc_exception_rethrow() {
@@ -2431,6 +2643,8 @@ func TryObjc_exception_throw(exception Object) error {
 // It panics if objc_exception_throw is unavailable at run time;
 // use [TryObjc_exception_throw] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_exception_throw(_:)
 func Objc_exception_throw(exception Object) {
 	if callErr := TryObjc_exception_throw(exception); callErr != nil {
@@ -2454,6 +2668,8 @@ func TryObjc_getAssociatedObject(object Object, key unsafe.Pointer) (Object, err
 //
 // It panics if objc_getAssociatedObject is unavailable at run time;
 // use [TryObjc_getAssociatedObject] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_getAssociatedObject(_:_:)
 func Objc_getAssociatedObject(object Object, key unsafe.Pointer) Object {
@@ -2481,6 +2697,8 @@ func TryObjc_getClass(name string) (Object, error) {
 // It panics if objc_getClass is unavailable at run time;
 // use [TryObjc_getClass] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_getClass(_:)
 func Objc_getClass(name string) Object {
 	result, callErr := TryObjc_getClass(name)
@@ -2490,22 +2708,25 @@ func Objc_getClass(name string) Object {
 	return result
 }
 
-var _objc_getClassList func(buffer objc.Class, bufferCount int32) int32
+var _objc_getClassListSymbol uintptr
 var _objc_getClassListErr error
 
 // TryObjc_getClassList is like [Objc_getClassList] but returns an error
 // instead of panicking if objc_getClassList is unavailable at run time.
 func TryObjc_getClassList(buffer objc.Class, bufferCount int32) (int32, error) {
-	if _objc_getClassList == nil {
+	if _objc_getClassListSymbol == 0 {
 		return 0, symbolCallError("objc_getClassList", "10.0", _objc_getClassListErr)
 	}
-	return _objc_getClassList(buffer, bufferCount), nil
+	_r1 := appleffi.Call2(_objc_getClassListSymbol, uintptr(buffer), uintptr(bufferCount))
+	return int32(_r1), nil
 }
 
 // Objc_getClassList obtains the list of registered class definitions.
 //
 // It panics if objc_getClassList is unavailable at run time;
 // use [TryObjc_getClassList] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_getClassList(_:_:)
 func Objc_getClassList(buffer objc.Class, bufferCount int32) int32 {
@@ -2533,6 +2754,8 @@ func TryObjc_getFutureClass(name string) (objc.Class, error) {
 // It panics if objc_getFutureClass is unavailable at run time;
 // use [TryObjc_getFutureClass] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_getFutureClass
 func Objc_getFutureClass(name string) objc.Class {
 	result, callErr := TryObjc_getFutureClass(name)
@@ -2558,6 +2781,8 @@ func TryObjc_getMetaClass(name string) (Object, error) {
 //
 // It panics if objc_getMetaClass is unavailable at run time;
 // use [TryObjc_getMetaClass] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_getMetaClass(_:)
 func Objc_getMetaClass(name string) Object {
@@ -2585,6 +2810,8 @@ func TryObjc_getProtocol(name string) (*Protocol, error) {
 // It panics if objc_getProtocol is unavailable at run time;
 // use [TryObjc_getProtocol] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_getProtocol(_:)
 func Objc_getProtocol(name string) *Protocol {
 	result, callErr := TryObjc_getProtocol(name)
@@ -2610,6 +2837,8 @@ func TryObjc_getRequiredClass(name string) (objc.Class, error) {
 //
 // It panics if objc_getRequiredClass is unavailable at run time;
 // use [TryObjc_getRequiredClass] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_getRequiredClass(_:)
 func Objc_getRequiredClass(name string) objc.Class {
@@ -2637,6 +2866,8 @@ func TryObjc_loadWeak(location objc.ID) (Object, error) {
 // It panics if objc_loadWeak is unavailable at run time;
 // use [TryObjc_loadWeak] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_loadWeak(_:)
 func Objc_loadWeak(location objc.ID) Object {
 	result, callErr := TryObjc_loadWeak(location)
@@ -2663,6 +2894,8 @@ func TryObjc_lookUpClass(name string) (objc.Class, error) {
 // It panics if objc_lookUpClass is unavailable at run time;
 // use [TryObjc_lookUpClass] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_lookUpClass(_:)
 func Objc_lookUpClass(name string) objc.Class {
 	result, callErr := TryObjc_lookUpClass(name)
@@ -2672,66 +2905,16 @@ func Objc_lookUpClass(name string) objc.Class {
 	return result
 }
 
-var _objc_msgSend func()
-var _objc_msgSendErr error
-
-// TryObjc_msgSend is like [Objc_msgSend] but returns an error
-// instead of panicking if objc_msgSend is unavailable at run time.
-func TryObjc_msgSend() error {
-	if _objc_msgSend == nil {
-		return symbolCallError("objc_msgSend", "10.0", _objc_msgSendErr)
-	}
-	_objc_msgSend()
-	return nil
-}
-
-// Objc_msgSend sends a message with a simple return value to an instance of a class.
-//
-// It panics if objc_msgSend is unavailable at run time;
-// use [TryObjc_msgSend] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/objc_msgSend
-func Objc_msgSend() {
-	if callErr := TryObjc_msgSend(); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _objc_msgSendSuper func()
-var _objc_msgSendSuperErr error
-
-// TryObjc_msgSendSuper is like [Objc_msgSendSuper] but returns an error
-// instead of panicking if objc_msgSendSuper is unavailable at run time.
-func TryObjc_msgSendSuper() error {
-	if _objc_msgSendSuper == nil {
-		return symbolCallError("objc_msgSendSuper", "10.0", _objc_msgSendSuperErr)
-	}
-	_objc_msgSendSuper()
-	return nil
-}
-
-// Objc_msgSendSuper sends a message with a simple return value to the superclass of an instance of a class.
-//
-// It panics if objc_msgSendSuper is unavailable at run time;
-// use [TryObjc_msgSendSuper] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/objc_msgSendSuper
-func Objc_msgSendSuper() {
-	if callErr := TryObjc_msgSendSuper(); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _objc_registerClassPair func(cls objc.Class)
+var _objc_registerClassPairSymbol uintptr
 var _objc_registerClassPairErr error
 
 // TryObjc_registerClassPair is like [Objc_registerClassPair] but returns an error
 // instead of panicking if objc_registerClassPair is unavailable at run time.
 func TryObjc_registerClassPair(cls objc.Class) error {
-	if _objc_registerClassPair == nil {
+	if _objc_registerClassPairSymbol == 0 {
 		return symbolCallError("objc_registerClassPair", "10.5", _objc_registerClassPairErr)
 	}
-	_objc_registerClassPair(cls)
+	appleffi.Call1(_objc_registerClassPairSymbol, uintptr(cls))
 	return nil
 }
 
@@ -2740,6 +2923,8 @@ func TryObjc_registerClassPair(cls objc.Class) error {
 // It panics if objc_registerClassPair is unavailable at run time;
 // use [TryObjc_registerClassPair] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_registerClassPair(_:)
 func Objc_registerClassPair(cls objc.Class) {
 	if callErr := TryObjc_registerClassPair(cls); callErr != nil {
@@ -2747,16 +2932,16 @@ func Objc_registerClassPair(cls objc.Class) {
 	}
 }
 
-var _objc_registerProtocol func(proto *Protocol)
+var _objc_registerProtocolSymbol uintptr
 var _objc_registerProtocolErr error
 
 // TryObjc_registerProtocol is like [Objc_registerProtocol] but returns an error
 // instead of panicking if objc_registerProtocol is unavailable at run time.
 func TryObjc_registerProtocol(proto *Protocol) error {
-	if _objc_registerProtocol == nil {
+	if _objc_registerProtocolSymbol == 0 {
 		return symbolCallError("objc_registerProtocol", "10.7", _objc_registerProtocolErr)
 	}
-	_objc_registerProtocol(proto)
+	appleffi.Call1(_objc_registerProtocolSymbol, uintptr(unsafe.Pointer(proto)))
 	return nil
 }
 
@@ -2764,6 +2949,8 @@ func TryObjc_registerProtocol(proto *Protocol) error {
 //
 // It panics if objc_registerProtocol is unavailable at run time;
 // use [TryObjc_registerProtocol] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_registerProtocol(_:)
 func Objc_registerProtocol(proto *Protocol) {
@@ -2790,6 +2977,8 @@ func TryObjc_removeAssociatedObjects(object Object) error {
 // It panics if objc_removeAssociatedObjects is unavailable at run time;
 // use [TryObjc_removeAssociatedObjects] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_removeAssociatedObjects(_:)
 func Objc_removeAssociatedObjects(object Object) {
 	if callErr := TryObjc_removeAssociatedObjects(object); callErr != nil {
@@ -2797,16 +2986,16 @@ func Objc_removeAssociatedObjects(object Object) {
 	}
 }
 
-var _objc_removeExceptionHandler func(token uintptr)
+var _objc_removeExceptionHandlerSymbol uintptr
 var _objc_removeExceptionHandlerErr error
 
 // TryObjc_removeExceptionHandler is like [Objc_removeExceptionHandler] but returns an error
 // instead of panicking if objc_removeExceptionHandler is unavailable at run time.
 func TryObjc_removeExceptionHandler(token uintptr) error {
-	if _objc_removeExceptionHandler == nil {
+	if _objc_removeExceptionHandlerSymbol == 0 {
 		return symbolCallError("objc_removeExceptionHandler", "10.5", _objc_removeExceptionHandlerErr)
 	}
-	_objc_removeExceptionHandler(token)
+	appleffi.Call1(_objc_removeExceptionHandlerSymbol, token)
 	return nil
 }
 
@@ -2814,6 +3003,8 @@ func TryObjc_removeExceptionHandler(token uintptr) error {
 //
 // It panics if objc_removeExceptionHandler is unavailable at run time;
 // use [TryObjc_removeExceptionHandler] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_removeExceptionHandler(_:)
 func Objc_removeExceptionHandler(token uintptr) {
@@ -2840,6 +3031,8 @@ func TryObjc_setAssociatedObject(object Object, key unsafe.Pointer, value Object
 // It panics if objc_setAssociatedObject is unavailable at run time;
 // use [TryObjc_setAssociatedObject] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setAssociatedObject(_:_:_:_:)
 func Objc_setAssociatedObject(object Object, key unsafe.Pointer, value Object, policy Objc_AssociationPolicy) {
 	if callErr := TryObjc_setAssociatedObject(object, key, value, policy); callErr != nil {
@@ -2865,6 +3058,8 @@ func TryObjc_setEnumerationMutationHandler(handler func(Object)) error {
 // It panics if objc_setEnumerationMutationHandler is unavailable at run time;
 // use [TryObjc_setEnumerationMutationHandler] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setEnumerationMutationHandler(_:)
 func Objc_setEnumerationMutationHandler(handler func(Object)) {
 	if callErr := TryObjc_setEnumerationMutationHandler(handler); callErr != nil {
@@ -2872,22 +3067,25 @@ func Objc_setEnumerationMutationHandler(handler func(Object)) {
 	}
 }
 
-var _objc_setExceptionMatcher func(fn unsafe.Pointer) unsafe.Pointer
+var _objc_setExceptionMatcherSymbol uintptr
 var _objc_setExceptionMatcherErr error
 
 // TryObjc_setExceptionMatcher is like [Objc_setExceptionMatcher] but returns an error
 // instead of panicking if objc_setExceptionMatcher is unavailable at run time.
 func TryObjc_setExceptionMatcher(fn unsafe.Pointer) (unsafe.Pointer, error) {
-	if _objc_setExceptionMatcher == nil {
+	if _objc_setExceptionMatcherSymbol == 0 {
 		return nil, symbolCallError("objc_setExceptionMatcher", "10.5", _objc_setExceptionMatcherErr)
 	}
-	return _objc_setExceptionMatcher(fn), nil
+	_r1 := appleffi.Call1(_objc_setExceptionMatcherSymbol, uintptr(fn))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // Objc_setExceptionMatcher.
 //
 // It panics if objc_setExceptionMatcher is unavailable at run time;
 // use [TryObjc_setExceptionMatcher] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setExceptionMatcher(_:)
 func Objc_setExceptionMatcher(fn unsafe.Pointer) unsafe.Pointer {
@@ -2898,22 +3096,25 @@ func Objc_setExceptionMatcher(fn unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
-var _objc_setExceptionPreprocessor func(fn unsafe.Pointer) unsafe.Pointer
+var _objc_setExceptionPreprocessorSymbol uintptr
 var _objc_setExceptionPreprocessorErr error
 
 // TryObjc_setExceptionPreprocessor is like [Objc_setExceptionPreprocessor] but returns an error
 // instead of panicking if objc_setExceptionPreprocessor is unavailable at run time.
 func TryObjc_setExceptionPreprocessor(fn unsafe.Pointer) (unsafe.Pointer, error) {
-	if _objc_setExceptionPreprocessor == nil {
+	if _objc_setExceptionPreprocessorSymbol == 0 {
 		return nil, symbolCallError("objc_setExceptionPreprocessor", "10.5", _objc_setExceptionPreprocessorErr)
 	}
-	return _objc_setExceptionPreprocessor(fn), nil
+	_r1 := appleffi.Call1(_objc_setExceptionPreprocessorSymbol, uintptr(fn))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // Objc_setExceptionPreprocessor.
 //
 // It panics if objc_setExceptionPreprocessor is unavailable at run time;
 // use [TryObjc_setExceptionPreprocessor] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setExceptionPreprocessor(_:)
 func Objc_setExceptionPreprocessor(fn unsafe.Pointer) unsafe.Pointer {
@@ -2924,16 +3125,16 @@ func Objc_setExceptionPreprocessor(fn unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
-var _objc_setForwardHandler func(fwd unsafe.Pointer, fwd_stret unsafe.Pointer)
+var _objc_setForwardHandlerSymbol uintptr
 var _objc_setForwardHandlerErr error
 
 // TryObjc_setForwardHandler is like [Objc_setForwardHandler] but returns an error
 // instead of panicking if objc_setForwardHandler is unavailable at run time.
 func TryObjc_setForwardHandler(fwd unsafe.Pointer, fwd_stret unsafe.Pointer) error {
-	if _objc_setForwardHandler == nil {
+	if _objc_setForwardHandlerSymbol == 0 {
 		return symbolCallError("objc_setForwardHandler", "10.5", _objc_setForwardHandlerErr)
 	}
-	_objc_setForwardHandler(fwd, fwd_stret)
+	appleffi.Call2(_objc_setForwardHandlerSymbol, uintptr(fwd), uintptr(fwd_stret))
 	return nil
 }
 
@@ -2942,6 +3143,8 @@ func TryObjc_setForwardHandler(fwd unsafe.Pointer, fwd_stret unsafe.Pointer) err
 // It panics if objc_setForwardHandler is unavailable at run time;
 // use [TryObjc_setForwardHandler] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setForwardHandler(_:_:)
 func Objc_setForwardHandler(fwd unsafe.Pointer, fwd_stret unsafe.Pointer) {
 	if callErr := TryObjc_setForwardHandler(fwd, fwd_stret); callErr != nil {
@@ -2949,16 +3152,16 @@ func Objc_setForwardHandler(fwd unsafe.Pointer, fwd_stret unsafe.Pointer) {
 	}
 }
 
-var _objc_setHook_getClass func(newValue unsafe.Pointer, outOldValue *Objc_hook_getClass)
+var _objc_setHook_getClassSymbol uintptr
 var _objc_setHook_getClassErr error
 
 // TryObjc_setHook_getClass is like [Objc_setHook_getClass] but returns an error
 // instead of panicking if objc_setHook_getClass is unavailable at run time.
 func TryObjc_setHook_getClass(newValue unsafe.Pointer, outOldValue *Objc_hook_getClass) error {
-	if _objc_setHook_getClass == nil {
+	if _objc_setHook_getClassSymbol == 0 {
 		return symbolCallError("objc_setHook_getClass", "10.14.4", _objc_setHook_getClassErr)
 	}
-	_objc_setHook_getClass(newValue, outOldValue)
+	appleffi.Call2(_objc_setHook_getClassSymbol, uintptr(newValue), uintptr(unsafe.Pointer(outOldValue)))
 	return nil
 }
 
@@ -2967,6 +3170,8 @@ func TryObjc_setHook_getClass(newValue unsafe.Pointer, outOldValue *Objc_hook_ge
 // It panics if objc_setHook_getClass is unavailable at run time;
 // use [TryObjc_setHook_getClass] to get an error instead.
 //
+// Introduced in macOS 10.14.4.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setHook_getClass(_:_:)
 func Objc_setHook_getClass(newValue unsafe.Pointer, outOldValue *Objc_hook_getClass) {
 	if callErr := TryObjc_setHook_getClass(newValue, outOldValue); callErr != nil {
@@ -2974,16 +3179,16 @@ func Objc_setHook_getClass(newValue unsafe.Pointer, outOldValue *Objc_hook_getCl
 	}
 }
 
-var _objc_setHook_getImageName func(newValue unsafe.Pointer, outOldValue *Objc_hook_getImageName)
+var _objc_setHook_getImageNameSymbol uintptr
 var _objc_setHook_getImageNameErr error
 
 // TryObjc_setHook_getImageName is like [Objc_setHook_getImageName] but returns an error
 // instead of panicking if objc_setHook_getImageName is unavailable at run time.
 func TryObjc_setHook_getImageName(newValue unsafe.Pointer, outOldValue *Objc_hook_getImageName) error {
-	if _objc_setHook_getImageName == nil {
+	if _objc_setHook_getImageNameSymbol == 0 {
 		return symbolCallError("objc_setHook_getImageName", "10.14", _objc_setHook_getImageNameErr)
 	}
-	_objc_setHook_getImageName(newValue, outOldValue)
+	appleffi.Call2(_objc_setHook_getImageNameSymbol, uintptr(newValue), uintptr(unsafe.Pointer(outOldValue)))
 	return nil
 }
 
@@ -2992,6 +3197,8 @@ func TryObjc_setHook_getImageName(newValue unsafe.Pointer, outOldValue *Objc_hoo
 // It panics if objc_setHook_getImageName is unavailable at run time;
 // use [TryObjc_setHook_getImageName] to get an error instead.
 //
+// Introduced in macOS 10.14.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setHook_getImageName(_:_:)
 func Objc_setHook_getImageName(newValue unsafe.Pointer, outOldValue *Objc_hook_getImageName) {
 	if callErr := TryObjc_setHook_getImageName(newValue, outOldValue); callErr != nil {
@@ -2999,16 +3206,16 @@ func Objc_setHook_getImageName(newValue unsafe.Pointer, outOldValue *Objc_hook_g
 	}
 }
 
-var _objc_setHook_lazyClassNamer func(newValue unsafe.Pointer, oldOutValue *Objc_hook_lazyClassNamer)
+var _objc_setHook_lazyClassNamerSymbol uintptr
 var _objc_setHook_lazyClassNamerErr error
 
 // TryObjc_setHook_lazyClassNamer is like [Objc_setHook_lazyClassNamer] but returns an error
 // instead of panicking if objc_setHook_lazyClassNamer is unavailable at run time.
 func TryObjc_setHook_lazyClassNamer(newValue unsafe.Pointer, oldOutValue *Objc_hook_lazyClassNamer) error {
-	if _objc_setHook_lazyClassNamer == nil {
+	if _objc_setHook_lazyClassNamerSymbol == 0 {
 		return symbolCallError("objc_setHook_lazyClassNamer", "11.0", _objc_setHook_lazyClassNamerErr)
 	}
-	_objc_setHook_lazyClassNamer(newValue, oldOutValue)
+	appleffi.Call2(_objc_setHook_lazyClassNamerSymbol, uintptr(newValue), uintptr(unsafe.Pointer(oldOutValue)))
 	return nil
 }
 
@@ -3017,6 +3224,8 @@ func TryObjc_setHook_lazyClassNamer(newValue unsafe.Pointer, oldOutValue *Objc_h
 // It panics if objc_setHook_lazyClassNamer is unavailable at run time;
 // use [TryObjc_setHook_lazyClassNamer] to get an error instead.
 //
+// Introduced in macOS 11.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setHook_lazyClassNamer(_:_:)
 func Objc_setHook_lazyClassNamer(newValue unsafe.Pointer, oldOutValue *Objc_hook_lazyClassNamer) {
 	if callErr := TryObjc_setHook_lazyClassNamer(newValue, oldOutValue); callErr != nil {
@@ -3024,22 +3233,25 @@ func Objc_setHook_lazyClassNamer(newValue unsafe.Pointer, oldOutValue *Objc_hook
 	}
 }
 
-var _objc_setUncaughtExceptionHandler func(fn unsafe.Pointer) unsafe.Pointer
+var _objc_setUncaughtExceptionHandlerSymbol uintptr
 var _objc_setUncaughtExceptionHandlerErr error
 
 // TryObjc_setUncaughtExceptionHandler is like [Objc_setUncaughtExceptionHandler] but returns an error
 // instead of panicking if objc_setUncaughtExceptionHandler is unavailable at run time.
 func TryObjc_setUncaughtExceptionHandler(fn unsafe.Pointer) (unsafe.Pointer, error) {
-	if _objc_setUncaughtExceptionHandler == nil {
+	if _objc_setUncaughtExceptionHandlerSymbol == 0 {
 		return nil, symbolCallError("objc_setUncaughtExceptionHandler", "10.5", _objc_setUncaughtExceptionHandlerErr)
 	}
-	return _objc_setUncaughtExceptionHandler(fn), nil
+	_r1 := appleffi.Call1(_objc_setUncaughtExceptionHandlerSymbol, uintptr(fn))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // Objc_setUncaughtExceptionHandler.
 //
 // It panics if objc_setUncaughtExceptionHandler is unavailable at run time;
 // use [TryObjc_setUncaughtExceptionHandler] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_setUncaughtExceptionHandler(_:)
 func Objc_setUncaughtExceptionHandler(fn unsafe.Pointer) unsafe.Pointer {
@@ -3067,6 +3279,8 @@ func TryObjc_storeWeak(location objc.ID, obj Object) (Object, error) {
 // It panics if objc_storeWeak is unavailable at run time;
 // use [TryObjc_storeWeak] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_storeWeak(_:_:)
 func Objc_storeWeak(location objc.ID, obj Object) Object {
 	result, callErr := TryObjc_storeWeak(location, obj)
@@ -3092,6 +3306,8 @@ func TryObjc_sync_enter(obj Object) (int32, error) {
 //
 // It panics if objc_sync_enter is unavailable at run time;
 // use [TryObjc_sync_enter] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_sync_enter
 func Objc_sync_enter(obj Object) int32 {
@@ -3119,6 +3335,8 @@ func TryObjc_sync_exit(obj Object) (int32, error) {
 // It panics if objc_sync_exit is unavailable at run time;
 // use [TryObjc_sync_exit] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_sync_exit
 func Objc_sync_exit(obj Object) int32 {
 	result, callErr := TryObjc_sync_exit(obj)
@@ -3128,16 +3346,16 @@ func Objc_sync_exit(obj Object) int32 {
 	return result
 }
 
-var _objc_terminate func()
+var _objc_terminateSymbol uintptr
 var _objc_terminateErr error
 
 // TryObjc_terminate is like [Objc_terminate] but returns an error
 // instead of panicking if objc_terminate is unavailable at run time.
 func TryObjc_terminate() error {
-	if _objc_terminate == nil {
+	if _objc_terminateSymbol == 0 {
 		return symbolCallError("objc_terminate", "10.8", _objc_terminateErr)
 	}
-	_objc_terminate()
+	appleffi.Call0(_objc_terminateSymbol)
 	return nil
 }
 
@@ -3145,6 +3363,8 @@ func TryObjc_terminate() error {
 //
 // It panics if objc_terminate is unavailable at run time;
 // use [TryObjc_terminate] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_terminate()
 func Objc_terminate() {
@@ -3169,6 +3389,8 @@ func TryObject_copy(obj Object, size uintptr) (Object, error) {
 //
 // It panics if object_copy is unavailable at run time;
 // use [TryObject_copy] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/object_copy
 func Object_copy(obj Object, size uintptr) Object {
@@ -3195,6 +3417,8 @@ func TryObject_copyFromZone(anObject Object, nBytes uintptr, zone unsafe.Pointer
 //
 // It panics if object_copyFromZone is unavailable at run time;
 // use [TryObject_copyFromZone] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -3224,6 +3448,8 @@ func TryObject_dispose(obj Object) (Object, error) {
 // It panics if object_dispose is unavailable at run time;
 // use [TryObject_dispose] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_dispose
 func Object_dispose(obj Object) Object {
 	result, callErr := TryObject_dispose(obj)
@@ -3249,6 +3475,8 @@ func TryObject_getClass(obj Object) (objc.Class, error) {
 //
 // It panics if object_getClass is unavailable at run time;
 // use [TryObject_getClass] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/object_getClass(_:)
 func Object_getClass(obj Object) objc.Class {
@@ -3276,6 +3504,8 @@ func TryObject_getClassName(obj Object) (*byte, error) {
 // It panics if object_getClassName is unavailable at run time;
 // use [TryObject_getClassName] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_getClassName(_:)
 func Object_getClassName(obj Object) *byte {
 	result, callErr := TryObject_getClassName(obj)
@@ -3302,6 +3532,8 @@ func TryObject_getIndexedIvars(obj Object) (unsafe.Pointer, error) {
 // It panics if object_getIndexedIvars is unavailable at run time;
 // use [TryObject_getIndexedIvars] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_getIndexedIvars(_:)
 func Object_getIndexedIvars(obj Object) unsafe.Pointer {
 	result, callErr := TryObject_getIndexedIvars(obj)
@@ -3311,14 +3543,14 @@ func Object_getIndexedIvars(obj Object) unsafe.Pointer {
 	return result
 }
 
-var _object_getInstanceVariable func(obj Object, name string, outValue unsafe.Pointer) Ivar
+var _object_getInstanceVariable func(obj Object, name string, outValue unsafe.Pointer) uintptr
 var _object_getInstanceVariableErr error
 
 // TryObject_getInstanceVariable is like [Object_getInstanceVariable] but returns an error
 // instead of panicking if object_getInstanceVariable is unavailable at run time.
-func TryObject_getInstanceVariable(obj Object, name string, outValue unsafe.Pointer) (Ivar, error) {
+func TryObject_getInstanceVariable(obj Object, name string, outValue unsafe.Pointer) (uintptr, error) {
 	if _object_getInstanceVariable == nil {
-		return *new(Ivar), symbolCallError("object_getInstanceVariable", "10.0", _object_getInstanceVariableErr)
+		return 0, symbolCallError("object_getInstanceVariable", "10.0", _object_getInstanceVariableErr)
 	}
 	return _object_getInstanceVariable(obj, name, outValue), nil
 }
@@ -3328,8 +3560,10 @@ func TryObject_getInstanceVariable(obj Object, name string, outValue unsafe.Poin
 // It panics if object_getInstanceVariable is unavailable at run time;
 // use [TryObject_getInstanceVariable] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_getInstanceVariable
-func Object_getInstanceVariable(obj Object, name string, outValue unsafe.Pointer) Ivar {
+func Object_getInstanceVariable(obj Object, name string, outValue unsafe.Pointer) uintptr {
 	result, callErr := TryObject_getInstanceVariable(obj, name, outValue)
 	if callErr != nil {
 		panic(callErr)
@@ -3337,12 +3571,12 @@ func Object_getInstanceVariable(obj Object, name string, outValue unsafe.Pointer
 	return result
 }
 
-var _object_getIvar func(obj Object, ivar Ivar) Object
+var _object_getIvar func(obj Object, ivar uintptr) Object
 var _object_getIvarErr error
 
 // TryObject_getIvar is like [Object_getIvar] but returns an error
 // instead of panicking if object_getIvar is unavailable at run time.
-func TryObject_getIvar(obj Object, ivar Ivar) (Object, error) {
+func TryObject_getIvar(obj Object, ivar uintptr) (Object, error) {
 	if _object_getIvar == nil {
 		return *new(Object), symbolCallError("object_getIvar", "10.5", _object_getIvarErr)
 	}
@@ -3354,8 +3588,10 @@ func TryObject_getIvar(obj Object, ivar Ivar) (Object, error) {
 // It panics if object_getIvar is unavailable at run time;
 // use [TryObject_getIvar] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_getIvar(_:_:)
-func Object_getIvar(obj Object, ivar Ivar) Object {
+func Object_getIvar(obj Object, ivar uintptr) Object {
 	result, callErr := TryObject_getIvar(obj, ivar)
 	if callErr != nil {
 		panic(callErr)
@@ -3379,6 +3615,8 @@ func TryObject_isClass(obj Object) (bool, error) {
 //
 // It panics if object_isClass is unavailable at run time;
 // use [TryObject_isClass] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/object_isClass(_:)
 func Object_isClass(obj Object) bool {
@@ -3406,6 +3644,8 @@ func TryObject_setClass(obj Object, cls objc.Class) (objc.Class, error) {
 // It panics if object_setClass is unavailable at run time;
 // use [TryObject_setClass] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_setClass(_:_:)
 func Object_setClass(obj Object, cls objc.Class) objc.Class {
 	result, callErr := TryObject_setClass(obj, cls)
@@ -3415,14 +3655,14 @@ func Object_setClass(obj Object, cls objc.Class) objc.Class {
 	return result
 }
 
-var _object_setInstanceVariable func(obj Object, name string, value unsafe.Pointer) Ivar
+var _object_setInstanceVariable func(obj Object, name string, value unsafe.Pointer) uintptr
 var _object_setInstanceVariableErr error
 
 // TryObject_setInstanceVariable is like [Object_setInstanceVariable] but returns an error
 // instead of panicking if object_setInstanceVariable is unavailable at run time.
-func TryObject_setInstanceVariable(obj Object, name string, value unsafe.Pointer) (Ivar, error) {
+func TryObject_setInstanceVariable(obj Object, name string, value unsafe.Pointer) (uintptr, error) {
 	if _object_setInstanceVariable == nil {
-		return *new(Ivar), symbolCallError("object_setInstanceVariable", "10.0", _object_setInstanceVariableErr)
+		return 0, symbolCallError("object_setInstanceVariable", "10.0", _object_setInstanceVariableErr)
 	}
 	return _object_setInstanceVariable(obj, name, value), nil
 }
@@ -3432,8 +3672,10 @@ func TryObject_setInstanceVariable(obj Object, name string, value unsafe.Pointer
 // It panics if object_setInstanceVariable is unavailable at run time;
 // use [TryObject_setInstanceVariable] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_setInstanceVariable
-func Object_setInstanceVariable(obj Object, name string, value unsafe.Pointer) Ivar {
+func Object_setInstanceVariable(obj Object, name string, value unsafe.Pointer) uintptr {
 	result, callErr := TryObject_setInstanceVariable(obj, name, value)
 	if callErr != nil {
 		panic(callErr)
@@ -3441,14 +3683,14 @@ func Object_setInstanceVariable(obj Object, name string, value unsafe.Pointer) I
 	return result
 }
 
-var _object_setInstanceVariableWithStrongDefault func(obj Object, name string, value unsafe.Pointer) Ivar
+var _object_setInstanceVariableWithStrongDefault func(obj Object, name string, value unsafe.Pointer) uintptr
 var _object_setInstanceVariableWithStrongDefaultErr error
 
 // TryObject_setInstanceVariableWithStrongDefault is like [Object_setInstanceVariableWithStrongDefault] but returns an error
 // instead of panicking if object_setInstanceVariableWithStrongDefault is unavailable at run time.
-func TryObject_setInstanceVariableWithStrongDefault(obj Object, name string, value unsafe.Pointer) (Ivar, error) {
+func TryObject_setInstanceVariableWithStrongDefault(obj Object, name string, value unsafe.Pointer) (uintptr, error) {
 	if _object_setInstanceVariableWithStrongDefault == nil {
-		return *new(Ivar), symbolCallError("object_setInstanceVariableWithStrongDefault", "10.12", _object_setInstanceVariableWithStrongDefaultErr)
+		return 0, symbolCallError("object_setInstanceVariableWithStrongDefault", "10.12", _object_setInstanceVariableWithStrongDefaultErr)
 	}
 	return _object_setInstanceVariableWithStrongDefault(obj, name, value), nil
 }
@@ -3458,8 +3700,10 @@ func TryObject_setInstanceVariableWithStrongDefault(obj Object, name string, val
 // It panics if object_setInstanceVariableWithStrongDefault is unavailable at run time;
 // use [TryObject_setInstanceVariableWithStrongDefault] to get an error instead.
 //
+// Introduced in macOS 10.12.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_setInstanceVariableWithStrongDefault
-func Object_setInstanceVariableWithStrongDefault(obj Object, name string, value unsafe.Pointer) Ivar {
+func Object_setInstanceVariableWithStrongDefault(obj Object, name string, value unsafe.Pointer) uintptr {
 	result, callErr := TryObject_setInstanceVariableWithStrongDefault(obj, name, value)
 	if callErr != nil {
 		panic(callErr)
@@ -3467,12 +3711,12 @@ func Object_setInstanceVariableWithStrongDefault(obj Object, name string, value 
 	return result
 }
 
-var _object_setIvar func(obj Object, ivar Ivar, value Object)
+var _object_setIvar func(obj Object, ivar uintptr, value Object)
 var _object_setIvarErr error
 
 // TryObject_setIvar is like [Object_setIvar] but returns an error
 // instead of panicking if object_setIvar is unavailable at run time.
-func TryObject_setIvar(obj Object, ivar Ivar, value Object) error {
+func TryObject_setIvar(obj Object, ivar uintptr, value Object) error {
 	if _object_setIvar == nil {
 		return symbolCallError("object_setIvar", "10.5", _object_setIvarErr)
 	}
@@ -3485,19 +3729,21 @@ func TryObject_setIvar(obj Object, ivar Ivar, value Object) error {
 // It panics if object_setIvar is unavailable at run time;
 // use [TryObject_setIvar] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_setIvar(_:_:_:)
-func Object_setIvar(obj Object, ivar Ivar, value Object) {
+func Object_setIvar(obj Object, ivar uintptr, value Object) {
 	if callErr := TryObject_setIvar(obj, ivar, value); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _object_setIvarWithStrongDefault func(obj Object, ivar Ivar, value Object)
+var _object_setIvarWithStrongDefault func(obj Object, ivar uintptr, value Object)
 var _object_setIvarWithStrongDefaultErr error
 
 // TryObject_setIvarWithStrongDefault is like [Object_setIvarWithStrongDefault] but returns an error
 // instead of panicking if object_setIvarWithStrongDefault is unavailable at run time.
-func TryObject_setIvarWithStrongDefault(obj Object, ivar Ivar, value Object) error {
+func TryObject_setIvarWithStrongDefault(obj Object, ivar uintptr, value Object) error {
 	if _object_setIvarWithStrongDefault == nil {
 		return symbolCallError("object_setIvarWithStrongDefault", "10.12", _object_setIvarWithStrongDefaultErr)
 	}
@@ -3510,29 +3756,34 @@ func TryObject_setIvarWithStrongDefault(obj Object, ivar Ivar, value Object) err
 // It panics if object_setIvarWithStrongDefault is unavailable at run time;
 // use [TryObject_setIvarWithStrongDefault] to get an error instead.
 //
+// Introduced in macOS 10.12.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/object_setIvarWithStrongDefault(_:_:_:)
-func Object_setIvarWithStrongDefault(obj Object, ivar Ivar, value Object) {
+func Object_setIvarWithStrongDefault(obj Object, ivar uintptr, value Object) {
 	if callErr := TryObject_setIvarWithStrongDefault(obj, ivar, value); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _property_copyAttributeList func(property unsafe.Pointer, outCount *uint32) *Objc_property_attribute_t
+var _property_copyAttributeListSymbol uintptr
 var _property_copyAttributeListErr error
 
 // TryProperty_copyAttributeList is like [Property_copyAttributeList] but returns an error
 // instead of panicking if property_copyAttributeList is unavailable at run time.
 func TryProperty_copyAttributeList(property unsafe.Pointer, outCount *uint32) (*Objc_property_attribute_t, error) {
-	if _property_copyAttributeList == nil {
+	if _property_copyAttributeListSymbol == 0 {
 		return nil, symbolCallError("property_copyAttributeList", "10.7", _property_copyAttributeListErr)
 	}
-	return _property_copyAttributeList(property, outCount), nil
+	_r1 := appleffi.Call2(_property_copyAttributeListSymbol, uintptr(property), uintptr(unsafe.Pointer(outCount)))
+	return *(*(*Objc_property_attribute_t))(unsafe.Pointer(&_r1)), nil
 }
 
 // Property_copyAttributeList returns an array of property attributes for a given property.
 //
 // It panics if property_copyAttributeList is unavailable at run time;
 // use [TryProperty_copyAttributeList] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/property_copyAttributeList(_:_:)
 func Property_copyAttributeList(property unsafe.Pointer, outCount *uint32) *Objc_property_attribute_t {
@@ -3560,6 +3811,8 @@ func TryProperty_copyAttributeValue(property unsafe.Pointer, attributeName strin
 // It panics if property_copyAttributeValue is unavailable at run time;
 // use [TryProperty_copyAttributeValue] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/property_copyAttributeValue(_:_:)
 func Property_copyAttributeValue(property unsafe.Pointer, attributeName string) *byte {
 	result, callErr := TryProperty_copyAttributeValue(property, attributeName)
@@ -3569,22 +3822,25 @@ func Property_copyAttributeValue(property unsafe.Pointer, attributeName string) 
 	return result
 }
 
-var _property_getAttributes func(property unsafe.Pointer) *byte
+var _property_getAttributesSymbol uintptr
 var _property_getAttributesErr error
 
 // TryProperty_getAttributes is like [Property_getAttributes] but returns an error
 // instead of panicking if property_getAttributes is unavailable at run time.
 func TryProperty_getAttributes(property unsafe.Pointer) (*byte, error) {
-	if _property_getAttributes == nil {
+	if _property_getAttributesSymbol == 0 {
 		return nil, symbolCallError("property_getAttributes", "10.5", _property_getAttributesErr)
 	}
-	return _property_getAttributes(property), nil
+	_r1 := appleffi.Call1(_property_getAttributesSymbol, uintptr(property))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Property_getAttributes returns the attribute string of a property.
 //
 // It panics if property_getAttributes is unavailable at run time;
 // use [TryProperty_getAttributes] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/property_getAttributes(_:)
 func Property_getAttributes(property unsafe.Pointer) *byte {
@@ -3595,22 +3851,25 @@ func Property_getAttributes(property unsafe.Pointer) *byte {
 	return result
 }
 
-var _property_getName func(property unsafe.Pointer) *byte
+var _property_getNameSymbol uintptr
 var _property_getNameErr error
 
 // TryProperty_getName is like [Property_getName] but returns an error
 // instead of panicking if property_getName is unavailable at run time.
 func TryProperty_getName(property unsafe.Pointer) (*byte, error) {
-	if _property_getName == nil {
+	if _property_getNameSymbol == 0 {
 		return nil, symbolCallError("property_getName", "10.5", _property_getNameErr)
 	}
-	return _property_getName(property), nil
+	_r1 := appleffi.Call1(_property_getNameSymbol, uintptr(property))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Property_getName returns the name of a property.
 //
 // It panics if property_getName is unavailable at run time;
 // use [TryProperty_getName] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/property_getName(_:)
 func Property_getName(property unsafe.Pointer) *byte {
@@ -3639,6 +3898,8 @@ func TryProtocol_addMethodDescription(proto *Protocol, name SEL, types string, i
 // It panics if protocol_addMethodDescription is unavailable at run time;
 // use [TryProtocol_addMethodDescription] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_addMethodDescription(_:_:_:_:_:)
 func Protocol_addMethodDescription(proto *Protocol, name SEL, types string, isRequiredMethod bool, isInstanceMethod bool) {
 	if callErr := TryProtocol_addMethodDescription(proto, name, types, isRequiredMethod, isInstanceMethod); callErr != nil {
@@ -3664,6 +3925,8 @@ func TryProtocol_addProperty(proto *Protocol, name string, attributes *Objc_prop
 // It panics if protocol_addProperty is unavailable at run time;
 // use [TryProtocol_addProperty] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_addProperty(_:_:_:_:_:_:)
 func Protocol_addProperty(proto *Protocol, name string, attributes *Objc_property_attribute_t, attributeCount uint32, isRequiredProperty bool, isInstanceProperty bool) {
 	if callErr := TryProtocol_addProperty(proto, name, attributes, attributeCount, isRequiredProperty, isInstanceProperty); callErr != nil {
@@ -3671,16 +3934,16 @@ func Protocol_addProperty(proto *Protocol, name string, attributes *Objc_propert
 	}
 }
 
-var _protocol_addProtocol func(proto *Protocol, addition *Protocol)
+var _protocol_addProtocolSymbol uintptr
 var _protocol_addProtocolErr error
 
 // TryProtocol_addProtocol is like [Protocol_addProtocol] but returns an error
 // instead of panicking if protocol_addProtocol is unavailable at run time.
 func TryProtocol_addProtocol(proto *Protocol, addition *Protocol) error {
-	if _protocol_addProtocol == nil {
+	if _protocol_addProtocolSymbol == 0 {
 		return symbolCallError("protocol_addProtocol", "10.7", _protocol_addProtocolErr)
 	}
-	_protocol_addProtocol(proto, addition)
+	appleffi.Call2(_protocol_addProtocolSymbol, uintptr(unsafe.Pointer(proto)), uintptr(unsafe.Pointer(addition)))
 	return nil
 }
 
@@ -3689,6 +3952,8 @@ func TryProtocol_addProtocol(proto *Protocol, addition *Protocol) error {
 // It panics if protocol_addProtocol is unavailable at run time;
 // use [TryProtocol_addProtocol] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_addProtocol(_:_:)
 func Protocol_addProtocol(proto *Protocol, addition *Protocol) {
 	if callErr := TryProtocol_addProtocol(proto, addition); callErr != nil {
@@ -3696,22 +3961,25 @@ func Protocol_addProtocol(proto *Protocol, addition *Protocol) {
 	}
 }
 
-var _protocol_conformsToProtocol func(proto *Protocol, other *Protocol) bool
+var _protocol_conformsToProtocolSymbol uintptr
 var _protocol_conformsToProtocolErr error
 
 // TryProtocol_conformsToProtocol is like [Protocol_conformsToProtocol] but returns an error
 // instead of panicking if protocol_conformsToProtocol is unavailable at run time.
 func TryProtocol_conformsToProtocol(proto *Protocol, other *Protocol) (bool, error) {
-	if _protocol_conformsToProtocol == nil {
+	if _protocol_conformsToProtocolSymbol == 0 {
 		return false, symbolCallError("protocol_conformsToProtocol", "10.5", _protocol_conformsToProtocolErr)
 	}
-	return _protocol_conformsToProtocol(proto, other), nil
+	_r1 := appleffi.Call2(_protocol_conformsToProtocolSymbol, uintptr(unsafe.Pointer(proto)), uintptr(unsafe.Pointer(other)))
+	return byte(_r1) != 0, nil
 }
 
 // Protocol_conformsToProtocol returns a Boolean value that indicates whether one protocol conforms to another protocol.
 //
 // It panics if protocol_conformsToProtocol is unavailable at run time;
 // use [TryProtocol_conformsToProtocol] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_conformsToProtocol(_:_:)
 func Protocol_conformsToProtocol(proto *Protocol, other *Protocol) bool {
@@ -3722,22 +3990,25 @@ func Protocol_conformsToProtocol(proto *Protocol, other *Protocol) bool {
 	return result
 }
 
-var _protocol_copyMethodDescriptionList func(proto *Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) *Objc_method_description
+var _protocol_copyMethodDescriptionListSymbol uintptr
 var _protocol_copyMethodDescriptionListErr error
 
 // TryProtocol_copyMethodDescriptionList is like [Protocol_copyMethodDescriptionList] but returns an error
 // instead of panicking if protocol_copyMethodDescriptionList is unavailable at run time.
 func TryProtocol_copyMethodDescriptionList(proto *Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) (*Objc_method_description, error) {
-	if _protocol_copyMethodDescriptionList == nil {
+	if _protocol_copyMethodDescriptionListSymbol == 0 {
 		return nil, symbolCallError("protocol_copyMethodDescriptionList", "10.5", _protocol_copyMethodDescriptionListErr)
 	}
-	return _protocol_copyMethodDescriptionList(proto, isRequiredMethod, isInstanceMethod, outCount), nil
+	_r1 := appleffi.Call4(_protocol_copyMethodDescriptionListSymbol, uintptr(unsafe.Pointer(proto)), ffiBoolToUintptr(isRequiredMethod), ffiBoolToUintptr(isInstanceMethod), uintptr(unsafe.Pointer(outCount)))
+	return *(*(*Objc_method_description))(unsafe.Pointer(&_r1)), nil
 }
 
 // Protocol_copyMethodDescriptionList returns an array of method descriptions of methods meeting a given specification for a given protocol.
 //
 // It panics if protocol_copyMethodDescriptionList is unavailable at run time;
 // use [TryProtocol_copyMethodDescriptionList] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_copyMethodDescriptionList(_:_:_:_:)
 func Protocol_copyMethodDescriptionList(proto *Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) *Objc_method_description {
@@ -3748,22 +4019,25 @@ func Protocol_copyMethodDescriptionList(proto *Protocol, isRequiredMethod bool, 
 	return result
 }
 
-var _protocol_copyPropertyList func(proto *Protocol, outCount *uint32) *Objc_property_t
+var _protocol_copyPropertyListSymbol uintptr
 var _protocol_copyPropertyListErr error
 
 // TryProtocol_copyPropertyList is like [Protocol_copyPropertyList] but returns an error
 // instead of panicking if protocol_copyPropertyList is unavailable at run time.
 func TryProtocol_copyPropertyList(proto *Protocol, outCount *uint32) (*Objc_property_t, error) {
-	if _protocol_copyPropertyList == nil {
+	if _protocol_copyPropertyListSymbol == 0 {
 		return nil, symbolCallError("protocol_copyPropertyList", "10.5", _protocol_copyPropertyListErr)
 	}
-	return _protocol_copyPropertyList(proto, outCount), nil
+	_r1 := appleffi.Call2(_protocol_copyPropertyListSymbol, uintptr(unsafe.Pointer(proto)), uintptr(unsafe.Pointer(outCount)))
+	return *(*(*Objc_property_t))(unsafe.Pointer(&_r1)), nil
 }
 
 // Protocol_copyPropertyList returns an array of the properties declared by a protocol.
 //
 // It panics if protocol_copyPropertyList is unavailable at run time;
 // use [TryProtocol_copyPropertyList] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_copyPropertyList(_:_:)
 func Protocol_copyPropertyList(proto *Protocol, outCount *uint32) *Objc_property_t {
@@ -3774,22 +4048,25 @@ func Protocol_copyPropertyList(proto *Protocol, outCount *uint32) *Objc_property
 	return result
 }
 
-var _protocol_copyPropertyList2 func(proto *Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) *Objc_property_t
+var _protocol_copyPropertyList2Symbol uintptr
 var _protocol_copyPropertyList2Err error
 
 // TryProtocol_copyPropertyList2 is like [Protocol_copyPropertyList2] but returns an error
 // instead of panicking if protocol_copyPropertyList2 is unavailable at run time.
 func TryProtocol_copyPropertyList2(proto *Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) (*Objc_property_t, error) {
-	if _protocol_copyPropertyList2 == nil {
+	if _protocol_copyPropertyList2Symbol == 0 {
 		return nil, symbolCallError("protocol_copyPropertyList2", "10.12", _protocol_copyPropertyList2Err)
 	}
-	return _protocol_copyPropertyList2(proto, outCount, isRequiredProperty, isInstanceProperty), nil
+	_r1 := appleffi.Call4(_protocol_copyPropertyList2Symbol, uintptr(unsafe.Pointer(proto)), uintptr(unsafe.Pointer(outCount)), ffiBoolToUintptr(isRequiredProperty), ffiBoolToUintptr(isInstanceProperty))
+	return *(*(*Objc_property_t))(unsafe.Pointer(&_r1)), nil
 }
 
 // Protocol_copyPropertyList2.
 //
 // It panics if protocol_copyPropertyList2 is unavailable at run time;
 // use [TryProtocol_copyPropertyList2] to get an error instead.
+//
+// Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_copyPropertyList2(_:_:_:_:)
 func Protocol_copyPropertyList2(proto *Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) *Objc_property_t {
@@ -3800,22 +4077,25 @@ func Protocol_copyPropertyList2(proto *Protocol, outCount *uint32, isRequiredPro
 	return result
 }
 
-var _protocol_copyProtocolList func(proto *Protocol, outCount *uint32) **Protocol
+var _protocol_copyProtocolListSymbol uintptr
 var _protocol_copyProtocolListErr error
 
 // TryProtocol_copyProtocolList is like [Protocol_copyProtocolList] but returns an error
 // instead of panicking if protocol_copyProtocolList is unavailable at run time.
 func TryProtocol_copyProtocolList(proto *Protocol, outCount *uint32) (**Protocol, error) {
-	if _protocol_copyProtocolList == nil {
+	if _protocol_copyProtocolListSymbol == 0 {
 		return nil, symbolCallError("protocol_copyProtocolList", "10.5", _protocol_copyProtocolListErr)
 	}
-	return _protocol_copyProtocolList(proto, outCount), nil
+	_r1 := appleffi.Call2(_protocol_copyProtocolListSymbol, uintptr(unsafe.Pointer(proto)), uintptr(unsafe.Pointer(outCount)))
+	return *(*(**Protocol))(unsafe.Pointer(&_r1)), nil
 }
 
 // Protocol_copyProtocolList returns an array of the protocols adopted by a protocol.
 //
 // It panics if protocol_copyProtocolList is unavailable at run time;
 // use [TryProtocol_copyProtocolList] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_copyProtocolList(_:_:)
 func Protocol_copyProtocolList(proto *Protocol, outCount *uint32) **Protocol {
@@ -3843,6 +4123,8 @@ func TryProtocol_getMethodDescription(proto *Protocol, aSel SEL, isRequiredMetho
 // It panics if protocol_getMethodDescription is unavailable at run time;
 // use [TryProtocol_getMethodDescription] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_getMethodDescription(_:_:_:_:)
 func Protocol_getMethodDescription(proto *Protocol, aSel SEL, isRequiredMethod bool, isInstanceMethod bool) Objc_method_description {
 	result, callErr := TryProtocol_getMethodDescription(proto, aSel, isRequiredMethod, isInstanceMethod)
@@ -3852,22 +4134,25 @@ func Protocol_getMethodDescription(proto *Protocol, aSel SEL, isRequiredMethod b
 	return result
 }
 
-var _protocol_getName func(proto *Protocol) *byte
+var _protocol_getNameSymbol uintptr
 var _protocol_getNameErr error
 
 // TryProtocol_getName is like [Protocol_getName] but returns an error
 // instead of panicking if protocol_getName is unavailable at run time.
 func TryProtocol_getName(proto *Protocol) (*byte, error) {
-	if _protocol_getName == nil {
+	if _protocol_getNameSymbol == 0 {
 		return nil, symbolCallError("protocol_getName", "10.5", _protocol_getNameErr)
 	}
-	return _protocol_getName(proto), nil
+	_r1 := appleffi.Call1(_protocol_getNameSymbol, uintptr(unsafe.Pointer(proto)))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Protocol_getName returns the name of a protocol.
 //
 // It panics if protocol_getName is unavailable at run time;
 // use [TryProtocol_getName] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_getName(_:)
 func Protocol_getName(proto *Protocol) *byte {
@@ -3895,6 +4180,8 @@ func TryProtocol_getProperty(proto *Protocol, name string, isRequiredProperty bo
 // It panics if protocol_getProperty is unavailable at run time;
 // use [TryProtocol_getProperty] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_getProperty(_:_:_:_:)
 func Protocol_getProperty(proto *Protocol, name string, isRequiredProperty bool, isInstanceProperty bool) unsafe.Pointer {
 	result, callErr := TryProtocol_getProperty(proto, name, isRequiredProperty, isInstanceProperty)
@@ -3904,22 +4191,25 @@ func Protocol_getProperty(proto *Protocol, name string, isRequiredProperty bool,
 	return result
 }
 
-var _protocol_isEqual func(proto *Protocol, other *Protocol) bool
+var _protocol_isEqualSymbol uintptr
 var _protocol_isEqualErr error
 
 // TryProtocol_isEqual is like [Protocol_isEqual] but returns an error
 // instead of panicking if protocol_isEqual is unavailable at run time.
 func TryProtocol_isEqual(proto *Protocol, other *Protocol) (bool, error) {
-	if _protocol_isEqual == nil {
+	if _protocol_isEqualSymbol == 0 {
 		return false, symbolCallError("protocol_isEqual", "10.5", _protocol_isEqualErr)
 	}
-	return _protocol_isEqual(proto, other), nil
+	_r1 := appleffi.Call2(_protocol_isEqualSymbol, uintptr(unsafe.Pointer(proto)), uintptr(unsafe.Pointer(other)))
+	return byte(_r1) != 0, nil
 }
 
 // Protocol_isEqual returns a Boolean value that indicates whether two protocols are equal.
 //
 // It panics if protocol_isEqual is unavailable at run time;
 // use [TryProtocol_isEqual] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_isEqual(_:_:)
 func Protocol_isEqual(proto *Protocol, other *Protocol) bool {
@@ -3930,22 +4220,25 @@ func Protocol_isEqual(proto *Protocol, other *Protocol) bool {
 	return result
 }
 
-var _sel_getName func(sel SEL) *byte
+var _sel_getNameSymbol uintptr
 var _sel_getNameErr error
 
 // TrySel_getName is like [Sel_getName] but returns an error
 // instead of panicking if sel_getName is unavailable at run time.
 func TrySel_getName(sel SEL) (*byte, error) {
-	if _sel_getName == nil {
+	if _sel_getNameSymbol == 0 {
 		return nil, symbolCallError("sel_getName", "10.0", _sel_getNameErr)
 	}
-	return _sel_getName(sel), nil
+	_r1 := appleffi.Call1(_sel_getNameSymbol, uintptr(sel))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Sel_getName returns the name of the method specified by a given selector.
 //
 // It panics if sel_getName is unavailable at run time;
 // use [TrySel_getName] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/sel_getName(_:)
 func Sel_getName(sel SEL) *byte {
@@ -3973,6 +4266,8 @@ func TrySel_getUid(str string) (SEL, error) {
 // It panics if sel_getUid is unavailable at run time;
 // use [TrySel_getUid] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/sel_getUid(_:)
 func Sel_getUid(str string) SEL {
 	result, callErr := TrySel_getUid(str)
@@ -3982,22 +4277,25 @@ func Sel_getUid(str string) SEL {
 	return result
 }
 
-var _sel_isEqual func(lhs SEL, rhs SEL) bool
+var _sel_isEqualSymbol uintptr
 var _sel_isEqualErr error
 
 // TrySel_isEqual is like [Sel_isEqual] but returns an error
 // instead of panicking if sel_isEqual is unavailable at run time.
 func TrySel_isEqual(lhs SEL, rhs SEL) (bool, error) {
-	if _sel_isEqual == nil {
+	if _sel_isEqualSymbol == 0 {
 		return false, symbolCallError("sel_isEqual", "10.5", _sel_isEqualErr)
 	}
-	return _sel_isEqual(lhs, rhs), nil
+	_r1 := appleffi.Call2(_sel_isEqualSymbol, uintptr(lhs), uintptr(rhs))
+	return byte(_r1) != 0, nil
 }
 
 // Sel_isEqual returns a Boolean value that indicates whether two selectors are equal.
 //
 // It panics if sel_isEqual is unavailable at run time;
 // use [TrySel_isEqual] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/sel_isEqual(_:_:)
 func Sel_isEqual(lhs SEL, rhs SEL) bool {
@@ -4008,22 +4306,25 @@ func Sel_isEqual(lhs SEL, rhs SEL) bool {
 	return result
 }
 
-var _sel_isMapped func(sel SEL) bool
+var _sel_isMappedSymbol uintptr
 var _sel_isMappedErr error
 
 // TrySel_isMapped is like [Sel_isMapped] but returns an error
 // instead of panicking if sel_isMapped is unavailable at run time.
 func TrySel_isMapped(sel SEL) (bool, error) {
-	if _sel_isMapped == nil {
+	if _sel_isMappedSymbol == 0 {
 		return false, symbolCallError("sel_isMapped", "10.0", _sel_isMappedErr)
 	}
-	return _sel_isMapped(sel), nil
+	_r1 := appleffi.Call1(_sel_isMappedSymbol, uintptr(sel))
+	return byte(_r1) != 0, nil
 }
 
 // Sel_isMapped identifies a selector as being valid or invalid.
 //
 // It panics if sel_isMapped is unavailable at run time;
 // use [TrySel_isMapped] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/sel_isMapped(_:)
 func Sel_isMapped(sel SEL) bool {
@@ -4051,6 +4352,8 @@ func TrySel_registerName(str string) (SEL, error) {
 // It panics if sel_registerName is unavailable at run time;
 // use [TrySel_registerName] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/ObjectiveC/sel_registerName(_:)
 func Sel_registerName(str string) SEL {
 	result, callErr := TrySel_registerName(str)
@@ -4064,122 +4367,119 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_nXCompareHashTables, &_nXCompareHashTablesErr, frameworkHandle, "NXCompareHashTables", "10.0")
-	registerFunc(&_nXCopyHashTable, &_nXCopyHashTableErr, frameworkHandle, "NXCopyHashTable", "10.0")
-	registerFunc(&_nXCountHashTable, &_nXCountHashTableErr, frameworkHandle, "NXCountHashTable", "10.0")
+	registerSymbol(&_nXCompareHashTablesSymbol, &_nXCompareHashTablesErr, frameworkHandle, "NXCompareHashTables", "10.0")
+	registerSymbol(&_nXCopyHashTableSymbol, &_nXCopyHashTableErr, frameworkHandle, "NXCopyHashTable", "10.0")
+	registerSymbol(&_nXCountHashTableSymbol, &_nXCountHashTableErr, frameworkHandle, "NXCountHashTable", "10.0")
 	registerFunc(&_nXCreateHashTable, &_nXCreateHashTableErr, frameworkHandle, "NXCreateHashTable", "10.0")
 	registerFunc(&_nXCreateHashTableFromZone, &_nXCreateHashTableFromZoneErr, frameworkHandle, "NXCreateHashTableFromZone", "10.0")
-	registerFunc(&_nXEmptyHashTable, &_nXEmptyHashTableErr, frameworkHandle, "NXEmptyHashTable", "10.0")
-	registerFunc(&_nXFreeHashTable, &_nXFreeHashTableErr, frameworkHandle, "NXFreeHashTable", "10.0")
-	registerFunc(&_nXHashGet, &_nXHashGetErr, frameworkHandle, "NXHashGet", "10.0")
-	registerFunc(&_nXHashInsert, &_nXHashInsertErr, frameworkHandle, "NXHashInsert", "10.0")
-	registerFunc(&_nXHashInsertIfAbsent, &_nXHashInsertIfAbsentErr, frameworkHandle, "NXHashInsertIfAbsent", "10.0")
-	registerFunc(&_nXHashMember, &_nXHashMemberErr, frameworkHandle, "NXHashMember", "10.0")
-	registerFunc(&_nXHashRemove, &_nXHashRemoveErr, frameworkHandle, "NXHashRemove", "10.0")
+	registerSymbol(&_nXEmptyHashTableSymbol, &_nXEmptyHashTableErr, frameworkHandle, "NXEmptyHashTable", "10.0")
+	registerSymbol(&_nXFreeHashTableSymbol, &_nXFreeHashTableErr, frameworkHandle, "NXFreeHashTable", "10.0")
+	registerSymbol(&_nXHashGetSymbol, &_nXHashGetErr, frameworkHandle, "NXHashGet", "10.0")
+	registerSymbol(&_nXHashInsertSymbol, &_nXHashInsertErr, frameworkHandle, "NXHashInsert", "10.0")
+	registerSymbol(&_nXHashInsertIfAbsentSymbol, &_nXHashInsertIfAbsentErr, frameworkHandle, "NXHashInsertIfAbsent", "10.0")
+	registerSymbol(&_nXHashMemberSymbol, &_nXHashMemberErr, frameworkHandle, "NXHashMember", "10.0")
+	registerSymbol(&_nXHashRemoveSymbol, &_nXHashRemoveErr, frameworkHandle, "NXHashRemove", "10.0")
 	registerFunc(&_nXInitHashState, &_nXInitHashStateErr, frameworkHandle, "NXInitHashState", "10.0")
-	registerFunc(&_nXNextHashState, &_nXNextHashStateErr, frameworkHandle, "NXNextHashState", "10.0")
-	registerFunc(&_nXNoEffectFree, &_nXNoEffectFreeErr, frameworkHandle, "NXNoEffectFree", "10.0")
-	registerFunc(&_nXPtrHash, &_nXPtrHashErr, frameworkHandle, "NXPtrHash", "10.0")
-	registerFunc(&_nXPtrIsEqual, &_nXPtrIsEqualErr, frameworkHandle, "NXPtrIsEqual", "10.0")
-	registerFunc(&_nXReallyFree, &_nXReallyFreeErr, frameworkHandle, "NXReallyFree", "10.0")
-	registerFunc(&_nXResetHashTable, &_nXResetHashTableErr, frameworkHandle, "NXResetHashTable", "10.0")
-	registerFunc(&_nXStrHash, &_nXStrHashErr, frameworkHandle, "NXStrHash", "10.0")
-	registerFunc(&_nXStrIsEqual, &_nXStrIsEqualErr, frameworkHandle, "NXStrIsEqual", "10.0")
+	registerSymbol(&_nXNextHashStateSymbol, &_nXNextHashStateErr, frameworkHandle, "NXNextHashState", "10.0")
+	registerSymbol(&_nXNoEffectFreeSymbol, &_nXNoEffectFreeErr, frameworkHandle, "NXNoEffectFree", "10.0")
+	registerSymbol(&_nXPtrHashSymbol, &_nXPtrHashErr, frameworkHandle, "NXPtrHash", "10.0")
+	registerSymbol(&_nXPtrIsEqualSymbol, &_nXPtrIsEqualErr, frameworkHandle, "NXPtrIsEqual", "10.0")
+	registerSymbol(&_nXReallyFreeSymbol, &_nXReallyFreeErr, frameworkHandle, "NXReallyFree", "10.0")
+	registerSymbol(&_nXResetHashTableSymbol, &_nXResetHashTableErr, frameworkHandle, "NXResetHashTable", "10.0")
+	registerSymbol(&_nXStrHashSymbol, &_nXStrHashErr, frameworkHandle, "NXStrHash", "10.0")
+	registerSymbol(&_nXStrIsEqualSymbol, &_nXStrIsEqualErr, frameworkHandle, "NXStrIsEqual", "10.0")
 	registerFunc(&_class_addIvar, &_class_addIvarErr, frameworkHandle, "class_addIvar", "10.5")
 	registerFunc(&_class_addMethod, &_class_addMethodErr, frameworkHandle, "class_addMethod", "10.5")
 	registerFunc(&_class_addProperty, &_class_addPropertyErr, frameworkHandle, "class_addProperty", "10.7")
-	registerFunc(&_class_addProtocol, &_class_addProtocolErr, frameworkHandle, "class_addProtocol", "10.5")
-	registerFunc(&_class_conformsToProtocol, &_class_conformsToProtocolErr, frameworkHandle, "class_conformsToProtocol", "10.5")
-	registerFunc(&_class_copyIvarList, &_class_copyIvarListErr, frameworkHandle, "class_copyIvarList", "10.5")
-	registerFunc(&_class_copyMethodList, &_class_copyMethodListErr, frameworkHandle, "class_copyMethodList", "10.5")
-	registerFunc(&_class_copyPropertyList, &_class_copyPropertyListErr, frameworkHandle, "class_copyPropertyList", "10.5")
-	registerFunc(&_class_copyProtocolList, &_class_copyProtocolListErr, frameworkHandle, "class_copyProtocolList", "10.5")
+	registerSymbol(&_class_addProtocolSymbol, &_class_addProtocolErr, frameworkHandle, "class_addProtocol", "10.5")
+	registerSymbol(&_class_conformsToProtocolSymbol, &_class_conformsToProtocolErr, frameworkHandle, "class_conformsToProtocol", "10.5")
+	registerSymbol(&_class_copyIvarListSymbol, &_class_copyIvarListErr, frameworkHandle, "class_copyIvarList", "10.5")
+	registerSymbol(&_class_copyMethodListSymbol, &_class_copyMethodListErr, frameworkHandle, "class_copyMethodList", "10.5")
+	registerSymbol(&_class_copyPropertyListSymbol, &_class_copyPropertyListErr, frameworkHandle, "class_copyPropertyList", "10.5")
+	registerSymbol(&_class_copyProtocolListSymbol, &_class_copyProtocolListErr, frameworkHandle, "class_copyProtocolList", "10.5")
 	registerFunc(&_class_createInstance, &_class_createInstanceErr, frameworkHandle, "class_createInstance", "10.0")
 	registerFunc(&_class_createInstanceFromZone, &_class_createInstanceFromZoneErr, frameworkHandle, "class_createInstanceFromZone", "10.0")
-	registerFunc(&_class_getClassMethod, &_class_getClassMethodErr, frameworkHandle, "class_getClassMethod", "10.0")
+	registerSymbol(&_class_getClassMethodSymbol, &_class_getClassMethodErr, frameworkHandle, "class_getClassMethod", "10.0")
 	registerFunc(&_class_getClassVariable, &_class_getClassVariableErr, frameworkHandle, "class_getClassVariable", "10.5")
-	registerFunc(&_class_getImageName, &_class_getImageNameErr, frameworkHandle, "class_getImageName", "10.5")
-	registerFunc(&_class_getInstanceMethod, &_class_getInstanceMethodErr, frameworkHandle, "class_getInstanceMethod", "10.0")
-	registerFunc(&_class_getInstanceSize, &_class_getInstanceSizeErr, frameworkHandle, "class_getInstanceSize", "10.5")
+	registerSymbol(&_class_getImageNameSymbol, &_class_getImageNameErr, frameworkHandle, "class_getImageName", "10.5")
+	registerSymbol(&_class_getInstanceMethodSymbol, &_class_getInstanceMethodErr, frameworkHandle, "class_getInstanceMethod", "10.0")
+	registerSymbol(&_class_getInstanceSizeSymbol, &_class_getInstanceSizeErr, frameworkHandle, "class_getInstanceSize", "10.5")
 	registerFunc(&_class_getInstanceVariable, &_class_getInstanceVariableErr, frameworkHandle, "class_getInstanceVariable", "10.0")
-	registerFunc(&_class_getIvarLayout, &_class_getIvarLayoutErr, frameworkHandle, "class_getIvarLayout", "10.5")
+	registerSymbol(&_class_getIvarLayoutSymbol, &_class_getIvarLayoutErr, frameworkHandle, "class_getIvarLayout", "10.5")
 	registerFunc(&_class_getMethodImplementation, &_class_getMethodImplementationErr, frameworkHandle, "class_getMethodImplementation", "10.5")
-	registerFunc(&_class_getName, &_class_getNameErr, frameworkHandle, "class_getName", "10.5")
+	registerSymbol(&_class_getNameSymbol, &_class_getNameErr, frameworkHandle, "class_getName", "10.5")
 	registerFunc(&_class_getProperty, &_class_getPropertyErr, frameworkHandle, "class_getProperty", "10.5")
-	registerFunc(&_class_getSuperclass, &_class_getSuperclassErr, frameworkHandle, "class_getSuperclass", "10.5")
-	registerFunc(&_class_getVersion, &_class_getVersionErr, frameworkHandle, "class_getVersion", "10.0")
-	registerFunc(&_class_getWeakIvarLayout, &_class_getWeakIvarLayoutErr, frameworkHandle, "class_getWeakIvarLayout", "10.5")
-	registerFunc(&_class_isMetaClass, &_class_isMetaClassErr, frameworkHandle, "class_isMetaClass", "10.5")
+	registerSymbol(&_class_getSuperclassSymbol, &_class_getSuperclassErr, frameworkHandle, "class_getSuperclass", "10.5")
+	registerSymbol(&_class_getVersionSymbol, &_class_getVersionErr, frameworkHandle, "class_getVersion", "10.0")
+	registerSymbol(&_class_getWeakIvarLayoutSymbol, &_class_getWeakIvarLayoutErr, frameworkHandle, "class_getWeakIvarLayout", "10.5")
+	registerSymbol(&_class_isMetaClassSymbol, &_class_isMetaClassErr, frameworkHandle, "class_isMetaClass", "10.5")
 	registerFunc(&_class_replaceMethod, &_class_replaceMethodErr, frameworkHandle, "class_replaceMethod", "10.5")
 	registerFunc(&_class_replaceProperty, &_class_replacePropertyErr, frameworkHandle, "class_replaceProperty", "10.7")
-	registerFunc(&_class_respondsToSelector, &_class_respondsToSelectorErr, frameworkHandle, "class_respondsToSelector", "10.5")
+	registerSymbol(&_class_respondsToSelectorSymbol, &_class_respondsToSelectorErr, frameworkHandle, "class_respondsToSelector", "10.5")
 	registerFunc(&_class_setIvarLayout, &_class_setIvarLayoutErr, frameworkHandle, "class_setIvarLayout", "10.5")
-	registerFunc(&_class_setVersion, &_class_setVersionErr, frameworkHandle, "class_setVersion", "10.0")
+	registerSymbol(&_class_setVersionSymbol, &_class_setVersionErr, frameworkHandle, "class_setVersion", "10.0")
 	registerFunc(&_class_setWeakIvarLayout, &_class_setWeakIvarLayoutErr, frameworkHandle, "class_setWeakIvarLayout", "10.5")
 	registerFunc(&_imp_getBlock, &_imp_getBlockErr, frameworkHandle, "imp_getBlock", "10.7")
 	registerFunc(&_imp_implementationWithBlock, &_imp_implementationWithBlockErr, frameworkHandle, "imp_implementationWithBlock", "10.7")
 	registerFunc(&_imp_removeBlock, &_imp_removeBlockErr, frameworkHandle, "imp_removeBlock", "10.7")
-	registerFunc(&_ivar_getName, &_ivar_getNameErr, frameworkHandle, "ivar_getName", "10.5")
-	registerFunc(&_ivar_getOffset, &_ivar_getOffsetErr, frameworkHandle, "ivar_getOffset", "10.5")
-	registerFunc(&_ivar_getTypeEncoding, &_ivar_getTypeEncodingErr, frameworkHandle, "ivar_getTypeEncoding", "10.5")
-	registerFunc(&_method_copyArgumentType, &_method_copyArgumentTypeErr, frameworkHandle, "method_copyArgumentType", "10.5")
-	registerFunc(&_method_copyReturnType, &_method_copyReturnTypeErr, frameworkHandle, "method_copyReturnType", "10.5")
-	registerFunc(&_method_exchangeImplementations, &_method_exchangeImplementationsErr, frameworkHandle, "method_exchangeImplementations", "10.5")
-	registerFunc(&_method_getArgumentType, &_method_getArgumentTypeErr, frameworkHandle, "method_getArgumentType", "10.5")
-	registerFunc(&_method_getDescription, &_method_getDescriptionErr, frameworkHandle, "method_getDescription", "10.5")
+	registerSymbol(&_ivar_getNameSymbol, &_ivar_getNameErr, frameworkHandle, "ivar_getName", "10.5")
+	registerSymbol(&_ivar_getOffsetSymbol, &_ivar_getOffsetErr, frameworkHandle, "ivar_getOffset", "10.5")
+	registerSymbol(&_ivar_getTypeEncodingSymbol, &_ivar_getTypeEncodingErr, frameworkHandle, "ivar_getTypeEncoding", "10.5")
+	registerSymbol(&_method_copyArgumentTypeSymbol, &_method_copyArgumentTypeErr, frameworkHandle, "method_copyArgumentType", "10.5")
+	registerSymbol(&_method_copyReturnTypeSymbol, &_method_copyReturnTypeErr, frameworkHandle, "method_copyReturnType", "10.5")
+	registerSymbol(&_method_exchangeImplementationsSymbol, &_method_exchangeImplementationsErr, frameworkHandle, "method_exchangeImplementations", "10.5")
+	registerSymbol(&_method_getArgumentTypeSymbol, &_method_getArgumentTypeErr, frameworkHandle, "method_getArgumentType", "10.5")
+	registerSymbol(&_method_getDescriptionSymbol, &_method_getDescriptionErr, frameworkHandle, "method_getDescription", "10.5")
 	registerFunc(&_method_getImplementation, &_method_getImplementationErr, frameworkHandle, "method_getImplementation", "10.5")
-	registerFunc(&_method_getName, &_method_getNameErr, frameworkHandle, "method_getName", "10.5")
-	registerFunc(&_method_getNumberOfArguments, &_method_getNumberOfArgumentsErr, frameworkHandle, "method_getNumberOfArguments", "10.0")
-	registerFunc(&_method_getReturnType, &_method_getReturnTypeErr, frameworkHandle, "method_getReturnType", "10.5")
-	registerFunc(&_method_getTypeEncoding, &_method_getTypeEncodingErr, frameworkHandle, "method_getTypeEncoding", "10.5")
-	registerFunc(&_method_invoke, &_method_invokeErr, frameworkHandle, "method_invoke", "10.5")
+	registerSymbol(&_method_getNameSymbol, &_method_getNameErr, frameworkHandle, "method_getName", "10.5")
+	registerSymbol(&_method_getNumberOfArgumentsSymbol, &_method_getNumberOfArgumentsErr, frameworkHandle, "method_getNumberOfArguments", "10.0")
+	registerSymbol(&_method_getReturnTypeSymbol, &_method_getReturnTypeErr, frameworkHandle, "method_getReturnType", "10.5")
+	registerSymbol(&_method_getTypeEncodingSymbol, &_method_getTypeEncodingErr, frameworkHandle, "method_getTypeEncoding", "10.5")
 	registerFunc(&_method_setImplementation, &_method_setImplementationErr, frameworkHandle, "method_setImplementation", "10.5")
-	registerFunc(&_objc_addExceptionHandler, &_objc_addExceptionHandlerErr, frameworkHandle, "objc_addExceptionHandler", "10.5")
-	registerFunc(&_objc_addLoadImageFunc, &_objc_addLoadImageFuncErr, frameworkHandle, "objc_addLoadImageFunc", "10.15")
+	registerSymbol(&_objc_addExceptionHandlerSymbol, &_objc_addExceptionHandlerErr, frameworkHandle, "objc_addExceptionHandler", "10.5")
+	registerSymbol(&_objc_addLoadImageFuncSymbol, &_objc_addLoadImageFuncErr, frameworkHandle, "objc_addLoadImageFunc", "10.15")
 	registerFunc(&_objc_allocateClassPair, &_objc_allocateClassPairErr, frameworkHandle, "objc_allocateClassPair", "10.5")
 	registerFunc(&_objc_allocateProtocol, &_objc_allocateProtocolErr, frameworkHandle, "objc_allocateProtocol", "10.7")
 	registerFunc(&_objc_begin_catch, &_objc_begin_catchErr, frameworkHandle, "objc_begin_catch", "10.5")
 	registerFunc(&_objc_constructInstance, &_objc_constructInstanceErr, frameworkHandle, "objc_constructInstance", "10.6")
-	registerFunc(&_objc_copyClassList, &_objc_copyClassListErr, frameworkHandle, "objc_copyClassList", "10.7")
+	registerSymbol(&_objc_copyClassListSymbol, &_objc_copyClassListErr, frameworkHandle, "objc_copyClassList", "10.7")
 	registerFunc(&_objc_copyClassNamesForImage, &_objc_copyClassNamesForImageErr, frameworkHandle, "objc_copyClassNamesForImage", "10.5")
-	registerFunc(&_objc_copyImageNames, &_objc_copyImageNamesErr, frameworkHandle, "objc_copyImageNames", "10.5")
-	registerFunc(&_objc_copyProtocolList, &_objc_copyProtocolListErr, frameworkHandle, "objc_copyProtocolList", "10.5")
+	registerSymbol(&_objc_copyImageNamesSymbol, &_objc_copyImageNamesErr, frameworkHandle, "objc_copyImageNames", "10.5")
+	registerSymbol(&_objc_copyProtocolListSymbol, &_objc_copyProtocolListErr, frameworkHandle, "objc_copyProtocolList", "10.5")
 	registerFunc(&_objc_destructInstance, &_objc_destructInstanceErr, frameworkHandle, "objc_destructInstance", "10.6")
-	registerFunc(&_objc_disposeClassPair, &_objc_disposeClassPairErr, frameworkHandle, "objc_disposeClassPair", "10.5")
+	registerSymbol(&_objc_disposeClassPairSymbol, &_objc_disposeClassPairErr, frameworkHandle, "objc_disposeClassPair", "10.5")
 	registerFunc(&_objc_duplicateClass, &_objc_duplicateClassErr, frameworkHandle, "objc_duplicateClass", "10.5")
-	registerFunc(&_objc_end_catch, &_objc_end_catchErr, frameworkHandle, "objc_end_catch", "10.5")
+	registerSymbol(&_objc_end_catchSymbol, &_objc_end_catchErr, frameworkHandle, "objc_end_catch", "10.5")
 	registerFunc(&_objc_enumerateClasses, &_objc_enumerateClassesErr, frameworkHandle, "objc_enumerateClasses", "13.0")
 	registerFunc(&_objc_enumerationMutation, &_objc_enumerationMutationErr, frameworkHandle, "objc_enumerationMutation", "10.5")
-	registerFunc(&_objc_exception_rethrow, &_objc_exception_rethrowErr, frameworkHandle, "objc_exception_rethrow", "10.5")
+	registerSymbol(&_objc_exception_rethrowSymbol, &_objc_exception_rethrowErr, frameworkHandle, "objc_exception_rethrow", "10.5")
 	registerFunc(&_objc_exception_throw, &_objc_exception_throwErr, frameworkHandle, "objc_exception_throw", "10.5")
 	registerFunc(&_objc_getAssociatedObject, &_objc_getAssociatedObjectErr, frameworkHandle, "objc_getAssociatedObject", "10.6")
 	registerFunc(&_objc_getClass, &_objc_getClassErr, frameworkHandle, "objc_getClass", "10.0")
-	registerFunc(&_objc_getClassList, &_objc_getClassListErr, frameworkHandle, "objc_getClassList", "10.0")
+	registerSymbol(&_objc_getClassListSymbol, &_objc_getClassListErr, frameworkHandle, "objc_getClassList", "10.0")
 	registerFunc(&_objc_getFutureClass, &_objc_getFutureClassErr, frameworkHandle, "objc_getFutureClass", "10.5")
 	registerFunc(&_objc_getMetaClass, &_objc_getMetaClassErr, frameworkHandle, "objc_getMetaClass", "10.0")
 	registerFunc(&_objc_getProtocol, &_objc_getProtocolErr, frameworkHandle, "objc_getProtocol", "10.5")
 	registerFunc(&_objc_getRequiredClass, &_objc_getRequiredClassErr, frameworkHandle, "objc_getRequiredClass", "10.0")
 	registerFunc(&_objc_loadWeak, &_objc_loadWeakErr, frameworkHandle, "objc_loadWeak", "10.7")
 	registerFunc(&_objc_lookUpClass, &_objc_lookUpClassErr, frameworkHandle, "objc_lookUpClass", "10.0")
-	registerFunc(&_objc_msgSend, &_objc_msgSendErr, frameworkHandle, "objc_msgSend", "10.0")
-	registerFunc(&_objc_msgSendSuper, &_objc_msgSendSuperErr, frameworkHandle, "objc_msgSendSuper", "10.0")
-	registerFunc(&_objc_registerClassPair, &_objc_registerClassPairErr, frameworkHandle, "objc_registerClassPair", "10.5")
-	registerFunc(&_objc_registerProtocol, &_objc_registerProtocolErr, frameworkHandle, "objc_registerProtocol", "10.7")
+	registerSymbol(&_objc_registerClassPairSymbol, &_objc_registerClassPairErr, frameworkHandle, "objc_registerClassPair", "10.5")
+	registerSymbol(&_objc_registerProtocolSymbol, &_objc_registerProtocolErr, frameworkHandle, "objc_registerProtocol", "10.7")
 	registerFunc(&_objc_removeAssociatedObjects, &_objc_removeAssociatedObjectsErr, frameworkHandle, "objc_removeAssociatedObjects", "10.6")
-	registerFunc(&_objc_removeExceptionHandler, &_objc_removeExceptionHandlerErr, frameworkHandle, "objc_removeExceptionHandler", "10.5")
+	registerSymbol(&_objc_removeExceptionHandlerSymbol, &_objc_removeExceptionHandlerErr, frameworkHandle, "objc_removeExceptionHandler", "10.5")
 	registerFunc(&_objc_setAssociatedObject, &_objc_setAssociatedObjectErr, frameworkHandle, "objc_setAssociatedObject", "10.6")
 	registerFunc(&_objc_setEnumerationMutationHandler, &_objc_setEnumerationMutationHandlerErr, frameworkHandle, "objc_setEnumerationMutationHandler", "10.5")
-	registerFunc(&_objc_setExceptionMatcher, &_objc_setExceptionMatcherErr, frameworkHandle, "objc_setExceptionMatcher", "10.5")
-	registerFunc(&_objc_setExceptionPreprocessor, &_objc_setExceptionPreprocessorErr, frameworkHandle, "objc_setExceptionPreprocessor", "10.5")
-	registerFunc(&_objc_setForwardHandler, &_objc_setForwardHandlerErr, frameworkHandle, "objc_setForwardHandler", "10.5")
-	registerFunc(&_objc_setHook_getClass, &_objc_setHook_getClassErr, frameworkHandle, "objc_setHook_getClass", "10.14.4")
-	registerFunc(&_objc_setHook_getImageName, &_objc_setHook_getImageNameErr, frameworkHandle, "objc_setHook_getImageName", "10.14")
-	registerFunc(&_objc_setHook_lazyClassNamer, &_objc_setHook_lazyClassNamerErr, frameworkHandle, "objc_setHook_lazyClassNamer", "11.0")
-	registerFunc(&_objc_setUncaughtExceptionHandler, &_objc_setUncaughtExceptionHandlerErr, frameworkHandle, "objc_setUncaughtExceptionHandler", "10.5")
+	registerSymbol(&_objc_setExceptionMatcherSymbol, &_objc_setExceptionMatcherErr, frameworkHandle, "objc_setExceptionMatcher", "10.5")
+	registerSymbol(&_objc_setExceptionPreprocessorSymbol, &_objc_setExceptionPreprocessorErr, frameworkHandle, "objc_setExceptionPreprocessor", "10.5")
+	registerSymbol(&_objc_setForwardHandlerSymbol, &_objc_setForwardHandlerErr, frameworkHandle, "objc_setForwardHandler", "10.5")
+	registerSymbol(&_objc_setHook_getClassSymbol, &_objc_setHook_getClassErr, frameworkHandle, "objc_setHook_getClass", "10.14.4")
+	registerSymbol(&_objc_setHook_getImageNameSymbol, &_objc_setHook_getImageNameErr, frameworkHandle, "objc_setHook_getImageName", "10.14")
+	registerSymbol(&_objc_setHook_lazyClassNamerSymbol, &_objc_setHook_lazyClassNamerErr, frameworkHandle, "objc_setHook_lazyClassNamer", "11.0")
+	registerSymbol(&_objc_setUncaughtExceptionHandlerSymbol, &_objc_setUncaughtExceptionHandlerErr, frameworkHandle, "objc_setUncaughtExceptionHandler", "10.5")
 	registerFunc(&_objc_storeWeak, &_objc_storeWeakErr, frameworkHandle, "objc_storeWeak", "10.7")
 	registerFunc(&_objc_sync_enter, &_objc_sync_enterErr, frameworkHandle, "objc_sync_enter", "10.3")
 	registerFunc(&_objc_sync_exit, &_objc_sync_exitErr, frameworkHandle, "objc_sync_exit", "10.3")
-	registerFunc(&_objc_terminate, &_objc_terminateErr, frameworkHandle, "objc_terminate", "10.8")
+	registerSymbol(&_objc_terminateSymbol, &_objc_terminateErr, frameworkHandle, "objc_terminate", "10.8")
 	registerFunc(&_object_copy, &_object_copyErr, frameworkHandle, "object_copy", "10.0")
 	registerFunc(&_object_copyFromZone, &_object_copyFromZoneErr, frameworkHandle, "object_copyFromZone", "10.0")
 	registerFunc(&_object_dispose, &_object_disposeErr, frameworkHandle, "object_dispose", "10.0")
@@ -4194,25 +4494,25 @@ func init() {
 	registerFunc(&_object_setInstanceVariableWithStrongDefault, &_object_setInstanceVariableWithStrongDefaultErr, frameworkHandle, "object_setInstanceVariableWithStrongDefault", "10.12")
 	registerFunc(&_object_setIvar, &_object_setIvarErr, frameworkHandle, "object_setIvar", "10.5")
 	registerFunc(&_object_setIvarWithStrongDefault, &_object_setIvarWithStrongDefaultErr, frameworkHandle, "object_setIvarWithStrongDefault", "10.12")
-	registerFunc(&_property_copyAttributeList, &_property_copyAttributeListErr, frameworkHandle, "property_copyAttributeList", "10.7")
+	registerSymbol(&_property_copyAttributeListSymbol, &_property_copyAttributeListErr, frameworkHandle, "property_copyAttributeList", "10.7")
 	registerFunc(&_property_copyAttributeValue, &_property_copyAttributeValueErr, frameworkHandle, "property_copyAttributeValue", "10.7")
-	registerFunc(&_property_getAttributes, &_property_getAttributesErr, frameworkHandle, "property_getAttributes", "10.5")
-	registerFunc(&_property_getName, &_property_getNameErr, frameworkHandle, "property_getName", "10.5")
+	registerSymbol(&_property_getAttributesSymbol, &_property_getAttributesErr, frameworkHandle, "property_getAttributes", "10.5")
+	registerSymbol(&_property_getNameSymbol, &_property_getNameErr, frameworkHandle, "property_getName", "10.5")
 	registerFunc(&_protocol_addMethodDescription, &_protocol_addMethodDescriptionErr, frameworkHandle, "protocol_addMethodDescription", "10.7")
 	registerFunc(&_protocol_addProperty, &_protocol_addPropertyErr, frameworkHandle, "protocol_addProperty", "10.7")
-	registerFunc(&_protocol_addProtocol, &_protocol_addProtocolErr, frameworkHandle, "protocol_addProtocol", "10.7")
-	registerFunc(&_protocol_conformsToProtocol, &_protocol_conformsToProtocolErr, frameworkHandle, "protocol_conformsToProtocol", "10.5")
-	registerFunc(&_protocol_copyMethodDescriptionList, &_protocol_copyMethodDescriptionListErr, frameworkHandle, "protocol_copyMethodDescriptionList", "10.5")
-	registerFunc(&_protocol_copyPropertyList, &_protocol_copyPropertyListErr, frameworkHandle, "protocol_copyPropertyList", "10.5")
-	registerFunc(&_protocol_copyPropertyList2, &_protocol_copyPropertyList2Err, frameworkHandle, "protocol_copyPropertyList2", "10.12")
-	registerFunc(&_protocol_copyProtocolList, &_protocol_copyProtocolListErr, frameworkHandle, "protocol_copyProtocolList", "10.5")
+	registerSymbol(&_protocol_addProtocolSymbol, &_protocol_addProtocolErr, frameworkHandle, "protocol_addProtocol", "10.7")
+	registerSymbol(&_protocol_conformsToProtocolSymbol, &_protocol_conformsToProtocolErr, frameworkHandle, "protocol_conformsToProtocol", "10.5")
+	registerSymbol(&_protocol_copyMethodDescriptionListSymbol, &_protocol_copyMethodDescriptionListErr, frameworkHandle, "protocol_copyMethodDescriptionList", "10.5")
+	registerSymbol(&_protocol_copyPropertyListSymbol, &_protocol_copyPropertyListErr, frameworkHandle, "protocol_copyPropertyList", "10.5")
+	registerSymbol(&_protocol_copyPropertyList2Symbol, &_protocol_copyPropertyList2Err, frameworkHandle, "protocol_copyPropertyList2", "10.12")
+	registerSymbol(&_protocol_copyProtocolListSymbol, &_protocol_copyProtocolListErr, frameworkHandle, "protocol_copyProtocolList", "10.5")
 	registerFunc(&_protocol_getMethodDescription, &_protocol_getMethodDescriptionErr, frameworkHandle, "protocol_getMethodDescription", "10.5")
-	registerFunc(&_protocol_getName, &_protocol_getNameErr, frameworkHandle, "protocol_getName", "10.5")
+	registerSymbol(&_protocol_getNameSymbol, &_protocol_getNameErr, frameworkHandle, "protocol_getName", "10.5")
 	registerFunc(&_protocol_getProperty, &_protocol_getPropertyErr, frameworkHandle, "protocol_getProperty", "10.5")
-	registerFunc(&_protocol_isEqual, &_protocol_isEqualErr, frameworkHandle, "protocol_isEqual", "10.5")
-	registerFunc(&_sel_getName, &_sel_getNameErr, frameworkHandle, "sel_getName", "10.0")
+	registerSymbol(&_protocol_isEqualSymbol, &_protocol_isEqualErr, frameworkHandle, "protocol_isEqual", "10.5")
+	registerSymbol(&_sel_getNameSymbol, &_sel_getNameErr, frameworkHandle, "sel_getName", "10.0")
 	registerFunc(&_sel_getUid, &_sel_getUidErr, frameworkHandle, "sel_getUid", "10.0")
-	registerFunc(&_sel_isEqual, &_sel_isEqualErr, frameworkHandle, "sel_isEqual", "10.5")
-	registerFunc(&_sel_isMapped, &_sel_isMappedErr, frameworkHandle, "sel_isMapped", "10.0")
+	registerSymbol(&_sel_isEqualSymbol, &_sel_isEqualErr, frameworkHandle, "sel_isEqual", "10.5")
+	registerSymbol(&_sel_isMappedSymbol, &_sel_isMappedErr, frameworkHandle, "sel_isMapped", "10.0")
 	registerFunc(&_sel_registerName, &_sel_registerNameErr, frameworkHandle, "sel_registerName", "10.0")
 }

@@ -118,12 +118,8 @@ func NewNSKeyValueSharedObservers() NSKeyValueSharedObservers {
 	return rv
 }
 
-// Deprecated: Use [NewNSKeyValueSharedObservers] instead.
-//
-//go:fix inline
-func NewKeyValueSharedObservers() NSKeyValueSharedObservers {
-	return NewNSKeyValueSharedObservers()
-}
+// Deprecated: use NewNSKeyValueSharedObservers instead.
+var NewKeyValueSharedObservers = NewNSKeyValueSharedObservers
 
 // A new collection of observables for an observable object of the given class
 //
@@ -134,12 +130,8 @@ func NewNSKeyValueSharedObserversWithObservableClass(observableClass objc.Class)
 	return NSKeyValueSharedObserversFromID(rv)
 }
 
-// Deprecated: Use [NewNSKeyValueSharedObserversWithObservableClass] instead.
-//
-//go:fix inline
-func NewKeyValueSharedObserversWithObservableClass(observableClass objc.Class) NSKeyValueSharedObservers {
-	return NewNSKeyValueSharedObserversWithObservableClass(observableClass)
-}
+// Deprecated: use NewNSKeyValueSharedObserversWithObservableClass instead.
+var NewKeyValueSharedObserversWithObservableClass = NewNSKeyValueSharedObserversWithObservableClass
 
 // A new collection of observables for an observable object of the given class
 //

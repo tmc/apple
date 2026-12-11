@@ -418,12 +418,9 @@ type AVCapturePhotoCaptureDelegateConfig struct {
 
 // NewAVCapturePhotoCaptureDelegate creates an Objective-C object implementing the [AVCapturePhotoCaptureDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [AVCapturePhotoCaptureDelegateObject] satisfies the [AVCapturePhotoCaptureDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -432,148 +429,146 @@ type AVCapturePhotoCaptureDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avcapturephotocapturedelegate
 func NewAVCapturePhotoCaptureDelegate(config AVCapturePhotoCaptureDelegateConfig) AVCapturePhotoCaptureDelegateObject {
-	instance, err := delegateClassAVCapturePhotoCaptureDelegate.New(&config, []bool{
-		config.CaptureOutputWillBeginCaptureForResolvedSettings != nil,
-		config.CaptureOutputWillCapturePhotoForResolvedSettings != nil,
-		config.CaptureOutputDidCapturePhotoForResolvedSettings != nil,
-		config.CaptureOutputDidFinishCaptureForResolvedSettingsError != nil,
-		config.CaptureOutputDidFinishProcessingPhotoError != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewAVCapturePhotoCaptureDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoAVCapturePhotoCaptureDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.CaptureOutputWillBeginCaptureForResolvedSettings != nil {
+		fn := config.CaptureOutputWillBeginCaptureForResolvedSettings
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("captureOutput:willBeginCaptureForResolvedSettings:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, resolvedSettingsID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:willBeginCaptureForResolvedSettings:")
+					}
+				}()
+				output := AVCapturePhotoOutputFromID(outputID)
+				resolvedSettings := AVCaptureResolvedPhotoSettingsFromID(resolvedSettingsID)
+				fn(output, resolvedSettings)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.CaptureOutputWillCapturePhotoForResolvedSettings != nil {
+		fn := config.CaptureOutputWillCapturePhotoForResolvedSettings
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("captureOutput:willCapturePhotoForResolvedSettings:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, resolvedSettingsID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:willCapturePhotoForResolvedSettings:")
+					}
+				}()
+				output := AVCapturePhotoOutputFromID(outputID)
+				resolvedSettings := AVCaptureResolvedPhotoSettingsFromID(resolvedSettingsID)
+				fn(output, resolvedSettings)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.CaptureOutputDidCapturePhotoForResolvedSettings != nil {
+		fn := config.CaptureOutputDidCapturePhotoForResolvedSettings
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("captureOutput:didCapturePhotoForResolvedSettings:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, resolvedSettingsID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:didCapturePhotoForResolvedSettings:")
+					}
+				}()
+				output := AVCapturePhotoOutputFromID(outputID)
+				resolvedSettings := AVCaptureResolvedPhotoSettingsFromID(resolvedSettingsID)
+				fn(output, resolvedSettings)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.CaptureOutputDidFinishCaptureForResolvedSettingsError != nil {
+		fn := config.CaptureOutputDidFinishCaptureForResolvedSettingsError
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("captureOutput:didFinishCaptureForResolvedSettings:error:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, resolvedSettingsID objc.ID, error_ID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:didFinishCaptureForResolvedSettings:error:")
+					}
+				}()
+				output := AVCapturePhotoOutputFromID(outputID)
+				resolvedSettings := AVCaptureResolvedPhotoSettingsFromID(resolvedSettingsID)
+				error_ := foundation.NSErrorFromID(error_ID)
+				fn(output, resolvedSettings, error_)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.CaptureOutputDidFinishProcessingPhotoError != nil {
+		fn := config.CaptureOutputDidFinishProcessingPhotoError
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("captureOutput:didFinishProcessingPhoto:error:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, photoID objc.ID, error_ID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:didFinishProcessingPhoto:error:")
+					}
+				}()
+				output := AVCapturePhotoOutputFromID(outputID)
+				photo := AVCapturePhotoFromID(photoID)
+				error_ := foundation.NSErrorFromID(error_ID)
+				fn(output, photo, error_)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("AVCapturePhotoCaptureDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewAVCapturePhotoCaptureDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVCapturePhotoCaptureDelegateObjectFromID(instance)
 }
-
-// delegateClassAVCapturePhotoCaptureDelegate holds the Objective-C classes behind
-// [NewAVCapturePhotoCaptureDelegate]. Its methods are shared by every object and find the
-// object's [AVCapturePhotoCaptureDelegateConfig] with [objc.DelegateConfig].
-var delegateClassAVCapturePhotoCaptureDelegate = objc.NewDelegateClass("AVCapturePhotoCaptureDelegate",
-	objc.DelegateMethod{
-		Selector: "captureOutput:willBeginCaptureForResolvedSettings:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, resolvedSettingsID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCapturePhotoCaptureDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CaptureOutputWillBeginCaptureForResolvedSettings == nil {
-				return
-			}
-			fn := _delegateConfig.CaptureOutputWillBeginCaptureForResolvedSettings
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:willBeginCaptureForResolvedSettings:")
-				}
-			}()
-			output := AVCapturePhotoOutputFromID(outputID)
-			resolvedSettings := AVCaptureResolvedPhotoSettingsFromID(resolvedSettingsID)
-			fn(output, resolvedSettings)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "captureOutput:willCapturePhotoForResolvedSettings:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, resolvedSettingsID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCapturePhotoCaptureDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CaptureOutputWillCapturePhotoForResolvedSettings == nil {
-				return
-			}
-			fn := _delegateConfig.CaptureOutputWillCapturePhotoForResolvedSettings
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:willCapturePhotoForResolvedSettings:")
-				}
-			}()
-			output := AVCapturePhotoOutputFromID(outputID)
-			resolvedSettings := AVCaptureResolvedPhotoSettingsFromID(resolvedSettingsID)
-			fn(output, resolvedSettings)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "captureOutput:didCapturePhotoForResolvedSettings:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, resolvedSettingsID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCapturePhotoCaptureDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CaptureOutputDidCapturePhotoForResolvedSettings == nil {
-				return
-			}
-			fn := _delegateConfig.CaptureOutputDidCapturePhotoForResolvedSettings
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:didCapturePhotoForResolvedSettings:")
-				}
-			}()
-			output := AVCapturePhotoOutputFromID(outputID)
-			resolvedSettings := AVCaptureResolvedPhotoSettingsFromID(resolvedSettingsID)
-			fn(output, resolvedSettings)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "captureOutput:didFinishCaptureForResolvedSettings:error:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, resolvedSettingsID objc.ID, error_ID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCapturePhotoCaptureDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CaptureOutputDidFinishCaptureForResolvedSettingsError == nil {
-				return
-			}
-			fn := _delegateConfig.CaptureOutputDidFinishCaptureForResolvedSettingsError
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:didFinishCaptureForResolvedSettings:error:")
-				}
-			}()
-			output := AVCapturePhotoOutputFromID(outputID)
-			resolvedSettings := AVCaptureResolvedPhotoSettingsFromID(resolvedSettingsID)
-			error_ := foundation.NSErrorFromID(error_ID)
-			fn(output, resolvedSettings, error_)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "captureOutput:didFinishProcessingPhoto:error:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, photoID objc.ID, error_ID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCapturePhotoCaptureDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CaptureOutputDidFinishProcessingPhotoError == nil {
-				return
-			}
-			fn := _delegateConfig.CaptureOutputDidFinishProcessingPhotoError
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVCapturePhotoCaptureDelegate", "captureOutput:didFinishProcessingPhoto:error:")
-				}
-			}()
-			output := AVCapturePhotoOutputFromID(outputID)
-			photo := AVCapturePhotoFromID(photoID)
-			error_ := foundation.NSErrorFromID(error_ID)
-			fn(output, photo, error_)
-			_delegateDone = true
-		},
-	},
-)

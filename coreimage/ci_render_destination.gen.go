@@ -226,12 +226,8 @@ func NewCIRenderDestination() CIRenderDestination {
 	return rv
 }
 
-// Deprecated: Use [NewCIRenderDestination] instead.
-//
-//go:fix inline
-func NewRenderDestination() CIRenderDestination {
-	return NewCIRenderDestination()
-}
+// Deprecated: use NewCIRenderDestination instead.
+var NewRenderDestination = NewCIRenderDestination
 
 // Creates a render destination based on a client-managed buffer.
 //
@@ -270,12 +266,8 @@ func NewCIRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat(data unsaf
 	return CIRenderDestinationFromID(rv)
 }
 
-// Deprecated: Use [NewCIRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat] instead.
-//
-//go:fix inline
-func NewRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat(data unsafe.Pointer, width uint, height uint, bytesPerRow uint, format CIFormat) CIRenderDestination {
-	return NewCIRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat(data, width, height, bytesPerRow, format)
-}
+// Deprecated: use NewCIRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat instead.
+var NewRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat = NewCIRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat
 
 // Creates a render destination based on an OpenGL texture.
 //
@@ -315,12 +307,8 @@ func NewCIRenderDestinationWithGLTextureTargetWidthHeight(texture uint32, target
 	return CIRenderDestinationFromID(rv)
 }
 
-// Deprecated: Use [NewCIRenderDestinationWithGLTextureTargetWidthHeight] instead.
-//
-//go:fix inline
-func NewRenderDestinationWithGLTextureTargetWidthHeight(texture uint32, target uint32, width uint, height uint) CIRenderDestination {
-	return NewCIRenderDestinationWithGLTextureTargetWidthHeight(texture, target, width, height)
-}
+// Deprecated: use NewCIRenderDestinationWithGLTextureTargetWidthHeight instead.
+var NewRenderDestinationWithGLTextureTargetWidthHeight = NewCIRenderDestinationWithGLTextureTargetWidthHeight
 
 // Creates a render destination based on an [IOSurface] object.
 //
@@ -345,12 +333,8 @@ func NewCIRenderDestinationWithIOSurface(surface *iosurface.IOSurface) CIRenderD
 	return CIRenderDestinationFromID(rv)
 }
 
-// Deprecated: Use [NewCIRenderDestinationWithIOSurface] instead.
-//
-//go:fix inline
-func NewRenderDestinationWithIOSurface(surface *iosurface.IOSurface) CIRenderDestination {
-	return NewCIRenderDestinationWithIOSurface(surface)
-}
+// Deprecated: use NewCIRenderDestinationWithIOSurface instead.
+var NewRenderDestinationWithIOSurface = NewCIRenderDestinationWithIOSurface
 
 // Creates a render destination based on a Metal texture.
 //
@@ -395,12 +379,8 @@ func NewCIRenderDestinationWithMTLTextureCommandBuffer(texture metal.MTLTexture,
 	return CIRenderDestinationFromID(rv)
 }
 
-// Deprecated: Use [NewCIRenderDestinationWithMTLTextureCommandBuffer] instead.
-//
-//go:fix inline
-func NewRenderDestinationWithMTLTextureCommandBuffer(texture metal.MTLTexture, commandBuffer metal.MTLCommandBuffer) CIRenderDestination {
-	return NewCIRenderDestinationWithMTLTextureCommandBuffer(texture, commandBuffer)
-}
+// Deprecated: use NewCIRenderDestinationWithMTLTextureCommandBuffer instead.
+var NewRenderDestinationWithMTLTextureCommandBuffer = NewCIRenderDestinationWithMTLTextureCommandBuffer
 
 // Creates a render destination based on a Core Video pixel buffer.
 //
@@ -429,12 +409,8 @@ func NewCIRenderDestinationWithPixelBuffer(pixelBuffer corevideo.CVImageBufferRe
 	return CIRenderDestinationFromID(rv)
 }
 
-// Deprecated: Use [NewCIRenderDestinationWithPixelBuffer] instead.
-//
-//go:fix inline
-func NewRenderDestinationWithPixelBuffer(pixelBuffer corevideo.CVImageBufferRef) CIRenderDestination {
-	return NewCIRenderDestinationWithPixelBuffer(pixelBuffer)
-}
+// Deprecated: use NewCIRenderDestinationWithPixelBuffer instead.
+var NewRenderDestinationWithPixelBuffer = NewCIRenderDestinationWithPixelBuffer
 
 // Creates a render destination based on a Core Video pixel buffer.
 //
@@ -567,7 +543,8 @@ func (r CIRenderDestination) InitWithMTLTextureCommandBuffer(texture metal.MTLTe
 // [MTLTexture]: https://developer.apple.com/documentation/Metal/MTLTexture
 // [MTLTexture]: https://developer.apple.com/documentation/Metal/MTLTexture
 func (r CIRenderDestination) InitWithWidthHeightPixelFormatCommandBufferMtlTextureProvider(width uint, height uint, pixelFormat metal.MTLPixelFormat, commandBuffer metal.MTLCommandBuffer, block MTLTextureVoidHandler) CIRenderDestination {
-	_block4, _ := NewMTLTextureVoidBlock(block)
+	_block4, _cleanup4 := NewMTLTextureVoidBlock(block)
+	defer _cleanup4()
 	rv := objc.Send[CIRenderDestination](r.ID, objc.Sel("initWithWidth:height:pixelFormat:commandBuffer:mtlTextureProvider:"), width, height, pixelFormat, commandBuffer, _block4)
 	return rv
 }
@@ -753,8 +730,8 @@ func (r CIRenderDestination) SetFlipped(value bool) {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIRenderDestination/captureTraceURL
 func (r CIRenderDestination) CaptureTraceURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("captureTraceURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](r.ID, objc.Sel("captureTraceURL"))
+	return foundation.NSURL(rv)
 }
 func (r CIRenderDestination) SetCaptureTraceURL(value foundation.NSURL) {
 	objc.Send[struct{}](r.ID, objc.Sel("setCaptureTraceURL:"), value)

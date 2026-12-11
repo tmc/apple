@@ -113,12 +113,8 @@ func NewAVCaptureTimecodeSource() AVCaptureTimecodeSource {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureTimecodeSource] instead.
-//
-//go:fix inline
-func NewCaptureTimecodeSource() AVCaptureTimecodeSource {
-	return NewAVCaptureTimecodeSource()
-}
+// Deprecated: use NewAVCaptureTimecodeSource instead.
+var NewCaptureTimecodeSource = NewAVCaptureTimecodeSource
 
 // The name of the timecode source.
 //
@@ -158,6 +154,6 @@ func (c AVCaptureTimecodeSource) Type() AVCaptureTimecodeSourceType {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecode/Source/uuid
 func (c AVCaptureTimecodeSource) Uuid() foundation.NSUUID {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("uuid"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSUUID](c.ID, objc.Sel("uuid"))
+	return foundation.NSUUID(rv)
 }

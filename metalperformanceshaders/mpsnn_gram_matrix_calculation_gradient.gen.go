@@ -109,12 +109,8 @@ func NewMPSNNGramMatrixCalculationGradient() MPSNNGramMatrixCalculationGradient 
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNGramMatrixCalculationGradient] instead.
-//
-//go:fix inline
-func NewGramMatrixCalculationGradient() MPSNNGramMatrixCalculationGradient {
-	return NewMPSNNGramMatrixCalculationGradient()
-}
+// Deprecated: use NewMPSNNGramMatrixCalculationGradient instead.
+var NewGramMatrixCalculationGradient = NewMPSNNGramMatrixCalculationGradient
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNGramMatrixCalculationGradientWithCoder(aDecoder foundation.INSCoder) MPSNNGramMatrixCalculationGradient {
@@ -123,12 +119,8 @@ func NewMPSNNGramMatrixCalculationGradientWithCoder(aDecoder foundation.INSCoder
 	return MPSNNGramMatrixCalculationGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGramMatrixCalculationGradientWithCoder] instead.
-//
-//go:fix inline
-func NewGramMatrixCalculationGradientWithCoder(aDecoder foundation.INSCoder) MPSNNGramMatrixCalculationGradient {
-	return NewMPSNNGramMatrixCalculationGradientWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNGramMatrixCalculationGradientWithCoder instead.
+var NewGramMatrixCalculationGradientWithCoder = NewMPSNNGramMatrixCalculationGradientWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationGradient/init(coder:device:)
 func NewMPSNNGramMatrixCalculationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGramMatrixCalculationGradient {
@@ -137,12 +129,8 @@ func NewMPSNNGramMatrixCalculationGradientWithCoderDevice(aDecoder foundation.IN
 	return MPSNNGramMatrixCalculationGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGramMatrixCalculationGradientWithCoderDevice] instead.
-//
-//go:fix inline
-func NewGramMatrixCalculationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGramMatrixCalculationGradient {
-	return NewMPSNNGramMatrixCalculationGradientWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNGramMatrixCalculationGradientWithCoderDevice instead.
+var NewGramMatrixCalculationGradientWithCoderDevice = NewMPSNNGramMatrixCalculationGradientWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationGradient/init(device:)
 func NewMPSNNGramMatrixCalculationGradientWithDevice(device metal.MTLDevice) MPSNNGramMatrixCalculationGradient {
@@ -151,12 +139,8 @@ func NewMPSNNGramMatrixCalculationGradientWithDevice(device metal.MTLDevice) MPS
 	return MPSNNGramMatrixCalculationGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGramMatrixCalculationGradientWithDevice] instead.
-//
-//go:fix inline
-func NewGramMatrixCalculationGradientWithDevice(device metal.MTLDevice) MPSNNGramMatrixCalculationGradient {
-	return NewMPSNNGramMatrixCalculationGradientWithDevice(device)
-}
+// Deprecated: use NewMPSNNGramMatrixCalculationGradientWithDevice instead.
+var NewGramMatrixCalculationGradientWithDevice = NewMPSNNGramMatrixCalculationGradientWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationGradient/init(device:alpha:)
 func NewMPSNNGramMatrixCalculationGradientWithDeviceAlpha(device metal.MTLDevice, alpha float32) MPSNNGramMatrixCalculationGradient {
@@ -165,12 +149,8 @@ func NewMPSNNGramMatrixCalculationGradientWithDeviceAlpha(device metal.MTLDevice
 	return MPSNNGramMatrixCalculationGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNGramMatrixCalculationGradientWithDeviceAlpha] instead.
-//
-//go:fix inline
-func NewGramMatrixCalculationGradientWithDeviceAlpha(device metal.MTLDevice, alpha float32) MPSNNGramMatrixCalculationGradient {
-	return NewMPSNNGramMatrixCalculationGradientWithDeviceAlpha(device, alpha)
-}
+// Deprecated: use NewMPSNNGramMatrixCalculationGradientWithDeviceAlpha instead.
+var NewGramMatrixCalculationGradientWithDeviceAlpha = NewMPSNNGramMatrixCalculationGradientWithDeviceAlpha
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationGradient/init(device:alpha:)
 func (g MPSNNGramMatrixCalculationGradient) InitWithDeviceAlpha(device metal.MTLDevice, alpha float32) MPSNNGramMatrixCalculationGradient {

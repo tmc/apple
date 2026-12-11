@@ -96,12 +96,8 @@ func NewMPSNDArrayQuantizationDescriptor() MPSNDArrayQuantizationDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNDArrayQuantizationDescriptor] instead.
-//
-//go:fix inline
-func NewNDArrayQuantizationDescriptor() MPSNDArrayQuantizationDescriptor {
-	return NewMPSNDArrayQuantizationDescriptor()
-}
+// Deprecated: use NewMPSNDArrayQuantizationDescriptor instead.
+var NewNDArrayQuantizationDescriptor = NewMPSNDArrayQuantizationDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayQuantizationDescriptor/quantizationDataType
 func (n MPSNDArrayQuantizationDescriptor) QuantizationDataType() MPSDataType {

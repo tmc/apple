@@ -88,12 +88,8 @@ func NewSKWarpGeometry() SKWarpGeometry {
 	return rv
 }
 
-// Deprecated: Use [NewSKWarpGeometry] instead.
-//
-//go:fix inline
-func NewWarpGeometry() SKWarpGeometry {
-	return NewSKWarpGeometry()
-}
+// Deprecated: use NewSKWarpGeometry instead.
+var NewWarpGeometry = NewSKWarpGeometry
 
 func (w SKWarpGeometry) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](w.ID, objc.Sel("encodeWithCoder:"), coder)

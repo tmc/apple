@@ -119,8 +119,8 @@ func (o MPSCNNConvolutionDataSourceObject) LookupTableForUInt8Kernel() unsafe.Po
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDataSource/rangesForUInt8Kernel()
-func (o MPSCNNConvolutionDataSourceObject) RangesForUInt8Kernel() float32 {
-	rv := objc.Send[float32](o.ID, objc.Sel("rangesForUInt8Kernel"))
+func (o MPSCNNConvolutionDataSourceObject) RangesForUInt8Kernel() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](o.ID, objc.Sel("rangesForUInt8Kernel"))
 	return rv
 }
 

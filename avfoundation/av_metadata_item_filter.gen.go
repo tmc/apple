@@ -90,12 +90,8 @@ func NewAVMetadataItemFilter() AVMetadataItemFilter {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetadataItemFilter] instead.
-//
-//go:fix inline
-func NewMetadataItemFilter() AVMetadataItemFilter {
-	return NewAVMetadataItemFilter()
-}
+// Deprecated: use NewAVMetadataItemFilter instead.
+var NewMetadataItemFilter = NewAVMetadataItemFilter
 
 // Returns a metadata filter to use for sharing assets.
 //

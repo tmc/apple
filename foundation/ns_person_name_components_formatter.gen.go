@@ -299,12 +299,8 @@ func NewNSPersonNameComponentsFormatterWithCoder(coder INSCoder) PersonNameCompo
 	return PersonNameComponentsFormatterFromID(rv)
 }
 
-// Deprecated: Use [NewNSPersonNameComponentsFormatterWithCoder] instead.
-//
-//go:fix inline
-func NewPersonNameComponentsFormatterWithCoder(coder INSCoder) PersonNameComponentsFormatter {
-	return NewNSPersonNameComponentsFormatterWithCoder(coder)
-}
+// Deprecated: use NewNSPersonNameComponentsFormatterWithCoder instead.
+var NewPersonNameComponentsFormatterWithCoder = NewNSPersonNameComponentsFormatterWithCoder
 
 // Returns a string formatted for a given [NSPersonNameComponents] object.
 //

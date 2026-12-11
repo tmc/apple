@@ -69,12 +69,9 @@ type NSPortDelegateConfig struct {
 
 // NewNSPortDelegate creates an Objective-C object implementing the [NSPortDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSPortDelegateObject] satisfies the [NSPortDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -83,41 +80,47 @@ type NSPortDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsportdelegate
 func NewNSPortDelegate(config NSPortDelegateConfig) NSPortDelegateObject {
-	instance, err := delegateClassNSPortDelegate.New(&config, []bool{
-		config.HandlePortMessage != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSPortDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSPortDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.HandlePortMessage != nil {
+		fn := config.HandlePortMessage
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("handlePortMessage:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, messageID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSPortDelegate", "handlePortMessage:")
+					}
+				}()
+				message := NSPortMessageFromID(messageID)
+				fn(message)
+				_delegateDone = true
+			},
+		})
 	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSPortDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSPortDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSPortDelegateObjectFromID(instance)
 }
-
-// delegateClassNSPortDelegate holds the Objective-C classes behind
-// [NewNSPortDelegate]. Its methods are shared by every object and find the
-// object's [NSPortDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSPortDelegate = objc.NewDelegateClass("NSPortDelegate",
-	objc.DelegateMethod{
-		Selector: "handlePortMessage:",
-		Fn: func(self objc.ID, _cmd objc.SEL, messageID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPortDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.HandlePortMessage == nil {
-				return
-			}
-			fn := _delegateConfig.HandlePortMessage
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSPortDelegate", "handlePortMessage:")
-				}
-			}()
-			message := NSPortMessageFromID(messageID)
-			fn(message)
-			_delegateDone = true
-		},
-	},
-)

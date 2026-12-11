@@ -192,12 +192,8 @@ func NewNSPointerArray() NSPointerArray {
 	return rv
 }
 
-// Deprecated: Use [NewNSPointerArray] instead.
-//
-//go:fix inline
-func NewPointerArray() NSPointerArray {
-	return NewNSPointerArray()
-}
+// Deprecated: use NewNSPointerArray instead.
+var NewPointerArray = NewNSPointerArray
 
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/init(coder:)
 func NewNSPointerArrayWithCoder(coder INSCoder) NSPointerArray {
@@ -206,12 +202,8 @@ func NewNSPointerArrayWithCoder(coder INSCoder) NSPointerArray {
 	return NSPointerArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSPointerArrayWithCoder] instead.
-//
-//go:fix inline
-func NewPointerArrayWithCoder(coder INSCoder) NSPointerArray {
-	return NewNSPointerArrayWithCoder(coder)
-}
+// Deprecated: use NewNSPointerArrayWithCoder instead.
+var NewPointerArrayWithCoder = NewNSPointerArrayWithCoder
 
 // Initializes the receiver to use the given options.
 //
@@ -228,12 +220,8 @@ func NewNSPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerAr
 	return NSPointerArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSPointerArrayWithOptions] instead.
-//
-//go:fix inline
-func NewPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerArray {
-	return NewNSPointerArrayWithOptions(options)
-}
+// Deprecated: use NewNSPointerArrayWithOptions instead.
+var NewPointerArrayWithOptions = NewNSPointerArrayWithOptions
 
 // Initializes the receiver to use the given functions.
 //
@@ -250,12 +238,8 @@ func NewNSPointerArrayWithPointerFunctions(functions INSPointerFunctions) NSPoin
 	return NSPointerArrayFromID(rv)
 }
 
-// Deprecated: Use [NewNSPointerArrayWithPointerFunctions] instead.
-//
-//go:fix inline
-func NewPointerArrayWithPointerFunctions(functions INSPointerFunctions) NSPointerArray {
-	return NewNSPointerArrayWithPointerFunctions(functions)
-}
+// Deprecated: use NewNSPointerArrayWithPointerFunctions instead.
+var NewPointerArrayWithPointerFunctions = NewNSPointerArrayWithPointerFunctions
 
 // Initializes the receiver to use the given options.
 //

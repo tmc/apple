@@ -358,12 +358,8 @@ func NewCIContext() CIContext {
 	return rv
 }
 
-// Deprecated: Use [NewCIContext] instead.
-//
-//go:fix inline
-func NewContext() CIContext {
-	return NewCIContext()
-}
+// Deprecated: use NewCIContext instead.
+var NewContext = NewCIContext
 
 // Creates an OpenGL-based Core Image context using a GPU that is not
 // currently driving a display.
@@ -395,12 +391,8 @@ func NewCIContextForOfflineGPUAtIndex(index uint32) CIContext {
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextForOfflineGPUAtIndex] instead.
-//
-//go:fix inline
-func NewContextForOfflineGPUAtIndex(index uint32) CIContext {
-	return NewCIContextForOfflineGPUAtIndex(index)
-}
+// Deprecated: use NewCIContextForOfflineGPUAtIndex instead.
+var NewContextForOfflineGPUAtIndex = NewCIContextForOfflineGPUAtIndex
 
 // Creates an OpenGL-based Core Image context using a GPU that is not
 // currently driving a display, with the specified options.
@@ -443,12 +435,8 @@ func NewCIContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext(index uint32
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext] instead.
-//
-//go:fix inline
-func NewContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext(index uint32, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary, sharedContext unsafe.Pointer) CIContext {
-	return NewCIContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext(index, colorSpace, options, sharedContext)
-}
+// Deprecated: use NewCIContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext instead.
+var NewContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext = NewCIContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext
 
 // Creates a Core Image context from a Quartz context, using the specified
 // options.
@@ -473,12 +461,8 @@ func NewCIContextWithCGContextOptions(cgctx coregraphics.CGContextRef, options f
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithCGContextOptions] instead.
-//
-//go:fix inline
-func NewContextWithCGContextOptions(cgctx coregraphics.CGContextRef, options foundation.INSDictionary) CIContext {
-	return NewCIContextWithCGContextOptions(cgctx, options)
-}
+// Deprecated: use NewCIContextWithCGContextOptions instead.
+var NewContextWithCGContextOptions = NewCIContextWithCGContextOptions
 
 // Creates a Core Image context from a CGL context, using the specified
 // options, color space, and pixel format object.
@@ -536,12 +520,8 @@ func NewCIContextWithCGLContextPixelFormatColorSpaceOptions(cglctx unsafe.Pointe
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithCGLContextPixelFormatColorSpaceOptions] instead.
-//
-//go:fix inline
-func NewContextWithCGLContextPixelFormatColorSpaceOptions(cglctx unsafe.Pointer, pixelFormat unsafe.Pointer, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) CIContext {
-	return NewCIContextWithCGLContextPixelFormatColorSpaceOptions(cglctx, pixelFormat, colorSpace, options)
-}
+// Deprecated: use NewCIContextWithCGLContextPixelFormatColorSpaceOptions instead.
+var NewContextWithCGLContextPixelFormatColorSpaceOptions = NewCIContextWithCGLContextPixelFormatColorSpaceOptions
 
 // Creates a Core Image context from an EAGL context.
 //
@@ -563,12 +543,8 @@ func NewCIContextWithEAGLContext(eaglContext objectivec.IObject) CIContext {
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithEAGLContext] instead.
-//
-//go:fix inline
-func NewContextWithEAGLContext(eaglContext objectivec.IObject) CIContext {
-	return NewCIContextWithEAGLContext(eaglContext)
-}
+// Deprecated: use NewCIContextWithEAGLContext instead.
+var NewContextWithEAGLContext = NewCIContextWithEAGLContext
 
 // Creates a Core Image context from an EAGL context using the specified
 // options.
@@ -595,12 +571,8 @@ func NewCIContextWithEAGLContextOptions(eaglContext objectivec.IObject, options 
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithEAGLContextOptions] instead.
-//
-//go:fix inline
-func NewContextWithEAGLContextOptions(eaglContext objectivec.IObject, options foundation.INSDictionary) CIContext {
-	return NewCIContextWithEAGLContextOptions(eaglContext, options)
-}
+// Deprecated: use NewCIContextWithEAGLContextOptions instead.
+var NewContextWithEAGLContextOptions = NewCIContextWithEAGLContextOptions
 
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(MTLCommandQueue:)-2pgxu
 func NewCIContextWithMTLCommandQueue(commandQueue unsafe.Pointer) CIContext {
@@ -608,12 +580,8 @@ func NewCIContextWithMTLCommandQueue(commandQueue unsafe.Pointer) CIContext {
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithMTLCommandQueue] instead.
-//
-//go:fix inline
-func NewContextWithMTLCommandQueue(commandQueue unsafe.Pointer) CIContext {
-	return NewCIContextWithMTLCommandQueue(commandQueue)
-}
+// Deprecated: use NewCIContextWithMTLCommandQueue instead.
+var NewContextWithMTLCommandQueue = NewCIContextWithMTLCommandQueue
 
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(MTLCommandQueue:options:)-q929
 func NewCIContextWithMTLCommandQueueOptions(commandQueue unsafe.Pointer, options foundation.INSDictionary) CIContext {
@@ -621,12 +589,8 @@ func NewCIContextWithMTLCommandQueueOptions(commandQueue unsafe.Pointer, options
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithMTLCommandQueueOptions] instead.
-//
-//go:fix inline
-func NewContextWithMTLCommandQueueOptions(commandQueue unsafe.Pointer, options foundation.INSDictionary) CIContext {
-	return NewCIContextWithMTLCommandQueueOptions(commandQueue, options)
-}
+// Deprecated: use NewCIContextWithMTLCommandQueueOptions instead.
+var NewContextWithMTLCommandQueueOptions = NewCIContextWithMTLCommandQueueOptions
 
 // Creates a Core Image context using the specified Metal device.
 //
@@ -649,12 +613,8 @@ func NewCIContextWithMTLDevice(device metal.MTLDevice) CIContext {
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithMTLDevice] instead.
-//
-//go:fix inline
-func NewContextWithMTLDevice(device metal.MTLDevice) CIContext {
-	return NewCIContextWithMTLDevice(device)
-}
+// Deprecated: use NewCIContextWithMTLDevice instead.
+var NewContextWithMTLDevice = NewCIContextWithMTLDevice
 
 // Creates a Core Image context using the specified Metal device and options.
 //
@@ -681,12 +641,8 @@ func NewCIContextWithMTLDeviceOptions(device metal.MTLDevice, options foundation
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithMTLDeviceOptions] instead.
-//
-//go:fix inline
-func NewContextWithMTLDeviceOptions(device metal.MTLDevice, options foundation.INSDictionary) CIContext {
-	return NewCIContextWithMTLDeviceOptions(device, options)
-}
+// Deprecated: use NewCIContextWithMTLDeviceOptions instead.
+var NewContextWithMTLDeviceOptions = NewCIContextWithMTLDeviceOptions
 
 // Initializes a context without a specific rendering destination, using the
 // specified options.
@@ -720,12 +676,8 @@ func NewCIContextWithOptions(options foundation.INSDictionary) CIContext {
 	return CIContextFromID(rv)
 }
 
-// Deprecated: Use [NewCIContextWithOptions] instead.
-//
-//go:fix inline
-func NewContextWithOptions(options foundation.INSDictionary) CIContext {
-	return NewCIContextWithOptions(options)
-}
+// Deprecated: use NewCIContextWithOptions instead.
+var NewContextWithOptions = NewCIContextWithOptions
 
 // Creates a Core Graphics image from a region of a Core Image image instance.
 //
@@ -1004,8 +956,8 @@ func (c CIContext) ReclaimResources() {
 // [CGColorSpaceModel.monochrome]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceModel/monochrome
 // [CGColorSpaceModel.rgb]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceModel/rgb
 func (c CIContext) TIFFRepresentationOfImageFormatColorSpaceOptions(image ICIImage, format CIFormat, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("TIFFRepresentationOfImage:format:colorSpace:options:"), image, format, colorSpace, options)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("TIFFRepresentationOfImage:format:colorSpace:options:"), image, format, colorSpace, options)
+	return foundation.NSData(rv)
 }
 
 // Renders the image and exports the resulting image data in JPEG format.
@@ -1043,8 +995,8 @@ func (c CIContext) TIFFRepresentationOfImageFormatColorSpaceOptions(image ICIIma
 // [disparityImage]: https://developer.apple.com/documentation/CoreImage/CIImageRepresentationOption/disparityImage
 // [kCGImageDestinationLossyCompressionQuality]: https://developer.apple.com/documentation/ImageIO/kCGImageDestinationLossyCompressionQuality
 func (c CIContext) JPEGRepresentationOfImageColorSpaceOptions(image ICIImage, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("JPEGRepresentationOfImage:colorSpace:options:"), image, colorSpace, options)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("JPEGRepresentationOfImage:colorSpace:options:"), image, colorSpace, options)
+	return foundation.NSData(rv)
 }
 
 // Renders the image and exports the resulting image data in PNG format.
@@ -1077,8 +1029,8 @@ func (c CIContext) JPEGRepresentationOfImageColorSpaceOptions(image ICIImage, co
 // [CGColorSpaceModel.monochrome]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceModel/monochrome
 // [CGColorSpaceModel.rgb]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceModel/rgb
 func (c CIContext) PNGRepresentationOfImageFormatColorSpaceOptions(image ICIImage, format CIFormat, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("PNGRepresentationOfImage:format:colorSpace:options:"), image, format, colorSpace, options)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("PNGRepresentationOfImage:format:colorSpace:options:"), image, format, colorSpace, options)
+	return foundation.NSData(rv)
 }
 
 // Renders the image and exports the resulting image data in HEIF format.
@@ -1117,8 +1069,8 @@ func (c CIContext) PNGRepresentationOfImageFormatColorSpaceOptions(image ICIImag
 // [disparityImage]: https://developer.apple.com/documentation/CoreImage/CIImageRepresentationOption/disparityImage
 // [kCGImageDestinationLossyCompressionQuality]: https://developer.apple.com/documentation/ImageIO/kCGImageDestinationLossyCompressionQuality
 func (c CIContext) HEIFRepresentationOfImageFormatColorSpaceOptions(image ICIImage, format CIFormat, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("HEIFRepresentationOfImage:format:colorSpace:options:"), image, format, colorSpace, options)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("HEIFRepresentationOfImage:format:colorSpace:options:"), image, format, colorSpace, options)
+	return foundation.NSData(rv)
 }
 
 // Renders the image and exports the resulting image data in HEIF10 format.
@@ -1135,12 +1087,12 @@ func (c CIContext) HEIFRepresentationOfImageFormatColorSpaceOptions(image ICIIma
 
 func (c CIContext) HEIF10RepresentationOfImageColorSpaceOptionsError(image ICIImage, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) (foundation.NSData, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("HEIF10RepresentationOfImage:colorSpace:options:error:"), image, colorSpace, options, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("HEIF10RepresentationOfImage:colorSpace:options:error:"), image, colorSpace, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return foundation.NSDataFromID(rv), nil
+	return rv, nil
 
 }
 
@@ -1153,12 +1105,12 @@ func (c CIContext) HEIF10RepresentationOfImageColorSpaceOptionsError(image ICIIm
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/openEXRRepresentation(of:options:)
 func (c CIContext) OpenEXRRepresentationOfImageOptionsError(image ICIImage, options foundation.INSDictionary) (foundation.NSData, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("OpenEXRRepresentationOfImage:options:error:"), image, options, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("OpenEXRRepresentationOfImage:options:error:"), image, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return foundation.NSDataFromID(rv), nil
+	return rv, nil
 
 }
 

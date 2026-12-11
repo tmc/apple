@@ -5,7 +5,6 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -45,15 +44,9 @@ func (ac AVCaptionGroupClass) Alloc() AVCaptionGroup {
 
 // An object that represents zero or more captions that intersect in time.
 //
-// # Creating a caption group
-//
-//   - [AVCaptionGroup.InitWithTimeRange]: Creates a caption group with a time range.
-//   - [AVCaptionGroup.InitWithCaptionsTimeRange]: Creates a caption group with captions and a time range.
-//
 // # Inspecting the caption group
 //
 //   - [AVCaptionGroup.Captions]: The captions associated with the caption group.
-//   - [AVCaptionGroup.TimeRange]: The time range of the caption group.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup
 type AVCaptionGroup struct {
@@ -72,33 +65,18 @@ func AVCaptionGroupFromID(id objc.ID) AVCaptionGroup {
 
 // An interface definition for the [AVCaptionGroup] class.
 //
-// # Creating a caption group
-//
-//   - [IAVCaptionGroup.InitWithTimeRange]: Creates a caption group with a time range.
-//   - [IAVCaptionGroup.InitWithCaptionsTimeRange]: Creates a caption group with captions and a time range.
-//
 // # Inspecting the caption group
 //
 //   - [IAVCaptionGroup.Captions]: The captions associated with the caption group.
-//   - [IAVCaptionGroup.TimeRange]: The time range of the caption group.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup
 type IAVCaptionGroup interface {
 	objectivec.IObject
 
-	// Topic: Creating a caption group
-
-	// Creates a caption group with a time range.
-	InitWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGroup
-	// Creates a caption group with captions and a time range.
-	InitWithCaptionsTimeRange(captions []AVCaption, timeRange coremedia.CMTimeRange) AVCaptionGroup
-
 	// Topic: Inspecting the caption group
 
 	// The captions associated with the caption group.
 	Captions() []AVCaption
-	// The time range of the caption group.
-	TimeRange() coremedia.CMTimeRange
 }
 
 // Init initializes the instance.
@@ -120,72 +98,8 @@ func NewAVCaptionGroup() AVCaptionGroup {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptionGroup] instead.
-//
-//go:fix inline
-func NewCaptionGroup() AVCaptionGroup {
-	return NewAVCaptionGroup()
-}
-
-// Creates a caption group with captions and a time range.
-//
-// captions: The captions of the caption group.
-//
-// timeRange: The time range of the caption group.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup/init(captions:timeRange:)
-func NewAVCaptionGroupWithCaptionsTimeRange(captions []AVCaption, timeRange coremedia.CMTimeRange) AVCaptionGroup {
-	instance := getAVCaptionGroupClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCaptions:timeRange:"), objectivec.IObjectSliceToNSArray(captions), timeRange)
-	return AVCaptionGroupFromID(rv)
-}
-
-// Deprecated: Use [NewAVCaptionGroupWithCaptionsTimeRange] instead.
-//
-//go:fix inline
-func NewCaptionGroupWithCaptionsTimeRange(captions []AVCaption, timeRange coremedia.CMTimeRange) AVCaptionGroup {
-	return NewAVCaptionGroupWithCaptionsTimeRange(captions, timeRange)
-}
-
-// Creates a caption group with a time range.
-//
-// timeRange: The time range of the caption group.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup/init(timeRange:)
-func NewAVCaptionGroupWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGroup {
-	instance := getAVCaptionGroupClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTimeRange:"), timeRange)
-	return AVCaptionGroupFromID(rv)
-}
-
-// Deprecated: Use [NewAVCaptionGroupWithTimeRange] instead.
-//
-//go:fix inline
-func NewCaptionGroupWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGroup {
-	return NewAVCaptionGroupWithTimeRange(timeRange)
-}
-
-// Creates a caption group with a time range.
-//
-// timeRange: The time range of the caption group.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup/init(timeRange:)
-func (c AVCaptionGroup) InitWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGroup {
-	rv := objc.Send[AVCaptionGroup](c.ID, objc.Sel("initWithTimeRange:"), timeRange)
-	return rv
-}
-
-// Creates a caption group with captions and a time range.
-//
-// captions: The captions of the caption group.
-//
-// timeRange: The time range of the caption group.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup/init(captions:timeRange:)
-func (c AVCaptionGroup) InitWithCaptionsTimeRange(captions []AVCaption, timeRange coremedia.CMTimeRange) AVCaptionGroup {
-	rv := objc.Send[AVCaptionGroup](c.ID, objc.Sel("initWithCaptions:timeRange:"), objectivec.IObjectSliceToNSArray(captions), timeRange)
-	return rv
-}
+// Deprecated: use NewAVCaptionGroup instead.
+var NewCaptionGroup = NewAVCaptionGroup
 
 // The captions associated with the caption group.
 //
@@ -195,12 +109,4 @@ func (c AVCaptionGroup) Captions() []AVCaption {
 	return objc.ConvertSlice(rv, func(id objc.ID) AVCaption {
 		return AVCaptionFromID(id)
 	})
-}
-
-// The time range of the caption group.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup/timeRange
-func (c AVCaptionGroup) TimeRange() coremedia.CMTimeRange {
-	rv := objc.Send[coremedia.CMTimeRange](c.ID, objc.Sel("timeRange"))
-	return coremedia.CMTimeRange(rv)
 }

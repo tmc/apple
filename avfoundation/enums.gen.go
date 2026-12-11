@@ -217,6 +217,23 @@ func (e AVAssetWriterStatus) String() string {
 	}
 }
 
+// See: https://developer.apple.com/documentation/AVFoundation/AVAudioMixInputParametersTrackID
+type AVAudioMixInputParametersTrackID int32
+
+const (
+	// AVAudioMixInputParametersTrackMixID: Indicates that the specified input parameters should be applied to the mix of all audio tracks rather than to a single specific audio track.
+	AVAudioMixInputParametersTrackMixID AVAudioMixInputParametersTrackID = 0
+)
+
+func (e AVAudioMixInputParametersTrackID) String() string {
+	switch e {
+	case AVAudioMixInputParametersTrackMixID:
+		return "AVAudioMixInputParametersTrackMixID"
+	default:
+		return fmt.Sprintf("AVAudioMixInputParametersTrackID(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVAudioSpatializationFormats
 type AVAudioSpatializationFormats uint
 
@@ -632,6 +649,27 @@ func (e AVCaptureAutoFocusSystem) String() string {
 		return "AVCaptureAutoFocusSystemPhaseDetection"
 	default:
 		return fmt.Sprintf("AVCaptureAutoFocusSystem(%d)", e)
+	}
+}
+
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureBroadcastVideoOutput/DroppedFrameReplacementPolicy-swift.enum
+type AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy int
+
+const (
+	// AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame: Insert a black frame as replacement.
+	AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy = 1
+	// AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame: Repeat the previous frame as replacement.
+	AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy = 0
+)
+
+func (e AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy) String() string {
+	switch e {
+	case AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame:
+		return "AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame"
+	case AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame:
+		return "AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame"
+	default:
+		return fmt.Sprintf("AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy(%d)", e)
 	}
 }
 
@@ -1452,7 +1490,9 @@ const (
 	// AVErrorExportFailed: The requested export operation failed.
 	AVErrorExportFailed AVError = -11820
 	// AVErrorExternalPlaybackNotSupportedForAsset: The current asset doesn’t support playback.
-	AVErrorExternalPlaybackNotSupportedForAsset AVError = -11870
+	AVErrorExternalPlaybackNotSupportedForAsset           AVError = -11870
+	AVErrorExternalSyncDeviceFrequencyHigherThanSpecified AVError = -11895
+	AVErrorExternalSyncDeviceFrequencyLowerThanSpecified  AVError = -11896
 	// AVErrorFailedToLoadMediaData: The system can’t load the requested media data.
 	AVErrorFailedToLoadMediaData AVError = -11849
 	// AVErrorFailedToLoadSampleData: The system can’t load the requested sample data.
@@ -1468,6 +1508,7 @@ const (
 	// AVErrorFileTypeDoesNotSupportSampleReferences: The file type doesn’t support sample references.
 	AVErrorFileTypeDoesNotSupportSampleReferences AVError = -11854
 	AVErrorFollowExternalSyncDeviceTimedOut       AVError = -11892
+	AVErrorFollowExternalSyncFailed               AVError = -11894
 	// AVErrorFormatUnsupported: The current asset format isn’t supported.
 	AVErrorFormatUnsupported AVError = -11864
 	// AVErrorIncompatibleAsset: You can’t display the media because the device isn’t capable of playing the content.
@@ -1514,7 +1555,8 @@ const (
 	AVErrorNoLongerPlayable       AVError = -11867
 	AVErrorNoSmartFramingsEnabled AVError = -11890
 	// AVErrorNoSourceTrack: The asset doesn’t contain a source track.
-	AVErrorNoSourceTrack AVError = -11869
+	AVErrorNoSourceTrack                                 AVError = -11869
+	AVErrorNotEnoughSpaceForProVideoStorageReplenishment AVError = -11897
 	// AVErrorOperationCancelled: The asset handled a request to cancel loading a property value asynchronously.
 	AVErrorOperationCancelled AVError = -11878
 	// AVErrorOperationNotAllowed: The requested operation isn’t allowed.
@@ -1623,6 +1665,10 @@ func (e AVError) String() string {
 		return "AVErrorExportFailed"
 	case AVErrorExternalPlaybackNotSupportedForAsset:
 		return "AVErrorExternalPlaybackNotSupportedForAsset"
+	case AVErrorExternalSyncDeviceFrequencyHigherThanSpecified:
+		return "AVErrorExternalSyncDeviceFrequencyHigherThanSpecified"
+	case AVErrorExternalSyncDeviceFrequencyLowerThanSpecified:
+		return "AVErrorExternalSyncDeviceFrequencyLowerThanSpecified"
 	case AVErrorFailedToLoadMediaData:
 		return "AVErrorFailedToLoadMediaData"
 	case AVErrorFailedToLoadSampleData:
@@ -1639,6 +1685,8 @@ func (e AVError) String() string {
 		return "AVErrorFileTypeDoesNotSupportSampleReferences"
 	case AVErrorFollowExternalSyncDeviceTimedOut:
 		return "AVErrorFollowExternalSyncDeviceTimedOut"
+	case AVErrorFollowExternalSyncFailed:
+		return "AVErrorFollowExternalSyncFailed"
 	case AVErrorFormatUnsupported:
 		return "AVErrorFormatUnsupported"
 	case AVErrorIncompatibleAsset:
@@ -1689,6 +1737,8 @@ func (e AVError) String() string {
 		return "AVErrorNoSmartFramingsEnabled"
 	case AVErrorNoSourceTrack:
 		return "AVErrorNoSourceTrack"
+	case AVErrorNotEnoughSpaceForProVideoStorageReplenishment:
+		return "AVErrorNotEnoughSpaceForProVideoStorageReplenishment"
 	case AVErrorOperationCancelled:
 		return "AVErrorOperationCancelled"
 	case AVErrorOperationNotAllowed:
@@ -1835,7 +1885,7 @@ type AVMetricPlaybackMode int
 
 const (
 	// AVMetricPlaybackModeAirPlayVideo: Indicates that playback is via AirPlay Video.
-	AVMetricPlaybackModeAirPlayVideo AVMetricPlaybackMode = 0
+	AVMetricPlaybackModeAirPlayVideo AVMetricPlaybackMode = 1
 	// AVMetricPlaybackModeLocal: Indicates that playback is local.
 	AVMetricPlaybackModeLocal AVMetricPlaybackMode = 0
 )
@@ -1844,6 +1894,8 @@ func (e AVMetricPlaybackMode) String() string {
 	switch e {
 	case AVMetricPlaybackModeAirPlayVideo:
 		return "AVMetricPlaybackModeAirPlayVideo"
+	case AVMetricPlaybackModeLocal:
+		return "AVMetricPlaybackModeLocal"
 	default:
 		return fmt.Sprintf("AVMetricPlaybackMode(%d)", e)
 	}

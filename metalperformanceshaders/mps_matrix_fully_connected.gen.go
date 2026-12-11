@@ -146,12 +146,8 @@ func NewMPSMatrixFullyConnected() MPSMatrixFullyConnected {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixFullyConnected] instead.
-//
-//go:fix inline
-func NewMatrixFullyConnected() MPSMatrixFullyConnected {
-	return NewMPSMatrixFullyConnected()
-}
+// Deprecated: use NewMPSMatrixFullyConnected instead.
+var NewMatrixFullyConnected = NewMPSMatrixFullyConnected
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnected {
@@ -160,12 +156,8 @@ func NewMPSMatrixFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSMatrix
 	return MPSMatrixFullyConnectedFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixFullyConnectedWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnected {
-	return NewMPSMatrixFullyConnectedWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixFullyConnectedWithCoder instead.
+var NewMatrixFullyConnectedWithCoder = NewMPSMatrixFullyConnectedWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/init(coder:device:)
 func NewMPSMatrixFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnected {
@@ -174,12 +166,8 @@ func NewMPSMatrixFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSMatrixFullyConnectedFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixFullyConnectedWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnected {
-	return NewMPSMatrixFullyConnectedWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixFullyConnectedWithCoderDevice instead.
+var NewMatrixFullyConnectedWithCoderDevice = NewMPSMatrixFullyConnectedWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/init(device:)
 func NewMPSMatrixFullyConnectedWithDevice(device metal.MTLDevice) MPSMatrixFullyConnected {
@@ -188,12 +176,8 @@ func NewMPSMatrixFullyConnectedWithDevice(device metal.MTLDevice) MPSMatrixFully
 	return MPSMatrixFullyConnectedFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixFullyConnectedWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixFullyConnectedWithDevice(device metal.MTLDevice) MPSMatrixFullyConnected {
-	return NewMPSMatrixFullyConnectedWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixFullyConnectedWithDevice instead.
+var NewMatrixFullyConnectedWithDevice = NewMPSMatrixFullyConnectedWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/encode(commandBuffer:inputMatrix:weightMatrix:biasVector:resultMatrix:)
 func (m MPSMatrixFullyConnected) EncodeToCommandBufferInputMatrixWeightMatrixBiasVectorResultMatrix(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, weightMatrix IMPSMatrix, biasVector IMPSVector, resultMatrix IMPSMatrix) {

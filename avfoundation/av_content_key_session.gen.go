@@ -206,12 +206,8 @@ func NewAVContentKeySession() AVContentKeySession {
 	return rv
 }
 
-// Deprecated: Use [NewAVContentKeySession] instead.
-//
-//go:fix inline
-func NewContentKeySession() AVContentKeySession {
-	return NewAVContentKeySession()
-}
+// Deprecated: use NewAVContentKeySession instead.
+var NewContentKeySession = NewAVContentKeySession
 
 // Creates a content key session to manage a collection of content decryption
 // keys.
@@ -237,12 +233,8 @@ func NewAVContentKeySessionWithKeySystem(keySystem AVContentKeySystem) AVContent
 	return AVContentKeySessionFromID(rv)
 }
 
-// Deprecated: Use [NewAVContentKeySessionWithKeySystem] instead.
-//
-//go:fix inline
-func NewContentKeySessionWithKeySystem(keySystem AVContentKeySystem) AVContentKeySession {
-	return NewAVContentKeySessionWithKeySystem(keySystem)
-}
+// Deprecated: use NewAVContentKeySessionWithKeySystem instead.
+var NewContentKeySessionWithKeySystem = NewAVContentKeySessionWithKeySystem
 
 // Creates a content key session to manage a collection of content decryption
 // keys; points to a directory that stores abnormal session termination
@@ -273,12 +265,8 @@ func NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem AVConten
 	return AVContentKeySessionFromID(rv)
 }
 
-// Deprecated: Use [NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL] instead.
-//
-//go:fix inline
-func NewContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem AVContentKeySystem, storageURL foundation.NSURL) AVContentKeySession {
-	return NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem, storageURL)
-}
+// Deprecated: use NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL instead.
+var NewContentKeySessionWithKeySystemStorageDirectoryAtURL = NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL
 
 // Sets the session’s delegate object and the dispatch queue on which to
 // call the delegate’s methods.
@@ -358,7 +346,8 @@ func (c AVContentKeySession) Expire() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/makeSecureTokenForExpirationDate(ofPersistableContentKey:completionHandler:)
 func (c AVContentKeySession) MakeSecureTokenForExpirationDateOfPersistableContentKeyCompletionHandler(persistableContentKeyData foundation.NSData, handler DataErrorHandler) {
-	_block1, _ := NewDataErrorBlock(handler)
+	_block1, _cleanup1 := NewDataErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("makeSecureTokenForExpirationDateOfPersistableContentKey:completionHandler:"), persistableContentKeyData, _block1)
 }
 
@@ -384,7 +373,8 @@ func (c AVContentKeySession) RenewExpiringResponseDataForContentKeyRequest(conte
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/invalidatePersistableContentKey(_:options:completionHandler:)
 func (c AVContentKeySession) InvalidatePersistableContentKeyOptionsCompletionHandler(persistableContentKeyData foundation.NSData, options foundation.INSDictionary, handler DataErrorHandler) {
-	_block2, _ := NewDataErrorBlock(handler)
+	_block2, _cleanup2 := NewDataErrorBlock(handler)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("invalidatePersistableContentKey:options:completionHandler:"), persistableContentKeyData, options, _block2)
 }
 
@@ -403,7 +393,8 @@ func (c AVContentKeySession) InvalidatePersistableContentKeyOptionsCompletionHan
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/invalidateAllPersistableContentKeys(forApp:options:completionHandler:)
 func (c AVContentKeySession) InvalidateAllPersistableContentKeysForAppOptionsCompletionHandler(appIdentifier foundation.NSData, options foundation.INSDictionary, handler DataErrorHandler) {
-	_block2, _ := NewDataErrorBlock(handler)
+	_block2, _cleanup2 := NewDataErrorBlock(handler)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("invalidateAllPersistableContentKeysForApp:options:completionHandler:"), appIdentifier, options, _block2)
 }
 
@@ -467,8 +458,8 @@ func (c AVContentKeySession) KeySystem() AVContentKeySystem {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/storageURL
 func (c AVContentKeySession) StorageURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("storageURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("storageURL"))
+	return foundation.NSURL(rv)
 }
 
 // The content key session’s delegate object.
@@ -511,8 +502,8 @@ func (c AVContentKeySession) ContentKeyRecipients() []objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/contentProtectionSessionIdentifier
 func (c AVContentKeySession) ContentProtectionSessionIdentifier() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("contentProtectionSessionIdentifier"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("contentProtectionSessionIdentifier"))
+	return foundation.NSData(rv)
 }
 
 // Boolean indicating whether advisory keys are enabled on the client.

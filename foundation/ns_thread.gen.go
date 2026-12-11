@@ -277,12 +277,8 @@ func NewNSThreadWithTargetSelectorObject(target objectivec.IObject, selector obj
 	return ThreadFromID(rv)
 }
 
-// Deprecated: Use [NewNSThreadWithTargetSelectorObject] instead.
-//
-//go:fix inline
-func NewThreadWithTargetSelectorObject(target objectivec.IObject, selector objc.SEL, argument objectivec.IObject) Thread {
-	return NewNSThreadWithTargetSelectorObject(target, selector, argument)
-}
+// Deprecated: use NewNSThreadWithTargetSelectorObject instead.
+var NewThreadWithTargetSelectorObject = NewNSThreadWithTargetSelectorObject
 
 // Returns an [NSThread] object initialized with the given arguments.
 //

@@ -94,12 +94,8 @@ func NewNSPortCoder() NSPortCoder {
 	return rv
 }
 
-// Deprecated: Use [NewNSPortCoder] instead.
-//
-//go:fix inline
-func NewPortCoder() NSPortCoder {
-	return NewNSPortCoder()
-}
+// Deprecated: use NewNSPortCoder instead.
+var NewPortCoder = NewNSPortCoder
 
 // Initializes and returns an [NSPortCoder] object.
 //
@@ -122,9 +118,5 @@ func NewNSPortCoderWithReceivePortSendPortComponents(rcvPort INSPort, sndPort IN
 	return NSPortCoderFromID(rv)
 }
 
-// Deprecated: Use [NewNSPortCoderWithReceivePortSendPortComponents] instead.
-//
-//go:fix inline
-func NewPortCoderWithReceivePortSendPortComponents(rcvPort INSPort, sndPort INSPort, comps INSArray) NSPortCoder {
-	return NewNSPortCoderWithReceivePortSendPortComponents(rcvPort, sndPort, comps)
-}
+// Deprecated: use NewNSPortCoderWithReceivePortSendPortComponents instead.
+var NewPortCoderWithReceivePortSendPortComponents = NewNSPortCoderWithReceivePortSendPortComponents

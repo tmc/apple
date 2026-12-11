@@ -67,8 +67,7 @@ func (cc CKModifyRecordZonesOperationClass) Alloc() CKModifyRecordZonesOperation
 //
 // # Processing the Modify Zones Results
 //
-//   - [CKModifyRecordZonesOperation.ModifyRecordZonesCompletionBlock]: The closure to execute after CloudKit modifies all of the record zones.
-//   - [CKModifyRecordZonesOperation.SetModifyRecordZonesCompletionBlock]
+//   - [CKModifyRecordZonesOperation.SetModifyRecordZonesCompletionBlock]: The closure to execute after CloudKit modifies all of the record zones.
 //
 // # Instance Properties
 //
@@ -105,8 +104,7 @@ func CKModifyRecordZonesOperationFromID(id objc.ID) CKModifyRecordZonesOperation
 //
 // # Processing the Modify Zones Results
 //
-//   - [ICKModifyRecordZonesOperation.ModifyRecordZonesCompletionBlock]: The closure to execute after CloudKit modifies all of the record zones.
-//   - [ICKModifyRecordZonesOperation.SetModifyRecordZonesCompletionBlock]
+//   - [ICKModifyRecordZonesOperation.SetModifyRecordZonesCompletionBlock]: The closure to execute after CloudKit modifies all of the record zones.
 //
 // # Instance Properties
 //
@@ -131,7 +129,6 @@ type ICKModifyRecordZonesOperation interface {
 	// Topic: Processing the Modify Zones Results
 
 	// The closure to execute after CloudKit modifies all of the record zones.
-	ModifyRecordZonesCompletionBlock() CKRecordZoneArrayCKRecordZoneIDArrayErrorHandler
 	SetModifyRecordZonesCompletionBlock(value CKRecordZoneArrayCKRecordZoneIDArrayErrorHandler)
 
 	// Topic: Instance Properties
@@ -245,11 +242,6 @@ func (c CKModifyRecordZonesOperation) SetRecordZoneIDsToDelete(value []CKRecordZ
 // [CKError.Code.partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/Code/partialFailure
 // [CKPartialErrorsByItemIDKey]: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
 // [userInfo]: https://developer.apple.com/documentation/Foundation/NSError/userInfo
-func (c CKModifyRecordZonesOperation) ModifyRecordZonesCompletionBlock() CKRecordZoneArrayCKRecordZoneIDArrayErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("modifyRecordZonesCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKModifyRecordZonesOperation) SetModifyRecordZonesCompletionBlock(value CKRecordZoneArrayCKRecordZoneIDArrayErrorHandler) {
 	block, cleanup := NewCKRecordZoneArrayCKRecordZoneIDArrayErrorBlock(value)
 	defer cleanup()

@@ -136,12 +136,8 @@ func NewSKPhysicsJoint() SKPhysicsJoint {
 	return rv
 }
 
-// Deprecated: Use [NewSKPhysicsJoint] instead.
-//
-//go:fix inline
-func NewPhysicsJoint() SKPhysicsJoint {
-	return NewSKPhysicsJoint()
-}
+// Deprecated: use NewSKPhysicsJoint instead.
+var NewPhysicsJoint = NewSKPhysicsJoint
 
 func (p SKPhysicsJoint) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)

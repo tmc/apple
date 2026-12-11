@@ -162,12 +162,8 @@ func NewAVAssetResourceLoadingContentInformationRequest() AVAssetResourceLoading
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetResourceLoadingContentInformationRequest] instead.
-//
-//go:fix inline
-func NewAssetResourceLoadingContentInformationRequest() AVAssetResourceLoadingContentInformationRequest {
-	return NewAVAssetResourceLoadingContentInformationRequest()
-}
+// Deprecated: use NewAVAssetResourceLoadingContentInformationRequest instead.
+var NewAssetResourceLoadingContentInformationRequest = NewAVAssetResourceLoadingContentInformationRequest
 
 // The types of data that are accepted as a valid response for the requested
 // resource.
@@ -273,8 +269,8 @@ func (a AVAssetResourceLoadingContentInformationRequest) SetByteRangeAccessSuppo
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingContentInformationRequest/renewalDate
 func (a AVAssetResourceLoadingContentInformationRequest) RenewalDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("renewalDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](a.ID, objc.Sel("renewalDate"))
+	return foundation.NSDate(rv)
 }
 func (a AVAssetResourceLoadingContentInformationRequest) SetRenewalDate(value foundation.NSDate) {
 	objc.Send[struct{}](a.ID, objc.Sel("setRenewalDate:"), value)

@@ -216,12 +216,9 @@ type AVContentKeySessionDelegateConfig struct {
 
 // NewAVContentKeySessionDelegate creates an Objective-C object implementing the [AVContentKeySessionDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [AVContentKeySessionDelegateObject] satisfies the [AVContentKeySessionDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -230,250 +227,240 @@ type AVContentKeySessionDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avcontentkeysessiondelegate
 func NewAVContentKeySessionDelegate(config AVContentKeySessionDelegateConfig) AVContentKeySessionDelegateObject {
-	instance, err := delegateClassAVContentKeySessionDelegate.New(&config, []bool{
-		config.ContentKeySessionDidProvideContentKeyRequest != nil,
-		config.ContentKeySessionDidProvideRenewingContentKeyRequest != nil,
-		config.ContentKeySessionDidProvidePersistableContentKeyRequest != nil,
-		config.ContentKeySessionExternalProtectionStatusDidChangeForContentKey != nil,
-		config.ContentKeySessionShouldRetryContentKeyRequestReason != nil,
-		config.ContentKeySessionContentProtectionSessionIdentifierDidChange != nil,
-		config.ContentKeySessionContentKeyRequestDidFailWithError != nil,
-		config.ContentKeySessionContentKeyRequestDidSucceed != nil,
-		config.ContentKeySessionDidGenerateExpiredSessionReport != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewAVContentKeySessionDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoAVContentKeySessionDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ContentKeySessionDidProvideContentKeyRequest != nil {
+		fn := config.ContentKeySessionDidProvideContentKeyRequest
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySession:didProvideContentKeyRequest:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:didProvideContentKeyRequest:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				keyRequest := AVContentKeyRequestFromID(keyRequestID)
+				fn(session, keyRequest)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.ContentKeySessionDidProvideRenewingContentKeyRequest != nil {
+		fn := config.ContentKeySessionDidProvideRenewingContentKeyRequest
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySession:didProvideRenewingContentKeyRequest:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:didProvideRenewingContentKeyRequest:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				keyRequest := AVContentKeyRequestFromID(keyRequestID)
+				fn(session, keyRequest)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ContentKeySessionDidProvidePersistableContentKeyRequest != nil {
+		fn := config.ContentKeySessionDidProvidePersistableContentKeyRequest
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySession:didProvidePersistableContentKeyRequest:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:didProvidePersistableContentKeyRequest:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				keyRequest := AVPersistableContentKeyRequestFromID(keyRequestID)
+				fn(session, keyRequest)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ContentKeySessionExternalProtectionStatusDidChangeForContentKey != nil {
+		fn := config.ContentKeySessionExternalProtectionStatusDidChangeForContentKey
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySession:externalProtectionStatusDidChangeForContentKey:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, contentKeyID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:externalProtectionStatusDidChangeForContentKey:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				contentKey := AVContentKeyFromID(contentKeyID)
+				fn(session, contentKey)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ContentKeySessionShouldRetryContentKeyRequestReason != nil {
+		fn := config.ContentKeySessionShouldRetryContentKeyRequestReason
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySession:shouldRetryContentKeyRequest:reason:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID, retryReason AVContentKeyRequestRetryReason) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:shouldRetryContentKeyRequest:reason:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				keyRequest := AVContentKeyRequestFromID(keyRequestID)
+				_delegateResult := fn(session, keyRequest, retryReason)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ContentKeySessionContentProtectionSessionIdentifierDidChange != nil {
+		fn := config.ContentKeySessionContentProtectionSessionIdentifierDidChange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySessionContentProtectionSessionIdentifierDidChange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySessionContentProtectionSessionIdentifierDidChange:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				fn(session)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ContentKeySessionContentKeyRequestDidFailWithError != nil {
+		fn := config.ContentKeySessionContentKeyRequestDidFailWithError
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySession:contentKeyRequest:didFailWithError:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID, errID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:contentKeyRequest:didFailWithError:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				keyRequest := AVContentKeyRequestFromID(keyRequestID)
+				err := foundation.NSErrorFromID(errID)
+				fn(session, keyRequest, err)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ContentKeySessionContentKeyRequestDidSucceed != nil {
+		fn := config.ContentKeySessionContentKeyRequestDidSucceed
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySession:contentKeyRequestDidSucceed:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:contentKeyRequestDidSucceed:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				keyRequest := AVContentKeyRequestFromID(keyRequestID)
+				fn(session, keyRequest)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ContentKeySessionDidGenerateExpiredSessionReport != nil {
+		fn := config.ContentKeySessionDidGenerateExpiredSessionReport
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("contentKeySessionDidGenerateExpiredSessionReport:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySessionDidGenerateExpiredSessionReport:")
+					}
+				}()
+				session := AVContentKeySessionFromID(sessionID)
+				fn(session)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("AVContentKeySessionDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewAVContentKeySessionDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVContentKeySessionDelegateObjectFromID(instance)
 }
-
-// delegateClassAVContentKeySessionDelegate holds the Objective-C classes behind
-// [NewAVContentKeySessionDelegate]. Its methods are shared by every object and find the
-// object's [AVContentKeySessionDelegateConfig] with [objc.DelegateConfig].
-var delegateClassAVContentKeySessionDelegate = objc.NewDelegateClass("AVContentKeySessionDelegate",
-	objc.DelegateMethod{
-		Selector: "contentKeySession:didProvideContentKeyRequest:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionDidProvideContentKeyRequest == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionDidProvideContentKeyRequest
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:didProvideContentKeyRequest:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			keyRequest := AVContentKeyRequestFromID(keyRequestID)
-			fn(session, keyRequest)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "contentKeySession:didProvideRenewingContentKeyRequest:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionDidProvideRenewingContentKeyRequest == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionDidProvideRenewingContentKeyRequest
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:didProvideRenewingContentKeyRequest:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			keyRequest := AVContentKeyRequestFromID(keyRequestID)
-			fn(session, keyRequest)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "contentKeySession:didProvidePersistableContentKeyRequest:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionDidProvidePersistableContentKeyRequest == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionDidProvidePersistableContentKeyRequest
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:didProvidePersistableContentKeyRequest:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			keyRequest := AVPersistableContentKeyRequestFromID(keyRequestID)
-			fn(session, keyRequest)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "contentKeySession:externalProtectionStatusDidChangeForContentKey:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, contentKeyID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionExternalProtectionStatusDidChangeForContentKey == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionExternalProtectionStatusDidChangeForContentKey
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:externalProtectionStatusDidChangeForContentKey:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			contentKey := AVContentKeyFromID(contentKeyID)
-			fn(session, contentKey)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "contentKeySession:shouldRetryContentKeyRequest:reason:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID, retryReason AVContentKeyRequestRetryReason) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionShouldRetryContentKeyRequestReason == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionShouldRetryContentKeyRequestReason
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:shouldRetryContentKeyRequest:reason:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			keyRequest := AVContentKeyRequestFromID(keyRequestID)
-			_delegateResult = fn(session, keyRequest, retryReason)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "contentKeySessionContentProtectionSessionIdentifierDidChange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionContentProtectionSessionIdentifierDidChange == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionContentProtectionSessionIdentifierDidChange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySessionContentProtectionSessionIdentifierDidChange:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			fn(session)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "contentKeySession:contentKeyRequest:didFailWithError:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID, errID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionContentKeyRequestDidFailWithError == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionContentKeyRequestDidFailWithError
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:contentKeyRequest:didFailWithError:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			keyRequest := AVContentKeyRequestFromID(keyRequestID)
-			err := foundation.NSErrorFromID(errID)
-			fn(session, keyRequest, err)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "contentKeySession:contentKeyRequestDidSucceed:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, keyRequestID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionContentKeyRequestDidSucceed == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionContentKeyRequestDidSucceed
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySession:contentKeyRequestDidSucceed:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			keyRequest := AVContentKeyRequestFromID(keyRequestID)
-			fn(session, keyRequest)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "contentKeySessionDidGenerateExpiredSessionReport:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*AVContentKeySessionDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ContentKeySessionDidGenerateExpiredSessionReport == nil {
-				return
-			}
-			fn := _delegateConfig.ContentKeySessionDidGenerateExpiredSessionReport
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("AVContentKeySessionDelegate", "contentKeySessionDidGenerateExpiredSessionReport:")
-				}
-			}()
-			session := AVContentKeySessionFromID(sessionID)
-			fn(session)
-			_delegateDone = true
-		},
-	},
-)

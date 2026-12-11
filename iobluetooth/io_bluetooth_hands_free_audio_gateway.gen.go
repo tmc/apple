@@ -130,12 +130,8 @@ func NewIOBluetoothHandsFreeAudioGateway() IOBluetoothHandsFreeAudioGateway {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothHandsFreeAudioGateway] instead.
-//
-//go:fix inline
-func NewBluetoothHandsFreeAudioGateway() IOBluetoothHandsFreeAudioGateway {
-	return NewIOBluetoothHandsFreeAudioGateway()
-}
+// Deprecated: use NewIOBluetoothHandsFreeAudioGateway instead.
+var NewBluetoothHandsFreeAudioGateway = NewIOBluetoothHandsFreeAudioGateway
 
 // Creates an object that controls a connected Bluetooth hands-free phone or
 // headset.
@@ -152,12 +148,8 @@ func NewIOBluetoothHandsFreeAudioGatewayWithDeviceDelegate(device IIOBluetoothDe
 	return IOBluetoothHandsFreeAudioGatewayFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothHandsFreeAudioGatewayWithDeviceDelegate] instead.
-//
-//go:fix inline
-func NewBluetoothHandsFreeAudioGatewayWithDeviceDelegate(device IIOBluetoothDevice, inDelegate objectivec.IObject) IOBluetoothHandsFreeAudioGateway {
-	return NewIOBluetoothHandsFreeAudioGatewayWithDeviceDelegate(device, inDelegate)
-}
+// Deprecated: use NewIOBluetoothHandsFreeAudioGatewayWithDeviceDelegate instead.
+var NewBluetoothHandsFreeAudioGatewayWithDeviceDelegate = NewIOBluetoothHandsFreeAudioGatewayWithDeviceDelegate
 
 // Sends a request to the Bluetooth device to show or update a status
 // indicator.

@@ -149,12 +149,8 @@ func NewAVAssetResourceLoader() AVAssetResourceLoader {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetResourceLoader] instead.
-//
-//go:fix inline
-func NewAssetResourceLoader() AVAssetResourceLoader {
-	return NewAVAssetResourceLoader()
-}
+// Deprecated: use NewAVAssetResourceLoader instead.
+var NewAssetResourceLoader = NewAVAssetResourceLoader
 
 // Sets the delegate and dispatch queue to use with the resource loader.
 //

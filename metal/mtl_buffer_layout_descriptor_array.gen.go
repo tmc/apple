@@ -106,12 +106,8 @@ func NewMTLBufferLayoutDescriptorArray() MTLBufferLayoutDescriptorArray {
 	return rv
 }
 
-// Deprecated: Use [NewMTLBufferLayoutDescriptorArray] instead.
-//
-//go:fix inline
-func NewBufferLayoutDescriptorArray() MTLBufferLayoutDescriptorArray {
-	return NewMTLBufferLayoutDescriptorArray()
-}
+// Deprecated: use NewMTLBufferLayoutDescriptorArray instead.
+var NewBufferLayoutDescriptorArray = NewMTLBufferLayoutDescriptorArray
 
 // Returns the state of the specified buffer layout.
 //

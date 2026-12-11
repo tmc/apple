@@ -86,12 +86,9 @@ func (cc CKFetchRecordChangesOperationClass) Alloc() CKFetchRecordChangesOperati
 //
 // # Processing the Fetch Record Changes Results
 //
-//   - [CKFetchRecordChangesOperation.RecordChangedBlock]: The block to execute with the contents of a changed record.
-//   - [CKFetchRecordChangesOperation.SetRecordChangedBlock]
-//   - [CKFetchRecordChangesOperation.RecordWithIDWasDeletedBlock]: The block to execute with the ID of a deleted record.
-//   - [CKFetchRecordChangesOperation.SetRecordWithIDWasDeletedBlock]
-//   - [CKFetchRecordChangesOperation.FetchRecordChangesCompletionBlock]: The block to execute when the system finishes processing all changes.
-//   - [CKFetchRecordChangesOperation.SetFetchRecordChangesCompletionBlock]
+//   - [CKFetchRecordChangesOperation.SetRecordChangedBlock]: The block to execute with the contents of a changed record.
+//   - [CKFetchRecordChangesOperation.SetRecordWithIDWasDeletedBlock]: The block to execute with the ID of a deleted record.
+//   - [CKFetchRecordChangesOperation.SetFetchRecordChangesCompletionBlock]: The block to execute when the system finishes processing all changes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordChangesOperation
 //
@@ -127,12 +124,9 @@ func CKFetchRecordChangesOperationFromID(id objc.ID) CKFetchRecordChangesOperati
 //
 // # Processing the Fetch Record Changes Results
 //
-//   - [ICKFetchRecordChangesOperation.RecordChangedBlock]: The block to execute with the contents of a changed record.
-//   - [ICKFetchRecordChangesOperation.SetRecordChangedBlock]
-//   - [ICKFetchRecordChangesOperation.RecordWithIDWasDeletedBlock]: The block to execute with the ID of a deleted record.
-//   - [ICKFetchRecordChangesOperation.SetRecordWithIDWasDeletedBlock]
-//   - [ICKFetchRecordChangesOperation.FetchRecordChangesCompletionBlock]: The block to execute when the system finishes processing all changes.
-//   - [ICKFetchRecordChangesOperation.SetFetchRecordChangesCompletionBlock]
+//   - [ICKFetchRecordChangesOperation.SetRecordChangedBlock]: The block to execute with the contents of a changed record.
+//   - [ICKFetchRecordChangesOperation.SetRecordWithIDWasDeletedBlock]: The block to execute with the ID of a deleted record.
+//   - [ICKFetchRecordChangesOperation.SetFetchRecordChangesCompletionBlock]: The block to execute when the system finishes processing all changes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordChangesOperation
 type ICKFetchRecordChangesOperation interface {
@@ -158,13 +152,10 @@ type ICKFetchRecordChangesOperation interface {
 	// Topic: Processing the Fetch Record Changes Results
 
 	// The block to execute with the contents of a changed record.
-	RecordChangedBlock() CKRecordHandler
 	SetRecordChangedBlock(value CKRecordHandler)
 	// The block to execute with the ID of a deleted record.
-	RecordWithIDWasDeletedBlock() CKRecordIDHandler
 	SetRecordWithIDWasDeletedBlock(value CKRecordIDHandler)
 	// The block to execute when the system finishes processing all changes.
-	FetchRecordChangesCompletionBlock() CKServerChangeTokenDataErrorHandler
 	SetFetchRecordChangesCompletionBlock(value CKServerChangeTokenDataErrorHandler)
 }
 
@@ -358,11 +349,6 @@ func (c CKFetchRecordChangesOperation) MoreComing() bool {
 // the operation or submitting it to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordChangesOperation/recordChangedBlock
-func (c CKFetchRecordChangesOperation) RecordChangedBlock() CKRecordHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordChangedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchRecordChangesOperation) SetRecordChangedBlock(value CKRecordHandler) {
 	block, cleanup := NewCKRecordBlock(value)
 	defer cleanup()
@@ -387,11 +373,6 @@ func (c CKFetchRecordChangesOperation) SetRecordChangedBlock(value CKRecordHandl
 // the operation or submitting it to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordChangesOperation/recordWithIDWasDeletedBlock
-func (c CKFetchRecordChangesOperation) RecordWithIDWasDeletedBlock() CKRecordIDHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordWithIDWasDeletedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchRecordChangesOperation) SetRecordWithIDWasDeletedBlock(value CKRecordIDHandler) {
 	block, cleanup := NewCKRecordIDBlock(value)
 	defer cleanup()
@@ -428,11 +409,6 @@ func (c CKFetchRecordChangesOperation) SetRecordWithIDWasDeletedBlock(value CKRe
 // the operation or submitting the operation object to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordChangesOperation/fetchRecordChangesCompletionBlock
-func (c CKFetchRecordChangesOperation) FetchRecordChangesCompletionBlock() CKServerChangeTokenDataErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchRecordChangesCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKFetchRecordChangesOperation) SetFetchRecordChangesCompletionBlock(value CKServerChangeTokenDataErrorHandler) {
 	block, cleanup := NewCKServerChangeTokenDataErrorBlock(value)
 	defer cleanup()

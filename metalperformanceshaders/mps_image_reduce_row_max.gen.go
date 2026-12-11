@@ -86,12 +86,8 @@ func NewMPSImageReduceRowMax() MPSImageReduceRowMax {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageReduceRowMax] instead.
-//
-//go:fix inline
-func NewImageReduceRowMax() MPSImageReduceRowMax {
-	return NewMPSImageReduceRowMax()
-}
+// Deprecated: use NewMPSImageReduceRowMax instead.
+var NewImageReduceRowMax = NewMPSImageReduceRowMax
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMax {
@@ -100,12 +96,8 @@ func NewMPSImageReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSImageRedu
 	return MPSImageReduceRowMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceRowMaxWithCoder] instead.
-//
-//go:fix inline
-func NewImageReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMax {
-	return NewMPSImageReduceRowMaxWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageReduceRowMaxWithCoder instead.
+var NewImageReduceRowMaxWithCoder = NewMPSImageReduceRowMaxWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMax {
@@ -114,12 +106,8 @@ func NewMPSImageReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSImageReduceRowMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceRowMaxWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMax {
-	return NewMPSImageReduceRowMaxWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageReduceRowMaxWithCoderDevice instead.
+var NewImageReduceRowMaxWithCoderDevice = NewMPSImageReduceRowMaxWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceRowMax/init(device:)
 func NewMPSImageReduceRowMaxWithDevice(device metal.MTLDevice) MPSImageReduceRowMax {
@@ -128,9 +116,5 @@ func NewMPSImageReduceRowMaxWithDevice(device metal.MTLDevice) MPSImageReduceRow
 	return MPSImageReduceRowMaxFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceRowMaxWithDevice] instead.
-//
-//go:fix inline
-func NewImageReduceRowMaxWithDevice(device metal.MTLDevice) MPSImageReduceRowMax {
-	return NewMPSImageReduceRowMaxWithDevice(device)
-}
+// Deprecated: use NewMPSImageReduceRowMaxWithDevice instead.
+var NewImageReduceRowMaxWithDevice = NewMPSImageReduceRowMaxWithDevice

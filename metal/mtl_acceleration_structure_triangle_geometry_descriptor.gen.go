@@ -196,12 +196,8 @@ func NewMTLAccelerationStructureTriangleGeometryDescriptor() MTLAccelerationStru
 	return rv
 }
 
-// Deprecated: Use [NewMTLAccelerationStructureTriangleGeometryDescriptor] instead.
-//
-//go:fix inline
-func NewAccelerationStructureTriangleGeometryDescriptor() MTLAccelerationStructureTriangleGeometryDescriptor {
-	return NewMTLAccelerationStructureTriangleGeometryDescriptor()
-}
+// Deprecated: use NewMTLAccelerationStructureTriangleGeometryDescriptor instead.
+var NewAccelerationStructureTriangleGeometryDescriptor = NewMTLAccelerationStructureTriangleGeometryDescriptor
 
 // Creates a new triangle descriptor.
 //

@@ -37,7 +37,12 @@ func NewCKApplicationPermissionBlock(handler CKApplicationPermissionBlock) (objc
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive CKApplicationPermissionStatus, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitive CKApplicationPermissionStatus, extra0ID objc.ID) {
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -775,7 +780,17 @@ func NewCKSharePreparationCompletionHandlerBlock(handler CKSharePreparationCompl
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive CKShare, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
+		var primitive CKShare
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = CKShareFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }

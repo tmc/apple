@@ -86,12 +86,8 @@ func NewMPSNNReduceRowMean() MPSNNReduceRowMean {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReduceRowMean] instead.
-//
-//go:fix inline
-func NewReduceRowMean() MPSNNReduceRowMean {
-	return NewMPSNNReduceRowMean()
-}
+// Deprecated: use NewMPSNNReduceRowMean instead.
+var NewReduceRowMean = NewMPSNNReduceRowMean
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMean {
@@ -100,12 +96,8 @@ func NewMPSNNReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRow
 	return MPSNNReduceRowMeanFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceRowMeanWithCoder] instead.
-//
-//go:fix inline
-func NewReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMean {
-	return NewMPSNNReduceRowMeanWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNReduceRowMeanWithCoder instead.
+var NewReduceRowMeanWithCoder = NewMPSNNReduceRowMeanWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowMean/init(coder:device:)
 func NewMPSNNReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMean {
@@ -114,12 +106,8 @@ func NewMPSNNReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device m
 	return MPSNNReduceRowMeanFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceRowMeanWithCoderDevice] instead.
-//
-//go:fix inline
-func NewReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMean {
-	return NewMPSNNReduceRowMeanWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNReduceRowMeanWithCoderDevice instead.
+var NewReduceRowMeanWithCoderDevice = NewMPSNNReduceRowMeanWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowMean/init(device:)
 func NewMPSNNReduceRowMeanWithDevice(device metal.MTLDevice) MPSNNReduceRowMean {
@@ -128,9 +116,5 @@ func NewMPSNNReduceRowMeanWithDevice(device metal.MTLDevice) MPSNNReduceRowMean 
 	return MPSNNReduceRowMeanFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceRowMeanWithDevice] instead.
-//
-//go:fix inline
-func NewReduceRowMeanWithDevice(device metal.MTLDevice) MPSNNReduceRowMean {
-	return NewMPSNNReduceRowMeanWithDevice(device)
-}
+// Deprecated: use NewMPSNNReduceRowMeanWithDevice instead.
+var NewReduceRowMeanWithDevice = NewMPSNNReduceRowMeanWithDevice

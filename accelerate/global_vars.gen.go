@@ -35,19 +35,27 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kvImage_ARGBToYpCbCrMatrix_ITU_R_601_4"); err == nil && ptr != 0 {
-		KvImage_ARGBToYpCbCrMatrix_ITU_R_601_4 = objc.ValueAt[VImage_ARGBToYpCbCrMatrix](ptr)
+		if p := objc.ValueAt[*VImage_ARGBToYpCbCrMatrix](ptr); p != nil {
+			KvImage_ARGBToYpCbCrMatrix_ITU_R_601_4 = *p
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kvImage_ARGBToYpCbCrMatrix_ITU_R_709_2"); err == nil && ptr != 0 {
-		KvImage_ARGBToYpCbCrMatrix_ITU_R_709_2 = objc.ValueAt[VImage_ARGBToYpCbCrMatrix](ptr)
+		if p := objc.ValueAt[*VImage_ARGBToYpCbCrMatrix](ptr); p != nil {
+			KvImage_ARGBToYpCbCrMatrix_ITU_R_709_2 = *p
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kvImage_YpCbCrToARGBMatrix_ITU_R_601_4"); err == nil && ptr != 0 {
-		KvImage_YpCbCrToARGBMatrix_ITU_R_601_4 = objc.ValueAt[VImage_YpCbCrToARGBMatrix](ptr)
+		if p := objc.ValueAt[*VImage_YpCbCrToARGBMatrix](ptr); p != nil {
+			KvImage_YpCbCrToARGBMatrix_ITU_R_601_4 = *p
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kvImage_YpCbCrToARGBMatrix_ITU_R_709_2"); err == nil && ptr != 0 {
-		KvImage_YpCbCrToARGBMatrix_ITU_R_709_2 = objc.ValueAt[VImage_YpCbCrToARGBMatrix](ptr)
+		if p := objc.ValueAt[*VImage_YpCbCrToARGBMatrix](ptr); p != nil {
+			KvImage_YpCbCrToARGBMatrix_ITU_R_709_2 = *p
+		}
 	}
 
 }

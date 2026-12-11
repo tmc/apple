@@ -363,12 +363,8 @@ func NewNSItemProvider() NSItemProvider {
 	return rv
 }
 
-// Deprecated: Use [NewNSItemProvider] instead.
-//
-//go:fix inline
-func NewItemProvider() NSItemProvider {
-	return NewNSItemProvider()
-}
+// Deprecated: use NewNSItemProvider instead.
+var NewItemProvider = NewNSItemProvider
 
 // Provides data-backed content from an existing file.
 //
@@ -394,12 +390,8 @@ func NewNSItemProviderWithContentsOfURL(fileURL INSURL) NSItemProvider {
 	return NSItemProviderFromID(rv)
 }
 
-// Deprecated: Use [NewNSItemProviderWithContentsOfURL] instead.
-//
-//go:fix inline
-func NewItemProviderWithContentsOfURL(fileURL INSURL) NSItemProvider {
-	return NewNSItemProviderWithContentsOfURL(fileURL)
-}
+// Deprecated: use NewNSItemProviderWithContentsOfURL instead.
+var NewItemProviderWithContentsOfURL = NewNSItemProviderWithContentsOfURL
 
 // Provides data-backed content from an existing file with the specified
 // parameters.
@@ -433,12 +425,8 @@ func NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibili
 	return NSItemProviderFromID(rv)
 }
 
-// Deprecated: Use [NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility] instead.
-//
-//go:fix inline
-func NewItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(fileURL INSURL, contentType objectivec.IObject, openInPlace bool, coordinated bool, visibility NSItemProviderRepresentationVisibility) NSItemProvider {
-	return NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(fileURL, contentType, openInPlace, coordinated, visibility)
-}
+// Deprecated: use NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility instead.
+var NewItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility = NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility
 
 // Creates an item provider with an object, according to the item provider
 // type coercion policy.
@@ -466,12 +454,8 @@ func NewNSItemProviderWithItemTypeIdentifier(item NSSecureCoding, typeIdentifier
 	return NSItemProviderFromID(rv)
 }
 
-// Deprecated: Use [NewNSItemProviderWithItemTypeIdentifier] instead.
-//
-//go:fix inline
-func NewItemProviderWithItemTypeIdentifier(item NSSecureCoding, typeIdentifier string) NSItemProvider {
-	return NewNSItemProviderWithItemTypeIdentifier(item, typeIdentifier)
-}
+// Deprecated: use NewNSItemProviderWithItemTypeIdentifier instead.
+var NewItemProviderWithItemTypeIdentifier = NewNSItemProviderWithItemTypeIdentifier
 
 // Creates a new item provider, employing a specified object’s type
 // identifiers to specify the data representations eligible for the provider
@@ -486,12 +470,8 @@ func NewNSItemProviderWithObject(object NSItemProviderWriting) NSItemProvider {
 	return NSItemProviderFromID(rv)
 }
 
-// Deprecated: Use [NewNSItemProviderWithObject] instead.
-//
-//go:fix inline
-func NewItemProviderWithObject(object NSItemProviderWriting) NSItemProvider {
-	return NewNSItemProviderWithObject(object)
-}
+// Deprecated: use NewNSItemProviderWithObject instead.
+var NewItemProviderWithObject = NewNSItemProviderWithObject
 
 // Provides data-backed content from an existing file.
 //

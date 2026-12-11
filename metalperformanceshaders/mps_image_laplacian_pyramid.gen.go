@@ -107,12 +107,8 @@ func NewMPSImageLaplacianPyramid() MPSImageLaplacianPyramid {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageLaplacianPyramid] instead.
-//
-//go:fix inline
-func NewImageLaplacianPyramid() MPSImageLaplacianPyramid {
-	return NewMPSImageLaplacianPyramid()
-}
+// Deprecated: use NewMPSImageLaplacianPyramid instead.
+var NewImageLaplacianPyramid = NewMPSImageLaplacianPyramid
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageLaplacianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacianPyramid {
@@ -121,12 +117,8 @@ func NewMPSImageLaplacianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImage
 	return MPSImageLaplacianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageLaplacianPyramidWithCoder] instead.
-//
-//go:fix inline
-func NewImageLaplacianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacianPyramid {
-	return NewMPSImageLaplacianPyramidWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageLaplacianPyramidWithCoder instead.
+var NewImageLaplacianPyramidWithCoder = NewMPSImageLaplacianPyramidWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(coder:device:)
 func NewMPSImageLaplacianPyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacianPyramid {
@@ -135,12 +127,8 @@ func NewMPSImageLaplacianPyramidWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSImageLaplacianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageLaplacianPyramidWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageLaplacianPyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacianPyramid {
-	return NewMPSImageLaplacianPyramidWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageLaplacianPyramidWithCoderDevice instead.
+var NewImageLaplacianPyramidWithCoderDevice = NewMPSImageLaplacianPyramidWithCoderDevice
 
 // Initializes a downwards 5-tap image pyramid with the default filter kernel
 // and device.
@@ -163,12 +151,8 @@ func NewMPSImageLaplacianPyramidWithDevice(device metal.MTLDevice) MPSImageLapla
 	return MPSImageLaplacianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageLaplacianPyramidWithDevice] instead.
-//
-//go:fix inline
-func NewImageLaplacianPyramidWithDevice(device metal.MTLDevice) MPSImageLaplacianPyramid {
-	return NewMPSImageLaplacianPyramidWithDevice(device)
-}
+// Deprecated: use NewMPSImageLaplacianPyramidWithDevice instead.
+var NewImageLaplacianPyramidWithDevice = NewMPSImageLaplacianPyramidWithDevice
 
 // Initialize a downwards 5-tap image pyramid with a central weight parameter
 // and device.
@@ -190,12 +174,8 @@ func NewMPSImageLaplacianPyramidWithDeviceCenterWeight(device metal.MTLDevice, c
 	return MPSImageLaplacianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageLaplacianPyramidWithDeviceCenterWeight] instead.
-//
-//go:fix inline
-func NewImageLaplacianPyramidWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImageLaplacianPyramid {
-	return NewMPSImageLaplacianPyramidWithDeviceCenterWeight(device, centerWeight)
-}
+// Deprecated: use NewMPSImageLaplacianPyramidWithDeviceCenterWeight instead.
+var NewImageLaplacianPyramidWithDeviceCenterWeight = NewMPSImageLaplacianPyramidWithDeviceCenterWeight
 
 // Initialize a downwards n-tap image pyramid with a custom filter kernel and
 // device.
@@ -220,12 +200,8 @@ func NewMPSImageLaplacianPyramidWithDeviceKernelWidthKernelHeightWeights(device 
 	return MPSImageLaplacianPyramidFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageLaplacianPyramidWithDeviceKernelWidthKernelHeightWeights] instead.
-//
-//go:fix inline
-func NewImageLaplacianPyramidWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageLaplacianPyramid {
-	return NewMPSImageLaplacianPyramidWithDeviceKernelWidthKernelHeightWeights(device, kernelWidth, kernelHeight, kernelWeights)
-}
+// Deprecated: use NewMPSImageLaplacianPyramidWithDeviceKernelWidthKernelHeightWeights instead.
+var NewImageLaplacianPyramidWithDeviceKernelWidthKernelHeightWeights = NewMPSImageLaplacianPyramidWithDeviceKernelWidthKernelHeightWeights
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageLaplacianPyramid/laplacianBias
 func (i MPSImageLaplacianPyramid) LaplacianBias() float32 {

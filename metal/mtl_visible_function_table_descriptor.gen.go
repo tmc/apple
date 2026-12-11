@@ -101,12 +101,8 @@ func NewMTLVisibleFunctionTableDescriptor() MTLVisibleFunctionTableDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLVisibleFunctionTableDescriptor] instead.
-//
-//go:fix inline
-func NewVisibleFunctionTableDescriptor() MTLVisibleFunctionTableDescriptor {
-	return NewMTLVisibleFunctionTableDescriptor()
-}
+// Deprecated: use NewMTLVisibleFunctionTableDescriptor instead.
+var NewVisibleFunctionTableDescriptor = NewMTLVisibleFunctionTableDescriptor
 
 // Creates a default visible function table descriptor.
 //

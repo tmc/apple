@@ -126,12 +126,8 @@ func NewAVAssetWriterInputTaggedPixelBufferGroupAdaptor() AVAssetWriterInputTagg
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetWriterInputTaggedPixelBufferGroupAdaptor] instead.
-//
-//go:fix inline
-func NewAssetWriterInputTaggedPixelBufferGroupAdaptor() AVAssetWriterInputTaggedPixelBufferGroupAdaptor {
-	return NewAVAssetWriterInputTaggedPixelBufferGroupAdaptor()
-}
+// Deprecated: use NewAVAssetWriterInputTaggedPixelBufferGroupAdaptor instead.
+var NewAssetWriterInputTaggedPixelBufferGroupAdaptor = NewAVAssetWriterInputTaggedPixelBufferGroupAdaptor
 
 // Creates an object that appends tagged buffer groups to an asset writer
 // input.
@@ -158,14 +154,14 @@ func NewAssetWriterInputTaggedPixelBufferGroupAdaptor() AVAssetWriterInputTagged
 // To specify the pixel format type, the pixel buffer attributes dictionary
 // should contain a value for [kCVPixelBufferPixelFormatTypeKey]. For example,
 // specify a format of [kCVPixelFormatType_32BGRA] for 8-bit-per-channel BGRA.
-// See [append(_:withPresentationTime:)] in
-// [AVAssetWriterInputPixelBufferAdaptor] for more information on choosing a
-// pixel format.
+// See
+// [AVAssetWriterInputPixelBufferAdaptor.AppendPixelBufferWithPresentationTime]
+// in [AVAssetWriterInputPixelBufferAdaptor] for more information on choosing
+// a pixel format.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputTaggedPixelBufferGroupAdaptor/init(assetWriterInput:sourcePixelBufferAttributes:)
 //
 // [video]: https://developer.apple.com/documentation/AVFoundation/AVMediaType/video
-// [append(_:withPresentationTime:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputPixelBufferAdaptor/append(_:withPresentationTime:)
 // [kCVPixelBufferPixelFormatTypeKey]: https://developer.apple.com/documentation/CoreVideo/kCVPixelBufferPixelFormatTypeKey
 // [kCVPixelFormatType_32BGRA]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_32BGRA
 func NewAVAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes(input IAVAssetWriterInput, sourcePixelBufferAttributes foundation.INSDictionary) AVAssetWriterInputTaggedPixelBufferGroupAdaptor {
@@ -174,12 +170,8 @@ func NewAVAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourc
 	return AVAssetWriterInputTaggedPixelBufferGroupAdaptorFromID(rv)
 }
 
-// Deprecated: Use [NewAVAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes] instead.
-//
-//go:fix inline
-func NewAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes(input IAVAssetWriterInput, sourcePixelBufferAttributes foundation.INSDictionary) AVAssetWriterInputTaggedPixelBufferGroupAdaptor {
-	return NewAVAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes(input, sourcePixelBufferAttributes)
-}
+// Deprecated: use NewAVAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes instead.
+var NewAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes = NewAVAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes
 
 // Returns a new object that appends tagged buffer groups to an asset writer
 // input.
@@ -210,14 +202,14 @@ func NewAssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourceP
 // To specify the pixel format type, the pixel buffer attributes dictionary
 // should contain a value for [kCVPixelBufferPixelFormatTypeKey]. For example,
 // specify a format of [kCVPixelFormatType_32BGRA] for 8-bit-per-channel BGRA.
-// See [append(_:withPresentationTime:)] in
-// [AVAssetWriterInputPixelBufferAdaptor] for more information on choosing a
-// pixel format.
+// See
+// [AVAssetWriterInputPixelBufferAdaptor.AppendPixelBufferWithPresentationTime]
+// in [AVAssetWriterInputPixelBufferAdaptor] for more information on choosing
+// a pixel format.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputTaggedPixelBufferGroupAdaptor/assetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInput:sourcePixelBufferAttributes:
 //
 // [video]: https://developer.apple.com/documentation/AVFoundation/AVMediaType/video
-// [append(_:withPresentationTime:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputPixelBufferAdaptor/append(_:withPresentationTime:)
 // [kCVPixelBufferPixelFormatTypeKey]: https://developer.apple.com/documentation/CoreVideo/kCVPixelBufferPixelFormatTypeKey
 // [kCVPixelFormatType_32BGRA]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_32BGRA
 func (_AVAssetWriterInputTaggedPixelBufferGroupAdaptorClass AVAssetWriterInputTaggedPixelBufferGroupAdaptorClass) AssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes(input IAVAssetWriterInput, sourcePixelBufferAttributes foundation.INSDictionary) AVAssetWriterInputTaggedPixelBufferGroupAdaptor {
@@ -247,16 +239,15 @@ func (a AVAssetWriterInputTaggedPixelBufferGroupAdaptor) SourcePixelBufferAttrib
 // using this pool with the [CVPixelBufferPoolCreatePixelBuffer(_:_:_:)]
 // function.
 //
-// The value of this property is `nil` before you call [startWriting()] on the
-// associated [AVAssetWriter] object. Query this property after writing starts
-// to retrieve a `non-nil` value.
+// The value of this property is `nil` before you call
+// [AVAssetWriter.StartWriting] on the associated [AVAssetWriter] object.
+// Query this property after writing starts to retrieve a `non-nil` value.
 //
 // This property is not key value observable.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputTaggedPixelBufferGroupAdaptor/pixelBufferPool
 //
 // [CVPixelBufferPoolCreatePixelBuffer(_:_:_:)]: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolCreatePixelBuffer(_:_:_:)
-// [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
 func (a AVAssetWriterInputTaggedPixelBufferGroupAdaptor) PixelBufferPool() corevideo.CVImageBufferRef {
 	rv := objc.Send[corevideo.CVImageBufferRef](a.ID, objc.Sel("pixelBufferPool"))
 	return corevideo.CVImageBufferRef(rv)

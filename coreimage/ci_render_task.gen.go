@@ -106,12 +106,8 @@ func NewCIRenderTask() CIRenderTask {
 	return rv
 }
 
-// Deprecated: Use [NewCIRenderTask] instead.
-//
-//go:fix inline
-func NewRenderTask() CIRenderTask {
-	return NewCIRenderTask()
-}
+// Deprecated: use NewCIRenderTask instead.
+var NewRenderTask = NewCIRenderTask
 
 // Waits until the [CIRenderTask] finishes and returns.
 //

@@ -6,7 +6,6 @@ import (
 	"context"
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -61,12 +60,10 @@ func (ac AVPlayerItemIntegratedTimelineClass) Alloc() AVPlayerItemIntegratedTime
 //
 // # Inspecting the time and date
 //
-//   - [AVPlayerItemIntegratedTimeline.CurrentTime]: The current time on the integrated timeline.
 //   - [AVPlayerItemIntegratedTimeline.CurrentDate]: The current date of playback.
 //
 // # Seeking
 //
-//   - [AVPlayerItemIntegratedTimeline.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler]: Seeks to a particular time in the integrated time domain.
 //   - [AVPlayerItemIntegratedTimeline.SeekToDateCompletionHandler]: Seeks to a particular date in the integrated time domain.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline
@@ -93,12 +90,10 @@ func AVPlayerItemIntegratedTimelineFromID(id objc.ID) AVPlayerItemIntegratedTime
 //
 // # Inspecting the time and date
 //
-//   - [IAVPlayerItemIntegratedTimeline.CurrentTime]: The current time on the integrated timeline.
 //   - [IAVPlayerItemIntegratedTimeline.CurrentDate]: The current date of playback.
 //
 // # Seeking
 //
-//   - [IAVPlayerItemIntegratedTimeline.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler]: Seeks to a particular time in the integrated time domain.
 //   - [IAVPlayerItemIntegratedTimeline.SeekToDateCompletionHandler]: Seeks to a particular date in the integrated time domain.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline
@@ -112,15 +107,11 @@ type IAVPlayerItemIntegratedTimeline interface {
 
 	// Topic: Inspecting the time and date
 
-	// The current time on the integrated timeline.
-	CurrentTime() coremedia.CMTime
 	// The current date of playback.
 	CurrentDate() foundation.NSDate
 
 	// Topic: Seeking
 
-	// Seeks to a particular time in the integrated time domain.
-	SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler)
 	// Seeks to a particular date in the integrated time domain.
 	SeekToDateCompletionHandler(date foundation.NSDate, completionHandler BoolHandler)
 
@@ -149,29 +140,8 @@ func NewAVPlayerItemIntegratedTimeline() AVPlayerItemIntegratedTimeline {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerItemIntegratedTimeline] instead.
-//
-//go:fix inline
-func NewPlayerItemIntegratedTimeline() AVPlayerItemIntegratedTimeline {
-	return NewAVPlayerItemIntegratedTimeline()
-}
-
-// Seeks to a particular time in the integrated time domain.
-//
-// time: A time represented in the integrated time domain.
-//
-// toleranceBefore: A tolerance before the target time to allow.
-//
-// toleranceAfter: A tolerance after the target time to allow.
-//
-// completionHandler: A callback the system invokes after the seek completes. It passes a Boolean
-// value of `true` if the playhead moved to the new time.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/seek(to:toleranceBefore:toleranceAfter:completionHandler:)
-func (p AVPlayerItemIntegratedTimeline) SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler) {
-	_block3, _ := NewBoolBlock(completionHandler)
-	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
-}
+// Deprecated: use NewAVPlayerItemIntegratedTimeline instead.
+var NewPlayerItemIntegratedTimeline = NewAVPlayerItemIntegratedTimeline
 
 // Seeks to a particular date in the integrated time domain.
 //
@@ -182,7 +152,8 @@ func (p AVPlayerItemIntegratedTimeline) SeekToTimeToleranceBeforeToleranceAfterC
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/seek(to:completionHandler:)
 func (p AVPlayerItemIntegratedTimeline) SeekToDateCompletionHandler(date foundation.NSDate, completionHandler BoolHandler) {
-	_block1, _ := NewBoolBlock(completionHandler)
+	_block1, _cleanup1 := NewBoolBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](p.ID, objc.Sel("seekToDate:completionHandler:"), date, _block1)
 }
 
@@ -191,7 +162,8 @@ func (p AVPlayerItemIntegratedTimeline) SeekToDateCompletionHandler(date foundat
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/addBoundaryTimeObserverForSegment:offsetsIntoSegment:queue:usingBlock:
 func (p AVPlayerItemIntegratedTimeline) AddBoundaryTimeObserverForSegmentOffsetsIntoSegmentQueueUsingBlock(segment IAVPlayerItemSegment, offsetsIntoSegment foundation.INSArray, queue dispatch.Queue, block BoolHandler) AVPlayerItemIntegratedTimelineObserver {
-	_block3, _ := NewBoolBlock(block)
+	_block3, _cleanup3 := NewBoolBlock(block)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("addBoundaryTimeObserverForSegment:offsetsIntoSegment:queue:usingBlock:"), segment, offsetsIntoSegment, uintptr(queue.Handle()), _block3)
 	return AVPlayerItemIntegratedTimelineObserverObjectFromID(rv)
 }
@@ -217,19 +189,6 @@ func (p AVPlayerItemIntegratedTimeline) CurrentSnapshot() IAVPlayerItemIntegrate
 	return AVPlayerItemIntegratedTimelineSnapshotFromID(objc.ID(rv))
 }
 
-// The current time on the integrated timeline.
-//
-// # Discussion
-//
-// During playback of interstitial events that occupy a single point, this
-// value doesn’t change.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/currentTime
-func (p AVPlayerItemIntegratedTimeline) CurrentTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("currentTime"))
-	return coremedia.CMTime(rv)
-}
-
 // The current date of playback.
 //
 // # Discussion
@@ -238,23 +197,8 @@ func (p AVPlayerItemIntegratedTimeline) CurrentTime() coremedia.CMTime {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/currentDate
 func (p AVPlayerItemIntegratedTimeline) CurrentDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("currentDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-
-// SeekToTimeToleranceBeforeToleranceAfter is a synchronous wrapper around [AVPlayerItemIntegratedTimeline.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p AVPlayerItemIntegratedTimeline) SeekToTimeToleranceBeforeToleranceAfter(ctx context.Context, time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
-	}
+	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("currentDate"))
+	return foundation.NSDate(rv)
 }
 
 // SeekToDate is a synchronous wrapper around [AVPlayerItemIntegratedTimeline.SeekToDateCompletionHandler].

@@ -155,7 +155,7 @@ type IInputStream interface {
 	// Reads up to a given number of bytes into a given buffer.
 	ReadMaxLength(buffer *uint8, len_ uint) int
 	// Returns by reference a pointer to a read buffer and, by reference, the number of bytes available, and returns a Boolean value that indicates whether the buffer is available.
-	GetBufferLength(buffer **uint8) (uint, bool)
+	GetBufferLength(buffer *uint8) (uint, bool)
 	// A Boolean value that indicates whether the receiver has bytes available to read.
 	HasBytesAvailable() bool
 }
@@ -199,12 +199,8 @@ func NewNSInputStreamWithData(data INSData) InputStream {
 	return InputStreamFromID(rv)
 }
 
-// Deprecated: Use [NewNSInputStreamWithData] instead.
-//
-//go:fix inline
-func NewInputStreamWithData(data INSData) InputStream {
-	return NewNSInputStreamWithData(data)
-}
+// Deprecated: use NewNSInputStreamWithData instead.
+var NewInputStreamWithData = NewNSInputStreamWithData
 
 // Initializes and returns an [NSInputStream] object that reads data from the
 // file at a given path.
@@ -227,12 +223,8 @@ func NewNSInputStreamWithFileAtPath(path string) InputStream {
 	return InputStreamFromID(rv)
 }
 
-// Deprecated: Use [NewNSInputStreamWithFileAtPath] instead.
-//
-//go:fix inline
-func NewInputStreamWithFileAtPath(path string) InputStream {
-	return NewNSInputStreamWithFileAtPath(path)
-}
+// Deprecated: use NewNSInputStreamWithFileAtPath instead.
+var NewInputStreamWithFileAtPath = NewNSInputStreamWithFileAtPath
 
 // Initializes and returns an [NSInputStream] object that reads data from the
 // file at a given URL.
@@ -255,12 +247,8 @@ func NewNSInputStreamWithURL(url INSURL) InputStream {
 	return InputStreamFromID(rv)
 }
 
-// Deprecated: Use [NewNSInputStreamWithURL] instead.
-//
-//go:fix inline
-func NewInputStreamWithURL(url INSURL) InputStream {
-	return NewNSInputStreamWithURL(url)
-}
+// Deprecated: use NewNSInputStreamWithURL instead.
+var NewInputStreamWithURL = NewNSInputStreamWithURL
 
 // Initializes and returns an [NSInputStream] object for reading from a given
 // [NSData] object.
@@ -364,7 +352,7 @@ func (i InputStream) ReadMaxLength(buffer *uint8, len_ uint) int {
 // appropriate for the stream type.
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/getBuffer(_:length:)
-func (i InputStream) GetBufferLength(buffer **uint8) (uint, bool) {
+func (i InputStream) GetBufferLength(buffer *uint8) (uint, bool) {
 	var len_ uint
 	rv := objc.Send[bool](i.ID, objc.Sel("getBuffer:length:"), buffer, unsafe.Pointer(&len_))
 	return len_, rv

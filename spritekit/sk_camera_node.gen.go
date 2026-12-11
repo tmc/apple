@@ -108,12 +108,8 @@ func NewSKCameraNode() SKCameraNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKCameraNode] instead.
-//
-//go:fix inline
-func NewCameraNode() SKCameraNode {
-	return NewSKCameraNode()
-}
+// Deprecated: use NewSKCameraNode instead.
+var NewCameraNode = NewSKCameraNode
 
 // Called when a node is initialized from an .sks file.
 //
@@ -124,12 +120,8 @@ func NewSKCameraNodeWithCoder(aDecoder foundation.INSCoder) SKCameraNode {
 	return SKCameraNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKCameraNodeWithCoder] instead.
-//
-//go:fix inline
-func NewCameraNodeWithCoder(aDecoder foundation.INSCoder) SKCameraNode {
-	return NewSKCameraNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKCameraNodeWithCoder instead.
+var NewCameraNodeWithCoder = NewSKCameraNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -154,12 +146,8 @@ func NewSKCameraNodeWithFileNamed(filename string) SKCameraNode {
 	return SKCameraNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKCameraNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewCameraNodeWithFileNamed(filename string) SKCameraNode {
-	return NewSKCameraNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKCameraNodeWithFileNamed instead.
+var NewCameraNodeWithFileNamed = NewSKCameraNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCameraNode, error) {
@@ -175,12 +163,8 @@ func NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError(filename string, cl
 	return SKCameraNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewCameraNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCameraNode, error) {
-	return NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewCameraNodeWithFileNamedSecurelyWithClassesAndError = NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError
 
 // Finds nodes that are visible in the camera’s viewport.
 //

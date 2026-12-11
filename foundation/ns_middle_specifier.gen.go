@@ -90,12 +90,8 @@ func NewNSMiddleSpecifier() NSMiddleSpecifier {
 	return rv
 }
 
-// Deprecated: Use [NewNSMiddleSpecifier] instead.
-//
-//go:fix inline
-func NewMiddleSpecifier() NSMiddleSpecifier {
-	return NewNSMiddleSpecifier()
-}
+// Deprecated: use NewNSMiddleSpecifier instead.
+var NewMiddleSpecifier = NewNSMiddleSpecifier
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
 func NewNSMiddleSpecifierWithCoder(inCoder INSCoder) NSMiddleSpecifier {
@@ -104,12 +100,8 @@ func NewNSMiddleSpecifierWithCoder(inCoder INSCoder) NSMiddleSpecifier {
 	return NSMiddleSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSMiddleSpecifierWithCoder] instead.
-//
-//go:fix inline
-func NewMiddleSpecifierWithCoder(inCoder INSCoder) NSMiddleSpecifier {
-	return NewNSMiddleSpecifierWithCoder(inCoder)
-}
+// Deprecated: use NewNSMiddleSpecifierWithCoder instead.
+var NewMiddleSpecifierWithCoder = NewNSMiddleSpecifierWithCoder
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -134,12 +126,8 @@ func NewNSMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey(clas
 	return NSMiddleSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
-//
-//go:fix inline
-func NewMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSMiddleSpecifier {
-	return NewNSMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
-}
+// Deprecated: use NewNSMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
+var NewMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -160,9 +148,5 @@ func NewNSMiddleSpecifierWithContainerSpecifierKey(container INSScriptObjectSpec
 	return NSMiddleSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSMiddleSpecifierWithContainerSpecifierKey] instead.
-//
-//go:fix inline
-func NewMiddleSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSMiddleSpecifier {
-	return NewNSMiddleSpecifierWithContainerSpecifierKey(container, property)
-}
+// Deprecated: use NewNSMiddleSpecifierWithContainerSpecifierKey instead.
+var NewMiddleSpecifierWithContainerSpecifierKey = NewNSMiddleSpecifierWithContainerSpecifierKey

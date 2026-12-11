@@ -221,12 +221,8 @@ func NewNSURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cach
 	return URLProtocolFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLProtocolWithRequestCachedResponseClient] instead.
-//
-//go:fix inline
-func NewURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
-	return NewNSURLProtocolWithRequestCachedResponseClient(request, cachedResponse, client)
-}
+// Deprecated: use NewNSURLProtocolWithRequestCachedResponseClient instead.
+var NewURLProtocolWithRequestCachedResponseClient = NewNSURLProtocolWithRequestCachedResponseClient
 
 // Creates a URL protocol instance to handle the task.
 //
@@ -259,12 +255,8 @@ func NewNSURLProtocolWithTaskCachedResponseClient(task INSURLSessionTask, cached
 	return URLProtocolFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLProtocolWithTaskCachedResponseClient] instead.
-//
-//go:fix inline
-func NewURLProtocolWithTaskCachedResponseClient(task INSURLSessionTask, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
-	return NewNSURLProtocolWithTaskCachedResponseClient(task, cachedResponse, client)
-}
+// Deprecated: use NewNSURLProtocolWithTaskCachedResponseClient instead.
+var NewURLProtocolWithTaskCachedResponseClient = NewNSURLProtocolWithTaskCachedResponseClient
 
 // Creates a URL protocol instance to handle the request.
 //

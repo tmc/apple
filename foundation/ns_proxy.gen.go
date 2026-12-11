@@ -175,12 +175,8 @@ func NewNSProxy() NSProxy {
 	return rv
 }
 
-// Deprecated: Use [NewNSProxy] instead.
-//
-//go:fix inline
-func NewProxy() NSProxy {
-	return NewNSProxy()
-}
+// Deprecated: use NewNSProxy instead.
+var NewProxy = NewNSProxy
 
 // Deallocates the memory occupied by the receiver.
 //

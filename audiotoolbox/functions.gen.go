@@ -4,6 +4,8 @@ package audiotoolbox
 
 import (
 	"fmt"
+	"math"
+	"runtime"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -13,6 +15,7 @@ import (
 	"github.com/tmc/apple/coremidi"
 	"github.com/tmc/apple/coreservices"
 	"github.com/tmc/apple/dispatch"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/os"
 )
@@ -107,6 +110,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the AudioToolbox C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the AudioToolbox C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the AudioToolbox symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -133,22 +150,25 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _aUEventListenerAddEventType func(inListener AUEventListenerRef, inObject unsafe.Pointer, inEvent *AudioUnitEvent) int32
+var _aUEventListenerAddEventTypeSymbol uintptr
 var _aUEventListenerAddEventTypeErr error
 
 // TryAUEventListenerAddEventType is like [AUEventListenerAddEventType] but returns an error
 // instead of panicking if AUEventListenerAddEventType is unavailable at run time.
 func TryAUEventListenerAddEventType(inListener AUEventListenerRef, inObject unsafe.Pointer, inEvent *AudioUnitEvent) (int32, error) {
-	if _aUEventListenerAddEventType == nil {
+	if _aUEventListenerAddEventTypeSymbol == 0 {
 		return 0, symbolCallError("AUEventListenerAddEventType", "10.3", _aUEventListenerAddEventTypeErr)
 	}
-	return _aUEventListenerAddEventType(inListener, inObject, inEvent), nil
+	_r1 := appleffi.Call3(_aUEventListenerAddEventTypeSymbol, uintptr(inListener), uintptr(inObject), uintptr(unsafe.Pointer(inEvent)))
+	return int32(_r1), nil
 }
 
 // AUEventListenerAddEventType.
 //
 // It panics if AUEventListenerAddEventType is unavailable at run time;
 // use [TryAUEventListenerAddEventType] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUEventListenerAddEventType(_:_:_:)
 func AUEventListenerAddEventType(inListener AUEventListenerRef, inObject unsafe.Pointer, inEvent *AudioUnitEvent) int32 {
@@ -175,6 +195,8 @@ func TryAUEventListenerCreate(inProc AUEventListenerProc, inUserData unsafe.Poin
 //
 // It panics if AUEventListenerCreate is unavailable at run time;
 // use [TryAUEventListenerCreate] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUEventListenerCreate(_:_:_:_:_:_:_:)
 func AUEventListenerCreate(inProc AUEventListenerProc, inUserData unsafe.Pointer, inRunLoop corefoundation.CFRunLoopRef, inRunLoopMode corefoundation.CFStringRef, inNotificationInterval float32, inValueChangeGranularity float32, outListener *AUEventListenerRef) int32 {
@@ -207,6 +229,8 @@ func TryAUEventListenerCreateWithDispatchQueue(outListener *AUEventListenerRef, 
 // It panics if AUEventListenerCreateWithDispatchQueue is unavailable at run time;
 // use [TryAUEventListenerCreateWithDispatchQueue] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AUEventListenerCreateWithDispatchQueue(_:_:_:_:_:)
 func AUEventListenerCreateWithDispatchQueue(outListener *AUEventListenerRef, inNotificationInterval float32, inValueChangeGranularity float32, inDispatchQueue dispatch.Queue, inBlock AUEventListenerBlock) int32 {
 	result, callErr := TryAUEventListenerCreateWithDispatchQueue(outListener, inNotificationInterval, inValueChangeGranularity, inDispatchQueue, inBlock)
@@ -216,22 +240,25 @@ func AUEventListenerCreateWithDispatchQueue(outListener *AUEventListenerRef, inN
 	return result
 }
 
-var _aUEventListenerNotify func(inSendingListener AUEventListenerRef, inSendingObject unsafe.Pointer, inEvent *AudioUnitEvent) int32
+var _aUEventListenerNotifySymbol uintptr
 var _aUEventListenerNotifyErr error
 
 // TryAUEventListenerNotify is like [AUEventListenerNotify] but returns an error
 // instead of panicking if AUEventListenerNotify is unavailable at run time.
 func TryAUEventListenerNotify(inSendingListener AUEventListenerRef, inSendingObject unsafe.Pointer, inEvent *AudioUnitEvent) (int32, error) {
-	if _aUEventListenerNotify == nil {
+	if _aUEventListenerNotifySymbol == 0 {
 		return 0, symbolCallError("AUEventListenerNotify", "10.3", _aUEventListenerNotifyErr)
 	}
-	return _aUEventListenerNotify(inSendingListener, inSendingObject, inEvent), nil
+	_r1 := appleffi.Call3(_aUEventListenerNotifySymbol, uintptr(inSendingListener), uintptr(inSendingObject), uintptr(unsafe.Pointer(inEvent)))
+	return int32(_r1), nil
 }
 
 // AUEventListenerNotify.
 //
 // It panics if AUEventListenerNotify is unavailable at run time;
 // use [TryAUEventListenerNotify] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUEventListenerNotify(_:_:_:)
 func AUEventListenerNotify(inSendingListener AUEventListenerRef, inSendingObject unsafe.Pointer, inEvent *AudioUnitEvent) int32 {
@@ -242,22 +269,25 @@ func AUEventListenerNotify(inSendingListener AUEventListenerRef, inSendingObject
 	return result
 }
 
-var _aUEventListenerRemoveEventType func(inListener AUEventListenerRef, inObject unsafe.Pointer, inEvent *AudioUnitEvent) int32
+var _aUEventListenerRemoveEventTypeSymbol uintptr
 var _aUEventListenerRemoveEventTypeErr error
 
 // TryAUEventListenerRemoveEventType is like [AUEventListenerRemoveEventType] but returns an error
 // instead of panicking if AUEventListenerRemoveEventType is unavailable at run time.
 func TryAUEventListenerRemoveEventType(inListener AUEventListenerRef, inObject unsafe.Pointer, inEvent *AudioUnitEvent) (int32, error) {
-	if _aUEventListenerRemoveEventType == nil {
+	if _aUEventListenerRemoveEventTypeSymbol == 0 {
 		return 0, symbolCallError("AUEventListenerRemoveEventType", "10.3", _aUEventListenerRemoveEventTypeErr)
 	}
-	return _aUEventListenerRemoveEventType(inListener, inObject, inEvent), nil
+	_r1 := appleffi.Call3(_aUEventListenerRemoveEventTypeSymbol, uintptr(inListener), uintptr(inObject), uintptr(unsafe.Pointer(inEvent)))
+	return int32(_r1), nil
 }
 
 // AUEventListenerRemoveEventType.
 //
 // It panics if AUEventListenerRemoveEventType is unavailable at run time;
 // use [TryAUEventListenerRemoveEventType] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUEventListenerRemoveEventType(_:_:_:)
 func AUEventListenerRemoveEventType(inListener AUEventListenerRef, inObject unsafe.Pointer, inEvent *AudioUnitEvent) int32 {
@@ -284,6 +314,8 @@ func TryAUGraphAddNode(inGraph AUGraph, inDescription *AudioComponentDescription
 //
 // It panics if AUGraphAddNode is unavailable at run time;
 // use [TryAUGraphAddNode] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -313,6 +345,8 @@ func TryAUGraphAddRenderNotify(inGraph AUGraph, inCallback AURenderCallback, inR
 // It panics if AUGraphAddRenderNotify is unavailable at run time;
 // use [TryAUGraphAddRenderNotify] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphAddRenderNotify(_:_:_:)
@@ -340,6 +374,8 @@ func TryAUGraphClearConnections(inGraph AUGraph) (int32, error) {
 //
 // It panics if AUGraphClearConnections is unavailable at run time;
 // use [TryAUGraphClearConnections] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -369,6 +405,8 @@ func TryAUGraphClose(inGraph AUGraph) (int32, error) {
 // It panics if AUGraphClose is unavailable at run time;
 // use [TryAUGraphClose] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphClose(_:)
@@ -396,6 +434,8 @@ func TryAUGraphConnectNodeInput(inGraph AUGraph, inSourceNode AUNode, inSourceOu
 //
 // It panics if AUGraphConnectNodeInput is unavailable at run time;
 // use [TryAUGraphConnectNodeInput] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -425,6 +465,8 @@ func TryAUGraphCountNodeConnections(inGraph AUGraph, inNode AUNode, outNumConnec
 // It panics if AUGraphCountNodeConnections is unavailable at run time;
 // use [TryAUGraphCountNodeConnections] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphCountNodeConnections
@@ -452,6 +494,8 @@ func TryAUGraphCountNodeInteractions(inGraph AUGraph, inNode AUNode, outNumInter
 //
 // It panics if AUGraphCountNodeInteractions is unavailable at run time;
 // use [TryAUGraphCountNodeInteractions] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -481,6 +525,8 @@ func TryAUGraphDisconnectNodeInput(inGraph AUGraph, inDestNode AUNode, inDestInp
 // It panics if AUGraphDisconnectNodeInput is unavailable at run time;
 // use [TryAUGraphDisconnectNodeInput] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphDisconnectNodeInput(_:_:_:)
@@ -508,6 +554,8 @@ func TryAUGraphGetCPULoad(inGraph AUGraph, outAverageCPULoad *float32) (int32, e
 //
 // It panics if AUGraphGetCPULoad is unavailable at run time;
 // use [TryAUGraphGetCPULoad] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -537,6 +585,8 @@ func TryAUGraphGetConnectionInfo(inGraph AUGraph, inConnectionIndex uint32, outS
 // It panics if AUGraphGetConnectionInfo is unavailable at run time;
 // use [TryAUGraphGetConnectionInfo] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphGetConnectionInfo
@@ -564,6 +614,8 @@ func TryAUGraphGetIndNode(inGraph AUGraph, inIndex uint32, outNode *AUNode) (int
 //
 // It panics if AUGraphGetIndNode is unavailable at run time;
 // use [TryAUGraphGetIndNode] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -593,6 +645,8 @@ func TryAUGraphGetInteractionInfo(inGraph AUGraph, inInteractionIndex uint32, ou
 // It panics if AUGraphGetInteractionInfo is unavailable at run time;
 // use [TryAUGraphGetInteractionInfo] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphGetInteractionInfo(_:_:_:)
@@ -620,6 +674,8 @@ func TryAUGraphGetMaxCPULoad(inGraph AUGraph, outMaxLoad *float32) (int32, error
 //
 // It panics if AUGraphGetMaxCPULoad is unavailable at run time;
 // use [TryAUGraphGetMaxCPULoad] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -649,6 +705,8 @@ func TryAUGraphGetNodeConnections(inGraph AUGraph, inNode AUNode, outConnections
 // It panics if AUGraphGetNodeConnections is unavailable at run time;
 // use [TryAUGraphGetNodeConnections] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphGetNodeConnections
@@ -676,6 +734,8 @@ func TryAUGraphGetNodeCount(inGraph AUGraph, outNumberOfNodes *uint32) (int32, e
 //
 // It panics if AUGraphGetNodeCount is unavailable at run time;
 // use [TryAUGraphGetNodeCount] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -705,6 +765,8 @@ func TryAUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *cores
 // It panics if AUGraphGetNodeInfo is unavailable at run time;
 // use [TryAUGraphGetNodeInfo] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphGetNodeInfo
@@ -732,6 +794,8 @@ func TryAUGraphGetNodeInfoSubGraph(inGraph AUGraph, inNode AUNode, outSubGraph *
 //
 // It panics if AUGraphGetNodeInfoSubGraph is unavailable at run time;
 // use [TryAUGraphGetNodeInfoSubGraph] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 27.0. no longer supported
 //
@@ -761,6 +825,8 @@ func TryAUGraphGetNodeInteractions(inGraph AUGraph, inNode AUNode, ioNumInteract
 // It panics if AUGraphGetNodeInteractions is unavailable at run time;
 // use [TryAUGraphGetNodeInteractions] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphGetNodeInteractions(_:_:_:_:)
@@ -788,6 +854,8 @@ func TryAUGraphGetNumberOfConnections(inGraph AUGraph, outNumConnections *uint32
 //
 // It panics if AUGraphGetNumberOfConnections is unavailable at run time;
 // use [TryAUGraphGetNumberOfConnections] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -817,6 +885,8 @@ func TryAUGraphGetNumberOfInteractions(inGraph AUGraph, outNumInteractions *uint
 // It panics if AUGraphGetNumberOfInteractions is unavailable at run time;
 // use [TryAUGraphGetNumberOfInteractions] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphGetNumberOfInteractions(_:_:)
@@ -844,6 +914,8 @@ func TryAUGraphInitialize(inGraph AUGraph) (int32, error) {
 //
 // It panics if AUGraphInitialize is unavailable at run time;
 // use [TryAUGraphInitialize] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -873,6 +945,8 @@ func TryAUGraphIsInitialized(inGraph AUGraph, outIsInitialized *bool) (int32, er
 // It panics if AUGraphIsInitialized is unavailable at run time;
 // use [TryAUGraphIsInitialized] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphIsInitialized(_:_:)
@@ -900,6 +974,8 @@ func TryAUGraphIsNodeSubGraph(inGraph AUGraph, inNode AUNode, outFlag *bool) (in
 //
 // It panics if AUGraphIsNodeSubGraph is unavailable at run time;
 // use [TryAUGraphIsNodeSubGraph] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 27.0. no longer supported
 //
@@ -929,6 +1005,8 @@ func TryAUGraphIsOpen(inGraph AUGraph, outIsOpen *bool) (int32, error) {
 // It panics if AUGraphIsOpen is unavailable at run time;
 // use [TryAUGraphIsOpen] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphIsOpen(_:_:)
@@ -956,6 +1034,8 @@ func TryAUGraphIsRunning(inGraph AUGraph, outIsRunning *bool) (int32, error) {
 //
 // It panics if AUGraphIsRunning is unavailable at run time;
 // use [TryAUGraphIsRunning] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -985,6 +1065,8 @@ func TryAUGraphNewNode(inGraph AUGraph, inDescription *coreservices.ComponentDes
 // It panics if AUGraphNewNode is unavailable at run time;
 // use [TryAUGraphNewNode] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphNewNode
@@ -1012,6 +1094,8 @@ func TryAUGraphNewNodeSubGraph(inGraph AUGraph, outNode *AUNode) (int32, error) 
 //
 // It panics if AUGraphNewNodeSubGraph is unavailable at run time;
 // use [TryAUGraphNewNodeSubGraph] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 27.0. no longer supported
 //
@@ -1041,6 +1125,8 @@ func TryAUGraphNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *AudioCom
 // It panics if AUGraphNodeInfo is unavailable at run time;
 // use [TryAUGraphNodeInfo] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphNodeInfo(_:_:_:_:)
@@ -1068,6 +1154,8 @@ func TryAUGraphOpen(inGraph AUGraph) (int32, error) {
 //
 // It panics if AUGraphOpen is unavailable at run time;
 // use [TryAUGraphOpen] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -1097,6 +1185,8 @@ func TryAUGraphRemoveNode(inGraph AUGraph, inNode AUNode) (int32, error) {
 // It panics if AUGraphRemoveNode is unavailable at run time;
 // use [TryAUGraphRemoveNode] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphRemoveNode(_:_:)
@@ -1124,6 +1214,8 @@ func TryAUGraphRemoveRenderNotify(inGraph AUGraph, inCallback AURenderCallback, 
 //
 // It panics if AUGraphRemoveRenderNotify is unavailable at run time;
 // use [TryAUGraphRemoveRenderNotify] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -1153,6 +1245,8 @@ func TryAUGraphSetNodeInputCallback(inGraph AUGraph, inDestNode AUNode, inDestIn
 // It panics if AUGraphSetNodeInputCallback is unavailable at run time;
 // use [TryAUGraphSetNodeInputCallback] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphSetNodeInputCallback(_:_:_:_:)
@@ -1180,6 +1274,8 @@ func TryAUGraphStart(inGraph AUGraph) (int32, error) {
 //
 // It panics if AUGraphStart is unavailable at run time;
 // use [TryAUGraphStart] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -1209,6 +1305,8 @@ func TryAUGraphStop(inGraph AUGraph) (int32, error) {
 // It panics if AUGraphStop is unavailable at run time;
 // use [TryAUGraphStop] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphStop(_:)
@@ -1236,6 +1334,8 @@ func TryAUGraphUninitialize(inGraph AUGraph) (int32, error) {
 //
 // It panics if AUGraphUninitialize is unavailable at run time;
 // use [TryAUGraphUninitialize] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -1265,6 +1365,8 @@ func TryAUGraphUpdate(inGraph AUGraph, outIsUpdated *bool) (int32, error) {
 // It panics if AUGraphUpdate is unavailable at run time;
 // use [TryAUGraphUpdate] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphUpdate(_:_:)
@@ -1293,6 +1395,8 @@ func TryAUListenerAddParameter(inListener AUParameterListenerRef, inObject unsaf
 // It panics if AUListenerAddParameter is unavailable at run time;
 // use [TryAUListenerAddParameter] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AUListenerAddParameter(_:_:_:)
 func AUListenerAddParameter(inListener AUParameterListenerRef, inObject unsafe.Pointer, inParameter *AudioUnitParameter) int32 {
 	result, callErr := TryAUListenerAddParameter(inListener, inObject, inParameter)
@@ -1318,6 +1422,8 @@ func TryAUListenerCreate(inProc AUParameterListenerProc, inUserData unsafe.Point
 //
 // It panics if AUListenerCreate is unavailable at run time;
 // use [TryAUListenerCreate] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUListenerCreate(_:_:_:_:_:_:)
 func AUListenerCreate(inProc AUParameterListenerProc, inUserData unsafe.Pointer, inRunLoop corefoundation.CFRunLoopRef, inRunLoopMode corefoundation.CFStringRef, inNotificationInterval float32, outListener *AUParameterListenerRef) int32 {
@@ -1350,6 +1456,8 @@ func TryAUListenerCreateWithDispatchQueue(outListener *AUParameterListenerRef, i
 // It panics if AUListenerCreateWithDispatchQueue is unavailable at run time;
 // use [TryAUListenerCreateWithDispatchQueue] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AUListenerCreateWithDispatchQueue(_:_:_:_:)
 func AUListenerCreateWithDispatchQueue(outListener *AUParameterListenerRef, inNotificationInterval float32, inDispatchQueue dispatch.Queue, inBlock AUParameterListenerBlock) int32 {
 	result, callErr := TryAUListenerCreateWithDispatchQueue(outListener, inNotificationInterval, inDispatchQueue, inBlock)
@@ -1375,6 +1483,8 @@ func TryAUListenerDispose(inListener AUParameterListenerRef) (int32, error) {
 //
 // It panics if AUListenerDispose is unavailable at run time;
 // use [TryAUListenerDispose] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUListenerDispose(_:)
 func AUListenerDispose(inListener AUParameterListenerRef) int32 {
@@ -1402,6 +1512,8 @@ func TryAUListenerRemoveParameter(inListener AUParameterListenerRef, inObject un
 // It panics if AUListenerRemoveParameter is unavailable at run time;
 // use [TryAUListenerRemoveParameter] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AUListenerRemoveParameter(_:_:_:)
 func AUListenerRemoveParameter(inListener AUParameterListenerRef, inObject unsafe.Pointer, inParameter *AudioUnitParameter) int32 {
 	result, callErr := TryAUListenerRemoveParameter(inListener, inObject, inParameter)
@@ -1411,22 +1523,38 @@ func AUListenerRemoveParameter(inListener AUParameterListenerRef, inObject unsaf
 	return result
 }
 
-var _aUParameterFormatValue func(inParameterValue float64, inParameter *AudioUnitParameter, inTextBuffer *byte, inDigits uint32) *byte
+var _aUParameterFormatValueSymbol uintptr
 var _aUParameterFormatValueErr error
 
 // TryAUParameterFormatValue is like [AUParameterFormatValue] but returns an error
 // instead of panicking if AUParameterFormatValue is unavailable at run time.
 func TryAUParameterFormatValue(inParameterValue float64, inParameter *AudioUnitParameter, inTextBuffer *byte, inDigits uint32) (*byte, error) {
-	if _aUParameterFormatValue == nil {
+	if _aUParameterFormatValueSymbol == 0 {
 		return nil, symbolCallError("AUParameterFormatValue", "10.2", _aUParameterFormatValueErr)
 	}
-	return _aUParameterFormatValue(inParameterValue, inParameter, inTextBuffer, inDigits), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inParameter != nil {
+		_pinner.Pin(inParameter)
+	}
+	if inTextBuffer != nil {
+		_pinner.Pin(inTextBuffer)
+	}
+	_args[0] = uintptr(math.Float64bits(inParameterValue))
+	_args[1] = uintptr(unsafe.Pointer(inParameter))
+	_args[2] = uintptr(unsafe.Pointer(inTextBuffer))
+	_args[3] = uintptr(inDigits)
+	_r1, _, _ := appleffi.Call(_aUParameterFormatValueSymbol, 4, &_args, 0x1)
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // AUParameterFormatValue.
 //
 // It panics if AUParameterFormatValue is unavailable at run time;
 // use [TryAUParameterFormatValue] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterFormatValue(_:_:_:_:)
 func AUParameterFormatValue(inParameterValue float64, inParameter *AudioUnitParameter, inTextBuffer *byte, inDigits uint32) *byte {
@@ -1454,6 +1582,8 @@ func TryAUParameterListenerNotify(inSendingListener AUParameterListenerRef, inSe
 // It panics if AUParameterListenerNotify is unavailable at run time;
 // use [TryAUParameterListenerNotify] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterListenerNotify(_:_:_:)
 func AUParameterListenerNotify(inSendingListener AUParameterListenerRef, inSendingObject unsafe.Pointer, inParameter *AudioUnitParameter) int32 {
 	result, callErr := TryAUParameterListenerNotify(inSendingListener, inSendingObject, inParameter)
@@ -1480,6 +1610,8 @@ func TryAUParameterSet(inSendingListener AUParameterListenerRef, inSendingObject
 // It panics if AUParameterSet is unavailable at run time;
 // use [TryAUParameterSet] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterSet(_:_:_:_:_:)
 func AUParameterSet(inSendingListener AUParameterListenerRef, inSendingObject unsafe.Pointer, inParameter *AudioUnitParameter, inValue AudioUnitParameterValue, inBufferOffsetInFrames uint32) int32 {
 	result, callErr := TryAUParameterSet(inSendingListener, inSendingObject, inParameter, inValue, inBufferOffsetInFrames)
@@ -1489,22 +1621,33 @@ func AUParameterSet(inSendingListener AUParameterListenerRef, inSendingObject un
 	return result
 }
 
-var _aUParameterValueFromLinear func(inLinearValue float32, inParameter *AudioUnitParameter) AudioUnitParameterValue
+var _aUParameterValueFromLinearSymbol uintptr
 var _aUParameterValueFromLinearErr error
 
 // TryAUParameterValueFromLinear is like [AUParameterValueFromLinear] but returns an error
 // instead of panicking if AUParameterValueFromLinear is unavailable at run time.
 func TryAUParameterValueFromLinear(inLinearValue float32, inParameter *AudioUnitParameter) (AudioUnitParameterValue, error) {
-	if _aUParameterValueFromLinear == nil {
+	if _aUParameterValueFromLinearSymbol == 0 {
 		return *new(AudioUnitParameterValue), symbolCallError("AUParameterValueFromLinear", "10.2", _aUParameterValueFromLinearErr)
 	}
-	return _aUParameterValueFromLinear(inLinearValue, inParameter), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inParameter != nil {
+		_pinner.Pin(inParameter)
+	}
+	_args[0] = uintptr(math.Float32bits(inLinearValue))
+	_args[1] = uintptr(unsafe.Pointer(inParameter))
+	_, _rf1 := appleffi.CallFloat(_aUParameterValueFromLinearSymbol, 2, &_args, 0x1)
+	return AudioUnitParameterValue(math.Float32frombits(uint32(_rf1))), nil
 }
 
 // AUParameterValueFromLinear.
 //
 // It panics if AUParameterValueFromLinear is unavailable at run time;
 // use [TryAUParameterValueFromLinear] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterValueFromLinear(_:_:)
 func AUParameterValueFromLinear(inLinearValue float32, inParameter *AudioUnitParameter) AudioUnitParameterValue {
@@ -1515,22 +1658,33 @@ func AUParameterValueFromLinear(inLinearValue float32, inParameter *AudioUnitPar
 	return result
 }
 
-var _aUParameterValueToLinear func(inParameterValue AudioUnitParameterValue, inParameter *AudioUnitParameter) float32
+var _aUParameterValueToLinearSymbol uintptr
 var _aUParameterValueToLinearErr error
 
 // TryAUParameterValueToLinear is like [AUParameterValueToLinear] but returns an error
 // instead of panicking if AUParameterValueToLinear is unavailable at run time.
 func TryAUParameterValueToLinear(inParameterValue AudioUnitParameterValue, inParameter *AudioUnitParameter) (float32, error) {
-	if _aUParameterValueToLinear == nil {
+	if _aUParameterValueToLinearSymbol == 0 {
 		return 0.0, symbolCallError("AUParameterValueToLinear", "10.2", _aUParameterValueToLinearErr)
 	}
-	return _aUParameterValueToLinear(inParameterValue, inParameter), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inParameter != nil {
+		_pinner.Pin(inParameter)
+	}
+	_args[0] = uintptr(math.Float32bits(float32(inParameterValue)))
+	_args[1] = uintptr(unsafe.Pointer(inParameter))
+	_, _rf1 := appleffi.CallFloat(_aUParameterValueToLinearSymbol, 2, &_args, 0x1)
+	return math.Float32frombits(uint32(_rf1)), nil
 }
 
 // AUParameterValueToLinear.
 //
 // It panics if AUParameterValueToLinear is unavailable at run time;
 // use [TryAUParameterValueToLinear] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterValueToLinear(_:_:)
 func AUParameterValueToLinear(inParameterValue AudioUnitParameterValue, inParameter *AudioUnitParameter) float32 {
@@ -1558,6 +1712,8 @@ func TryAudioCodecAppendInputBufferList(inCodec AudioCodec, inBufferList *coreau
 // It panics if AudioCodecAppendInputBufferList is unavailable at run time;
 // use [TryAudioCodecAppendInputBufferList] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecAppendInputBufferList(_:_:_:_:_:)
 func AudioCodecAppendInputBufferList(inCodec AudioCodec, inBufferList *coreaudiotypes.AudioBufferList, ioNumberPackets *uint32, inPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outBytesConsumed *uint32) int32 {
 	result, callErr := TryAudioCodecAppendInputBufferList(inCodec, inBufferList, ioNumberPackets, inPacketDescription, outBytesConsumed)
@@ -1583,6 +1739,8 @@ func TryAudioCodecAppendInputData(inCodec AudioCodec, inInputData unsafe.Pointer
 //
 // It panics if AudioCodecAppendInputData is unavailable at run time;
 // use [TryAudioCodecAppendInputData] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecAppendInputData(_:_:_:_:_:)
 func AudioCodecAppendInputData(inCodec AudioCodec, inInputData unsafe.Pointer, ioInputDataByteSize *uint32, ioNumberPackets *uint32, inPacketDescription *coreaudiotypes.AudioStreamPacketDescription) int32 {
@@ -1610,6 +1768,8 @@ func TryAudioCodecGetProperty(inCodec AudioCodec, inPropertyID AudioCodecPropert
 // It panics if AudioCodecGetProperty is unavailable at run time;
 // use [TryAudioCodecGetProperty] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecGetProperty(_:_:_:_:)
 func AudioCodecGetProperty(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
 	result, callErr := TryAudioCodecGetProperty(inCodec, inPropertyID, ioPropertyDataSize, outPropertyData)
@@ -1635,6 +1795,8 @@ func TryAudioCodecGetPropertyInfo(inCodec AudioCodec, inPropertyID AudioCodecPro
 //
 // It panics if AudioCodecGetPropertyInfo is unavailable at run time;
 // use [TryAudioCodecGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecGetPropertyInfo(_:_:_:_:)
 func AudioCodecGetPropertyInfo(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, outSize *uint32, outWritable *bool) int32 {
@@ -1662,6 +1824,8 @@ func TryAudioCodecInitialize(inCodec AudioCodec, inInputFormat *coreaudiotypes.A
 // It panics if AudioCodecInitialize is unavailable at run time;
 // use [TryAudioCodecInitialize] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecInitialize(_:_:_:_:_:)
 func AudioCodecInitialize(inCodec AudioCodec, inInputFormat *coreaudiotypes.AudioStreamBasicDescription, inOutputFormat *coreaudiotypes.AudioStreamBasicDescription, inMagicCookie unsafe.Pointer, inMagicCookieByteSize uint32) int32 {
 	result, callErr := TryAudioCodecInitialize(inCodec, inInputFormat, inOutputFormat, inMagicCookie, inMagicCookieByteSize)
@@ -1687,6 +1851,8 @@ func TryAudioCodecProduceOutputBufferList(inCodec AudioCodec, ioBufferList *core
 //
 // It panics if AudioCodecProduceOutputBufferList is unavailable at run time;
 // use [TryAudioCodecProduceOutputBufferList] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecProduceOutputBufferList(_:_:_:_:_:)
 func AudioCodecProduceOutputBufferList(inCodec AudioCodec, ioBufferList *coreaudiotypes.AudioBufferList, ioNumberPackets *uint32, outPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outStatus *uint32) int32 {
@@ -1714,6 +1880,8 @@ func TryAudioCodecProduceOutputPackets(inCodec AudioCodec, outOutputData unsafe.
 // It panics if AudioCodecProduceOutputPackets is unavailable at run time;
 // use [TryAudioCodecProduceOutputPackets] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecProduceOutputPackets(_:_:_:_:_:_:)
 func AudioCodecProduceOutputPackets(inCodec AudioCodec, outOutputData unsafe.Pointer, ioOutputDataByteSize *uint32, ioNumberPackets *uint32, outPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outStatus *uint32) int32 {
 	result, callErr := TryAudioCodecProduceOutputPackets(inCodec, outOutputData, ioOutputDataByteSize, ioNumberPackets, outPacketDescription, outStatus)
@@ -1739,6 +1907,8 @@ func TryAudioCodecReset(inCodec AudioCodec) (int32, error) {
 //
 // It panics if AudioCodecReset is unavailable at run time;
 // use [TryAudioCodecReset] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecReset(_:)
 func AudioCodecReset(inCodec AudioCodec) int32 {
@@ -1766,6 +1936,8 @@ func TryAudioCodecSetProperty(inCodec AudioCodec, inPropertyID AudioCodecPropert
 // It panics if AudioCodecSetProperty is unavailable at run time;
 // use [TryAudioCodecSetProperty] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecSetProperty(_:_:_:_:)
 func AudioCodecSetProperty(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32 {
 	result, callErr := TryAudioCodecSetProperty(inCodec, inPropertyID, inPropertyDataSize, inPropertyData)
@@ -1791,6 +1963,8 @@ func TryAudioCodecUninitialize(inCodec AudioCodec) (int32, error) {
 //
 // It panics if AudioCodecUninitialize is unavailable at run time;
 // use [TryAudioCodecUninitialize] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioCodecUninitialize(_:)
 func AudioCodecUninitialize(inCodec AudioCodec) int32 {
@@ -1818,6 +1992,8 @@ func TryAudioComponentCopyConfigurationInfo(inComponent AudioComponent, outConfi
 // It panics if AudioComponentCopyConfigurationInfo is unavailable at run time;
 // use [TryAudioComponentCopyConfigurationInfo] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentCopyConfigurationInfo(_:_:)
 func AudioComponentCopyConfigurationInfo(inComponent AudioComponent, outConfigurationInfo *corefoundation.CFDictionaryRef) int32 {
 	result, callErr := TryAudioComponentCopyConfigurationInfo(inComponent, outConfigurationInfo)
@@ -1843,6 +2019,8 @@ func TryAudioComponentCopyIcon(comp AudioComponent) (*objc.ID, error) {
 //
 // It panics if AudioComponentCopyIcon is unavailable at run time;
 // use [TryAudioComponentCopyIcon] to get an error instead.
+//
+// Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentCopyIcon(_:)
 func AudioComponentCopyIcon(comp AudioComponent) *objc.ID {
@@ -1870,6 +2048,8 @@ func TryAudioComponentCopyName(inComponent AudioComponent, outName *corefoundati
 // It panics if AudioComponentCopyName is unavailable at run time;
 // use [TryAudioComponentCopyName] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentCopyName(_:_:)
 func AudioComponentCopyName(inComponent AudioComponent, outName *corefoundation.CFStringRef) int32 {
 	result, callErr := TryAudioComponentCopyName(inComponent, outName)
@@ -1879,22 +2059,25 @@ func AudioComponentCopyName(inComponent AudioComponent, outName *corefoundation.
 	return result
 }
 
-var _audioComponentCount func(inDesc *AudioComponentDescription) uint32
+var _audioComponentCountSymbol uintptr
 var _audioComponentCountErr error
 
 // TryAudioComponentCount is like [AudioComponentCount] but returns an error
 // instead of panicking if AudioComponentCount is unavailable at run time.
 func TryAudioComponentCount(inDesc *AudioComponentDescription) (uint32, error) {
-	if _audioComponentCount == nil {
+	if _audioComponentCountSymbol == 0 {
 		return 0, symbolCallError("AudioComponentCount", "10.6", _audioComponentCountErr)
 	}
-	return _audioComponentCount(inDesc), nil
+	_r1 := appleffi.Call1(_audioComponentCountSymbol, uintptr(unsafe.Pointer(inDesc)))
+	return uint32(_r1), nil
 }
 
 // AudioComponentCount returns the number of audio components that match a specified [AudioComponentDescription] structure.
 //
 // It panics if AudioComponentCount is unavailable at run time;
 // use [TryAudioComponentCount] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentCount(_:)
 func AudioComponentCount(inDesc *AudioComponentDescription) uint32 {
@@ -1922,6 +2105,8 @@ func TryAudioComponentFindNext(inComponent AudioComponent, inDesc *AudioComponen
 // It panics if AudioComponentFindNext is unavailable at run time;
 // use [TryAudioComponentFindNext] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentFindNext(_:_:)
 func AudioComponentFindNext(inComponent AudioComponent, inDesc *AudioComponentDescription) AudioComponent {
 	result, callErr := TryAudioComponentFindNext(inComponent, inDesc)
@@ -1948,6 +2133,8 @@ func TryAudioComponentGetDescription(inComponent AudioComponent, outDesc *AudioC
 // It panics if AudioComponentGetDescription is unavailable at run time;
 // use [TryAudioComponentGetDescription] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentGetDescription(_:_:)
 func AudioComponentGetDescription(inComponent AudioComponent, outDesc *AudioComponentDescription) int32 {
 	result, callErr := TryAudioComponentGetDescription(inComponent, outDesc)
@@ -1973,6 +2160,8 @@ func TryAudioComponentGetIcon(comp AudioComponent) (*objc.ID, error) {
 //
 // It panics if AudioComponentGetIcon is unavailable at run time;
 // use [TryAudioComponentGetIcon] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // Deprecated: Deprecated since macOS 11.0.
 //
@@ -2002,6 +2191,8 @@ func TryAudioComponentGetVersion(inComponent AudioComponent, outVersion *uint32)
 // It panics if AudioComponentGetVersion is unavailable at run time;
 // use [TryAudioComponentGetVersion] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentGetVersion(_:_:)
 func AudioComponentGetVersion(inComponent AudioComponent, outVersion *uint32) int32 {
 	result, callErr := TryAudioComponentGetVersion(inComponent, outVersion)
@@ -2027,6 +2218,8 @@ func TryAudioComponentInstanceCanDo(inInstance AudioComponentInstance, inSelecto
 //
 // It panics if AudioComponentInstanceCanDo is unavailable at run time;
 // use [TryAudioComponentInstanceCanDo] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentInstanceCanDo(_:_:)
 func AudioComponentInstanceCanDo(inInstance AudioComponentInstance, inSelectorID int16) bool {
@@ -2054,6 +2247,8 @@ func TryAudioComponentInstanceDispose(inInstance AudioComponentInstance) (int32,
 // It panics if AudioComponentInstanceDispose is unavailable at run time;
 // use [TryAudioComponentInstanceDispose] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentInstanceDispose(_:)
 func AudioComponentInstanceDispose(inInstance AudioComponentInstance) int32 {
 	result, callErr := TryAudioComponentInstanceDispose(inInstance)
@@ -2080,6 +2275,8 @@ func TryAudioComponentInstanceGetComponent(inInstance AudioComponentInstance) (A
 // It panics if AudioComponentInstanceGetComponent is unavailable at run time;
 // use [TryAudioComponentInstanceGetComponent] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentInstanceGetComponent(_:)
 func AudioComponentInstanceGetComponent(inInstance AudioComponentInstance) AudioComponent {
 	result, callErr := TryAudioComponentInstanceGetComponent(inInstance)
@@ -2105,6 +2302,8 @@ func TryAudioComponentInstanceNew(inComponent AudioComponent, outInstance *Audio
 //
 // It panics if AudioComponentInstanceNew is unavailable at run time;
 // use [TryAudioComponentInstanceNew] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentInstanceNew(_:_:)
 func AudioComponentInstanceNew(inComponent AudioComponent, outInstance *AudioComponentInstance) int32 {
@@ -2133,6 +2332,8 @@ func TryAudioComponentInstantiate(inComponent AudioComponent, inOptions AudioCom
 // It panics if AudioComponentInstantiate is unavailable at run time;
 // use [TryAudioComponentInstantiate] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentInstantiate(_:_:_:)
 func AudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions) {
 	if callErr := TryAudioComponentInstantiate(inComponent, inOptions); callErr != nil {
@@ -2156,6 +2357,8 @@ func TryAudioComponentRegister(inDesc *AudioComponentDescription, inName corefou
 //
 // It panics if AudioComponentRegister is unavailable at run time;
 // use [TryAudioComponentRegister] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentRegister(_:_:_:_:)
 func AudioComponentRegister(inDesc *AudioComponentDescription, inName corefoundation.CFStringRef, inVersion uint32, inFactory AudioComponentFactoryFunction) AudioComponent {
@@ -2183,6 +2386,8 @@ func TryAudioComponentValidate(inComponent AudioComponent, inValidationParameter
 // It panics if AudioComponentValidate is unavailable at run time;
 // use [TryAudioComponentValidate] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentValidate(_:_:_:)
 func AudioComponentValidate(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, outValidationResult *AudioComponentValidationResult) int32 {
 	result, callErr := TryAudioComponentValidate(inComponent, inValidationParameters, outValidationResult)
@@ -2208,6 +2413,8 @@ func TryAudioComponentValidateWithResults(inComponent AudioComponent, inValidati
 //
 // It panics if AudioComponentValidateWithResults is unavailable at run time;
 // use [TryAudioComponentValidateWithResults] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentValidateWithResults(_:_:_:)
 func AudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef) int32 {
@@ -2235,6 +2442,8 @@ func TryAudioConverterConvertBuffer(inAudioConverter AudioConverterRef, inInputD
 // It panics if AudioConverterConvertBuffer is unavailable at run time;
 // use [TryAudioConverterConvertBuffer] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterConvertBuffer(_:_:_:_:_:)
 func AudioConverterConvertBuffer(inAudioConverter AudioConverterRef, inInputDataSize uint32, inInputData unsafe.Pointer, ioOutputDataSize *uint32, outOutputData unsafe.Pointer) int32 {
 	result, callErr := TryAudioConverterConvertBuffer(inAudioConverter, inInputDataSize, inInputData, ioOutputDataSize, outOutputData)
@@ -2260,6 +2469,8 @@ func TryAudioConverterConvertComplexBuffer(inAudioConverter AudioConverterRef, i
 //
 // It panics if AudioConverterConvertComplexBuffer is unavailable at run time;
 // use [TryAudioConverterConvertComplexBuffer] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterConvertComplexBuffer(_:_:_:_:)
 func AudioConverterConvertComplexBuffer(inAudioConverter AudioConverterRef, inNumberPCMFrames uint32, inInputData *coreaudiotypes.AudioBufferList, outOutputData *coreaudiotypes.AudioBufferList) int32 {
@@ -2287,6 +2498,8 @@ func TryAudioConverterDispose(inAudioConverter AudioConverterRef) (int32, error)
 // It panics if AudioConverterDispose is unavailable at run time;
 // use [TryAudioConverterDispose] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterDispose(_:)
 func AudioConverterDispose(inAudioConverter AudioConverterRef) int32 {
 	result, callErr := TryAudioConverterDispose(inAudioConverter)
@@ -2312,6 +2525,8 @@ func TryAudioConverterFillBuffer(inAudioConverter AudioConverterRef, inInputData
 //
 // It panics if AudioConverterFillBuffer is unavailable at run time;
 // use [TryAudioConverterFillBuffer] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 10.5. Deprecated. Use [AudioConverterFillComplexBuffer(_:_:_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioConverterFillComplexBuffer(_:_:_:_:_:_:)>) instead.
 //
@@ -2341,6 +2556,8 @@ func TryAudioConverterFillComplexBuffer(inAudioConverter AudioConverterRef, inIn
 // It panics if AudioConverterFillComplexBuffer is unavailable at run time;
 // use [TryAudioConverterFillComplexBuffer] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterFillComplexBuffer(_:_:_:_:_:_:)
 func AudioConverterFillComplexBuffer(inAudioConverter AudioConverterRef, inInputDataProc AudioConverterComplexInputDataProc, inInputDataProcUserData unsafe.Pointer, ioOutputDataPacketSize *uint32, outOutputData *coreaudiotypes.AudioBufferList, outPacketDescription *coreaudiotypes.AudioStreamPacketDescription) int32 {
 	result, callErr := TryAudioConverterFillComplexBuffer(inAudioConverter, inInputDataProc, inInputDataProcUserData, ioOutputDataPacketSize, outOutputData, outPacketDescription)
@@ -2366,6 +2583,8 @@ func TryAudioConverterFillComplexBufferRealtimeSafe(inAudioConverter AudioConver
 //
 // It panics if AudioConverterFillComplexBufferRealtimeSafe is unavailable at run time;
 // use [TryAudioConverterFillComplexBufferRealtimeSafe] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterFillComplexBufferRealtimeSafe(_:_:_:_:_:_:)
 func AudioConverterFillComplexBufferRealtimeSafe(inAudioConverter AudioConverterRef, inInputDataProc AudioConverterComplexInputDataProcRealtimeSafe, inInputDataProcUserData unsafe.Pointer, ioOutputDataPacketSize *uint32, outOutputData *coreaudiotypes.AudioBufferList, outPacketDescription *coreaudiotypes.AudioStreamPacketDescription) int32 {
@@ -2393,6 +2612,8 @@ func TryAudioConverterFillComplexBufferWithPacketDependencies(inAudioConverter A
 // It panics if AudioConverterFillComplexBufferWithPacketDependencies is unavailable at run time;
 // use [TryAudioConverterFillComplexBufferWithPacketDependencies] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterFillComplexBufferWithPacketDependencies(_:_:_:_:_:_:_:)
 func AudioConverterFillComplexBufferWithPacketDependencies(inAudioConverter AudioConverterRef, inInputDataProc AudioConverterComplexInputDataProc, inInputDataProcUserData unsafe.Pointer, ioOutputDataPacketSize *uint32, outOutputData *coreaudiotypes.AudioBufferList, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, outPacketDependencies *coreaudiotypes.AudioStreamPacketDependencyDescription) int32 {
 	result, callErr := TryAudioConverterFillComplexBufferWithPacketDependencies(inAudioConverter, inInputDataProc, inInputDataProcUserData, ioOutputDataPacketSize, outOutputData, outPacketDescriptions, outPacketDependencies)
@@ -2418,6 +2639,8 @@ func TryAudioConverterGetProperty(inAudioConverter AudioConverterRef, inProperty
 //
 // It panics if AudioConverterGetProperty is unavailable at run time;
 // use [TryAudioConverterGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterGetProperty(_:_:_:_:)
 func AudioConverterGetProperty(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
@@ -2445,6 +2668,8 @@ func TryAudioConverterGetPropertyInfo(inAudioConverter AudioConverterRef, inProp
 // It panics if AudioConverterGetPropertyInfo is unavailable at run time;
 // use [TryAudioConverterGetPropertyInfo] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterGetPropertyInfo(_:_:_:_:)
 func AudioConverterGetPropertyInfo(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, outSize *uint32, outWritable *bool) int32 {
 	result, callErr := TryAudioConverterGetPropertyInfo(inAudioConverter, inPropertyID, outSize, outWritable)
@@ -2454,22 +2679,25 @@ func AudioConverterGetPropertyInfo(inAudioConverter AudioConverterRef, inPropert
 	return result
 }
 
-var _audioConverterNew func(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, outAudioConverter *AudioConverterRef) int32
+var _audioConverterNewSymbol uintptr
 var _audioConverterNewErr error
 
 // TryAudioConverterNew is like [AudioConverterNew] but returns an error
 // instead of panicking if AudioConverterNew is unavailable at run time.
 func TryAudioConverterNew(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, outAudioConverter *AudioConverterRef) (int32, error) {
-	if _audioConverterNew == nil {
+	if _audioConverterNewSymbol == 0 {
 		return 0, symbolCallError("AudioConverterNew", "10.1", _audioConverterNewErr)
 	}
-	return _audioConverterNew(inSourceFormat, inDestinationFormat, outAudioConverter), nil
+	_r1 := appleffi.Call3(_audioConverterNewSymbol, uintptr(unsafe.Pointer(inSourceFormat)), uintptr(unsafe.Pointer(inDestinationFormat)), uintptr(unsafe.Pointer(outAudioConverter)))
+	return int32(_r1), nil
 }
 
 // AudioConverterNew creates a new audio converter object based on specified audio formats.
 //
 // It panics if AudioConverterNew is unavailable at run time;
 // use [TryAudioConverterNew] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterNew(_:_:_:)
 func AudioConverterNew(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, outAudioConverter *AudioConverterRef) int32 {
@@ -2480,22 +2708,25 @@ func AudioConverterNew(inSourceFormat *coreaudiotypes.AudioStreamBasicDescriptio
 	return result
 }
 
-var _audioConverterNewSpecific func(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, inNumberClassDescriptions uint32, inClassDescriptions *coreaudiotypes.AudioClassDescription, outAudioConverter *AudioConverterRef) int32
+var _audioConverterNewSpecificSymbol uintptr
 var _audioConverterNewSpecificErr error
 
 // TryAudioConverterNewSpecific is like [AudioConverterNewSpecific] but returns an error
 // instead of panicking if AudioConverterNewSpecific is unavailable at run time.
 func TryAudioConverterNewSpecific(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, inNumberClassDescriptions uint32, inClassDescriptions *coreaudiotypes.AudioClassDescription, outAudioConverter *AudioConverterRef) (int32, error) {
-	if _audioConverterNewSpecific == nil {
+	if _audioConverterNewSpecificSymbol == 0 {
 		return 0, symbolCallError("AudioConverterNewSpecific", "10.4", _audioConverterNewSpecificErr)
 	}
-	return _audioConverterNewSpecific(inSourceFormat, inDestinationFormat, inNumberClassDescriptions, inClassDescriptions, outAudioConverter), nil
+	_r1 := appleffi.Call5(_audioConverterNewSpecificSymbol, uintptr(unsafe.Pointer(inSourceFormat)), uintptr(unsafe.Pointer(inDestinationFormat)), uintptr(inNumberClassDescriptions), uintptr(unsafe.Pointer(inClassDescriptions)), uintptr(unsafe.Pointer(outAudioConverter)))
+	return int32(_r1), nil
 }
 
 // AudioConverterNewSpecific creates a new audio converter object using a specified codec.
 //
 // It panics if AudioConverterNewSpecific is unavailable at run time;
 // use [TryAudioConverterNewSpecific] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterNewSpecific(_:_:_:_:_:)
 func AudioConverterNewSpecific(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, inNumberClassDescriptions uint32, inClassDescriptions *coreaudiotypes.AudioClassDescription, outAudioConverter *AudioConverterRef) int32 {
@@ -2506,22 +2737,25 @@ func AudioConverterNewSpecific(inSourceFormat *coreaudiotypes.AudioStreamBasicDe
 	return result
 }
 
-var _audioConverterNewWithOptions func(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, inOptions AudioConverterOptions, outAudioConverter *AudioConverterRef) int32
+var _audioConverterNewWithOptionsSymbol uintptr
 var _audioConverterNewWithOptionsErr error
 
 // TryAudioConverterNewWithOptions is like [AudioConverterNewWithOptions] but returns an error
 // instead of panicking if AudioConverterNewWithOptions is unavailable at run time.
 func TryAudioConverterNewWithOptions(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, inOptions AudioConverterOptions, outAudioConverter *AudioConverterRef) (int32, error) {
-	if _audioConverterNewWithOptions == nil {
+	if _audioConverterNewWithOptionsSymbol == 0 {
 		return 0, symbolCallError("AudioConverterNewWithOptions", "15.0", _audioConverterNewWithOptionsErr)
 	}
-	return _audioConverterNewWithOptions(inSourceFormat, inDestinationFormat, inOptions, outAudioConverter), nil
+	_r1 := appleffi.Call4(_audioConverterNewWithOptionsSymbol, uintptr(unsafe.Pointer(inSourceFormat)), uintptr(unsafe.Pointer(inDestinationFormat)), uintptr(inOptions), uintptr(unsafe.Pointer(outAudioConverter)))
+	return int32(_r1), nil
 }
 
 // AudioConverterNewWithOptions.
 //
 // It panics if AudioConverterNewWithOptions is unavailable at run time;
 // use [TryAudioConverterNewWithOptions] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterNewWithOptions(_:_:_:_:)
 func AudioConverterNewWithOptions(inSourceFormat *coreaudiotypes.AudioStreamBasicDescription, inDestinationFormat *coreaudiotypes.AudioStreamBasicDescription, inOptions AudioConverterOptions, outAudioConverter *AudioConverterRef) int32 {
@@ -2532,16 +2766,16 @@ func AudioConverterNewWithOptions(inSourceFormat *coreaudiotypes.AudioStreamBasi
 	return result
 }
 
-var _audioConverterPrepare func(inFlags uint32, ioReserved unsafe.Pointer)
+var _audioConverterPrepareSymbol uintptr
 var _audioConverterPrepareErr error
 
 // TryAudioConverterPrepare is like [AudioConverterPrepare] but returns an error
 // instead of panicking if AudioConverterPrepare is unavailable at run time.
 func TryAudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer) error {
-	if _audioConverterPrepare == nil {
+	if _audioConverterPrepareSymbol == 0 {
 		return symbolCallError("AudioConverterPrepare", "15.0", _audioConverterPrepareErr)
 	}
-	_audioConverterPrepare(inFlags, ioReserved)
+	appleffi.Call2(_audioConverterPrepareSymbol, uintptr(inFlags), uintptr(ioReserved))
 	return nil
 }
 
@@ -2549,6 +2783,8 @@ func TryAudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer) error {
 //
 // It panics if AudioConverterPrepare is unavailable at run time;
 // use [TryAudioConverterPrepare] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterPrepare(_:_:_:)
 func AudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer) {
@@ -2573,6 +2809,8 @@ func TryAudioConverterReset(inAudioConverter AudioConverterRef) (int32, error) {
 //
 // It panics if AudioConverterReset is unavailable at run time;
 // use [TryAudioConverterReset] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterReset(_:)
 func AudioConverterReset(inAudioConverter AudioConverterRef) int32 {
@@ -2600,6 +2838,8 @@ func TryAudioConverterSetProperty(inAudioConverter AudioConverterRef, inProperty
 // It panics if AudioConverterSetProperty is unavailable at run time;
 // use [TryAudioConverterSetProperty] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterSetProperty(_:_:_:_:)
 func AudioConverterSetProperty(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32 {
 	result, callErr := TryAudioConverterSetProperty(inAudioConverter, inPropertyID, inPropertyDataSize, inPropertyData)
@@ -2625,6 +2865,8 @@ func TryAudioFileClose(inAudioFile AudioFileID) (int32, error) {
 //
 // It panics if AudioFileClose is unavailable at run time;
 // use [TryAudioFileClose] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileClose(_:)
 func AudioFileClose(inAudioFile AudioFileID) int32 {
@@ -2652,6 +2894,8 @@ func TryAudioFileComponentCloseFile(inComponent AudioFileComponent) (int32, erro
 // It panics if AudioFileComponentCloseFile is unavailable at run time;
 // use [TryAudioFileComponentCloseFile] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentCloseFile(_:)
 func AudioFileComponentCloseFile(inComponent AudioFileComponent) int32 {
 	result, callErr := TryAudioFileComponentCloseFile(inComponent)
@@ -2678,6 +2922,8 @@ func TryAudioFileComponentCountUserData(inComponent AudioFileComponent, inUserDa
 // It panics if AudioFileComponentCountUserData is unavailable at run time;
 // use [TryAudioFileComponentCountUserData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentCountUserData(_:_:_:)
 func AudioFileComponentCountUserData(inComponent AudioFileComponent, inUserDataID uint32, outNumberItems *uint32) int32 {
 	result, callErr := TryAudioFileComponentCountUserData(inComponent, inUserDataID, outNumberItems)
@@ -2703,6 +2949,8 @@ func TryAudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *co
 //
 // It panics if AudioFileComponentCreate is unavailable at run time;
 // use [TryAudioFileComponentCreate] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -2732,6 +2980,8 @@ func TryAudioFileComponentCreateURL(inComponent AudioFileComponent, inFileRef co
 // It panics if AudioFileComponentCreateURL is unavailable at run time;
 // use [TryAudioFileComponentCreateURL] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentCreateURL(_:_:_:_:)
 func AudioFileComponentCreateURL(inComponent AudioFileComponent, inFileRef corefoundation.CFURLRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32 {
 	result, callErr := TryAudioFileComponentCreateURL(inComponent, inFileRef, inFormat, inFlags)
@@ -2757,6 +3007,8 @@ func TryAudioFileComponentDataIsThisFormat(inComponent AudioFileComponent, inCli
 //
 // It panics if AudioFileComponentDataIsThisFormat is unavailable at run time;
 // use [TryAudioFileComponentDataIsThisFormat] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -2786,6 +3038,8 @@ func TryAudioFileComponentExtensionIsThisFormat(inComponent AudioFileComponent, 
 // It panics if AudioFileComponentExtensionIsThisFormat is unavailable at run time;
 // use [TryAudioFileComponentExtensionIsThisFormat] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentExtensionIsThisFormat(_:_:_:)
 func AudioFileComponentExtensionIsThisFormat(inComponent AudioFileComponent, inExtension corefoundation.CFStringRef, outResult *uint32) int32 {
 	result, callErr := TryAudioFileComponentExtensionIsThisFormat(inComponent, inExtension, outResult)
@@ -2812,6 +3066,8 @@ func TryAudioFileComponentFileDataIsThisFormat(inComponent AudioFileComponent, i
 // It panics if AudioFileComponentFileDataIsThisFormat is unavailable at run time;
 // use [TryAudioFileComponentFileDataIsThisFormat] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentFileDataIsThisFormat(_:_:_:_:)
 func AudioFileComponentFileDataIsThisFormat(inComponent AudioFileComponent, inDataByteSize uint32, inData unsafe.Pointer, outResult *uint32) int32 {
 	result, callErr := TryAudioFileComponentFileDataIsThisFormat(inComponent, inDataByteSize, inData, outResult)
@@ -2837,6 +3093,8 @@ func TryAudioFileComponentFileIsThisFormat(inComponent AudioFileComponent, inFil
 //
 // It panics if AudioFileComponentFileIsThisFormat is unavailable at run time;
 // use [TryAudioFileComponentFileIsThisFormat] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -2866,6 +3124,8 @@ func TryAudioFileComponentGetGlobalInfo(inComponent AudioFileComponent, inProper
 // It panics if AudioFileComponentGetGlobalInfo is unavailable at run time;
 // use [TryAudioFileComponentGetGlobalInfo] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentGetGlobalInfo(_:_:_:_:_:_:)
 func AudioFileComponentGetGlobalInfo(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileComponentGetGlobalInfo(inComponent, inPropertyID, inSpecifierSize, inSpecifier, ioPropertyDataSize, outPropertyData)
@@ -2891,6 +3151,8 @@ func TryAudioFileComponentGetGlobalInfoSize(inComponent AudioFileComponent, inPr
 //
 // It panics if AudioFileComponentGetGlobalInfoSize is unavailable at run time;
 // use [TryAudioFileComponentGetGlobalInfoSize] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentGetGlobalInfoSize(_:_:_:_:_:)
 func AudioFileComponentGetGlobalInfoSize(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertySize *uint32) int32 {
@@ -2918,6 +3180,8 @@ func TryAudioFileComponentGetProperty(inComponent AudioFileComponent, inProperty
 // It panics if AudioFileComponentGetProperty is unavailable at run time;
 // use [TryAudioFileComponentGetProperty] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentGetProperty(_:_:_:_:)
 func AudioFileComponentGetProperty(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileComponentGetProperty(inComponent, inPropertyID, ioPropertyDataSize, outPropertyData)
@@ -2943,6 +3207,8 @@ func TryAudioFileComponentGetPropertyInfo(inComponent AudioFileComponent, inProp
 //
 // It panics if AudioFileComponentGetPropertyInfo is unavailable at run time;
 // use [TryAudioFileComponentGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentGetPropertyInfo(_:_:_:_:)
 func AudioFileComponentGetPropertyInfo(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, outPropertySize *uint32, outWritable *uint32) int32 {
@@ -2970,6 +3236,8 @@ func TryAudioFileComponentGetUserData(inComponent AudioFileComponent, inUserData
 // It panics if AudioFileComponentGetUserData is unavailable at run time;
 // use [TryAudioFileComponentGetUserData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentGetUserData(_:_:_:_:_:)
 func AudioFileComponentGetUserData(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, ioUserDataSize *uint32, outUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileComponentGetUserData(inComponent, inUserDataID, inIndex, ioUserDataSize, outUserData)
@@ -2995,6 +3263,8 @@ func TryAudioFileComponentGetUserDataAtOffset(inComponent AudioFileComponent, in
 //
 // It panics if AudioFileComponentGetUserDataAtOffset is unavailable at run time;
 // use [TryAudioFileComponentGetUserDataAtOffset] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentGetUserDataAtOffset(_:_:_:_:_:_:)
 func AudioFileComponentGetUserDataAtOffset(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, inOffset int64, ioUserDataSize *uint32, outUserData unsafe.Pointer) int32 {
@@ -3022,6 +3292,8 @@ func TryAudioFileComponentGetUserDataSize(inComponent AudioFileComponent, inUser
 // It panics if AudioFileComponentGetUserDataSize is unavailable at run time;
 // use [TryAudioFileComponentGetUserDataSize] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentGetUserDataSize(_:_:_:_:)
 func AudioFileComponentGetUserDataSize(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, outUserDataSize *uint32) int32 {
 	result, callErr := TryAudioFileComponentGetUserDataSize(inComponent, inUserDataID, inIndex, outUserDataSize)
@@ -3048,6 +3320,8 @@ func TryAudioFileComponentGetUserDataSize64(inComponent AudioFileComponent, inUs
 // It panics if AudioFileComponentGetUserDataSize64 is unavailable at run time;
 // use [TryAudioFileComponentGetUserDataSize64] to get an error instead.
 //
+// Introduced in macOS 14.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentGetUserDataSize64(_:_:_:_:)
 func AudioFileComponentGetUserDataSize64(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, outUserDataSize *uint64) int32 {
 	result, callErr := TryAudioFileComponentGetUserDataSize64(inComponent, inUserDataID, inIndex, outUserDataSize)
@@ -3073,6 +3347,8 @@ func TryAudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *
 //
 // It panics if AudioFileComponentInitialize is unavailable at run time;
 // use [TryAudioFileComponentInitialize] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -3102,6 +3378,8 @@ func TryAudioFileComponentInitializeWithCallbacks(inComponent AudioFileComponent
 // It panics if AudioFileComponentInitializeWithCallbacks is unavailable at run time;
 // use [TryAudioFileComponentInitializeWithCallbacks] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentInitializeWithCallbacks(_:_:_:_:_:_:_:_:_:)
 func AudioFileComponentInitializeWithCallbacks(inComponent AudioFileComponent, inClientData unsafe.Pointer, inReadFunc AudioFile_ReadProc, inWriteFunc AudioFile_WriteProc, inGetSizeFunc AudioFile_GetSizeProc, inSetSizeFunc AudioFile_SetSizeProc, inFileType uint32, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32 {
 	result, callErr := TryAudioFileComponentInitializeWithCallbacks(inComponent, inClientData, inReadFunc, inWriteFunc, inGetSizeFunc, inSetSizeFunc, inFileType, inFormat, inFlags)
@@ -3127,6 +3405,8 @@ func TryAudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *co
 //
 // It panics if AudioFileComponentOpenFile is unavailable at run time;
 // use [TryAudioFileComponentOpenFile] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -3156,6 +3436,8 @@ func TryAudioFileComponentOpenURL(inComponent AudioFileComponent, inFileRef core
 // It panics if AudioFileComponentOpenURL is unavailable at run time;
 // use [TryAudioFileComponentOpenURL] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentOpenURL(_:_:_:_:)
 func AudioFileComponentOpenURL(inComponent AudioFileComponent, inFileRef corefoundation.CFURLRef, inPermissions int8, inFileDescriptor int32) int32 {
 	result, callErr := TryAudioFileComponentOpenURL(inComponent, inFileRef, inPermissions, inFileDescriptor)
@@ -3181,6 +3463,8 @@ func TryAudioFileComponentOpenWithCallbacks(inComponent AudioFileComponent, inCl
 //
 // It panics if AudioFileComponentOpenWithCallbacks is unavailable at run time;
 // use [TryAudioFileComponentOpenWithCallbacks] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentOpenWithCallbacks(_:_:_:_:_:_:)
 func AudioFileComponentOpenWithCallbacks(inComponent AudioFileComponent, inClientData unsafe.Pointer, inReadFunc AudioFile_ReadProc, inWriteFunc AudioFile_WriteProc, inGetSizeFunc AudioFile_GetSizeProc, inSetSizeFunc AudioFile_SetSizeProc) int32 {
@@ -3208,6 +3492,8 @@ func TryAudioFileComponentOptimize(inComponent AudioFileComponent) (int32, error
 // It panics if AudioFileComponentOptimize is unavailable at run time;
 // use [TryAudioFileComponentOptimize] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentOptimize(_:)
 func AudioFileComponentOptimize(inComponent AudioFileComponent) int32 {
 	result, callErr := TryAudioFileComponentOptimize(inComponent)
@@ -3233,6 +3519,8 @@ func TryAudioFileComponentReadBytes(inComponent AudioFileComponent, inUseCache b
 //
 // It panics if AudioFileComponentReadBytes is unavailable at run time;
 // use [TryAudioFileComponentReadBytes] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentReadBytes(_:_:_:_:_:)
 func AudioFileComponentReadBytes(inComponent AudioFileComponent, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, outBuffer unsafe.Pointer) int32 {
@@ -3260,6 +3548,8 @@ func TryAudioFileComponentReadPacketData(inComponent AudioFileComponent, inUseCa
 // It panics if AudioFileComponentReadPacketData is unavailable at run time;
 // use [TryAudioFileComponentReadPacketData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentReadPacketData(_:_:_:_:_:_:_:)
 func AudioFileComponentReadPacketData(inComponent AudioFileComponent, inUseCache bool, ioNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileComponentReadPacketData(inComponent, inUseCache, ioNumBytes, outPacketDescriptions, inStartingPacket, ioNumPackets, outBuffer)
@@ -3285,6 +3575,8 @@ func TryAudioFileComponentReadPackets(inComponent AudioFileComponent, inUseCache
 //
 // It panics if AudioFileComponentReadPackets is unavailable at run time;
 // use [TryAudioFileComponentReadPackets] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentReadPackets(_:_:_:_:_:_:_:)
 func AudioFileComponentReadPackets(inComponent AudioFileComponent, inUseCache bool, outNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) int32 {
@@ -3312,6 +3604,8 @@ func TryAudioFileComponentRemoveUserData(inComponent AudioFileComponent, inUserD
 // It panics if AudioFileComponentRemoveUserData is unavailable at run time;
 // use [TryAudioFileComponentRemoveUserData] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentRemoveUserData(_:_:_:)
 func AudioFileComponentRemoveUserData(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32) int32 {
 	result, callErr := TryAudioFileComponentRemoveUserData(inComponent, inUserDataID, inIndex)
@@ -3337,6 +3631,8 @@ func TryAudioFileComponentSetProperty(inComponent AudioFileComponent, inProperty
 //
 // It panics if AudioFileComponentSetProperty is unavailable at run time;
 // use [TryAudioFileComponentSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentSetProperty(_:_:_:_:)
 func AudioFileComponentSetProperty(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32 {
@@ -3364,6 +3660,8 @@ func TryAudioFileComponentSetUserData(inComponent AudioFileComponent, inUserData
 // It panics if AudioFileComponentSetUserData is unavailable at run time;
 // use [TryAudioFileComponentSetUserData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentSetUserData(_:_:_:_:_:)
 func AudioFileComponentSetUserData(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, inUserDataSize uint32, inUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileComponentSetUserData(inComponent, inUserDataID, inIndex, inUserDataSize, inUserData)
@@ -3389,6 +3687,8 @@ func TryAudioFileComponentWriteBytes(inComponent AudioFileComponent, inUseCache 
 //
 // It panics if AudioFileComponentWriteBytes is unavailable at run time;
 // use [TryAudioFileComponentWriteBytes] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentWriteBytes(_:_:_:_:_:)
 func AudioFileComponentWriteBytes(inComponent AudioFileComponent, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, inBuffer unsafe.Pointer) int32 {
@@ -3416,6 +3716,8 @@ func TryAudioFileComponentWritePackets(inComponent AudioFileComponent, inUseCach
 // It panics if AudioFileComponentWritePackets is unavailable at run time;
 // use [TryAudioFileComponentWritePackets] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentWritePackets(_:_:_:_:_:_:_:)
 func AudioFileComponentWritePackets(inComponent AudioFileComponent, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileComponentWritePackets(inComponent, inUseCache, inNumBytes, inPacketDescriptions, inStartingPacket, ioNumPackets, inBuffer)
@@ -3442,6 +3744,8 @@ func TryAudioFileCountUserData(inAudioFile AudioFileID, inUserDataID uint32, out
 // It panics if AudioFileCountUserData is unavailable at run time;
 // use [TryAudioFileCountUserData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileCountUserData(_:_:_:)
 func AudioFileCountUserData(inAudioFile AudioFileID, inUserDataID uint32, outNumberItems *uint32) int32 {
 	result, callErr := TryAudioFileCountUserData(inAudioFile, inUserDataID, outNumberItems)
@@ -3451,22 +3755,25 @@ func AudioFileCountUserData(inAudioFile AudioFileID, inUserDataID uint32, outNum
 	return result
 }
 
-var _audioFileCreate func(inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *coreservices.FSRef, outAudioFile *AudioFileID) int32
+var _audioFileCreateSymbol uintptr
 var _audioFileCreateErr error
 
 // TryAudioFileCreate is like [AudioFileCreate] but returns an error
 // instead of panicking if AudioFileCreate is unavailable at run time.
 func TryAudioFileCreate(inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *coreservices.FSRef, outAudioFile *AudioFileID) (int32, error) {
-	if _audioFileCreate == nil {
+	if _audioFileCreateSymbol == 0 {
 		return 0, symbolCallError("AudioFileCreate", "10.2", _audioFileCreateErr)
 	}
-	return _audioFileCreate(inParentRef, inFileName, inFileType, inFormat, inFlags, outNewFileRef, outAudioFile), nil
+	_r1 := appleffi.Call7(_audioFileCreateSymbol, uintptr(unsafe.Pointer(inParentRef)), uintptr(inFileName), uintptr(inFileType), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags), uintptr(unsafe.Pointer(outNewFileRef)), uintptr(unsafe.Pointer(outAudioFile)))
+	return int32(_r1), nil
 }
 
 // AudioFileCreate.
 //
 // It panics if AudioFileCreate is unavailable at run time;
 // use [TryAudioFileCreate] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileCreateWithURL(_:_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileCreateWithURL(_:_:_:_:_:)>) instead.
 //
@@ -3479,22 +3786,25 @@ func AudioFileCreate(inParentRef *coreservices.FSRef, inFileName corefoundation.
 	return result
 }
 
-var _audioFileCreateWithURL func(inFileRef corefoundation.CFURLRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32
+var _audioFileCreateWithURLSymbol uintptr
 var _audioFileCreateWithURLErr error
 
 // TryAudioFileCreateWithURL is like [AudioFileCreateWithURL] but returns an error
 // instead of panicking if AudioFileCreateWithURL is unavailable at run time.
 func TryAudioFileCreateWithURL(inFileRef corefoundation.CFURLRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) (int32, error) {
-	if _audioFileCreateWithURL == nil {
+	if _audioFileCreateWithURLSymbol == 0 {
 		return 0, symbolCallError("AudioFileCreateWithURL", "10.5", _audioFileCreateWithURLErr)
 	}
-	return _audioFileCreateWithURL(inFileRef, inFileType, inFormat, inFlags, outAudioFile), nil
+	_r1 := appleffi.Call5(_audioFileCreateWithURLSymbol, uintptr(inFileRef), uintptr(inFileType), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags), uintptr(unsafe.Pointer(outAudioFile)))
+	return int32(_r1), nil
 }
 
 // AudioFileCreateWithURL creates a new audio file, or initializes an existing file, specified by a URL.
 //
 // It panics if AudioFileCreateWithURL is unavailable at run time;
 // use [TryAudioFileCreateWithURL] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileCreateWithURL(_:_:_:_:_:)
 func AudioFileCreateWithURL(inFileRef corefoundation.CFURLRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32 {
@@ -3505,22 +3815,25 @@ func AudioFileCreateWithURL(inFileRef corefoundation.CFURLRef, inFileType AudioF
 	return result
 }
 
-var _audioFileGetGlobalInfo func(inPropertyID AudioFilePropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioFileGetGlobalInfoSymbol uintptr
 var _audioFileGetGlobalInfoErr error
 
 // TryAudioFileGetGlobalInfo is like [AudioFileGetGlobalInfo] but returns an error
 // instead of panicking if AudioFileGetGlobalInfo is unavailable at run time.
 func TryAudioFileGetGlobalInfo(inPropertyID AudioFilePropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFileGetGlobalInfo == nil {
+	if _audioFileGetGlobalInfoSymbol == 0 {
 		return 0, symbolCallError("AudioFileGetGlobalInfo", "10.3", _audioFileGetGlobalInfoErr)
 	}
-	return _audioFileGetGlobalInfo(inPropertyID, inSpecifierSize, inSpecifier, ioDataSize, outPropertyData), nil
+	_r1 := appleffi.Call5(_audioFileGetGlobalInfoSymbol, uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(unsafe.Pointer(ioDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFileGetGlobalInfo copies the value of a global property into a buffer.
 //
 // It panics if AudioFileGetGlobalInfo is unavailable at run time;
 // use [TryAudioFileGetGlobalInfo] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileGetGlobalInfo(_:_:_:_:_:)
 func AudioFileGetGlobalInfo(inPropertyID AudioFilePropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
@@ -3531,22 +3844,25 @@ func AudioFileGetGlobalInfo(inPropertyID AudioFilePropertyID, inSpecifierSize ui
 	return result
 }
 
-var _audioFileGetGlobalInfoSize func(inPropertyID AudioFilePropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outDataSize *uint32) int32
+var _audioFileGetGlobalInfoSizeSymbol uintptr
 var _audioFileGetGlobalInfoSizeErr error
 
 // TryAudioFileGetGlobalInfoSize is like [AudioFileGetGlobalInfoSize] but returns an error
 // instead of panicking if AudioFileGetGlobalInfoSize is unavailable at run time.
 func TryAudioFileGetGlobalInfoSize(inPropertyID AudioFilePropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outDataSize *uint32) (int32, error) {
-	if _audioFileGetGlobalInfoSize == nil {
+	if _audioFileGetGlobalInfoSizeSymbol == 0 {
 		return 0, symbolCallError("AudioFileGetGlobalInfoSize", "10.3", _audioFileGetGlobalInfoSizeErr)
 	}
-	return _audioFileGetGlobalInfoSize(inPropertyID, inSpecifierSize, inSpecifier, outDataSize), nil
+	_r1 := appleffi.Call4(_audioFileGetGlobalInfoSizeSymbol, uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(unsafe.Pointer(outDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioFileGetGlobalInfoSize gets the size of a global audio file property.
 //
 // It panics if AudioFileGetGlobalInfoSize is unavailable at run time;
 // use [TryAudioFileGetGlobalInfoSize] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileGetGlobalInfoSize(_:_:_:_:)
 func AudioFileGetGlobalInfoSize(inPropertyID AudioFilePropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outDataSize *uint32) int32 {
@@ -3574,6 +3890,8 @@ func TryAudioFileGetProperty(inAudioFile AudioFileID, inPropertyID AudioFileProp
 // It panics if AudioFileGetProperty is unavailable at run time;
 // use [TryAudioFileGetProperty] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileGetProperty(_:_:_:_:)
 func AudioFileGetProperty(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, ioDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileGetProperty(inAudioFile, inPropertyID, ioDataSize, outPropertyData)
@@ -3599,6 +3917,8 @@ func TryAudioFileGetPropertyInfo(inAudioFile AudioFileID, inPropertyID AudioFile
 //
 // It panics if AudioFileGetPropertyInfo is unavailable at run time;
 // use [TryAudioFileGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileGetPropertyInfo(_:_:_:_:)
 func AudioFileGetPropertyInfo(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, outDataSize *uint32, isWritable *uint32) int32 {
@@ -3626,6 +3946,8 @@ func TryAudioFileGetUserData(inAudioFile AudioFileID, inUserDataID uint32, inInd
 // It panics if AudioFileGetUserData is unavailable at run time;
 // use [TryAudioFileGetUserData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileGetUserData(_:_:_:_:_:)
 func AudioFileGetUserData(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, ioUserDataSize *uint32, outUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileGetUserData(inAudioFile, inUserDataID, inIndex, ioUserDataSize, outUserData)
@@ -3651,6 +3973,8 @@ func TryAudioFileGetUserDataAtOffset(inAudioFile AudioFileID, inUserDataID uint3
 //
 // It panics if AudioFileGetUserDataAtOffset is unavailable at run time;
 // use [TryAudioFileGetUserDataAtOffset] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileGetUserDataAtOffset(_:_:_:_:_:_:)
 func AudioFileGetUserDataAtOffset(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, inOffset int64, ioUserDataSize *uint32, outUserData unsafe.Pointer) int32 {
@@ -3678,6 +4002,8 @@ func TryAudioFileGetUserDataSize(inAudioFile AudioFileID, inUserDataID uint32, i
 // It panics if AudioFileGetUserDataSize is unavailable at run time;
 // use [TryAudioFileGetUserDataSize] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileGetUserDataSize(_:_:_:_:)
 func AudioFileGetUserDataSize(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, outUserDataSize *uint32) int32 {
 	result, callErr := TryAudioFileGetUserDataSize(inAudioFile, inUserDataID, inIndex, outUserDataSize)
@@ -3704,6 +4030,8 @@ func TryAudioFileGetUserDataSize64(inAudioFile AudioFileID, inUserDataID uint32,
 // It panics if AudioFileGetUserDataSize64 is unavailable at run time;
 // use [TryAudioFileGetUserDataSize64] to get an error instead.
 //
+// Introduced in macOS 14.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileGetUserDataSize64(_:_:_:_:)
 func AudioFileGetUserDataSize64(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, outUserDataSize *uint64) int32 {
 	result, callErr := TryAudioFileGetUserDataSize64(inAudioFile, inUserDataID, inIndex, outUserDataSize)
@@ -3713,22 +4041,25 @@ func AudioFileGetUserDataSize64(inAudioFile AudioFileID, inUserDataID uint32, in
 	return result
 }
 
-var _audioFileInitialize func(inFileRef *coreservices.FSRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32
+var _audioFileInitializeSymbol uintptr
 var _audioFileInitializeErr error
 
 // TryAudioFileInitialize is like [AudioFileInitialize] but returns an error
 // instead of panicking if AudioFileInitialize is unavailable at run time.
 func TryAudioFileInitialize(inFileRef *coreservices.FSRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) (int32, error) {
-	if _audioFileInitialize == nil {
+	if _audioFileInitializeSymbol == 0 {
 		return 0, symbolCallError("AudioFileInitialize", "10.2", _audioFileInitializeErr)
 	}
-	return _audioFileInitialize(inFileRef, inFileType, inFormat, inFlags, outAudioFile), nil
+	_r1 := appleffi.Call5(_audioFileInitializeSymbol, uintptr(unsafe.Pointer(inFileRef)), uintptr(inFileType), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags), uintptr(unsafe.Pointer(outAudioFile)))
+	return int32(_r1), nil
 }
 
 // AudioFileInitialize.
 //
 // It panics if AudioFileInitialize is unavailable at run time;
 // use [TryAudioFileInitialize] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileInitializeWithCallbacks(_:_:_:_:_:_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileInitializeWithCallbacks(_:_:_:_:_:_:_:_:_:)>) instead.
 //
@@ -3758,6 +4089,8 @@ func TryAudioFileInitializeWithCallbacks(inClientData unsafe.Pointer, inReadFunc
 // It panics if AudioFileInitializeWithCallbacks is unavailable at run time;
 // use [TryAudioFileInitializeWithCallbacks] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileInitializeWithCallbacks(_:_:_:_:_:_:_:_:_:)
 func AudioFileInitializeWithCallbacks(inClientData unsafe.Pointer, inReadFunc AudioFile_ReadProc, inWriteFunc AudioFile_WriteProc, inGetSizeFunc AudioFile_GetSizeProc, inSetSizeFunc AudioFile_SetSizeProc, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32 {
 	result, callErr := TryAudioFileInitializeWithCallbacks(inClientData, inReadFunc, inWriteFunc, inGetSizeFunc, inSetSizeFunc, inFileType, inFormat, inFlags, outAudioFile)
@@ -3767,22 +4100,25 @@ func AudioFileInitializeWithCallbacks(inClientData unsafe.Pointer, inReadFunc Au
 	return result
 }
 
-var _audioFileOpen func(inFileRef *coreservices.FSRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32
+var _audioFileOpenSymbol uintptr
 var _audioFileOpenErr error
 
 // TryAudioFileOpen is like [AudioFileOpen] but returns an error
 // instead of panicking if AudioFileOpen is unavailable at run time.
 func TryAudioFileOpen(inFileRef *coreservices.FSRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) (int32, error) {
-	if _audioFileOpen == nil {
+	if _audioFileOpenSymbol == 0 {
 		return 0, symbolCallError("AudioFileOpen", "10.2", _audioFileOpenErr)
 	}
-	return _audioFileOpen(inFileRef, inPermissions, inFileTypeHint, outAudioFile), nil
+	_r1 := appleffi.Call4(_audioFileOpenSymbol, uintptr(unsafe.Pointer(inFileRef)), uintptr(inPermissions), uintptr(inFileTypeHint), uintptr(unsafe.Pointer(outAudioFile)))
+	return int32(_r1), nil
 }
 
 // AudioFileOpen.
 //
 // It panics if AudioFileOpen is unavailable at run time;
 // use [TryAudioFileOpen] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileOpenURL(_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileOpenURL(_:_:_:_:)>) instead.
 //
@@ -3795,22 +4131,25 @@ func AudioFileOpen(inFileRef *coreservices.FSRef, inPermissions AudioFilePermiss
 	return result
 }
 
-var _audioFileOpenURL func(inFileRef corefoundation.CFURLRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32
+var _audioFileOpenURLSymbol uintptr
 var _audioFileOpenURLErr error
 
 // TryAudioFileOpenURL is like [AudioFileOpenURL] but returns an error
 // instead of panicking if AudioFileOpenURL is unavailable at run time.
 func TryAudioFileOpenURL(inFileRef corefoundation.CFURLRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) (int32, error) {
-	if _audioFileOpenURL == nil {
+	if _audioFileOpenURLSymbol == 0 {
 		return 0, symbolCallError("AudioFileOpenURL", "10.5", _audioFileOpenURLErr)
 	}
-	return _audioFileOpenURL(inFileRef, inPermissions, inFileTypeHint, outAudioFile), nil
+	_r1 := appleffi.Call4(_audioFileOpenURLSymbol, uintptr(inFileRef), uintptr(inPermissions), uintptr(inFileTypeHint), uintptr(unsafe.Pointer(outAudioFile)))
+	return int32(_r1), nil
 }
 
 // AudioFileOpenURL open an existing audio file specified by a URL.
 //
 // It panics if AudioFileOpenURL is unavailable at run time;
 // use [TryAudioFileOpenURL] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileOpenURL(_:_:_:_:)
 func AudioFileOpenURL(inFileRef corefoundation.CFURLRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32 {
@@ -3838,6 +4177,8 @@ func TryAudioFileOpenWithCallbacks(inClientData unsafe.Pointer, inReadFunc Audio
 // It panics if AudioFileOpenWithCallbacks is unavailable at run time;
 // use [TryAudioFileOpenWithCallbacks] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileOpenWithCallbacks(_:_:_:_:_:_:_:)
 func AudioFileOpenWithCallbacks(inClientData unsafe.Pointer, inReadFunc AudioFile_ReadProc, inWriteFunc AudioFile_WriteProc, inGetSizeFunc AudioFile_GetSizeProc, inSetSizeFunc AudioFile_SetSizeProc, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32 {
 	result, callErr := TryAudioFileOpenWithCallbacks(inClientData, inReadFunc, inWriteFunc, inGetSizeFunc, inSetSizeFunc, inFileTypeHint, outAudioFile)
@@ -3863,6 +4204,8 @@ func TryAudioFileOptimize(inAudioFile AudioFileID) (int32, error) {
 //
 // It panics if AudioFileOptimize is unavailable at run time;
 // use [TryAudioFileOptimize] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileOptimize(_:)
 func AudioFileOptimize(inAudioFile AudioFileID) int32 {
@@ -3890,6 +4233,8 @@ func TryAudioFileReadBytes(inAudioFile AudioFileID, inUseCache bool, inStartingB
 // It panics if AudioFileReadBytes is unavailable at run time;
 // use [TryAudioFileReadBytes] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileReadBytes(_:_:_:_:_:)
 func AudioFileReadBytes(inAudioFile AudioFileID, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, outBuffer unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileReadBytes(inAudioFile, inUseCache, inStartingByte, ioNumBytes, outBuffer)
@@ -3916,6 +4261,8 @@ func TryAudioFileReadPacketData(inAudioFile AudioFileID, inUseCache bool, ioNumB
 // It panics if AudioFileReadPacketData is unavailable at run time;
 // use [TryAudioFileReadPacketData] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileReadPacketData(_:_:_:_:_:_:_:)
 func AudioFileReadPacketData(inAudioFile AudioFileID, inUseCache bool, ioNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileReadPacketData(inAudioFile, inUseCache, ioNumBytes, outPacketDescriptions, inStartingPacket, ioNumPackets, outBuffer)
@@ -3941,6 +4288,8 @@ func TryAudioFileReadPackets(inAudioFile AudioFileID, inUseCache bool, outNumByt
 //
 // It panics if AudioFileReadPackets is unavailable at run time;
 // use [TryAudioFileReadPackets] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 10.10. no longer supported
 //
@@ -3970,6 +4319,8 @@ func TryAudioFileRemoveUserData(inAudioFile AudioFileID, inUserDataID uint32, in
 // It panics if AudioFileRemoveUserData is unavailable at run time;
 // use [TryAudioFileRemoveUserData] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileRemoveUserData(_:_:_:)
 func AudioFileRemoveUserData(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32) int32 {
 	result, callErr := TryAudioFileRemoveUserData(inAudioFile, inUserDataID, inIndex)
@@ -3995,6 +4346,8 @@ func TryAudioFileSetProperty(inAudioFile AudioFileID, inPropertyID AudioFileProp
 //
 // It panics if AudioFileSetProperty is unavailable at run time;
 // use [TryAudioFileSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileSetProperty(_:_:_:_:)
 func AudioFileSetProperty(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, inDataSize uint32, inPropertyData unsafe.Pointer) int32 {
@@ -4022,6 +4375,8 @@ func TryAudioFileSetUserData(inAudioFile AudioFileID, inUserDataID uint32, inInd
 // It panics if AudioFileSetUserData is unavailable at run time;
 // use [TryAudioFileSetUserData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileSetUserData(_:_:_:_:_:)
 func AudioFileSetUserData(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, inUserDataSize uint32, inUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileSetUserData(inAudioFile, inUserDataID, inIndex, inUserDataSize, inUserData)
@@ -4047,6 +4402,8 @@ func TryAudioFileStreamClose(inAudioFileStream AudioFileStreamID) (int32, error)
 //
 // It panics if AudioFileStreamClose is unavailable at run time;
 // use [TryAudioFileStreamClose] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileStreamClose(_:)
 func AudioFileStreamClose(inAudioFileStream AudioFileStreamID) int32 {
@@ -4074,6 +4431,8 @@ func TryAudioFileStreamGetProperty(inAudioFileStream AudioFileStreamID, inProper
 // It panics if AudioFileStreamGetProperty is unavailable at run time;
 // use [TryAudioFileStreamGetProperty] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileStreamGetProperty(_:_:_:_:)
 func AudioFileStreamGetProperty(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileStreamGetProperty(inAudioFileStream, inPropertyID, ioPropertyDataSize, outPropertyData)
@@ -4099,6 +4458,8 @@ func TryAudioFileStreamGetPropertyInfo(inAudioFileStream AudioFileStreamID, inPr
 //
 // It panics if AudioFileStreamGetPropertyInfo is unavailable at run time;
 // use [TryAudioFileStreamGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileStreamGetPropertyInfo(_:_:_:_:)
 func AudioFileStreamGetPropertyInfo(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, outPropertyDataSize *uint32, outWritable *bool) int32 {
@@ -4126,6 +4487,8 @@ func TryAudioFileStreamOpen(inClientData unsafe.Pointer, inPropertyListenerProc 
 // It panics if AudioFileStreamOpen is unavailable at run time;
 // use [TryAudioFileStreamOpen] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileStreamOpen(_:_:_:_:_:)
 func AudioFileStreamOpen(inClientData unsafe.Pointer, inPropertyListenerProc AudioFileStream_PropertyListenerProc, inPacketsProc AudioFileStream_PacketsProc, inFileTypeHint AudioFileTypeID, outAudioFileStream *AudioFileStreamID) int32 {
 	result, callErr := TryAudioFileStreamOpen(inClientData, inPropertyListenerProc, inPacketsProc, inFileTypeHint, outAudioFileStream)
@@ -4151,6 +4514,8 @@ func TryAudioFileStreamParseBytes(inAudioFileStream AudioFileStreamID, inDataByt
 //
 // It panics if AudioFileStreamParseBytes is unavailable at run time;
 // use [TryAudioFileStreamParseBytes] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileStreamParseBytes(_:_:_:_:)
 func AudioFileStreamParseBytes(inAudioFileStream AudioFileStreamID, inDataByteSize uint32, inData unsafe.Pointer, inFlags AudioFileStreamParseFlags) int32 {
@@ -4178,6 +4543,8 @@ func TryAudioFileStreamSeek(inAudioFileStream AudioFileStreamID, inPacketOffset 
 // It panics if AudioFileStreamSeek is unavailable at run time;
 // use [TryAudioFileStreamSeek] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileStreamSeek(_:_:_:_:)
 func AudioFileStreamSeek(inAudioFileStream AudioFileStreamID, inPacketOffset int64, outDataByteOffset *int64, ioFlags *AudioFileStreamSeekFlags) int32 {
 	result, callErr := TryAudioFileStreamSeek(inAudioFileStream, inPacketOffset, outDataByteOffset, ioFlags)
@@ -4203,6 +4570,8 @@ func TryAudioFileStreamSetProperty(inAudioFileStream AudioFileStreamID, inProper
 //
 // It panics if AudioFileStreamSetProperty is unavailable at run time;
 // use [TryAudioFileStreamSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileStreamSetProperty(_:_:_:_:)
 func AudioFileStreamSetProperty(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32 {
@@ -4230,6 +4599,8 @@ func TryAudioFileWriteBytes(inAudioFile AudioFileID, inUseCache bool, inStarting
 // It panics if AudioFileWriteBytes is unavailable at run time;
 // use [TryAudioFileWriteBytes] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileWriteBytes(_:_:_:_:_:)
 func AudioFileWriteBytes(inAudioFile AudioFileID, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, inBuffer unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileWriteBytes(inAudioFile, inUseCache, inStartingByte, ioNumBytes, inBuffer)
@@ -4255,6 +4626,8 @@ func TryAudioFileWritePackets(inAudioFile AudioFileID, inUseCache bool, inNumByt
 //
 // It panics if AudioFileWritePackets is unavailable at run time;
 // use [TryAudioFileWritePackets] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileWritePackets(_:_:_:_:_:_:_:)
 func AudioFileWritePackets(inAudioFile AudioFileID, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) int32 {
@@ -4282,6 +4655,8 @@ func TryAudioFileWritePacketsWithDependencies(inAudioFile AudioFileID, inUseCach
 // It panics if AudioFileWritePacketsWithDependencies is unavailable at run time;
 // use [TryAudioFileWritePacketsWithDependencies] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileWritePacketsWithDependencies(_:_:_:_:_:_:_:_:)
 func AudioFileWritePacketsWithDependencies(inAudioFile AudioFileID, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inPacketDependencies *coreaudiotypes.AudioStreamPacketDependencyDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) int32 {
 	result, callErr := TryAudioFileWritePacketsWithDependencies(inAudioFile, inUseCache, inNumBytes, inPacketDescriptions, inPacketDependencies, inStartingPacket, ioNumPackets, inBuffer)
@@ -4291,22 +4666,25 @@ func AudioFileWritePacketsWithDependencies(inAudioFile AudioFileID, inUseCache b
 	return result
 }
 
-var _audioFormatGetProperty func(inPropertyID AudioFormatPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioFormatGetPropertySymbol uintptr
 var _audioFormatGetPropertyErr error
 
 // TryAudioFormatGetProperty is like [AudioFormatGetProperty] but returns an error
 // instead of panicking if AudioFormatGetProperty is unavailable at run time.
 func TryAudioFormatGetProperty(inPropertyID AudioFormatPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFormatGetProperty == nil {
+	if _audioFormatGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioFormatGetProperty", "10.3", _audioFormatGetPropertyErr)
 	}
-	return _audioFormatGetProperty(inPropertyID, inSpecifierSize, inSpecifier, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call5(_audioFormatGetPropertySymbol, uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFormatGetProperty gets the value of an audio format property.
 //
 // It panics if AudioFormatGetProperty is unavailable at run time;
 // use [TryAudioFormatGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFormatGetProperty(_:_:_:_:_:)
 func AudioFormatGetProperty(inPropertyID AudioFormatPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
@@ -4317,22 +4695,25 @@ func AudioFormatGetProperty(inPropertyID AudioFormatPropertyID, inSpecifierSize 
 	return result
 }
 
-var _audioFormatGetPropertyInfo func(inPropertyID AudioFormatPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertyDataSize *uint32) int32
+var _audioFormatGetPropertyInfoSymbol uintptr
 var _audioFormatGetPropertyInfoErr error
 
 // TryAudioFormatGetPropertyInfo is like [AudioFormatGetPropertyInfo] but returns an error
 // instead of panicking if AudioFormatGetPropertyInfo is unavailable at run time.
 func TryAudioFormatGetPropertyInfo(inPropertyID AudioFormatPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertyDataSize *uint32) (int32, error) {
-	if _audioFormatGetPropertyInfo == nil {
+	if _audioFormatGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioFormatGetPropertyInfo", "10.3", _audioFormatGetPropertyInfoErr)
 	}
-	return _audioFormatGetPropertyInfo(inPropertyID, inSpecifierSize, inSpecifier, outPropertyDataSize), nil
+	_r1 := appleffi.Call4(_audioFormatGetPropertyInfoSymbol, uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(unsafe.Pointer(outPropertyDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioFormatGetPropertyInfo gets information about an audio format property.
 //
 // It panics if AudioFormatGetPropertyInfo is unavailable at run time;
 // use [TryAudioFormatGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFormatGetPropertyInfo(_:_:_:_:)
 func AudioFormatGetPropertyInfo(inPropertyID AudioFormatPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertyDataSize *uint32) int32 {
@@ -4359,6 +4740,8 @@ func TryAudioHardwareServiceAddPropertyListener(inObjectID coreaudio.AudioObject
 //
 // It panics if AudioHardwareServiceAddPropertyListener is unavailable at run time;
 // use [TryAudioHardwareServiceAddPropertyListener] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 10.11. no longer supported
 //
@@ -4388,6 +4771,8 @@ func TryAudioHardwareServiceGetPropertyData(inObjectID coreaudio.AudioObjectID, 
 // It panics if AudioHardwareServiceGetPropertyData is unavailable at run time;
 // use [TryAudioHardwareServiceGetPropertyData] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // Deprecated: Deprecated since macOS 10.11. no longer supported
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioHardwareServiceGetPropertyData(_:_:_:_:_:_:)
@@ -4415,6 +4800,8 @@ func TryAudioHardwareServiceGetPropertyDataSize(inObjectID coreaudio.AudioObject
 //
 // It panics if AudioHardwareServiceGetPropertyDataSize is unavailable at run time;
 // use [TryAudioHardwareServiceGetPropertyDataSize] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 10.11. no longer supported
 //
@@ -4444,6 +4831,8 @@ func TryAudioHardwareServiceHasProperty(inObjectID coreaudio.AudioObjectID, inAd
 // It panics if AudioHardwareServiceHasProperty is unavailable at run time;
 // use [TryAudioHardwareServiceHasProperty] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // Deprecated: Deprecated since macOS 10.11. no longer supported
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioHardwareServiceHasProperty(_:_:)
@@ -4471,6 +4860,8 @@ func TryAudioHardwareServiceIsPropertySettable(inObjectID coreaudio.AudioObjectI
 //
 // It panics if AudioHardwareServiceIsPropertySettable is unavailable at run time;
 // use [TryAudioHardwareServiceIsPropertySettable] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 10.11. no longer supported
 //
@@ -4500,6 +4891,8 @@ func TryAudioHardwareServiceRemovePropertyListener(inObjectID coreaudio.AudioObj
 // It panics if AudioHardwareServiceRemovePropertyListener is unavailable at run time;
 // use [TryAudioHardwareServiceRemovePropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // Deprecated: Deprecated since macOS 10.11. no longer supported
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioHardwareServiceRemovePropertyListener(_:_:_:_:)
@@ -4527,6 +4920,8 @@ func TryAudioHardwareServiceSetPropertyData(inObjectID coreaudio.AudioObjectID, 
 //
 // It panics if AudioHardwareServiceSetPropertyData is unavailable at run time;
 // use [TryAudioHardwareServiceSetPropertyData] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 10.11. no longer supported
 //
@@ -4556,6 +4951,8 @@ func TryAudioOutputUnitStart(ci AudioUnit) (int32, error) {
 // It panics if AudioOutputUnitStart is unavailable at run time;
 // use [TryAudioOutputUnitStart] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioOutputUnitStart(_:)
 func AudioOutputUnitStart(ci AudioUnit) int32 {
 	result, callErr := TryAudioOutputUnitStart(ci)
@@ -4581,6 +4978,8 @@ func TryAudioOutputUnitStop(ci AudioUnit) (int32, error) {
 //
 // It panics if AudioOutputUnitStop is unavailable at run time;
 // use [TryAudioOutputUnitStop] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioOutputUnitStop(_:)
 func AudioOutputUnitStop(ci AudioUnit) int32 {
@@ -4608,6 +5007,8 @@ func TryAudioQueueAddPropertyListener(inAQ AudioQueueRef, inID AudioQueuePropert
 // It panics if AudioQueueAddPropertyListener is unavailable at run time;
 // use [TryAudioQueueAddPropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueAddPropertyListener(_:_:_:_:)
 func AudioQueueAddPropertyListener(inAQ AudioQueueRef, inID AudioQueuePropertyID, inProc AudioQueuePropertyListenerProc, inUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioQueueAddPropertyListener(inAQ, inID, inProc, inUserData)
@@ -4633,6 +5034,8 @@ func TryAudioQueueAllocateBuffer(inAQ AudioQueueRef, inBufferByteSize uint32, ou
 //
 // It panics if AudioQueueAllocateBuffer is unavailable at run time;
 // use [TryAudioQueueAllocateBuffer] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueAllocateBuffer(_:_:_:)
 func AudioQueueAllocateBuffer(inAQ AudioQueueRef, inBufferByteSize uint32, outBuffer *AudioQueueBufferRef) int32 {
@@ -4660,6 +5063,8 @@ func TryAudioQueueAllocateBufferWithPacketDescriptions(inAQ AudioQueueRef, inBuf
 // It panics if AudioQueueAllocateBufferWithPacketDescriptions is unavailable at run time;
 // use [TryAudioQueueAllocateBufferWithPacketDescriptions] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueAllocateBufferWithPacketDescriptions(_:_:_:_:)
 func AudioQueueAllocateBufferWithPacketDescriptions(inAQ AudioQueueRef, inBufferByteSize uint32, inNumberPacketDescriptions uint32, outBuffer *AudioQueueBufferRef) int32 {
 	result, callErr := TryAudioQueueAllocateBufferWithPacketDescriptions(inAQ, inBufferByteSize, inNumberPacketDescriptions, outBuffer)
@@ -4685,6 +5090,8 @@ func TryAudioQueueCreateTimeline(inAQ AudioQueueRef, outTimeline *AudioQueueTime
 //
 // It panics if AudioQueueCreateTimeline is unavailable at run time;
 // use [TryAudioQueueCreateTimeline] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueCreateTimeline(_:_:)
 func AudioQueueCreateTimeline(inAQ AudioQueueRef, outTimeline *AudioQueueTimelineRef) int32 {
@@ -4712,6 +5119,8 @@ func TryAudioQueueDeviceGetCurrentTime(inAQ AudioQueueRef, outTimeStamp *coreaud
 // It panics if AudioQueueDeviceGetCurrentTime is unavailable at run time;
 // use [TryAudioQueueDeviceGetCurrentTime] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueDeviceGetCurrentTime(_:_:)
 func AudioQueueDeviceGetCurrentTime(inAQ AudioQueueRef, outTimeStamp *coreaudiotypes.AudioTimeStamp) int32 {
 	result, callErr := TryAudioQueueDeviceGetCurrentTime(inAQ, outTimeStamp)
@@ -4737,6 +5146,8 @@ func TryAudioQueueDeviceGetNearestStartTime(inAQ AudioQueueRef, ioRequestedStart
 //
 // It panics if AudioQueueDeviceGetNearestStartTime is unavailable at run time;
 // use [TryAudioQueueDeviceGetNearestStartTime] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueDeviceGetNearestStartTime(_:_:_:)
 func AudioQueueDeviceGetNearestStartTime(inAQ AudioQueueRef, ioRequestedStartTime *coreaudiotypes.AudioTimeStamp, inFlags uint32) int32 {
@@ -4764,6 +5175,8 @@ func TryAudioQueueDeviceTranslateTime(inAQ AudioQueueRef, inTime *coreaudiotypes
 // It panics if AudioQueueDeviceTranslateTime is unavailable at run time;
 // use [TryAudioQueueDeviceTranslateTime] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueDeviceTranslateTime(_:_:_:)
 func AudioQueueDeviceTranslateTime(inAQ AudioQueueRef, inTime *coreaudiotypes.AudioTimeStamp, outTime *coreaudiotypes.AudioTimeStamp) int32 {
 	result, callErr := TryAudioQueueDeviceTranslateTime(inAQ, inTime, outTime)
@@ -4789,6 +5202,8 @@ func TryAudioQueueDispose(inAQ AudioQueueRef, inImmediate bool) (int32, error) {
 //
 // It panics if AudioQueueDispose is unavailable at run time;
 // use [TryAudioQueueDispose] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueDispose(_:_:)
 func AudioQueueDispose(inAQ AudioQueueRef, inImmediate bool) int32 {
@@ -4816,6 +5231,8 @@ func TryAudioQueueDisposeTimeline(inAQ AudioQueueRef, inTimeline AudioQueueTimel
 // It panics if AudioQueueDisposeTimeline is unavailable at run time;
 // use [TryAudioQueueDisposeTimeline] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueDisposeTimeline(_:_:)
 func AudioQueueDisposeTimeline(inAQ AudioQueueRef, inTimeline AudioQueueTimelineRef) int32 {
 	result, callErr := TryAudioQueueDisposeTimeline(inAQ, inTimeline)
@@ -4841,6 +5258,8 @@ func TryAudioQueueEnqueueBuffer(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef
 //
 // It panics if AudioQueueEnqueueBuffer is unavailable at run time;
 // use [TryAudioQueueEnqueueBuffer] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueEnqueueBuffer(_:_:_:_:)
 func AudioQueueEnqueueBuffer(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef, inNumPacketDescs uint32, inPacketDescs *coreaudiotypes.AudioStreamPacketDescription) int32 {
@@ -4868,6 +5287,8 @@ func TryAudioQueueEnqueueBufferWithParameters(inAQ AudioQueueRef, inBuffer Audio
 // It panics if AudioQueueEnqueueBufferWithParameters is unavailable at run time;
 // use [TryAudioQueueEnqueueBufferWithParameters] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueEnqueueBufferWithParameters(_:_:_:_:_:_:_:_:_:_:)
 func AudioQueueEnqueueBufferWithParameters(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef, inNumPacketDescs uint32, inPacketDescs *coreaudiotypes.AudioStreamPacketDescription, inTrimFramesAtStart uint32, inTrimFramesAtEnd uint32, inNumParamValues uint32, inParamValues *AudioQueueParameterEvent, inStartTime *coreaudiotypes.AudioTimeStamp, outActualStartTime *coreaudiotypes.AudioTimeStamp) int32 {
 	result, callErr := TryAudioQueueEnqueueBufferWithParameters(inAQ, inBuffer, inNumPacketDescs, inPacketDescs, inTrimFramesAtStart, inTrimFramesAtEnd, inNumParamValues, inParamValues, inStartTime, outActualStartTime)
@@ -4893,6 +5314,8 @@ func TryAudioQueueFlush(inAQ AudioQueueRef) (int32, error) {
 //
 // It panics if AudioQueueFlush is unavailable at run time;
 // use [TryAudioQueueFlush] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueFlush(_:)
 func AudioQueueFlush(inAQ AudioQueueRef) int32 {
@@ -4920,6 +5343,8 @@ func TryAudioQueueFreeBuffer(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef) (
 // It panics if AudioQueueFreeBuffer is unavailable at run time;
 // use [TryAudioQueueFreeBuffer] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueFreeBuffer(_:_:)
 func AudioQueueFreeBuffer(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef) int32 {
 	result, callErr := TryAudioQueueFreeBuffer(inAQ, inBuffer)
@@ -4945,6 +5370,8 @@ func TryAudioQueueGetCurrentTime(inAQ AudioQueueRef, inTimeline AudioQueueTimeli
 //
 // It panics if AudioQueueGetCurrentTime is unavailable at run time;
 // use [TryAudioQueueGetCurrentTime] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueGetCurrentTime(_:_:_:_:)
 func AudioQueueGetCurrentTime(inAQ AudioQueueRef, inTimeline AudioQueueTimelineRef, outTimeStamp *coreaudiotypes.AudioTimeStamp, outTimelineDiscontinuity *bool) int32 {
@@ -4972,6 +5399,8 @@ func TryAudioQueueGetParameter(inAQ AudioQueueRef, inParamID AudioQueueParameter
 // It panics if AudioQueueGetParameter is unavailable at run time;
 // use [TryAudioQueueGetParameter] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueGetParameter(_:_:_:)
 func AudioQueueGetParameter(inAQ AudioQueueRef, inParamID AudioQueueParameterID, outValue *AudioQueueParameterValue) int32 {
 	result, callErr := TryAudioQueueGetParameter(inAQ, inParamID, outValue)
@@ -4997,6 +5426,8 @@ func TryAudioQueueGetProperty(inAQ AudioQueueRef, inID AudioQueuePropertyID, out
 //
 // It panics if AudioQueueGetProperty is unavailable at run time;
 // use [TryAudioQueueGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueGetProperty(_:_:_:_:)
 func AudioQueueGetProperty(inAQ AudioQueueRef, inID AudioQueuePropertyID, outData unsafe.Pointer, ioDataSize *uint32) int32 {
@@ -5024,6 +5455,8 @@ func TryAudioQueueGetPropertySize(inAQ AudioQueueRef, inID AudioQueuePropertyID,
 // It panics if AudioQueueGetPropertySize is unavailable at run time;
 // use [TryAudioQueueGetPropertySize] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueGetPropertySize(_:_:_:)
 func AudioQueueGetPropertySize(inAQ AudioQueueRef, inID AudioQueuePropertyID, outDataSize *uint32) int32 {
 	result, callErr := TryAudioQueueGetPropertySize(inAQ, inID, outDataSize)
@@ -5049,6 +5482,8 @@ func TryAudioQueueNewInput(inFormat *coreaudiotypes.AudioStreamBasicDescription,
 //
 // It panics if AudioQueueNewInput is unavailable at run time;
 // use [TryAudioQueueNewInput] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueNewInput(_:_:_:_:_:_:_:)
 func AudioQueueNewInput(inFormat *coreaudiotypes.AudioStreamBasicDescription, inCallbackProc AudioQueueInputCallback, inUserData unsafe.Pointer, inCallbackRunLoop corefoundation.CFRunLoopRef, inCallbackRunLoopMode corefoundation.CFStringRef, inFlags uint32, outAQ *AudioQueueRef) int32 {
@@ -5081,6 +5516,8 @@ func TryAudioQueueNewInputWithDispatchQueue(outAQ *AudioQueueRef, inFormat *core
 // It panics if AudioQueueNewInputWithDispatchQueue is unavailable at run time;
 // use [TryAudioQueueNewInputWithDispatchQueue] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueNewInputWithDispatchQueue(_:_:_:_:_:)
 func AudioQueueNewInputWithDispatchQueue(outAQ *AudioQueueRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, inCallbackDispatchQueue dispatch.Queue, inCallbackBlock AudioQueueInputCallbackBlock) int32 {
 	result, callErr := TryAudioQueueNewInputWithDispatchQueue(outAQ, inFormat, inFlags, inCallbackDispatchQueue, inCallbackBlock)
@@ -5106,6 +5543,8 @@ func TryAudioQueueNewOutput(inFormat *coreaudiotypes.AudioStreamBasicDescription
 //
 // It panics if AudioQueueNewOutput is unavailable at run time;
 // use [TryAudioQueueNewOutput] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueNewOutput(_:_:_:_:_:_:_:)
 func AudioQueueNewOutput(inFormat *coreaudiotypes.AudioStreamBasicDescription, inCallbackProc AudioQueueOutputCallback, inUserData unsafe.Pointer, inCallbackRunLoop corefoundation.CFRunLoopRef, inCallbackRunLoopMode corefoundation.CFStringRef, inFlags uint32, outAQ *AudioQueueRef) int32 {
@@ -5138,6 +5577,8 @@ func TryAudioQueueNewOutputWithDispatchQueue(outAQ *AudioQueueRef, inFormat *cor
 // It panics if AudioQueueNewOutputWithDispatchQueue is unavailable at run time;
 // use [TryAudioQueueNewOutputWithDispatchQueue] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueNewOutputWithDispatchQueue(_:_:_:_:_:)
 func AudioQueueNewOutputWithDispatchQueue(outAQ *AudioQueueRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, inCallbackDispatchQueue dispatch.Queue, inCallbackBlock AudioQueueOutputCallbackBlock) int32 {
 	result, callErr := TryAudioQueueNewOutputWithDispatchQueue(outAQ, inFormat, inFlags, inCallbackDispatchQueue, inCallbackBlock)
@@ -5163,6 +5604,8 @@ func TryAudioQueueOfflineRender(inAQ AudioQueueRef, inTimestamp *coreaudiotypes.
 //
 // It panics if AudioQueueOfflineRender is unavailable at run time;
 // use [TryAudioQueueOfflineRender] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueOfflineRender(_:_:_:_:)
 func AudioQueueOfflineRender(inAQ AudioQueueRef, inTimestamp *coreaudiotypes.AudioTimeStamp, ioBuffer AudioQueueBufferRef, inNumberFrames uint32) int32 {
@@ -5190,6 +5633,8 @@ func TryAudioQueuePause(inAQ AudioQueueRef) (int32, error) {
 // It panics if AudioQueuePause is unavailable at run time;
 // use [TryAudioQueuePause] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueuePause(_:)
 func AudioQueuePause(inAQ AudioQueueRef) int32 {
 	result, callErr := TryAudioQueuePause(inAQ)
@@ -5215,6 +5660,8 @@ func TryAudioQueuePrime(inAQ AudioQueueRef, inNumberOfFramesToPrepare uint32, ou
 //
 // It panics if AudioQueuePrime is unavailable at run time;
 // use [TryAudioQueuePrime] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueuePrime(_:_:_:)
 func AudioQueuePrime(inAQ AudioQueueRef, inNumberOfFramesToPrepare uint32, outNumberOfFramesPrepared *uint32) int32 {
@@ -5242,6 +5689,8 @@ func TryAudioQueueProcessingTapDispose(inAQTap AudioQueueProcessingTapRef) (int3
 // It panics if AudioQueueProcessingTapDispose is unavailable at run time;
 // use [TryAudioQueueProcessingTapDispose] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueProcessingTapDispose(_:)
 func AudioQueueProcessingTapDispose(inAQTap AudioQueueProcessingTapRef) int32 {
 	result, callErr := TryAudioQueueProcessingTapDispose(inAQTap)
@@ -5267,6 +5716,8 @@ func TryAudioQueueProcessingTapGetQueueTime(inAQTap AudioQueueProcessingTapRef, 
 //
 // It panics if AudioQueueProcessingTapGetQueueTime is unavailable at run time;
 // use [TryAudioQueueProcessingTapGetQueueTime] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueProcessingTapGetQueueTime(_:_:_:)
 func AudioQueueProcessingTapGetQueueTime(inAQTap AudioQueueProcessingTapRef, outQueueSampleTime *float64, outQueueFrameCount *uint32) int32 {
@@ -5294,6 +5745,8 @@ func TryAudioQueueProcessingTapGetSourceAudio(inAQTap AudioQueueProcessingTapRef
 // It panics if AudioQueueProcessingTapGetSourceAudio is unavailable at run time;
 // use [TryAudioQueueProcessingTapGetSourceAudio] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueProcessingTapGetSourceAudio(_:_:_:_:_:_:)
 func AudioQueueProcessingTapGetSourceAudio(inAQTap AudioQueueProcessingTapRef, inNumberFrames uint32, ioTimeStamp *coreaudiotypes.AudioTimeStamp, outFlags *AudioQueueProcessingTapFlags, outNumberFrames *uint32, ioData *coreaudiotypes.AudioBufferList) int32 {
 	result, callErr := TryAudioQueueProcessingTapGetSourceAudio(inAQTap, inNumberFrames, ioTimeStamp, outFlags, outNumberFrames, ioData)
@@ -5319,6 +5772,8 @@ func TryAudioQueueProcessingTapNew(inAQ AudioQueueRef, inCallback AudioQueueProc
 //
 // It panics if AudioQueueProcessingTapNew is unavailable at run time;
 // use [TryAudioQueueProcessingTapNew] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueProcessingTapNew(_:_:_:_:_:_:_:)
 func AudioQueueProcessingTapNew(inAQ AudioQueueRef, inCallback AudioQueueProcessingTapCallback, inClientData unsafe.Pointer, inFlags AudioQueueProcessingTapFlags, outMaxFrames *uint32, outProcessingFormat *coreaudiotypes.AudioStreamBasicDescription, outAQTap *AudioQueueProcessingTapRef) int32 {
@@ -5346,6 +5801,8 @@ func TryAudioQueueRemovePropertyListener(inAQ AudioQueueRef, inID AudioQueueProp
 // It panics if AudioQueueRemovePropertyListener is unavailable at run time;
 // use [TryAudioQueueRemovePropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueRemovePropertyListener(_:_:_:_:)
 func AudioQueueRemovePropertyListener(inAQ AudioQueueRef, inID AudioQueuePropertyID, inProc AudioQueuePropertyListenerProc, inUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioQueueRemovePropertyListener(inAQ, inID, inProc, inUserData)
@@ -5371,6 +5828,8 @@ func TryAudioQueueReset(inAQ AudioQueueRef) (int32, error) {
 //
 // It panics if AudioQueueReset is unavailable at run time;
 // use [TryAudioQueueReset] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueReset(_:)
 func AudioQueueReset(inAQ AudioQueueRef) int32 {
@@ -5398,6 +5857,8 @@ func TryAudioQueueSetOfflineRenderFormat(inAQ AudioQueueRef, inFormat *coreaudio
 // It panics if AudioQueueSetOfflineRenderFormat is unavailable at run time;
 // use [TryAudioQueueSetOfflineRenderFormat] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueSetOfflineRenderFormat(_:_:_:)
 func AudioQueueSetOfflineRenderFormat(inAQ AudioQueueRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inLayout *coreaudiotypes.AudioChannelLayout) int32 {
 	result, callErr := TryAudioQueueSetOfflineRenderFormat(inAQ, inFormat, inLayout)
@@ -5423,6 +5884,8 @@ func TryAudioQueueSetParameter(inAQ AudioQueueRef, inParamID AudioQueueParameter
 //
 // It panics if AudioQueueSetParameter is unavailable at run time;
 // use [TryAudioQueueSetParameter] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueSetParameter(_:_:_:)
 func AudioQueueSetParameter(inAQ AudioQueueRef, inParamID AudioQueueParameterID, inValue AudioQueueParameterValue) int32 {
@@ -5450,6 +5913,8 @@ func TryAudioQueueSetProperty(inAQ AudioQueueRef, inID AudioQueuePropertyID, inD
 // It panics if AudioQueueSetProperty is unavailable at run time;
 // use [TryAudioQueueSetProperty] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueSetProperty(_:_:_:_:)
 func AudioQueueSetProperty(inAQ AudioQueueRef, inID AudioQueuePropertyID, inData unsafe.Pointer, inDataSize uint32) int32 {
 	result, callErr := TryAudioQueueSetProperty(inAQ, inID, inData, inDataSize)
@@ -5475,6 +5940,8 @@ func TryAudioQueueStart(inAQ AudioQueueRef, inStartTime *coreaudiotypes.AudioTim
 //
 // It panics if AudioQueueStart is unavailable at run time;
 // use [TryAudioQueueStart] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueStart(_:_:)
 func AudioQueueStart(inAQ AudioQueueRef, inStartTime *coreaudiotypes.AudioTimeStamp) int32 {
@@ -5502,6 +5969,8 @@ func TryAudioQueueStop(inAQ AudioQueueRef, inImmediate bool) (int32, error) {
 // It panics if AudioQueueStop is unavailable at run time;
 // use [TryAudioQueueStop] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueStop(_:_:)
 func AudioQueueStop(inAQ AudioQueueRef, inImmediate bool) int32 {
 	result, callErr := TryAudioQueueStop(inAQ, inImmediate)
@@ -5528,6 +5997,8 @@ func TryAudioServicesAddSystemSoundCompletion(inSystemSoundID SystemSoundID, inR
 // It panics if AudioServicesAddSystemSoundCompletion is unavailable at run time;
 // use [TryAudioServicesAddSystemSoundCompletion] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesAddSystemSoundCompletion(_:_:_:_:_:)
 func AudioServicesAddSystemSoundCompletion(inSystemSoundID SystemSoundID, inRunLoop corefoundation.CFRunLoopRef, inRunLoopMode corefoundation.CFStringRef, inCompletionRoutine AudioServicesSystemSoundCompletionProc, inClientData unsafe.Pointer) int32 {
 	result, callErr := TryAudioServicesAddSystemSoundCompletion(inSystemSoundID, inRunLoop, inRunLoopMode, inCompletionRoutine, inClientData)
@@ -5537,22 +6008,25 @@ func AudioServicesAddSystemSoundCompletion(inSystemSoundID SystemSoundID, inRunL
 	return result
 }
 
-var _audioServicesCreateSystemSoundID func(inFileURL corefoundation.CFURLRef, outSystemSoundID *SystemSoundID) int32
+var _audioServicesCreateSystemSoundIDSymbol uintptr
 var _audioServicesCreateSystemSoundIDErr error
 
 // TryAudioServicesCreateSystemSoundID is like [AudioServicesCreateSystemSoundID] but returns an error
 // instead of panicking if AudioServicesCreateSystemSoundID is unavailable at run time.
 func TryAudioServicesCreateSystemSoundID(inFileURL corefoundation.CFURLRef, outSystemSoundID *SystemSoundID) (int32, error) {
-	if _audioServicesCreateSystemSoundID == nil {
+	if _audioServicesCreateSystemSoundIDSymbol == 0 {
 		return 0, symbolCallError("AudioServicesCreateSystemSoundID", "10.5", _audioServicesCreateSystemSoundIDErr)
 	}
-	return _audioServicesCreateSystemSoundID(inFileURL, outSystemSoundID), nil
+	_r1 := appleffi.Call2(_audioServicesCreateSystemSoundIDSymbol, uintptr(inFileURL), uintptr(unsafe.Pointer(outSystemSoundID)))
+	return int32(_r1), nil
 }
 
 // AudioServicesCreateSystemSoundID creates a system sound object.
 //
 // It panics if AudioServicesCreateSystemSoundID is unavailable at run time;
 // use [TryAudioServicesCreateSystemSoundID] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesCreateSystemSoundID(_:_:)
 func AudioServicesCreateSystemSoundID(inFileURL corefoundation.CFURLRef, outSystemSoundID *SystemSoundID) int32 {
@@ -5563,22 +6037,25 @@ func AudioServicesCreateSystemSoundID(inFileURL corefoundation.CFURLRef, outSyst
 	return result
 }
 
-var _audioServicesDisposeSystemSoundID func(inSystemSoundID SystemSoundID) int32
+var _audioServicesDisposeSystemSoundIDSymbol uintptr
 var _audioServicesDisposeSystemSoundIDErr error
 
 // TryAudioServicesDisposeSystemSoundID is like [AudioServicesDisposeSystemSoundID] but returns an error
 // instead of panicking if AudioServicesDisposeSystemSoundID is unavailable at run time.
 func TryAudioServicesDisposeSystemSoundID(inSystemSoundID SystemSoundID) (int32, error) {
-	if _audioServicesDisposeSystemSoundID == nil {
+	if _audioServicesDisposeSystemSoundIDSymbol == 0 {
 		return 0, symbolCallError("AudioServicesDisposeSystemSoundID", "10.5", _audioServicesDisposeSystemSoundIDErr)
 	}
-	return _audioServicesDisposeSystemSoundID(inSystemSoundID), nil
+	_r1 := appleffi.Call1(_audioServicesDisposeSystemSoundIDSymbol, uintptr(inSystemSoundID))
+	return int32(_r1), nil
 }
 
 // AudioServicesDisposeSystemSoundID disposes of a system sound object and associated resources.
 //
 // It panics if AudioServicesDisposeSystemSoundID is unavailable at run time;
 // use [TryAudioServicesDisposeSystemSoundID] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesDisposeSystemSoundID(_:)
 func AudioServicesDisposeSystemSoundID(inSystemSoundID SystemSoundID) int32 {
@@ -5589,22 +6066,25 @@ func AudioServicesDisposeSystemSoundID(inSystemSoundID SystemSoundID) int32 {
 	return result
 }
 
-var _audioServicesGetProperty func(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioServicesGetPropertySymbol uintptr
 var _audioServicesGetPropertyErr error
 
 // TryAudioServicesGetProperty is like [AudioServicesGetProperty] but returns an error
 // instead of panicking if AudioServicesGetProperty is unavailable at run time.
 func TryAudioServicesGetProperty(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioServicesGetProperty == nil {
+	if _audioServicesGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioServicesGetProperty", "10.5", _audioServicesGetPropertyErr)
 	}
-	return _audioServicesGetProperty(inPropertyID, inSpecifierSize, inSpecifier, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call5(_audioServicesGetPropertySymbol, uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioServicesGetProperty gets a specified System Sound Services property value.
 //
 // It panics if AudioServicesGetProperty is unavailable at run time;
 // use [TryAudioServicesGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesGetProperty(_:_:_:_:_:)
 func AudioServicesGetProperty(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
@@ -5615,22 +6095,25 @@ func AudioServicesGetProperty(inPropertyID AudioServicesPropertyID, inSpecifierS
 	return result
 }
 
-var _audioServicesGetPropertyInfo func(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertyDataSize *uint32, outWritable *bool) int32
+var _audioServicesGetPropertyInfoSymbol uintptr
 var _audioServicesGetPropertyInfoErr error
 
 // TryAudioServicesGetPropertyInfo is like [AudioServicesGetPropertyInfo] but returns an error
 // instead of panicking if AudioServicesGetPropertyInfo is unavailable at run time.
 func TryAudioServicesGetPropertyInfo(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertyDataSize *uint32, outWritable *bool) (int32, error) {
-	if _audioServicesGetPropertyInfo == nil {
+	if _audioServicesGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioServicesGetPropertyInfo", "10.5", _audioServicesGetPropertyInfoErr)
 	}
-	return _audioServicesGetPropertyInfo(inPropertyID, inSpecifierSize, inSpecifier, outPropertyDataSize, outWritable), nil
+	_r1 := appleffi.Call5(_audioServicesGetPropertyInfoSymbol, uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(unsafe.Pointer(outPropertyDataSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioServicesGetPropertyInfo gets information about a System Sound Services property.
 //
 // It panics if AudioServicesGetPropertyInfo is unavailable at run time;
 // use [TryAudioServicesGetPropertyInfo] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesGetPropertyInfo(_:_:_:_:_:)
 func AudioServicesGetPropertyInfo(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertyDataSize *uint32, outWritable *bool) int32 {
@@ -5641,16 +6124,16 @@ func AudioServicesGetPropertyInfo(inPropertyID AudioServicesPropertyID, inSpecif
 	return result
 }
 
-var _audioServicesPlayAlertSound func(inSystemSoundID SystemSoundID)
+var _audioServicesPlayAlertSoundSymbol uintptr
 var _audioServicesPlayAlertSoundErr error
 
 // TryAudioServicesPlayAlertSound is like [AudioServicesPlayAlertSound] but returns an error
 // instead of panicking if AudioServicesPlayAlertSound is unavailable at run time.
 func TryAudioServicesPlayAlertSound(inSystemSoundID SystemSoundID) error {
-	if _audioServicesPlayAlertSound == nil {
+	if _audioServicesPlayAlertSoundSymbol == 0 {
 		return symbolCallError("AudioServicesPlayAlertSound", "10.5", _audioServicesPlayAlertSoundErr)
 	}
-	_audioServicesPlayAlertSound(inSystemSoundID)
+	appleffi.Call1(_audioServicesPlayAlertSoundSymbol, uintptr(inSystemSoundID))
 	return nil
 }
 
@@ -5659,6 +6142,8 @@ func TryAudioServicesPlayAlertSound(inSystemSoundID SystemSoundID) error {
 // It panics if AudioServicesPlayAlertSound is unavailable at run time;
 // use [TryAudioServicesPlayAlertSound] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesPlayAlertSound(_:)
 func AudioServicesPlayAlertSound(inSystemSoundID SystemSoundID) {
 	if callErr := TryAudioServicesPlayAlertSound(inSystemSoundID); callErr != nil {
@@ -5666,16 +6151,16 @@ func AudioServicesPlayAlertSound(inSystemSoundID SystemSoundID) {
 	}
 }
 
-var _audioServicesPlayAlertSoundWithCompletion func(inSystemSoundID SystemSoundID)
+var _audioServicesPlayAlertSoundWithCompletionSymbol uintptr
 var _audioServicesPlayAlertSoundWithCompletionErr error
 
 // TryAudioServicesPlayAlertSoundWithCompletion is like [AudioServicesPlayAlertSoundWithCompletion] but returns an error
 // instead of panicking if AudioServicesPlayAlertSoundWithCompletion is unavailable at run time.
 func TryAudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID) error {
-	if _audioServicesPlayAlertSoundWithCompletion == nil {
+	if _audioServicesPlayAlertSoundWithCompletionSymbol == 0 {
 		return symbolCallError("AudioServicesPlayAlertSoundWithCompletion", "10.11", _audioServicesPlayAlertSoundWithCompletionErr)
 	}
-	_audioServicesPlayAlertSoundWithCompletion(inSystemSoundID)
+	appleffi.Call1(_audioServicesPlayAlertSoundWithCompletionSymbol, uintptr(inSystemSoundID))
 	return nil
 }
 
@@ -5684,6 +6169,8 @@ func TryAudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID)
 // It panics if AudioServicesPlayAlertSoundWithCompletion is unavailable at run time;
 // use [TryAudioServicesPlayAlertSoundWithCompletion] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesPlayAlertSoundWithCompletion(_:_:)
 func AudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID) {
 	if callErr := TryAudioServicesPlayAlertSoundWithCompletion(inSystemSoundID); callErr != nil {
@@ -5691,16 +6178,16 @@ func AudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID) {
 	}
 }
 
-var _audioServicesPlaySystemSound func(inSystemSoundID SystemSoundID)
+var _audioServicesPlaySystemSoundSymbol uintptr
 var _audioServicesPlaySystemSoundErr error
 
 // TryAudioServicesPlaySystemSound is like [AudioServicesPlaySystemSound] but returns an error
 // instead of panicking if AudioServicesPlaySystemSound is unavailable at run time.
 func TryAudioServicesPlaySystemSound(inSystemSoundID SystemSoundID) error {
-	if _audioServicesPlaySystemSound == nil {
+	if _audioServicesPlaySystemSoundSymbol == 0 {
 		return symbolCallError("AudioServicesPlaySystemSound", "10.5", _audioServicesPlaySystemSoundErr)
 	}
-	_audioServicesPlaySystemSound(inSystemSoundID)
+	appleffi.Call1(_audioServicesPlaySystemSoundSymbol, uintptr(inSystemSoundID))
 	return nil
 }
 
@@ -5709,6 +6196,8 @@ func TryAudioServicesPlaySystemSound(inSystemSoundID SystemSoundID) error {
 // It panics if AudioServicesPlaySystemSound is unavailable at run time;
 // use [TryAudioServicesPlaySystemSound] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesPlaySystemSound(_:)
 func AudioServicesPlaySystemSound(inSystemSoundID SystemSoundID) {
 	if callErr := TryAudioServicesPlaySystemSound(inSystemSoundID); callErr != nil {
@@ -5716,16 +6205,16 @@ func AudioServicesPlaySystemSound(inSystemSoundID SystemSoundID) {
 	}
 }
 
-var _audioServicesPlaySystemSoundWithCompletion func(inSystemSoundID SystemSoundID)
+var _audioServicesPlaySystemSoundWithCompletionSymbol uintptr
 var _audioServicesPlaySystemSoundWithCompletionErr error
 
 // TryAudioServicesPlaySystemSoundWithCompletion is like [AudioServicesPlaySystemSoundWithCompletion] but returns an error
 // instead of panicking if AudioServicesPlaySystemSoundWithCompletion is unavailable at run time.
 func TryAudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID) error {
-	if _audioServicesPlaySystemSoundWithCompletion == nil {
+	if _audioServicesPlaySystemSoundWithCompletionSymbol == 0 {
 		return symbolCallError("AudioServicesPlaySystemSoundWithCompletion", "10.11", _audioServicesPlaySystemSoundWithCompletionErr)
 	}
-	_audioServicesPlaySystemSoundWithCompletion(inSystemSoundID)
+	appleffi.Call1(_audioServicesPlaySystemSoundWithCompletionSymbol, uintptr(inSystemSoundID))
 	return nil
 }
 
@@ -5734,6 +6223,8 @@ func TryAudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID
 // It panics if AudioServicesPlaySystemSoundWithCompletion is unavailable at run time;
 // use [TryAudioServicesPlaySystemSoundWithCompletion] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesPlaySystemSoundWithCompletion(_:_:)
 func AudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID) {
 	if callErr := TryAudioServicesPlaySystemSoundWithCompletion(inSystemSoundID); callErr != nil {
@@ -5741,16 +6232,16 @@ func AudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID) {
 	}
 }
 
-var _audioServicesRemoveSystemSoundCompletion func(inSystemSoundID SystemSoundID)
+var _audioServicesRemoveSystemSoundCompletionSymbol uintptr
 var _audioServicesRemoveSystemSoundCompletionErr error
 
 // TryAudioServicesRemoveSystemSoundCompletion is like [AudioServicesRemoveSystemSoundCompletion] but returns an error
 // instead of panicking if AudioServicesRemoveSystemSoundCompletion is unavailable at run time.
 func TryAudioServicesRemoveSystemSoundCompletion(inSystemSoundID SystemSoundID) error {
-	if _audioServicesRemoveSystemSoundCompletion == nil {
+	if _audioServicesRemoveSystemSoundCompletionSymbol == 0 {
 		return symbolCallError("AudioServicesRemoveSystemSoundCompletion", "10.5", _audioServicesRemoveSystemSoundCompletionErr)
 	}
-	_audioServicesRemoveSystemSoundCompletion(inSystemSoundID)
+	appleffi.Call1(_audioServicesRemoveSystemSoundCompletionSymbol, uintptr(inSystemSoundID))
 	return nil
 }
 
@@ -5759,6 +6250,8 @@ func TryAudioServicesRemoveSystemSoundCompletion(inSystemSoundID SystemSoundID) 
 // It panics if AudioServicesRemoveSystemSoundCompletion is unavailable at run time;
 // use [TryAudioServicesRemoveSystemSoundCompletion] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesRemoveSystemSoundCompletion(_:)
 func AudioServicesRemoveSystemSoundCompletion(inSystemSoundID SystemSoundID) {
 	if callErr := TryAudioServicesRemoveSystemSoundCompletion(inSystemSoundID); callErr != nil {
@@ -5766,22 +6259,25 @@ func AudioServicesRemoveSystemSoundCompletion(inSystemSoundID SystemSoundID) {
 	}
 }
 
-var _audioServicesSetProperty func(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioServicesSetPropertySymbol uintptr
 var _audioServicesSetPropertyErr error
 
 // TryAudioServicesSetProperty is like [AudioServicesSetProperty] but returns an error
 // instead of panicking if AudioServicesSetProperty is unavailable at run time.
 func TryAudioServicesSetProperty(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioServicesSetProperty == nil {
+	if _audioServicesSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioServicesSetProperty", "10.5", _audioServicesSetPropertyErr)
 	}
-	return _audioServicesSetProperty(inPropertyID, inSpecifierSize, inSpecifier, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call5(_audioServicesSetPropertySymbol, uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioServicesSetProperty sets the value for a specified System Sound Services property.
 //
 // It panics if AudioServicesSetProperty is unavailable at run time;
 // use [TryAudioServicesSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesSetProperty(_:_:_:_:_:)
 func AudioServicesSetProperty(inPropertyID AudioServicesPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32 {
@@ -5809,6 +6305,8 @@ func TryAudioUnitAddPropertyListener(inUnit AudioUnit, inID AudioUnitPropertyID,
 // It panics if AudioUnitAddPropertyListener is unavailable at run time;
 // use [TryAudioUnitAddPropertyListener] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitAddPropertyListener(_:_:_:_:)
 func AudioUnitAddPropertyListener(inUnit AudioUnit, inID AudioUnitPropertyID, inProc AudioUnitPropertyListenerProc, inProcUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioUnitAddPropertyListener(inUnit, inID, inProc, inProcUserData)
@@ -5835,6 +6333,8 @@ func TryAudioUnitAddRenderNotify(inUnit AudioUnit, inProc AURenderCallback, inPr
 // It panics if AudioUnitAddRenderNotify is unavailable at run time;
 // use [TryAudioUnitAddRenderNotify] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitAddRenderNotify(_:_:_:)
 func AudioUnitAddRenderNotify(inUnit AudioUnit, inProc AURenderCallback, inProcUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioUnitAddRenderNotify(inUnit, inProc, inProcUserData)
@@ -5844,22 +6344,25 @@ func AudioUnitAddRenderNotify(inUnit AudioUnit, inProc AURenderCallback, inProcU
 	return result
 }
 
-var _audioUnitExtensionCopyComponentList func(extensionIdentifier corefoundation.CFStringRef) corefoundation.CFArrayRef
+var _audioUnitExtensionCopyComponentListSymbol uintptr
 var _audioUnitExtensionCopyComponentListErr error
 
 // TryAudioUnitExtensionCopyComponentList is like [AudioUnitExtensionCopyComponentList] but returns an error
 // instead of panicking if AudioUnitExtensionCopyComponentList is unavailable at run time.
 func TryAudioUnitExtensionCopyComponentList(extensionIdentifier corefoundation.CFStringRef) (corefoundation.CFArrayRef, error) {
-	if _audioUnitExtensionCopyComponentList == nil {
+	if _audioUnitExtensionCopyComponentListSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("AudioUnitExtensionCopyComponentList", "10.13", _audioUnitExtensionCopyComponentListErr)
 	}
-	return _audioUnitExtensionCopyComponentList(extensionIdentifier), nil
+	_r1 := appleffi.Call1(_audioUnitExtensionCopyComponentListSymbol, uintptr(extensionIdentifier))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // AudioUnitExtensionCopyComponentList returns the component registrations for a given audio unit extension.
 //
 // It panics if AudioUnitExtensionCopyComponentList is unavailable at run time;
 // use [TryAudioUnitExtensionCopyComponentList] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitExtensionCopyComponentList(_:)
 func AudioUnitExtensionCopyComponentList(extensionIdentifier corefoundation.CFStringRef) corefoundation.CFArrayRef {
@@ -5870,22 +6373,25 @@ func AudioUnitExtensionCopyComponentList(extensionIdentifier corefoundation.CFSt
 	return result
 }
 
-var _audioUnitExtensionSetComponentList func(extensionIdentifier corefoundation.CFStringRef, audioComponentInfo corefoundation.CFArrayRef) int32
+var _audioUnitExtensionSetComponentListSymbol uintptr
 var _audioUnitExtensionSetComponentListErr error
 
 // TryAudioUnitExtensionSetComponentList is like [AudioUnitExtensionSetComponentList] but returns an error
 // instead of panicking if AudioUnitExtensionSetComponentList is unavailable at run time.
 func TryAudioUnitExtensionSetComponentList(extensionIdentifier corefoundation.CFStringRef, audioComponentInfo corefoundation.CFArrayRef) (int32, error) {
-	if _audioUnitExtensionSetComponentList == nil {
+	if _audioUnitExtensionSetComponentListSymbol == 0 {
 		return 0, symbolCallError("AudioUnitExtensionSetComponentList", "10.13", _audioUnitExtensionSetComponentListErr)
 	}
-	return _audioUnitExtensionSetComponentList(extensionIdentifier, audioComponentInfo), nil
+	_r1 := appleffi.Call2(_audioUnitExtensionSetComponentListSymbol, uintptr(extensionIdentifier), uintptr(audioComponentInfo))
+	return int32(_r1), nil
 }
 
 // AudioUnitExtensionSetComponentList allows the implementor of an audio unit extension to dynamically modify the list of component registrations for the extension.
 //
 // It panics if AudioUnitExtensionSetComponentList is unavailable at run time;
 // use [TryAudioUnitExtensionSetComponentList] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitExtensionSetComponentList(_:_:)
 func AudioUnitExtensionSetComponentList(extensionIdentifier corefoundation.CFStringRef, audioComponentInfo corefoundation.CFArrayRef) int32 {
@@ -5913,6 +6419,8 @@ func TryAudioUnitGetParameter(inUnit AudioUnit, inID AudioUnitParameterID, inSco
 // It panics if AudioUnitGetParameter is unavailable at run time;
 // use [TryAudioUnitGetParameter] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitGetParameter(_:_:_:_:_:)
 func AudioUnitGetParameter(inUnit AudioUnit, inID AudioUnitParameterID, inScope AudioUnitScope, inElement AudioUnitElement, outValue *AudioUnitParameterValue) int32 {
 	result, callErr := TryAudioUnitGetParameter(inUnit, inID, inScope, inElement, outValue)
@@ -5938,6 +6446,8 @@ func TryAudioUnitGetProperty(inUnit AudioUnit, inID AudioUnitPropertyID, inScope
 //
 // It panics if AudioUnitGetProperty is unavailable at run time;
 // use [TryAudioUnitGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitGetProperty(_:_:_:_:_:_:)
 func AudioUnitGetProperty(inUnit AudioUnit, inID AudioUnitPropertyID, inScope AudioUnitScope, inElement AudioUnitElement, outData unsafe.Pointer, ioDataSize *uint32) int32 {
@@ -5965,6 +6475,8 @@ func TryAudioUnitGetPropertyInfo(inUnit AudioUnit, inID AudioUnitPropertyID, inS
 // It panics if AudioUnitGetPropertyInfo is unavailable at run time;
 // use [TryAudioUnitGetPropertyInfo] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitGetPropertyInfo(_:_:_:_:_:_:)
 func AudioUnitGetPropertyInfo(inUnit AudioUnit, inID AudioUnitPropertyID, inScope AudioUnitScope, inElement AudioUnitElement, outDataSize *uint32, outWritable *bool) int32 {
 	result, callErr := TryAudioUnitGetPropertyInfo(inUnit, inID, inScope, inElement, outDataSize, outWritable)
@@ -5990,6 +6502,8 @@ func TryAudioUnitInitialize(inUnit AudioUnit) (int32, error) {
 //
 // It panics if AudioUnitInitialize is unavailable at run time;
 // use [TryAudioUnitInitialize] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitInitialize(_:)
 func AudioUnitInitialize(inUnit AudioUnit) int32 {
@@ -6017,6 +6531,8 @@ func TryAudioUnitProcess(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionF
 // It panics if AudioUnitProcess is unavailable at run time;
 // use [TryAudioUnitProcess] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitProcess(_:_:_:_:_:)
 func AudioUnitProcess(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlags, inTimeStamp *coreaudiotypes.AudioTimeStamp, inNumberFrames uint32, ioData *coreaudiotypes.AudioBufferList) int32 {
 	result, callErr := TryAudioUnitProcess(inUnit, ioActionFlags, inTimeStamp, inNumberFrames, ioData)
@@ -6026,12 +6542,12 @@ func AudioUnitProcess(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlag
 	return result
 }
 
-var _audioUnitProcessMultiple func(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlags, inTimeStamp *coreaudiotypes.AudioTimeStamp, inNumberFrames uint32, inNumberInputBufferLists uint32, inInputBufferLists *objc.ID, inNumberOutputBufferLists uint32, ioOutputBufferLists *objc.ID) int32
+var _audioUnitProcessMultiple func(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlags, inTimeStamp *coreaudiotypes.AudioTimeStamp, inNumberFrames uint32, inNumberInputBufferLists uint32, inInputBufferLists unsafe.Pointer, inNumberOutputBufferLists uint32, ioOutputBufferLists unsafe.Pointer) int32
 var _audioUnitProcessMultipleErr error
 
 // TryAudioUnitProcessMultiple is like [AudioUnitProcessMultiple] but returns an error
 // instead of panicking if AudioUnitProcessMultiple is unavailable at run time.
-func TryAudioUnitProcessMultiple(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlags, inTimeStamp *coreaudiotypes.AudioTimeStamp, inNumberFrames uint32, inNumberInputBufferLists uint32, inInputBufferLists *objc.ID, inNumberOutputBufferLists uint32, ioOutputBufferLists *objc.ID) (int32, error) {
+func TryAudioUnitProcessMultiple(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlags, inTimeStamp *coreaudiotypes.AudioTimeStamp, inNumberFrames uint32, inNumberInputBufferLists uint32, inInputBufferLists unsafe.Pointer, inNumberOutputBufferLists uint32, ioOutputBufferLists unsafe.Pointer) (int32, error) {
 	if _audioUnitProcessMultiple == nil {
 		return 0, symbolCallError("AudioUnitProcessMultiple", "10.7", _audioUnitProcessMultipleErr)
 	}
@@ -6043,8 +6559,10 @@ func TryAudioUnitProcessMultiple(inUnit AudioUnit, ioActionFlags *AudioUnitRende
 // It panics if AudioUnitProcessMultiple is unavailable at run time;
 // use [TryAudioUnitProcessMultiple] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitProcessMultiple(_:_:_:_:_:_:_:_:)
-func AudioUnitProcessMultiple(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlags, inTimeStamp *coreaudiotypes.AudioTimeStamp, inNumberFrames uint32, inNumberInputBufferLists uint32, inInputBufferLists *objc.ID, inNumberOutputBufferLists uint32, ioOutputBufferLists *objc.ID) int32 {
+func AudioUnitProcessMultiple(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlags, inTimeStamp *coreaudiotypes.AudioTimeStamp, inNumberFrames uint32, inNumberInputBufferLists uint32, inInputBufferLists unsafe.Pointer, inNumberOutputBufferLists uint32, ioOutputBufferLists unsafe.Pointer) int32 {
 	result, callErr := TryAudioUnitProcessMultiple(inUnit, ioActionFlags, inTimeStamp, inNumberFrames, inNumberInputBufferLists, inInputBufferLists, inNumberOutputBufferLists, ioOutputBufferLists)
 	if callErr != nil {
 		panic(callErr)
@@ -6068,6 +6586,8 @@ func TryAudioUnitRemovePropertyListenerWithUserData(inUnit AudioUnit, inID Audio
 //
 // It panics if AudioUnitRemovePropertyListenerWithUserData is unavailable at run time;
 // use [TryAudioUnitRemovePropertyListenerWithUserData] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitRemovePropertyListenerWithUserData(_:_:_:_:)
 func AudioUnitRemovePropertyListenerWithUserData(inUnit AudioUnit, inID AudioUnitPropertyID, inProc AudioUnitPropertyListenerProc, inProcUserData unsafe.Pointer) int32 {
@@ -6095,6 +6615,8 @@ func TryAudioUnitRemoveRenderNotify(inUnit AudioUnit, inProc AURenderCallback, i
 // It panics if AudioUnitRemoveRenderNotify is unavailable at run time;
 // use [TryAudioUnitRemoveRenderNotify] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitRemoveRenderNotify(_:_:_:)
 func AudioUnitRemoveRenderNotify(inUnit AudioUnit, inProc AURenderCallback, inProcUserData unsafe.Pointer) int32 {
 	result, callErr := TryAudioUnitRemoveRenderNotify(inUnit, inProc, inProcUserData)
@@ -6120,6 +6642,8 @@ func TryAudioUnitRender(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFl
 //
 // It panics if AudioUnitRender is unavailable at run time;
 // use [TryAudioUnitRender] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitRender(_:_:_:_:_:_:)
 func AudioUnitRender(inUnit AudioUnit, ioActionFlags *AudioUnitRenderActionFlags, inTimeStamp *coreaudiotypes.AudioTimeStamp, inOutputBusNumber uint32, inNumberFrames uint32, ioData *coreaudiotypes.AudioBufferList) int32 {
@@ -6147,6 +6671,8 @@ func TryAudioUnitReset(inUnit AudioUnit, inScope AudioUnitScope, inElement Audio
 // It panics if AudioUnitReset is unavailable at run time;
 // use [TryAudioUnitReset] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitReset(_:_:_:)
 func AudioUnitReset(inUnit AudioUnit, inScope AudioUnitScope, inElement AudioUnitElement) int32 {
 	result, callErr := TryAudioUnitReset(inUnit, inScope, inElement)
@@ -6172,6 +6698,8 @@ func TryAudioUnitScheduleParameters(inUnit AudioUnit, inParameterEvent *AudioUni
 //
 // It panics if AudioUnitScheduleParameters is unavailable at run time;
 // use [TryAudioUnitScheduleParameters] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitScheduleParameters(_:_:_:)
 func AudioUnitScheduleParameters(inUnit AudioUnit, inParameterEvent *AudioUnitParameterEvent, inNumParamEvents uint32) int32 {
@@ -6199,6 +6727,8 @@ func TryAudioUnitSetParameter(inUnit AudioUnit, inID AudioUnitParameterID, inSco
 // It panics if AudioUnitSetParameter is unavailable at run time;
 // use [TryAudioUnitSetParameter] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitSetParameter(_:_:_:_:_:_:)
 func AudioUnitSetParameter(inUnit AudioUnit, inID AudioUnitParameterID, inScope AudioUnitScope, inElement AudioUnitElement, inValue AudioUnitParameterValue, inBufferOffsetInFrames uint32) int32 {
 	result, callErr := TryAudioUnitSetParameter(inUnit, inID, inScope, inElement, inValue, inBufferOffsetInFrames)
@@ -6224,6 +6754,8 @@ func TryAudioUnitSetProperty(inUnit AudioUnit, inID AudioUnitPropertyID, inScope
 //
 // It panics if AudioUnitSetProperty is unavailable at run time;
 // use [TryAudioUnitSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitSetProperty(_:_:_:_:_:_:)
 func AudioUnitSetProperty(inUnit AudioUnit, inID AudioUnitPropertyID, inScope AudioUnitScope, inElement AudioUnitElement, inData unsafe.Pointer, inDataSize uint32) int32 {
@@ -6251,6 +6783,8 @@ func TryAudioUnitUninitialize(inUnit AudioUnit) (int32, error) {
 // It panics if AudioUnitUninitialize is unavailable at run time;
 // use [TryAudioUnitUninitialize] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitUninitialize(_:)
 func AudioUnitUninitialize(inUnit AudioUnit) int32 {
 	result, callErr := TryAudioUnitUninitialize(inUnit)
@@ -6276,6 +6810,8 @@ func TryAudioWorkIntervalCreate(name string, clock os.Os_clockid_t, attr os.Os_w
 //
 // It panics if AudioWorkIntervalCreate is unavailable at run time;
 // use [TryAudioWorkIntervalCreate] to get an error instead.
+//
+// Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioWorkIntervalCreate
 func AudioWorkIntervalCreate(name string, clock os.Os_clockid_t, attr os.Os_workgroup_attr_t) os.Os_workgroup_interval_t {
@@ -6303,6 +6839,8 @@ func TryCAClockAddListener(inCAClock CAClockRef, inListenerProc CAClockListenerP
 // It panics if CAClockAddListener is unavailable at run time;
 // use [TryCAClockAddListener] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockAddListener(_:_:_:)
 func CAClockAddListener(inCAClock CAClockRef, inListenerProc CAClockListenerProc, inUserData unsafe.Pointer) int32 {
 	result, callErr := TryCAClockAddListener(inCAClock, inListenerProc, inUserData)
@@ -6328,6 +6866,8 @@ func TryCAClockArm(inCAClock CAClockRef) (int32, error) {
 //
 // It panics if CAClockArm is unavailable at run time;
 // use [TryCAClockArm] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockArm(_:)
 func CAClockArm(inCAClock CAClockRef) int32 {
@@ -6355,6 +6895,8 @@ func TryCAClockBarBeatTimeToBeats(inCAClock CAClockRef, inBarBeatTime *CABarBeat
 // It panics if CAClockBarBeatTimeToBeats is unavailable at run time;
 // use [TryCAClockBarBeatTimeToBeats] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockBarBeatTimeToBeats(_:_:_:)
 func CAClockBarBeatTimeToBeats(inCAClock CAClockRef, inBarBeatTime *CABarBeatTime, outBeats *CAClockBeats) int32 {
 	result, callErr := TryCAClockBarBeatTimeToBeats(inCAClock, inBarBeatTime, outBeats)
@@ -6380,6 +6922,8 @@ func TryCAClockBeatsToBarBeatTime(inCAClock CAClockRef, inBeats CAClockBeats, in
 //
 // It panics if CAClockBeatsToBarBeatTime is unavailable at run time;
 // use [TryCAClockBeatsToBarBeatTime] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockBeatsToBarBeatTime(_:_:_:_:)
 func CAClockBeatsToBarBeatTime(inCAClock CAClockRef, inBeats CAClockBeats, inSubbeatDivisor uint16, outBarBeatTime *CABarBeatTime) int32 {
@@ -6407,6 +6951,8 @@ func TryCAClockDisarm(inCAClock CAClockRef) (int32, error) {
 // It panics if CAClockDisarm is unavailable at run time;
 // use [TryCAClockDisarm] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockDisarm(_:)
 func CAClockDisarm(inCAClock CAClockRef) int32 {
 	result, callErr := TryCAClockDisarm(inCAClock)
@@ -6432,6 +6978,8 @@ func TryCAClockDispose(inCAClock CAClockRef) (int32, error) {
 //
 // It panics if CAClockDispose is unavailable at run time;
 // use [TryCAClockDispose] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockDispose(_:)
 func CAClockDispose(inCAClock CAClockRef) int32 {
@@ -6459,6 +7007,8 @@ func TryCAClockGetCurrentTempo(inCAClock CAClockRef, outTempo *CAClockTempo, out
 // It panics if CAClockGetCurrentTempo is unavailable at run time;
 // use [TryCAClockGetCurrentTempo] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockGetCurrentTempo(_:_:_:)
 func CAClockGetCurrentTempo(inCAClock CAClockRef, outTempo *CAClockTempo, outTimestamp *CAClockTime) int32 {
 	result, callErr := TryCAClockGetCurrentTempo(inCAClock, outTempo, outTimestamp)
@@ -6484,6 +7034,8 @@ func TryCAClockGetCurrentTime(inCAClock CAClockRef, inTimeFormat CAClockTimeForm
 //
 // It panics if CAClockGetCurrentTime is unavailable at run time;
 // use [TryCAClockGetCurrentTime] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockGetCurrentTime(_:_:_:)
 func CAClockGetCurrentTime(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat, outTime *CAClockTime) int32 {
@@ -6511,6 +7063,8 @@ func TryCAClockGetPlayRate(inCAClock CAClockRef, outPlayRate *float64) (int32, e
 // It panics if CAClockGetPlayRate is unavailable at run time;
 // use [TryCAClockGetPlayRate] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockGetPlayRate(_:_:)
 func CAClockGetPlayRate(inCAClock CAClockRef, outPlayRate *float64) int32 {
 	result, callErr := TryCAClockGetPlayRate(inCAClock, outPlayRate)
@@ -6536,6 +7090,8 @@ func TryCAClockGetProperty(inCAClock CAClockRef, inPropertyID CAClockPropertyID,
 //
 // It panics if CAClockGetProperty is unavailable at run time;
 // use [TryCAClockGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockGetProperty(_:_:_:_:)
 func CAClockGetProperty(inCAClock CAClockRef, inPropertyID CAClockPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
@@ -6563,6 +7119,8 @@ func TryCAClockGetPropertyInfo(inCAClock CAClockRef, inPropertyID CAClockPropert
 // It panics if CAClockGetPropertyInfo is unavailable at run time;
 // use [TryCAClockGetPropertyInfo] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockGetPropertyInfo(_:_:_:_:)
 func CAClockGetPropertyInfo(inCAClock CAClockRef, inPropertyID CAClockPropertyID, outSize *uint32, outWritable *bool) int32 {
 	result, callErr := TryCAClockGetPropertyInfo(inCAClock, inPropertyID, outSize, outWritable)
@@ -6589,6 +7147,8 @@ func TryCAClockGetStartTime(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat
 // It panics if CAClockGetStartTime is unavailable at run time;
 // use [TryCAClockGetStartTime] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockGetStartTime(_:_:_:)
 func CAClockGetStartTime(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat, outTime *CAClockTime) int32 {
 	result, callErr := TryCAClockGetStartTime(inCAClock, inTimeFormat, outTime)
@@ -6598,22 +7158,25 @@ func CAClockGetStartTime(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat, o
 	return result
 }
 
-var _cAClockNew func(inReservedFlags uint32, outCAClock *CAClockRef) int32
+var _cAClockNewSymbol uintptr
 var _cAClockNewErr error
 
 // TryCAClockNew is like [CAClockNew] but returns an error
 // instead of panicking if CAClockNew is unavailable at run time.
 func TryCAClockNew(inReservedFlags uint32, outCAClock *CAClockRef) (int32, error) {
-	if _cAClockNew == nil {
+	if _cAClockNewSymbol == 0 {
 		return 0, symbolCallError("CAClockNew", "10.4", _cAClockNewErr)
 	}
-	return _cAClockNew(inReservedFlags, outCAClock), nil
+	_r1 := appleffi.Call2(_cAClockNewSymbol, uintptr(inReservedFlags), uintptr(unsafe.Pointer(outCAClock)))
+	return int32(_r1), nil
 }
 
 // CAClockNew.
 //
 // It panics if CAClockNew is unavailable at run time;
 // use [TryCAClockNew] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockNew(_:_:)
 func CAClockNew(inReservedFlags uint32, outCAClock *CAClockRef) int32 {
@@ -6641,6 +7204,8 @@ func TryCAClockParseMIDI(inCAClock CAClockRef, inMIDIPacketList *coremidi.MIDIPa
 // It panics if CAClockParseMIDI is unavailable at run time;
 // use [TryCAClockParseMIDI] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockParseMIDI(_:_:)
 func CAClockParseMIDI(inCAClock CAClockRef, inMIDIPacketList *coremidi.MIDIPacketList) int32 {
 	result, callErr := TryCAClockParseMIDI(inCAClock, inMIDIPacketList)
@@ -6666,6 +7231,8 @@ func TryCAClockRemoveListener(inCAClock CAClockRef, inListenerProc CAClockListen
 //
 // It panics if CAClockRemoveListener is unavailable at run time;
 // use [TryCAClockRemoveListener] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockRemoveListener(_:_:_:)
 func CAClockRemoveListener(inCAClock CAClockRef, inListenerProc CAClockListenerProc, inUserData unsafe.Pointer) int32 {
@@ -6693,6 +7260,8 @@ func TryCAClockSMPTETimeToSeconds(inCAClock CAClockRef, inSMPTETime *coreaudioty
 // It panics if CAClockSMPTETimeToSeconds is unavailable at run time;
 // use [TryCAClockSMPTETimeToSeconds] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockSMPTETimeToSeconds(_:_:_:)
 func CAClockSMPTETimeToSeconds(inCAClock CAClockRef, inSMPTETime *coreaudiotypes.SMPTETime, outSeconds *CAClockSeconds) int32 {
 	result, callErr := TryCAClockSMPTETimeToSeconds(inCAClock, inSMPTETime, outSeconds)
@@ -6718,6 +7287,8 @@ func TryCAClockSecondsToSMPTETime(inCAClock CAClockRef, inSeconds CAClockSeconds
 //
 // It panics if CAClockSecondsToSMPTETime is unavailable at run time;
 // use [TryCAClockSecondsToSMPTETime] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockSecondsToSMPTETime(_:_:_:_:)
 func CAClockSecondsToSMPTETime(inCAClock CAClockRef, inSeconds CAClockSeconds, inSubframeDivisor uint16, outSMPTETime *coreaudiotypes.SMPTETime) int32 {
@@ -6745,6 +7316,8 @@ func TryCAClockSetCurrentTempo(inCAClock CAClockRef, inTempo CAClockTempo, inTim
 // It panics if CAClockSetCurrentTempo is unavailable at run time;
 // use [TryCAClockSetCurrentTempo] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockSetCurrentTempo(_:_:_:)
 func CAClockSetCurrentTempo(inCAClock CAClockRef, inTempo CAClockTempo, inTimestamp *CAClockTime) int32 {
 	result, callErr := TryCAClockSetCurrentTempo(inCAClock, inTempo, inTimestamp)
@@ -6770,6 +7343,8 @@ func TryCAClockSetCurrentTime(inCAClock CAClockRef, inTime *CAClockTime) (int32,
 //
 // It panics if CAClockSetCurrentTime is unavailable at run time;
 // use [TryCAClockSetCurrentTime] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockSetCurrentTime(_:_:)
 func CAClockSetCurrentTime(inCAClock CAClockRef, inTime *CAClockTime) int32 {
@@ -6797,6 +7372,8 @@ func TryCAClockSetPlayRate(inCAClock CAClockRef, inPlayRate float64) (int32, err
 // It panics if CAClockSetPlayRate is unavailable at run time;
 // use [TryCAClockSetPlayRate] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockSetPlayRate(_:_:)
 func CAClockSetPlayRate(inCAClock CAClockRef, inPlayRate float64) int32 {
 	result, callErr := TryCAClockSetPlayRate(inCAClock, inPlayRate)
@@ -6822,6 +7399,8 @@ func TryCAClockSetProperty(inCAClock CAClockRef, inPropertyID CAClockPropertyID,
 //
 // It panics if CAClockSetProperty is unavailable at run time;
 // use [TryCAClockSetProperty] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockSetProperty(_:_:_:_:)
 func CAClockSetProperty(inCAClock CAClockRef, inPropertyID CAClockPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32 {
@@ -6849,6 +7428,8 @@ func TryCAClockStart(inCAClock CAClockRef) (int32, error) {
 // It panics if CAClockStart is unavailable at run time;
 // use [TryCAClockStart] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockStart(_:)
 func CAClockStart(inCAClock CAClockRef) int32 {
 	result, callErr := TryCAClockStart(inCAClock)
@@ -6874,6 +7455,8 @@ func TryCAClockStop(inCAClock CAClockRef) (int32, error) {
 //
 // It panics if CAClockStop is unavailable at run time;
 // use [TryCAClockStop] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockStop(_:)
 func CAClockStop(inCAClock CAClockRef) int32 {
@@ -6901,6 +7484,8 @@ func TryCAClockTranslateTime(inCAClock CAClockRef, inTime *CAClockTime, inOutput
 // It panics if CAClockTranslateTime is unavailable at run time;
 // use [TryCAClockTranslateTime] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockTranslateTime(_:_:_:_:)
 func CAClockTranslateTime(inCAClock CAClockRef, inTime *CAClockTime, inOutputTimeFormat CAClockTimeFormat, outTime *CAClockTime) int32 {
 	result, callErr := TryCAClockTranslateTime(inCAClock, inTime, inOutputTimeFormat, outTime)
@@ -6910,16 +7495,16 @@ func CAClockTranslateTime(inCAClock CAClockRef, inTime *CAClockTime, inOutputTim
 	return result
 }
 
-var _cAShow func(inObject unsafe.Pointer)
+var _cAShowSymbol uintptr
 var _cAShowErr error
 
 // TryCAShow is like [CAShow] but returns an error
 // instead of panicking if CAShow is unavailable at run time.
 func TryCAShow(inObject unsafe.Pointer) error {
-	if _cAShow == nil {
+	if _cAShowSymbol == 0 {
 		return symbolCallError("CAShow", "10.2", _cAShowErr)
 	}
-	_cAShow(inObject)
+	appleffi.Call1(_cAShowSymbol, uintptr(inObject))
 	return nil
 }
 
@@ -6928,6 +7513,8 @@ func TryCAShow(inObject unsafe.Pointer) error {
 // It panics if CAShow is unavailable at run time;
 // use [TryCAShow] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAShow(_:)
 func CAShow(inObject unsafe.Pointer) {
 	if callErr := TryCAShow(inObject); callErr != nil {
@@ -6935,16 +7522,16 @@ func CAShow(inObject unsafe.Pointer) {
 	}
 }
 
-var _cAShowFile func(inObject unsafe.Pointer, inFile unsafe.Pointer)
+var _cAShowFileSymbol uintptr
 var _cAShowFileErr error
 
 // TryCAShowFile is like [CAShowFile] but returns an error
 // instead of panicking if CAShowFile is unavailable at run time.
 func TryCAShowFile(inObject unsafe.Pointer, inFile unsafe.Pointer) error {
-	if _cAShowFile == nil {
+	if _cAShowFileSymbol == 0 {
 		return symbolCallError("CAShowFile", "10.2", _cAShowFileErr)
 	}
-	_cAShowFile(inObject, inFile)
+	appleffi.Call2(_cAShowFileSymbol, uintptr(inObject), uintptr(inFile))
 	return nil
 }
 
@@ -6953,6 +7540,8 @@ func TryCAShowFile(inObject unsafe.Pointer, inFile unsafe.Pointer) error {
 // It panics if CAShowFile is unavailable at run time;
 // use [TryCAShowFile] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/CAShowFile(_:_:)
 func CAShowFile(inObject unsafe.Pointer, inFile unsafe.Pointer) {
 	if callErr := TryCAShowFile(inObject, inFile); callErr != nil {
@@ -6960,22 +7549,25 @@ func CAShowFile(inObject unsafe.Pointer, inFile unsafe.Pointer) {
 	}
 }
 
-var _copyInstrumentInfoFromSoundBank func(inURL corefoundation.CFURLRef, outInstrumentInfo *corefoundation.CFArrayRef) int32
+var _copyInstrumentInfoFromSoundBankSymbol uintptr
 var _copyInstrumentInfoFromSoundBankErr error
 
 // TryCopyInstrumentInfoFromSoundBank is like [CopyInstrumentInfoFromSoundBank] but returns an error
 // instead of panicking if CopyInstrumentInfoFromSoundBank is unavailable at run time.
 func TryCopyInstrumentInfoFromSoundBank(inURL corefoundation.CFURLRef, outInstrumentInfo *corefoundation.CFArrayRef) (int32, error) {
-	if _copyInstrumentInfoFromSoundBank == nil {
+	if _copyInstrumentInfoFromSoundBankSymbol == 0 {
 		return 0, symbolCallError("CopyInstrumentInfoFromSoundBank", "10.8", _copyInstrumentInfoFromSoundBankErr)
 	}
-	return _copyInstrumentInfoFromSoundBank(inURL, outInstrumentInfo), nil
+	_r1 := appleffi.Call2(_copyInstrumentInfoFromSoundBankSymbol, uintptr(inURL), uintptr(unsafe.Pointer(outInstrumentInfo)))
+	return int32(_r1), nil
 }
 
 // CopyInstrumentInfoFromSoundBank.
 //
 // It panics if CopyInstrumentInfoFromSoundBank is unavailable at run time;
 // use [TryCopyInstrumentInfoFromSoundBank] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CopyInstrumentInfoFromSoundBank(_:_:)
 func CopyInstrumentInfoFromSoundBank(inURL corefoundation.CFURLRef, outInstrumentInfo *corefoundation.CFArrayRef) int32 {
@@ -6986,22 +7578,25 @@ func CopyInstrumentInfoFromSoundBank(inURL corefoundation.CFURLRef, outInstrumen
 	return result
 }
 
-var _copyNameFromSoundBank func(inURL corefoundation.CFURLRef, outName *corefoundation.CFStringRef) int32
+var _copyNameFromSoundBankSymbol uintptr
 var _copyNameFromSoundBankErr error
 
 // TryCopyNameFromSoundBank is like [CopyNameFromSoundBank] but returns an error
 // instead of panicking if CopyNameFromSoundBank is unavailable at run time.
 func TryCopyNameFromSoundBank(inURL corefoundation.CFURLRef, outName *corefoundation.CFStringRef) (int32, error) {
-	if _copyNameFromSoundBank == nil {
+	if _copyNameFromSoundBankSymbol == 0 {
 		return 0, symbolCallError("CopyNameFromSoundBank", "10.5", _copyNameFromSoundBankErr)
 	}
-	return _copyNameFromSoundBank(inURL, outName), nil
+	_r1 := appleffi.Call2(_copyNameFromSoundBankSymbol, uintptr(inURL), uintptr(unsafe.Pointer(outName)))
+	return int32(_r1), nil
 }
 
 // CopyNameFromSoundBank copies the name of a sound bank from a sound bank file at a specified URL.
 //
 // It panics if CopyNameFromSoundBank is unavailable at run time;
 // use [TryCopyNameFromSoundBank] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CopyNameFromSoundBank(_:_:)
 func CopyNameFromSoundBank(inURL corefoundation.CFURLRef, outName *corefoundation.CFStringRef) int32 {
@@ -7028,6 +7623,8 @@ func TryDisposeAUGraph(inGraph AUGraph) (int32, error) {
 //
 // It panics if DisposeAUGraph is unavailable at run time;
 // use [TryDisposeAUGraph] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 27.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -7057,6 +7654,8 @@ func TryDisposeMusicEventIterator(inIterator MusicEventIterator) (int32, error) 
 // It panics if DisposeMusicEventIterator is unavailable at run time;
 // use [TryDisposeMusicEventIterator] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/DisposeMusicEventIterator(_:)
 func DisposeMusicEventIterator(inIterator MusicEventIterator) int32 {
 	result, callErr := TryDisposeMusicEventIterator(inIterator)
@@ -7082,6 +7681,8 @@ func TryDisposeMusicPlayer(inPlayer MusicPlayer) (int32, error) {
 //
 // It panics if DisposeMusicPlayer is unavailable at run time;
 // use [TryDisposeMusicPlayer] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/DisposeMusicPlayer(_:)
 func DisposeMusicPlayer(inPlayer MusicPlayer) int32 {
@@ -7109,6 +7710,8 @@ func TryDisposeMusicSequence(inSequence MusicSequence) (int32, error) {
 // It panics if DisposeMusicSequence is unavailable at run time;
 // use [TryDisposeMusicSequence] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/DisposeMusicSequence(_:)
 func DisposeMusicSequence(inSequence MusicSequence) int32 {
 	result, callErr := TryDisposeMusicSequence(inSequence)
@@ -7118,22 +7721,25 @@ func DisposeMusicSequence(inSequence MusicSequence) int32 {
 	return result
 }
 
-var _extAudioFileCreateNew func(inParentDir *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) int32
+var _extAudioFileCreateNewSymbol uintptr
 var _extAudioFileCreateNewErr error
 
 // TryExtAudioFileCreateNew is like [ExtAudioFileCreateNew] but returns an error
 // instead of panicking if ExtAudioFileCreateNew is unavailable at run time.
 func TryExtAudioFileCreateNew(inParentDir *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) (int32, error) {
-	if _extAudioFileCreateNew == nil {
+	if _extAudioFileCreateNewSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileCreateNew", "10.4", _extAudioFileCreateNewErr)
 	}
-	return _extAudioFileCreateNew(inParentDir, inFileName, inFileType, inStreamDesc, inChannelLayout, outExtAudioFile), nil
+	_r1 := appleffi.Call6(_extAudioFileCreateNewSymbol, uintptr(unsafe.Pointer(inParentDir)), uintptr(inFileName), uintptr(inFileType), uintptr(unsafe.Pointer(inStreamDesc)), uintptr(unsafe.Pointer(inChannelLayout)), uintptr(unsafe.Pointer(outExtAudioFile)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileCreateNew deprecated.
 //
 // It panics if ExtAudioFileCreateNew is unavailable at run time;
 // use [TryExtAudioFileCreateNew] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -7146,22 +7752,25 @@ func ExtAudioFileCreateNew(inParentDir *coreservices.FSRef, inFileName corefound
 	return result
 }
 
-var _extAudioFileCreateWithURL func(inURL corefoundation.CFURLRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, inFlags uint32, outExtAudioFile *ExtAudioFileRef) int32
+var _extAudioFileCreateWithURLSymbol uintptr
 var _extAudioFileCreateWithURLErr error
 
 // TryExtAudioFileCreateWithURL is like [ExtAudioFileCreateWithURL] but returns an error
 // instead of panicking if ExtAudioFileCreateWithURL is unavailable at run time.
 func TryExtAudioFileCreateWithURL(inURL corefoundation.CFURLRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, inFlags uint32, outExtAudioFile *ExtAudioFileRef) (int32, error) {
-	if _extAudioFileCreateWithURL == nil {
+	if _extAudioFileCreateWithURLSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileCreateWithURL", "10.5", _extAudioFileCreateWithURLErr)
 	}
-	return _extAudioFileCreateWithURL(inURL, inFileType, inStreamDesc, inChannelLayout, inFlags, outExtAudioFile), nil
+	_r1 := appleffi.Call6(_extAudioFileCreateWithURLSymbol, uintptr(inURL), uintptr(inFileType), uintptr(unsafe.Pointer(inStreamDesc)), uintptr(unsafe.Pointer(inChannelLayout)), uintptr(inFlags), uintptr(unsafe.Pointer(outExtAudioFile)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileCreateWithURL creates a new audio file and associates it with a new extended audio file object.
 //
 // It panics if ExtAudioFileCreateWithURL is unavailable at run time;
 // use [TryExtAudioFileCreateWithURL] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileCreateWithURL(_:_:_:_:_:_:)
 func ExtAudioFileCreateWithURL(inURL corefoundation.CFURLRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, inFlags uint32, outExtAudioFile *ExtAudioFileRef) int32 {
@@ -7189,6 +7798,8 @@ func TryExtAudioFileDispose(inExtAudioFile ExtAudioFileRef) (int32, error) {
 // It panics if ExtAudioFileDispose is unavailable at run time;
 // use [TryExtAudioFileDispose] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileDispose(_:)
 func ExtAudioFileDispose(inExtAudioFile ExtAudioFileRef) int32 {
 	result, callErr := TryExtAudioFileDispose(inExtAudioFile)
@@ -7214,6 +7825,8 @@ func TryExtAudioFileGetProperty(inExtAudioFile ExtAudioFileRef, inPropertyID Ext
 //
 // It panics if ExtAudioFileGetProperty is unavailable at run time;
 // use [TryExtAudioFileGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileGetProperty(_:_:_:_:)
 func ExtAudioFileGetProperty(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32 {
@@ -7241,6 +7854,8 @@ func TryExtAudioFileGetPropertyInfo(inExtAudioFile ExtAudioFileRef, inPropertyID
 // It panics if ExtAudioFileGetPropertyInfo is unavailable at run time;
 // use [TryExtAudioFileGetPropertyInfo] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileGetPropertyInfo(_:_:_:_:)
 func ExtAudioFileGetPropertyInfo(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, outSize *uint32, outWritable *bool) int32 {
 	result, callErr := TryExtAudioFileGetPropertyInfo(inExtAudioFile, inPropertyID, outSize, outWritable)
@@ -7250,22 +7865,25 @@ func ExtAudioFileGetPropertyInfo(inExtAudioFile ExtAudioFileRef, inPropertyID Ex
 	return result
 }
 
-var _extAudioFileOpen func(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioFileRef) int32
+var _extAudioFileOpenSymbol uintptr
 var _extAudioFileOpenErr error
 
 // TryExtAudioFileOpen is like [ExtAudioFileOpen] but returns an error
 // instead of panicking if ExtAudioFileOpen is unavailable at run time.
 func TryExtAudioFileOpen(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioFileRef) (int32, error) {
-	if _extAudioFileOpen == nil {
+	if _extAudioFileOpenSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileOpen", "10.4", _extAudioFileOpenErr)
 	}
-	return _extAudioFileOpen(inFSRef, outExtAudioFile), nil
+	_r1 := appleffi.Call2(_extAudioFileOpenSymbol, uintptr(unsafe.Pointer(inFSRef)), uintptr(unsafe.Pointer(outExtAudioFile)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileOpen deprecated.
 //
 // It panics if ExtAudioFileOpen is unavailable at run time;
 // use [TryExtAudioFileOpen] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -7278,22 +7896,25 @@ func ExtAudioFileOpen(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioFile
 	return result
 }
 
-var _extAudioFileOpenURL func(inURL corefoundation.CFURLRef, outExtAudioFile *ExtAudioFileRef) int32
+var _extAudioFileOpenURLSymbol uintptr
 var _extAudioFileOpenURLErr error
 
 // TryExtAudioFileOpenURL is like [ExtAudioFileOpenURL] but returns an error
 // instead of panicking if ExtAudioFileOpenURL is unavailable at run time.
 func TryExtAudioFileOpenURL(inURL corefoundation.CFURLRef, outExtAudioFile *ExtAudioFileRef) (int32, error) {
-	if _extAudioFileOpenURL == nil {
+	if _extAudioFileOpenURLSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileOpenURL", "10.5", _extAudioFileOpenURLErr)
 	}
-	return _extAudioFileOpenURL(inURL, outExtAudioFile), nil
+	_r1 := appleffi.Call2(_extAudioFileOpenURLSymbol, uintptr(inURL), uintptr(unsafe.Pointer(outExtAudioFile)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileOpenURL opens an existing audio file for reading, and associates it with a new extended audio file object.
 //
 // It panics if ExtAudioFileOpenURL is unavailable at run time;
 // use [TryExtAudioFileOpenURL] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileOpenURL(_:_:)
 func ExtAudioFileOpenURL(inURL corefoundation.CFURLRef, outExtAudioFile *ExtAudioFileRef) int32 {
@@ -7321,6 +7942,8 @@ func TryExtAudioFileRead(inExtAudioFile ExtAudioFileRef, ioNumberFrames *uint32,
 // It panics if ExtAudioFileRead is unavailable at run time;
 // use [TryExtAudioFileRead] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileRead(_:_:_:)
 func ExtAudioFileRead(inExtAudioFile ExtAudioFileRef, ioNumberFrames *uint32, ioData *coreaudiotypes.AudioBufferList) int32 {
 	result, callErr := TryExtAudioFileRead(inExtAudioFile, ioNumberFrames, ioData)
@@ -7346,6 +7969,8 @@ func TryExtAudioFileSeek(inExtAudioFile ExtAudioFileRef, inFrameOffset int64) (i
 //
 // It panics if ExtAudioFileSeek is unavailable at run time;
 // use [TryExtAudioFileSeek] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileSeek(_:_:)
 func ExtAudioFileSeek(inExtAudioFile ExtAudioFileRef, inFrameOffset int64) int32 {
@@ -7373,6 +7998,8 @@ func TryExtAudioFileSetProperty(inExtAudioFile ExtAudioFileRef, inPropertyID Ext
 // It panics if ExtAudioFileSetProperty is unavailable at run time;
 // use [TryExtAudioFileSetProperty] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileSetProperty(_:_:_:_:)
 func ExtAudioFileSetProperty(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32 {
 	result, callErr := TryExtAudioFileSetProperty(inExtAudioFile, inPropertyID, inPropertyDataSize, inPropertyData)
@@ -7398,6 +8025,8 @@ func TryExtAudioFileTell(inExtAudioFile ExtAudioFileRef, outFrameOffset *int64) 
 //
 // It panics if ExtAudioFileTell is unavailable at run time;
 // use [TryExtAudioFileTell] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileTell(_:_:)
 func ExtAudioFileTell(inExtAudioFile ExtAudioFileRef, outFrameOffset *int64) int32 {
@@ -7425,6 +8054,8 @@ func TryExtAudioFileWrapAudioFileID(inFileID AudioFileID, inForWriting bool, out
 // It panics if ExtAudioFileWrapAudioFileID is unavailable at run time;
 // use [TryExtAudioFileWrapAudioFileID] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileWrapAudioFileID(_:_:_:)
 func ExtAudioFileWrapAudioFileID(inFileID AudioFileID, inForWriting bool, outExtAudioFile *ExtAudioFileRef) int32 {
 	result, callErr := TryExtAudioFileWrapAudioFileID(inFileID, inForWriting, outExtAudioFile)
@@ -7450,6 +8081,8 @@ func TryExtAudioFileWrite(inExtAudioFile ExtAudioFileRef, inNumberFrames uint32,
 //
 // It panics if ExtAudioFileWrite is unavailable at run time;
 // use [TryExtAudioFileWrite] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileWrite(_:_:_:)
 func ExtAudioFileWrite(inExtAudioFile ExtAudioFileRef, inNumberFrames uint32, ioData *coreaudiotypes.AudioBufferList) int32 {
@@ -7477,6 +8110,8 @@ func TryExtAudioFileWriteAsync(inExtAudioFile ExtAudioFileRef, inNumberFrames ui
 // It panics if ExtAudioFileWriteAsync is unavailable at run time;
 // use [TryExtAudioFileWriteAsync] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileWriteAsync(_:_:_:)
 func ExtAudioFileWriteAsync(inExtAudioFile ExtAudioFileRef, inNumberFrames uint32, ioData *coreaudiotypes.AudioBufferList) int32 {
 	result, callErr := TryExtAudioFileWriteAsync(inExtAudioFile, inNumberFrames, ioData)
@@ -7486,22 +8121,25 @@ func ExtAudioFileWriteAsync(inExtAudioFile ExtAudioFileRef, inNumberFrames uint3
 	return result
 }
 
-var _getNameFromSoundBank func(inSoundBankRef *coreservices.FSRef, outName *corefoundation.CFStringRef) int32
+var _getNameFromSoundBankSymbol uintptr
 var _getNameFromSoundBankErr error
 
 // TryGetNameFromSoundBank is like [GetNameFromSoundBank] but returns an error
 // instead of panicking if GetNameFromSoundBank is unavailable at run time.
 func TryGetNameFromSoundBank(inSoundBankRef *coreservices.FSRef, outName *corefoundation.CFStringRef) (int32, error) {
-	if _getNameFromSoundBank == nil {
+	if _getNameFromSoundBankSymbol == 0 {
 		return 0, symbolCallError("GetNameFromSoundBank", "10.2", _getNameFromSoundBankErr)
 	}
-	return _getNameFromSoundBank(inSoundBankRef, outName), nil
+	_r1 := appleffi.Call2(_getNameFromSoundBankSymbol, uintptr(unsafe.Pointer(inSoundBankRef)), uintptr(unsafe.Pointer(outName)))
+	return int32(_r1), nil
 }
 
 // GetNameFromSoundBank gets the name of a sound bank from a sound bank file.
 //
 // It panics if GetNameFromSoundBank is unavailable at run time;
 // use [TryGetNameFromSoundBank] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -7531,6 +8169,8 @@ func TryMusicDeviceMIDIEvent(inUnit MusicDeviceComponent, inStatus uint32, inDat
 // It panics if MusicDeviceMIDIEvent is unavailable at run time;
 // use [TryMusicDeviceMIDIEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceMIDIEvent(_:_:_:_:_:)
 func MusicDeviceMIDIEvent(inUnit MusicDeviceComponent, inStatus uint32, inData1 uint32, inData2 uint32, inOffsetSampleFrame uint32) int32 {
 	result, callErr := TryMusicDeviceMIDIEvent(inUnit, inStatus, inData1, inData2, inOffsetSampleFrame)
@@ -7557,6 +8197,8 @@ func TryMusicDeviceMIDIEventList(inUnit MusicDeviceComponent, inOffsetSampleFram
 // It panics if MusicDeviceMIDIEventList is unavailable at run time;
 // use [TryMusicDeviceMIDIEventList] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceMIDIEventList(_:_:_:)
 func MusicDeviceMIDIEventList(inUnit MusicDeviceComponent, inOffsetSampleFrame uint32, evtList *coremidi.MIDIEventList) int32 {
 	result, callErr := TryMusicDeviceMIDIEventList(inUnit, inOffsetSampleFrame, evtList)
@@ -7582,6 +8224,8 @@ func TryMusicDevicePrepareInstrument(inUnit MusicDeviceComponent, inInstrument M
 //
 // It panics if MusicDevicePrepareInstrument is unavailable at run time;
 // use [TryMusicDevicePrepareInstrument] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -7611,6 +8255,8 @@ func TryMusicDeviceReleaseInstrument(inUnit MusicDeviceComponent, inInstrument M
 // It panics if MusicDeviceReleaseInstrument is unavailable at run time;
 // use [TryMusicDeviceReleaseInstrument] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceReleaseInstrument
@@ -7639,6 +8285,8 @@ func TryMusicDeviceStartNote(inUnit MusicDeviceComponent, inInstrument MusicDevi
 // It panics if MusicDeviceStartNote is unavailable at run time;
 // use [TryMusicDeviceStartNote] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceStartNote(_:_:_:_:_:_:)
 func MusicDeviceStartNote(inUnit MusicDeviceComponent, inInstrument MusicDeviceInstrumentID, inGroupID MusicDeviceGroupID, outNoteInstanceID *NoteInstanceID, inOffsetSampleFrame uint32, inParams *MusicDeviceNoteParams) int32 {
 	result, callErr := TryMusicDeviceStartNote(inUnit, inInstrument, inGroupID, outNoteInstanceID, inOffsetSampleFrame, inParams)
@@ -7664,6 +8312,8 @@ func TryMusicDeviceStopNote(inUnit MusicDeviceComponent, inGroupID MusicDeviceGr
 //
 // It panics if MusicDeviceStopNote is unavailable at run time;
 // use [TryMusicDeviceStopNote] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceStopNote(_:_:_:_:)
 func MusicDeviceStopNote(inUnit MusicDeviceComponent, inGroupID MusicDeviceGroupID, inNoteInstanceID NoteInstanceID, inOffsetSampleFrame uint32) int32 {
@@ -7691,6 +8341,8 @@ func TryMusicDeviceSysEx(inUnit MusicDeviceComponent, inData []byte, inLength ui
 // It panics if MusicDeviceSysEx is unavailable at run time;
 // use [TryMusicDeviceSysEx] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceSysEx(_:_:_:)
 func MusicDeviceSysEx(inUnit MusicDeviceComponent, inData []byte, inLength uint32) int32 {
 	result, callErr := TryMusicDeviceSysEx(inUnit, inData, inLength)
@@ -7716,6 +8368,8 @@ func TryMusicEventIteratorDeleteEvent(inIterator MusicEventIterator) (int32, err
 //
 // It panics if MusicEventIteratorDeleteEvent is unavailable at run time;
 // use [TryMusicEventIteratorDeleteEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorDeleteEvent(_:)
 func MusicEventIteratorDeleteEvent(inIterator MusicEventIterator) int32 {
@@ -7743,6 +8397,8 @@ func TryMusicEventIteratorGetEventInfo(inIterator MusicEventIterator, outTimeSta
 // It panics if MusicEventIteratorGetEventInfo is unavailable at run time;
 // use [TryMusicEventIteratorGetEventInfo] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorGetEventInfo(_:_:_:_:_:)
 func MusicEventIteratorGetEventInfo(inIterator MusicEventIterator, outTimeStamp *MusicTimeStamp, outEventType *MusicEventType, outEventData unsafe.Pointer, outEventDataSize *uint32) int32 {
 	result, callErr := TryMusicEventIteratorGetEventInfo(inIterator, outTimeStamp, outEventType, outEventData, outEventDataSize)
@@ -7768,6 +8424,8 @@ func TryMusicEventIteratorHasCurrentEvent(inIterator MusicEventIterator, outHasC
 //
 // It panics if MusicEventIteratorHasCurrentEvent is unavailable at run time;
 // use [TryMusicEventIteratorHasCurrentEvent] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorHasCurrentEvent(_:_:)
 func MusicEventIteratorHasCurrentEvent(inIterator MusicEventIterator, outHasCurEvent *bool) int32 {
@@ -7795,6 +8453,8 @@ func TryMusicEventIteratorHasNextEvent(inIterator MusicEventIterator, outHasNext
 // It panics if MusicEventIteratorHasNextEvent is unavailable at run time;
 // use [TryMusicEventIteratorHasNextEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorHasNextEvent(_:_:)
 func MusicEventIteratorHasNextEvent(inIterator MusicEventIterator, outHasNextEvent *bool) int32 {
 	result, callErr := TryMusicEventIteratorHasNextEvent(inIterator, outHasNextEvent)
@@ -7820,6 +8480,8 @@ func TryMusicEventIteratorHasPreviousEvent(inIterator MusicEventIterator, outHas
 //
 // It panics if MusicEventIteratorHasPreviousEvent is unavailable at run time;
 // use [TryMusicEventIteratorHasPreviousEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorHasPreviousEvent(_:_:)
 func MusicEventIteratorHasPreviousEvent(inIterator MusicEventIterator, outHasPrevEvent *bool) int32 {
@@ -7847,6 +8509,8 @@ func TryMusicEventIteratorNextEvent(inIterator MusicEventIterator) (int32, error
 // It panics if MusicEventIteratorNextEvent is unavailable at run time;
 // use [TryMusicEventIteratorNextEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorNextEvent(_:)
 func MusicEventIteratorNextEvent(inIterator MusicEventIterator) int32 {
 	result, callErr := TryMusicEventIteratorNextEvent(inIterator)
@@ -7872,6 +8536,8 @@ func TryMusicEventIteratorPreviousEvent(inIterator MusicEventIterator) (int32, e
 //
 // It panics if MusicEventIteratorPreviousEvent is unavailable at run time;
 // use [TryMusicEventIteratorPreviousEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorPreviousEvent(_:)
 func MusicEventIteratorPreviousEvent(inIterator MusicEventIterator) int32 {
@@ -7899,6 +8565,8 @@ func TryMusicEventIteratorSeek(inIterator MusicEventIterator, inTimeStamp MusicT
 // It panics if MusicEventIteratorSeek is unavailable at run time;
 // use [TryMusicEventIteratorSeek] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorSeek(_:_:)
 func MusicEventIteratorSeek(inIterator MusicEventIterator, inTimeStamp MusicTimeStamp) int32 {
 	result, callErr := TryMusicEventIteratorSeek(inIterator, inTimeStamp)
@@ -7924,6 +8592,8 @@ func TryMusicEventIteratorSetEventInfo(inIterator MusicEventIterator, inEventTyp
 //
 // It panics if MusicEventIteratorSetEventInfo is unavailable at run time;
 // use [TryMusicEventIteratorSetEventInfo] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorSetEventInfo(_:_:_:)
 func MusicEventIteratorSetEventInfo(inIterator MusicEventIterator, inEventType MusicEventType, inEventData unsafe.Pointer) int32 {
@@ -7951,6 +8621,8 @@ func TryMusicEventIteratorSetEventTime(inIterator MusicEventIterator, inTimeStam
 // It panics if MusicEventIteratorSetEventTime is unavailable at run time;
 // use [TryMusicEventIteratorSetEventTime] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIteratorSetEventTime(_:_:)
 func MusicEventIteratorSetEventTime(inIterator MusicEventIterator, inTimeStamp MusicTimeStamp) int32 {
 	result, callErr := TryMusicEventIteratorSetEventTime(inIterator, inTimeStamp)
@@ -7976,6 +8648,8 @@ func TryMusicPlayerGetBeatsForHostTime(inPlayer MusicPlayer, inHostTime uint64, 
 //
 // It panics if MusicPlayerGetBeatsForHostTime is unavailable at run time;
 // use [TryMusicPlayerGetBeatsForHostTime] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerGetBeatsForHostTime(_:_:_:)
 func MusicPlayerGetBeatsForHostTime(inPlayer MusicPlayer, inHostTime uint64, outBeats *MusicTimeStamp) int32 {
@@ -8003,6 +8677,8 @@ func TryMusicPlayerGetHostTimeForBeats(inPlayer MusicPlayer, inBeats MusicTimeSt
 // It panics if MusicPlayerGetHostTimeForBeats is unavailable at run time;
 // use [TryMusicPlayerGetHostTimeForBeats] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerGetHostTimeForBeats(_:_:_:)
 func MusicPlayerGetHostTimeForBeats(inPlayer MusicPlayer, inBeats MusicTimeStamp, outHostTime *uint64) int32 {
 	result, callErr := TryMusicPlayerGetHostTimeForBeats(inPlayer, inBeats, outHostTime)
@@ -8028,6 +8704,8 @@ func TryMusicPlayerGetPlayRateScalar(inPlayer MusicPlayer, outScaleRate *float64
 //
 // It panics if MusicPlayerGetPlayRateScalar is unavailable at run time;
 // use [TryMusicPlayerGetPlayRateScalar] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerGetPlayRateScalar(_:_:)
 func MusicPlayerGetPlayRateScalar(inPlayer MusicPlayer, outScaleRate *float64) int32 {
@@ -8055,6 +8733,8 @@ func TryMusicPlayerGetSequence(inPlayer MusicPlayer, outSequence *MusicSequence)
 // It panics if MusicPlayerGetSequence is unavailable at run time;
 // use [TryMusicPlayerGetSequence] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerGetSequence(_:_:)
 func MusicPlayerGetSequence(inPlayer MusicPlayer, outSequence *MusicSequence) int32 {
 	result, callErr := TryMusicPlayerGetSequence(inPlayer, outSequence)
@@ -8080,6 +8760,8 @@ func TryMusicPlayerGetTime(inPlayer MusicPlayer, outTime *MusicTimeStamp) (int32
 //
 // It panics if MusicPlayerGetTime is unavailable at run time;
 // use [TryMusicPlayerGetTime] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerGetTime(_:_:)
 func MusicPlayerGetTime(inPlayer MusicPlayer, outTime *MusicTimeStamp) int32 {
@@ -8107,6 +8789,8 @@ func TryMusicPlayerIsPlaying(inPlayer MusicPlayer, outIsPlaying *bool) (int32, e
 // It panics if MusicPlayerIsPlaying is unavailable at run time;
 // use [TryMusicPlayerIsPlaying] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerIsPlaying(_:_:)
 func MusicPlayerIsPlaying(inPlayer MusicPlayer, outIsPlaying *bool) int32 {
 	result, callErr := TryMusicPlayerIsPlaying(inPlayer, outIsPlaying)
@@ -8132,6 +8816,8 @@ func TryMusicPlayerPreroll(inPlayer MusicPlayer) (int32, error) {
 //
 // It panics if MusicPlayerPreroll is unavailable at run time;
 // use [TryMusicPlayerPreroll] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerPreroll(_:)
 func MusicPlayerPreroll(inPlayer MusicPlayer) int32 {
@@ -8159,6 +8845,8 @@ func TryMusicPlayerSetPlayRateScalar(inPlayer MusicPlayer, inScaleRate float64) 
 // It panics if MusicPlayerSetPlayRateScalar is unavailable at run time;
 // use [TryMusicPlayerSetPlayRateScalar] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerSetPlayRateScalar(_:_:)
 func MusicPlayerSetPlayRateScalar(inPlayer MusicPlayer, inScaleRate float64) int32 {
 	result, callErr := TryMusicPlayerSetPlayRateScalar(inPlayer, inScaleRate)
@@ -8184,6 +8872,8 @@ func TryMusicPlayerSetSequence(inPlayer MusicPlayer, inSequence MusicSequence) (
 //
 // It panics if MusicPlayerSetSequence is unavailable at run time;
 // use [TryMusicPlayerSetSequence] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerSetSequence(_:_:)
 func MusicPlayerSetSequence(inPlayer MusicPlayer, inSequence MusicSequence) int32 {
@@ -8211,6 +8901,8 @@ func TryMusicPlayerSetTime(inPlayer MusicPlayer, inTime MusicTimeStamp) (int32, 
 // It panics if MusicPlayerSetTime is unavailable at run time;
 // use [TryMusicPlayerSetTime] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerSetTime(_:_:)
 func MusicPlayerSetTime(inPlayer MusicPlayer, inTime MusicTimeStamp) int32 {
 	result, callErr := TryMusicPlayerSetTime(inPlayer, inTime)
@@ -8236,6 +8928,8 @@ func TryMusicPlayerStart(inPlayer MusicPlayer) (int32, error) {
 //
 // It panics if MusicPlayerStart is unavailable at run time;
 // use [TryMusicPlayerStart] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerStart(_:)
 func MusicPlayerStart(inPlayer MusicPlayer) int32 {
@@ -8263,6 +8957,8 @@ func TryMusicPlayerStop(inPlayer MusicPlayer) (int32, error) {
 // It panics if MusicPlayerStop is unavailable at run time;
 // use [TryMusicPlayerStop] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicPlayerStop(_:)
 func MusicPlayerStop(inPlayer MusicPlayer) int32 {
 	result, callErr := TryMusicPlayerStop(inPlayer)
@@ -8288,6 +8984,8 @@ func TryMusicSequenceBarBeatTimeToBeats(inSequence MusicSequence, inBarBeatTime 
 //
 // It panics if MusicSequenceBarBeatTimeToBeats is unavailable at run time;
 // use [TryMusicSequenceBarBeatTimeToBeats] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceBarBeatTimeToBeats(_:_:_:)
 func MusicSequenceBarBeatTimeToBeats(inSequence MusicSequence, inBarBeatTime *CABarBeatTime, outBeats *MusicTimeStamp) int32 {
@@ -8315,6 +9013,8 @@ func TryMusicSequenceBeatsToBarBeatTime(inSequence MusicSequence, inBeats MusicT
 // It panics if MusicSequenceBeatsToBarBeatTime is unavailable at run time;
 // use [TryMusicSequenceBeatsToBarBeatTime] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceBeatsToBarBeatTime(_:_:_:_:)
 func MusicSequenceBeatsToBarBeatTime(inSequence MusicSequence, inBeats MusicTimeStamp, inSubbeatDivisor uint32, outBarBeatTime *CABarBeatTime) int32 {
 	result, callErr := TryMusicSequenceBeatsToBarBeatTime(inSequence, inBeats, inSubbeatDivisor, outBarBeatTime)
@@ -8340,6 +9040,8 @@ func TryMusicSequenceDisposeTrack(inSequence MusicSequence, inTrack MusicTrack) 
 //
 // It panics if MusicSequenceDisposeTrack is unavailable at run time;
 // use [TryMusicSequenceDisposeTrack] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceDisposeTrack(_:_:)
 func MusicSequenceDisposeTrack(inSequence MusicSequence, inTrack MusicTrack) int32 {
@@ -8367,6 +9069,8 @@ func TryMusicSequenceFileCreate(inSequence MusicSequence, inFileRef corefoundati
 // It panics if MusicSequenceFileCreate is unavailable at run time;
 // use [TryMusicSequenceFileCreate] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceFileCreate(_:_:_:_:_:)
 func MusicSequenceFileCreate(inSequence MusicSequence, inFileRef corefoundation.CFURLRef, inFileType MusicSequenceFileTypeID, inFlags MusicSequenceFileFlags, inResolution int16) int32 {
 	result, callErr := TryMusicSequenceFileCreate(inSequence, inFileRef, inFileType, inFlags, inResolution)
@@ -8392,6 +9096,8 @@ func TryMusicSequenceFileCreateData(inSequence MusicSequence, inFileType MusicSe
 //
 // It panics if MusicSequenceFileCreateData is unavailable at run time;
 // use [TryMusicSequenceFileCreateData] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceFileCreateData(_:_:_:_:_:)
 func MusicSequenceFileCreateData(inSequence MusicSequence, inFileType MusicSequenceFileTypeID, inFlags MusicSequenceFileFlags, inResolution int16, outData *corefoundation.CFDataRef) int32 {
@@ -8419,6 +9125,8 @@ func TryMusicSequenceFileLoad(inSequence MusicSequence, inFileRef corefoundation
 // It panics if MusicSequenceFileLoad is unavailable at run time;
 // use [TryMusicSequenceFileLoad] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceFileLoad(_:_:_:_:)
 func MusicSequenceFileLoad(inSequence MusicSequence, inFileRef corefoundation.CFURLRef, inFileTypeHint MusicSequenceFileTypeID, inFlags MusicSequenceLoadFlags) int32 {
 	result, callErr := TryMusicSequenceFileLoad(inSequence, inFileRef, inFileTypeHint, inFlags)
@@ -8444,6 +9152,8 @@ func TryMusicSequenceFileLoadData(inSequence MusicSequence, inData corefoundatio
 //
 // It panics if MusicSequenceFileLoadData is unavailable at run time;
 // use [TryMusicSequenceFileLoadData] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceFileLoadData(_:_:_:_:)
 func MusicSequenceFileLoadData(inSequence MusicSequence, inData corefoundation.CFDataRef, inFileTypeHint MusicSequenceFileTypeID, inFlags MusicSequenceLoadFlags) int32 {
@@ -8471,6 +9181,8 @@ func TryMusicSequenceGetAUGraph(inSequence MusicSequence, outGraph *AUGraph) (in
 // It panics if MusicSequenceGetAUGraph is unavailable at run time;
 // use [TryMusicSequenceGetAUGraph] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetAUGraph(_:_:)
 func MusicSequenceGetAUGraph(inSequence MusicSequence, outGraph *AUGraph) int32 {
 	result, callErr := TryMusicSequenceGetAUGraph(inSequence, outGraph)
@@ -8496,6 +9208,8 @@ func TryMusicSequenceGetBeatsForSeconds(inSequence MusicSequence, inSeconds floa
 //
 // It panics if MusicSequenceGetBeatsForSeconds is unavailable at run time;
 // use [TryMusicSequenceGetBeatsForSeconds] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetBeatsForSeconds(_:_:_:)
 func MusicSequenceGetBeatsForSeconds(inSequence MusicSequence, inSeconds float64, outBeats *MusicTimeStamp) int32 {
@@ -8523,6 +9237,8 @@ func TryMusicSequenceGetIndTrack(inSequence MusicSequence, inTrackIndex uint32, 
 // It panics if MusicSequenceGetIndTrack is unavailable at run time;
 // use [TryMusicSequenceGetIndTrack] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetIndTrack(_:_:_:)
 func MusicSequenceGetIndTrack(inSequence MusicSequence, inTrackIndex uint32, outTrack *MusicTrack) int32 {
 	result, callErr := TryMusicSequenceGetIndTrack(inSequence, inTrackIndex, outTrack)
@@ -8548,6 +9264,8 @@ func TryMusicSequenceGetInfoDictionary(inSequence MusicSequence) (corefoundation
 //
 // It panics if MusicSequenceGetInfoDictionary is unavailable at run time;
 // use [TryMusicSequenceGetInfoDictionary] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetInfoDictionary(_:)
 func MusicSequenceGetInfoDictionary(inSequence MusicSequence) corefoundation.CFDictionaryRef {
@@ -8575,6 +9293,8 @@ func TryMusicSequenceGetSecondsForBeats(inSequence MusicSequence, inBeats MusicT
 // It panics if MusicSequenceGetSecondsForBeats is unavailable at run time;
 // use [TryMusicSequenceGetSecondsForBeats] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetSecondsForBeats(_:_:_:)
 func MusicSequenceGetSecondsForBeats(inSequence MusicSequence, inBeats MusicTimeStamp, outSeconds *float64) int32 {
 	result, callErr := TryMusicSequenceGetSecondsForBeats(inSequence, inBeats, outSeconds)
@@ -8600,6 +9320,8 @@ func TryMusicSequenceGetSequenceType(inSequence MusicSequence, outType *MusicSeq
 //
 // It panics if MusicSequenceGetSequenceType is unavailable at run time;
 // use [TryMusicSequenceGetSequenceType] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetSequenceType(_:_:)
 func MusicSequenceGetSequenceType(inSequence MusicSequence, outType *MusicSequenceType) int32 {
@@ -8627,6 +9349,8 @@ func TryMusicSequenceGetTempoTrack(inSequence MusicSequence, outTrack *MusicTrac
 // It panics if MusicSequenceGetTempoTrack is unavailable at run time;
 // use [TryMusicSequenceGetTempoTrack] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetTempoTrack(_:_:)
 func MusicSequenceGetTempoTrack(inSequence MusicSequence, outTrack *MusicTrack) int32 {
 	result, callErr := TryMusicSequenceGetTempoTrack(inSequence, outTrack)
@@ -8652,6 +9376,8 @@ func TryMusicSequenceGetTrackCount(inSequence MusicSequence, outNumberOfTracks *
 //
 // It panics if MusicSequenceGetTrackCount is unavailable at run time;
 // use [TryMusicSequenceGetTrackCount] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetTrackCount(_:_:)
 func MusicSequenceGetTrackCount(inSequence MusicSequence, outNumberOfTracks *uint32) int32 {
@@ -8679,6 +9405,8 @@ func TryMusicSequenceGetTrackIndex(inSequence MusicSequence, inTrack MusicTrack,
 // It panics if MusicSequenceGetTrackIndex is unavailable at run time;
 // use [TryMusicSequenceGetTrackIndex] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceGetTrackIndex(_:_:_:)
 func MusicSequenceGetTrackIndex(inSequence MusicSequence, inTrack MusicTrack, outTrackIndex *uint32) int32 {
 	result, callErr := TryMusicSequenceGetTrackIndex(inSequence, inTrack, outTrackIndex)
@@ -8704,6 +9432,8 @@ func TryMusicSequenceLoadSMFDataWithFlags(inSequence MusicSequence, inData coref
 //
 // It panics if MusicSequenceLoadSMFDataWithFlags is unavailable at run time;
 // use [TryMusicSequenceLoadSMFDataWithFlags] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -8733,6 +9463,8 @@ func TryMusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *cores
 // It panics if MusicSequenceLoadSMFWithFlags is unavailable at run time;
 // use [TryMusicSequenceLoadSMFWithFlags] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceLoadSMFWithFlags
@@ -8761,6 +9493,8 @@ func TryMusicSequenceNewTrack(inSequence MusicSequence, outTrack *MusicTrack) (i
 // It panics if MusicSequenceNewTrack is unavailable at run time;
 // use [TryMusicSequenceNewTrack] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceNewTrack(_:_:)
 func MusicSequenceNewTrack(inSequence MusicSequence, outTrack *MusicTrack) int32 {
 	result, callErr := TryMusicSequenceNewTrack(inSequence, outTrack)
@@ -8787,6 +9521,8 @@ func TryMusicSequenceReverse(inSequence MusicSequence) (int32, error) {
 // It panics if MusicSequenceReverse is unavailable at run time;
 // use [TryMusicSequenceReverse] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceReverse(_:)
 func MusicSequenceReverse(inSequence MusicSequence) int32 {
 	result, callErr := TryMusicSequenceReverse(inSequence)
@@ -8812,6 +9548,8 @@ func TryMusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *c
 //
 // It panics if MusicSequenceSaveMIDIFile is unavailable at run time;
 // use [TryMusicSequenceSaveMIDIFile] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -8841,6 +9579,8 @@ func TryMusicSequenceSaveSMFData(inSequence MusicSequence, outData *corefoundati
 // It panics if MusicSequenceSaveSMFData is unavailable at run time;
 // use [TryMusicSequenceSaveSMFData] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceSaveSMFData
@@ -8869,6 +9609,8 @@ func TryMusicSequenceSetAUGraph(inSequence MusicSequence, inGraph AUGraph) (int3
 // It panics if MusicSequenceSetAUGraph is unavailable at run time;
 // use [TryMusicSequenceSetAUGraph] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceSetAUGraph(_:_:)
 func MusicSequenceSetAUGraph(inSequence MusicSequence, inGraph AUGraph) int32 {
 	result, callErr := TryMusicSequenceSetAUGraph(inSequence, inGraph)
@@ -8894,6 +9636,8 @@ func TryMusicSequenceSetMIDIEndpoint(inSequence MusicSequence, inEndpoint uint32
 //
 // It panics if MusicSequenceSetMIDIEndpoint is unavailable at run time;
 // use [TryMusicSequenceSetMIDIEndpoint] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceSetMIDIEndpoint(_:_:)
 func MusicSequenceSetMIDIEndpoint(inSequence MusicSequence, inEndpoint uint32) int32 {
@@ -8921,6 +9665,8 @@ func TryMusicSequenceSetSequenceType(inSequence MusicSequence, inType MusicSeque
 // It panics if MusicSequenceSetSequenceType is unavailable at run time;
 // use [TryMusicSequenceSetSequenceType] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceSetSequenceType(_:_:)
 func MusicSequenceSetSequenceType(inSequence MusicSequence, inType MusicSequenceType) int32 {
 	result, callErr := TryMusicSequenceSetSequenceType(inSequence, inType)
@@ -8946,6 +9692,8 @@ func TryMusicSequenceSetUserCallback(inSequence MusicSequence, inCallback MusicS
 //
 // It panics if MusicSequenceSetUserCallback is unavailable at run time;
 // use [TryMusicSequenceSetUserCallback] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceSetUserCallback(_:_:_:)
 func MusicSequenceSetUserCallback(inSequence MusicSequence, inCallback MusicSequenceUserCallback, inClientData unsafe.Pointer) int32 {
@@ -8973,6 +9721,8 @@ func TryMusicTrackClear(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTim
 // It panics if MusicTrackClear is unavailable at run time;
 // use [TryMusicTrackClear] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackClear(_:_:_:)
 func MusicTrackClear(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp) int32 {
 	result, callErr := TryMusicTrackClear(inTrack, inStartTime, inEndTime)
@@ -8998,6 +9748,8 @@ func TryMusicTrackCopyInsert(inSourceTrack MusicTrack, inSourceStartTime MusicTi
 //
 // It panics if MusicTrackCopyInsert is unavailable at run time;
 // use [TryMusicTrackCopyInsert] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackCopyInsert(_:_:_:_:_:)
 func MusicTrackCopyInsert(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp, inSourceEndTime MusicTimeStamp, inDestTrack MusicTrack, inDestInsertTime MusicTimeStamp) int32 {
@@ -9025,6 +9777,8 @@ func TryMusicTrackCut(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime 
 // It panics if MusicTrackCut is unavailable at run time;
 // use [TryMusicTrackCut] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackCut(_:_:_:)
 func MusicTrackCut(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp) int32 {
 	result, callErr := TryMusicTrackCut(inTrack, inStartTime, inEndTime)
@@ -9050,6 +9804,8 @@ func TryMusicTrackGetDestMIDIEndpoint(inTrack MusicTrack, outEndpoint *coremidi.
 //
 // It panics if MusicTrackGetDestMIDIEndpoint is unavailable at run time;
 // use [TryMusicTrackGetDestMIDIEndpoint] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackGetDestMIDIEndpoint(_:_:)
 func MusicTrackGetDestMIDIEndpoint(inTrack MusicTrack, outEndpoint *coremidi.MIDIEndpointRef) int32 {
@@ -9077,6 +9833,8 @@ func TryMusicTrackGetDestNode(inTrack MusicTrack, outNode *AUNode) (int32, error
 // It panics if MusicTrackGetDestNode is unavailable at run time;
 // use [TryMusicTrackGetDestNode] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackGetDestNode(_:_:)
 func MusicTrackGetDestNode(inTrack MusicTrack, outNode *AUNode) int32 {
 	result, callErr := TryMusicTrackGetDestNode(inTrack, outNode)
@@ -9102,6 +9860,8 @@ func TryMusicTrackGetProperty(inTrack MusicTrack, inPropertyID uint32, outData u
 //
 // It panics if MusicTrackGetProperty is unavailable at run time;
 // use [TryMusicTrackGetProperty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackGetProperty(_:_:_:_:)
 func MusicTrackGetProperty(inTrack MusicTrack, inPropertyID uint32, outData unsafe.Pointer, ioLength *uint32) int32 {
@@ -9129,6 +9889,8 @@ func TryMusicTrackGetSequence(inTrack MusicTrack, outSequence *MusicSequence) (i
 // It panics if MusicTrackGetSequence is unavailable at run time;
 // use [TryMusicTrackGetSequence] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackGetSequence(_:_:)
 func MusicTrackGetSequence(inTrack MusicTrack, outSequence *MusicSequence) int32 {
 	result, callErr := TryMusicTrackGetSequence(inTrack, outSequence)
@@ -9154,6 +9916,8 @@ func TryMusicTrackMerge(inSourceTrack MusicTrack, inSourceStartTime MusicTimeSta
 //
 // It panics if MusicTrackMerge is unavailable at run time;
 // use [TryMusicTrackMerge] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackMerge(_:_:_:_:_:)
 func MusicTrackMerge(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp, inSourceEndTime MusicTimeStamp, inDestTrack MusicTrack, inDestInsertTime MusicTimeStamp) int32 {
@@ -9181,6 +9945,8 @@ func TryMusicTrackMoveEvents(inTrack MusicTrack, inStartTime MusicTimeStamp, inE
 // It panics if MusicTrackMoveEvents is unavailable at run time;
 // use [TryMusicTrackMoveEvents] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackMoveEvents(_:_:_:_:)
 func MusicTrackMoveEvents(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp, inMoveTime MusicTimeStamp) int32 {
 	result, callErr := TryMusicTrackMoveEvents(inTrack, inStartTime, inEndTime, inMoveTime)
@@ -9207,6 +9973,8 @@ func TryMusicTrackNewAUPresetEvent(inTrack MusicTrack, inTimeStamp MusicTimeStam
 // It panics if MusicTrackNewAUPresetEvent is unavailable at run time;
 // use [TryMusicTrackNewAUPresetEvent] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewAUPresetEvent(_:_:_:)
 func MusicTrackNewAUPresetEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inPresetEvent *AUPresetEvent) int32 {
 	result, callErr := TryMusicTrackNewAUPresetEvent(inTrack, inTimeStamp, inPresetEvent)
@@ -9232,6 +10000,8 @@ func TryMusicTrackNewExtendedControlEvent(inTrack MusicTrack, inTimeStamp MusicT
 //
 // It panics if MusicTrackNewExtendedControlEvent is unavailable at run time;
 // use [TryMusicTrackNewExtendedControlEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -9261,6 +10031,8 @@ func TryMusicTrackNewExtendedNoteEvent(inTrack MusicTrack, inTimeStamp MusicTime
 // It panics if MusicTrackNewExtendedNoteEvent is unavailable at run time;
 // use [TryMusicTrackNewExtendedNoteEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewExtendedNoteEvent(_:_:_:)
 func MusicTrackNewExtendedNoteEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inInfo *ExtendedNoteOnEvent) int32 {
 	result, callErr := TryMusicTrackNewExtendedNoteEvent(inTrack, inTimeStamp, inInfo)
@@ -9286,6 +10058,8 @@ func TryMusicTrackNewExtendedTempoEvent(inTrack MusicTrack, inTimeStamp MusicTim
 //
 // It panics if MusicTrackNewExtendedTempoEvent is unavailable at run time;
 // use [TryMusicTrackNewExtendedTempoEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewExtendedTempoEvent(_:_:_:)
 func MusicTrackNewExtendedTempoEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inBPM float64) int32 {
@@ -9313,6 +10087,8 @@ func TryMusicTrackNewMIDIChannelEvent(inTrack MusicTrack, inTimeStamp MusicTimeS
 // It panics if MusicTrackNewMIDIChannelEvent is unavailable at run time;
 // use [TryMusicTrackNewMIDIChannelEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewMIDIChannelEvent(_:_:_:)
 func MusicTrackNewMIDIChannelEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMessage *MIDIChannelMessage) int32 {
 	result, callErr := TryMusicTrackNewMIDIChannelEvent(inTrack, inTimeStamp, inMessage)
@@ -9338,6 +10114,8 @@ func TryMusicTrackNewMIDINoteEvent(inTrack MusicTrack, inTimeStamp MusicTimeStam
 //
 // It panics if MusicTrackNewMIDINoteEvent is unavailable at run time;
 // use [TryMusicTrackNewMIDINoteEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewMIDINoteEvent(_:_:_:)
 func MusicTrackNewMIDINoteEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMessage *MIDINoteMessage) int32 {
@@ -9365,6 +10143,8 @@ func TryMusicTrackNewMIDIRawDataEvent(inTrack MusicTrack, inTimeStamp MusicTimeS
 // It panics if MusicTrackNewMIDIRawDataEvent is unavailable at run time;
 // use [TryMusicTrackNewMIDIRawDataEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewMIDIRawDataEvent(_:_:_:)
 func MusicTrackNewMIDIRawDataEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inRawData *MIDIRawData) int32 {
 	result, callErr := TryMusicTrackNewMIDIRawDataEvent(inTrack, inTimeStamp, inRawData)
@@ -9390,6 +10170,8 @@ func TryMusicTrackNewMetaEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, i
 //
 // It panics if MusicTrackNewMetaEvent is unavailable at run time;
 // use [TryMusicTrackNewMetaEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewMetaEvent(_:_:_:)
 func MusicTrackNewMetaEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMetaEvent *MIDIMetaEvent) int32 {
@@ -9417,6 +10199,8 @@ func TryMusicTrackNewParameterEvent(inTrack MusicTrack, inTimeStamp MusicTimeSta
 // It panics if MusicTrackNewParameterEvent is unavailable at run time;
 // use [TryMusicTrackNewParameterEvent] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewParameterEvent(_:_:_:)
 func MusicTrackNewParameterEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inInfo *ParameterEvent) int32 {
 	result, callErr := TryMusicTrackNewParameterEvent(inTrack, inTimeStamp, inInfo)
@@ -9442,6 +10226,8 @@ func TryMusicTrackNewUserEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, i
 //
 // It panics if MusicTrackNewUserEvent is unavailable at run time;
 // use [TryMusicTrackNewUserEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackNewUserEvent(_:_:_:)
 func MusicTrackNewUserEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inUserData *MusicEventUserData) int32 {
@@ -9469,6 +10255,8 @@ func TryMusicTrackSetDestMIDIEndpoint(inTrack MusicTrack, inEndpoint uint32) (in
 // It panics if MusicTrackSetDestMIDIEndpoint is unavailable at run time;
 // use [TryMusicTrackSetDestMIDIEndpoint] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackSetDestMIDIEndpoint(_:_:)
 func MusicTrackSetDestMIDIEndpoint(inTrack MusicTrack, inEndpoint uint32) int32 {
 	result, callErr := TryMusicTrackSetDestMIDIEndpoint(inTrack, inEndpoint)
@@ -9494,6 +10282,8 @@ func TryMusicTrackSetDestNode(inTrack MusicTrack, inNode AUNode) (int32, error) 
 //
 // It panics if MusicTrackSetDestNode is unavailable at run time;
 // use [TryMusicTrackSetDestNode] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackSetDestNode(_:_:)
 func MusicTrackSetDestNode(inTrack MusicTrack, inNode AUNode) int32 {
@@ -9521,6 +10311,8 @@ func TryMusicTrackSetProperty(inTrack MusicTrack, inPropertyID uint32, inData un
 // It panics if MusicTrackSetProperty is unavailable at run time;
 // use [TryMusicTrackSetProperty] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicTrackSetProperty(_:_:_:_:)
 func MusicTrackSetProperty(inTrack MusicTrack, inPropertyID uint32, inData unsafe.Pointer, inLength uint32) int32 {
 	result, callErr := TryMusicTrackSetProperty(inTrack, inPropertyID, inData, inLength)
@@ -9530,22 +10322,25 @@ func MusicTrackSetProperty(inTrack MusicTrack, inPropertyID uint32, inData unsaf
 	return result
 }
 
-var _newAUGraph func(outGraph *AUGraph) int32
+var _newAUGraphSymbol uintptr
 var _newAUGraphErr error
 
 // TryNewAUGraph is like [NewAUGraph] but returns an error
 // instead of panicking if NewAUGraph is unavailable at run time.
 func TryNewAUGraph(outGraph *AUGraph) (int32, error) {
-	if _newAUGraph == nil {
+	if _newAUGraphSymbol == 0 {
 		return 0, symbolCallError("NewAUGraph", "10.0", _newAUGraphErr)
 	}
-	return _newAUGraph(outGraph), nil
+	_r1 := appleffi.Call1(_newAUGraphSymbol, uintptr(unsafe.Pointer(outGraph)))
+	return int32(_r1), nil
 }
 
 // NewAUGraph creates a new audio processing graph.
 //
 // It panics if NewAUGraph is unavailable at run time;
 // use [TryNewAUGraph] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 11.0. AUGraph is deprecated in favor of AVAudioEngine
 //
@@ -9575,6 +10370,8 @@ func TryNewMusicEventIterator(inTrack MusicTrack, outIterator *MusicEventIterato
 // It panics if NewMusicEventIterator is unavailable at run time;
 // use [TryNewMusicEventIterator] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/AudioToolbox/NewMusicEventIterator(_:_:)
 func NewMusicEventIterator(inTrack MusicTrack, outIterator *MusicEventIterator) int32 {
 	result, callErr := TryNewMusicEventIterator(inTrack, outIterator)
@@ -9584,22 +10381,25 @@ func NewMusicEventIterator(inTrack MusicTrack, outIterator *MusicEventIterator) 
 	return result
 }
 
-var _newMusicPlayer func(outPlayer *MusicPlayer) int32
+var _newMusicPlayerSymbol uintptr
 var _newMusicPlayerErr error
 
 // TryNewMusicPlayer is like [NewMusicPlayer] but returns an error
 // instead of panicking if NewMusicPlayer is unavailable at run time.
 func TryNewMusicPlayer(outPlayer *MusicPlayer) (int32, error) {
-	if _newMusicPlayer == nil {
+	if _newMusicPlayerSymbol == 0 {
 		return 0, symbolCallError("NewMusicPlayer", "10.0", _newMusicPlayerErr)
 	}
-	return _newMusicPlayer(outPlayer), nil
+	_r1 := appleffi.Call1(_newMusicPlayerSymbol, uintptr(unsafe.Pointer(outPlayer)))
+	return int32(_r1), nil
 }
 
 // NewMusicPlayer creates a new music player.
 //
 // It panics if NewMusicPlayer is unavailable at run time;
 // use [TryNewMusicPlayer] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/NewMusicPlayer(_:)
 func NewMusicPlayer(outPlayer *MusicPlayer) int32 {
@@ -9610,22 +10410,25 @@ func NewMusicPlayer(outPlayer *MusicPlayer) int32 {
 	return result
 }
 
-var _newMusicSequence func(outSequence *MusicSequence) int32
+var _newMusicSequenceSymbol uintptr
 var _newMusicSequenceErr error
 
 // TryNewMusicSequence is like [NewMusicSequence] but returns an error
 // instead of panicking if NewMusicSequence is unavailable at run time.
 func TryNewMusicSequence(outSequence *MusicSequence) (int32, error) {
-	if _newMusicSequence == nil {
+	if _newMusicSequenceSymbol == 0 {
 		return 0, symbolCallError("NewMusicSequence", "10.0", _newMusicSequenceErr)
 	}
-	return _newMusicSequence(outSequence), nil
+	_r1 := appleffi.Call1(_newMusicSequenceSymbol, uintptr(unsafe.Pointer(outSequence)))
+	return int32(_r1), nil
 }
 
 // NewMusicSequence creates a new empty music sequence.
 //
 // It panics if NewMusicSequence is unavailable at run time;
 // use [TryNewMusicSequence] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/NewMusicSequence(_:)
 func NewMusicSequence(outSequence *MusicSequence) int32 {
@@ -9653,6 +10456,8 @@ func TryNewMusicTrackFrom(inSourceTrack MusicTrack, inSourceStartTime MusicTimeS
 // It panics if NewMusicTrackFrom is unavailable at run time;
 // use [TryNewMusicTrackFrom] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/NewMusicTrackFrom
@@ -9668,11 +10473,11 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_aUEventListenerAddEventType, &_aUEventListenerAddEventTypeErr, frameworkHandle, "AUEventListenerAddEventType", "10.3")
+	registerSymbol(&_aUEventListenerAddEventTypeSymbol, &_aUEventListenerAddEventTypeErr, frameworkHandle, "AUEventListenerAddEventType", "10.3")
 	registerFunc(&_aUEventListenerCreate, &_aUEventListenerCreateErr, frameworkHandle, "AUEventListenerCreate", "10.3")
 	registerFunc(&_aUEventListenerCreateWithDispatchQueue, &_aUEventListenerCreateWithDispatchQueueErr, frameworkHandle, "AUEventListenerCreateWithDispatchQueue", "10.6")
-	registerFunc(&_aUEventListenerNotify, &_aUEventListenerNotifyErr, frameworkHandle, "AUEventListenerNotify", "10.3")
-	registerFunc(&_aUEventListenerRemoveEventType, &_aUEventListenerRemoveEventTypeErr, frameworkHandle, "AUEventListenerRemoveEventType", "10.3")
+	registerSymbol(&_aUEventListenerNotifySymbol, &_aUEventListenerNotifyErr, frameworkHandle, "AUEventListenerNotify", "10.3")
+	registerSymbol(&_aUEventListenerRemoveEventTypeSymbol, &_aUEventListenerRemoveEventTypeErr, frameworkHandle, "AUEventListenerRemoveEventType", "10.3")
 	registerFunc(&_aUGraphAddNode, &_aUGraphAddNodeErr, frameworkHandle, "AUGraphAddNode", "10.5")
 	registerFunc(&_aUGraphAddRenderNotify, &_aUGraphAddRenderNotifyErr, frameworkHandle, "AUGraphAddRenderNotify", "10.2")
 	registerFunc(&_aUGraphClearConnections, &_aUGraphClearConnectionsErr, frameworkHandle, "AUGraphClearConnections", "10.0")
@@ -9714,11 +10519,11 @@ func init() {
 	registerFunc(&_aUListenerCreateWithDispatchQueue, &_aUListenerCreateWithDispatchQueueErr, frameworkHandle, "AUListenerCreateWithDispatchQueue", "10.6")
 	registerFunc(&_aUListenerDispose, &_aUListenerDisposeErr, frameworkHandle, "AUListenerDispose", "10.2")
 	registerFunc(&_aUListenerRemoveParameter, &_aUListenerRemoveParameterErr, frameworkHandle, "AUListenerRemoveParameter", "10.2")
-	registerFunc(&_aUParameterFormatValue, &_aUParameterFormatValueErr, frameworkHandle, "AUParameterFormatValue", "10.2")
+	registerSymbol(&_aUParameterFormatValueSymbol, &_aUParameterFormatValueErr, frameworkHandle, "AUParameterFormatValue", "10.2")
 	registerFunc(&_aUParameterListenerNotify, &_aUParameterListenerNotifyErr, frameworkHandle, "AUParameterListenerNotify", "10.2")
 	registerFunc(&_aUParameterSet, &_aUParameterSetErr, frameworkHandle, "AUParameterSet", "10.2")
-	registerFunc(&_aUParameterValueFromLinear, &_aUParameterValueFromLinearErr, frameworkHandle, "AUParameterValueFromLinear", "10.2")
-	registerFunc(&_aUParameterValueToLinear, &_aUParameterValueToLinearErr, frameworkHandle, "AUParameterValueToLinear", "10.2")
+	registerSymbol(&_aUParameterValueFromLinearSymbol, &_aUParameterValueFromLinearErr, frameworkHandle, "AUParameterValueFromLinear", "10.2")
+	registerSymbol(&_aUParameterValueToLinearSymbol, &_aUParameterValueToLinearErr, frameworkHandle, "AUParameterValueToLinear", "10.2")
 	registerFunc(&_audioCodecAppendInputBufferList, &_audioCodecAppendInputBufferListErr, frameworkHandle, "AudioCodecAppendInputBufferList", "10.7")
 	registerFunc(&_audioCodecAppendInputData, &_audioCodecAppendInputDataErr, frameworkHandle, "AudioCodecAppendInputData", "10.2")
 	registerFunc(&_audioCodecGetProperty, &_audioCodecGetPropertyErr, frameworkHandle, "AudioCodecGetProperty", "10.2")
@@ -9732,7 +10537,7 @@ func init() {
 	registerFunc(&_audioComponentCopyConfigurationInfo, &_audioComponentCopyConfigurationInfoErr, frameworkHandle, "AudioComponentCopyConfigurationInfo", "10.7")
 	registerFunc(&_audioComponentCopyIcon, &_audioComponentCopyIconErr, frameworkHandle, "AudioComponentCopyIcon", "11.0")
 	registerFunc(&_audioComponentCopyName, &_audioComponentCopyNameErr, frameworkHandle, "AudioComponentCopyName", "10.6")
-	registerFunc(&_audioComponentCount, &_audioComponentCountErr, frameworkHandle, "AudioComponentCount", "10.6")
+	registerSymbol(&_audioComponentCountSymbol, &_audioComponentCountErr, frameworkHandle, "AudioComponentCount", "10.6")
 	registerFunc(&_audioComponentFindNext, &_audioComponentFindNextErr, frameworkHandle, "AudioComponentFindNext", "10.6")
 	registerFunc(&_audioComponentGetDescription, &_audioComponentGetDescriptionErr, frameworkHandle, "AudioComponentGetDescription", "10.6")
 	registerFunc(&_audioComponentGetIcon, &_audioComponentGetIconErr, frameworkHandle, "AudioComponentGetIcon", "10.11")
@@ -9754,10 +10559,10 @@ func init() {
 	registerFunc(&_audioConverterFillComplexBufferWithPacketDependencies, &_audioConverterFillComplexBufferWithPacketDependenciesErr, frameworkHandle, "AudioConverterFillComplexBufferWithPacketDependencies", "26.0")
 	registerFunc(&_audioConverterGetProperty, &_audioConverterGetPropertyErr, frameworkHandle, "AudioConverterGetProperty", "10.1")
 	registerFunc(&_audioConverterGetPropertyInfo, &_audioConverterGetPropertyInfoErr, frameworkHandle, "AudioConverterGetPropertyInfo", "10.1")
-	registerFunc(&_audioConverterNew, &_audioConverterNewErr, frameworkHandle, "AudioConverterNew", "10.1")
-	registerFunc(&_audioConverterNewSpecific, &_audioConverterNewSpecificErr, frameworkHandle, "AudioConverterNewSpecific", "10.4")
-	registerFunc(&_audioConverterNewWithOptions, &_audioConverterNewWithOptionsErr, frameworkHandle, "AudioConverterNewWithOptions", "15.0")
-	registerFunc(&_audioConverterPrepare, &_audioConverterPrepareErr, frameworkHandle, "AudioConverterPrepare", "15.0")
+	registerSymbol(&_audioConverterNewSymbol, &_audioConverterNewErr, frameworkHandle, "AudioConverterNew", "10.1")
+	registerSymbol(&_audioConverterNewSpecificSymbol, &_audioConverterNewSpecificErr, frameworkHandle, "AudioConverterNewSpecific", "10.4")
+	registerSymbol(&_audioConverterNewWithOptionsSymbol, &_audioConverterNewWithOptionsErr, frameworkHandle, "AudioConverterNewWithOptions", "15.0")
+	registerSymbol(&_audioConverterPrepareSymbol, &_audioConverterPrepareErr, frameworkHandle, "AudioConverterPrepare", "15.0")
 	registerFunc(&_audioConverterReset, &_audioConverterResetErr, frameworkHandle, "AudioConverterReset", "10.1")
 	registerFunc(&_audioConverterSetProperty, &_audioConverterSetPropertyErr, frameworkHandle, "AudioConverterSetProperty", "10.1")
 	registerFunc(&_audioFileClose, &_audioFileCloseErr, frameworkHandle, "AudioFileClose", "10.2")
@@ -9792,20 +10597,20 @@ func init() {
 	registerFunc(&_audioFileComponentWriteBytes, &_audioFileComponentWriteBytesErr, frameworkHandle, "AudioFileComponentWriteBytes", "10.4")
 	registerFunc(&_audioFileComponentWritePackets, &_audioFileComponentWritePacketsErr, frameworkHandle, "AudioFileComponentWritePackets", "10.4")
 	registerFunc(&_audioFileCountUserData, &_audioFileCountUserDataErr, frameworkHandle, "AudioFileCountUserData", "10.4")
-	registerFunc(&_audioFileCreate, &_audioFileCreateErr, frameworkHandle, "AudioFileCreate", "10.2")
-	registerFunc(&_audioFileCreateWithURL, &_audioFileCreateWithURLErr, frameworkHandle, "AudioFileCreateWithURL", "10.5")
-	registerFunc(&_audioFileGetGlobalInfo, &_audioFileGetGlobalInfoErr, frameworkHandle, "AudioFileGetGlobalInfo", "10.3")
-	registerFunc(&_audioFileGetGlobalInfoSize, &_audioFileGetGlobalInfoSizeErr, frameworkHandle, "AudioFileGetGlobalInfoSize", "10.3")
+	registerSymbol(&_audioFileCreateSymbol, &_audioFileCreateErr, frameworkHandle, "AudioFileCreate", "10.2")
+	registerSymbol(&_audioFileCreateWithURLSymbol, &_audioFileCreateWithURLErr, frameworkHandle, "AudioFileCreateWithURL", "10.5")
+	registerSymbol(&_audioFileGetGlobalInfoSymbol, &_audioFileGetGlobalInfoErr, frameworkHandle, "AudioFileGetGlobalInfo", "10.3")
+	registerSymbol(&_audioFileGetGlobalInfoSizeSymbol, &_audioFileGetGlobalInfoSizeErr, frameworkHandle, "AudioFileGetGlobalInfoSize", "10.3")
 	registerFunc(&_audioFileGetProperty, &_audioFileGetPropertyErr, frameworkHandle, "AudioFileGetProperty", "10.2")
 	registerFunc(&_audioFileGetPropertyInfo, &_audioFileGetPropertyInfoErr, frameworkHandle, "AudioFileGetPropertyInfo", "10.2")
 	registerFunc(&_audioFileGetUserData, &_audioFileGetUserDataErr, frameworkHandle, "AudioFileGetUserData", "10.4")
 	registerFunc(&_audioFileGetUserDataAtOffset, &_audioFileGetUserDataAtOffsetErr, frameworkHandle, "AudioFileGetUserDataAtOffset", "14.0")
 	registerFunc(&_audioFileGetUserDataSize, &_audioFileGetUserDataSizeErr, frameworkHandle, "AudioFileGetUserDataSize", "10.4")
 	registerFunc(&_audioFileGetUserDataSize64, &_audioFileGetUserDataSize64Err, frameworkHandle, "AudioFileGetUserDataSize64", "14.0")
-	registerFunc(&_audioFileInitialize, &_audioFileInitializeErr, frameworkHandle, "AudioFileInitialize", "10.2")
+	registerSymbol(&_audioFileInitializeSymbol, &_audioFileInitializeErr, frameworkHandle, "AudioFileInitialize", "10.2")
 	registerFunc(&_audioFileInitializeWithCallbacks, &_audioFileInitializeWithCallbacksErr, frameworkHandle, "AudioFileInitializeWithCallbacks", "10.3")
-	registerFunc(&_audioFileOpen, &_audioFileOpenErr, frameworkHandle, "AudioFileOpen", "10.2")
-	registerFunc(&_audioFileOpenURL, &_audioFileOpenURLErr, frameworkHandle, "AudioFileOpenURL", "10.5")
+	registerSymbol(&_audioFileOpenSymbol, &_audioFileOpenErr, frameworkHandle, "AudioFileOpen", "10.2")
+	registerSymbol(&_audioFileOpenURLSymbol, &_audioFileOpenURLErr, frameworkHandle, "AudioFileOpenURL", "10.5")
 	registerFunc(&_audioFileOpenWithCallbacks, &_audioFileOpenWithCallbacksErr, frameworkHandle, "AudioFileOpenWithCallbacks", "10.3")
 	registerFunc(&_audioFileOptimize, &_audioFileOptimizeErr, frameworkHandle, "AudioFileOptimize", "10.2")
 	registerFunc(&_audioFileReadBytes, &_audioFileReadBytesErr, frameworkHandle, "AudioFileReadBytes", "10.2")
@@ -9824,8 +10629,8 @@ func init() {
 	registerFunc(&_audioFileWriteBytes, &_audioFileWriteBytesErr, frameworkHandle, "AudioFileWriteBytes", "10.2")
 	registerFunc(&_audioFileWritePackets, &_audioFileWritePacketsErr, frameworkHandle, "AudioFileWritePackets", "10.2")
 	registerFunc(&_audioFileWritePacketsWithDependencies, &_audioFileWritePacketsWithDependenciesErr, frameworkHandle, "AudioFileWritePacketsWithDependencies", "26.0")
-	registerFunc(&_audioFormatGetProperty, &_audioFormatGetPropertyErr, frameworkHandle, "AudioFormatGetProperty", "10.3")
-	registerFunc(&_audioFormatGetPropertyInfo, &_audioFormatGetPropertyInfoErr, frameworkHandle, "AudioFormatGetPropertyInfo", "10.3")
+	registerSymbol(&_audioFormatGetPropertySymbol, &_audioFormatGetPropertyErr, frameworkHandle, "AudioFormatGetProperty", "10.3")
+	registerSymbol(&_audioFormatGetPropertyInfoSymbol, &_audioFormatGetPropertyInfoErr, frameworkHandle, "AudioFormatGetPropertyInfo", "10.3")
 	registerFunc(&_audioHardwareServiceAddPropertyListener, &_audioHardwareServiceAddPropertyListenerErr, frameworkHandle, "AudioHardwareServiceAddPropertyListener", "10.5")
 	registerFunc(&_audioHardwareServiceGetPropertyData, &_audioHardwareServiceGetPropertyDataErr, frameworkHandle, "AudioHardwareServiceGetPropertyData", "10.5")
 	registerFunc(&_audioHardwareServiceGetPropertyDataSize, &_audioHardwareServiceGetPropertyDataSizeErr, frameworkHandle, "AudioHardwareServiceGetPropertyDataSize", "10.5")
@@ -9871,20 +10676,20 @@ func init() {
 	registerFunc(&_audioQueueStart, &_audioQueueStartErr, frameworkHandle, "AudioQueueStart", "10.5")
 	registerFunc(&_audioQueueStop, &_audioQueueStopErr, frameworkHandle, "AudioQueueStop", "10.5")
 	registerFunc(&_audioServicesAddSystemSoundCompletion, &_audioServicesAddSystemSoundCompletionErr, frameworkHandle, "AudioServicesAddSystemSoundCompletion", "10.5")
-	registerFunc(&_audioServicesCreateSystemSoundID, &_audioServicesCreateSystemSoundIDErr, frameworkHandle, "AudioServicesCreateSystemSoundID", "10.5")
-	registerFunc(&_audioServicesDisposeSystemSoundID, &_audioServicesDisposeSystemSoundIDErr, frameworkHandle, "AudioServicesDisposeSystemSoundID", "10.5")
-	registerFunc(&_audioServicesGetProperty, &_audioServicesGetPropertyErr, frameworkHandle, "AudioServicesGetProperty", "10.5")
-	registerFunc(&_audioServicesGetPropertyInfo, &_audioServicesGetPropertyInfoErr, frameworkHandle, "AudioServicesGetPropertyInfo", "10.5")
-	registerFunc(&_audioServicesPlayAlertSound, &_audioServicesPlayAlertSoundErr, frameworkHandle, "AudioServicesPlayAlertSound", "10.5")
-	registerFunc(&_audioServicesPlayAlertSoundWithCompletion, &_audioServicesPlayAlertSoundWithCompletionErr, frameworkHandle, "AudioServicesPlayAlertSoundWithCompletion", "10.11")
-	registerFunc(&_audioServicesPlaySystemSound, &_audioServicesPlaySystemSoundErr, frameworkHandle, "AudioServicesPlaySystemSound", "10.5")
-	registerFunc(&_audioServicesPlaySystemSoundWithCompletion, &_audioServicesPlaySystemSoundWithCompletionErr, frameworkHandle, "AudioServicesPlaySystemSoundWithCompletion", "10.11")
-	registerFunc(&_audioServicesRemoveSystemSoundCompletion, &_audioServicesRemoveSystemSoundCompletionErr, frameworkHandle, "AudioServicesRemoveSystemSoundCompletion", "10.5")
-	registerFunc(&_audioServicesSetProperty, &_audioServicesSetPropertyErr, frameworkHandle, "AudioServicesSetProperty", "10.5")
+	registerSymbol(&_audioServicesCreateSystemSoundIDSymbol, &_audioServicesCreateSystemSoundIDErr, frameworkHandle, "AudioServicesCreateSystemSoundID", "10.5")
+	registerSymbol(&_audioServicesDisposeSystemSoundIDSymbol, &_audioServicesDisposeSystemSoundIDErr, frameworkHandle, "AudioServicesDisposeSystemSoundID", "10.5")
+	registerSymbol(&_audioServicesGetPropertySymbol, &_audioServicesGetPropertyErr, frameworkHandle, "AudioServicesGetProperty", "10.5")
+	registerSymbol(&_audioServicesGetPropertyInfoSymbol, &_audioServicesGetPropertyInfoErr, frameworkHandle, "AudioServicesGetPropertyInfo", "10.5")
+	registerSymbol(&_audioServicesPlayAlertSoundSymbol, &_audioServicesPlayAlertSoundErr, frameworkHandle, "AudioServicesPlayAlertSound", "10.5")
+	registerSymbol(&_audioServicesPlayAlertSoundWithCompletionSymbol, &_audioServicesPlayAlertSoundWithCompletionErr, frameworkHandle, "AudioServicesPlayAlertSoundWithCompletion", "10.11")
+	registerSymbol(&_audioServicesPlaySystemSoundSymbol, &_audioServicesPlaySystemSoundErr, frameworkHandle, "AudioServicesPlaySystemSound", "10.5")
+	registerSymbol(&_audioServicesPlaySystemSoundWithCompletionSymbol, &_audioServicesPlaySystemSoundWithCompletionErr, frameworkHandle, "AudioServicesPlaySystemSoundWithCompletion", "10.11")
+	registerSymbol(&_audioServicesRemoveSystemSoundCompletionSymbol, &_audioServicesRemoveSystemSoundCompletionErr, frameworkHandle, "AudioServicesRemoveSystemSoundCompletion", "10.5")
+	registerSymbol(&_audioServicesSetPropertySymbol, &_audioServicesSetPropertyErr, frameworkHandle, "AudioServicesSetProperty", "10.5")
 	registerFunc(&_audioUnitAddPropertyListener, &_audioUnitAddPropertyListenerErr, frameworkHandle, "AudioUnitAddPropertyListener", "10.0")
 	registerFunc(&_audioUnitAddRenderNotify, &_audioUnitAddRenderNotifyErr, frameworkHandle, "AudioUnitAddRenderNotify", "10.2")
-	registerFunc(&_audioUnitExtensionCopyComponentList, &_audioUnitExtensionCopyComponentListErr, frameworkHandle, "AudioUnitExtensionCopyComponentList", "10.13")
-	registerFunc(&_audioUnitExtensionSetComponentList, &_audioUnitExtensionSetComponentListErr, frameworkHandle, "AudioUnitExtensionSetComponentList", "10.13")
+	registerSymbol(&_audioUnitExtensionCopyComponentListSymbol, &_audioUnitExtensionCopyComponentListErr, frameworkHandle, "AudioUnitExtensionCopyComponentList", "10.13")
+	registerSymbol(&_audioUnitExtensionSetComponentListSymbol, &_audioUnitExtensionSetComponentListErr, frameworkHandle, "AudioUnitExtensionSetComponentList", "10.13")
 	registerFunc(&_audioUnitGetParameter, &_audioUnitGetParameterErr, frameworkHandle, "AudioUnitGetParameter", "10.0")
 	registerFunc(&_audioUnitGetProperty, &_audioUnitGetPropertyErr, frameworkHandle, "AudioUnitGetProperty", "10.0")
 	registerFunc(&_audioUnitGetPropertyInfo, &_audioUnitGetPropertyInfoErr, frameworkHandle, "AudioUnitGetPropertyInfo", "10.0")
@@ -9912,7 +10717,7 @@ func init() {
 	registerFunc(&_cAClockGetProperty, &_cAClockGetPropertyErr, frameworkHandle, "CAClockGetProperty", "10.4")
 	registerFunc(&_cAClockGetPropertyInfo, &_cAClockGetPropertyInfoErr, frameworkHandle, "CAClockGetPropertyInfo", "10.4")
 	registerFunc(&_cAClockGetStartTime, &_cAClockGetStartTimeErr, frameworkHandle, "CAClockGetStartTime", "10.4")
-	registerFunc(&_cAClockNew, &_cAClockNewErr, frameworkHandle, "CAClockNew", "10.4")
+	registerSymbol(&_cAClockNewSymbol, &_cAClockNewErr, frameworkHandle, "CAClockNew", "10.4")
 	registerFunc(&_cAClockParseMIDI, &_cAClockParseMIDIErr, frameworkHandle, "CAClockParseMIDI", "10.5")
 	registerFunc(&_cAClockRemoveListener, &_cAClockRemoveListenerErr, frameworkHandle, "CAClockRemoveListener", "10.4")
 	registerFunc(&_cAClockSMPTETimeToSeconds, &_cAClockSMPTETimeToSecondsErr, frameworkHandle, "CAClockSMPTETimeToSeconds", "10.4")
@@ -9924,21 +10729,21 @@ func init() {
 	registerFunc(&_cAClockStart, &_cAClockStartErr, frameworkHandle, "CAClockStart", "10.4")
 	registerFunc(&_cAClockStop, &_cAClockStopErr, frameworkHandle, "CAClockStop", "10.4")
 	registerFunc(&_cAClockTranslateTime, &_cAClockTranslateTimeErr, frameworkHandle, "CAClockTranslateTime", "10.4")
-	registerFunc(&_cAShow, &_cAShowErr, frameworkHandle, "CAShow", "10.2")
-	registerFunc(&_cAShowFile, &_cAShowFileErr, frameworkHandle, "CAShowFile", "10.2")
-	registerFunc(&_copyInstrumentInfoFromSoundBank, &_copyInstrumentInfoFromSoundBankErr, frameworkHandle, "CopyInstrumentInfoFromSoundBank", "10.8")
-	registerFunc(&_copyNameFromSoundBank, &_copyNameFromSoundBankErr, frameworkHandle, "CopyNameFromSoundBank", "10.5")
+	registerSymbol(&_cAShowSymbol, &_cAShowErr, frameworkHandle, "CAShow", "10.2")
+	registerSymbol(&_cAShowFileSymbol, &_cAShowFileErr, frameworkHandle, "CAShowFile", "10.2")
+	registerSymbol(&_copyInstrumentInfoFromSoundBankSymbol, &_copyInstrumentInfoFromSoundBankErr, frameworkHandle, "CopyInstrumentInfoFromSoundBank", "10.8")
+	registerSymbol(&_copyNameFromSoundBankSymbol, &_copyNameFromSoundBankErr, frameworkHandle, "CopyNameFromSoundBank", "10.5")
 	registerFunc(&_disposeAUGraph, &_disposeAUGraphErr, frameworkHandle, "DisposeAUGraph", "10.0")
 	registerFunc(&_disposeMusicEventIterator, &_disposeMusicEventIteratorErr, frameworkHandle, "DisposeMusicEventIterator", "10.0")
 	registerFunc(&_disposeMusicPlayer, &_disposeMusicPlayerErr, frameworkHandle, "DisposeMusicPlayer", "10.0")
 	registerFunc(&_disposeMusicSequence, &_disposeMusicSequenceErr, frameworkHandle, "DisposeMusicSequence", "10.0")
-	registerFunc(&_extAudioFileCreateNew, &_extAudioFileCreateNewErr, frameworkHandle, "ExtAudioFileCreateNew", "10.4")
-	registerFunc(&_extAudioFileCreateWithURL, &_extAudioFileCreateWithURLErr, frameworkHandle, "ExtAudioFileCreateWithURL", "10.5")
+	registerSymbol(&_extAudioFileCreateNewSymbol, &_extAudioFileCreateNewErr, frameworkHandle, "ExtAudioFileCreateNew", "10.4")
+	registerSymbol(&_extAudioFileCreateWithURLSymbol, &_extAudioFileCreateWithURLErr, frameworkHandle, "ExtAudioFileCreateWithURL", "10.5")
 	registerFunc(&_extAudioFileDispose, &_extAudioFileDisposeErr, frameworkHandle, "ExtAudioFileDispose", "10.4")
 	registerFunc(&_extAudioFileGetProperty, &_extAudioFileGetPropertyErr, frameworkHandle, "ExtAudioFileGetProperty", "10.4")
 	registerFunc(&_extAudioFileGetPropertyInfo, &_extAudioFileGetPropertyInfoErr, frameworkHandle, "ExtAudioFileGetPropertyInfo", "10.4")
-	registerFunc(&_extAudioFileOpen, &_extAudioFileOpenErr, frameworkHandle, "ExtAudioFileOpen", "10.4")
-	registerFunc(&_extAudioFileOpenURL, &_extAudioFileOpenURLErr, frameworkHandle, "ExtAudioFileOpenURL", "10.5")
+	registerSymbol(&_extAudioFileOpenSymbol, &_extAudioFileOpenErr, frameworkHandle, "ExtAudioFileOpen", "10.4")
+	registerSymbol(&_extAudioFileOpenURLSymbol, &_extAudioFileOpenURLErr, frameworkHandle, "ExtAudioFileOpenURL", "10.5")
 	registerFunc(&_extAudioFileRead, &_extAudioFileReadErr, frameworkHandle, "ExtAudioFileRead", "10.4")
 	registerFunc(&_extAudioFileSeek, &_extAudioFileSeekErr, frameworkHandle, "ExtAudioFileSeek", "10.4")
 	registerFunc(&_extAudioFileSetProperty, &_extAudioFileSetPropertyErr, frameworkHandle, "ExtAudioFileSetProperty", "10.4")
@@ -9946,7 +10751,7 @@ func init() {
 	registerFunc(&_extAudioFileWrapAudioFileID, &_extAudioFileWrapAudioFileIDErr, frameworkHandle, "ExtAudioFileWrapAudioFileID", "10.4")
 	registerFunc(&_extAudioFileWrite, &_extAudioFileWriteErr, frameworkHandle, "ExtAudioFileWrite", "10.4")
 	registerFunc(&_extAudioFileWriteAsync, &_extAudioFileWriteAsyncErr, frameworkHandle, "ExtAudioFileWriteAsync", "10.4")
-	registerFunc(&_getNameFromSoundBank, &_getNameFromSoundBankErr, frameworkHandle, "GetNameFromSoundBank", "10.2")
+	registerSymbol(&_getNameFromSoundBankSymbol, &_getNameFromSoundBankErr, frameworkHandle, "GetNameFromSoundBank", "10.2")
 	registerFunc(&_musicDeviceMIDIEvent, &_musicDeviceMIDIEventErr, frameworkHandle, "MusicDeviceMIDIEvent", "10.0")
 	registerFunc(&_musicDeviceMIDIEventList, &_musicDeviceMIDIEventListErr, frameworkHandle, "MusicDeviceMIDIEventList", "12.0")
 	registerFunc(&_musicDevicePrepareInstrument, &_musicDevicePrepareInstrumentErr, frameworkHandle, "MusicDevicePrepareInstrument", "10.0")
@@ -10024,9 +10829,9 @@ func init() {
 	registerFunc(&_musicTrackSetDestMIDIEndpoint, &_musicTrackSetDestMIDIEndpointErr, frameworkHandle, "MusicTrackSetDestMIDIEndpoint", "10.1")
 	registerFunc(&_musicTrackSetDestNode, &_musicTrackSetDestNodeErr, frameworkHandle, "MusicTrackSetDestNode", "10.0")
 	registerFunc(&_musicTrackSetProperty, &_musicTrackSetPropertyErr, frameworkHandle, "MusicTrackSetProperty", "10.0")
-	registerFunc(&_newAUGraph, &_newAUGraphErr, frameworkHandle, "NewAUGraph", "10.0")
+	registerSymbol(&_newAUGraphSymbol, &_newAUGraphErr, frameworkHandle, "NewAUGraph", "10.0")
 	registerFunc(&_newMusicEventIterator, &_newMusicEventIteratorErr, frameworkHandle, "NewMusicEventIterator", "10.0")
-	registerFunc(&_newMusicPlayer, &_newMusicPlayerErr, frameworkHandle, "NewMusicPlayer", "10.0")
-	registerFunc(&_newMusicSequence, &_newMusicSequenceErr, frameworkHandle, "NewMusicSequence", "10.0")
+	registerSymbol(&_newMusicPlayerSymbol, &_newMusicPlayerErr, frameworkHandle, "NewMusicPlayer", "10.0")
+	registerSymbol(&_newMusicSequenceSymbol, &_newMusicSequenceErr, frameworkHandle, "NewMusicSequence", "10.0")
 	registerFunc(&_newMusicTrackFrom, &_newMusicTrackFromErr, frameworkHandle, "NewMusicTrackFrom", "10.0")
 }

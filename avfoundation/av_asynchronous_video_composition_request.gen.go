@@ -54,7 +54,6 @@ func (ac AVAsynchronousVideoCompositionRequestClass) Alloc() AVAsynchronousVideo
 //
 // # Inspecting the request
 //
-//   - [AVAsynchronousVideoCompositionRequest.CompositionTime]: A time for which to compose the frame.
 //   - [AVAsynchronousVideoCompositionRequest.RenderContext]: The rendering context of the video composition.
 //   - [AVAsynchronousVideoCompositionRequest.VideoCompositionInstruction]: A video composition instruction that indicates how to compose the frame.
 //
@@ -89,7 +88,6 @@ func AVAsynchronousVideoCompositionRequestFromID(id objc.ID) AVAsynchronousVideo
 //
 // # Inspecting the request
 //
-//   - [IAVAsynchronousVideoCompositionRequest.CompositionTime]: A time for which to compose the frame.
 //   - [IAVAsynchronousVideoCompositionRequest.RenderContext]: The rendering context of the video composition.
 //   - [IAVAsynchronousVideoCompositionRequest.VideoCompositionInstruction]: A video composition instruction that indicates how to compose the frame.
 //
@@ -110,8 +108,6 @@ type IAVAsynchronousVideoCompositionRequest interface {
 
 	// Topic: Inspecting the request
 
-	// A time for which to compose the frame.
-	CompositionTime() coremedia.CMTime
 	// The rendering context of the video composition.
 	RenderContext() IAVVideoCompositionRenderContext
 	// A video composition instruction that indicates how to compose the frame.
@@ -160,12 +156,8 @@ func NewAVAsynchronousVideoCompositionRequest() AVAsynchronousVideoCompositionRe
 	return rv
 }
 
-// Deprecated: Use [NewAVAsynchronousVideoCompositionRequest] instead.
-//
-//go:fix inline
-func NewAsynchronousVideoCompositionRequest() AVAsynchronousVideoCompositionRequest {
-	return NewAVAsynchronousVideoCompositionRequest()
-}
+// Deprecated: use NewAVAsynchronousVideoCompositionRequest instead.
+var NewAsynchronousVideoCompositionRequest = NewAVAsynchronousVideoCompositionRequest
 
 // Returns a source timed metadata group for the track that contains the
 // specified identifier.
@@ -254,14 +246,6 @@ func (a AVAsynchronousVideoCompositionRequest) FinishWithComposedTaggedBufferGro
 func (a AVAsynchronousVideoCompositionRequest) SourceTaggedBufferGroupByTrackID(trackID coremedia.CMPersistentTrackID) coremedia.CMTaggedBufferGroupRef {
 	rv := objc.Send[coremedia.CMTaggedBufferGroupRef](a.ID, objc.Sel("sourceTaggedBufferGroupByTrackID:"), trackID)
 	return coremedia.CMTaggedBufferGroupRef(rv)
-}
-
-// A time for which to compose the frame.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousVideoCompositionRequest/compositionTime
-func (a AVAsynchronousVideoCompositionRequest) CompositionTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("compositionTime"))
-	return coremedia.CMTime(rv)
 }
 
 // The rendering context of the video composition.

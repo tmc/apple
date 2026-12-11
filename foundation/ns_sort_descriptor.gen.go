@@ -177,12 +177,8 @@ func NewNSSortDescriptor() NSSortDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewNSSortDescriptor] instead.
-//
-//go:fix inline
-func NewSortDescriptor() NSSortDescriptor {
-	return NewNSSortDescriptor()
-}
+// Deprecated: use NewNSSortDescriptor instead.
+var NewSortDescriptor = NewNSSortDescriptor
 
 // Creates a sort descriptor by decoding from the coder you specify.
 //
@@ -195,12 +191,8 @@ func NewNSSortDescriptorWithCoder(coder INSCoder) NSSortDescriptor {
 	return NSSortDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewNSSortDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewSortDescriptorWithCoder(coder INSCoder) NSSortDescriptor {
-	return NewNSSortDescriptorWithCoder(coder)
-}
+// Deprecated: use NewNSSortDescriptorWithCoder instead.
+var NewSortDescriptorWithCoder = NewNSSortDescriptorWithCoder
 
 // Creates a sort descriptor with a specified string key path and sort order.
 //
@@ -226,12 +218,8 @@ func NewNSSortDescriptorWithKeyAscending(key string, ascending bool) NSSortDescr
 	return NSSortDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewNSSortDescriptorWithKeyAscending] instead.
-//
-//go:fix inline
-func NewSortDescriptorWithKeyAscending(key string, ascending bool) NSSortDescriptor {
-	return NewNSSortDescriptorWithKeyAscending(key, ascending)
-}
+// Deprecated: use NewNSSortDescriptorWithKeyAscending instead.
+var NewSortDescriptorWithKeyAscending = NewNSSortDescriptorWithKeyAscending
 
 // Creates a sort descriptor with a specified string key path and ordering,
 // and a comparator block.
@@ -261,12 +249,8 @@ func NewNSSortDescriptorWithKeyAscendingComparator(key string, ascending bool, c
 	return NSSortDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewNSSortDescriptorWithKeyAscendingComparator] instead.
-//
-//go:fix inline
-func NewSortDescriptorWithKeyAscendingComparator(key string, ascending bool, cmptr NSComparisonResultIObjectHandler) NSSortDescriptor {
-	return NewNSSortDescriptorWithKeyAscendingComparator(key, ascending, cmptr)
-}
+// Deprecated: use NewNSSortDescriptorWithKeyAscendingComparator instead.
+var NewSortDescriptorWithKeyAscendingComparator = NewNSSortDescriptorWithKeyAscendingComparator
 
 // Creates a sort descriptor with a specified string key path, ordering, and
 // comparison selector.
@@ -299,12 +283,8 @@ func NewNSSortDescriptorWithKeyAscendingSelector(key string, ascending bool, sel
 	return NSSortDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewNSSortDescriptorWithKeyAscendingSelector] instead.
-//
-//go:fix inline
-func NewSortDescriptorWithKeyAscendingSelector(key string, ascending bool, selector objc.SEL) NSSortDescriptor {
-	return NewNSSortDescriptorWithKeyAscendingSelector(key, ascending, selector)
-}
+// Deprecated: use NewNSSortDescriptorWithKeyAscendingSelector instead.
+var NewSortDescriptorWithKeyAscendingSelector = NewNSSortDescriptorWithKeyAscendingSelector
 
 // Creates a sort descriptor with a specified string key path and sort order.
 //

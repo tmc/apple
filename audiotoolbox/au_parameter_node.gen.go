@@ -65,16 +65,13 @@ func (ac AUParameterNodeClass) Alloc() AUParameterNode {
 //
 // # Audio Unit Implementations
 //
-//   - [AUParameterNode.ImplementorValueObserver]: The callback for parameter value changes.
-//   - [AUParameterNode.SetImplementorValueObserver]
+//   - [AUParameterNode.SetImplementorValueObserver]: The callback for parameter value changes.
 //   - [AUParameterNode.ImplementorValueProvider]: The callback for refreshing known stale values in a parameter tree.
 //   - [AUParameterNode.SetImplementorValueProvider]
-//   - [AUParameterNode.ImplementorStringFromValueCallback]: The callback for providing a string representation of a parameter value.
-//   - [AUParameterNode.SetImplementorStringFromValueCallback]
+//   - [AUParameterNode.SetImplementorStringFromValueCallback]: The callback for providing a string representation of a parameter value.
 //   - [AUParameterNode.ImplementorValueFromStringCallback]: The callback for converting a string to a parameter value.
 //   - [AUParameterNode.SetImplementorValueFromStringCallback]
-//   - [AUParameterNode.ImplementorDisplayNameWithLengthCallback]: The callback for obtaining an abbreviated version of a parameter node display name.
-//   - [AUParameterNode.SetImplementorDisplayNameWithLengthCallback]
+//   - [AUParameterNode.SetImplementorDisplayNameWithLengthCallback]: The callback for obtaining an abbreviated version of a parameter node display name.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode
 type AUParameterNode struct {
@@ -109,16 +106,13 @@ func AUParameterNodeFromID(id objc.ID) AUParameterNode {
 //
 // # Audio Unit Implementations
 //
-//   - [IAUParameterNode.ImplementorValueObserver]: The callback for parameter value changes.
-//   - [IAUParameterNode.SetImplementorValueObserver]
+//   - [IAUParameterNode.SetImplementorValueObserver]: The callback for parameter value changes.
 //   - [IAUParameterNode.ImplementorValueProvider]: The callback for refreshing known stale values in a parameter tree.
 //   - [IAUParameterNode.SetImplementorValueProvider]
-//   - [IAUParameterNode.ImplementorStringFromValueCallback]: The callback for providing a string representation of a parameter value.
-//   - [IAUParameterNode.SetImplementorStringFromValueCallback]
+//   - [IAUParameterNode.SetImplementorStringFromValueCallback]: The callback for providing a string representation of a parameter value.
 //   - [IAUParameterNode.ImplementorValueFromStringCallback]: The callback for converting a string to a parameter value.
 //   - [IAUParameterNode.SetImplementorValueFromStringCallback]
-//   - [IAUParameterNode.ImplementorDisplayNameWithLengthCallback]: The callback for obtaining an abbreviated version of a parameter node display name.
-//   - [IAUParameterNode.SetImplementorDisplayNameWithLengthCallback]
+//   - [IAUParameterNode.SetImplementorDisplayNameWithLengthCallback]: The callback for obtaining an abbreviated version of a parameter node display name.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode
 type IAUParameterNode interface {
@@ -148,19 +142,16 @@ type IAUParameterNode interface {
 	// Topic: Audio Unit Implementations
 
 	// The callback for parameter value changes.
-	ImplementorValueObserver() AUParameterFloat32Handler
 	SetImplementorValueObserver(value AUParameterFloat32Handler)
 	// The callback for refreshing known stale values in a parameter tree.
-	ImplementorValueProvider() Float32AUParameterHandler
-	SetImplementorValueProvider(value Float32AUParameterHandler)
+	ImplementorValueProvider() AUImplementorValueProvider
+	SetImplementorValueProvider(value objc.ID)
 	// The callback for providing a string representation of a parameter value.
-	ImplementorStringFromValueCallback() StringVoidHandler
 	SetImplementorStringFromValueCallback(value StringVoidHandler)
 	// The callback for converting a string to a parameter value.
-	ImplementorValueFromStringCallback() Float32AUParameterStringHandler
-	SetImplementorValueFromStringCallback(value Float32AUParameterStringHandler)
+	ImplementorValueFromStringCallback() AUImplementorValueFromStringCallback
+	SetImplementorValueFromStringCallback(value objc.ID)
 	// The callback for obtaining an abbreviated version of a parameter node display name.
-	ImplementorDisplayNameWithLengthCallback() StringAUParameterNodeInt64Handler
 	SetImplementorDisplayNameWithLengthCallback(value StringAUParameterNodeInt64Handler)
 }
 
@@ -183,12 +174,8 @@ func NewAUParameterNode() AUParameterNode {
 	return rv
 }
 
-// Deprecated: Use [NewAUParameterNode] instead.
-//
-//go:fix inline
-func NewParameterNode() AUParameterNode {
-	return NewAUParameterNode()
-}
+// Deprecated: use NewAUParameterNode instead.
+var NewParameterNode = NewAUParameterNode
 
 // Another version of the display name, possibly truncated to a desired
 // length.
@@ -232,7 +219,8 @@ func (p AUParameterNode) DisplayNameWithLength(maximumLength int) string {
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/token(byAddingParameterObserver:)
 func (p AUParameterNode) TokenByAddingParameterObserver(observer Uint64Float32Handler) AUParameterObserverToken {
-	_block0, _ := NewUint64Float32Block(observer)
+	_block0, _cleanup0 := NewUint64Float32Block(observer)
+	defer _cleanup0()
 	rv := objc.Send[AUParameterObserverToken](p.ID, objc.Sel("tokenByAddingParameterObserver:"), _block0)
 	return AUParameterObserverToken(rv)
 }
@@ -264,14 +252,16 @@ func (p AUParameterNode) TokenByAddingParameterObserver(observer Uint64Float32Ha
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/token(byAddingParameterRecordingObserver:)
 func (p AUParameterNode) TokenByAddingParameterRecordingObserver(observer Int64AURecordedParameterEventHandler) AUParameterObserverToken {
-	_block0, _ := NewInt64AURecordedParameterEventBlock(observer)
+	_block0, _cleanup0 := NewInt64AURecordedParameterEventBlock(observer)
+	defer _cleanup0()
 	rv := objc.Send[AUParameterObserverToken](p.ID, objc.Sel("tokenByAddingParameterRecordingObserver:"), _block0)
 	return AUParameterObserverToken(rv)
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/token(byAddingParameterAutomationObserver:)
 func (p AUParameterNode) TokenByAddingParameterAutomationObserver(observer Int64AUParameterAutomationEventHandler) AUParameterObserverToken {
-	_block0, _ := NewInt64AUParameterAutomationEventBlock(observer)
+	_block0, _cleanup0 := NewInt64AUParameterAutomationEventBlock(observer)
+	defer _cleanup0()
 	rv := objc.Send[AUParameterObserverToken](p.ID, objc.Sel("tokenByAddingParameterAutomationObserver:"), _block0)
 	return AUParameterObserverToken(rv)
 }
@@ -341,11 +331,6 @@ func (p AUParameterNode) DisplayName() string {
 // (assuming that state is separate from the parameter object).
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/implementorValueObserver
-func (p AUParameterNode) ImplementorValueObserver() AUParameterFloat32Handler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("implementorValueObserver"))
-	_ = rv
-	return nil
-}
 func (p AUParameterNode) SetImplementorValueObserver(value AUParameterFloat32Handler) {
 	block, cleanup := NewAUParameterFloat32Block(value)
 	defer cleanup()
@@ -360,25 +345,17 @@ func (p AUParameterNode) SetImplementorValueObserver(value AUParameterFloat32Han
 // parameter node object then stores this value.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/implementorValueProvider
-func (p AUParameterNode) ImplementorValueProvider() Float32AUParameterHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("implementorValueProvider"))
-	_ = rv
-	return nil
+func (p AUParameterNode) ImplementorValueProvider() AUImplementorValueProvider {
+	rv := objc.Send[AUImplementorValueProvider](p.ID, objc.Sel("implementorValueProvider"))
+	return AUImplementorValueProvider(rv)
 }
-func (p AUParameterNode) SetImplementorValueProvider(value Float32AUParameterHandler) {
-	block, cleanup := NewFloat32AUParameterBlock(value)
-	defer cleanup()
-	objc.Send[struct{}](p.ID, objc.Sel("setImplementorValueProvider:"), block)
+func (p AUParameterNode) SetImplementorValueProvider(value objc.ID) {
+	objc.Send[struct{}](p.ID, objc.Sel("setImplementorValueProvider:"), value)
 }
 
 // The callback for providing a string representation of a parameter value.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/implementorStringFromValueCallback
-func (p AUParameterNode) ImplementorStringFromValueCallback() StringVoidHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("implementorStringFromValueCallback"))
-	_ = rv
-	return nil
-}
 func (p AUParameterNode) SetImplementorStringFromValueCallback(value StringVoidHandler) {
 	block, cleanup := NewStringVoidBlock(value)
 	defer cleanup()
@@ -388,26 +365,18 @@ func (p AUParameterNode) SetImplementorStringFromValueCallback(value StringVoidH
 // The callback for converting a string to a parameter value.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/implementorValueFromStringCallback
-func (p AUParameterNode) ImplementorValueFromStringCallback() Float32AUParameterStringHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("implementorValueFromStringCallback"))
-	_ = rv
-	return nil
+func (p AUParameterNode) ImplementorValueFromStringCallback() AUImplementorValueFromStringCallback {
+	rv := objc.Send[AUImplementorValueFromStringCallback](p.ID, objc.Sel("implementorValueFromStringCallback"))
+	return AUImplementorValueFromStringCallback(rv)
 }
-func (p AUParameterNode) SetImplementorValueFromStringCallback(value Float32AUParameterStringHandler) {
-	block, cleanup := NewFloat32AUParameterStringBlock(value)
-	defer cleanup()
-	objc.Send[struct{}](p.ID, objc.Sel("setImplementorValueFromStringCallback:"), block)
+func (p AUParameterNode) SetImplementorValueFromStringCallback(value objc.ID) {
+	objc.Send[struct{}](p.ID, objc.Sel("setImplementorValueFromStringCallback:"), value)
 }
 
 // The callback for obtaining an abbreviated version of a parameter node
 // display name.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/implementorDisplayNameWithLengthCallback
-func (p AUParameterNode) ImplementorDisplayNameWithLengthCallback() StringAUParameterNodeInt64Handler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("implementorDisplayNameWithLengthCallback"))
-	_ = rv
-	return nil
-}
 func (p AUParameterNode) SetImplementorDisplayNameWithLengthCallback(value StringAUParameterNodeInt64Handler) {
 	block, cleanup := NewStringAUParameterNodeInt64Block(value)
 	defer cleanup()

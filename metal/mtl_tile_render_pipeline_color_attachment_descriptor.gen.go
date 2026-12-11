@@ -101,12 +101,8 @@ func NewMTLTileRenderPipelineColorAttachmentDescriptor() MTLTileRenderPipelineCo
 	return rv
 }
 
-// Deprecated: Use [NewMTLTileRenderPipelineColorAttachmentDescriptor] instead.
-//
-//go:fix inline
-func NewTileRenderPipelineColorAttachmentDescriptor() MTLTileRenderPipelineColorAttachmentDescriptor {
-	return NewMTLTileRenderPipelineColorAttachmentDescriptor()
-}
+// Deprecated: use NewMTLTileRenderPipelineColorAttachmentDescriptor instead.
+var NewTileRenderPipelineColorAttachmentDescriptor = NewMTLTileRenderPipelineColorAttachmentDescriptor
 
 // The pixel format associated with the tile shading render pipeline.
 //

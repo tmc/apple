@@ -108,12 +108,8 @@ func NewMPSNNReshape() MPSNNReshape {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReshape] instead.
-//
-//go:fix inline
-func NewReshape() MPSNNReshape {
-	return NewMPSNNReshape()
-}
+// Deprecated: use NewMPSNNReshape instead.
+var NewReshape = NewMPSNNReshape
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReshapeWithCoder(aDecoder foundation.INSCoder) MPSNNReshape {
@@ -122,12 +118,8 @@ func NewMPSNNReshapeWithCoder(aDecoder foundation.INSCoder) MPSNNReshape {
 	return MPSNNReshapeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReshapeWithCoder] instead.
-//
-//go:fix inline
-func NewReshapeWithCoder(aDecoder foundation.INSCoder) MPSNNReshape {
-	return NewMPSNNReshapeWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNReshapeWithCoder instead.
+var NewReshapeWithCoder = NewMPSNNReshapeWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshape/init(coder:device:)
 func NewMPSNNReshapeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReshape {
@@ -136,12 +128,8 @@ func NewMPSNNReshapeWithCoderDevice(aDecoder foundation.INSCoder, device metal.M
 	return MPSNNReshapeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReshapeWithCoderDevice] instead.
-//
-//go:fix inline
-func NewReshapeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReshape {
-	return NewMPSNNReshapeWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNReshapeWithCoderDevice instead.
+var NewReshapeWithCoderDevice = NewMPSNNReshapeWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshape/init(device:)
 func NewMPSNNReshapeWithDevice(device metal.MTLDevice) MPSNNReshape {
@@ -150,12 +138,8 @@ func NewMPSNNReshapeWithDevice(device metal.MTLDevice) MPSNNReshape {
 	return MPSNNReshapeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReshapeWithDevice] instead.
-//
-//go:fix inline
-func NewReshapeWithDevice(device metal.MTLDevice) MPSNNReshape {
-	return NewMPSNNReshapeWithDevice(device)
-}
+// Deprecated: use NewMPSNNReshapeWithDevice instead.
+var NewReshapeWithDevice = NewMPSNNReshapeWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshape/encode(commandBuffer:sourceImage:destinationState:destinationStateIsTemporary:reshapedWidth:reshapedHeight:reshapedFeatureChannels:)
 func (r MPSNNReshape) EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState *objc.ID, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) IMPSImage {

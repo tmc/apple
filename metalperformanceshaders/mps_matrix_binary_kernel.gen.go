@@ -51,12 +51,6 @@ func (mc MPSMatrixBinaryKernelClass) Alloc() MPSMatrixBinaryKernel {
 //   - [MPSMatrixBinaryKernel.SetBatchSize]
 //   - [MPSMatrixBinaryKernel.BatchStart]
 //   - [MPSMatrixBinaryKernel.SetBatchStart]
-//   - [MPSMatrixBinaryKernel.PrimarySourceMatrixOrigin]
-//   - [MPSMatrixBinaryKernel.SetPrimarySourceMatrixOrigin]
-//   - [MPSMatrixBinaryKernel.ResultMatrixOrigin]
-//   - [MPSMatrixBinaryKernel.SetResultMatrixOrigin]
-//   - [MPSMatrixBinaryKernel.SecondarySourceMatrixOrigin]
-//   - [MPSMatrixBinaryKernel.SetSecondarySourceMatrixOrigin]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBinaryKernel
 type MPSMatrixBinaryKernel struct {
@@ -81,12 +75,6 @@ func MPSMatrixBinaryKernelFromID(id objc.ID) MPSMatrixBinaryKernel {
 //   - [IMPSMatrixBinaryKernel.SetBatchSize]
 //   - [IMPSMatrixBinaryKernel.BatchStart]
 //   - [IMPSMatrixBinaryKernel.SetBatchStart]
-//   - [IMPSMatrixBinaryKernel.PrimarySourceMatrixOrigin]
-//   - [IMPSMatrixBinaryKernel.SetPrimarySourceMatrixOrigin]
-//   - [IMPSMatrixBinaryKernel.ResultMatrixOrigin]
-//   - [IMPSMatrixBinaryKernel.SetResultMatrixOrigin]
-//   - [IMPSMatrixBinaryKernel.SecondarySourceMatrixOrigin]
-//   - [IMPSMatrixBinaryKernel.SetSecondarySourceMatrixOrigin]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBinaryKernel
 type IMPSMatrixBinaryKernel interface {
@@ -98,12 +86,6 @@ type IMPSMatrixBinaryKernel interface {
 	SetBatchSize(value uint)
 	BatchStart() uint
 	SetBatchStart(value uint)
-	PrimarySourceMatrixOrigin() metal.MTLOrigin
-	SetPrimarySourceMatrixOrigin(value metal.MTLOrigin)
-	ResultMatrixOrigin() metal.MTLOrigin
-	SetResultMatrixOrigin(value metal.MTLOrigin)
-	SecondarySourceMatrixOrigin() metal.MTLOrigin
-	SetSecondarySourceMatrixOrigin(value metal.MTLOrigin)
 }
 
 // Init initializes the instance.
@@ -125,12 +107,8 @@ func NewMPSMatrixBinaryKernel() MPSMatrixBinaryKernel {
 	return rv
 }
 
-// Deprecated: Use [NewMPSMatrixBinaryKernel] instead.
-//
-//go:fix inline
-func NewMatrixBinaryKernel() MPSMatrixBinaryKernel {
-	return NewMPSMatrixBinaryKernel()
-}
+// Deprecated: use NewMPSMatrixBinaryKernel instead.
+var NewMatrixBinaryKernel = NewMPSMatrixBinaryKernel
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixBinaryKernel {
@@ -139,12 +117,8 @@ func NewMPSMatrixBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixBi
 	return MPSMatrixBinaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixBinaryKernelWithCoder] instead.
-//
-//go:fix inline
-func NewMatrixBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixBinaryKernel {
-	return NewMPSMatrixBinaryKernelWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSMatrixBinaryKernelWithCoder instead.
+var NewMatrixBinaryKernelWithCoder = NewMPSMatrixBinaryKernelWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBinaryKernel {
@@ -153,12 +127,8 @@ func NewMPSMatrixBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSMatrixBinaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixBinaryKernelWithCoderDevice] instead.
-//
-//go:fix inline
-func NewMatrixBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBinaryKernel {
-	return NewMPSMatrixBinaryKernelWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSMatrixBinaryKernelWithCoderDevice instead.
+var NewMatrixBinaryKernelWithCoderDevice = NewMPSMatrixBinaryKernelWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -181,12 +151,8 @@ func NewMPSMatrixBinaryKernelWithDevice(device metal.MTLDevice) MPSMatrixBinaryK
 	return MPSMatrixBinaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSMatrixBinaryKernelWithDevice] instead.
-//
-//go:fix inline
-func NewMatrixBinaryKernelWithDevice(device metal.MTLDevice) MPSMatrixBinaryKernel {
-	return NewMPSMatrixBinaryKernelWithDevice(device)
-}
+// Deprecated: use NewMPSMatrixBinaryKernelWithDevice instead.
+var NewMatrixBinaryKernelWithDevice = NewMPSMatrixBinaryKernelWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBinaryKernel/batchSize
 func (m MPSMatrixBinaryKernel) BatchSize() uint {
@@ -204,31 +170,4 @@ func (m MPSMatrixBinaryKernel) BatchStart() uint {
 }
 func (m MPSMatrixBinaryKernel) SetBatchStart(value uint) {
 	objc.Send[struct{}](m.ID, objc.Sel("setBatchStart:"), value)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBinaryKernel/primarySourceMatrixOrigin
-func (m MPSMatrixBinaryKernel) PrimarySourceMatrixOrigin() metal.MTLOrigin {
-	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("primarySourceMatrixOrigin"))
-	return metal.MTLOrigin(rv)
-}
-func (m MPSMatrixBinaryKernel) SetPrimarySourceMatrixOrigin(value metal.MTLOrigin) {
-	objc.Send[struct{}](m.ID, objc.Sel("setPrimarySourceMatrixOrigin:"), value)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBinaryKernel/resultMatrixOrigin
-func (m MPSMatrixBinaryKernel) ResultMatrixOrigin() metal.MTLOrigin {
-	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("resultMatrixOrigin"))
-	return metal.MTLOrigin(rv)
-}
-func (m MPSMatrixBinaryKernel) SetResultMatrixOrigin(value metal.MTLOrigin) {
-	objc.Send[struct{}](m.ID, objc.Sel("setResultMatrixOrigin:"), value)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBinaryKernel/secondarySourceMatrixOrigin
-func (m MPSMatrixBinaryKernel) SecondarySourceMatrixOrigin() metal.MTLOrigin {
-	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("secondarySourceMatrixOrigin"))
-	return metal.MTLOrigin(rv)
-}
-func (m MPSMatrixBinaryKernel) SetSecondarySourceMatrixOrigin(value metal.MTLOrigin) {
-	objc.Send[struct{}](m.ID, objc.Sel("setSecondarySourceMatrixOrigin:"), value)
 }

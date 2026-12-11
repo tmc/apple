@@ -147,12 +147,8 @@ func NewNSHTTPURLResponseWithCoder(coder INSCoder) HTTPURLResponse {
 	return HTTPURLResponseFromID(rv)
 }
 
-// Deprecated: Use [NewNSHTTPURLResponseWithCoder] instead.
-//
-//go:fix inline
-func NewHTTPURLResponseWithCoder(coder INSCoder) HTTPURLResponse {
-	return NewNSHTTPURLResponseWithCoder(coder)
-}
+// Deprecated: use NewNSHTTPURLResponseWithCoder instead.
+var NewHTTPURLResponseWithCoder = NewNSHTTPURLResponseWithCoder
 
 // Creates an initialized [NSURLResponse] object with the URL, MIME type,
 // length, and text encoding set to given values.
@@ -181,12 +177,8 @@ func NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(UR
 	return HTTPURLResponseFromID(rv)
 }
 
-// Deprecated: Use [NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName] instead.
-//
-//go:fix inline
-func NewHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL INSURL, MIMEType string, length int, name string) HTTPURLResponse {
-	return NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL, MIMEType, length, name)
-}
+// Deprecated: use NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName instead.
+var NewHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName = NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName
 
 // Initializes an HTTP URL response object with a status code, protocol
 // version, and response headers.
@@ -216,12 +208,8 @@ func NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields(url INSURL, st
 	return HTTPURLResponseFromID(rv)
 }
 
-// Deprecated: Use [NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields] instead.
-//
-//go:fix inline
-func NewHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields(url INSURL, statusCode int, HTTPVersion string, headerFields INSDictionary) HTTPURLResponse {
-	return NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields(url, statusCode, HTTPVersion, headerFields)
-}
+// Deprecated: use NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields instead.
+var NewHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields = NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields
 
 // Initializes an HTTP URL response object with a status code, protocol
 // version, and response headers.

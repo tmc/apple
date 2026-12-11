@@ -98,12 +98,9 @@ func (cc CKModifyRecordsOperationClass) Alloc() CKModifyRecordsOperation {
 //
 // # Processing the Modify Record Results
 //
-//   - [CKModifyRecordsOperation.PerRecordProgressBlock]: The closure to execute with progress information for individual records.
-//   - [CKModifyRecordsOperation.SetPerRecordProgressBlock]
-//   - [CKModifyRecordsOperation.PerRecordCompletionBlock]: The closure to execute when CloudKit saves a record.
-//   - [CKModifyRecordsOperation.SetPerRecordCompletionBlock]
-//   - [CKModifyRecordsOperation.ModifyRecordsCompletionBlock]: The closure to execute after CloudKit modifies all of the records.
-//   - [CKModifyRecordsOperation.SetModifyRecordsCompletionBlock]
+//   - [CKModifyRecordsOperation.SetPerRecordProgressBlock]: The closure to execute with progress information for individual records.
+//   - [CKModifyRecordsOperation.SetPerRecordCompletionBlock]: The closure to execute when CloudKit saves a record.
+//   - [CKModifyRecordsOperation.SetModifyRecordsCompletionBlock]: The closure to execute after CloudKit modifies all of the records.
 //
 // # Instance Properties
 //
@@ -146,12 +143,9 @@ func CKModifyRecordsOperationFromID(id objc.ID) CKModifyRecordsOperation {
 //
 // # Processing the Modify Record Results
 //
-//   - [ICKModifyRecordsOperation.PerRecordProgressBlock]: The closure to execute with progress information for individual records.
-//   - [ICKModifyRecordsOperation.SetPerRecordProgressBlock]
-//   - [ICKModifyRecordsOperation.PerRecordCompletionBlock]: The closure to execute when CloudKit saves a record.
-//   - [ICKModifyRecordsOperation.SetPerRecordCompletionBlock]
-//   - [ICKModifyRecordsOperation.ModifyRecordsCompletionBlock]: The closure to execute after CloudKit modifies all of the records.
-//   - [ICKModifyRecordsOperation.SetModifyRecordsCompletionBlock]
+//   - [ICKModifyRecordsOperation.SetPerRecordProgressBlock]: The closure to execute with progress information for individual records.
+//   - [ICKModifyRecordsOperation.SetPerRecordCompletionBlock]: The closure to execute when CloudKit saves a record.
+//   - [ICKModifyRecordsOperation.SetModifyRecordsCompletionBlock]: The closure to execute after CloudKit modifies all of the records.
 //
 // # Instance Properties
 //
@@ -185,13 +179,10 @@ type ICKModifyRecordsOperation interface {
 	// Topic: Processing the Modify Record Results
 
 	// The closure to execute with progress information for individual records.
-	PerRecordProgressBlock() CKRecordFloat64Handler
 	SetPerRecordProgressBlock(value CKRecordFloat64Handler)
 	// The closure to execute when CloudKit saves a record.
-	PerRecordCompletionBlock() CKRecordErrorHandler
 	SetPerRecordCompletionBlock(value CKRecordErrorHandler)
 	// The closure to execute after CloudKit modifies all of the records.
-	ModifyRecordsCompletionBlock() CKRecordArrayCKRecordIDArrayErrorHandler
 	SetModifyRecordsCompletionBlock(value CKRecordArrayCKRecordIDArrayErrorHandler)
 
 	// Topic: Instance Properties
@@ -299,8 +290,8 @@ func (c CKModifyRecordsOperation) SetRecordIDsToDelete(value []CKRecordID) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKModifyRecordsOperation/clientChangeTokenData
 func (c CKModifyRecordsOperation) ClientChangeTokenData() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("clientChangeTokenData"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("clientChangeTokenData"))
+	return foundation.NSData(rv)
 }
 func (c CKModifyRecordsOperation) SetClientChangeTokenData(value foundation.NSData) {
 	objc.Send[struct{}](c.ID, objc.Sel("setClientChangeTokenData:"), value)
@@ -394,11 +385,6 @@ func (c CKModifyRecordsOperation) SetSavePolicy(value CKRecordSavePolicy) {
 // execute the operation or add the operation to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKModifyRecordsOperation/perRecordProgressBlock
-func (c CKModifyRecordsOperation) PerRecordProgressBlock() CKRecordFloat64Handler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("perRecordProgressBlock"))
-	_ = rv
-	return nil
-}
 func (c CKModifyRecordsOperation) SetPerRecordProgressBlock(value CKRecordFloat64Handler) {
 	block, cleanup := NewCKRecordFloat64Block(value)
 	defer cleanup()
@@ -424,11 +410,6 @@ func (c CKModifyRecordsOperation) SetPerRecordProgressBlock(value CKRecordFloat6
 // execute the operation or submit the operation to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKModifyRecordsOperation/perRecordCompletionBlock
-func (c CKModifyRecordsOperation) PerRecordCompletionBlock() CKRecordErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("perRecordCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKModifyRecordsOperation) SetPerRecordCompletionBlock(value CKRecordErrorHandler) {
 	block, cleanup := NewCKRecordErrorBlock(value)
 	defer cleanup()
@@ -473,11 +454,6 @@ func (c CKModifyRecordsOperation) SetPerRecordCompletionBlock(value CKRecordErro
 // [CKError.Code.partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/Code/partialFailure
 // [CKPartialErrorsByItemIDKey]: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
 // [userInfo]: https://developer.apple.com/documentation/Foundation/NSError/userInfo
-func (c CKModifyRecordsOperation) ModifyRecordsCompletionBlock() CKRecordArrayCKRecordIDArrayErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("modifyRecordsCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKModifyRecordsOperation) SetModifyRecordsCompletionBlock(value CKRecordArrayCKRecordIDArrayErrorHandler) {
 	block, cleanup := NewCKRecordArrayCKRecordIDArrayErrorBlock(value)
 	defer cleanup()

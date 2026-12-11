@@ -7101,45 +7101,17 @@ func Cblas_dznrm2(N int, X unsafe.Pointer, INCX int) float64 {
 	return result
 }
 
-var _cblas_errprn func(ierr int, info int, form string) int
-var _cblas_errprnErr error
-
-// TryCblas_errprn is like [Cblas_errprn] but returns an error
-// instead of panicking if cblas_errprn is unavailable at run time.
-func TryCblas_errprn(ierr int, info int, form string) (int, error) {
-	if _cblas_errprn == nil {
-		return 0, symbolCallError("cblas_errprn", "13.3", _cblas_errprnErr)
-	}
-	return _cblas_errprn(ierr, info, form), nil
-}
-
-// Cblas_errprn prints an error message.
-//
-// It panics if cblas_errprn is unavailable at run time;
-// use [TryCblas_errprn] to get an error instead.
-//
-// Introduced in macOS 13.3.
-//
-// See: https://developer.apple.com/documentation/Accelerate/cblas_errprn
-func Cblas_errprn(ierr int, info int, form string) int {
-	result, callErr := TryCblas_errprn(ierr, info, form)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _cblas_icamaxSymbol uintptr
 var _cblas_icamaxErr error
 
 // TryCblas_icamax is like [Cblas_icamax] but returns an error
 // instead of panicking if cblas_icamax is unavailable at run time.
-func TryCblas_icamax(N int, X unsafe.Pointer, INCX int) (int, error) {
+func TryCblas_icamax(N int, X unsafe.Pointer, INCX int) (int32, error) {
 	if _cblas_icamaxSymbol == 0 {
 		return 0, symbolCallError("cblas_icamax", "13.3", _cblas_icamaxErr)
 	}
 	_r1 := appleffi.Call3(_cblas_icamaxSymbol, uintptr(N), uintptr(X), uintptr(INCX))
-	return int(_r1), nil
+	return int32(_r1), nil
 }
 
 // Cblas_icamax returns the index of the element with the largest absolute value in a vector (single-precision complex).
@@ -7150,7 +7122,7 @@ func TryCblas_icamax(N int, X unsafe.Pointer, INCX int) (int, error) {
 // Introduced in macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_icamax(_:_:_:)
-func Cblas_icamax(N int, X unsafe.Pointer, INCX int) int {
+func Cblas_icamax(N int, X unsafe.Pointer, INCX int) int32 {
 	result, callErr := TryCblas_icamax(N, X, INCX)
 	if callErr != nil {
 		panic(callErr)
@@ -7158,12 +7130,12 @@ func Cblas_icamax(N int, X unsafe.Pointer, INCX int) int {
 	return result
 }
 
-var _cblas_idamax func(N int, X *float64, INCX int) int
+var _cblas_idamax func(N int, X *float64, INCX int) int32
 var _cblas_idamaxErr error
 
 // TryCblas_idamax is like [Cblas_idamax] but returns an error
 // instead of panicking if cblas_idamax is unavailable at run time.
-func TryCblas_idamax(N int, X []float64, INCX int) (int, error) {
+func TryCblas_idamax(N int, X []float64, INCX int) (int32, error) {
 	if _cblas_idamax == nil {
 		return 0, symbolCallError("cblas_idamax", "13.3", _cblas_idamaxErr)
 	}
@@ -7178,7 +7150,7 @@ func TryCblas_idamax(N int, X []float64, INCX int) (int, error) {
 // Introduced in macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_idamax(_:_:_:)
-func Cblas_idamax(N int, X []float64, INCX int) int {
+func Cblas_idamax(N int, X []float64, INCX int) int32 {
 	result, callErr := TryCblas_idamax(N, X, INCX)
 	if callErr != nil {
 		panic(callErr)
@@ -7186,12 +7158,12 @@ func Cblas_idamax(N int, X []float64, INCX int) int {
 	return result
 }
 
-var _cblas_isamax func(N int, X *float32, INCX int) int
+var _cblas_isamax func(N int, X *float32, INCX int) int32
 var _cblas_isamaxErr error
 
 // TryCblas_isamax is like [Cblas_isamax] but returns an error
 // instead of panicking if cblas_isamax is unavailable at run time.
-func TryCblas_isamax(N int, X []float32, INCX int) (int, error) {
+func TryCblas_isamax(N int, X []float32, INCX int) (int32, error) {
 	if _cblas_isamax == nil {
 		return 0, symbolCallError("cblas_isamax", "13.3", _cblas_isamaxErr)
 	}
@@ -7206,7 +7178,7 @@ func TryCblas_isamax(N int, X []float32, INCX int) (int, error) {
 // Introduced in macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_isamax(_:_:_:)
-func Cblas_isamax(N int, X []float32, INCX int) int {
+func Cblas_isamax(N int, X []float32, INCX int) int32 {
 	result, callErr := TryCblas_isamax(N, X, INCX)
 	if callErr != nil {
 		panic(callErr)
@@ -7219,12 +7191,12 @@ var _cblas_izamaxErr error
 
 // TryCblas_izamax is like [Cblas_izamax] but returns an error
 // instead of panicking if cblas_izamax is unavailable at run time.
-func TryCblas_izamax(N int, X unsafe.Pointer, INCX int) (int, error) {
+func TryCblas_izamax(N int, X unsafe.Pointer, INCX int) (int32, error) {
 	if _cblas_izamaxSymbol == 0 {
 		return 0, symbolCallError("cblas_izamax", "13.3", _cblas_izamaxErr)
 	}
 	_r1 := appleffi.Call3(_cblas_izamaxSymbol, uintptr(N), uintptr(X), uintptr(INCX))
-	return int(_r1), nil
+	return int32(_r1), nil
 }
 
 // Cblas_izamax returns the index of the element with the largest absolute value in a vector (double-precision complex).
@@ -7235,7 +7207,7 @@ func TryCblas_izamax(N int, X unsafe.Pointer, INCX int) (int, error) {
 // Introduced in macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_izamax(_:_:_:)
-func Cblas_izamax(N int, X unsafe.Pointer, INCX int) int {
+func Cblas_izamax(N int, X unsafe.Pointer, INCX int) int32 {
 	result, callErr := TryCblas_izamax(N, X, INCX)
 	if callErr != nil {
 		panic(callErr)
@@ -8237,33 +8209,6 @@ func TryCblas_strsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // See: https://developer.apple.com/documentation/Accelerate/cblas_strsv(_:_:_:_:_:_:_:_:_:)
 func Cblas_strsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A []float32, LDA int, X []float32, INCX int) {
 	if callErr := TryCblas_strsv(ORDER, UPLO, TRANSA, DIAG, N, A, LDA, X, INCX); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _cblas_xerbla func(p int, rout string, form string)
-var _cblas_xerblaErr error
-
-// TryCblas_xerbla is like [Cblas_xerbla] but returns an error
-// instead of panicking if cblas_xerbla is unavailable at run time.
-func TryCblas_xerbla(p int, rout string, form string) error {
-	if _cblas_xerbla == nil {
-		return symbolCallError("cblas_xerbla", "13.3", _cblas_xerblaErr)
-	}
-	_cblas_xerbla(p, rout, form)
-	return nil
-}
-
-// Cblas_xerbla the default error handler for BLAS routines.
-//
-// It panics if cblas_xerbla is unavailable at run time;
-// use [TryCblas_xerbla] to get an error instead.
-//
-// Introduced in macOS 13.3.
-//
-// See: https://developer.apple.com/documentation/Accelerate/cblas_xerbla
-func Cblas_xerbla(p int, rout string, form string) {
-	if callErr := TryCblas_xerbla(p, rout, form); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -11267,12 +11212,12 @@ func Sparse_elementwise_norm_float_complex(A Sparse_matrix_float_complex, norm S
 	return result
 }
 
-var _sparse_extract_block_double func(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *float64) Sparse_status
+var _sparse_extract_block_double func(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float64) Sparse_status
 var _sparse_extract_block_doubleErr error
 
 // TrySparse_extract_block_double is like [Sparse_extract_block_double] but returns an error
 // instead of panicking if sparse_extract_block_double is unavailable at run time.
-func TrySparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *float64) (Sparse_status, error) {
+func TrySparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float64) (Sparse_status, error) {
 	if _sparse_extract_block_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_double", "10.11", _sparse_extract_block_doubleErr)
 	}
@@ -11287,7 +11232,7 @@ func TrySparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj 
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_block_double(_:_:_:_:_:_:)
-func Sparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *float64) Sparse_status {
+func Sparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float64) Sparse_status {
 	result, callErr := TrySparse_extract_block_double(A, bi, bj, row_stride, col_stride, val)
 	if callErr != nil {
 		panic(callErr)
@@ -11323,12 +11268,12 @@ func Sparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi Spar
 	return result
 }
 
-var _sparse_extract_block_float func(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *float32) Sparse_status
+var _sparse_extract_block_float func(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float32) Sparse_status
 var _sparse_extract_block_floatErr error
 
 // TrySparse_extract_block_float is like [Sparse_extract_block_float] but returns an error
 // instead of panicking if sparse_extract_block_float is unavailable at run time.
-func TrySparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *float32) (Sparse_status, error) {
+func TrySparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float32) (Sparse_status, error) {
 	if _sparse_extract_block_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_float", "10.11", _sparse_extract_block_floatErr)
 	}
@@ -11343,7 +11288,7 @@ func TrySparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sp
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_block_float(_:_:_:_:_:_:)
-func Sparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *float32) Sparse_status {
+func Sparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float32) Sparse_status {
 	result, callErr := TrySparse_extract_block_float(A, bi, bj, row_stride, col_stride, val)
 	if callErr != nil {
 		panic(callErr)
@@ -11379,12 +11324,12 @@ func Sparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Sparse
 	return result
 }
 
-var _sparse_extract_sparse_column_double func(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *float64, indx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_column_double func(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_column_doubleErr error
 
 // TrySparse_extract_sparse_column_double is like [Sparse_extract_sparse_column_double] but returns an error
 // instead of panicking if sparse_extract_sparse_column_double is unavailable at run time.
-func TrySparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *float64, indx *Sparse_index) (Sparse_status, error) {
+func TrySparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) (Sparse_status, error) {
 	if _sparse_extract_sparse_column_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_double", "10.11", _sparse_extract_sparse_column_doubleErr)
 	}
@@ -11399,7 +11344,7 @@ func TrySparse_extract_sparse_column_double(A Sparse_matrix_double, column Spars
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_column_double(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *float64, indx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_column_double(A, column, row_start, row_end, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -11435,12 +11380,12 @@ func Sparse_extract_sparse_column_double_complex(A Sparse_matrix_double_complex,
 	return result
 }
 
-var _sparse_extract_sparse_column_float func(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *float32, indx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_column_float func(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_column_floatErr error
 
 // TrySparse_extract_sparse_column_float is like [Sparse_extract_sparse_column_float] but returns an error
 // instead of panicking if sparse_extract_sparse_column_float is unavailable at run time.
-func TrySparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *float32, indx *Sparse_index) (Sparse_status, error) {
+func TrySparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) (Sparse_status, error) {
 	if _sparse_extract_sparse_column_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_float", "10.11", _sparse_extract_sparse_column_floatErr)
 	}
@@ -11455,7 +11400,7 @@ func TrySparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_column_float(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *float32, indx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_column_float(A, column, row_start, row_end, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -11491,12 +11436,12 @@ func Sparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex, c
 	return result
 }
 
-var _sparse_extract_sparse_row_double func(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *float64, jndx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_row_double func(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_row_doubleErr error
 
 // TrySparse_extract_sparse_row_double is like [Sparse_extract_sparse_row_double] but returns an error
 // instead of panicking if sparse_extract_sparse_row_double is unavailable at run time.
-func TrySparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *float64, jndx *Sparse_index) (Sparse_status, error) {
+func TrySparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) (Sparse_status, error) {
 	if _sparse_extract_sparse_row_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_double", "10.11", _sparse_extract_sparse_row_doubleErr)
 	}
@@ -11511,7 +11456,7 @@ func TrySparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_inde
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_row_double(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *float64, jndx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_row_double(A, row, column_start, column_end, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -11547,12 +11492,12 @@ func Sparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex, ro
 	return result
 }
 
-var _sparse_extract_sparse_row_float func(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *float32, jndx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_row_float func(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_row_floatErr error
 
 // TrySparse_extract_sparse_row_float is like [Sparse_extract_sparse_row_float] but returns an error
 // instead of panicking if sparse_extract_sparse_row_float is unavailable at run time.
-func TrySparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *float32, jndx *Sparse_index) (Sparse_status, error) {
+func TrySparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) (Sparse_status, error) {
 	if _sparse_extract_sparse_row_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_float", "10.11", _sparse_extract_sparse_row_floatErr)
 	}
@@ -11567,7 +11512,7 @@ func TrySparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index,
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_row_float(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *float32, jndx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_row_float(A, row, column_start, column_end, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -11840,7 +11785,7 @@ var _sparse_get_vector_nonzero_count_doubleErr error
 
 // TrySparse_get_vector_nonzero_count_double is like [Sparse_get_vector_nonzero_count_double] but returns an error
 // instead of panicking if sparse_get_vector_nonzero_count_double is unavailable at run time.
-func TrySparse_get_vector_nonzero_count_double(N Sparse_dimension, x *float64, incx Sparse_stride) (int, error) {
+func TrySparse_get_vector_nonzero_count_double(N Sparse_dimension, x **float64, incx Sparse_stride) (int, error) {
 	if _sparse_get_vector_nonzero_count_doubleSymbol == 0 {
 		return 0, symbolCallError("sparse_get_vector_nonzero_count_double", "10.11", _sparse_get_vector_nonzero_count_doubleErr)
 	}
@@ -11856,7 +11801,7 @@ func TrySparse_get_vector_nonzero_count_double(N Sparse_dimension, x *float64, i
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_get_vector_nonzero_count_double(_:_:_:)
-func Sparse_get_vector_nonzero_count_double(N Sparse_dimension, x *float64, incx Sparse_stride) int {
+func Sparse_get_vector_nonzero_count_double(N Sparse_dimension, x **float64, incx Sparse_stride) int {
 	result, callErr := TrySparse_get_vector_nonzero_count_double(N, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -11898,7 +11843,7 @@ var _sparse_get_vector_nonzero_count_floatErr error
 
 // TrySparse_get_vector_nonzero_count_float is like [Sparse_get_vector_nonzero_count_float] but returns an error
 // instead of panicking if sparse_get_vector_nonzero_count_float is unavailable at run time.
-func TrySparse_get_vector_nonzero_count_float(N Sparse_dimension, x *float32, incx Sparse_stride) (int, error) {
+func TrySparse_get_vector_nonzero_count_float(N Sparse_dimension, x **float32, incx Sparse_stride) (int, error) {
 	if _sparse_get_vector_nonzero_count_floatSymbol == 0 {
 		return 0, symbolCallError("sparse_get_vector_nonzero_count_float", "10.11", _sparse_get_vector_nonzero_count_floatErr)
 	}
@@ -11914,7 +11859,7 @@ func TrySparse_get_vector_nonzero_count_float(N Sparse_dimension, x *float32, in
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_get_vector_nonzero_count_float(_:_:_:)
-func Sparse_get_vector_nonzero_count_float(N Sparse_dimension, x *float32, incx Sparse_stride) int {
+func Sparse_get_vector_nonzero_count_float(N Sparse_dimension, x **float32, incx Sparse_stride) int {
 	result, callErr := TrySparse_get_vector_nonzero_count_float(N, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -11956,7 +11901,7 @@ var _sparse_inner_product_dense_doubleErr error
 
 // TrySparse_inner_product_dense_double is like [Sparse_inner_product_dense_double] but returns an error
 // instead of panicking if sparse_inner_product_dense_double is unavailable at run time.
-func TrySparse_inner_product_dense_double(nz Sparse_dimension, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride) (float64, error) {
+func TrySparse_inner_product_dense_double(nz Sparse_dimension, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) (float64, error) {
 	if _sparse_inner_product_dense_doubleSymbol == 0 {
 		return 0.0, symbolCallError("sparse_inner_product_dense_double", "10.11", _sparse_inner_product_dense_doubleErr)
 	}
@@ -11989,7 +11934,7 @@ func TrySparse_inner_product_dense_double(nz Sparse_dimension, x *float64, indx 
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_dense_double(_:_:_:_:_:)
-func Sparse_inner_product_dense_double(nz Sparse_dimension, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride) float64 {
+func Sparse_inner_product_dense_double(nz Sparse_dimension, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) float64 {
 	result, callErr := TrySparse_inner_product_dense_double(nz, x, indx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -12032,7 +11977,7 @@ var _sparse_inner_product_dense_floatErr error
 
 // TrySparse_inner_product_dense_float is like [Sparse_inner_product_dense_float] but returns an error
 // instead of panicking if sparse_inner_product_dense_float is unavailable at run time.
-func TrySparse_inner_product_dense_float(nz Sparse_dimension, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride) (float32, error) {
+func TrySparse_inner_product_dense_float(nz Sparse_dimension, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) (float32, error) {
 	if _sparse_inner_product_dense_floatSymbol == 0 {
 		return 0.0, symbolCallError("sparse_inner_product_dense_float", "10.11", _sparse_inner_product_dense_floatErr)
 	}
@@ -12065,7 +12010,7 @@ func TrySparse_inner_product_dense_float(nz Sparse_dimension, x *float32, indx *
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_dense_float(_:_:_:_:_:)
-func Sparse_inner_product_dense_float(nz Sparse_dimension, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride) float32 {
+func Sparse_inner_product_dense_float(nz Sparse_dimension, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) float32 {
 	result, callErr := TrySparse_inner_product_dense_float(nz, x, indx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -12108,7 +12053,7 @@ var _sparse_inner_product_sparse_doubleErr error
 
 // TrySparse_inner_product_sparse_double is like [Sparse_inner_product_sparse_double] but returns an error
 // instead of panicking if sparse_inner_product_sparse_double is unavailable at run time.
-func TrySparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimension, x *float64, indx *Sparse_index, y *float64, indy *Sparse_index) (float64, error) {
+func TrySparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimension, x **float64, indx *Sparse_index, y **float64, indy *Sparse_index) (float64, error) {
 	if _sparse_inner_product_sparse_doubleSymbol == 0 {
 		return 0.0, symbolCallError("sparse_inner_product_sparse_double", "10.11", _sparse_inner_product_sparse_doubleErr)
 	}
@@ -12145,7 +12090,7 @@ func TrySparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dime
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_sparse_double(_:_:_:_:_:_:)
-func Sparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimension, x *float64, indx *Sparse_index, y *float64, indy *Sparse_index) float64 {
+func Sparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimension, x **float64, indx *Sparse_index, y **float64, indy *Sparse_index) float64 {
 	result, callErr := TrySparse_inner_product_sparse_double(nzx, nzy, x, indx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -12188,7 +12133,7 @@ var _sparse_inner_product_sparse_floatErr error
 
 // TrySparse_inner_product_sparse_float is like [Sparse_inner_product_sparse_float] but returns an error
 // instead of panicking if sparse_inner_product_sparse_float is unavailable at run time.
-func TrySparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimension, x *float32, indx *Sparse_index, y *float32, indy *Sparse_index) (float32, error) {
+func TrySparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimension, x **float32, indx *Sparse_index, y **float32, indy *Sparse_index) (float32, error) {
 	if _sparse_inner_product_sparse_floatSymbol == 0 {
 		return 0.0, symbolCallError("sparse_inner_product_sparse_float", "10.11", _sparse_inner_product_sparse_floatErr)
 	}
@@ -12225,7 +12170,7 @@ func TrySparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimen
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_sparse_float(_:_:_:_:_:_:)
-func Sparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimension, x *float32, indx *Sparse_index, y *float32, indy *Sparse_index) float32 {
+func Sparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimension, x **float32, indx *Sparse_index, y **float32, indy *Sparse_index) float32 {
 	result, callErr := TrySparse_inner_product_sparse_float(nzx, nzy, x, indx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -12263,12 +12208,12 @@ func Sparse_inner_product_sparse_float_complex(nzx Sparse_dimension, nzy Sparse_
 	return result
 }
 
-var _sparse_insert_block_double func(A Sparse_matrix_double, val *float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
+var _sparse_insert_block_double func(A Sparse_matrix_double, val **float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
 var _sparse_insert_block_doubleErr error
 
 // TrySparse_insert_block_double is like [Sparse_insert_block_double] but returns an error
 // instead of panicking if sparse_insert_block_double is unavailable at run time.
-func TrySparse_insert_block_double(A Sparse_matrix_double, val *float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
+func TrySparse_insert_block_double(A Sparse_matrix_double, val **float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
 	if _sparse_insert_block_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_double", "10.11", _sparse_insert_block_doubleErr)
 	}
@@ -12283,7 +12228,7 @@ func TrySparse_insert_block_double(A Sparse_matrix_double, val *float64, row_str
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_block_double(_:_:_:_:_:_:)
-func Sparse_insert_block_double(A Sparse_matrix_double, val *float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
+func Sparse_insert_block_double(A Sparse_matrix_double, val **float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_block_double(A, val, row_stride, col_stride, bi, bj)
 	if callErr != nil {
 		panic(callErr)
@@ -12319,12 +12264,12 @@ func Sparse_insert_block_double_complex(A Sparse_matrix_double_complex, val **co
 	return result
 }
 
-var _sparse_insert_block_float func(A Sparse_matrix_float, val *float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
+var _sparse_insert_block_float func(A Sparse_matrix_float, val **float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
 var _sparse_insert_block_floatErr error
 
 // TrySparse_insert_block_float is like [Sparse_insert_block_float] but returns an error
 // instead of panicking if sparse_insert_block_float is unavailable at run time.
-func TrySparse_insert_block_float(A Sparse_matrix_float, val *float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
+func TrySparse_insert_block_float(A Sparse_matrix_float, val **float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
 	if _sparse_insert_block_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_float", "10.11", _sparse_insert_block_floatErr)
 	}
@@ -12339,7 +12284,7 @@ func TrySparse_insert_block_float(A Sparse_matrix_float, val *float32, row_strid
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_block_float(_:_:_:_:_:_:)
-func Sparse_insert_block_float(A Sparse_matrix_float, val *float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
+func Sparse_insert_block_float(A Sparse_matrix_float, val **float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_block_float(A, val, row_stride, col_stride, bi, bj)
 	if callErr != nil {
 		panic(callErr)
@@ -12375,12 +12320,12 @@ func Sparse_insert_block_float_complex(A Sparse_matrix_float_complex, val **comp
 	return result
 }
 
-var _sparse_insert_col_double func(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val *float64, indx *Sparse_index) Sparse_status
+var _sparse_insert_col_double func(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) Sparse_status
 var _sparse_insert_col_doubleErr error
 
 // TrySparse_insert_col_double is like [Sparse_insert_col_double] but returns an error
 // instead of panicking if sparse_insert_col_double is unavailable at run time.
-func TrySparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val *float64, indx *Sparse_index) (Sparse_status, error) {
+func TrySparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) (Sparse_status, error) {
 	if _sparse_insert_col_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_double", "10.11", _sparse_insert_col_doubleErr)
 	}
@@ -12395,7 +12340,7 @@ func TrySparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Spar
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_col_double(_:_:_:_:_:)
-func Sparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val *float64, indx *Sparse_index) Sparse_status {
+func Sparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_col_double(A, j, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -12431,12 +12376,12 @@ func Sparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Sparse_i
 	return result
 }
 
-var _sparse_insert_col_float func(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val *float32, indx *Sparse_index) Sparse_status
+var _sparse_insert_col_float func(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) Sparse_status
 var _sparse_insert_col_floatErr error
 
 // TrySparse_insert_col_float is like [Sparse_insert_col_float] but returns an error
 // instead of panicking if sparse_insert_col_float is unavailable at run time.
-func TrySparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val *float32, indx *Sparse_index) (Sparse_status, error) {
+func TrySparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) (Sparse_status, error) {
 	if _sparse_insert_col_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_float", "10.11", _sparse_insert_col_floatErr)
 	}
@@ -12451,7 +12396,7 @@ func TrySparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_col_float(_:_:_:_:_:)
-func Sparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val *float32, indx *Sparse_index) Sparse_status {
+func Sparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_col_float(A, j, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -12487,12 +12432,12 @@ func Sparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_ind
 	return result
 }
 
-var _sparse_insert_entries_double func(A Sparse_matrix_double, N Sparse_dimension, val *float64, indx *Sparse_index, jndx *Sparse_index) Sparse_status
+var _sparse_insert_entries_double func(A Sparse_matrix_double, N Sparse_dimension, val **float64, indx *Sparse_index, jndx *Sparse_index) Sparse_status
 var _sparse_insert_entries_doubleErr error
 
 // TrySparse_insert_entries_double is like [Sparse_insert_entries_double] but returns an error
 // instead of panicking if sparse_insert_entries_double is unavailable at run time.
-func TrySparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val *float64, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
+func TrySparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val **float64, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
 	if _sparse_insert_entries_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_double", "10.11", _sparse_insert_entries_doubleErr)
 	}
@@ -12507,7 +12452,7 @@ func TrySparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension,
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_entries_double(_:_:_:_:_:)
-func Sparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val *float64, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val **float64, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_entries_double(A, N, val, indx, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12543,12 +12488,12 @@ func Sparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N Spar
 	return result
 }
 
-var _sparse_insert_entries_float func(A Sparse_matrix_float, N Sparse_dimension, val *float32, indx *Sparse_index, jndx *Sparse_index) Sparse_status
+var _sparse_insert_entries_float func(A Sparse_matrix_float, N Sparse_dimension, val **float32, indx *Sparse_index, jndx *Sparse_index) Sparse_status
 var _sparse_insert_entries_floatErr error
 
 // TrySparse_insert_entries_float is like [Sparse_insert_entries_float] but returns an error
 // instead of panicking if sparse_insert_entries_float is unavailable at run time.
-func TrySparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val *float32, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
+func TrySparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val **float32, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
 	if _sparse_insert_entries_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_float", "10.11", _sparse_insert_entries_floatErr)
 	}
@@ -12563,7 +12508,7 @@ func TrySparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, v
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_entries_float(_:_:_:_:_:)
-func Sparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val *float32, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val **float32, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_entries_float(A, N, val, indx, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12711,12 +12656,12 @@ func Sparse_insert_entry_float_complex(A Sparse_matrix_float_complex, val comple
 	return result
 }
 
-var _sparse_insert_row_double func(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val *float64, jndx *Sparse_index) Sparse_status
+var _sparse_insert_row_double func(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) Sparse_status
 var _sparse_insert_row_doubleErr error
 
 // TrySparse_insert_row_double is like [Sparse_insert_row_double] but returns an error
 // instead of panicking if sparse_insert_row_double is unavailable at run time.
-func TrySparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val *float64, jndx *Sparse_index) (Sparse_status, error) {
+func TrySparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) (Sparse_status, error) {
 	if _sparse_insert_row_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_double", "10.11", _sparse_insert_row_doubleErr)
 	}
@@ -12731,7 +12676,7 @@ func TrySparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Spar
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_row_double(_:_:_:_:_:)
-func Sparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val *float64, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_row_double(A, i, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12767,12 +12712,12 @@ func Sparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Sparse_i
 	return result
 }
 
-var _sparse_insert_row_float func(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val *float32, jndx *Sparse_index) Sparse_status
+var _sparse_insert_row_float func(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) Sparse_status
 var _sparse_insert_row_floatErr error
 
 // TrySparse_insert_row_float is like [Sparse_insert_row_float] but returns an error
 // instead of panicking if sparse_insert_row_float is unavailable at run time.
-func TrySparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val *float32, jndx *Sparse_index) (Sparse_status, error) {
+func TrySparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) (Sparse_status, error) {
 	if _sparse_insert_row_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_float", "10.11", _sparse_insert_row_floatErr)
 	}
@@ -12787,7 +12732,7 @@ func TrySparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_row_float(_:_:_:_:_:)
-func Sparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val *float32, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_row_float(A, i, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -13076,12 +13021,12 @@ func Sparse_matrix_destroy(A unsafe.Pointer) Sparse_status {
 	return result
 }
 
-var _sparse_matrix_product_dense_double func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B *float64, ldb Sparse_dimension, C *float64, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_dense_double func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B **float64, ldb Sparse_dimension, C **float64, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_dense_doubleErr error
 
 // TrySparse_matrix_product_dense_double is like [Sparse_matrix_product_dense_double] but returns an error
 // instead of panicking if sparse_matrix_product_dense_double is unavailable at run time.
-func TrySparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B *float64, ldb Sparse_dimension, C *float64, ldc Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B **float64, ldb Sparse_dimension, C **float64, ldc Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_product_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_dense_double", "10.11", _sparse_matrix_product_dense_doubleErr)
 	}
@@ -13096,7 +13041,7 @@ func TrySparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANS
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_dense_double(_:_:_:_:_:_:_:_:_:)
-func Sparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B *float64, ldb Sparse_dimension, C *float64, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B **float64, ldb Sparse_dimension, C **float64, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_dense_double(order, transa, n, alpha, A, B, ldb, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13132,12 +13077,12 @@ func Sparse_matrix_product_dense_double_complex(order CBLAS_ORDER, transa CBLAS_
 	return result
 }
 
-var _sparse_matrix_product_dense_float func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B *float32, ldb Sparse_dimension, C *float32, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_dense_float func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B **float32, ldb Sparse_dimension, C **float32, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_dense_floatErr error
 
 // TrySparse_matrix_product_dense_float is like [Sparse_matrix_product_dense_float] but returns an error
 // instead of panicking if sparse_matrix_product_dense_float is unavailable at run time.
-func TrySparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B *float32, ldb Sparse_dimension, C *float32, ldc Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B **float32, ldb Sparse_dimension, C **float32, ldc Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_product_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_dense_float", "10.11", _sparse_matrix_product_dense_floatErr)
 	}
@@ -13152,7 +13097,7 @@ func TrySparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSP
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_dense_float(_:_:_:_:_:_:_:_:_:)
-func Sparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B *float32, ldb Sparse_dimension, C *float32, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B **float32, ldb Sparse_dimension, C **float32, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_dense_float(order, transa, n, alpha, A, B, ldb, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13188,12 +13133,12 @@ func Sparse_matrix_product_dense_float_complex(order CBLAS_ORDER, transa CBLAS_T
 	return result
 }
 
-var _sparse_matrix_product_sparse_double func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C *float64, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_sparse_double func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C **float64, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_sparse_doubleErr error
 
 // TrySparse_matrix_product_sparse_double is like [Sparse_matrix_product_sparse_double] but returns an error
 // instead of panicking if sparse_matrix_product_sparse_double is unavailable at run time.
-func TrySparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C *float64, ldc Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C **float64, ldc Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_product_sparse_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_sparse_double", "10.11", _sparse_matrix_product_sparse_doubleErr)
 	}
@@ -13208,7 +13153,7 @@ func TrySparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRAN
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_sparse_double(_:_:_:_:_:_:_:)
-func Sparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C *float64, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C **float64, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_sparse_double(order, transa, alpha, A, B, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13244,12 +13189,12 @@ func Sparse_matrix_product_sparse_double_complex(order CBLAS_ORDER, transa CBLAS
 	return result
 }
 
-var _sparse_matrix_product_sparse_float func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C *float32, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_sparse_float func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C **float32, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_sparse_floatErr error
 
 // TrySparse_matrix_product_sparse_float is like [Sparse_matrix_product_sparse_float] but returns an error
 // instead of panicking if sparse_matrix_product_sparse_float is unavailable at run time.
-func TrySparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C *float32, ldc Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C **float32, ldc Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_product_sparse_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_sparse_float", "10.11", _sparse_matrix_product_sparse_floatErr)
 	}
@@ -13264,7 +13209,7 @@ func TrySparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANS
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_sparse_float(_:_:_:_:_:_:_:)
-func Sparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C *float32, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C **float32, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_sparse_float(order, transa, alpha, A, B, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13416,12 +13361,12 @@ func Sparse_matrix_trace_float_complex(A Sparse_matrix_float_complex, offset Spa
 	return result
 }
 
-var _sparse_matrix_triangular_solve_dense_double func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B *float64, ldb Sparse_dimension) Sparse_status
+var _sparse_matrix_triangular_solve_dense_double func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B **float64, ldb Sparse_dimension) Sparse_status
 var _sparse_matrix_triangular_solve_dense_doubleErr error
 
 // TrySparse_matrix_triangular_solve_dense_double is like [Sparse_matrix_triangular_solve_dense_double] but returns an error
 // instead of panicking if sparse_matrix_triangular_solve_dense_double is unavailable at run time.
-func TrySparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B *float64, ldb Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B **float64, ldb Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_triangular_solve_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_triangular_solve_dense_double", "10.11", _sparse_matrix_triangular_solve_dense_doubleErr)
 	}
@@ -13436,7 +13381,7 @@ func TrySparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CB
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_triangular_solve_dense_double(_:_:_:_:_:_:_:)
-func Sparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B *float64, ldb Sparse_dimension) Sparse_status {
+func Sparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B **float64, ldb Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_triangular_solve_dense_double(order, transt, nrhs, alpha, T, B, ldb)
 	if callErr != nil {
 		panic(callErr)
@@ -13472,12 +13417,12 @@ func Sparse_matrix_triangular_solve_dense_double_complex(order CBLAS_ORDER, tran
 	return result
 }
 
-var _sparse_matrix_triangular_solve_dense_float func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B *float32, ldb Sparse_dimension) Sparse_status
+var _sparse_matrix_triangular_solve_dense_float func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B **float32, ldb Sparse_dimension) Sparse_status
 var _sparse_matrix_triangular_solve_dense_floatErr error
 
 // TrySparse_matrix_triangular_solve_dense_float is like [Sparse_matrix_triangular_solve_dense_float] but returns an error
 // instead of panicking if sparse_matrix_triangular_solve_dense_float is unavailable at run time.
-func TrySparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B *float32, ldb Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B **float32, ldb Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_triangular_solve_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_triangular_solve_dense_float", "10.11", _sparse_matrix_triangular_solve_dense_floatErr)
 	}
@@ -13492,7 +13437,7 @@ func TrySparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBL
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_triangular_solve_dense_float(_:_:_:_:_:_:_:)
-func Sparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B *float32, ldb Sparse_dimension) Sparse_status {
+func Sparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B **float32, ldb Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_triangular_solve_dense_float(order, transt, nrhs, alpha, T, B, ldb)
 	if callErr != nil {
 		panic(callErr)
@@ -13640,12 +13585,12 @@ func Sparse_matrix_variable_block_create_float_complex(Mb Sparse_dimension, Nb S
 	return result
 }
 
-var _sparse_matrix_vector_product_dense_double func(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x *float64, incx Sparse_stride, y *float64, incy Sparse_stride) Sparse_status
+var _sparse_matrix_vector_product_dense_double func(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x **float64, incx Sparse_stride, y **float64, incy Sparse_stride) Sparse_status
 var _sparse_matrix_vector_product_dense_doubleErr error
 
 // TrySparse_matrix_vector_product_dense_double is like [Sparse_matrix_vector_product_dense_double] but returns an error
 // instead of panicking if sparse_matrix_vector_product_dense_double is unavailable at run time.
-func TrySparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x *float64, incx Sparse_stride, y *float64, incy Sparse_stride) (Sparse_status, error) {
+func TrySparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x **float64, incx Sparse_stride, y **float64, incy Sparse_stride) (Sparse_status, error) {
 	if _sparse_matrix_vector_product_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_vector_product_dense_double", "10.11", _sparse_matrix_vector_product_dense_doubleErr)
 	}
@@ -13660,7 +13605,7 @@ func TrySparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha 
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_vector_product_dense_double(_:_:_:_:_:_:_:)
-func Sparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x *float64, incx Sparse_stride, y *float64, incy Sparse_stride) Sparse_status {
+func Sparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x **float64, incx Sparse_stride, y **float64, incy Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_matrix_vector_product_dense_double(transa, alpha, A, x, incx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -13696,12 +13641,12 @@ func Sparse_matrix_vector_product_dense_double_complex(transa CBLAS_TRANSPOSE, a
 	return result
 }
 
-var _sparse_matrix_vector_product_dense_float func(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x *float32, incx Sparse_stride, y *float32, incy Sparse_stride) Sparse_status
+var _sparse_matrix_vector_product_dense_float func(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x **float32, incx Sparse_stride, y **float32, incy Sparse_stride) Sparse_status
 var _sparse_matrix_vector_product_dense_floatErr error
 
 // TrySparse_matrix_vector_product_dense_float is like [Sparse_matrix_vector_product_dense_float] but returns an error
 // instead of panicking if sparse_matrix_vector_product_dense_float is unavailable at run time.
-func TrySparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x *float32, incx Sparse_stride, y *float32, incy Sparse_stride) (Sparse_status, error) {
+func TrySparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x **float32, incx Sparse_stride, y **float32, incy Sparse_stride) (Sparse_status, error) {
 	if _sparse_matrix_vector_product_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_vector_product_dense_float", "10.11", _sparse_matrix_vector_product_dense_floatErr)
 	}
@@ -13716,7 +13661,7 @@ func TrySparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha f
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_vector_product_dense_float(_:_:_:_:_:_:_:)
-func Sparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x *float32, incx Sparse_stride, y *float32, incy Sparse_stride) Sparse_status {
+func Sparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x **float32, incx Sparse_stride, y **float32, incy Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_matrix_vector_product_dense_float(transa, alpha, A, x, incx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -13757,7 +13702,7 @@ var _sparse_outer_product_dense_doubleErr error
 
 // TrySparse_outer_product_dense_double is like [Sparse_outer_product_dense_double] but returns an error
 // instead of panicking if sparse_outer_product_dense_double is unavailable at run time.
-func TrySparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x *float64, incx Sparse_stride, y *float64, indy *Sparse_index, C *Sparse_matrix_double) (Sparse_status, error) {
+func TrySparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x **float64, incx Sparse_stride, y **float64, indy *Sparse_index, C *Sparse_matrix_double) (Sparse_status, error) {
 	if _sparse_outer_product_dense_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_outer_product_dense_double", "10.11", _sparse_outer_product_dense_doubleErr)
 	}
@@ -13797,7 +13742,7 @@ func TrySparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_outer_product_dense_double(_:_:_:_:_:_:_:_:_:)
-func Sparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x *float64, incx Sparse_stride, y *float64, indy *Sparse_index, C *Sparse_matrix_double) Sparse_status {
+func Sparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x **float64, incx Sparse_stride, y **float64, indy *Sparse_index, C *Sparse_matrix_double) Sparse_status {
 	result, callErr := TrySparse_outer_product_dense_double(M, N, nz, alpha, x, incx, y, indy, C)
 	if callErr != nil {
 		panic(callErr)
@@ -13838,7 +13783,7 @@ var _sparse_outer_product_dense_floatErr error
 
 // TrySparse_outer_product_dense_float is like [Sparse_outer_product_dense_float] but returns an error
 // instead of panicking if sparse_outer_product_dense_float is unavailable at run time.
-func TrySparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x *float32, incx Sparse_stride, y *float32, indy *Sparse_index, C *Sparse_matrix_float) (Sparse_status, error) {
+func TrySparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x **float32, incx Sparse_stride, y **float32, indy *Sparse_index, C *Sparse_matrix_float) (Sparse_status, error) {
 	if _sparse_outer_product_dense_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_outer_product_dense_float", "10.11", _sparse_outer_product_dense_floatErr)
 	}
@@ -13878,7 +13823,7 @@ func TrySparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension,
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_outer_product_dense_float(_:_:_:_:_:_:_:_:_:)
-func Sparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x *float32, incx Sparse_stride, y *float32, indy *Sparse_index, C *Sparse_matrix_float) Sparse_status {
+func Sparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x **float32, incx Sparse_stride, y **float32, indy *Sparse_index, C *Sparse_matrix_float) Sparse_status {
 	result, callErr := TrySparse_outer_product_dense_float(M, N, nz, alpha, x, incx, y, indy, C)
 	if callErr != nil {
 		panic(callErr)
@@ -13919,7 +13864,7 @@ var _sparse_pack_vector_doubleErr error
 
 // TrySparse_pack_vector_double is like [Sparse_pack_vector_double] but returns an error
 // instead of panicking if sparse_pack_vector_double is unavailable at run time.
-func TrySparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x *float64, incx Sparse_stride, y *float64, indy *Sparse_index) (int, error) {
+func TrySparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x **float64, incx Sparse_stride, y **float64, indy *Sparse_index) (int, error) {
 	if _sparse_pack_vector_doubleSymbol == 0 {
 		return 0, symbolCallError("sparse_pack_vector_double", "10.11", _sparse_pack_vector_doubleErr)
 	}
@@ -13935,7 +13880,7 @@ func TrySparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x *fl
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_pack_vector_double(_:_:_:_:_:_:)
-func Sparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x *float64, incx Sparse_stride, y *float64, indy *Sparse_index) int {
+func Sparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x **float64, incx Sparse_stride, y **float64, indy *Sparse_index) int {
 	result, callErr := TrySparse_pack_vector_double(N, nz, x, incx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -13977,7 +13922,7 @@ var _sparse_pack_vector_floatErr error
 
 // TrySparse_pack_vector_float is like [Sparse_pack_vector_float] but returns an error
 // instead of panicking if sparse_pack_vector_float is unavailable at run time.
-func TrySparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x *float32, incx Sparse_stride, y *float32, indy *Sparse_index) (int, error) {
+func TrySparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x **float32, incx Sparse_stride, y **float32, indy *Sparse_index) (int, error) {
 	if _sparse_pack_vector_floatSymbol == 0 {
 		return 0, symbolCallError("sparse_pack_vector_float", "10.11", _sparse_pack_vector_floatErr)
 	}
@@ -13993,7 +13938,7 @@ func TrySparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x *flo
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_pack_vector_float(_:_:_:_:_:_:)
-func Sparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x *float32, incx Sparse_stride, y *float32, indy *Sparse_index) int {
+func Sparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x **float32, incx Sparse_stride, y **float32, indy *Sparse_index) int {
 	result, callErr := TrySparse_pack_vector_float(N, nz, x, incx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -14288,7 +14233,7 @@ var _sparse_unpack_vector_doubleErr error
 
 // TrySparse_unpack_vector_double is like [Sparse_unpack_vector_double] but returns an error
 // instead of panicking if sparse_unpack_vector_double is unavailable at run time.
-func TrySparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zero bool, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride) error {
+func TrySparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zero bool, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) error {
 	if _sparse_unpack_vector_doubleSymbol == 0 {
 		return symbolCallError("sparse_unpack_vector_double", "10.11", _sparse_unpack_vector_doubleErr)
 	}
@@ -14304,7 +14249,7 @@ func TrySparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zer
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_unpack_vector_double(_:_:_:_:_:_:_:)
-func Sparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zero bool, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride) {
+func Sparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zero bool, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) {
 	if callErr := TrySparse_unpack_vector_double(N, nz, zero, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
@@ -14342,7 +14287,7 @@ var _sparse_unpack_vector_floatErr error
 
 // TrySparse_unpack_vector_float is like [Sparse_unpack_vector_float] but returns an error
 // instead of panicking if sparse_unpack_vector_float is unavailable at run time.
-func TrySparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero bool, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride) error {
+func TrySparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero bool, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) error {
 	if _sparse_unpack_vector_floatSymbol == 0 {
 		return symbolCallError("sparse_unpack_vector_float", "10.11", _sparse_unpack_vector_floatErr)
 	}
@@ -14358,7 +14303,7 @@ func TrySparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_unpack_vector_float(_:_:_:_:_:_:_:)
-func Sparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero bool, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride) {
+func Sparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero bool, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) {
 	if callErr := TrySparse_unpack_vector_float(N, nz, zero, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
@@ -14396,7 +14341,7 @@ var _sparse_vector_add_with_scale_dense_doubleErr error
 
 // TrySparse_vector_add_with_scale_dense_double is like [Sparse_vector_add_with_scale_dense_double] but returns an error
 // instead of panicking if sparse_vector_add_with_scale_dense_double is unavailable at run time.
-func TrySparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha float64, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride) error {
+func TrySparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha float64, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) error {
 	if _sparse_vector_add_with_scale_dense_doubleSymbol == 0 {
 		return symbolCallError("sparse_vector_add_with_scale_dense_double", "10.11", _sparse_vector_add_with_scale_dense_doubleErr)
 	}
@@ -14430,7 +14375,7 @@ func TrySparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha flo
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_add_with_scale_dense_double(_:_:_:_:_:_:)
-func Sparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha float64, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride) {
+func Sparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha float64, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) {
 	if callErr := TrySparse_vector_add_with_scale_dense_double(nz, alpha, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
@@ -14468,7 +14413,7 @@ var _sparse_vector_add_with_scale_dense_floatErr error
 
 // TrySparse_vector_add_with_scale_dense_float is like [Sparse_vector_add_with_scale_dense_float] but returns an error
 // instead of panicking if sparse_vector_add_with_scale_dense_float is unavailable at run time.
-func TrySparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha float32, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride) error {
+func TrySparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha float32, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) error {
 	if _sparse_vector_add_with_scale_dense_floatSymbol == 0 {
 		return symbolCallError("sparse_vector_add_with_scale_dense_float", "10.11", _sparse_vector_add_with_scale_dense_floatErr)
 	}
@@ -14502,7 +14447,7 @@ func TrySparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha floa
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_add_with_scale_dense_float(_:_:_:_:_:_:)
-func Sparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha float32, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride) {
+func Sparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha float32, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) {
 	if callErr := TrySparse_vector_add_with_scale_dense_float(nz, alpha, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
@@ -14540,7 +14485,7 @@ var _sparse_vector_norm_doubleErr error
 
 // TrySparse_vector_norm_double is like [Sparse_vector_norm_double] but returns an error
 // instead of panicking if sparse_vector_norm_double is unavailable at run time.
-func TrySparse_vector_norm_double(nz Sparse_dimension, x *float64, indx *Sparse_index, norm Sparse_norm) (float64, error) {
+func TrySparse_vector_norm_double(nz Sparse_dimension, x **float64, indx *Sparse_index, norm Sparse_norm) (float64, error) {
 	if _sparse_vector_norm_doubleSymbol == 0 {
 		return 0.0, symbolCallError("sparse_vector_norm_double", "10.11", _sparse_vector_norm_doubleErr)
 	}
@@ -14569,7 +14514,7 @@ func TrySparse_vector_norm_double(nz Sparse_dimension, x *float64, indx *Sparse_
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_norm_double(_:_:_:_:)
-func Sparse_vector_norm_double(nz Sparse_dimension, x *float64, indx *Sparse_index, norm Sparse_norm) float64 {
+func Sparse_vector_norm_double(nz Sparse_dimension, x **float64, indx *Sparse_index, norm Sparse_norm) float64 {
 	result, callErr := TrySparse_vector_norm_double(nz, x, indx, norm)
 	if callErr != nil {
 		panic(callErr)
@@ -14624,7 +14569,7 @@ var _sparse_vector_norm_floatErr error
 
 // TrySparse_vector_norm_float is like [Sparse_vector_norm_float] but returns an error
 // instead of panicking if sparse_vector_norm_float is unavailable at run time.
-func TrySparse_vector_norm_float(nz Sparse_dimension, x *float32, indx *Sparse_index, norm Sparse_norm) (float32, error) {
+func TrySparse_vector_norm_float(nz Sparse_dimension, x **float32, indx *Sparse_index, norm Sparse_norm) (float32, error) {
 	if _sparse_vector_norm_floatSymbol == 0 {
 		return 0.0, symbolCallError("sparse_vector_norm_float", "10.11", _sparse_vector_norm_floatErr)
 	}
@@ -14653,7 +14598,7 @@ func TrySparse_vector_norm_float(nz Sparse_dimension, x *float32, indx *Sparse_i
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_norm_float(_:_:_:_:)
-func Sparse_vector_norm_float(nz Sparse_dimension, x *float32, indx *Sparse_index, norm Sparse_norm) float32 {
+func Sparse_vector_norm_float(nz Sparse_dimension, x **float32, indx *Sparse_index, norm Sparse_norm) float32 {
 	result, callErr := TrySparse_vector_norm_float(nz, x, indx, norm)
 	if callErr != nil {
 		panic(callErr)
@@ -14703,12 +14648,12 @@ func Sparse_vector_norm_float_complex(nz Sparse_dimension, x **complex64, indx *
 	return result
 }
 
-var _sparse_vector_triangular_solve_dense_double func(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x *float64, incx Sparse_stride) Sparse_status
+var _sparse_vector_triangular_solve_dense_double func(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x **float64, incx Sparse_stride) Sparse_status
 var _sparse_vector_triangular_solve_dense_doubleErr error
 
 // TrySparse_vector_triangular_solve_dense_double is like [Sparse_vector_triangular_solve_dense_double] but returns an error
 // instead of panicking if sparse_vector_triangular_solve_dense_double is unavailable at run time.
-func TrySparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x *float64, incx Sparse_stride) (Sparse_status, error) {
+func TrySparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x **float64, incx Sparse_stride) (Sparse_status, error) {
 	if _sparse_vector_triangular_solve_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_vector_triangular_solve_dense_double", "10.11", _sparse_vector_triangular_solve_dense_doubleErr)
 	}
@@ -14723,7 +14668,7 @@ func TrySparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alph
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_triangular_solve_dense_double(_:_:_:_:_:)
-func Sparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x *float64, incx Sparse_stride) Sparse_status {
+func Sparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x **float64, incx Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_vector_triangular_solve_dense_double(transt, alpha, T, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -14759,12 +14704,12 @@ func Sparse_vector_triangular_solve_dense_double_complex(transt CBLAS_TRANSPOSE,
 	return result
 }
 
-var _sparse_vector_triangular_solve_dense_float func(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x *float32, incx Sparse_stride) Sparse_status
+var _sparse_vector_triangular_solve_dense_float func(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x **float32, incx Sparse_stride) Sparse_status
 var _sparse_vector_triangular_solve_dense_floatErr error
 
 // TrySparse_vector_triangular_solve_dense_float is like [Sparse_vector_triangular_solve_dense_float] but returns an error
 // instead of panicking if sparse_vector_triangular_solve_dense_float is unavailable at run time.
-func TrySparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x *float32, incx Sparse_stride) (Sparse_status, error) {
+func TrySparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x **float32, incx Sparse_stride) (Sparse_status, error) {
 	if _sparse_vector_triangular_solve_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_vector_triangular_solve_dense_float", "10.11", _sparse_vector_triangular_solve_dense_floatErr)
 	}
@@ -14779,7 +14724,7 @@ func TrySparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_triangular_solve_dense_float(_:_:_:_:_:)
-func Sparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x *float32, incx Sparse_stride) Sparse_status {
+func Sparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x **float32, incx Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_vector_triangular_solve_dense_float(transt, alpha, T, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -15716,12 +15661,12 @@ func VDSP_biquad_SetCoefficientsSingle(__setup VDSP_biquad_Setup, __coeffs []flo
 	}
 }
 
-var _vDSP_biquadm func(__Setup VDSP_biquadm_Setup, __X *float32, __IX VDSP_Stride, __Y *float32, __IY VDSP_Stride, __N VDSP_Length)
+var _vDSP_biquadm func(__Setup VDSP_biquadm_Setup, __X **float32, __IX VDSP_Stride, __Y **float32, __IY VDSP_Stride, __N VDSP_Length)
 var _vDSP_biquadmErr error
 
 // TryVDSP_biquadm is like [VDSP_biquadm] but returns an error
 // instead of panicking if vDSP_biquadm is unavailable at run time.
-func TryVDSP_biquadm(__Setup VDSP_biquadm_Setup, __X *float32, __IX VDSP_Stride, __Y *float32, __IY VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_biquadm(__Setup VDSP_biquadm_Setup, __X **float32, __IX VDSP_Stride, __Y **float32, __IY VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_biquadm == nil {
 		return symbolCallError("vDSP_biquadm", "10.9", _vDSP_biquadmErr)
 	}
@@ -15737,18 +15682,18 @@ func TryVDSP_biquadm(__Setup VDSP_biquadm_Setup, __X *float32, __IX VDSP_Stride,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_biquadm
-func VDSP_biquadm(__Setup VDSP_biquadm_Setup, __X *float32, __IX VDSP_Stride, __Y *float32, __IY VDSP_Stride, __N VDSP_Length) {
+func VDSP_biquadm(__Setup VDSP_biquadm_Setup, __X **float32, __IX VDSP_Stride, __Y **float32, __IY VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_biquadm(__Setup, __X, __IX, __Y, __IY, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_biquadmD func(__Setup VDSP_biquadm_SetupD, __X *float64, __IX VDSP_Stride, __Y *float64, __IY VDSP_Stride, __N VDSP_Length)
+var _vDSP_biquadmD func(__Setup VDSP_biquadm_SetupD, __X **float64, __IX VDSP_Stride, __Y **float64, __IY VDSP_Stride, __N VDSP_Length)
 var _vDSP_biquadmDErr error
 
 // TryVDSP_biquadmD is like [VDSP_biquadmD] but returns an error
 // instead of panicking if vDSP_biquadmD is unavailable at run time.
-func TryVDSP_biquadmD(__Setup VDSP_biquadm_SetupD, __X *float64, __IX VDSP_Stride, __Y *float64, __IY VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_biquadmD(__Setup VDSP_biquadm_SetupD, __X **float64, __IX VDSP_Stride, __Y **float64, __IY VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_biquadmD == nil {
 		return symbolCallError("vDSP_biquadmD", "10.10", _vDSP_biquadmDErr)
 	}
@@ -15764,7 +15709,7 @@ func TryVDSP_biquadmD(__Setup VDSP_biquadm_SetupD, __X *float64, __IX VDSP_Strid
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_biquadmD
-func VDSP_biquadmD(__Setup VDSP_biquadm_SetupD, __X *float64, __IX VDSP_Stride, __Y *float64, __IY VDSP_Stride, __N VDSP_Length) {
+func VDSP_biquadmD(__Setup VDSP_biquadm_SetupD, __X **float64, __IX VDSP_Stride, __Y **float64, __IY VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_biquadmD(__Setup, __X, __IX, __Y, __IY, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -22316,12 +22261,12 @@ func VDSP_vgathrD(__A []float64, __B *VDSP_Length, __IB VDSP_Stride, __C []float
 	}
 }
 
-var _vDSP_vgathra func(__A *float32, __IA VDSP_Stride, __C *float32, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vgathra func(__A **float32, __IA VDSP_Stride, __C *float32, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vgathraErr error
 
 // TryVDSP_vgathra is like [VDSP_vgathra] but returns an error
 // instead of panicking if vDSP_vgathra is unavailable at run time.
-func TryVDSP_vgathra(__A *float32, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vgathra(__A **float32, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vgathra == nil {
 		return symbolCallError("vDSP_vgathra", "10.4", _vDSP_vgathraErr)
 	}
@@ -22337,18 +22282,18 @@ func TryVDSP_vgathra(__A *float32, __IA VDSP_Stride, __C []float32, __IC VDSP_St
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vgathra
-func VDSP_vgathra(__A *float32, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vgathra(__A **float32, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vgathra(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_vgathraD func(__A *float64, __IA VDSP_Stride, __C *float64, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vgathraD func(__A **float64, __IA VDSP_Stride, __C *float64, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vgathraDErr error
 
 // TryVDSP_vgathraD is like [VDSP_vgathraD] but returns an error
 // instead of panicking if vDSP_vgathraD is unavailable at run time.
-func TryVDSP_vgathraD(__A *float64, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vgathraD(__A **float64, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vgathraD == nil {
 		return symbolCallError("vDSP_vgathraD", "10.4", _vDSP_vgathraDErr)
 	}
@@ -22364,7 +22309,7 @@ func TryVDSP_vgathraD(__A *float64, __IA VDSP_Stride, __C []float64, __IC VDSP_S
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vgathraD
-func VDSP_vgathraD(__A *float64, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vgathraD(__A **float64, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vgathraD(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -36525,12 +36470,12 @@ func VImageConvolveMultiKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvolveMultiKernel_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *float32, kernel_height uint32, kernel_width uint32, biases *float32, backgroundColor *Pixel_FFFF, flags VImage_Flags) VImage_Error
+var _vImageConvolveMultiKernel_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **float32, kernel_height uint32, kernel_width uint32, biases *float32, backgroundColor *Pixel_FFFF, flags VImage_Flags) VImage_Error
 var _vImageConvolveMultiKernel_ARGBFFFFErr error
 
 // TryVImageConvolveMultiKernel_ARGBFFFF is like [VImageConvolveMultiKernel_ARGBFFFF] but returns an error
 // instead of panicking if vImageConvolveMultiKernel_ARGBFFFF is unavailable at run time.
-func TryVImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *float32, kernel_height uint32, kernel_width uint32, biases []float32, backgroundColor Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **float32, kernel_height uint32, kernel_width uint32, biases []float32, backgroundColor Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvolveMultiKernel_ARGBFFFF == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvolveMultiKernel_ARGBFFFF", "10.4", _vImageConvolveMultiKernel_ARGBFFFFErr)
 	}
@@ -36545,7 +36490,7 @@ func TryVImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvolveMultiKernel_ARGBFFFF(_:_:_:_:_:_:_:_:_:_:_:)
-func VImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *float32, kernel_height uint32, kernel_width uint32, biases []float32, backgroundColor Pixel_FFFF, flags VImage_Flags) VImage_Error {
+func VImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **float32, kernel_height uint32, kernel_width uint32, biases []float32, backgroundColor Pixel_FFFF, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvolveMultiKernel_ARGBFFFF(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, biases, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41750,12 +41695,12 @@ func VImagePiecewiseGamma_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buff
 	return result
 }
 
-var _vImagePiecewisePolynomial_Planar8toPlanarF func(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries *float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error
+var _vImagePiecewisePolynomial_Planar8toPlanarF func(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries *float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error
 var _vImagePiecewisePolynomial_Planar8toPlanarFErr error
 
 // TryVImagePiecewisePolynomial_Planar8toPlanarF is like [VImagePiecewisePolynomial_Planar8toPlanarF] but returns an error
 // instead of panicking if vImagePiecewisePolynomial_Planar8toPlanarF is unavailable at run time.
-func TryVImagePiecewisePolynomial_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewisePolynomial_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewisePolynomial_Planar8toPlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewisePolynomial_Planar8toPlanarF", "10.4", _vImagePiecewisePolynomial_Planar8toPlanarFErr)
 	}
@@ -41770,7 +41715,7 @@ func TryVImagePiecewisePolynomial_Planar8toPlanarF(src *VImage_Buffer, dest *VIm
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewisePolynomial_Planar8toPlanarF(_:_:_:_:_:_:_:)
-func VImagePiecewisePolynomial_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
+func VImagePiecewisePolynomial_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewisePolynomial_Planar8toPlanarF(src, dest, coefficients, boundaries, order, log2segments, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41778,12 +41723,12 @@ func VImagePiecewisePolynomial_Planar8toPlanarF(src *VImage_Buffer, dest *VImage
 	return result
 }
 
-var _vImagePiecewisePolynomial_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries *float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error
+var _vImagePiecewisePolynomial_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries *float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error
 var _vImagePiecewisePolynomial_PlanarFErr error
 
 // TryVImagePiecewisePolynomial_PlanarF is like [VImagePiecewisePolynomial_PlanarF] but returns an error
 // instead of panicking if vImagePiecewisePolynomial_PlanarF is unavailable at run time.
-func TryVImagePiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewisePolynomial_PlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewisePolynomial_PlanarF", "10.4", _vImagePiecewisePolynomial_PlanarFErr)
 	}
@@ -41798,7 +41743,7 @@ func TryVImagePiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffe
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewisePolynomial_PlanarF(_:_:_:_:_:_:_:)
-func VImagePiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
+func VImagePiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewisePolynomial_PlanarF(src, dest, coefficients, boundaries, order, log2segments, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41806,12 +41751,12 @@ func VImagePiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, 
 	return result
 }
 
-var _vImagePiecewisePolynomial_PlanarFtoPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries *float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error
+var _vImagePiecewisePolynomial_PlanarFtoPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries *float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error
 var _vImagePiecewisePolynomial_PlanarFtoPlanar8Err error
 
 // TryVImagePiecewisePolynomial_PlanarFtoPlanar8 is like [VImagePiecewisePolynomial_PlanarFtoPlanar8] but returns an error
 // instead of panicking if vImagePiecewisePolynomial_PlanarFtoPlanar8 is unavailable at run time.
-func TryVImagePiecewisePolynomial_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewisePolynomial_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewisePolynomial_PlanarFtoPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewisePolynomial_PlanarFtoPlanar8", "10.4", _vImagePiecewisePolynomial_PlanarFtoPlanar8Err)
 	}
@@ -41826,7 +41771,7 @@ func TryVImagePiecewisePolynomial_PlanarFtoPlanar8(src *VImage_Buffer, dest *VIm
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewisePolynomial_PlanarFtoPlanar8(_:_:_:_:_:_:_:)
-func VImagePiecewisePolynomial_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
+func VImagePiecewisePolynomial_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewisePolynomial_PlanarFtoPlanar8(src, dest, coefficients, boundaries, order, log2segments, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41834,12 +41779,12 @@ func VImagePiecewisePolynomial_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage
 	return result
 }
 
-var _vImagePiecewiseRational_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, topCoefficients *float32, bottomCoefficients *float32, boundaries *float32, topOrder uint32, bottomOrder uint32, log2segments uint32, flags VImage_Flags) VImage_Error
+var _vImagePiecewiseRational_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, topCoefficients **float32, bottomCoefficients **float32, boundaries *float32, topOrder uint32, bottomOrder uint32, log2segments uint32, flags VImage_Flags) VImage_Error
 var _vImagePiecewiseRational_PlanarFErr error
 
 // TryVImagePiecewiseRational_PlanarF is like [VImagePiecewiseRational_PlanarF] but returns an error
 // instead of panicking if vImagePiecewiseRational_PlanarF is unavailable at run time.
-func TryVImagePiecewiseRational_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, topCoefficients *float32, bottomCoefficients *float32, boundaries []float32, topOrder uint32, bottomOrder uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewiseRational_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, topCoefficients **float32, bottomCoefficients **float32, boundaries []float32, topOrder uint32, bottomOrder uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewiseRational_PlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewiseRational_PlanarF", "10.4", _vImagePiecewiseRational_PlanarFErr)
 	}
@@ -41854,7 +41799,7 @@ func TryVImagePiecewiseRational_PlanarF(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewiseRational_PlanarF(_:_:_:_:_:_:_:_:_:)
-func VImagePiecewiseRational_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, topCoefficients *float32, bottomCoefficients *float32, boundaries []float32, topOrder uint32, bottomOrder uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
+func VImagePiecewiseRational_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, topCoefficients **float32, bottomCoefficients **float32, boundaries []float32, topOrder uint32, bottomOrder uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewiseRational_PlanarF(src, dest, topCoefficients, bottomCoefficients, boundaries, topOrder, bottomOrder, log2segments, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -44123,12 +44068,12 @@ func VImageSymmetricPiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buff
 	return result
 }
 
-var _vImageSymmetricPiecewisePolynomial_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries *float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error
+var _vImageSymmetricPiecewisePolynomial_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries *float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error
 var _vImageSymmetricPiecewisePolynomial_PlanarFErr error
 
 // TryVImageSymmetricPiecewisePolynomial_PlanarF is like [VImageSymmetricPiecewisePolynomial_PlanarF] but returns an error
 // instead of panicking if vImageSymmetricPiecewisePolynomial_PlanarF is unavailable at run time.
-func TryVImageSymmetricPiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageSymmetricPiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageSymmetricPiecewisePolynomial_PlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImageSymmetricPiecewisePolynomial_PlanarF", "10.11", _vImageSymmetricPiecewisePolynomial_PlanarFErr)
 	}
@@ -44143,7 +44088,7 @@ func TryVImageSymmetricPiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VIm
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageSymmetricPiecewisePolynomial_PlanarF(_:_:_:_:_:_:_:)
-func VImageSymmetricPiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients *float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
+func VImageSymmetricPiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, coefficients **float32, boundaries []float32, order uint32, log2segments uint32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageSymmetricPiecewisePolynomial_PlanarF(src, dest, coefficients, boundaries, order, log2segments, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -50913,7 +50858,6 @@ func init() {
 	registerFunc(&_cblas_dtrsv, &_cblas_dtrsvErr, frameworkHandle, "cblas_dtrsv", "13.3")
 	registerSymbol(&_cblas_dzasumSymbol, &_cblas_dzasumErr, frameworkHandle, "cblas_dzasum", "13.3")
 	registerSymbol(&_cblas_dznrm2Symbol, &_cblas_dznrm2Err, frameworkHandle, "cblas_dznrm2", "13.3")
-	registerFunc(&_cblas_errprn, &_cblas_errprnErr, frameworkHandle, "cblas_errprn", "13.3")
 	registerSymbol(&_cblas_icamaxSymbol, &_cblas_icamaxErr, frameworkHandle, "cblas_icamax", "13.3")
 	registerFunc(&_cblas_idamax, &_cblas_idamaxErr, frameworkHandle, "cblas_idamax", "13.3")
 	registerFunc(&_cblas_isamax, &_cblas_isamaxErr, frameworkHandle, "cblas_isamax", "13.3")
@@ -50954,7 +50898,6 @@ func init() {
 	registerFunc(&_cblas_strmv, &_cblas_strmvErr, frameworkHandle, "cblas_strmv", "13.3")
 	registerFunc(&_cblas_strsm, &_cblas_strsmErr, frameworkHandle, "cblas_strsm", "13.3")
 	registerFunc(&_cblas_strsv, &_cblas_strsvErr, frameworkHandle, "cblas_strsv", "13.3")
-	registerFunc(&_cblas_xerbla, &_cblas_xerblaErr, frameworkHandle, "cblas_xerbla", "13.3")
 	registerSymbol(&_cblas_zaxpySymbol, &_cblas_zaxpyErr, frameworkHandle, "cblas_zaxpy", "13.3")
 	registerSymbol(&_cblas_zcopySymbol, &_cblas_zcopyErr, frameworkHandle, "cblas_zcopy", "13.3")
 	registerSymbol(&_cblas_zdotc_subSymbol, &_cblas_zdotc_subErr, frameworkHandle, "cblas_zdotc_sub", "13.3")

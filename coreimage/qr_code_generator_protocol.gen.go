@@ -70,8 +70,8 @@ func (o CIQRCodeGeneratorObject) SetCorrectionLevel(value string) {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIQRCodeGenerator/message
 func (o CIQRCodeGeneratorObject) Message() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("message"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("message"))
+	return foundation.NSData(rv)
 }
 
 func (o CIQRCodeGeneratorObject) SetMessage(value foundation.NSData) {

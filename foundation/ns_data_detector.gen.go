@@ -161,12 +161,8 @@ func NewNSDataDetector() NSDataDetector {
 	return rv
 }
 
-// Deprecated: Use [NewNSDataDetector] instead.
-//
-//go:fix inline
-func NewDataDetector() NSDataDetector {
-	return NewNSDataDetector()
-}
+// Deprecated: use NewNSDataDetector instead.
+var NewDataDetector = NewNSDataDetector
 
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(coder:)
 func NewNSDataDetectorWithCoder(coder INSCoder) NSDataDetector {
@@ -175,12 +171,8 @@ func NewNSDataDetectorWithCoder(coder INSCoder) NSDataDetector {
 	return NSDataDetectorFromID(rv)
 }
 
-// Deprecated: Use [NewNSDataDetectorWithCoder] instead.
-//
-//go:fix inline
-func NewDataDetectorWithCoder(coder INSCoder) NSDataDetector {
-	return NewNSDataDetectorWithCoder(coder)
-}
+// Deprecated: use NewNSDataDetectorWithCoder instead.
+var NewDataDetectorWithCoder = NewNSDataDetectorWithCoder
 
 // Returns an initialized NSRegularExpression instance with the specified
 // regular expression pattern and options.
@@ -214,12 +206,8 @@ func NewNSDataDetectorWithPatternOptionsError(pattern string, options NSRegularE
 	return NSDataDetectorFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSDataDetectorWithPatternOptionsError] instead.
-//
-//go:fix inline
-func NewDataDetectorWithPatternOptionsError(pattern string, options NSRegularExpressionOptions) (NSDataDetector, error) {
-	return NewNSDataDetectorWithPatternOptionsError(pattern, options)
-}
+// Deprecated: use NewNSDataDetectorWithPatternOptionsError instead.
+var NewDataDetectorWithPatternOptionsError = NewNSDataDetectorWithPatternOptionsError
 
 // Initializes and returns a data detector instance.
 //
@@ -256,12 +244,8 @@ func NewNSDataDetectorWithTypesError(checkingTypes NSTextCheckingTypes) (NSDataD
 	return NSDataDetectorFromID(rv), nil
 }
 
-// Deprecated: Use [NewNSDataDetectorWithTypesError] instead.
-//
-//go:fix inline
-func NewDataDetectorWithTypesError(checkingTypes NSTextCheckingTypes) (NSDataDetector, error) {
-	return NewNSDataDetectorWithTypesError(checkingTypes)
-}
+// Deprecated: use NewNSDataDetectorWithTypesError instead.
+var NewDataDetectorWithTypesError = NewNSDataDetectorWithTypesError
 
 // Initializes and returns a data detector instance.
 //

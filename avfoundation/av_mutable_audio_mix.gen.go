@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVMutableAudioMix] class.
@@ -44,10 +43,6 @@ func (ac AVMutableAudioMixClass) Alloc() AVMutableAudioMix {
 
 // An object that manages the input parameters for mixing audio tracks.
 //
-// # Input parameters
-//
-//   - [AVMutableAudioMix.SetInputParameters]: An array of input parameters for the mix.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMix
 type AVMutableAudioMix struct {
 	AVAudioMix
@@ -65,18 +60,9 @@ func AVMutableAudioMixFromID(id objc.ID) AVMutableAudioMix {
 
 // An interface definition for the [AVMutableAudioMix] class.
 //
-// # Input parameters
-//
-//   - [IAVMutableAudioMix.SetInputParameters]: An array of input parameters for the mix.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMix
 type IAVMutableAudioMix interface {
 	IAVAudioMix
-
-	// Topic: Input parameters
-
-	// An array of input parameters for the mix.
-	SetInputParameters(value []AVAudioMixInputParameters)
 }
 
 // Init initializes the instance.
@@ -98,12 +84,8 @@ func NewAVMutableAudioMix() AVMutableAudioMix {
 	return rv
 }
 
-// Deprecated: Use [NewAVMutableAudioMix] instead.
-//
-//go:fix inline
-func NewMutableAudioMix() AVMutableAudioMix {
-	return NewAVMutableAudioMix()
-}
+// Deprecated: use NewAVMutableAudioMix instead.
+var NewMutableAudioMix = NewAVMutableAudioMix
 
 // Returns a new mutable audio mix.
 //
@@ -115,11 +97,4 @@ func NewMutableAudioMix() AVMutableAudioMix {
 func (_AVMutableAudioMixClass AVMutableAudioMixClass) AudioMix() AVMutableAudioMix {
 	rv := objc.Send[objc.ID](objc.ID(_AVMutableAudioMixClass.class), objc.Sel("audioMix"))
 	return AVMutableAudioMixFromID(rv)
-}
-
-// SetInputParameters sets the inputParameters property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMix/inputParameters
-func (m AVMutableAudioMix) SetInputParameters(value []AVAudioMixInputParameters) {
-	objc.Send[struct{}](m.ID, objc.Sel("setInputParameters:"), objectivec.IObjectSliceToNSArray(value))
 }

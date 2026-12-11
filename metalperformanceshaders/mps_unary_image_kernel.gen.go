@@ -58,14 +58,9 @@ func (mc MPSUnaryImageKernelClass) Alloc() MPSUnaryImageKernel {
 //   - [MPSUnaryImageKernel.EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator]: This method attempts to apply a kernel in place on a texture.
 //   - [MPSUnaryImageKernel.EncodeToCommandBufferSourceImageDestinationImage]
 //   - [MPSUnaryImageKernel.EncodeToCommandBufferSourceTextureDestinationTexture]: Encodes a kernel into a command buffer, out of place.
-//   - [MPSUnaryImageKernel.SourceRegionForDestinationSize]: Determines the region of the source texture that will be read for an encode operation.
 //
 // # Properties
 //
-//   - [MPSUnaryImageKernel.Offset]: The position of the destination clip rectangle origin relative to the source buffer.
-//   - [MPSUnaryImageKernel.SetOffset]
-//   - [MPSUnaryImageKernel.ClipRect]: An optional clip rectangle to use when writing data. Only the pixels in the rectangle will be overwritten.
-//   - [MPSUnaryImageKernel.SetClipRect]
 //   - [MPSUnaryImageKernel.EdgeMode]: The edge mode to use when texture reads stray off the edge of an image.
 //   - [MPSUnaryImageKernel.SetEdgeMode]
 //
@@ -91,14 +86,9 @@ func MPSUnaryImageKernelFromID(id objc.ID) MPSUnaryImageKernel {
 //   - [IMPSUnaryImageKernel.EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator]: This method attempts to apply a kernel in place on a texture.
 //   - [IMPSUnaryImageKernel.EncodeToCommandBufferSourceImageDestinationImage]
 //   - [IMPSUnaryImageKernel.EncodeToCommandBufferSourceTextureDestinationTexture]: Encodes a kernel into a command buffer, out of place.
-//   - [IMPSUnaryImageKernel.SourceRegionForDestinationSize]: Determines the region of the source texture that will be read for an encode operation.
 //
 // # Properties
 //
-//   - [IMPSUnaryImageKernel.Offset]: The position of the destination clip rectangle origin relative to the source buffer.
-//   - [IMPSUnaryImageKernel.SetOffset]
-//   - [IMPSUnaryImageKernel.ClipRect]: An optional clip rectangle to use when writing data. Only the pixels in the rectangle will be overwritten.
-//   - [IMPSUnaryImageKernel.SetClipRect]
 //   - [IMPSUnaryImageKernel.EdgeMode]: The edge mode to use when texture reads stray off the edge of an image.
 //   - [IMPSUnaryImageKernel.SetEdgeMode]
 //
@@ -113,17 +103,9 @@ type IMPSUnaryImageKernel interface {
 	EncodeToCommandBufferSourceImageDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, destinationImage IMPSImage)
 	// Encodes a kernel into a command buffer, out of place.
 	EncodeToCommandBufferSourceTextureDestinationTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, destinationTexture metal.MTLTexture)
-	// Determines the region of the source texture that will be read for an encode operation.
-	SourceRegionForDestinationSize(destinationSize metal.MTLSize) MPSRegion
 
 	// Topic: Properties
 
-	// The position of the destination clip rectangle origin relative to the source buffer.
-	Offset() MPSOffset
-	SetOffset(value MPSOffset)
-	// An optional clip rectangle to use when writing data. Only the pixels in the rectangle will be overwritten.
-	ClipRect() metal.MTLRegion
-	SetClipRect(value metal.MTLRegion)
 	// The edge mode to use when texture reads stray off the edge of an image.
 	EdgeMode() MPSImageEdgeMode
 	SetEdgeMode(value MPSImageEdgeMode)
@@ -148,12 +130,8 @@ func NewMPSUnaryImageKernel() MPSUnaryImageKernel {
 	return rv
 }
 
-// Deprecated: Use [NewMPSUnaryImageKernel] instead.
-//
-//go:fix inline
-func NewUnaryImageKernel() MPSUnaryImageKernel {
-	return NewMPSUnaryImageKernel()
-}
+// Deprecated: use NewMPSUnaryImageKernel instead.
+var NewUnaryImageKernel = NewMPSUnaryImageKernel
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSUnaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSUnaryImageKernel {
@@ -162,12 +140,8 @@ func NewMPSUnaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSUnaryImage
 	return MPSUnaryImageKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSUnaryImageKernelWithCoder] instead.
-//
-//go:fix inline
-func NewUnaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSUnaryImageKernel {
-	return NewMPSUnaryImageKernelWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSUnaryImageKernelWithCoder instead.
+var NewUnaryImageKernelWithCoder = NewMPSUnaryImageKernelWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSUnaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSUnaryImageKernel {
@@ -176,12 +150,8 @@ func NewMPSUnaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device 
 	return MPSUnaryImageKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSUnaryImageKernelWithCoderDevice] instead.
-//
-//go:fix inline
-func NewUnaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSUnaryImageKernel {
-	return NewMPSUnaryImageKernelWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSUnaryImageKernelWithCoderDevice instead.
+var NewUnaryImageKernelWithCoderDevice = NewMPSUnaryImageKernelWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSUnaryImageKernelWithDevice(device metal.MTLDevice) MPSUnaryImageKernel {
@@ -190,12 +160,8 @@ func NewMPSUnaryImageKernelWithDevice(device metal.MTLDevice) MPSUnaryImageKerne
 	return MPSUnaryImageKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSUnaryImageKernelWithDevice] instead.
-//
-//go:fix inline
-func NewUnaryImageKernelWithDevice(device metal.MTLDevice) MPSUnaryImageKernel {
-	return NewMPSUnaryImageKernelWithDevice(device)
-}
+// Deprecated: use NewMPSUnaryImageKernelWithDevice instead.
+var NewUnaryImageKernelWithDevice = NewMPSUnaryImageKernelWithDevice
 
 // This method attempts to apply a kernel in place on a texture.
 //
@@ -254,7 +220,8 @@ func NewUnaryImageKernelWithDevice(device metal.MTLDevice) MPSUnaryImageKernel {
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/encode(commandBuffer:inPlaceTexture:fallbackCopyAllocator:)
 func (u MPSUnaryImageKernel) EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, texture *objc.ID, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool {
-	_block2, _ := NewMTLTextureMPSKernelMTLCommandBufferMTLTextureBlock(copyAllocator)
+	_block2, _cleanup2 := NewMTLTextureMPSKernelMTLCommandBufferMTLTextureBlock(copyAllocator)
+	defer _cleanup2()
 	rv := objc.Send[bool](u.ID, objc.Sel("encodeToCommandBuffer:inPlaceTexture:fallbackCopyAllocator:"), commandBuffer, texture, _block2)
 	return rv
 }
@@ -276,83 +243,6 @@ func (u MPSUnaryImageKernel) EncodeToCommandBufferSourceImageDestinationImage(co
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/encode(commandBuffer:sourceTexture:destinationTexture:)
 func (u MPSUnaryImageKernel) EncodeToCommandBufferSourceTextureDestinationTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, destinationTexture metal.MTLTexture) {
 	objc.Send[struct{}](u.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:"), commandBuffer, sourceTexture, destinationTexture)
-}
-
-// Determines the region of the source texture that will be read for an encode
-// operation.
-//
-// destinationSize: The size of the full virtual destination image.
-//
-// # Return Value
-//
-// The area in the virtual source image that will be read.
-//
-// # Discussion
-//
-// This method is used to determine which region of the source texture will be
-// read by the
-// [MPSUnaryImageKernel.EncodeToCommandBufferSourceTextureDestinationTexture]
-// method when the filter runs. This information may be needed if the source
-// image is broken into multiple textures. The size of the full (untiled)
-// destination image is provided. The region of the full (untiled) source
-// image that will be read is returned. You can then piece together an
-// appropriate texture containing that information for use in your tiled
-// context.
-//
-// This method will consult the [MPSUnaryImageKernel.Offset] and
-// [MPSUnaryImageKernel.ClipRect] properties to determine the full region read
-// by the function. Other properties, such as kernel height and width, will be
-// consulted as necessary. All properties should be set to their intended
-// values prior to calling this method.
-//
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/sourceRegion(destinationSize:)
-func (u MPSUnaryImageKernel) SourceRegionForDestinationSize(destinationSize metal.MTLSize) MPSRegion {
-	rv := objc.Send[MPSRegion](u.ID, objc.Sel("sourceRegionForDestinationSize:"), destinationSize)
-	return MPSRegion(rv)
-}
-
-// The position of the destination clip rectangle origin relative to the
-// source buffer.
-//
-// # Discussion
-//
-// The offset is defined to be the position of the `origin` value of
-// [MPSUnaryImageKernel.ClipRect], in source coordinates.
-//
-// The default value is `{0, 0, 0}`, indicating that the top left corners of
-// the clip rectangle and the source image align.
-//
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/offset
-func (u MPSUnaryImageKernel) Offset() MPSOffset {
-	rv := objc.Send[MPSOffset](u.ID, objc.Sel("offset"))
-	return MPSOffset(rv)
-}
-func (u MPSUnaryImageKernel) SetOffset(value MPSOffset) {
-	objc.Send[struct{}](u.ID, objc.Sel("setOffset:"), value)
-}
-
-// An optional clip rectangle to use when writing data. Only the pixels in the
-// rectangle will be overwritten.
-//
-// # Discussion
-//
-// This value indicates which part of the destination to overwrite. If the
-// clip rectangle does not lie completely within the destination image, then
-// the intersection between the clip rectangle and destination bounds is used
-// instead.
-//
-// The default value is [MPSRectNoClip], indicating that the entire image is
-// used.
-//
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/clipRect
-//
-// [MPSRectNoClip]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRectNoClip
-func (u MPSUnaryImageKernel) ClipRect() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](u.ID, objc.Sel("clipRect"))
-	return metal.MTLRegion(rv)
-}
-func (u MPSUnaryImageKernel) SetClipRect(value metal.MTLRegion) {
-	objc.Send[struct{}](u.ID, objc.Sel("setClipRect:"), value)
 }
 
 // The edge mode to use when texture reads stray off the edge of an image.

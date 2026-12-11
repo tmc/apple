@@ -355,12 +355,8 @@ func NewAVCaptureDeviceFormat() AVCaptureDeviceFormat {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureDeviceFormat] instead.
-//
-//go:fix inline
-func NewCaptureDeviceFormat() AVCaptureDeviceFormat {
-	return NewAVCaptureDeviceFormat()
-}
+// Deprecated: use NewAVCaptureDeviceFormat instead.
+var NewCaptureDeviceFormat = NewAVCaptureDeviceFormat
 
 // A Boolean value that indicates whether the format supports capturing
 // spatial video to a file.
@@ -773,15 +769,6 @@ func (c AVCaptureDeviceFormat) VideoFrameRateRangeForStudioLight() IAVFrameRateR
 func (c AVCaptureDeviceFormat) IsEdgeLightSupported() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isEdgeLightSupported"))
 	return rv
-}
-
-// IsEdgeLightSupportedChecked calls IsEdgeLightSupported if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (c AVCaptureDeviceFormat) IsEdgeLightSupportedChecked() (bool, error) {
-	if !objc.RespondsToSelector(c.ID, objc.Sel("isEdgeLightSupported")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "isEdgeLightSupported"}
-	}
-	return c.IsEdgeLightSupported(), nil
 }
 
 // The zoom factors at which this device transitions to secondary native

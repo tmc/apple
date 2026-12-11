@@ -328,12 +328,8 @@ func NewNSURLComponents() NSURLComponents {
 	return rv
 }
 
-// Deprecated: Use [NewNSURLComponents] instead.
-//
-//go:fix inline
-func NewURLComponents() NSURLComponents {
-	return NewNSURLComponents()
-}
+// Deprecated: use NewNSURLComponents instead.
+var NewURLComponents = NewNSURLComponents
 
 // Creates a URL components object by parsing a URL in string form.
 //
@@ -351,12 +347,8 @@ func NewNSURLComponentsWithString(URLString string) NSURLComponents {
 	return NSURLComponentsFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLComponentsWithString] instead.
-//
-//go:fix inline
-func NewURLComponentsWithString(URLString string) NSURLComponents {
-	return NewNSURLComponentsWithString(URLString)
-}
+// Deprecated: use NewNSURLComponentsWithString instead.
+var NewURLComponentsWithString = NewNSURLComponentsWithString
 
 // Creates a URL components instance from the provided string, optionally
 // IDNA- and percent-encoding any invalid characters.
@@ -379,12 +371,8 @@ func NewNSURLComponentsWithStringEncodingInvalidCharacters(URLString string, enc
 	return NSURLComponentsFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLComponentsWithStringEncodingInvalidCharacters] instead.
-//
-//go:fix inline
-func NewURLComponentsWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURLComponents {
-	return NewNSURLComponentsWithStringEncodingInvalidCharacters(URLString, encodingInvalidCharacters)
-}
+// Deprecated: use NewNSURLComponentsWithStringEncodingInvalidCharacters instead.
+var NewURLComponentsWithStringEncodingInvalidCharacters = NewNSURLComponentsWithStringEncodingInvalidCharacters
 
 // Creates a URL components object by parsing the URL from an [NSURL] object.
 //
@@ -408,12 +396,8 @@ func NewNSURLComponentsWithURLResolvingAgainstBaseURL(url INSURL, resolve bool) 
 	return NSURLComponentsFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLComponentsWithURLResolvingAgainstBaseURL] instead.
-//
-//go:fix inline
-func NewURLComponentsWithURLResolvingAgainstBaseURL(url INSURL, resolve bool) NSURLComponents {
-	return NewNSURLComponentsWithURLResolvingAgainstBaseURL(url, resolve)
-}
+// Deprecated: use NewNSURLComponentsWithURLResolvingAgainstBaseURL instead.
+var NewURLComponentsWithURLResolvingAgainstBaseURL = NewNSURLComponentsWithURLResolvingAgainstBaseURL
 
 // Creates a URL components object by parsing a URL in string form.
 //

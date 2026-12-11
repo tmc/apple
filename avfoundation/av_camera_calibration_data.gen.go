@@ -58,9 +58,7 @@ func (ac AVCameraCalibrationDataClass) Alloc() AVCameraCalibrationData {
 //
 // # Mapping pixels to scene geometry
 //
-//   - [AVCameraCalibrationData.IntrinsicMatrix]: A matrix that relates a camera’s internal properties to an ideal pinhole-camera model.
 //   - [AVCameraCalibrationData.IntrinsicMatrixReferenceDimensions]: The image dimensions to which the camera’s intrinsic matrix values are relative.
-//   - [AVCameraCalibrationData.ExtrinsicMatrix]: A matrix relating a camera’s position and orientation to a world or scene coordinate system.
 //   - [AVCameraCalibrationData.PixelSize]: The size, in millimeters, of one image pixel.
 //
 // # Correcting for lens distortion
@@ -89,9 +87,7 @@ func AVCameraCalibrationDataFromID(id objc.ID) AVCameraCalibrationData {
 //
 // # Mapping pixels to scene geometry
 //
-//   - [IAVCameraCalibrationData.IntrinsicMatrix]: A matrix that relates a camera’s internal properties to an ideal pinhole-camera model.
 //   - [IAVCameraCalibrationData.IntrinsicMatrixReferenceDimensions]: The image dimensions to which the camera’s intrinsic matrix values are relative.
-//   - [IAVCameraCalibrationData.ExtrinsicMatrix]: A matrix relating a camera’s position and orientation to a world or scene coordinate system.
 //   - [IAVCameraCalibrationData.PixelSize]: The size, in millimeters, of one image pixel.
 //
 // # Correcting for lens distortion
@@ -106,12 +102,8 @@ type IAVCameraCalibrationData interface {
 
 	// Topic: Mapping pixels to scene geometry
 
-	// A matrix that relates a camera’s internal properties to an ideal pinhole-camera model.
-	IntrinsicMatrix() [3][4]float32
 	// The image dimensions to which the camera’s intrinsic matrix values are relative.
 	IntrinsicMatrixReferenceDimensions() corefoundation.CGSize
-	// A matrix relating a camera’s position and orientation to a world or scene coordinate system.
-	ExtrinsicMatrix() [4][4]float32
 	// The size, in millimeters, of one image pixel.
 	PixelSize() float32
 
@@ -144,36 +136,8 @@ func NewAVCameraCalibrationData() AVCameraCalibrationData {
 	return rv
 }
 
-// Deprecated: Use [NewAVCameraCalibrationData] instead.
-//
-//go:fix inline
-func NewCameraCalibrationData() AVCameraCalibrationData {
-	return NewAVCameraCalibrationData()
-}
-
-// A matrix that relates a camera’s internal properties to an ideal
-// pinhole-camera model.
-//
-// # Discussion
-//
-// The intrinsic matrix allows you to transform 3D coordinates to 2D
-// coordinates on an image plane using the pinhole camera model. Equations
-// like the following commonly represent the intrinsic matrix as `K:`
-//
-// [media-2902623]
-//
-// The equation expresses all values in pixels. The values `fx` and `fy` are
-// the pixel focal length, and are identical for square pixels. The `ox` and
-// `oy` values are the offsets of the principal point, from the top-left
-// corner of the image frame. The principal point is relative to the top-left
-// corner of the top-left pixel. Each pixel value represents a sampled value
-// from the center of that pixel.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCameraCalibrationData/intrinsicMatrix
-func (c AVCameraCalibrationData) IntrinsicMatrix() [3][4]float32 {
-	rv := objc.Send[[3][4]float32](c.ID, objc.Sel("intrinsicMatrix"))
-	return [3][4]float32(rv)
-}
+// Deprecated: use NewAVCameraCalibrationData instead.
+var NewCameraCalibrationData = NewAVCameraCalibrationData
 
 // The image dimensions to which the camera’s intrinsic matrix values are
 // relative.
@@ -188,27 +152,6 @@ func (c AVCameraCalibrationData) IntrinsicMatrix() [3][4]float32 {
 func (c AVCameraCalibrationData) IntrinsicMatrixReferenceDimensions() corefoundation.CGSize {
 	rv := objc.Send[corefoundation.CGSize](c.ID, objc.Sel("intrinsicMatrixReferenceDimensions"))
 	return corefoundation.CGSize(rv)
-}
-
-// A matrix relating a camera’s position and orientation to a world or scene
-// coordinate system.
-//
-// # Discussion
-//
-// The extrinsic matrix consists of a unitless 3 x 3 rotation matrix ([R]) on
-// the left and a 3 x 1 column vector translation (`t`) on the right. The
-// translation vector’s units are millimeters.
-//
-// [media-2902624]
-//
-// The camera’s pose is expressed with respect to a reference camera
-// (camera-to-world view). If the rotation matrix is an identity matrix, then
-// this camera is the reference camera.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCameraCalibrationData/extrinsicMatrix
-func (c AVCameraCalibrationData) ExtrinsicMatrix() [4][4]float32 {
-	rv := objc.Send[[4][4]float32](c.ID, objc.Sel("extrinsicMatrix"))
-	return [4][4]float32(rv)
 }
 
 // The size, in millimeters, of one image pixel.
@@ -238,8 +181,8 @@ func (c AVCameraCalibrationData) PixelSize() float32 {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCameraCalibrationData/lensDistortionLookupTable
 func (c AVCameraCalibrationData) LensDistortionLookupTable() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("lensDistortionLookupTable"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("lensDistortionLookupTable"))
+	return foundation.NSData(rv)
 }
 
 // A map of floating-point values describing radial distortions for use in
@@ -255,8 +198,8 @@ func (c AVCameraCalibrationData) LensDistortionLookupTable() foundation.NSData {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCameraCalibrationData/inverseLensDistortionLookupTable
 func (c AVCameraCalibrationData) InverseLensDistortionLookupTable() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("inverseLensDistortionLookupTable"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("inverseLensDistortionLookupTable"))
+	return foundation.NSData(rv)
 }
 
 // The offset of the distortion center of the camera lens from the top-left

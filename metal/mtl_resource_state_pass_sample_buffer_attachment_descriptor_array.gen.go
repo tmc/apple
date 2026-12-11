@@ -101,12 +101,8 @@ func NewMTLResourceStatePassSampleBufferAttachmentDescriptorArray() MTLResourceS
 	return rv
 }
 
-// Deprecated: Use [NewMTLResourceStatePassSampleBufferAttachmentDescriptorArray] instead.
-//
-//go:fix inline
-func NewResourceStatePassSampleBufferAttachmentDescriptorArray() MTLResourceStatePassSampleBufferAttachmentDescriptorArray {
-	return NewMTLResourceStatePassSampleBufferAttachmentDescriptorArray()
-}
+// Deprecated: use NewMTLResourceStatePassSampleBufferAttachmentDescriptorArray instead.
+var NewResourceStatePassSampleBufferAttachmentDescriptorArray = NewMTLResourceStatePassSampleBufferAttachmentDescriptorArray
 
 // Returns the descriptor object for the specified sample buffer attachment.
 //

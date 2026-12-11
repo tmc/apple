@@ -109,12 +109,8 @@ func NewAUAudioUnitV2Bridge() AUAudioUnitV2Bridge {
 	return rv
 }
 
-// Deprecated: Use [NewAUAudioUnitV2Bridge] instead.
-//
-//go:fix inline
-func NewAudioUnitV2Bridge() AUAudioUnitV2Bridge {
-	return NewAUAudioUnitV2Bridge()
-}
+// Deprecated: use NewAUAudioUnitV2Bridge instead.
+var NewAudioUnitV2Bridge = NewAUAudioUnitV2Bridge
 
 // Synchronously initializes a new audio unit object.
 //
@@ -147,12 +143,8 @@ func NewAUAudioUnitV2BridgeWithComponentDescriptionError(componentDescription Au
 	return AUAudioUnitV2BridgeFromID(rv), nil
 }
 
-// Deprecated: Use [NewAUAudioUnitV2BridgeWithComponentDescriptionError] instead.
-//
-//go:fix inline
-func NewAudioUnitV2BridgeWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnitV2Bridge, error) {
-	return NewAUAudioUnitV2BridgeWithComponentDescriptionError(componentDescription)
-}
+// Deprecated: use NewAUAudioUnitV2BridgeWithComponentDescriptionError instead.
+var NewAudioUnitV2BridgeWithComponentDescriptionError = NewAUAudioUnitV2BridgeWithComponentDescriptionError
 
 // Synchronously initializes a new audio unit object.
 //
@@ -187,12 +179,8 @@ func NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescrip
 	return AUAudioUnitV2BridgeFromID(rv), nil
 }
 
-// Deprecated: Use [NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError] instead.
-//
-//go:fix inline
-func NewAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnitV2Bridge, error) {
-	return NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescription, options)
-}
+// Deprecated: use NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError instead.
+var NewAudioUnitV2BridgeWithComponentDescriptionOptionsError = NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitV2Bridge/audioUnit
 func (a AUAudioUnitV2Bridge) AudioUnit() AudioUnit {

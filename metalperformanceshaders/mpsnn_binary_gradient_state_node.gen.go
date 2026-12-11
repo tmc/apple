@@ -86,9 +86,5 @@ func NewMPSNNBinaryGradientStateNode() MPSNNBinaryGradientStateNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNBinaryGradientStateNode] instead.
-//
-//go:fix inline
-func NewBinaryGradientStateNode() MPSNNBinaryGradientStateNode {
-	return NewMPSNNBinaryGradientStateNode()
-}
+// Deprecated: use NewMPSNNBinaryGradientStateNode instead.
+var NewBinaryGradientStateNode = NewMPSNNBinaryGradientStateNode

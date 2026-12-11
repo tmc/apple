@@ -6,8 +6,6 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/coregraphics"
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -61,14 +59,6 @@ func (ac AVCaptionRendererClass) Alloc() AVCaptionRenderer {
 //   - [AVCaptionRenderer.Bounds]: The drawing bounds of caption scenes.
 //   - [AVCaptionRenderer.SetBounds]
 //
-// # Determining scene changes
-//
-//   - [AVCaptionRenderer.CaptionSceneChangesInRange]: Determine render time ranges within an enclosing time range to account for visual changes among captions.
-//
-// # Rendering a caption
-//
-//   - [AVCaptionRenderer.RenderInContextForTime]: Draw the captions for the time you specify.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer
 type AVCaptionRenderer struct {
 	objectivec.Object
@@ -93,14 +83,6 @@ func AVCaptionRendererFromID(id objc.ID) AVCaptionRenderer {
 //   - [IAVCaptionRenderer.Bounds]: The drawing bounds of caption scenes.
 //   - [IAVCaptionRenderer.SetBounds]
 //
-// # Determining scene changes
-//
-//   - [IAVCaptionRenderer.CaptionSceneChangesInRange]: Determine render time ranges within an enclosing time range to account for visual changes among captions.
-//
-// # Rendering a caption
-//
-//   - [IAVCaptionRenderer.RenderInContextForTime]: Draw the captions for the time you specify.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer
 type IAVCaptionRenderer interface {
 	objectivec.IObject
@@ -113,16 +95,6 @@ type IAVCaptionRenderer interface {
 	// The drawing bounds of caption scenes.
 	Bounds() corefoundation.CGRect
 	SetBounds(value corefoundation.CGRect)
-
-	// Topic: Determining scene changes
-
-	// Determine render time ranges within an enclosing time range to account for visual changes among captions.
-	CaptionSceneChangesInRange(consideredTimeRange coremedia.CMTimeRange) []AVCaptionRendererScene
-
-	// Topic: Rendering a caption
-
-	// Draw the captions for the time you specify.
-	RenderInContextForTime(ctx coregraphics.CGContextRef, time coremedia.CMTime)
 }
 
 // Init initializes the instance.
@@ -144,41 +116,8 @@ func NewAVCaptionRenderer() AVCaptionRenderer {
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptionRenderer] instead.
-//
-//go:fix inline
-func NewCaptionRenderer() AVCaptionRenderer {
-	return NewAVCaptionRenderer()
-}
-
-// Determine render time ranges within an enclosing time range to account for
-// visual changes among captions.
-//
-// consideredTimeRange: The time range to consider for rendering.
-//
-// # Return Value
-//
-// An array of render scenes for the time range, or an empty array if there
-// are none.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer/captionSceneChanges(in:)
-func (c AVCaptionRenderer) CaptionSceneChangesInRange(consideredTimeRange coremedia.CMTimeRange) []AVCaptionRendererScene {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("captionSceneChangesInRange:"), consideredTimeRange)
-	return objc.ConvertSlice(rv, func(id objc.ID) AVCaptionRendererScene {
-		return AVCaptionRendererSceneFromID(id)
-	})
-}
-
-// Draw the captions for the time you specify.
-//
-// ctx: The drawing content.
-//
-// time: The time value for which the system draws the captions.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer/render(in:for:)
-func (c AVCaptionRenderer) RenderInContextForTime(ctx coregraphics.CGContextRef, time coremedia.CMTime) {
-	objc.Send[struct{}](c.ID, objc.Sel("renderInContext:forTime:"), ctx, time)
-}
+// Deprecated: use NewAVCaptionRenderer instead.
+var NewCaptionRenderer = NewAVCaptionRenderer
 
 // profileID: The identifier of the accessibility profile to use for caption appearance.
 // Profile IDs can be obtained from MACaptionAppearanceCopyProfileIDs(). This
@@ -208,18 +147,8 @@ func (c AVCaptionRenderer) RenderInContextForTime(ctx coregraphics.CGContextRef,
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer/captionPreview(forProfileID:extendedLanguageTag:renderSize:)
 func (_AVCaptionRendererClass AVCaptionRendererClass) CaptionPreviewForProfileIDExtendedLanguageTagRenderSize(profileID string, extendedLanguageTag string, renderSize corefoundation.CGSize) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](objc.ID(_AVCaptionRendererClass.class), objc.Sel("captionPreviewForProfileID:extendedLanguageTag:renderSize:"), objc.String(profileID), objc.String(extendedLanguageTag), renderSize)
-	return foundation.NSAttributedStringFromID(rv)
-}
-
-// CaptionPreviewForProfileIDExtendedLanguageTagRenderSizeChecked calls CaptionPreviewForProfileIDExtendedLanguageTagRenderSize if the receiver responds to captionPreviewForProfileID:extendedLanguageTag:renderSize:.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (_AVCaptionRendererClass AVCaptionRendererClass) CaptionPreviewForProfileIDExtendedLanguageTagRenderSizeChecked(profileID string, extendedLanguageTag string, renderSize corefoundation.CGSize) (foundation.NSAttributedString, error) {
-	if !objc.RespondsToSelector(objc.ID(_AVCaptionRendererClass.class), objc.Sel("captionPreviewForProfileID:extendedLanguageTag:renderSize:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "captionPreviewForProfileID:extendedLanguageTag:renderSize:"}
-		return foundation.NSAttributedString{}, err
-	}
-	return _AVCaptionRendererClass.CaptionPreviewForProfileIDExtendedLanguageTagRenderSize(profileID, extendedLanguageTag, renderSize), nil
+	rv := objc.Send[foundation.NSAttributedString](objc.ID(_AVCaptionRendererClass.class), objc.Sel("captionPreviewForProfileID:extendedLanguageTag:renderSize:"), objc.String(profileID), objc.String(extendedLanguageTag), renderSize)
+	return foundation.NSAttributedString(rv)
 }
 
 // The captions to render.

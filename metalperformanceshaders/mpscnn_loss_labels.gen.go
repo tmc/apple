@@ -49,8 +49,6 @@ func (mc MPSCNNLossLabelsClass) Alloc() MPSCNNLossLabels {
 // # Initializers
 //
 //   - [MPSCNNLossLabels.InitWithDeviceLabelsDescriptor]
-//   - [MPSCNNLossLabels.InitWithDeviceLossImageSizeLabelsDescriptorWeightsDescriptor]
-//   - [MPSCNNLossLabels.InitWithDeviceLossImageSizeLabelsImageWeightsImage]
 //
 // # Instance Methods
 //
@@ -79,8 +77,6 @@ func MPSCNNLossLabelsFromID(id objc.ID) MPSCNNLossLabels {
 // # Initializers
 //
 //   - [IMPSCNNLossLabels.InitWithDeviceLabelsDescriptor]
-//   - [IMPSCNNLossLabels.InitWithDeviceLossImageSizeLabelsDescriptorWeightsDescriptor]
-//   - [IMPSCNNLossLabels.InitWithDeviceLossImageSizeLabelsImageWeightsImage]
 //
 // # Instance Methods
 //
@@ -95,8 +91,6 @@ type IMPSCNNLossLabels interface {
 	// Topic: Initializers
 
 	InitWithDeviceLabelsDescriptor(device metal.MTLDevice, labelsDescriptor IMPSCNNLossDataDescriptor) MPSCNNLossLabels
-	InitWithDeviceLossImageSizeLabelsDescriptorWeightsDescriptor(device metal.MTLDevice, lossImageSize metal.MTLSize, labelsDescriptor IMPSCNNLossDataDescriptor, weightsDescriptor IMPSCNNLossDataDescriptor) MPSCNNLossLabels
-	InitWithDeviceLossImageSizeLabelsImageWeightsImage(device metal.MTLDevice, lossImageSize metal.MTLSize, labelsImage IMPSImage, weightsImage IMPSImage) MPSCNNLossLabels
 
 	// Topic: Instance Methods
 
@@ -124,12 +118,8 @@ func NewMPSCNNLossLabels() MPSCNNLossLabels {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNLossLabels] instead.
-//
-//go:fix inline
-func NewCNNLossLabels() MPSCNNLossLabels {
-	return NewMPSCNNLossLabels()
-}
+// Deprecated: use NewMPSCNNLossLabels instead.
+var NewCNNLossLabels = NewMPSCNNLossLabels
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSCNNLossLabelsWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNLossLabels {
@@ -138,12 +128,8 @@ func NewMPSCNNLossLabelsWithDeviceBufferSize(device metal.MTLDevice, bufferSize 
 	return MPSCNNLossLabelsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNLossLabelsWithDeviceBufferSize] instead.
-//
-//go:fix inline
-func NewCNNLossLabelsWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNLossLabels {
-	return NewMPSCNNLossLabelsWithDeviceBufferSize(device, bufferSize)
-}
+// Deprecated: use NewMPSCNNLossLabelsWithDeviceBufferSize instead.
+var NewCNNLossLabelsWithDeviceBufferSize = NewMPSCNNLossLabelsWithDeviceBufferSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossLabels/init(device:labelsDescriptor:)
 func NewMPSCNNLossLabelsWithDeviceLabelsDescriptor(device metal.MTLDevice, labelsDescriptor IMPSCNNLossDataDescriptor) MPSCNNLossLabels {
@@ -152,40 +138,8 @@ func NewMPSCNNLossLabelsWithDeviceLabelsDescriptor(device metal.MTLDevice, label
 	return MPSCNNLossLabelsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNLossLabelsWithDeviceLabelsDescriptor] instead.
-//
-//go:fix inline
-func NewCNNLossLabelsWithDeviceLabelsDescriptor(device metal.MTLDevice, labelsDescriptor IMPSCNNLossDataDescriptor) MPSCNNLossLabels {
-	return NewMPSCNNLossLabelsWithDeviceLabelsDescriptor(device, labelsDescriptor)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossLabels/init(device:lossImageSize:labelsDescriptor:weightsDescriptor:)
-func NewMPSCNNLossLabelsWithDeviceLossImageSizeLabelsDescriptorWeightsDescriptor(device metal.MTLDevice, lossImageSize metal.MTLSize, labelsDescriptor IMPSCNNLossDataDescriptor, weightsDescriptor IMPSCNNLossDataDescriptor) MPSCNNLossLabels {
-	instance := getMPSCNNLossLabelsClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:lossImageSize:labelsDescriptor:weightsDescriptor:"), device, lossImageSize, labelsDescriptor, weightsDescriptor)
-	return MPSCNNLossLabelsFromID(rv)
-}
-
-// Deprecated: Use [NewMPSCNNLossLabelsWithDeviceLossImageSizeLabelsDescriptorWeightsDescriptor] instead.
-//
-//go:fix inline
-func NewCNNLossLabelsWithDeviceLossImageSizeLabelsDescriptorWeightsDescriptor(device metal.MTLDevice, lossImageSize metal.MTLSize, labelsDescriptor IMPSCNNLossDataDescriptor, weightsDescriptor IMPSCNNLossDataDescriptor) MPSCNNLossLabels {
-	return NewMPSCNNLossLabelsWithDeviceLossImageSizeLabelsDescriptorWeightsDescriptor(device, lossImageSize, labelsDescriptor, weightsDescriptor)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossLabels/init(device:lossImageSize:labelsImage:weightsImage:)
-func NewMPSCNNLossLabelsWithDeviceLossImageSizeLabelsImageWeightsImage(device metal.MTLDevice, lossImageSize metal.MTLSize, labelsImage IMPSImage, weightsImage IMPSImage) MPSCNNLossLabels {
-	instance := getMPSCNNLossLabelsClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:lossImageSize:labelsImage:weightsImage:"), device, lossImageSize, labelsImage, weightsImage)
-	return MPSCNNLossLabelsFromID(rv)
-}
-
-// Deprecated: Use [NewMPSCNNLossLabelsWithDeviceLossImageSizeLabelsImageWeightsImage] instead.
-//
-//go:fix inline
-func NewCNNLossLabelsWithDeviceLossImageSizeLabelsImageWeightsImage(device metal.MTLDevice, lossImageSize metal.MTLSize, labelsImage IMPSImage, weightsImage IMPSImage) MPSCNNLossLabels {
-	return NewMPSCNNLossLabelsWithDeviceLossImageSizeLabelsImageWeightsImage(device, lossImageSize, labelsImage, weightsImage)
-}
+// Deprecated: use NewMPSCNNLossLabelsWithDeviceLabelsDescriptor instead.
+var NewCNNLossLabelsWithDeviceLabelsDescriptor = NewMPSCNNLossLabelsWithDeviceLabelsDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSCNNLossLabelsWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNLossLabels {
@@ -194,12 +148,8 @@ func NewMPSCNNLossLabelsWithDeviceResourceList(device metal.MTLDevice, resourceL
 	return MPSCNNLossLabelsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNLossLabelsWithDeviceResourceList] instead.
-//
-//go:fix inline
-func NewCNNLossLabelsWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNLossLabels {
-	return NewMPSCNNLossLabelsWithDeviceResourceList(device, resourceList)
-}
+// Deprecated: use NewMPSCNNLossLabelsWithDeviceResourceList instead.
+var NewCNNLossLabelsWithDeviceResourceList = NewMPSCNNLossLabelsWithDeviceResourceList
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSCNNLossLabelsWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNLossLabels {
@@ -208,12 +158,8 @@ func NewMPSCNNLossLabelsWithDeviceTextureDescriptor(device metal.MTLDevice, desc
 	return MPSCNNLossLabelsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNLossLabelsWithDeviceTextureDescriptor] instead.
-//
-//go:fix inline
-func NewCNNLossLabelsWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNLossLabels {
-	return NewMPSCNNLossLabelsWithDeviceTextureDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSCNNLossLabelsWithDeviceTextureDescriptor instead.
+var NewCNNLossLabelsWithDeviceTextureDescriptor = NewMPSCNNLossLabelsWithDeviceTextureDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSCNNLossLabelsWithResource(resource metal.MTLResource) MPSCNNLossLabels {
@@ -222,12 +168,8 @@ func NewMPSCNNLossLabelsWithResource(resource metal.MTLResource) MPSCNNLossLabel
 	return MPSCNNLossLabelsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNLossLabelsWithResource] instead.
-//
-//go:fix inline
-func NewCNNLossLabelsWithResource(resource metal.MTLResource) MPSCNNLossLabels {
-	return NewMPSCNNLossLabelsWithResource(resource)
-}
+// Deprecated: use NewMPSCNNLossLabelsWithResource instead.
+var NewCNNLossLabelsWithResource = NewMPSCNNLossLabelsWithResource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSCNNLossLabelsWithResources(resources []objectivec.IObject) MPSCNNLossLabels {
@@ -236,28 +178,12 @@ func NewMPSCNNLossLabelsWithResources(resources []objectivec.IObject) MPSCNNLoss
 	return MPSCNNLossLabelsFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNLossLabelsWithResources] instead.
-//
-//go:fix inline
-func NewCNNLossLabelsWithResources(resources []objectivec.IObject) MPSCNNLossLabels {
-	return NewMPSCNNLossLabelsWithResources(resources)
-}
+// Deprecated: use NewMPSCNNLossLabelsWithResources instead.
+var NewCNNLossLabelsWithResources = NewMPSCNNLossLabelsWithResources
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossLabels/init(device:labelsDescriptor:)
 func (c MPSCNNLossLabels) InitWithDeviceLabelsDescriptor(device metal.MTLDevice, labelsDescriptor IMPSCNNLossDataDescriptor) MPSCNNLossLabels {
 	rv := objc.Send[MPSCNNLossLabels](c.ID, objc.Sel("initWithDevice:labelsDescriptor:"), device, labelsDescriptor)
-	return rv
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossLabels/init(device:lossImageSize:labelsDescriptor:weightsDescriptor:)
-func (c MPSCNNLossLabels) InitWithDeviceLossImageSizeLabelsDescriptorWeightsDescriptor(device metal.MTLDevice, lossImageSize metal.MTLSize, labelsDescriptor IMPSCNNLossDataDescriptor, weightsDescriptor IMPSCNNLossDataDescriptor) MPSCNNLossLabels {
-	rv := objc.Send[MPSCNNLossLabels](c.ID, objc.Sel("initWithDevice:lossImageSize:labelsDescriptor:weightsDescriptor:"), device, lossImageSize, labelsDescriptor, weightsDescriptor)
-	return rv
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossLabels/init(device:lossImageSize:labelsImage:weightsImage:)
-func (c MPSCNNLossLabels) InitWithDeviceLossImageSizeLabelsImageWeightsImage(device metal.MTLDevice, lossImageSize metal.MTLSize, labelsImage IMPSImage, weightsImage IMPSImage) MPSCNNLossLabels {
-	rv := objc.Send[MPSCNNLossLabels](c.ID, objc.Sel("initWithDevice:lossImageSize:labelsImage:weightsImage:"), device, lossImageSize, labelsImage, weightsImage)
 	return rv
 }
 

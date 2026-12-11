@@ -47,8 +47,7 @@ func (ac AXNumericDataAxisDescriptorClass) Alloc() AXNumericDataAxisDescriptor {
 //
 // # Specifying the value description
 //
-//   - [AXNumericDataAxisDescriptor.ValueDescriptionProvider]: A description to speak for a particular data value on the axis.
-//   - [AXNumericDataAxisDescriptor.SetValueDescriptionProvider]
+//   - [AXNumericDataAxisDescriptor.SetValueDescriptionProvider]: A description to speak for a particular data value on the axis.
 //
 // # Configuring the axis scale
 //
@@ -79,8 +78,7 @@ func AXNumericDataAxisDescriptorFromID(id objc.ID) AXNumericDataAxisDescriptor {
 //
 // # Specifying the value description
 //
-//   - [IAXNumericDataAxisDescriptor.ValueDescriptionProvider]: A description to speak for a particular data value on the axis.
-//   - [IAXNumericDataAxisDescriptor.SetValueDescriptionProvider]
+//   - [IAXNumericDataAxisDescriptor.SetValueDescriptionProvider]: A description to speak for a particular data value on the axis.
 //
 // # Configuring the axis scale
 //
@@ -99,7 +97,6 @@ type IAXNumericDataAxisDescriptor interface {
 	// Topic: Specifying the value description
 
 	// A description to speak for a particular data value on the axis.
-	ValueDescriptionProvider() StringFloat64Handler
 	SetValueDescriptionProvider(value StringFloat64Handler)
 
 	// Topic: Configuring the axis scale
@@ -153,8 +150,8 @@ func NewAXNumericDataAxisDescriptor() AXNumericDataAxisDescriptor {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXDataAxisDescriptor/attributedTitle
 func (a AXNumericDataAxisDescriptor) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](a.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedString(rv)
 }
 
 // Creates a numeric data axis with the specified attributed title, lower
@@ -163,7 +160,8 @@ func (a AXNumericDataAxisDescriptor) AttributedTitle() foundation.NSAttributedSt
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXNumericDataAxisDescriptor/initWithAttributedTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:
 func (a AXNumericDataAxisDescriptor) InitWithAttributedTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider(attributedTitle foundation.NSAttributedString, lowerbound float64, upperBound float64, gridlinePositions []foundation.NSNumber, valueDescriptionProvider StringFloat64Handler) AXNumericDataAxisDescriptor {
-	_block4, _ := NewStringFloat64Block(valueDescriptionProvider)
+	_block4, _cleanup4 := NewStringFloat64Block(valueDescriptionProvider)
+	defer _cleanup4()
 	rv := objc.Send[AXNumericDataAxisDescriptor](a.ID, objc.Sel("initWithAttributedTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:"), attributedTitle, lowerbound, upperBound, gridlinePositions, _block4)
 	return rv
 }
@@ -174,7 +172,8 @@ func (a AXNumericDataAxisDescriptor) InitWithAttributedTitleLowerBoundUpperBound
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXNumericDataAxisDescriptor/initWithTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:
 func (a AXNumericDataAxisDescriptor) InitWithTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider(title string, lowerbound float64, upperBound float64, gridlinePositions []foundation.NSNumber, valueDescriptionProvider StringFloat64Handler) AXNumericDataAxisDescriptor {
-	_block4, _ := NewStringFloat64Block(valueDescriptionProvider)
+	_block4, _cleanup4 := NewStringFloat64Block(valueDescriptionProvider)
+	defer _cleanup4()
 	rv := objc.Send[AXNumericDataAxisDescriptor](a.ID, objc.Sel("initWithTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:"), objc.String(title), lowerbound, upperBound, gridlinePositions, _block4)
 	return rv
 }
@@ -195,11 +194,6 @@ func (a AXNumericDataAxisDescriptor) Title() string {
 // include units, dates, times, and more.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXNumericDataAxisDescriptor/valueDescriptionProvider
-func (a AXNumericDataAxisDescriptor) ValueDescriptionProvider() StringFloat64Handler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("valueDescriptionProvider"))
-	_ = rv
-	return nil
-}
 func (a AXNumericDataAxisDescriptor) SetValueDescriptionProvider(value StringFloat64Handler) {
 	block, cleanup := NewStringFloat64Block(value)
 	defer cleanup()

@@ -568,12 +568,8 @@ func NewNSCalendar() NSCalendar {
 	return rv
 }
 
-// Deprecated: Use [NewNSCalendar] instead.
-//
-//go:fix inline
-func NewCalendar() NSCalendar {
-	return NewNSCalendar()
-}
+// Deprecated: use NewNSCalendar instead.
+var NewCalendar = NewNSCalendar
 
 // Initializes a calendar according to a given identifier.
 //
@@ -593,12 +589,8 @@ func NewNSCalendarWithCalendarIdentifier(ident NSCalendarIdentifier) NSCalendar 
 	return NSCalendarFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarWithCalendarIdentifier] instead.
-//
-//go:fix inline
-func NewCalendarWithCalendarIdentifier(ident NSCalendarIdentifier) NSCalendar {
-	return NewNSCalendarWithCalendarIdentifier(ident)
-}
+// Deprecated: use NewNSCalendarWithCalendarIdentifier instead.
+var NewCalendarWithCalendarIdentifier = NewNSCalendarWithCalendarIdentifier
 
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/init(coder:)
 func NewNSCalendarWithCoder(coder INSCoder) NSCalendar {
@@ -607,12 +599,8 @@ func NewNSCalendarWithCoder(coder INSCoder) NSCalendar {
 	return NSCalendarFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarWithCoder] instead.
-//
-//go:fix inline
-func NewCalendarWithCoder(coder INSCoder) NSCalendar {
-	return NewNSCalendarWithCoder(coder)
-}
+// Deprecated: use NewNSCalendarWithCoder instead.
+var NewCalendarWithCoder = NewNSCalendarWithCoder
 
 // Creates a new calendar specified by a given identifier.
 //
@@ -635,12 +623,8 @@ func NewNSCalendarWithIdentifier(calendarIdentifierConstant NSCalendarIdentifier
 	return NSCalendarFromID(rv)
 }
 
-// Deprecated: Use [NewNSCalendarWithIdentifier] instead.
-//
-//go:fix inline
-func NewCalendarWithIdentifier(calendarIdentifierConstant NSCalendarIdentifier) NSCalendar {
-	return NewNSCalendarWithIdentifier(calendarIdentifierConstant)
-}
+// Deprecated: use NewNSCalendarWithIdentifier instead.
+var NewCalendarWithIdentifier = NewNSCalendarWithIdentifier
 
 // Initializes a calendar according to a given identifier.
 //

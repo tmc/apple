@@ -161,12 +161,8 @@ func NewAVAssetResourceLoadingRequest() AVAssetResourceLoadingRequest {
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetResourceLoadingRequest] instead.
-//
-//go:fix inline
-func NewAssetResourceLoadingRequest() AVAssetResourceLoadingRequest {
-	return NewAVAssetResourceLoadingRequest()
-}
+// Deprecated: use NewAVAssetResourceLoadingRequest instead.
+var NewAssetResourceLoadingRequest = NewAVAssetResourceLoadingRequest
 
 // Causes the receiver to treat the processing of the request as complete.
 //
@@ -211,8 +207,8 @@ func (a AVAssetResourceLoadingRequest) FinishLoadingWithError(error_ foundation.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingRequest/request
 func (a AVAssetResourceLoadingRequest) Request() foundation.NSURLRequest {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("request"))
-	return foundation.NSURLRequestFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURLRequest](a.ID, objc.Sel("request"))
+	return foundation.NSURLRequest(rv)
 }
 
 // The asset resource requestor that made the request.
@@ -265,8 +261,8 @@ func (a AVAssetResourceLoadingRequest) DataRequest() IAVAssetResourceLoadingData
 //
 // [NSURLRequest]: https://developer.apple.com/documentation/Foundation/NSURLRequest
 func (a AVAssetResourceLoadingRequest) Redirect() foundation.NSURLRequest {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("redirect"))
-	return foundation.NSURLRequestFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURLRequest](a.ID, objc.Sel("redirect"))
+	return foundation.NSURLRequest(rv)
 }
 func (a AVAssetResourceLoadingRequest) SetRedirect(value foundation.NSURLRequest) {
 	objc.Send[struct{}](a.ID, objc.Sel("setRedirect:"), value)
@@ -284,8 +280,8 @@ func (a AVAssetResourceLoadingRequest) SetRedirect(value foundation.NSURLRequest
 //
 // [URLResponse]: https://developer.apple.com/documentation/Foundation/URLResponse
 func (a AVAssetResourceLoadingRequest) Response() foundation.URLResponse {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("response"))
-	return foundation.URLResponseFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURLResponse](a.ID, objc.Sel("response"))
+	return foundation.URLResponse(rv)
 }
 func (a AVAssetResourceLoadingRequest) SetResponse(value foundation.URLResponse) {
 	objc.Send[struct{}](a.ID, objc.Sel("setResponse:"), value)
@@ -312,12 +308,10 @@ func (a AVAssetResourceLoadingRequest) IsCancelled() bool {
 //
 // The value of this property is false initially. The value changes to true
 // when the delegate object handling the request calls the
-// [finishLoading(with:data:redirect:)] or
+// [AVAssetResourceLoadingRequest.FinishLoadingWithResponseDataRedirect] or
 // [AVAssetResourceLoadingRequest.FinishLoadingWithError] method.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingRequest/isFinished
-//
-// [finishLoading(with:data:redirect:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingRequest/finishLoading(with:data:redirect:)
 func (a AVAssetResourceLoadingRequest) IsFinished() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("isFinished"))
 	return rv

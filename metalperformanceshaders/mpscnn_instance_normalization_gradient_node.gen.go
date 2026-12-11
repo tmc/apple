@@ -98,12 +98,8 @@ func NewMPSCNNInstanceNormalizationGradientNode() MPSCNNInstanceNormalizationGra
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNInstanceNormalizationGradientNode] instead.
-//
-//go:fix inline
-func NewCNNInstanceNormalizationGradientNode() MPSCNNInstanceNormalizationGradientNode {
-	return NewMPSCNNInstanceNormalizationGradientNode()
-}
+// Deprecated: use NewMPSCNNInstanceNormalizationGradientNode instead.
+var NewCNNInstanceNormalizationGradientNode = NewMPSCNNInstanceNormalizationGradientNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func NewMPSCNNInstanceNormalizationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNInstanceNormalizationGradientNode {
@@ -112,12 +108,8 @@ func NewMPSCNNInstanceNormalizationGradientNodeWithSourceGradientSourceImageGrad
 	return MPSCNNInstanceNormalizationGradientNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNInstanceNormalizationGradientNodeWithSourceGradientSourceImageGradientState] instead.
-//
-//go:fix inline
-func NewCNNInstanceNormalizationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNInstanceNormalizationGradientNode {
-	return NewMPSCNNInstanceNormalizationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient, sourceImage, gradientState)
-}
+// Deprecated: use NewMPSCNNInstanceNormalizationGradientNodeWithSourceGradientSourceImageGradientState instead.
+var NewCNNInstanceNormalizationGradientNodeWithSourceGradientSourceImageGradientState = NewMPSCNNInstanceNormalizationGradientNodeWithSourceGradientSourceImageGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func (c MPSCNNInstanceNormalizationGradientNode) InitWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNInstanceNormalizationGradientNode {

@@ -187,12 +187,8 @@ func NewIOBluetoothSDPServiceRecord() IOBluetoothSDPServiceRecord {
 	return rv
 }
 
-// Deprecated: Use [NewIOBluetoothSDPServiceRecord] instead.
-//
-//go:fix inline
-func NewBluetoothSDPServiceRecord() IOBluetoothSDPServiceRecord {
-	return NewIOBluetoothSDPServiceRecord()
-}
+// Deprecated: use NewIOBluetoothSDPServiceRecord instead.
+var NewBluetoothSDPServiceRecord = NewIOBluetoothSDPServiceRecord
 
 // Returns an initialized IOBluetoothSDPServiceRecord * with the attributes
 // specified in the provided service dictionary. Provide a pointer to an
@@ -206,12 +202,8 @@ func NewIOBluetoothSDPServiceRecordWithServiceDictionaryDevice(serviceDict found
 	return IOBluetoothSDPServiceRecordFromID(rv)
 }
 
-// Deprecated: Use [NewIOBluetoothSDPServiceRecordWithServiceDictionaryDevice] instead.
-//
-//go:fix inline
-func NewBluetoothSDPServiceRecordWithServiceDictionaryDevice(serviceDict foundation.INSDictionary, device IIOBluetoothDevice) IOBluetoothSDPServiceRecord {
-	return NewIOBluetoothSDPServiceRecordWithServiceDictionaryDevice(serviceDict, device)
-}
+// Deprecated: use NewIOBluetoothSDPServiceRecordWithServiceDictionaryDevice instead.
+var NewBluetoothSDPServiceRecordWithServiceDictionaryDevice = NewIOBluetoothSDPServiceRecordWithServiceDictionaryDevice
 
 // Returns an initialized IOBluetoothSDPServiceRecord * with the attributes
 // specified in the provided service dictionary. Provide a pointer to an

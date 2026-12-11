@@ -76,10 +76,6 @@ func (mc MPSImageHistogramSpecificationClass) Alloc() MPSImageHistogramSpecifica
 //   - [MPSImageHistogramSpecification.InitWithDeviceHistogramInfo]: Initializes a histogram with specific information.
 //   - [MPSImageHistogramSpecification.EncodeTransformToCommandBufferSourceTextureSourceHistogramSourceHistogramOffsetDesiredHistogramDesiredHistogramOffset]: Encodes the transform function to a command buffer using a compute command encoder. The transform function computes the equalization lookup table.
 //
-// # Properties
-//
-//   - [MPSImageHistogramSpecification.HistogramInfo]: A structure describing the histogram content.
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramSpecification
 type MPSImageHistogramSpecification struct {
 	MPSUnaryImageKernel
@@ -102,10 +98,6 @@ func MPSImageHistogramSpecificationFromID(id objc.ID) MPSImageHistogramSpecifica
 //   - [IMPSImageHistogramSpecification.InitWithDeviceHistogramInfo]: Initializes a histogram with specific information.
 //   - [IMPSImageHistogramSpecification.EncodeTransformToCommandBufferSourceTextureSourceHistogramSourceHistogramOffsetDesiredHistogramDesiredHistogramOffset]: Encodes the transform function to a command buffer using a compute command encoder. The transform function computes the equalization lookup table.
 //
-// # Properties
-//
-//   - [IMPSImageHistogramSpecification.HistogramInfo]: A structure describing the histogram content.
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramSpecification
 type IMPSImageHistogramSpecification interface {
 	IMPSUnaryImageKernel
@@ -116,11 +108,6 @@ type IMPSImageHistogramSpecification interface {
 	InitWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramSpecification
 	// Encodes the transform function to a command buffer using a compute command encoder. The transform function computes the equalization lookup table.
 	EncodeTransformToCommandBufferSourceTextureSourceHistogramSourceHistogramOffsetDesiredHistogramDesiredHistogramOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, sourceHistogram metal.MTLBuffer, sourceHistogramOffset uint, desiredHistogram metal.MTLBuffer, desiredHistogramOffset uint)
-
-	// Topic: Properties
-
-	// A structure describing the histogram content.
-	HistogramInfo() MPSImageHistogramInfo
 }
 
 // Init initializes the instance.
@@ -142,12 +129,8 @@ func NewMPSImageHistogramSpecification() MPSImageHistogramSpecification {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageHistogramSpecification] instead.
-//
-//go:fix inline
-func NewImageHistogramSpecification() MPSImageHistogramSpecification {
-	return NewMPSImageHistogramSpecification()
-}
+// Deprecated: use NewMPSImageHistogramSpecification instead.
+var NewImageHistogramSpecification = NewMPSImageHistogramSpecification
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageHistogramSpecificationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramSpecification {
@@ -156,12 +139,8 @@ func NewMPSImageHistogramSpecificationWithCoder(aDecoder foundation.INSCoder) MP
 	return MPSImageHistogramSpecificationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageHistogramSpecificationWithCoder] instead.
-//
-//go:fix inline
-func NewImageHistogramSpecificationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramSpecification {
-	return NewMPSImageHistogramSpecificationWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageHistogramSpecificationWithCoder instead.
+var NewImageHistogramSpecificationWithCoder = NewMPSImageHistogramSpecificationWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramSpecification/init(coder:device:)
 func NewMPSImageHistogramSpecificationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramSpecification {
@@ -170,12 +149,8 @@ func NewMPSImageHistogramSpecificationWithCoderDevice(aDecoder foundation.INSCod
 	return MPSImageHistogramSpecificationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageHistogramSpecificationWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageHistogramSpecificationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramSpecification {
-	return NewMPSImageHistogramSpecificationWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageHistogramSpecificationWithCoderDevice instead.
+var NewImageHistogramSpecificationWithCoderDevice = NewMPSImageHistogramSpecificationWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageHistogramSpecificationWithDevice(device metal.MTLDevice) MPSImageHistogramSpecification {
@@ -184,12 +159,8 @@ func NewMPSImageHistogramSpecificationWithDevice(device metal.MTLDevice) MPSImag
 	return MPSImageHistogramSpecificationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageHistogramSpecificationWithDevice] instead.
-//
-//go:fix inline
-func NewImageHistogramSpecificationWithDevice(device metal.MTLDevice) MPSImageHistogramSpecification {
-	return NewMPSImageHistogramSpecificationWithDevice(device)
-}
+// Deprecated: use NewMPSImageHistogramSpecificationWithDevice instead.
+var NewImageHistogramSpecificationWithDevice = NewMPSImageHistogramSpecificationWithDevice
 
 // Initializes a histogram with specific information.
 //
@@ -208,12 +179,8 @@ func NewMPSImageHistogramSpecificationWithDeviceHistogramInfo(device metal.MTLDe
 	return MPSImageHistogramSpecificationFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageHistogramSpecificationWithDeviceHistogramInfo] instead.
-//
-//go:fix inline
-func NewImageHistogramSpecificationWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramSpecification {
-	return NewMPSImageHistogramSpecificationWithDeviceHistogramInfo(device, histogramInfo)
-}
+// Deprecated: use NewMPSImageHistogramSpecificationWithDeviceHistogramInfo instead.
+var NewImageHistogramSpecificationWithDeviceHistogramInfo = NewMPSImageHistogramSpecificationWithDeviceHistogramInfo
 
 // Initializes a histogram with specific information.
 //
@@ -279,16 +246,4 @@ func (i MPSImageHistogramSpecification) InitWithDeviceHistogramInfo(device metal
 // [setBuffer(_:offset:index:)]: https://developer.apple.com/documentation/Metal/MTLComputeCommandEncoder/setBuffer(_:offset:index:)
 func (i MPSImageHistogramSpecification) EncodeTransformToCommandBufferSourceTextureSourceHistogramSourceHistogramOffsetDesiredHistogramDesiredHistogramOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, sourceHistogram metal.MTLBuffer, sourceHistogramOffset uint, desiredHistogram metal.MTLBuffer, desiredHistogramOffset uint) {
 	objc.Send[struct{}](i.ID, objc.Sel("encodeTransformToCommandBuffer:sourceTexture:sourceHistogram:sourceHistogramOffset:desiredHistogram:desiredHistogramOffset:"), commandBuffer, source, sourceHistogram, sourceHistogramOffset, desiredHistogram, desiredHistogramOffset)
-}
-
-// A structure describing the histogram content.
-//
-// # Discussion
-//
-// Returns a structure describing the format of the histogram.
-//
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramSpecification/histogramInfo
-func (i MPSImageHistogramSpecification) HistogramInfo() MPSImageHistogramInfo {
-	rv := objc.Send[MPSImageHistogramInfo](i.ID, objc.Sel("histogramInfo"))
-	return MPSImageHistogramInfo(rv)
 }

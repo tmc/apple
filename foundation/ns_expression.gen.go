@@ -244,12 +244,8 @@ func NewNSExpression() NSExpression {
 	return rv
 }
 
-// Deprecated: Use [NewNSExpression] instead.
-//
-//go:fix inline
-func NewExpression() NSExpression {
-	return NewNSExpression()
-}
+// Deprecated: use NewNSExpression instead.
+var NewExpression = NewNSExpression
 
 // Creates an aggregate expression for a specified collection.
 //
@@ -266,12 +262,8 @@ func NewNSExpressionForAggregate(subexpressions []NSExpression) NSExpression {
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForAggregate] instead.
-//
-//go:fix inline
-func NewExpressionForAggregate(subexpressions []NSExpression) NSExpression {
-	return NewNSExpressionForAggregate(subexpressions)
-}
+// Deprecated: use NewNSExpressionForAggregate instead.
+var NewExpressionForAggregate = NewNSExpressionForAggregate
 
 // Creates an expression that returns a result, depending on the value of
 // predicate.
@@ -289,12 +281,8 @@ func NewNSExpressionForConditionalTrueExpressionFalseExpression(predicate INSPre
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForConditionalTrueExpressionFalseExpression] instead.
-//
-//go:fix inline
-func NewExpressionForConditionalTrueExpressionFalseExpression(predicate INSPredicate, trueExpression INSExpression, falseExpression INSExpression) NSExpression {
-	return NewNSExpressionForConditionalTrueExpressionFalseExpression(predicate, trueExpression, falseExpression)
-}
+// Deprecated: use NewNSExpressionForConditionalTrueExpressionFalseExpression instead.
+var NewExpressionForConditionalTrueExpressionFalseExpression = NewNSExpressionForConditionalTrueExpressionFalseExpression
 
 // Creates an expression that represents a specified constant value.
 //
@@ -310,12 +298,8 @@ func NewNSExpressionForConstantValue(obj objectivec.IObject) NSExpression {
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForConstantValue] instead.
-//
-//go:fix inline
-func NewExpressionForConstantValue(obj objectivec.IObject) NSExpression {
-	return NewNSExpressionForConstantValue(obj)
-}
+// Deprecated: use NewNSExpressionForConstantValue instead.
+var NewExpressionForConstantValue = NewNSExpressionForConstantValue
 
 // Creates an expression that invokes one of the predefined functions.
 //
@@ -362,12 +346,8 @@ func NewNSExpressionForFunctionArguments(name string, parameters INSArray) NSExp
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForFunctionArguments] instead.
-//
-//go:fix inline
-func NewExpressionForFunctionArguments(name string, parameters INSArray) NSExpression {
-	return NewNSExpressionForFunctionArguments(name, parameters)
-}
+// Deprecated: use NewNSExpressionForFunctionArguments instead.
+var NewExpressionForFunctionArguments = NewNSExpressionForFunctionArguments
 
 // Creates an expression that returns the result of invoking a selector with a
 // specified name using specified arguments.
@@ -406,12 +386,8 @@ func NewNSExpressionForFunctionSelectorNameArguments(target INSExpression, name 
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForFunctionSelectorNameArguments] instead.
-//
-//go:fix inline
-func NewExpressionForFunctionSelectorNameArguments(target INSExpression, name string, parameters INSArray) NSExpression {
-	return NewNSExpressionForFunctionSelectorNameArguments(target, name, parameters)
-}
+// Deprecated: use NewNSExpressionForFunctionSelectorNameArguments instead.
+var NewExpressionForFunctionSelectorNameArguments = NewNSExpressionForFunctionSelectorNameArguments
 
 // Creates an expression object that represents the intersection of a
 // specified set and collection.
@@ -432,12 +408,8 @@ func NewNSExpressionForIntersectSetWith(left INSExpression, right INSExpression)
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForIntersectSetWith] instead.
-//
-//go:fix inline
-func NewExpressionForIntersectSetWith(left INSExpression, right INSExpression) NSExpression {
-	return NewNSExpressionForIntersectSetWith(left, right)
-}
+// Deprecated: use NewNSExpressionForIntersectSetWith instead.
+var NewExpressionForIntersectSetWith = NewNSExpressionForIntersectSetWith
 
 // Creates an expression that invokes the value function with a specified key
 // path.
@@ -456,12 +428,8 @@ func NewNSExpressionForKeyPath(keyPath string) NSExpression {
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForKeyPath] instead.
-//
-//go:fix inline
-func NewExpressionForKeyPath(keyPath string) NSExpression {
-	return NewNSExpressionForKeyPath(keyPath)
-}
+// Deprecated: use NewNSExpressionForKeyPath instead.
+var NewExpressionForKeyPath = NewNSExpressionForKeyPath
 
 // Creates an expression object that represents the subtraction of a specified
 // collection from a specified set.
@@ -482,12 +450,8 @@ func NewNSExpressionForMinusSetWith(left INSExpression, right INSExpression) NSE
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForMinusSetWith] instead.
-//
-//go:fix inline
-func NewExpressionForMinusSetWith(left INSExpression, right INSExpression) NSExpression {
-	return NewNSExpressionForMinusSetWith(left, right)
-}
+// Deprecated: use NewNSExpressionForMinusSetWith instead.
+var NewExpressionForMinusSetWith = NewNSExpressionForMinusSetWith
 
 // Creates an expression that filters a collection by storing elements in the
 // collection in a specified variable and keeping the elements that the
@@ -551,12 +515,8 @@ func NewNSExpressionForSubqueryUsingIteratorVariablePredicate(expression INSExpr
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForSubqueryUsingIteratorVariablePredicate] instead.
-//
-//go:fix inline
-func NewExpressionForSubqueryUsingIteratorVariablePredicate(expression INSExpression, variable string, predicate INSPredicate) NSExpression {
-	return NewNSExpressionForSubqueryUsingIteratorVariablePredicate(expression, variable, predicate)
-}
+// Deprecated: use NewNSExpressionForSubqueryUsingIteratorVariablePredicate instead.
+var NewExpressionForSubqueryUsingIteratorVariablePredicate = NewNSExpressionForSubqueryUsingIteratorVariablePredicate
 
 // Creates an expression object that represents the union of a specified set
 // and collection.
@@ -577,12 +537,8 @@ func NewNSExpressionForUnionSetWith(left INSExpression, right INSExpression) NSE
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForUnionSetWith] instead.
-//
-//go:fix inline
-func NewExpressionForUnionSetWith(left INSExpression, right INSExpression) NSExpression {
-	return NewNSExpressionForUnionSetWith(left, right)
-}
+// Deprecated: use NewNSExpressionForUnionSetWith instead.
+var NewExpressionForUnionSetWith = NewNSExpressionForUnionSetWith
 
 // Creates an expression that extracts a value from the variable bindings
 // dictionary for a specified key.
@@ -600,12 +556,8 @@ func NewNSExpressionForVariable(string_ string) NSExpression {
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionForVariable] instead.
-//
-//go:fix inline
-func NewExpressionForVariable(string_ string) NSExpression {
-	return NewNSExpressionForVariable(string_)
-}
+// Deprecated: use NewNSExpressionForVariable instead.
+var NewExpressionForVariable = NewNSExpressionForVariable
 
 // Creates an expression by decoding from the coder you specify.
 //
@@ -618,12 +570,8 @@ func NewNSExpressionWithCoder(coder INSCoder) NSExpression {
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionWithCoder] instead.
-//
-//go:fix inline
-func NewExpressionWithCoder(coder INSCoder) NSExpression {
-	return NewNSExpressionWithCoder(coder)
-}
+// Deprecated: use NewNSExpressionWithCoder instead.
+var NewExpressionWithCoder = NewNSExpressionWithCoder
 
 // Creates the expression with the specified expression type.
 //
@@ -647,12 +595,8 @@ func NewNSExpressionWithExpressionType(type_ NSExpressionType) NSExpression {
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionWithExpressionType] instead.
-//
-//go:fix inline
-func NewExpressionWithExpressionType(type_ NSExpressionType) NSExpression {
-	return NewNSExpressionWithExpressionType(type_)
-}
+// Deprecated: use NewNSExpressionWithExpressionType instead.
+var NewExpressionWithExpressionType = NewNSExpressionWithExpressionType
 
 // Creates the expression with the specified expression format and array of
 // arguments.
@@ -671,12 +615,8 @@ func NewNSExpressionWithFormatArgumentArray(expressionFormat string, arguments I
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionWithFormatArgumentArray] instead.
-//
-//go:fix inline
-func NewExpressionWithFormatArgumentArray(expressionFormat string, arguments INSArray) NSExpression {
-	return NewNSExpressionWithFormatArgumentArray(expressionFormat, arguments)
-}
+// Deprecated: use NewNSExpressionWithFormatArgumentArray instead.
+var NewExpressionWithFormatArgumentArray = NewNSExpressionWithFormatArgumentArray
 
 // Creates the expression with the specified expression format and arguments
 // list.
@@ -696,12 +636,8 @@ func NewNSExpressionWithFormatArguments(expressionFormat string, argList kernel.
 	return NSExpressionFromID(rv)
 }
 
-// Deprecated: Use [NewNSExpressionWithFormatArguments] instead.
-//
-//go:fix inline
-func NewExpressionWithFormatArguments(expressionFormat string, argList kernel.VaList) NSExpression {
-	return NewNSExpressionWithFormatArguments(expressionFormat, argList)
-}
+// Deprecated: use NewNSExpressionWithFormatArguments instead.
+var NewExpressionWithFormatArguments = NewNSExpressionWithFormatArguments
 
 // Creates the expression with the specified expression type.
 //

@@ -197,12 +197,8 @@ func NewNSPresentationIntent() NSPresentationIntent {
 	return rv
 }
 
-// Deprecated: Use [NewNSPresentationIntent] instead.
-//
-//go:fix inline
-func NewPresentationIntent() NSPresentationIntent {
-	return NewNSPresentationIntent()
-}
+// Deprecated: use NewNSPresentationIntent instead.
+var NewPresentationIntent = NewNSPresentationIntent
 
 // Returns a Boolean value that indicates whether the current intent is
 // equivalent to the specified intent.

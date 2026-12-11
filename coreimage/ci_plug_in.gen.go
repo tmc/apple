@@ -92,12 +92,8 @@ func NewCIPlugIn() CIPlugIn {
 	return rv
 }
 
-// Deprecated: Use [NewCIPlugIn] instead.
-//
-//go:fix inline
-func NewPlugIn() CIPlugIn {
-	return NewCIPlugIn()
-}
+// Deprecated: use NewCIPlugIn instead.
+var NewPlugIn = NewCIPlugIn
 
 // Scans directories for plugins.
 //

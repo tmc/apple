@@ -195,12 +195,8 @@ func NewNSCondition() NSCondition {
 	return rv
 }
 
-// Deprecated: Use [NewNSCondition] instead.
-//
-//go:fix inline
-func NewCondition() NSCondition {
-	return NewNSCondition()
-}
+// Deprecated: use NewNSCondition instead.
+var NewCondition = NewNSCondition
 
 // Blocks the current thread until the condition is signaled.
 //

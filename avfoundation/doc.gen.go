@@ -57,13 +57,13 @@
 //   - [AVCaptureDevice] - An object that represents a hardware or virtual capture device like a camera or microphone.
 //   - [AVPlayerItem] - An object that models the timing and presentation state of an asset during playback.
 //   - [AVCapturePhotoOutput] - A capture output for still image, Live Photos, and other photography workflows.
+//   - [AVMutableMovie] - A mutable object that represents an audiovisual container that conforms to the QuickTime movie file format or a related format like MPEG-4.
 //   - [AVPlayer] - An object that provides the interface to control the player’s transport behavior.
 //   - [AVCaptureDeviceFormat] - A class that defines media formats and capture settings that capture devices support.
-//   - [AVMutableMovie] - A mutable object that represents an audiovisual container that conforms to the QuickTime movie file format or a related format like MPEG-4.
 //   - [AVMutableMovieTrack] - A mutable track that conforms to the QuickTime or ISO base media file format.
+//   - [AVAsset] - An object that models timed audiovisual media.
 //   - [AVCaptureSession] - An object that configures capture behavior and coordinates the flow of data from input devices to capture outputs.
 //   - [AVCapturePhotoSettings] - A specification of the features and settings to use for a single photo capture request.
-//   - [AVComposition] - An object that combines and arranges media from multiple assets into a single composite asset that you can play or process.
 //
 // [AVFoundation updates]: https://developer.apple.com/documentation/Updates/AVFoundation
 // [Additional data capture]: https://developer.apple.com/documentation/avfoundation/additional-data-capture

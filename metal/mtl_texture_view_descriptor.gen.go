@@ -51,8 +51,6 @@ func (mc MTLTextureViewDescriptorClass) Alloc() MTLTextureViewDescriptor {
 //   - [MTLTextureViewDescriptor.SetPixelFormat]
 //   - [MTLTextureViewDescriptor.SliceRange]
 //   - [MTLTextureViewDescriptor.SetSliceRange]
-//   - [MTLTextureViewDescriptor.Swizzle]
-//   - [MTLTextureViewDescriptor.SetSwizzle]
 //   - [MTLTextureViewDescriptor.TextureType]
 //   - [MTLTextureViewDescriptor.SetTextureType]
 //
@@ -79,8 +77,6 @@ func MTLTextureViewDescriptorFromID(id objc.ID) MTLTextureViewDescriptor {
 //   - [IMTLTextureViewDescriptor.SetPixelFormat]
 //   - [IMTLTextureViewDescriptor.SliceRange]
 //   - [IMTLTextureViewDescriptor.SetSliceRange]
-//   - [IMTLTextureViewDescriptor.Swizzle]
-//   - [IMTLTextureViewDescriptor.SetSwizzle]
 //   - [IMTLTextureViewDescriptor.TextureType]
 //   - [IMTLTextureViewDescriptor.SetTextureType]
 //
@@ -90,14 +86,12 @@ type IMTLTextureViewDescriptor interface {
 
 	// Topic: Instance Properties
 
-	LevelRange() foundation.Range
-	SetLevelRange(value foundation.Range)
+	LevelRange() foundation.NSRange
+	SetLevelRange(value foundation.NSRange)
 	PixelFormat() MTLPixelFormat
 	SetPixelFormat(value MTLPixelFormat)
-	SliceRange() foundation.Range
-	SetSliceRange(value foundation.Range)
-	Swizzle() MTLTextureSwizzleChannels
-	SetSwizzle(value MTLTextureSwizzleChannels)
+	SliceRange() foundation.NSRange
+	SetSliceRange(value foundation.NSRange)
 	TextureType() MTLTextureType
 	SetTextureType(value MTLTextureType)
 }
@@ -121,23 +115,19 @@ func NewMTLTextureViewDescriptor() MTLTextureViewDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLTextureViewDescriptor] instead.
-//
-//go:fix inline
-func NewTextureViewDescriptor() MTLTextureViewDescriptor {
-	return NewMTLTextureViewDescriptor()
-}
+// Deprecated: use NewMTLTextureViewDescriptor instead.
+var NewTextureViewDescriptor = NewMTLTextureViewDescriptor
 
 // # Discussion
 //
 // A desired range of mip levels of a texture view.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTextureViewDescriptor/levelRange-7e7f3
-func (t MTLTextureViewDescriptor) LevelRange() foundation.Range {
+func (t MTLTextureViewDescriptor) LevelRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("levelRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
-func (t MTLTextureViewDescriptor) SetLevelRange(value foundation.Range) {
+func (t MTLTextureViewDescriptor) SetLevelRange(value foundation.NSRange) {
 	objc.Send[struct{}](t.ID, objc.Sel("setLevelRange:"), value)
 }
 
@@ -159,25 +149,12 @@ func (t MTLTextureViewDescriptor) SetPixelFormat(value MTLPixelFormat) {
 // A desired range of slices of a texture view.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTextureViewDescriptor/sliceRange-3cs9b
-func (t MTLTextureViewDescriptor) SliceRange() foundation.Range {
+func (t MTLTextureViewDescriptor) SliceRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("sliceRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
-func (t MTLTextureViewDescriptor) SetSliceRange(value foundation.Range) {
+func (t MTLTextureViewDescriptor) SetSliceRange(value foundation.NSRange) {
 	objc.Send[struct{}](t.ID, objc.Sel("setSliceRange:"), value)
-}
-
-// # Discussion
-//
-// A desired swizzle format of a texture view.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLTextureViewDescriptor/swizzle
-func (t MTLTextureViewDescriptor) Swizzle() MTLTextureSwizzleChannels {
-	rv := objc.Send[MTLTextureSwizzleChannels](t.ID, objc.Sel("swizzle"))
-	return MTLTextureSwizzleChannels(rv)
-}
-func (t MTLTextureViewDescriptor) SetSwizzle(value MTLTextureSwizzleChannels) {
-	objc.Send[struct{}](t.ID, objc.Sel("setSwizzle:"), value)
 }
 
 // # Discussion

@@ -7,7 +7,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -246,7 +245,7 @@ type INSScreen interface {
 	// Topic: Instance Properties
 
 	// The CGDirectDisplayID for this screen. This will return kCGNullDirectDisplay if there isn’t one.
-	CGDirectDisplayID() coregraphics.CGDirectDisplayID
+	CGDirectDisplayID() uint32
 }
 
 // Init initializes the instance.
@@ -653,9 +652,9 @@ func (s NSScreen) LastDisplayUpdateTimestamp() foundation.NSTimeInterval {
 // kCGNullDirectDisplay if there isn’t one.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/CGDirectDisplayID-7uvhw
-func (s NSScreen) CGDirectDisplayID() coregraphics.CGDirectDisplayID {
-	rv := objc.Send[coregraphics.CGDirectDisplayID](s.ID, objc.Sel("CGDirectDisplayID"))
-	return coregraphics.CGDirectDisplayID(rv)
+func (s NSScreen) CGDirectDisplayID() uint32 {
+	rv := objc.Send[uint32](s.ID, objc.Sel("CGDirectDisplayID"))
+	return rv
 }
 
 // Returns the screen object containing the window with the keyboard focus.

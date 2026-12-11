@@ -126,12 +126,8 @@ func NewNSSetCommand() NSSetCommand {
 	return rv
 }
 
-// Deprecated: Use [NewNSSetCommand] instead.
-//
-//go:fix inline
-func NewSetCommand() NSSetCommand {
-	return NewNSSetCommand()
-}
+// Deprecated: use NewNSSetCommand instead.
+var NewSetCommand = NewNSSetCommand
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
 func NewNSSetCommandWithCoder(inCoder INSCoder) NSSetCommand {
@@ -140,12 +136,8 @@ func NewNSSetCommandWithCoder(inCoder INSCoder) NSSetCommand {
 	return NSSetCommandFromID(rv)
 }
 
-// Deprecated: Use [NewNSSetCommandWithCoder] instead.
-//
-//go:fix inline
-func NewSetCommandWithCoder(inCoder INSCoder) NSSetCommand {
-	return NewNSSetCommandWithCoder(inCoder)
-}
+// Deprecated: use NewNSSetCommandWithCoder instead.
+var NewSetCommandWithCoder = NewNSSetCommandWithCoder
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -168,12 +160,8 @@ func NewNSSetCommandWithCommandDescription(commandDef INSScriptCommandDescriptio
 	return NSSetCommandFromID(rv)
 }
 
-// Deprecated: Use [NewNSSetCommandWithCommandDescription] instead.
-//
-//go:fix inline
-func NewSetCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSSetCommand {
-	return NewNSSetCommandWithCommandDescription(commandDef)
-}
+// Deprecated: use NewNSSetCommandWithCommandDescription instead.
+var NewSetCommandWithCommandDescription = NewNSSetCommandWithCommandDescription
 
 // Returns a specifier that identifies the attribute or relationship that is
 // to be set for the receiver of the `set` AppleScript command.

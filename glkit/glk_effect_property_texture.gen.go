@@ -4,6 +4,7 @@ package glkit
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 )
@@ -105,14 +106,14 @@ type IGLKEffectPropertyTexture interface {
 	// Topic: Configuring Texture Properties
 
 	// A Boolean value that indicates whether this texture is used to texture drawn primitives.
-	Enabled() uint8
-	SetEnabled(value uint8)
+	Enabled() unsafe.Pointer
+	SetEnabled(value unsafe.Pointer)
 	// The mode the texture uses to compute its output fragment color. See [GLKTextureEnvMode](<https://developer.apple.com/documentation/GLKit/GLKTextureEnvMode>).
 	EnvMode() GLKTextureEnvMode
 	SetEnvMode(value GLKTextureEnvMode)
 	// The OpenGL name for the texture being sampled by this texture stage.
-	Name() uint32
-	SetName(value uint32)
+	Name() unsafe.Pointer
+	SetName(value unsafe.Pointer)
 	// The kind of texture pointed to by the texture stage. See [GLKTextureTarget](<https://developer.apple.com/documentation/GLKit/GLKTextureTarget>).
 	Target() GLKTextureTarget
 	SetTarget(value GLKTextureTarget)
@@ -147,11 +148,11 @@ func NewGLKEffectPropertyTexture() GLKEffectPropertyTexture {
 // `GL_TRUE`.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyTexture/enabled
-func (g GLKEffectPropertyTexture) Enabled() uint8 {
-	rv := objc.Send[uint8](g.ID, objc.Sel("enabled"))
+func (g GLKEffectPropertyTexture) Enabled() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("enabled"))
 	return rv
 }
-func (g GLKEffectPropertyTexture) SetEnabled(value uint8) {
+func (g GLKEffectPropertyTexture) SetEnabled(value unsafe.Pointer) {
 	objc.Send[struct{}](g.ID, objc.Sel("setEnabled:"), value)
 }
 
@@ -177,11 +178,11 @@ func (g GLKEffectPropertyTexture) SetEnvMode(value GLKTextureEnvMode) {
 // The OpenGL name for the texture being sampled by this texture stage.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyTexture/name
-func (g GLKEffectPropertyTexture) Name() uint32 {
-	rv := objc.Send[uint32](g.ID, objc.Sel("name"))
+func (g GLKEffectPropertyTexture) Name() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("name"))
 	return rv
 }
-func (g GLKEffectPropertyTexture) SetName(value uint32) {
+func (g GLKEffectPropertyTexture) SetName(value unsafe.Pointer) {
 	objc.Send[struct{}](g.ID, objc.Sel("setName:"), value)
 }
 

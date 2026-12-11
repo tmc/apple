@@ -100,12 +100,8 @@ func NewAVMetricMediaRendition() AVMetricMediaRendition {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetricMediaRendition] instead.
-//
-//go:fix inline
-func NewMetricMediaRendition() AVMetricMediaRendition {
-	return NewAVMetricMediaRendition()
-}
+// Deprecated: use NewAVMetricMediaRendition instead.
+var NewMetricMediaRendition = NewAVMetricMediaRendition
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaRendition/init(coder:)
 func NewAVMetricMediaRenditionWithCoder(coder foundation.INSCoder) AVMetricMediaRendition {
@@ -114,12 +110,8 @@ func NewAVMetricMediaRenditionWithCoder(coder foundation.INSCoder) AVMetricMedia
 	return AVMetricMediaRenditionFromID(rv)
 }
 
-// Deprecated: Use [NewAVMetricMediaRenditionWithCoder] instead.
-//
-//go:fix inline
-func NewMetricMediaRenditionWithCoder(coder foundation.INSCoder) AVMetricMediaRendition {
-	return NewAVMetricMediaRenditionWithCoder(coder)
-}
+// Deprecated: use NewAVMetricMediaRenditionWithCoder instead.
+var NewMetricMediaRenditionWithCoder = NewAVMetricMediaRenditionWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaRendition/init(coder:)
 func (m AVMetricMediaRendition) InitWithCoder(coder foundation.INSCoder) AVMetricMediaRendition {
@@ -148,6 +140,6 @@ func (m AVMetricMediaRendition) StableID() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaRendition/url
 func (m AVMetricMediaRendition) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }

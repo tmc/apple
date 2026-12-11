@@ -7989,8 +7989,8 @@ func (v NSView) SetClipsToBounds(value bool) {
 //
 // [compositingFilter]: https://developer.apple.com/documentation/QuartzCore/CALayer/compositingFilter
 func (v NSView) CompositingFilter() coreimage.CIFilter {
-	rv := objc.Send[coreimage.CIFilter](v.ID, objc.Sel("compositingFilter"))
-	return coreimage.CIFilter(rv)
+	rv := objc.Send[objc.ID](v.ID, objc.Sel("compositingFilter"))
+	return coreimage.CIFilterFromID(objc.ID(rv))
 }
 func (v NSView) SetCompositingFilter(value coreimage.CIFilter) {
 	objc.Send[struct{}](v.ID, objc.Sel("setCompositingFilter:"), value)

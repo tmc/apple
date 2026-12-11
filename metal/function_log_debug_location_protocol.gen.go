@@ -64,8 +64,8 @@ func (o MTLFunctionLogDebugLocationObject) FunctionName() string {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionLogDebugLocation/url
 func (o MTLFunctionLogDebugLocationObject) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](o.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }
 
 // The line that the log message appears on.

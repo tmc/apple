@@ -258,7 +258,8 @@ func NewCKDatabase() CKDatabase {
 //
 // [records(for:desiredKeys:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/records(for:desiredKeys:)
 func (c CKDatabase) FetchRecordWithIDCompletionHandler(recordID ICKRecordID, completionHandler CKRecordErrorHandler) {
-	_block1, _ := NewCKRecordErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCKRecordErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("fetchRecordWithID:completionHandler:"), recordID, _block1)
 }
 
@@ -286,7 +287,8 @@ func (c CKDatabase) FetchRecordWithIDCompletionHandler(recordID ICKRecordID, com
 //
 // [modifyRecords(saving:deleting:savePolicy:atomically:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifyRecords(saving:deleting:savePolicy:atomically:)
 func (c CKDatabase) SaveRecordCompletionHandler(record ICKRecord, completionHandler CKRecordErrorHandler) {
-	_block1, _ := NewCKRecordErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCKRecordErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("saveRecord:completionHandler:"), record, _block1)
 }
 
@@ -315,7 +317,8 @@ func (c CKDatabase) SaveRecordCompletionHandler(record ICKRecord, completionHand
 //
 // [modifyRecords(saving:deleting:savePolicy:atomically:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifyRecords(saving:deleting:savePolicy:atomically:)
 func (c CKDatabase) DeleteRecordWithIDCompletionHandler(recordID ICKRecordID, completionHandler CKRecordIDErrorHandler) {
-	_block1, _ := NewCKRecordIDErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCKRecordIDErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("deleteRecordWithID:completionHandler:"), recordID, _block1)
 }
 
@@ -334,7 +337,8 @@ func (c CKDatabase) DeleteRecordWithIDCompletionHandler(recordID ICKRecordID, co
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKDatabase/fetchAllRecordZones(completionHandler:)
 func (c CKDatabase) FetchAllRecordZonesWithCompletionHandler(completionHandler CKRecordZoneArrayErrorHandler) {
-	_block0, _ := NewCKRecordZoneArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewCKRecordZoneArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("fetchAllRecordZonesWithCompletionHandler:"), _block0)
 }
 
@@ -360,7 +364,8 @@ func (c CKDatabase) FetchAllRecordZonesWithCompletionHandler(completionHandler C
 //
 // [recordZones(for:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/recordZones(for:)
 func (c CKDatabase) FetchRecordZoneWithIDCompletionHandler(zoneID ICKRecordZoneID, completionHandler CKRecordZoneErrorHandler) {
-	_block1, _ := NewCKRecordZoneErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCKRecordZoneErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("fetchRecordZoneWithID:completionHandler:"), zoneID, _block1)
 }
 
@@ -385,7 +390,8 @@ func (c CKDatabase) FetchRecordZoneWithIDCompletionHandler(zoneID ICKRecordZoneI
 //
 // [modifyRecordZones(saving:deleting:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifyRecordZones(saving:deleting:)
 func (c CKDatabase) SaveRecordZoneCompletionHandler(zone ICKRecordZone, completionHandler CKRecordZoneErrorHandler) {
-	_block1, _ := NewCKRecordZoneErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCKRecordZoneErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("saveRecordZone:completionHandler:"), zone, _block1)
 }
 
@@ -410,7 +416,8 @@ func (c CKDatabase) SaveRecordZoneCompletionHandler(zone ICKRecordZone, completi
 //
 // [modifyRecordZones(saving:deleting:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifyRecordZones(saving:deleting:)
 func (c CKDatabase) DeleteRecordZoneWithIDCompletionHandler(zoneID ICKRecordZoneID, completionHandler CKRecordZoneIDErrorHandler) {
-	_block1, _ := NewCKRecordZoneIDErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCKRecordZoneIDErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("deleteRecordZoneWithID:completionHandler:"), zoneID, _block1)
 }
 
@@ -432,7 +439,8 @@ func (c CKDatabase) DeleteRecordZoneWithIDCompletionHandler(zoneID ICKRecordZone
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKDatabase/fetchAllSubscriptions(completionHandler:)
 func (c CKDatabase) FetchAllSubscriptionsWithCompletionHandler(completionHandler CKSubscriptionArrayErrorHandler) {
-	_block0, _ := NewCKSubscriptionArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewCKSubscriptionArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("fetchAllSubscriptionsWithCompletionHandler:"), _block0)
 }
 
@@ -457,7 +465,8 @@ func (c CKDatabase) FetchAllSubscriptionsWithCompletionHandler(completionHandler
 //
 // [modifySubscriptions(saving:deleting:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifySubscriptions(saving:deleting:)
 func (c CKDatabase) SaveSubscriptionCompletionHandler(subscription ICKSubscription, completionHandler CKSubscriptionErrorHandler) {
-	_block1, _ := NewCKSubscriptionErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCKSubscriptionErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("saveSubscription:completionHandler:"), subscription, _block1)
 }
 

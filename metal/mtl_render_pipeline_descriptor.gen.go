@@ -500,12 +500,8 @@ func NewMTLRenderPipelineDescriptor() MTLRenderPipelineDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewMTLRenderPipelineDescriptor] instead.
-//
-//go:fix inline
-func NewRenderPipelineDescriptor() MTLRenderPipelineDescriptor {
-	return NewMTLRenderPipelineDescriptor()
-}
+// Deprecated: use NewMTLRenderPipelineDescriptor instead.
+var NewRenderPipelineDescriptor = NewMTLRenderPipelineDescriptor
 
 // Specifies the default rendering pipeline state values for the descriptor.
 //

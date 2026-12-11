@@ -109,12 +109,8 @@ func NewAVAssetVariantAudioRenditionSpecificAttributes() AVAssetVariantAudioRend
 	return rv
 }
 
-// Deprecated: Use [NewAVAssetVariantAudioRenditionSpecificAttributes] instead.
-//
-//go:fix inline
-func NewAssetVariantAudioRenditionSpecificAttributes() AVAssetVariantAudioRenditionSpecificAttributes {
-	return NewAVAssetVariantAudioRenditionSpecificAttributes()
-}
+// Deprecated: use NewAVAssetVariantAudioRenditionSpecificAttributes instead.
+var NewAssetVariantAudioRenditionSpecificAttributes = NewAVAssetVariantAudioRenditionSpecificAttributes
 
 // A Boolean value that indicates the variant is best suited for delivery to
 // headphones.

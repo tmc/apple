@@ -235,12 +235,8 @@ func NewNSConnection() NSConnection {
 	return rv
 }
 
-// Deprecated: Use [NewNSConnection] instead.
-//
-//go:fix inline
-func NewConnection() NSConnection {
-	return NewNSConnection()
-}
+// Deprecated: use NewNSConnection instead.
+var NewConnection = NewNSConnection
 
 // Returns an [NSConnection] object initialized with given send and receive
 // ports.
@@ -283,14 +279,14 @@ func NewConnection() NSConnection {
 // allocates and uses a new port of the same class as `sendPort`. - If
 // `sendPort` is `nil` or if both ports are the same, the [NSConnection]
 // object uses `receivePort` for both sending and receiving and is useful only
-// for vending an object. Use [registerName:] and [NSConnection.RootObject] to
-// vend an object. - If an [NSConnection] object exists that uses
-// `receivePort` as both of its ports, it’s treated as the parent of the new
-// [NSConnection] object, and its root object and all its configuration
-// settings are applied to the new [NSConnection] object. You should neither
-// register a name for nor set the root object of the new [NSConnection]
-// object. See [Configuring a Connection] for more information. - If
-// `receivePort` and `sendPort` are different and neither is shared with
+// for vending an object. Use [NSConnection.RegisterName] and
+// [NSConnection.RootObject] to vend an object. - If an [NSConnection] object
+// exists that uses `receivePort` as both of its ports, it’s treated as the
+// parent of the new [NSConnection] object, and its root object and all its
+// configuration settings are applied to the new [NSConnection] object. You
+// should neither register a name for nor set the root object of the new
+// [NSConnection] object. See [Configuring a Connection] for more information.
+// - If `receivePort` and `sendPort` are different and neither is shared with
 // another [NSConnection] object, the receiver can be used to vend an object
 // as well as to communicate with other [NSConnection] objects. However, it
 // has no other [NSConnection] object to communicate with until one is set up.
@@ -304,19 +300,14 @@ func NewConnection() NSConnection {
 // [Configuring a Connection]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DistrObjects/Tasks/configuring.html#//apple_ref/doc/uid/20000766
 // [Distributed Objects Programming Topics]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DistrObjects/DistrObjects.html#//apple_ref/doc/uid/10000102i
 // [NSConnectionDidInitializeNotification]: https://developer.apple.com/documentation/Foundation/NSConnectionDidInitializeNotification
-// [registerName:]: https://developer.apple.com/documentation/Foundation/NSConnection/registerName:
 func NewNSConnectionWithReceivePortSendPort(receivePort INSPort, sendPort INSPort) NSConnection {
 	instance := getNSConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithReceivePort:sendPort:"), receivePort, sendPort)
 	return NSConnectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSConnectionWithReceivePortSendPort] instead.
-//
-//go:fix inline
-func NewConnectionWithReceivePortSendPort(receivePort INSPort, sendPort INSPort) NSConnection {
-	return NewNSConnectionWithReceivePortSendPort(receivePort, sendPort)
-}
+// Deprecated: use NewNSConnectionWithReceivePortSendPort instead.
+var NewConnectionWithReceivePortSendPort = NewNSConnectionWithReceivePortSendPort
 
 // A Boolean value that indicates whether the receiver supports requests from
 // multiple threads.
@@ -347,8 +338,8 @@ func (c NSConnection) MultipleThreadsEnabled() bool {
 // applications or threads, or `nil` if there is no root object.
 //
 // To get a proxy to this object in another application or thread, invoke the
-// [rootProxyForConnectionWithRegisteredName:host:] class method with the
-// appropriate arguments.
+// [NSConnectionClass.RootProxyForConnectionWithRegisteredNameHost] class
+// method with the appropriate arguments.
 //
 // Changing the root object only affects new connection requests and
 // [NSConnection.RootProxy] messages to established [NSConnection]
@@ -356,8 +347,6 @@ func (c NSConnection) MultipleThreadsEnabled() bool {
 // send messages through it.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSConnection/rootObject-c.property
-//
-// [rootProxyForConnectionWithRegisteredName:host:]: https://developer.apple.com/documentation/Foundation/NSConnection/rootProxyForConnectionWithRegisteredName:host:
 func (c NSConnection) RootObject() objectivec.IObject {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("rootObject"))
 	return objectivec.Object{ID: rv}

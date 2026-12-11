@@ -127,12 +127,8 @@ func NewAVCustomMediaSelectionScheme() AVCustomMediaSelectionScheme {
 	return rv
 }
 
-// Deprecated: Use [NewAVCustomMediaSelectionScheme] instead.
-//
-//go:fix inline
-func NewCustomMediaSelectionScheme() AVCustomMediaSelectionScheme {
-	return NewAVCustomMediaSelectionScheme()
-}
+// Deprecated: use NewAVCustomMediaSelectionScheme instead.
+var NewCustomMediaSelectionScheme = NewAVCustomMediaSelectionScheme
 
 // Provides an array of media presentation settings that can be effective at
 // the same time as the specified language and settings for other selectors of

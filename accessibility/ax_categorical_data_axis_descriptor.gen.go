@@ -172,8 +172,8 @@ func (a AXCategoricalDataAxisDescriptor) InitWithAttributedTitleCategoryOrder(at
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXDataAxisDescriptor/attributedTitle
 func (a AXCategoricalDataAxisDescriptor) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](a.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedString(rv)
 }
 
 // The title of the axis.

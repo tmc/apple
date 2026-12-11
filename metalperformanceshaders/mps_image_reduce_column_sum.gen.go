@@ -86,12 +86,8 @@ func NewMPSImageReduceColumnSum() MPSImageReduceColumnSum {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageReduceColumnSum] instead.
-//
-//go:fix inline
-func NewImageReduceColumnSum() MPSImageReduceColumnSum {
-	return NewMPSImageReduceColumnSum()
-}
+// Deprecated: use NewMPSImageReduceColumnSum instead.
+var NewImageReduceColumnSum = NewMPSImageReduceColumnSum
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnSum {
@@ -100,12 +96,8 @@ func NewMPSImageReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSImageR
 	return MPSImageReduceColumnSumFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceColumnSumWithCoder] instead.
-//
-//go:fix inline
-func NewImageReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnSum {
-	return NewMPSImageReduceColumnSumWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageReduceColumnSumWithCoder instead.
+var NewImageReduceColumnSumWithCoder = NewMPSImageReduceColumnSumWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnSum {
@@ -114,12 +106,8 @@ func NewMPSImageReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSImageReduceColumnSumFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceColumnSumWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnSum {
-	return NewMPSImageReduceColumnSumWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageReduceColumnSumWithCoderDevice instead.
+var NewImageReduceColumnSumWithCoderDevice = NewMPSImageReduceColumnSumWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceColumnSum/init(device:)
 func NewMPSImageReduceColumnSumWithDevice(device metal.MTLDevice) MPSImageReduceColumnSum {
@@ -128,9 +116,5 @@ func NewMPSImageReduceColumnSumWithDevice(device metal.MTLDevice) MPSImageReduce
 	return MPSImageReduceColumnSumFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageReduceColumnSumWithDevice] instead.
-//
-//go:fix inline
-func NewImageReduceColumnSumWithDevice(device metal.MTLDevice) MPSImageReduceColumnSum {
-	return NewMPSImageReduceColumnSumWithDevice(device)
-}
+// Deprecated: use NewMPSImageReduceColumnSumWithDevice instead.
+var NewImageReduceColumnSumWithDevice = NewMPSImageReduceColumnSumWithDevice

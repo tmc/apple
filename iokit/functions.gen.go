@@ -378,16 +378,17 @@ func IOCancelPowerChange(kernelPort uint32, notificationID int) kernel.IOReturn 
 	return result
 }
 
-var _iOCatalogueGetData func(mainPort uint32, flag uint32, buffer string, size *uint32) int32
+var _iOCatalogueGetDataSymbol uintptr
 var _iOCatalogueGetDataErr error
 
 // TryIOCatalogueGetData is like [IOCatalogueGetData] but returns an error
 // instead of panicking if IOCatalogueGetData is unavailable at run time.
-func TryIOCatalogueGetData(mainPort uint32, flag uint32, buffer string, size *uint32) (int32, error) {
-	if _iOCatalogueGetData == nil {
+func TryIOCatalogueGetData(mainPort uint32, flag uint32, buffer **byte, size *uint32) (int32, error) {
+	if _iOCatalogueGetDataSymbol == 0 {
 		return 0, symbolCallError("IOCatalogueGetData", "10.0", _iOCatalogueGetDataErr)
 	}
-	return _iOCatalogueGetData(mainPort, flag, buffer, size), nil
+	_r1 := appleffi.Call4(_iOCatalogueGetDataSymbol, uintptr(mainPort), uintptr(flag), uintptr(unsafe.Pointer(buffer)), uintptr(unsafe.Pointer(size)))
+	return int32(_r1), nil
 }
 
 // IOCatalogueGetData.
@@ -398,7 +399,7 @@ func TryIOCatalogueGetData(mainPort uint32, flag uint32, buffer string, size *ui
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514233-iocataloguegetdata
-func IOCatalogueGetData(mainPort uint32, flag uint32, buffer string, size *uint32) int32 {
+func IOCatalogueGetData(mainPort uint32, flag uint32, buffer **byte, size *uint32) int32 {
 	result, callErr := TryIOCatalogueGetData(mainPort, flag, buffer, size)
 	if callErr != nil {
 		panic(callErr)
@@ -1374,11 +1375,11 @@ var _iOCreatePlugInInterfaceForServiceErr error
 
 // TryIOCreatePlugInInterfaceForService is like [IOCreatePlugInInterfaceForService] but returns an error
 // instead of panicking if IOCreatePlugInInterfaceForService is unavailable at run time.
-func TryIOCreatePlugInInterfaceForService(service uint32, pluginType corefoundation.CFUUIDRef, interfaceType corefoundation.CFUUIDRef, theInterface *IOCFPlugInInterface, theScore int32) (int32, error) {
+func TryIOCreatePlugInInterfaceForService(service uint32, pluginType corefoundation.CFUUIDRef, interfaceType corefoundation.CFUUIDRef, theInterface ***IOCFPlugInInterface, theScore *int32) (int32, error) {
 	if _iOCreatePlugInInterfaceForServiceSymbol == 0 {
 		return 0, symbolCallError("IOCreatePlugInInterfaceForService", "10.0", _iOCreatePlugInInterfaceForServiceErr)
 	}
-	_r1 := appleffi.Call5(_iOCreatePlugInInterfaceForServiceSymbol, uintptr(service), uintptr(pluginType), uintptr(interfaceType), uintptr(unsafe.Pointer(theInterface)), uintptr(theScore))
+	_r1 := appleffi.Call5(_iOCreatePlugInInterfaceForServiceSymbol, uintptr(service), uintptr(pluginType), uintptr(interfaceType), uintptr(unsafe.Pointer(theInterface)), uintptr(unsafe.Pointer(theScore)))
 	return int32(_r1), nil
 }
 
@@ -1390,7 +1391,7 @@ func TryIOCreatePlugInInterfaceForService(service uint32, pluginType corefoundat
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1412429-iocreateplugininterfaceforservic
-func IOCreatePlugInInterfaceForService(service uint32, pluginType corefoundation.CFUUIDRef, interfaceType corefoundation.CFUUIDRef, theInterface *IOCFPlugInInterface, theScore int32) int32 {
+func IOCreatePlugInInterfaceForService(service uint32, pluginType corefoundation.CFUUIDRef, interfaceType corefoundation.CFUUIDRef, theInterface ***IOCFPlugInInterface, theScore *int32) int32 {
 	result, callErr := TryIOCreatePlugInInterfaceForService(service, pluginType, interfaceType, theInterface, theScore)
 	if callErr != nil {
 		panic(callErr)
@@ -1541,16 +1542,17 @@ func IODataQueueEnqueue(dataQueue *IODataQueueMemory, data unsafe.Pointer, dataS
 	return result
 }
 
-var _iODataQueuePeek func(dataQueue *IODataQueueMemory) IODataQueueEntry
+var _iODataQueuePeekSymbol uintptr
 var _iODataQueuePeekErr error
 
 // TryIODataQueuePeek is like [IODataQueuePeek] but returns an error
 // instead of panicking if IODataQueuePeek is unavailable at run time.
-func TryIODataQueuePeek(dataQueue *IODataQueueMemory) (IODataQueueEntry, error) {
-	if _iODataQueuePeek == nil {
-		return *new(IODataQueueEntry), symbolCallError("IODataQueuePeek", "10.0", _iODataQueuePeekErr)
+func TryIODataQueuePeek(dataQueue *IODataQueueMemory) (*IODataQueueEntry, error) {
+	if _iODataQueuePeekSymbol == 0 {
+		return nil, symbolCallError("IODataQueuePeek", "10.0", _iODataQueuePeekErr)
 	}
-	return _iODataQueuePeek(dataQueue), nil
+	_r1 := appleffi.Call1(_iODataQueuePeekSymbol, uintptr(unsafe.Pointer(dataQueue)))
+	return *(*(*IODataQueueEntry))(unsafe.Pointer(&_r1)), nil
 }
 
 // IODataQueuePeek used to peek at the next entry on the queue.
@@ -1561,7 +1563,7 @@ func TryIODataQueuePeek(dataQueue *IODataQueueMemory) (IODataQueueEntry, error) 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514649-iodataqueuepeek
-func IODataQueuePeek(dataQueue *IODataQueueMemory) IODataQueueEntry {
+func IODataQueuePeek(dataQueue *IODataQueueMemory) *IODataQueueEntry {
 	result, callErr := TryIODataQueuePeek(dataQueue)
 	if callErr != nil {
 		panic(callErr)
@@ -1686,7 +1688,7 @@ var _iODestroyPlugInInterfaceErr error
 
 // TryIODestroyPlugInInterface is like [IODestroyPlugInInterface] but returns an error
 // instead of panicking if IODestroyPlugInInterface is unavailable at run time.
-func TryIODestroyPlugInInterface(interface_ *IOCFPlugInInterface) (int32, error) {
+func TryIODestroyPlugInInterface(interface_ **IOCFPlugInInterface) (int32, error) {
 	if _iODestroyPlugInInterfaceSymbol == 0 {
 		return 0, symbolCallError("IODestroyPlugInInterface", "10.0", _iODestroyPlugInInterfaceErr)
 	}
@@ -1702,7 +1704,7 @@ func TryIODestroyPlugInInterface(interface_ *IOCFPlugInInterface) (int32, error)
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1412425-iodestroyplugininterface
-func IODestroyPlugInInterface(interface_ *IOCFPlugInInterface) int32 {
+func IODestroyPlugInInterface(interface_ **IOCFPlugInInterface) int32 {
 	result, callErr := TryIODestroyPlugInInterface(interface_)
 	if callErr != nil {
 		panic(callErr)
@@ -4413,7 +4415,7 @@ var _iOHIDGetParameterErr error
 
 // TryIOHIDGetParameter is like [IOHIDGetParameter] but returns an error
 // instead of panicking if IOHIDGetParameter is unavailable at run time.
-func TryIOHIDGetParameter(handle uint32, key corefoundation.CFStringRef, maxSize uint, bytes unsafe.Pointer, actualSize *uint) (int32, error) {
+func TryIOHIDGetParameter(handle uint32, key corefoundation.CFStringRef, maxSize uint, bytes unsafe.Pointer, actualSize *IOByteCount) (int32, error) {
 	if _iOHIDGetParameterSymbol == 0 {
 		return 0, symbolCallError("IOHIDGetParameter", "10.0", _iOHIDGetParameterErr)
 	}
@@ -4431,7 +4433,7 @@ func TryIOHIDGetParameter(handle uint32, key corefoundation.CFStringRef, maxSize
 // Deprecated: Deprecated since macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/iokit/1555405-iohidgetparameter
-func IOHIDGetParameter(handle uint32, key corefoundation.CFStringRef, maxSize uint, bytes unsafe.Pointer, actualSize *uint) int32 {
+func IOHIDGetParameter(handle uint32, key corefoundation.CFStringRef, maxSize uint, bytes unsafe.Pointer, actualSize *IOByteCount) int32 {
 	result, callErr := TryIOHIDGetParameter(handle, key, maxSize, bytes, actualSize)
 	if callErr != nil {
 		panic(callErr)
@@ -11178,7 +11180,7 @@ func init() {
 	registerFunc(&_iOCFUnserializeBinary, &_iOCFUnserializeBinaryErr, frameworkHandle, "IOCFUnserializeBinary", "10.10")
 	registerFunc(&_iOCFUnserializeWithSize, &_iOCFUnserializeWithSizeErr, frameworkHandle, "IOCFUnserializeWithSize", "10.10")
 	registerFunc(&_iOCancelPowerChange, &_iOCancelPowerChangeErr, frameworkHandle, "IOCancelPowerChange", "10.0")
-	registerFunc(&_iOCatalogueGetData, &_iOCatalogueGetDataErr, frameworkHandle, "IOCatalogueGetData", "10.0")
+	registerSymbol(&_iOCatalogueGetDataSymbol, &_iOCatalogueGetDataErr, frameworkHandle, "IOCatalogueGetData", "10.0")
 	registerFunc(&_iOCatalogueModuleLoaded, &_iOCatalogueModuleLoadedErr, frameworkHandle, "IOCatalogueModuleLoaded", "10.0")
 	registerSymbol(&_iOCatalogueResetSymbol, &_iOCatalogueResetErr, frameworkHandle, "IOCatalogueReset", "10.0")
 	registerFunc(&_iOCatalogueSendData, &_iOCatalogueSendDataErr, frameworkHandle, "IOCatalogueSendData", "10.0")
@@ -11214,7 +11216,7 @@ func init() {
 	registerSymbol(&_iODataQueueDataAvailableSymbol, &_iODataQueueDataAvailableErr, frameworkHandle, "IODataQueueDataAvailable", "10.0")
 	registerFunc(&_iODataQueueDequeue, &_iODataQueueDequeueErr, frameworkHandle, "IODataQueueDequeue", "10.0")
 	registerFunc(&_iODataQueueEnqueue, &_iODataQueueEnqueueErr, frameworkHandle, "IODataQueueEnqueue", "10.5")
-	registerFunc(&_iODataQueuePeek, &_iODataQueuePeekErr, frameworkHandle, "IODataQueuePeek", "10.0")
+	registerSymbol(&_iODataQueuePeekSymbol, &_iODataQueuePeekErr, frameworkHandle, "IODataQueuePeek", "10.0")
 	registerFunc(&_iODataQueueSetNotificationPort, &_iODataQueueSetNotificationPortErr, frameworkHandle, "IODataQueueSetNotificationPort", "10.5")
 	registerFunc(&_iODataQueueWaitForAvailableData, &_iODataQueueWaitForAvailableDataErr, frameworkHandle, "IODataQueueWaitForAvailableData", "10.0")
 	registerFunc(&_iODeregisterApp, &_iODeregisterAppErr, frameworkHandle, "IODeregisterApp", "10.0")

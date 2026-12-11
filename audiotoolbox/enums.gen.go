@@ -133,9 +133,20 @@ func (e AUAudioUnitBusType) String() string {
 	}
 }
 
+type AUEventSampleTimeImmediateConstants int64
+
 const (
-	AUEventSampleTimeImmediate AUEventSampleTime = -4294967296
+	AUEventSampleTimeImmediate AUEventSampleTimeImmediateConstants = -4294967296
 )
+
+func (e AUEventSampleTimeImmediateConstants) String() string {
+	switch e {
+	case AUEventSampleTimeImmediate:
+		return "AUEventSampleTimeImmediate"
+	default:
+		return fmt.Sprintf("AUEventSampleTimeImmediateConstants(%d)", e)
+	}
+}
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUHostTransportStateFlags
 type AUHostTransportStateFlags uint
@@ -276,19 +287,20 @@ func (e AURenderEventType) String() string {
 type AUReverbRoomType uint32
 
 const (
-	KReverbRoomType_Cathedral     AUReverbRoomType = 8
-	KReverbRoomType_LargeChamber  AUReverbRoomType = 7
-	KReverbRoomType_LargeHall     AUReverbRoomType = 4
-	KReverbRoomType_LargeHall2    AUReverbRoomType = 12
-	KReverbRoomType_LargeRoom     AUReverbRoomType = 2
-	KReverbRoomType_LargeRoom2    AUReverbRoomType = 9
-	KReverbRoomType_MediumChamber AUReverbRoomType = 6
-	KReverbRoomType_MediumHall    AUReverbRoomType = 3
-	KReverbRoomType_MediumHall2   AUReverbRoomType = 10
-	KReverbRoomType_MediumHall3   AUReverbRoomType = 11
-	KReverbRoomType_MediumRoom    AUReverbRoomType = 1
-	KReverbRoomType_Plate         AUReverbRoomType = 5
-	KReverbRoomType_SmallRoom     AUReverbRoomType = 0
+	KReverbRoomType_Cathedral      AUReverbRoomType = 8
+	KReverbRoomType_LargeChamber   AUReverbRoomType = 7
+	KReverbRoomType_LargeHall      AUReverbRoomType = 4
+	KReverbRoomType_LargeHall2     AUReverbRoomType = 12
+	KReverbRoomType_LargeRoom      AUReverbRoomType = 2
+	KReverbRoomType_LargeRoom2     AUReverbRoomType = 9
+	KReverbRoomType_MediumChamber  AUReverbRoomType = 6
+	KReverbRoomType_MediumHall     AUReverbRoomType = 3
+	KReverbRoomType_MediumHall2    AUReverbRoomType = 10
+	KReverbRoomType_MediumHall3    AUReverbRoomType = 11
+	KReverbRoomType_MediumRoom     AUReverbRoomType = 1
+	KReverbRoomType_OutdoorGeneral AUReverbRoomType = 24
+	KReverbRoomType_Plate          AUReverbRoomType = 5
+	KReverbRoomType_SmallRoom      AUReverbRoomType = 0
 )
 
 func (e AUReverbRoomType) String() string {
@@ -315,6 +327,8 @@ func (e AUReverbRoomType) String() string {
 		return "KReverbRoomType_MediumHall3"
 	case KReverbRoomType_MediumRoom:
 		return "KReverbRoomType_MediumRoom"
+	case KReverbRoomType_OutdoorGeneral:
+		return "KReverbRoomType_OutdoorGeneral"
 	case KReverbRoomType_Plate:
 		return "KReverbRoomType_Plate"
 	case KReverbRoomType_SmallRoom:
@@ -384,14 +398,17 @@ func (e AUSpatialMixerAttenuationCurve) String() string {
 type AUSpatialMixerOutputType uint32
 
 const (
-	KSpatialMixerOutputType_BuiltInSpeakers AUSpatialMixerOutputType = 2
-	KSpatialMixerOutputType_Headphones      AUSpatialMixerOutputType = 1
+	KSpatialMixerOutputType_BuiltInSpeakers  AUSpatialMixerOutputType = 2
+	KSpatialMixerOutputType_ExternalSpeakers AUSpatialMixerOutputType = 3
+	KSpatialMixerOutputType_Headphones       AUSpatialMixerOutputType = 1
 )
 
 func (e AUSpatialMixerOutputType) String() string {
 	switch e {
 	case KSpatialMixerOutputType_BuiltInSpeakers:
 		return "KSpatialMixerOutputType_BuiltInSpeakers"
+	case KSpatialMixerOutputType_ExternalSpeakers:
+		return "KSpatialMixerOutputType_ExternalSpeakers"
 	case KSpatialMixerOutputType_Headphones:
 		return "KSpatialMixerOutputType_Headphones"
 	default:
@@ -609,81 +626,6 @@ func (e AudioBytePacketTranslationFlags) String() string {
 	}
 }
 
-const (
-	KAudioCodecBitRateFormatValue                       AudioCodecPropertyID = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'acbf'
-	KAudioCodecDoesSampleRateConversion                 AudioCodecPropertyID = 'l'<<24 | 'm'<<16 | 'r'<<8 | 'c' // 'lmrc'
-	KAudioCodecExtendFrequencies                        AudioCodecPropertyID = 'a'<<24 | 'c'<<16 | 'e'<<8 | 'f' // 'acef'
-	KAudioCodecInputFormatsForOutputFormat              AudioCodecPropertyID = 'i'<<24 | 'f'<<16 | '4'<<8 | 'o' // 'if4o'
-	KAudioCodecOutputFormatsForInputFormat              AudioCodecPropertyID = 'o'<<24 | 'f'<<16 | '4'<<8 | 'i' // 'of4i'
-	KAudioCodecOutputPrecedenceValue                    AudioCodecPropertyID = 'o'<<24 | 'p'<<16 | 'p'<<8 | 'r' // 'oppr'
-	KAudioCodecPropertyASPFrequency                     AudioCodecPropertyID = 'a'<<24 | 's'<<16 | 'p'<<8 | 'f' // 'aspf'
-	KAudioCodecPropertyAdjustCompressionProfile         AudioCodecPropertyID = '^'<<24 | 'p'<<16 | 'r'<<8 | 'o' // '^pro'
-	KAudioCodecPropertyAdjustLocalQuality               AudioCodecPropertyID = '^'<<24 | 'q'<<16 | 'a'<<8 | 'l' // '^qal'
-	KAudioCodecPropertyAdjustTargetLevel                AudioCodecPropertyID = '^'<<24 | 'p'<<16 | 't'<<8 | 'l' // '^ptl'
-	KAudioCodecPropertyAdjustTargetLevelConstant        AudioCodecPropertyID = '^'<<24 | 't'<<16 | 'l'<<8 | 'c' // '^tlc'
-	KAudioCodecPropertyApplicableBitRateRange           AudioCodecPropertyID = 'b'<<24 | 'r'<<16 | 't'<<8 | 'a' // 'brta'
-	KAudioCodecPropertyApplicableInputSampleRates       AudioCodecPropertyID = 'i'<<24 | 's'<<16 | 'r'<<8 | 'a' // 'isra'
-	KAudioCodecPropertyApplicableOutputSampleRates      AudioCodecPropertyID = 'o'<<24 | 's'<<16 | 'r'<<8 | 'a' // 'osra'
-	KAudioCodecPropertyAvailableBitRateRange            AudioCodecPropertyID = 'a'<<24 | 'b'<<16 | 'r'<<8 | 't' // 'abrt'
-	KAudioCodecPropertyAvailableBitRates                AudioCodecPropertyID = 'b'<<24 | 'r'<<16 | 't'<<8 | '#' // 'brt#'
-	KAudioCodecPropertyAvailableInputChannelLayoutTags  AudioCodecPropertyID = 'a'<<24 | 'i'<<16 | 'c'<<8 | 'l' // 'aicl'
-	KAudioCodecPropertyAvailableInputChannelLayouts     AudioCodecPropertyID = 'a'<<24 | 'i'<<16 | 'c'<<8 | 'l' // 'aicl'
-	KAudioCodecPropertyAvailableInputSampleRates        AudioCodecPropertyID = 'a'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'aisr'
-	KAudioCodecPropertyAvailableNumberChannels          AudioCodecPropertyID = 'c'<<24 | 'm'<<16 | 'n'<<8 | 'c' // 'cmnc'
-	KAudioCodecPropertyAvailableOutputChannelLayoutTags AudioCodecPropertyID = 'a'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'aocl'
-	KAudioCodecPropertyAvailableOutputChannelLayouts    AudioCodecPropertyID = 'a'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'aocl'
-	KAudioCodecPropertyAvailableOutputSampleRates       AudioCodecPropertyID = 'a'<<24 | 'o'<<16 | 's'<<8 | 'r' // 'aosr'
-	KAudioCodecPropertyBitRateControlMode               AudioCodecPropertyID = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'acbf'
-	KAudioCodecPropertyBitRateForVBR                    AudioCodecPropertyID = 'v'<<24 | 'b'<<16 | 'r'<<8 | 'b' // 'vbrb'
-	KAudioCodecPropertyContentSource                    AudioCodecPropertyID = 'c'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'csrc'
-	KAudioCodecPropertyCurrentInputChannelLayout        AudioCodecPropertyID = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
-	KAudioCodecPropertyCurrentInputFormat               AudioCodecPropertyID = 'i'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ifmt'
-	KAudioCodecPropertyCurrentInputSampleRate           AudioCodecPropertyID = 'c'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'cisr'
-	KAudioCodecPropertyCurrentOutputChannelLayout       AudioCodecPropertyID = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
-	KAudioCodecPropertyCurrentOutputFormat              AudioCodecPropertyID = 'o'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ofmt'
-	KAudioCodecPropertyCurrentOutputSampleRate          AudioCodecPropertyID = 'c'<<24 | 'o'<<16 | 's'<<8 | 'r' // 'cosr'
-	KAudioCodecPropertyCurrentTargetBitRate             AudioCodecPropertyID = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
-	KAudioCodecPropertyDelayMode                        AudioCodecPropertyID = 'd'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'dmod'
-	KAudioCodecPropertyDoesSampleRateConversion         AudioCodecPropertyID = 'l'<<24 | 'm'<<16 | 'r'<<8 | 'c' // 'lmrc'
-	KAudioCodecPropertyDynamicRangeControlConfiguration AudioCodecPropertyID = 'c'<<24 | 'd'<<16 | 'r'<<8 | 'c' // 'cdrc'
-	KAudioCodecPropertyDynamicRangeControlMode          AudioCodecPropertyID = 'm'<<24 | 'd'<<16 | 'r'<<8 | 'c' // 'mdrc'
-	KAudioCodecPropertyEmploysDependentPackets          AudioCodecPropertyID = 'd'<<24 | 'p'<<16 | 'k'<<8 | '?' // 'dpk?'
-	KAudioCodecPropertyFormatCFString                   AudioCodecPropertyID = 'l'<<24 | 'f'<<16 | 'o'<<8 | 'r' // 'lfor'
-	KAudioCodecPropertyFormatInfo                       AudioCodecPropertyID = 'a'<<24 | 'c'<<16 | 'f'<<8 | 'i' // 'acfi'
-	KAudioCodecPropertyFormatList                       AudioCodecPropertyID = 'a'<<24 | 'c'<<16 | 'f'<<8 | 'l' // 'acfl'
-	KAudioCodecPropertyHasVariablePacketByteSizes       AudioCodecPropertyID = 'v'<<24 | 'p'<<16 | 'k'<<8 | '?' // 'vpk?'
-	KAudioCodecPropertyInputBufferSize                  AudioCodecPropertyID = 't'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'tbuf'
-	KAudioCodecPropertyInputChannelLayout               AudioCodecPropertyID = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
-	KAudioCodecPropertyInputFormatsForOutputFormat      AudioCodecPropertyID = 'i'<<24 | 'f'<<16 | '4'<<8 | 'o' // 'if4o'
-	KAudioCodecPropertyIsInitialized                    AudioCodecPropertyID = 'i'<<24 | 'n'<<16 | 'i'<<8 | 't' // 'init'
-	KAudioCodecPropertyMagicCookie                      AudioCodecPropertyID = 'k'<<24 | 'u'<<16 | 'k'<<8 | 'i' // 'kuki'
-	KAudioCodecPropertyManufacturerCFString             AudioCodecPropertyID = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
-	KAudioCodecPropertyMaximumPacketByteSize            AudioCodecPropertyID = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'b' // 'pakb'
-	KAudioCodecPropertyMinimumDelayMode                 AudioCodecPropertyID = 'm'<<24 | 'd'<<16 | 'e'<<8 | 'l' // 'mdel'
-	KAudioCodecPropertyMinimumNumberInputPackets        AudioCodecPropertyID = 'm'<<24 | 'n'<<16 | 'i'<<8 | 'p' // 'mnip'
-	KAudioCodecPropertyMinimumNumberOutputPackets       AudioCodecPropertyID = 'm'<<24 | 'n'<<16 | 'o'<<8 | 'p' // 'mnop'
-	KAudioCodecPropertyNameCFString                     AudioCodecPropertyID = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
-	KAudioCodecPropertyOutputChannelLayout              AudioCodecPropertyID = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
-	KAudioCodecPropertyOutputFormatsForInputFormat      AudioCodecPropertyID = 'o'<<24 | 'f'<<16 | '4'<<8 | 'i' // 'of4i'
-	KAudioCodecPropertyPacketFrameSize                  AudioCodecPropertyID = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'f' // 'pakf'
-	KAudioCodecPropertyPacketSizeLimitForVBR            AudioCodecPropertyID = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'l' // 'pakl'
-	KAudioCodecPropertyPaddedZeros                      AudioCodecPropertyID = 'p'<<24 | 'a'<<16 | 'd'<<8 | '0' // 'pad0'
-	KAudioCodecPropertyPrimeInfo                        AudioCodecPropertyID = 'p'<<24 | 'r'<<16 | 'i'<<8 | 'm' // 'prim'
-	KAudioCodecPropertyPrimeMethod                      AudioCodecPropertyID = 'p'<<24 | 'r'<<16 | 'm'<<8 | 'm' // 'prmm'
-	KAudioCodecPropertyProgramTargetLevel               AudioCodecPropertyID = 'p'<<24 | 'p'<<16 | 't'<<8 | 'l' // 'pptl'
-	KAudioCodecPropertyProgramTargetLevelConstant       AudioCodecPropertyID = 'p'<<24 | 't'<<16 | 'l'<<8 | 'c' // 'ptlc'
-	KAudioCodecPropertyQualitySetting                   AudioCodecPropertyID = 's'<<24 | 'r'<<16 | 'c'<<8 | 'q' // 'srcq'
-	KAudioCodecPropertyRecommendedBitRateRange          AudioCodecPropertyID = 'b'<<24 | 'r'<<16 | 't'<<8 | 'r' // 'brtr'
-	KAudioCodecPropertyRequiresPacketDescription        AudioCodecPropertyID = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'd' // 'pakd'
-	KAudioCodecPropertySettings                         AudioCodecPropertyID = 'a'<<24 | 'c'<<16 | 's'<<8 | ' ' // 'acs '
-	KAudioCodecPropertySoundQualityForVBR               AudioCodecPropertyID = 'v'<<24 | 'b'<<16 | 'r'<<8 | 'q' // 'vbrq'
-	KAudioCodecPropertySupportedInputFormats            AudioCodecPropertyID = 'i'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'ifm#'
-	KAudioCodecPropertySupportedOutputFormats           AudioCodecPropertyID = 'o'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'ofm#'
-	KAudioCodecPropertyUsedInputBufferSize              AudioCodecPropertyID = 'u'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'ubuf'
-	KAudioCodecPropertyZeroFramesPadded                 AudioCodecPropertyID = 'p'<<24 | 'a'<<16 | 'd'<<8 | '0' // 'pad0'
-	KAudioCodecUseRecommendedSampleRate                 AudioCodecPropertyID = 'u'<<24 | 'r'<<16 | 's'<<8 | 'r' // 'ursr'
-)
-
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentFlags
 type AudioComponentFlags uint32
 
@@ -781,79 +723,6 @@ func (e AudioConverterOptions) String() string {
 	}
 }
 
-const (
-	// KAudioConverterApplicableEncodeBitRates: An array of [AudioValueRange] structures that describes applicable bit rates based on current settings.
-	KAudioConverterApplicableEncodeBitRates AudioConverterPropertyID = 'a'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'aebr'
-	// KAudioConverterApplicableEncodeSampleRates: An array of [AudioValueRange] structures that describes applicable sample rates based on current settings.
-	KAudioConverterApplicableEncodeSampleRates AudioConverterPropertyID = 'a'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'aesr'
-	// KAudioConverterAvailableEncodeBitRates: An array of [AudioValueRange] structures that describes the available bit rates based on the input format.
-	KAudioConverterAvailableEncodeBitRates AudioConverterPropertyID = 'v'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'vebr'
-	// KAudioConverterAvailableEncodeChannelLayoutTags: An array of [AudioChannelLayoutTag] values for the format and number of channels specified in the encoder’s input format.
-	KAudioConverterAvailableEncodeChannelLayoutTags AudioConverterPropertyID = 'a'<<24 | 'e'<<16 | 'c'<<8 | 'l' // 'aecl'
-	// KAudioConverterAvailableEncodeSampleRates: An array of [AudioValueRange] structures that describes the available sample rates based on the input format.
-	KAudioConverterAvailableEncodeSampleRates AudioConverterPropertyID = 'v'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'vesr'
-	// KAudioConverterChannelMap: An array of [SInt32] values that specify an input-to-output channel mapping.
-	KAudioConverterChannelMap AudioConverterPropertyID = 'c'<<24 | 'h'<<16 | 'm'<<8 | 'p' // 'chmp'
-	// KAudioConverterCodecQuality: The rendering quality of a codec.
-	KAudioConverterCodecQuality AudioConverterPropertyID = 'c'<<24 | 'd'<<16 | 'q'<<8 | 'u' // 'cdqu'
-	// KAudioConverterCompressionMagicCookie: A `void*` value that points to memory set up by the caller.
-	KAudioConverterCompressionMagicCookie AudioConverterPropertyID = 'c'<<24 | 'm'<<16 | 'g'<<8 | 'c' // 'cmgc'
-	// KAudioConverterCurrentInputStreamDescription: The current, completely specified input [AudioStreamBasicDescription] structure.
-	KAudioConverterCurrentInputStreamDescription AudioConverterPropertyID = 'a'<<24 | 'c'<<16 | 'i'<<8 | 'd' // 'acid'
-	// KAudioConverterCurrentOutputStreamDescription: The current, completely specified output [AudioStreamBasicDescription] structure.
-	KAudioConverterCurrentOutputStreamDescription AudioConverterPropertyID = 'a'<<24 | 'c'<<16 | 'o'<<8 | 'd' // 'acod'
-	// KAudioConverterDecompressionMagicCookie: A `void*` value that points to memory set up by the caller.
-	KAudioConverterDecompressionMagicCookie AudioConverterPropertyID = 'd'<<24 | 'm'<<16 | 'g'<<8 | 'c' // 'dmgc'
-	// KAudioConverterEncodeAdjustableSampleRate: A [Float64] value that specifies an output sample rate.
-	KAudioConverterEncodeAdjustableSampleRate AudioConverterPropertyID = 'a'<<24 | 'j'<<16 | 's'<<8 | 'r' // 'ajsr'
-	// KAudioConverterEncodeBitRate: A [UInt32] value containing the number of bits per second to aim for when encoding data.
-	KAudioConverterEncodeBitRate AudioConverterPropertyID = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
-	// KAudioConverterInputChannelLayout: An [AudioChannelLayout] structure that specifies an audio converter’s input channel layout.
-	KAudioConverterInputChannelLayout AudioConverterPropertyID = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
-	// KAudioConverterOutputChannelLayout: An [AudioChannelLayout] structure that specifies an audio converter’s output channel layout.
-	KAudioConverterOutputChannelLayout AudioConverterPropertyID = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
-	// KAudioConverterPrimeInfo: An AudioConverterPrimeInfo structure.
-	KAudioConverterPrimeInfo AudioConverterPropertyID = 'p'<<24 | 'r'<<16 | 'i'<<8 | 'm' // 'prim'
-	// KAudioConverterPrimeMethod: The priming method, usually for sample-rate conversion.
-	KAudioConverterPrimeMethod AudioConverterPropertyID = 'p'<<24 | 'r'<<16 | 'm'<<8 | 'm' // 'prmm'
-	// KAudioConverterPropertyBitDepthHint: A [UInt32] value that designates the source bit depth to preserve.
-	KAudioConverterPropertyBitDepthHint AudioConverterPropertyID = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'd' // 'acbd'
-	// KAudioConverterPropertyCalculateInputBufferSize: A [UInt32] value that on input holds a size, in bytes, that is desired for the output data.
-	KAudioConverterPropertyCalculateInputBufferSize AudioConverterPropertyID = 'c'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'cibs'
-	// KAudioConverterPropertyCalculateOutputBufferSize: A [UInt32] value that on input holds a size, in bytes, that is desired for the input data.
-	KAudioConverterPropertyCalculateOutputBufferSize AudioConverterPropertyID = 'c'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'cobs'
-	KAudioConverterPropertyChannelMixMap             AudioConverterPropertyID = 'm'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'mmap'
-	KAudioConverterPropertyDitherBitDepth            AudioConverterPropertyID = 'd'<<24 | 'b'<<16 | 'i'<<8 | 't' // 'dbit'
-	KAudioConverterPropertyDithering                 AudioConverterPropertyID = 'd'<<24 | 'i'<<16 | 't'<<8 | 'h' // 'dith'
-	// KAudioConverterPropertyFormatList: An array of [AudioFormatListItem] structures that describes the set of data formats produced by the encoder end of an audio converter.
-	KAudioConverterPropertyFormatList AudioConverterPropertyID = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
-	// KAudioConverterPropertyInputCodecParameters: The value of this property varies from format to format and is considered private to the format.
-	KAudioConverterPropertyInputCodecParameters AudioConverterPropertyID = 'i'<<24 | 'c'<<16 | 'd'<<8 | 'p' // 'icdp'
-	// KAudioConverterPropertyMaximumInputBufferSize: Deprecated.
-	KAudioConverterPropertyMaximumInputBufferSize AudioConverterPropertyID = 'x'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'xibs'
-	// KAudioConverterPropertyMaximumInputPacketSize: A [UInt32] value that indicates the size, in bytes, of the largest single packet of data in the input format.
-	KAudioConverterPropertyMaximumInputPacketSize AudioConverterPropertyID = 'x'<<24 | 'i'<<16 | 'p'<<8 | 's' // 'xips'
-	// KAudioConverterPropertyMaximumOutputPacketSize: A [UInt32] value that indicates the size, in bytes, of the largest single packet of data in the output format.
-	KAudioConverterPropertyMaximumOutputPacketSize AudioConverterPropertyID = 'x'<<24 | 'o'<<16 | 'p'<<8 | 's' // 'xops'
-	// KAudioConverterPropertyMinimumInputBufferSize: A [UInt32] value that indicates the size, in bytes, of the smallest buffer of input data that can be supplied via the audio converter input callback or as the input to the AudioConverterConvertBuffer(_:_:_:_:_:) function.
-	KAudioConverterPropertyMinimumInputBufferSize AudioConverterPropertyID = 'm'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'mibs'
-	// KAudioConverterPropertyMinimumOutputBufferSize: A [UInt32] value that indicates the size, in bytes, of the smallest buffer of output data that can be supplied to AudioConverterFillComplexBuffer or as the output to AudioConverterConvertBuffer
-	KAudioConverterPropertyMinimumOutputBufferSize AudioConverterPropertyID = 'm'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'mobs'
-	// KAudioConverterPropertyOutputCodecParameters: The value of this property varies from format to format and is considered private to the format.
-	KAudioConverterPropertyOutputCodecParameters AudioConverterPropertyID = 'o'<<24 | 'c'<<16 | 'd'<<8 | 'p' // 'ocdp'
-	KAudioConverterPropertyPerformDownmix        AudioConverterPropertyID = 'd'<<24 | 'm'<<16 | 'i'<<8 | 'x' // 'dmix'
-	// KAudioConverterPropertySettings: An array (of type [CFArray]) of property settings for converters.
-	KAudioConverterPropertySettings AudioConverterPropertyID = 'a'<<24 | 'c'<<16 | 'p'<<8 | 's' // 'acps'
-	// KAudioConverterSampleRateConverterAlgorithm: A value that indicates the sample rate conversion algorithm.
-	KAudioConverterSampleRateConverterAlgorithm AudioConverterPropertyID = 's'<<24 | 'r'<<16 | 'c'<<8 | 'i' // 'srci'
-	// KAudioConverterSampleRateConverterComplexityValue: The sample rate conversion algorithm.
-	KAudioConverterSampleRateConverterComplexityValue AudioConverterPropertyID = 's'<<24 | 'r'<<16 | 'c'<<8 | 'a' // 'srca'
-	// KAudioConverterSampleRateConverterInitialPhase: A [Float64] value equal to `0.0`.
-	KAudioConverterSampleRateConverterInitialPhase AudioConverterPropertyID = 's'<<24 | 'r'<<16 | 'c'<<8 | 'p' // 'srcp'
-	// KAudioConverterSampleRateConverterQuality: The rendering quality of the sample rate converter.
-	KAudioConverterSampleRateConverterQuality AudioConverterPropertyID = 's'<<24 | 'r'<<16 | 'c'<<8 | 'q' // 'srcq'
-)
-
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileFlags
 type AudioFileFlags uint32
 
@@ -899,118 +768,6 @@ func (e AudioFilePermissions) String() string {
 		return fmt.Sprintf("AudioFilePermissions(%d)", e)
 	}
 }
-
-const (
-	KAudioFileComponent_AvailableFormatIDs                   AudioFilePropertyID = 'f'<<24 | 'm'<<16 | 'i'<<8 | 'd' // 'fmid'
-	KAudioFileComponent_AvailableStreamDescriptionsForFormat AudioFilePropertyID = 's'<<24 | 'd'<<16 | 'i'<<8 | 'd' // 'sdid'
-	KAudioFileComponent_CanRead                              AudioFilePropertyID = 'c'<<24 | 'n'<<16 | 'r'<<8 | 'd' // 'cnrd'
-	KAudioFileComponent_CanWrite                             AudioFilePropertyID = 'c'<<24 | 'n'<<16 | 'w'<<8 | 'r' // 'cnwr'
-	KAudioFileComponent_ExtensionsForType                    AudioFilePropertyID = 'f'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'fext'
-	KAudioFileComponent_FastDispatchTable                    AudioFilePropertyID = 'f'<<24 | 'd'<<16 | 'f'<<8 | 't' // 'fdft'
-	KAudioFileComponent_FileTypeName                         AudioFilePropertyID = 'f'<<24 | 't'<<16 | 'n'<<8 | 'm' // 'ftnm'
-	KAudioFileComponent_HFSTypeCodesForType                  AudioFilePropertyID = 'f'<<24 | 'h'<<16 | 'f'<<8 | 's' // 'fhfs'
-	KAudioFileComponent_MIMETypesForType                     AudioFilePropertyID = 'f'<<24 | 'm'<<16 | 'i'<<8 | 'm' // 'fmim'
-	KAudioFileComponent_UTIsForType                          AudioFilePropertyID = 'f'<<24 | 'u'<<16 | 't'<<8 | 'i' // 'futi'
-	// KAudioFileGlobalInfo_AllExtensions: A [CFArray] of [CFStrings] containing all recognized file extensions.
-	KAudioFileGlobalInfo_AllExtensions AudioFilePropertyID = 'a'<<24 | 'l'<<16 | 'x'<<8 | 't' // 'alxt'
-	// KAudioFileGlobalInfo_AllHFSTypeCodes: An array of HFS type codes containing all recognized HFS type codes.
-	KAudioFileGlobalInfo_AllHFSTypeCodes AudioFilePropertyID = 'a'<<24 | 'h'<<16 | 'f'<<8 | 's' // 'ahfs'
-	// KAudioFileGlobalInfo_AllMIMETypes: A [CFArray] of CF strings of all MIME types are recognized by Audio File Services.
-	KAudioFileGlobalInfo_AllMIMETypes AudioFilePropertyID = 'a'<<24 | 'm'<<16 | 'i'<<8 | 'm' // 'amim'
-	// KAudioFileGlobalInfo_AllUTIs: A [CFArray] of [CFString] of all UTIs (Universal Type Identifiers) recognized by Audio File Services.
-	KAudioFileGlobalInfo_AllUTIs AudioFilePropertyID = 'a'<<24 | 'u'<<16 | 't'<<8 | 'i' // 'auti'
-	// KAudioFileGlobalInfo_AvailableFormatIDs: An array of format IDs for formats that can be read.
-	KAudioFileGlobalInfo_AvailableFormatIDs AudioFilePropertyID = 'f'<<24 | 'm'<<16 | 'i'<<8 | 'd' // 'fmid'
-	// KAudioFileGlobalInfo_AvailableStreamDescriptionsForFormat: An array of audio stream basic description structures, which contain all the formats for a particular file type and format ID.
-	KAudioFileGlobalInfo_AvailableStreamDescriptionsForFormat AudioFilePropertyID = 's'<<24 | 'd'<<16 | 'i'<<8 | 'd' // 'sdid'
-	// KAudioFileGlobalInfo_ExtensionsForType: A [CFArray] of CF strings containing the recognized file extensions for a specified type.
-	KAudioFileGlobalInfo_ExtensionsForType AudioFilePropertyID = 'f'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'fext'
-	// KAudioFileGlobalInfo_FileTypeName: The name for the file type.
-	KAudioFileGlobalInfo_FileTypeName AudioFilePropertyID = 'f'<<24 | 't'<<16 | 'n'<<8 | 'm' // 'ftnm'
-	// KAudioFileGlobalInfo_HFSTypeCodesForType: An array of HFS type codes corresponding to a specified file type.
-	KAudioFileGlobalInfo_HFSTypeCodesForType AudioFilePropertyID = 'f'<<24 | 'h'<<16 | 'f'<<8 | 's' // 'fhfs'
-	// KAudioFileGlobalInfo_MIMETypesForType: A [CFArray] of [CFString] of all MIME types recognized by a specified file type.
-	KAudioFileGlobalInfo_MIMETypesForType AudioFilePropertyID = 'f'<<24 | 'm'<<16 | 'i'<<8 | 'm' // 'fmim'
-	// KAudioFileGlobalInfo_ReadableTypes: An array of [UInt32] values containing the file types (such as AIFF, WAVE, and so forth) that can be opened for reading.
-	KAudioFileGlobalInfo_ReadableTypes AudioFilePropertyID = 'a'<<24 | 'f'<<16 | 'r'<<8 | 'f' // 'afrf'
-	// KAudioFileGlobalInfo_TypesForExtension: An array of all audio file type IDs that support a specified filename extension.
-	KAudioFileGlobalInfo_TypesForExtension AudioFilePropertyID = 't'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'text'
-	// KAudioFileGlobalInfo_TypesForHFSTypeCode: An array of all audio file type IDs that support a specified [HFSTypeCode].
-	KAudioFileGlobalInfo_TypesForHFSTypeCode AudioFilePropertyID = 't'<<24 | 'h'<<16 | 'f'<<8 | 's' // 'thfs'
-	// KAudioFileGlobalInfo_TypesForMIMEType: An array of all audio file type IDs that support a specified MIME type.
-	KAudioFileGlobalInfo_TypesForMIMEType AudioFilePropertyID = 't'<<24 | 'm'<<16 | 'i'<<8 | 'm' // 'tmim'
-	// KAudioFileGlobalInfo_TypesForUTI: An array of all audio file type IDs that support a specified UTI.
-	KAudioFileGlobalInfo_TypesForUTI AudioFilePropertyID = 't'<<24 | 'u'<<16 | 't'<<8 | 'i' // 'tuti'
-	// KAudioFileGlobalInfo_UTIsForType: A [CFArray] of [CFString] of all Universal Type Identifiers recognized by a specified file type.
-	KAudioFileGlobalInfo_UTIsForType AudioFilePropertyID = 'f'<<24 | 'u'<<16 | 't'<<8 | 'i' // 'futi'
-	// KAudioFileGlobalInfo_WritableTypes: An array of [UInt32] values containing the file types (such as AIFF, WAVE, and so forth) that can be opened for writing.
-	KAudioFileGlobalInfo_WritableTypes AudioFilePropertyID = 'a'<<24 | 'f'<<16 | 'w'<<8 | 'f' // 'afwf'
-	// KAudioFilePropertyAlbumArtwork: An object containing the image data for the album artwork associated with an audio file.
-	KAudioFilePropertyAlbumArtwork AudioFilePropertyID = 'a'<<24 | 'a'<<16 | 'r'<<8 | 't' // 'aart'
-	// KAudioFilePropertyAudioDataByteCount: Indicates the number of bytes of audio data in the designated file.
-	KAudioFilePropertyAudioDataByteCount AudioFilePropertyID = 'b'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'bcnt'
-	// KAudioFilePropertyAudioDataPacketCount: Indicates the number of packets of audio data in the designated file.
-	KAudioFilePropertyAudioDataPacketCount AudioFilePropertyID = 'p'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'pcnt'
-	KAudioFilePropertyAudioTrackCount      AudioFilePropertyID = 'a'<<24 | 't'<<16 | 'c'<<8 | 't' // 'atct'
-	// KAudioFilePropertyBitRate: The actual bit rate (number of audio data bits in the file divided by the duration of the file) for some file types, and the nominal bit rate (which bit rate the encoder was set to) for others.
-	KAudioFilePropertyBitRate AudioFilePropertyID = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
-	// KAudioFilePropertyByteToPacket: Passes an audio byte packet translation structure with the `mByte` field filled out and returns the `mPacket` and `mByteOffsetInPacket` fields.
-	KAudioFilePropertyByteToPacket AudioFilePropertyID = 'b'<<24 | 'y'<<16 | 'p'<<8 | 'k' // 'bypk'
-	// KAudioFilePropertyChannelLayout: An audio channel layout structure.
-	KAudioFilePropertyChannelLayout AudioFilePropertyID = 'c'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'cmap'
-	// KAudioFilePropertyChunkIDs: An array of  four-character codes for each kind of chunk in the file.
-	KAudioFilePropertyChunkIDs AudioFilePropertyID = 'c'<<24 | 'h'<<16 | 'i'<<8 | 'd' // 'chid'
-	// KAudioFilePropertyDataFormat: An audio stream basic description containing the format of the audio data.
-	KAudioFilePropertyDataFormat AudioFilePropertyID = 'd'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'dfmt'
-	// KAudioFilePropertyDataFormatName: This constant is deprecated in macOS 10.5 and later.
-	KAudioFilePropertyDataFormatName AudioFilePropertyID = 'f'<<24 | 'n'<<16 | 'm'<<8 | 'e' // 'fnme'
-	// KAudioFilePropertyDataOffset: Indicates the byte offset in the file of the designated audio data.
-	KAudioFilePropertyDataOffset AudioFilePropertyID = 'd'<<24 | 'o'<<16 | 'f'<<8 | 'f' // 'doff'
-	// KAudioFilePropertyDeferSizeUpdates: The default value (`0`) always updates header.
-	KAudioFilePropertyDeferSizeUpdates AudioFilePropertyID = 'd'<<24 | 's'<<16 | 'z'<<8 | 'u' // 'dszu'
-	// KAudioFilePropertyEstimatedDuration: An estimated duration in seconds.
-	KAudioFilePropertyEstimatedDuration AudioFilePropertyID = 'e'<<24 | 'd'<<16 | 'u'<<8 | 'r' // 'edur'
-	// KAudioFilePropertyFileFormat: The format of the audio data file.
-	KAudioFilePropertyFileFormat AudioFilePropertyID = 'f'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ffmt'
-	// KAudioFilePropertyFormatList: To support formats such as AAC SBR in which an encoded data stream can be decoded to multiple destination formats, this property’s value is an array of audio format list item values (declared in `AudioFormat.H()`) of those formats.
-	KAudioFilePropertyFormatList AudioFilePropertyID = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
-	// KAudioFilePropertyFrameToPacket: Passes an audio frame packet translation structure with the `mFrame` field filled out and returns the `mPacket` and `mFrameOffsetInPacket` fields.
-	KAudioFilePropertyFrameToPacket AudioFilePropertyID = 'f'<<24 | 'r'<<16 | 'p'<<8 | 'k' // 'frpk'
-	// KAudioFilePropertyID3Tag: A `void*` value pointing to memory set up by your application to contain a fully formatted ID3 tag.
-	KAudioFilePropertyID3Tag       AudioFilePropertyID = 'i'<<24 | 'd'<<16 | '3'<<8 | 't' // 'id3t'
-	KAudioFilePropertyID3TagOffset AudioFilePropertyID = 'i'<<24 | 'd'<<16 | '3'<<8 | 'o' // 'id3o'
-	// KAudioFilePropertyInfoDictionary: A CF Dictionary with information about the data in the file.
-	KAudioFilePropertyInfoDictionary AudioFilePropertyID = 'i'<<24 | 'n'<<16 | 'f'<<8 | 'o' // 'info'
-	// KAudioFilePropertyIsOptimized: Indicates whether a designated audio file has been optimized, that is, ready to start having sound data written to it.
-	KAudioFilePropertyIsOptimized AudioFilePropertyID = 'o'<<24 | 'p'<<16 | 't'<<8 | 'm' // 'optm'
-	// KAudioFilePropertyMagicCookieData: A pointer to memory set up by the caller.
-	KAudioFilePropertyMagicCookieData AudioFilePropertyID = 'm'<<24 | 'g'<<16 | 'i'<<8 | 'c' // 'mgic'
-	// KAudioFilePropertyMarkerList: A list of audio file markers defined in the file.
-	KAudioFilePropertyMarkerList AudioFilePropertyID = 'm'<<24 | 'k'<<16 | 'l'<<8 | 's' // 'mkls'
-	// KAudioFilePropertyMaximumPacketSize: Indicates the maximum size of a packet for the data in the designated file.
-	KAudioFilePropertyMaximumPacketSize              AudioFilePropertyID = 'p'<<24 | 's'<<16 | 'z'<<8 | 'e' // 'psze'
-	KAudioFilePropertyNextIndependentPacket          AudioFilePropertyID = 'n'<<24 | 'i'<<16 | 'n'<<8 | 'd' // 'nind'
-	KAudioFilePropertyPacketRangeByteCountUpperBound AudioFilePropertyID = 'p'<<24 | 'r'<<16 | 'u'<<8 | 'b' // 'prub'
-	// KAudioFilePropertyPacketSizeUpperBound: The theoretical maximum packet size in the file.
-	KAudioFilePropertyPacketSizeUpperBound AudioFilePropertyID = 'p'<<24 | 'k'<<16 | 'u'<<8 | 'b' // 'pkub'
-	// KAudioFilePropertyPacketTableInfo: Gets or sets an audio file packet table information structure for its supporting file types.
-	KAudioFilePropertyPacketTableInfo AudioFilePropertyID = 'p'<<24 | 'n'<<16 | 'f'<<8 | 'o' // 'pnfo'
-	// KAudioFilePropertyPacketToByte: Passes an audio byte packet translation structure with the `mPacket` field filled out and returns the `mByte` field.
-	KAudioFilePropertyPacketToByte           AudioFilePropertyID = 'p'<<24 | 'k'<<16 | 'b'<<8 | 'y' // 'pkby'
-	KAudioFilePropertyPacketToDependencyInfo AudioFilePropertyID = 'p'<<24 | 'k'<<16 | 'd'<<8 | 'p' // 'pkdp'
-	// KAudioFilePropertyPacketToFrame: Passes an audio frame packet translation structure with the `mPacket` field filled out and returns the `mFrame` field.
-	KAudioFilePropertyPacketToFrame             AudioFilePropertyID = 'p'<<24 | 'k'<<16 | 'f'<<8 | 'r' // 'pkfr'
-	KAudioFilePropertyPacketToRollDistance      AudioFilePropertyID = 'p'<<24 | 'k'<<16 | 'r'<<8 | 'l' // 'pkrl'
-	KAudioFilePropertyPreviousIndependentPacket AudioFilePropertyID = 'p'<<24 | 'i'<<16 | 'n'<<8 | 'd' // 'pind'
-	// KAudioFilePropertyRegionList: The list of audio file region values defined in the file.
-	KAudioFilePropertyRegionList AudioFilePropertyID = 'r'<<24 | 'g'<<16 | 'l'<<8 | 's' // 'rgls'
-	// KAudioFilePropertyReserveDuration: The duration in seconds of the data expected to be written.
-	KAudioFilePropertyReserveDuration       AudioFilePropertyID = 'r'<<24 | 's'<<16 | 'r'<<8 | 'v' // 'rsrv'
-	KAudioFilePropertyRestrictsRandomAccess AudioFilePropertyID = 'r'<<24 | 'r'<<16 | 'a'<<8 | 'p' // 'rrap'
-	// KAudioFilePropertySourceBitDepth: For compressed data, this property’s value is the bit depth of the source, uncompressed audio stream as an [SInt32] value, if known.
-	KAudioFilePropertySourceBitDepth AudioFilePropertyID = 's'<<24 | 'b'<<16 | 't'<<8 | 'd' // 'sbtd'
-	KAudioFilePropertyUseAudioTrack  AudioFilePropertyID = 'u'<<24 | 'a'<<16 | 't'<<8 | 'k' // 'uatk'
-)
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileRegionFlags
 type AudioFileRegionFlags uint32
@@ -1075,51 +832,6 @@ func (e AudioFileStreamPropertyFlags) String() string {
 	}
 }
 
-const (
-	// KAudioFileStreamProperty_AudioDataByteCount: A [UInt64] value indicating the number of bytes of audio data in the streamed file.
-	KAudioFileStreamProperty_AudioDataByteCount AudioFileStreamPropertyID = 'b'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'bcnt'
-	// KAudioFileStreamProperty_AudioDataPacketCount: A [UInt64] value indicating the number of packets of audio data in the streamed file.
-	KAudioFileStreamProperty_AudioDataPacketCount AudioFileStreamPropertyID = 'p'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'pcnt'
-	// KAudioFileStreamProperty_AverageBytesPerPacket: A [Float64] value indicating the average bytes per packet.
-	KAudioFileStreamProperty_AverageBytesPerPacket AudioFileStreamPropertyID = 'a'<<24 | 'b'<<16 | 'p'<<8 | 'p' // 'abpp'
-	// KAudioFileStreamProperty_BitRate: A [UInt32] value indicating the bit rate of a stream in bits per second.
-	KAudioFileStreamProperty_BitRate AudioFileStreamPropertyID = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
-	// KAudioFileStreamProperty_ByteToPacket: Obtains the packet number corresponding to a byte number.
-	KAudioFileStreamProperty_ByteToPacket AudioFileStreamPropertyID = 'b'<<24 | 'y'<<16 | 'p'<<8 | 'k' // 'bypk'
-	// KAudioFileStreamProperty_ChannelLayout: An [AudioChannelLayout] structure.
-	KAudioFileStreamProperty_ChannelLayout AudioFileStreamPropertyID = 'c'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'cmap'
-	// KAudioFileStreamProperty_DataFormat: An [AudioStreamBasicDescription] structure describing the format of the audio data in the stream.
-	KAudioFileStreamProperty_DataFormat AudioFileStreamPropertyID = 'd'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'dfmt'
-	// KAudioFileStreamProperty_DataOffset: An [SInt64] value indicating the byte offset in the streamed file at which the audio data starts.
-	KAudioFileStreamProperty_DataOffset AudioFileStreamPropertyID = 'd'<<24 | 'o'<<16 | 'f'<<8 | 'f' // 'doff'
-	// KAudioFileStreamProperty_FileFormat: A four-character code that identifies the audio data format.
-	KAudioFileStreamProperty_FileFormat AudioFileStreamPropertyID = 'f'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ffmt'
-	// KAudioFileStreamProperty_FormatList: To support formats such as AAC with SBR where an encoded data stream can be decoded to multiple destination formats, this property returns an array of [AudioFormatListItem] structures (declared in `AudioFormat.H()`)—one for each of the destination formats.
-	KAudioFileStreamProperty_FormatList AudioFileStreamPropertyID = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
-	// KAudioFileStreamProperty_FrameToPacket: Obtains the packet number corresponding to a frame number.
-	KAudioFileStreamProperty_FrameToPacket  AudioFileStreamPropertyID = 'f'<<24 | 'r'<<16 | 'p'<<8 | 'k' // 'frpk'
-	KAudioFileStreamProperty_InfoDictionary AudioFileStreamPropertyID = 'i'<<24 | 'n'<<16 | 'f'<<8 | 'o' // 'info'
-	// KAudioFileStreamProperty_MagicCookieData: A pointer (`void *`) to a magic cookie.
-	KAudioFileStreamProperty_MagicCookieData AudioFileStreamPropertyID = 'm'<<24 | 'g'<<16 | 'i'<<8 | 'c' // 'mgic'
-	// KAudioFileStreamProperty_MaximumPacketSize: A [UInt32] value indicating the maximum packet size of the data in the streamed file.
-	KAudioFileStreamProperty_MaximumPacketSize     AudioFileStreamPropertyID = 'p'<<24 | 's'<<16 | 'z'<<8 | 'e' // 'psze'
-	KAudioFileStreamProperty_NextIndependentPacket AudioFileStreamPropertyID = 'n'<<24 | 'i'<<16 | 'n'<<8 | 'd' // 'nind'
-	// KAudioFileStreamProperty_PacketSizeUpperBound: A [UInt32] value indicating the theoretical maximum packet size in the streamed file.
-	KAudioFileStreamProperty_PacketSizeUpperBound AudioFileStreamPropertyID = 'p'<<24 | 'k'<<16 | 'u'<<8 | 'b' // 'pkub'
-	// KAudioFileStreamProperty_PacketTableInfo: An [AudioFilePacketTableInfo] structure.
-	KAudioFileStreamProperty_PacketTableInfo AudioFileStreamPropertyID = 'p'<<24 | 'n'<<16 | 'f'<<8 | 'o' // 'pnfo'
-	// KAudioFileStreamProperty_PacketToByte: Obtains the byte number corresponding to a packet number.
-	KAudioFileStreamProperty_PacketToByte           AudioFileStreamPropertyID = 'p'<<24 | 'k'<<16 | 'b'<<8 | 'y' // 'pkby'
-	KAudioFileStreamProperty_PacketToDependencyInfo AudioFileStreamPropertyID = 'p'<<24 | 'k'<<16 | 'd'<<8 | 'p' // 'pkdp'
-	// KAudioFileStreamProperty_PacketToFrame: Obtains the frame number corresponding to a packet number.
-	KAudioFileStreamProperty_PacketToFrame             AudioFileStreamPropertyID = 'p'<<24 | 'k'<<16 | 'f'<<8 | 'r' // 'pkfr'
-	KAudioFileStreamProperty_PacketToRollDistance      AudioFileStreamPropertyID = 'p'<<24 | 'k'<<16 | 'r'<<8 | 'l' // 'pkrl'
-	KAudioFileStreamProperty_PreviousIndependentPacket AudioFileStreamPropertyID = 'p'<<24 | 'i'<<16 | 'n'<<8 | 'd' // 'pind'
-	// KAudioFileStreamProperty_ReadyToProducePackets: # Discussion
-	KAudioFileStreamProperty_ReadyToProducePackets AudioFileStreamPropertyID = 'r'<<24 | 'e'<<16 | 'd'<<8 | 'y' // 'redy'
-	KAudioFileStreamProperty_RestrictsRandomAccess AudioFileStreamPropertyID = 'r'<<24 | 'r'<<16 | 'a'<<8 | 'p' // 'rrap'
-)
-
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileStreamSeekFlags
 type AudioFileStreamSeekFlags uint32
 
@@ -1136,125 +848,6 @@ func (e AudioFileStreamSeekFlags) String() string {
 		return fmt.Sprintf("AudioFileStreamSeekFlags(%d)", e)
 	}
 }
-
-const (
-	// KAudioFile3GP2Type: A 3GPP2 file, suitable for video content on CDMA mobile phones.
-	KAudioFile3GP2Type AudioFileTypeID = '3'<<24 | 'g'<<16 | 'p'<<8 | '2' // '3gp2'
-	// KAudioFile3GPType: A 3GPP file, suitable for video content on GSM mobile phones.
-	KAudioFile3GPType AudioFileTypeID = '3'<<24 | 'g'<<16 | 'p'<<8 | 'p' // '3gpp'
-	// KAudioFileAAC_ADTSType: An Advanced Audio Coding (AAC) Audio Data Transport Stream (ADTS) file.
-	KAudioFileAAC_ADTSType AudioFileTypeID = 'a'<<24 | 'd'<<16 | 't'<<8 | 's' // 'adts'
-	// KAudioFileAC3Type: An AC-3 file.
-	KAudioFileAC3Type AudioFileTypeID = 'a'<<24 | 'c'<<16 | '-'<<8 | '3' // 'ac-3'
-	// KAudioFileAIFCType: An Audio Interchange File Format Compressed (AIFF-C) file.
-	KAudioFileAIFCType AudioFileTypeID = 'A'<<24 | 'I'<<16 | 'F'<<8 | 'C' // 'AIFC'
-	// KAudioFileAIFFType: An Audio Interchange File Format (AIFF) file.
-	KAudioFileAIFFType AudioFileTypeID = 'A'<<24 | 'I'<<16 | 'F'<<8 | 'F' // 'AIFF'
-	// KAudioFileAMRType: An AMR (Adaptive Multi-Rate) file suitable for compressed speech.
-	KAudioFileAMRType  AudioFileTypeID = 'a'<<24 | 'm'<<16 | 'r'<<8 | 'f' // 'amrf'
-	KAudioFileBW64Type AudioFileTypeID = 'B'<<24 | 'W'<<16 | '6'<<8 | '4' // 'BW64'
-	// KAudioFileCAFType: A Core Audio File Format file.
-	KAudioFileCAFType        AudioFileTypeID = 'c'<<24 | 'a'<<16 | 'f'<<8 | 'f' // 'caff'
-	KAudioFileFLACType       AudioFileTypeID = 'f'<<24 | 'l'<<16 | 'a'<<8 | 'c' // 'flac'
-	KAudioFileLATMInLOASType AudioFileTypeID = 'l'<<24 | 'o'<<16 | 'a'<<8 | 's' // 'loas'
-	// KAudioFileM4AType: An M4A file.
-	KAudioFileM4AType AudioFileTypeID = 'm'<<24 | '4'<<16 | 'a'<<8 | 'f' // 'm4af'
-	KAudioFileM4BType AudioFileTypeID = 'm'<<24 | '4'<<16 | 'b'<<8 | 'f' // 'm4bf'
-	// KAudioFileMP1Type: An MPEG Audio Layer 1 (`XCUIElementTypeMp1`) file.
-	KAudioFileMP1Type AudioFileTypeID = 'M'<<24 | 'P'<<16 | 'G'<<8 | '1' // 'MPG1'
-	// KAudioFileMP2Type: An MPEG Audio Layer 2 (`XCUIElementTypeMp2`) file.
-	KAudioFileMP2Type AudioFileTypeID = 'M'<<24 | 'P'<<16 | 'G'<<8 | '2' // 'MPG2'
-	// KAudioFileMP3Type: An MPEG Audio Layer 3 (`XCUIElementTypeMp3`) file.
-	KAudioFileMP3Type AudioFileTypeID = 'M'<<24 | 'P'<<16 | 'G'<<8 | '3' // 'MPG3'
-	// KAudioFileMPEG4Type: An MPEG 4 file.
-	KAudioFileMPEG4Type AudioFileTypeID = 'm'<<24 | 'p'<<16 | '4'<<8 | 'f' // 'mp4f'
-	// KAudioFileNextType: A NeXT or Sun Microsystems file.
-	KAudioFileNextType AudioFileTypeID = 'N'<<24 | 'e'<<16 | 'X'<<8 | 'T' // 'NeXT'
-	KAudioFileRF64Type AudioFileTypeID = 'R'<<24 | 'F'<<16 | '6'<<8 | '4' // 'RF64'
-	// KAudioFileSoundDesigner2Type: A Sound Designer II file.
-	KAudioFileSoundDesigner2Type AudioFileTypeID = 'S'<<24 | 'd'<<16 | '2'<<8 | 'f' // 'Sd2f'
-	// KAudioFileWAVEType: A Microsoft WAVE file.
-	KAudioFileWAVEType   AudioFileTypeID = 'W'<<24 | 'A'<<16 | 'V'<<8 | 'E' // 'WAVE'
-	KAudioFileWave64Type AudioFileTypeID = 'W'<<24 | '6'<<16 | '4'<<8 | 'f' // 'W64f'
-)
-
-const (
-	// KAudioFormatProperty_ASBDFromESDS: An [AudioStreamBasicDescription] structure for a given elementary stream descriptor (ESDS).
-	KAudioFormatProperty_ASBDFromESDS AudioFormatPropertyID = 'e'<<24 | 's'<<16 | 's'<<8 | 'd' // 'essd'
-	// KAudioFormatProperty_ASBDFromMPEGPacket: An [AudioStreamBasicDescription] structure for a given MPEG Packet.
-	KAudioFormatProperty_ASBDFromMPEGPacket            AudioFormatPropertyID = 'a'<<24 | 'd'<<16 | 'm'<<8 | 'p' // 'admp'
-	KAudioFormatProperty_AreChannelLayoutsEquivalent   AudioFormatPropertyID = 'c'<<24 | 'h'<<16 | 'e'<<8 | 'q' // 'cheq'
-	KAudioFormatProperty_AvailableDecodeNumberChannels AudioFormatPropertyID = 'a'<<24 | 'd'<<16 | 'n'<<8 | 'c' // 'adnc'
-	// KAudioFormatProperty_AvailableEncodeBitRates: An array of [AudioValueRange] structures describing all available bit rates.
-	KAudioFormatProperty_AvailableEncodeBitRates AudioFormatPropertyID = 'a'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'aebr'
-	// KAudioFormatProperty_AvailableEncodeChannelLayoutTags: An array of [AudioChannelLayoutTag] values for the format and number of channels specified.
-	KAudioFormatProperty_AvailableEncodeChannelLayoutTags AudioFormatPropertyID = 'a'<<24 | 'e'<<16 | 'c'<<8 | 'l' // 'aecl'
-	// KAudioFormatProperty_AvailableEncodeNumberChannels: An array of [UInt32] values indicating the number of channels that can be encoded.
-	KAudioFormatProperty_AvailableEncodeNumberChannels AudioFormatPropertyID = 'a'<<24 | 'v'<<16 | 'n'<<8 | 'c' // 'avnc'
-	// KAudioFormatProperty_AvailableEncodeSampleRates: An array of [AudioValueRange] structures.
-	KAudioFormatProperty_AvailableEncodeSampleRates AudioFormatPropertyID = 'a'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'aesr'
-	// KAudioFormatProperty_BalanceFade: An array of coefficients, each a [Float32] value, for applying left/right audio balance and front/back audio fade.
-	KAudioFormatProperty_BalanceFade AudioFormatPropertyID = 'b'<<24 | 'a'<<16 | 'l'<<8 | 'f' // 'balf'
-	// KAudioFormatProperty_BitmapForLayoutTag: A bitmap for an [AudioChannelLayoutTag] value.
-	KAudioFormatProperty_BitmapForLayoutTag AudioFormatPropertyID = 'b'<<24 | 'm'<<16 | 't'<<8 | 'g' // 'bmtg'
-	// KAudioFormatProperty_ChannelLayoutForBitmap: The channel descriptions for a standard channel layout,
-	KAudioFormatProperty_ChannelLayoutForBitmap AudioFormatPropertyID = 'c'<<24 | 'm'<<16 | 'p'<<8 | 'b' // 'cmpb'
-	// KAudioFormatProperty_ChannelLayoutForTag: The channel descriptions for a standard channel layout.
-	KAudioFormatProperty_ChannelLayoutForTag AudioFormatPropertyID = 'c'<<24 | 'm'<<16 | 'p'<<8 | 'l' // 'cmpl'
-	// KAudioFormatProperty_ChannelLayoutFromESDS: An [AudioChannelLayout] structure for a given elementary stream descriptor (ESDS).
-	KAudioFormatProperty_ChannelLayoutFromESDS AudioFormatPropertyID = 'e'<<24 | 's'<<16 | 'c'<<8 | 'l' // 'escl'
-	KAudioFormatProperty_ChannelLayoutHash     AudioFormatPropertyID = 'c'<<24 | 'h'<<16 | 'h'<<8 | 'a' // 'chha'
-	// KAudioFormatProperty_ChannelLayoutName: The a name for a particular channel layout.
-	KAudioFormatProperty_ChannelLayoutName AudioFormatPropertyID = 'l'<<24 | 'o'<<16 | 'n'<<8 | 'm' // 'lonm'
-	// KAudioFormatProperty_ChannelLayoutSimpleName: A simplified name for channel layout.
-	KAudioFormatProperty_ChannelLayoutSimpleName AudioFormatPropertyID = 'l'<<24 | 's'<<16 | 'n'<<8 | 'm' // 'lsnm'
-	// KAudioFormatProperty_ChannelMap: An array of [SInt32] values for reordering input channels.
-	KAudioFormatProperty_ChannelMap AudioFormatPropertyID = 'c'<<24 | 'h'<<16 | 'm'<<8 | 'p' // 'chmp'
-	// KAudioFormatProperty_ChannelName: The name for a particular channel.
-	KAudioFormatProperty_ChannelName AudioFormatPropertyID = 'c'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'cnam'
-	// KAudioFormatProperty_ChannelShortName: An abbreviated name for a particular channel.
-	KAudioFormatProperty_ChannelShortName AudioFormatPropertyID = 'c'<<24 | 's'<<16 | 'n'<<8 | 'm' // 'csnm'
-	// KAudioFormatProperty_DecodeFormatIDs: An array of [UInt32] values representing format identifiers for formats that are valid input formats for a converter.
-	KAudioFormatProperty_DecodeFormatIDs AudioFormatPropertyID = 'a'<<24 | 'c'<<16 | 'i'<<8 | 'f' // 'acif'
-	// KAudioFormatProperty_Decoders: An array of [AudioClassDescription] structures for all installed decoders for the specified audio format.
-	KAudioFormatProperty_Decoders AudioFormatPropertyID = 'a'<<24 | 'v'<<16 | 'd'<<8 | 'e' // 'avde'
-	// KAudioFormatProperty_EncodeFormatIDs: An array of [UInt32] values representing format identifiers for formats that are valid output formats for a converter.
-	KAudioFormatProperty_EncodeFormatIDs AudioFormatPropertyID = 'a'<<24 | 'c'<<16 | 'o'<<8 | 'f' // 'acof'
-	// KAudioFormatProperty_Encoders: An array of [AudioClassDescription] structures for all installed encoders for the specified audio format.
-	KAudioFormatProperty_Encoders AudioFormatPropertyID = 'a'<<24 | 'v'<<16 | 'e'<<8 | 'n' // 'aven'
-	// KAudioFormatProperty_FirstPlayableFormatFromList: The index of the first [AudioFormatListItem] that represents an audio format.
-	KAudioFormatProperty_FirstPlayableFormatFromList   AudioFormatPropertyID = 'f'<<24 | 'p'<<16 | 'f'<<8 | 'l' // 'fpfl'
-	KAudioFormatProperty_FormatEmploysDependentPackets AudioFormatPropertyID = 'f'<<24 | 'd'<<16 | 'e'<<8 | 'p' // 'fdep'
-	// KAudioFormatProperty_FormatInfo: General information about a format.
-	KAudioFormatProperty_FormatInfo        AudioFormatPropertyID = 'f'<<24 | 'm'<<16 | 't'<<8 | 'i' // 'fmti'
-	KAudioFormatProperty_FormatIsEncrypted AudioFormatPropertyID = 'c'<<24 | 'r'<<16 | 'y'<<8 | 'p' // 'cryp'
-	// KAudioFormatProperty_FormatIsExternallyFramed: Indicates whether or not a format requires external framing information.
-	KAudioFormatProperty_FormatIsExternallyFramed AudioFormatPropertyID = 'f'<<24 | 'e'<<16 | 'x'<<8 | 'f' // 'fexf'
-	// KAudioFormatProperty_FormatIsVBR: Indicates whether or not a format has a variable number of bytes-per-packet.
-	KAudioFormatProperty_FormatIsVBR AudioFormatPropertyID = 'f'<<24 | 'v'<<16 | 'b'<<8 | 'r' // 'fvbr'
-	// KAudioFormatProperty_FormatList: A list of structures describing the audio formats.
-	KAudioFormatProperty_FormatList AudioFormatPropertyID = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
-	// KAudioFormatProperty_FormatName: A name for a given format.
-	KAudioFormatProperty_FormatName AudioFormatPropertyID = 'f'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'fnam'
-	// KAudioFormatProperty_ID3TagSize: A [UInt32] value indicating the ID3 tag size.
-	KAudioFormatProperty_ID3TagSize AudioFormatPropertyID = 'i'<<24 | 'd'<<16 | '3'<<8 | 's' // 'id3s'
-	// KAudioFormatProperty_ID3TagToDictionary: A [CFDictionary] object containing key/value pairs for the frames in the ID3 tag.
-	KAudioFormatProperty_ID3TagToDictionary AudioFormatPropertyID = 'i'<<24 | 'd'<<16 | '3'<<8 | 'd' // 'id3d'
-	// KAudioFormatProperty_MatrixMixMap: A matrix of scaling coefficients for converting audio from one channel map to another in a standard way, if one is known.
-	KAudioFormatProperty_MatrixMixMap AudioFormatPropertyID = 'm'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'mmap'
-	// KAudioFormatProperty_NumberOfChannelsForLayout: The number of valid channels.
-	KAudioFormatProperty_NumberOfChannelsForLayout AudioFormatPropertyID = 'n'<<24 | 'c'<<16 | 'h'<<8 | 'm' // 'nchm'
-	// KAudioFormatProperty_OutputFormatList: A list of structures describing the audio formats.
-	KAudioFormatProperty_OutputFormatList AudioFormatPropertyID = 'o'<<24 | 'f'<<16 | 'l'<<8 | 's' // 'ofls'
-	// KAudioFormatProperty_PanningMatrix: An array of [Float32] values, each representing the audio level of one channel.
-	KAudioFormatProperty_PanningMatrix AudioFormatPropertyID = 'p'<<24 | 'a'<<16 | 'n'<<8 | 'm' // 'panm'
-	// KAudioFormatProperty_TagForChannelLayout: An [AudioChannelLayoutTag] value for a layout.
-	KAudioFormatProperty_TagForChannelLayout AudioFormatPropertyID = 'c'<<24 | 'm'<<16 | 'p'<<8 | 't' // 'cmpt'
-	// KAudioFormatProperty_TagsForNumberOfChannels: An array of AudioChannelLayoutTag values for the number of channels specified.
-	KAudioFormatProperty_TagsForNumberOfChannels AudioFormatPropertyID = 't'<<24 | 'a'<<16 | 'g'<<8 | 'c' // 'tagc'
-	// KAudioFormatProperty_ValidateChannelLayout: The validity of an audio channel layout structure.
-	KAudioFormatProperty_ValidateChannelLayout AudioFormatPropertyID = 'v'<<24 | 'a'<<16 | 'c'<<8 | 'l' // 'vacl'
-)
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioPanningMode
 type AudioPanningMode uint32
@@ -1276,19 +869,6 @@ func (e AudioPanningMode) String() string {
 		return fmt.Sprintf("AudioPanningMode(%d)", e)
 	}
 }
-
-const (
-	// KAudioQueueParam_Pan: The stereo panning position of a source.
-	KAudioQueueParam_Pan AudioQueueParameterID = 13
-	// KAudioQueueParam_Pitch: The number of cents to pitch-shift the audio queue’s playback, in the range `-2400` through `2400` cents (where 1200 cents corresponds to one musical octave.)
-	KAudioQueueParam_Pitch AudioQueueParameterID = 3
-	// KAudioQueueParam_PlayRate: The playback rate for the audio queue, in the range `0.5` through `2.0`.
-	KAudioQueueParam_PlayRate AudioQueueParameterID = 2
-	// KAudioQueueParam_Volume: The playback volume for the audio queue, ranging from `0.0` through `1.0` on a linear scale.
-	KAudioQueueParam_Volume AudioQueueParameterID = 1
-	// KAudioQueueParam_VolumeRampTime: The number of seconds over which a volume change is ramped.
-	KAudioQueueParam_VolumeRampTime AudioQueueParameterID = 4
-)
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueProcessingTapFlags
 type AudioQueueProcessingTapFlags uint32
@@ -1317,47 +897,6 @@ func (e AudioQueueProcessingTapFlags) String() string {
 		return fmt.Sprintf("AudioQueueProcessingTapFlags(%d)", e)
 	}
 }
-
-const (
-	// KAudioQueueDeviceProperty_NumberChannels: Value is a read-only [UInt32] value representing the number of channels in the audio hardware device associated with an audio queue.
-	KAudioQueueDeviceProperty_NumberChannels AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'd'<<8 | 'c' // 'aqdc'
-	// KAudioQueueDeviceProperty_SampleRate: Value is a read-only [Float64] value representing the sampling rate of the audio hardware device associated with an audio queue.
-	KAudioQueueDeviceProperty_SampleRate   AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 's'<<8 | 'r' // 'aqsr'
-	KAudioQueueProperty_ChannelAssignments AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'c'<<8 | 'a' // 'aqca'
-	// KAudioQueueProperty_ChannelLayout: Describes an audio queue channel layout.
-	KAudioQueueProperty_ChannelLayout AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'c'<<8 | 'l' // 'aqcl'
-	// KAudioQueueProperty_ConverterError: Value is a  read-only [UInt32] value that indicates the most recent error (if any) encountered by the audio queue’s internal encoding/decoding process.
-	KAudioQueueProperty_ConverterError AudioQueuePropertyID = 'q'<<24 | 'c'<<16 | 'v'<<8 | 'e' // 'qcve'
-	// KAudioQueueProperty_CurrentDevice: The unique identifier (UID) of the audio hardware device.
-	KAudioQueueProperty_CurrentDevice AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'c'<<8 | 'd' // 'aqcd'
-	// KAudioQueueProperty_CurrentLevelMeter: A read-only array of level meter status structures.
-	KAudioQueueProperty_CurrentLevelMeter AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'm'<<8 | 'v' // 'aqmv'
-	// KAudioQueueProperty_CurrentLevelMeterDB: Value is a read-only array of AudioQueueLevelMeterState structures, one array element per audio channel.
-	KAudioQueueProperty_CurrentLevelMeterDB AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'm'<<8 | 'd' // 'aqmd'
-	// KAudioQueueProperty_DecodeBufferSizeFrames: Value is a read/write [UInt32] value that is the size of the buffer into which a playback (output) audio queue decodes buffers.
-	KAudioQueueProperty_DecodeBufferSizeFrames AudioQueuePropertyID = 'd'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'dcbf'
-	// KAudioQueueProperty_EnableLevelMetering: Value is a read/write [UInt32] value that indicates whether audio level metering is enabled for an audio queue.
-	KAudioQueueProperty_EnableLevelMetering       AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'm'<<8 | 'e' // 'aqme'
-	KAudioQueueProperty_EnableTimePitch           AudioQueuePropertyID = 'q'<<24 | '_'<<16 | 't'<<8 | 'p' // 'q_tp'
-	KAudioQueueProperty_IntendedSpatialExperience AudioQueuePropertyID = 'i'<<24 | 's'<<16 | 'e'<<8 | 'o' // 'iseo'
-	// KAudioQueueProperty_IsRunning: Value is a read-only [UInt32] value indicating whether or not the audio queue is running.
-	KAudioQueueProperty_IsRunning AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'r'<<8 | 'n' // 'aqrn'
-	// KAudioQueueProperty_MagicCookie: Value is a read/write void pointer to a block of memory, which you set up, containing an audio format magic cookie.
-	KAudioQueueProperty_MagicCookie AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'm'<<8 | 'c' // 'aqmc'
-	// KAudioQueueProperty_MaximumOutputPacketSize: Value is a read-only[UInt32] value that is the size, in bytes, of the largest single packet of data in the output format.
-	KAudioQueueProperty_MaximumOutputPacketSize AudioQueuePropertyID = 'x'<<24 | 'o'<<16 | 'p'<<8 | 's' // 'xops'
-	// KAudioQueueProperty_StreamDescription: An audio queue’s data format.
-	KAudioQueueProperty_StreamDescription  AudioQueuePropertyID = 'a'<<24 | 'q'<<16 | 'f'<<8 | 't' // 'aqft'
-	KAudioQueueProperty_TimePitchAlgorithm AudioQueuePropertyID = 'q'<<24 | 't'<<16 | 'p'<<8 | 'a' // 'qtpa'
-	KAudioQueueProperty_TimePitchBypass    AudioQueuePropertyID = 'q'<<24 | 't'<<16 | 'p'<<8 | 'b' // 'qtpb'
-)
-
-const (
-	// KAudioServicesPropertyCompletePlaybackIfAppDies: A [UInt32] value, where `1` means that the audio file specified by a system sound passed in the `inSpecifier` parameter should finish playing even if the client application terminates.
-	KAudioServicesPropertyCompletePlaybackIfAppDies AudioServicesPropertyID = 'i'<<24 | 'f'<<16 | 'd'<<8 | 'i' // 'ifdi'
-	// KAudioServicesPropertyIsUISound: A [UInt32] value, where `1` means that, for the audio file specified by a system sound passed in the `inSpecifier` parameter, the System Sound server respects the user setting in the Sound Effects preference and is silent when the user turns off sound effects.
-	KAudioServicesPropertyIsUISound AudioServicesPropertyID = 'i'<<24 | 's'<<16 | 'u'<<8 | 'i' // 'isui'
-)
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioSettingsFlags
 type AudioSettingsFlags uint32
@@ -1408,250 +947,6 @@ func (e AudioUnitEventType) String() string {
 		return fmt.Sprintf("AudioUnitEventType(%d)", e)
 	}
 }
-
-const (
-	KAUAudioMixParameter_RemixAmount           AudioUnitParameterID = 1
-	KAUAudioMixParameter_Style                 AudioUnitParameterID = 0
-	KAUGroupParameterID_AllNotesOff            AudioUnitParameterID = 123
-	KAUGroupParameterID_AllSoundOff            AudioUnitParameterID = 120
-	KAUGroupParameterID_ChannelPressure        AudioUnitParameterID = 0xd0
-	KAUGroupParameterID_DataEntry              AudioUnitParameterID = 6
-	KAUGroupParameterID_DataEntry_LSB          AudioUnitParameterID = 38
-	KAUGroupParameterID_Expression             AudioUnitParameterID = 11
-	KAUGroupParameterID_Expression_LSB         AudioUnitParameterID = 43
-	KAUGroupParameterID_Foot                   AudioUnitParameterID = 4
-	KAUGroupParameterID_Foot_LSB               AudioUnitParameterID = 36
-	KAUGroupParameterID_KeyPressure            AudioUnitParameterID = 0xa0
-	KAUGroupParameterID_KeyPressure_FirstKey   AudioUnitParameterID = 256
-	KAUGroupParameterID_KeyPressure_LastKey    AudioUnitParameterID = 383
-	KAUGroupParameterID_ModWheel               AudioUnitParameterID = 1
-	KAUGroupParameterID_ModWheel_LSB           AudioUnitParameterID = 33
-	KAUGroupParameterID_Pan                    AudioUnitParameterID = 10
-	KAUGroupParameterID_Pan_LSB                AudioUnitParameterID = 42
-	KAUGroupParameterID_PitchBend              AudioUnitParameterID = 0xe0
-	KAUGroupParameterID_ResetAllControllers    AudioUnitParameterID = 121
-	KAUGroupParameterID_Sostenuto              AudioUnitParameterID = 66
-	KAUGroupParameterID_Sustain                AudioUnitParameterID = 64
-	KAUGroupParameterID_Volume                 AudioUnitParameterID = 7
-	KAUGroupParameterID_Volume_LSB             AudioUnitParameterID = 39
-	KAULowShelfParam_CutoffFrequency           AudioUnitParameterID = 0
-	KAULowShelfParam_Gain                      AudioUnitParameterID = 1
-	KAUNBandEQParam_Bandwidth                  AudioUnitParameterID = 5000
-	KAUNBandEQParam_BypassBand                 AudioUnitParameterID = 1000
-	KAUNBandEQParam_FilterType                 AudioUnitParameterID = 2000
-	KAUNBandEQParam_Frequency                  AudioUnitParameterID = 3000
-	KAUNBandEQParam_Gain                       AudioUnitParameterID = 4000
-	KAUNBandEQParam_GlobalGain                 AudioUnitParameterID = 0
-	KAUNetReceiveParam_NumParameters           AudioUnitParameterID = 1
-	KAUNetReceiveParam_Status                  AudioUnitParameterID = 0
-	KAUNetSendParam_NumParameters              AudioUnitParameterID = 1
-	KAUNetSendParam_Status                     AudioUnitParameterID = 0
-	KAUParameterListener_AnyParameter          AudioUnitParameterID = 0xffffffff
-	KAUSamplerParam_CoarseTuning               AudioUnitParameterID = 901
-	KAUSamplerParam_FineTuning                 AudioUnitParameterID = 902
-	KAUSamplerParam_Gain                       AudioUnitParameterID = 900
-	KAUSamplerParam_Pan                        AudioUnitParameterID = 903
-	KAUSoundIsolationParam_SoundToIsolate      AudioUnitParameterID = 1
-	KAUSoundIsolationParam_WetDryMixPercent    AudioUnitParameterID = 0
-	KBandpassParam_Bandwidth                   AudioUnitParameterID = 1
-	KBandpassParam_CenterFrequency             AudioUnitParameterID = 0
-	KDelayParam_DelayTime                      AudioUnitParameterID = 1
-	KDelayParam_Feedback                       AudioUnitParameterID = 2
-	KDelayParam_LopassCutoff                   AudioUnitParameterID = 3
-	KDelayParam_WetDryMix                      AudioUnitParameterID = 0
-	KDistortionParam_CubicTerm                 AudioUnitParameterID = 8
-	KDistortionParam_Decay                     AudioUnitParameterID = 1
-	KDistortionParam_Decimation                AudioUnitParameterID = 3
-	KDistortionParam_DecimationMix             AudioUnitParameterID = 5
-	KDistortionParam_Delay                     AudioUnitParameterID = 0
-	KDistortionParam_DelayMix                  AudioUnitParameterID = 2
-	KDistortionParam_FinalMix                  AudioUnitParameterID = 15
-	KDistortionParam_LinearTerm                AudioUnitParameterID = 6
-	KDistortionParam_PolynomialMix             AudioUnitParameterID = 9
-	KDistortionParam_RingModBalance            AudioUnitParameterID = 12
-	KDistortionParam_RingModFreq1              AudioUnitParameterID = 10
-	KDistortionParam_RingModFreq2              AudioUnitParameterID = 11
-	KDistortionParam_RingModMix                AudioUnitParameterID = 13
-	KDistortionParam_Rounding                  AudioUnitParameterID = 4
-	KDistortionParam_SoftClipGain              AudioUnitParameterID = 14
-	KDistortionParam_SquaredTerm               AudioUnitParameterID = 7
-	KDynamicsProcessorParam_AttackTime         AudioUnitParameterID = 4
-	KDynamicsProcessorParam_CompressionAmount  AudioUnitParameterID = 1000
-	KDynamicsProcessorParam_ExpansionRatio     AudioUnitParameterID = 2
-	KDynamicsProcessorParam_ExpansionThreshold AudioUnitParameterID = 3
-	KDynamicsProcessorParam_HeadRoom           AudioUnitParameterID = 1
-	KDynamicsProcessorParam_InputAmplitude     AudioUnitParameterID = 2000
-	KDynamicsProcessorParam_OutputAmplitude    AudioUnitParameterID = 3000
-	KDynamicsProcessorParam_OverallGain        AudioUnitParameterID = 6
-	KDynamicsProcessorParam_ReleaseTime        AudioUnitParameterID = 5
-	KDynamicsProcessorParam_Threshold          AudioUnitParameterID = 0
-	KGraphicEQParam_NumberOfBands              AudioUnitParameterID = 10000
-	KHALOutputParam_Volume                     AudioUnitParameterID = 14
-	KHighShelfParam_CutOffFrequency            AudioUnitParameterID = 0
-	KHighShelfParam_Gain                       AudioUnitParameterID = 1
-	KHipassParam_CutoffFrequency               AudioUnitParameterID = 0
-	KHipassParam_Resonance                     AudioUnitParameterID = 1
-	KLimiterParam_AttackTime                   AudioUnitParameterID = 0
-	KLimiterParam_DecayTime                    AudioUnitParameterID = 1
-	KLimiterParam_PreGain                      AudioUnitParameterID = 2
-	KLowPassParam_CutoffFrequency              AudioUnitParameterID = 0
-	KLowPassParam_Resonance                    AudioUnitParameterID = 1
-	KMatrixMixerParam_Enable                   AudioUnitParameterID = 1
-	KMatrixMixerParam_PostAveragePower         AudioUnitParameterID = 3000
-	KMatrixMixerParam_PostAveragePowerLinear   AudioUnitParameterID = 7000
-	KMatrixMixerParam_PostPeakHoldLevel        AudioUnitParameterID = 4000
-	KMatrixMixerParam_PostPeakHoldLevelLinear  AudioUnitParameterID = 8000
-	KMatrixMixerParam_PreAveragePower          AudioUnitParameterID = 1000
-	KMatrixMixerParam_PreAveragePowerLinear    AudioUnitParameterID = 5000
-	KMatrixMixerParam_PrePeakHoldLevel         AudioUnitParameterID = 2000
-	KMatrixMixerParam_PrePeakHoldLevelLinear   AudioUnitParameterID = 6000
-	KMatrixMixerParam_Volume                   AudioUnitParameterID = 0
-	// KMultiChannelMixerParam_Enable: Enables a channel.
-	KMultiChannelMixerParam_Enable AudioUnitParameterID = 1
-	// KMultiChannelMixerParam_Pan: The panning value for the mixer.
-	KMultiChannelMixerParam_Pan AudioUnitParameterID = 2
-	// KMultiChannelMixerParam_PostAveragePower: The average power level of the channel, after the mixer, in decibels.
-	KMultiChannelMixerParam_PostAveragePower AudioUnitParameterID = 3000
-	// KMultiChannelMixerParam_PostPeakHoldLevel: The peak hold level of the channel, after the mixer, in decibels.
-	KMultiChannelMixerParam_PostPeakHoldLevel AudioUnitParameterID = 4000
-	// KMultiChannelMixerParam_PreAveragePower: The average power level of the channel, prior to the mixer, in decibels.
-	KMultiChannelMixerParam_PreAveragePower AudioUnitParameterID = 1000
-	// KMultiChannelMixerParam_PrePeakHoldLevel: The peak hold level of the channel, prior to the mixer, in decibels.
-	KMultiChannelMixerParam_PrePeakHoldLevel AudioUnitParameterID = 2000
-	// KMultiChannelMixerParam_Volume: The linear gain of the channel.
-	KMultiChannelMixerParam_Volume                 AudioUnitParameterID = 0
-	KMultibandCompressorParam_AttackTime           AudioUnitParameterID = 13
-	KMultibandCompressorParam_CompressionAmount1   AudioUnitParameterID = 1000
-	KMultibandCompressorParam_CompressionAmount2   AudioUnitParameterID = 2000
-	KMultibandCompressorParam_CompressionAmount3   AudioUnitParameterID = 3000
-	KMultibandCompressorParam_CompressionAmount4   AudioUnitParameterID = 4000
-	KMultibandCompressorParam_Crossover1           AudioUnitParameterID = 2
-	KMultibandCompressorParam_Crossover2           AudioUnitParameterID = 3
-	KMultibandCompressorParam_Crossover3           AudioUnitParameterID = 4
-	KMultibandCompressorParam_EQ1                  AudioUnitParameterID = 15
-	KMultibandCompressorParam_EQ2                  AudioUnitParameterID = 16
-	KMultibandCompressorParam_EQ3                  AudioUnitParameterID = 17
-	KMultibandCompressorParam_EQ4                  AudioUnitParameterID = 18
-	KMultibandCompressorParam_Headroom1            AudioUnitParameterID = 9
-	KMultibandCompressorParam_Headroom2            AudioUnitParameterID = 10
-	KMultibandCompressorParam_Headroom3            AudioUnitParameterID = 11
-	KMultibandCompressorParam_Headroom4            AudioUnitParameterID = 12
-	KMultibandCompressorParam_InputAmplitude1      AudioUnitParameterID = 5000
-	KMultibandCompressorParam_InputAmplitude2      AudioUnitParameterID = 6000
-	KMultibandCompressorParam_InputAmplitude3      AudioUnitParameterID = 7000
-	KMultibandCompressorParam_InputAmplitude4      AudioUnitParameterID = 8000
-	KMultibandCompressorParam_OutputAmplitude1     AudioUnitParameterID = 9000
-	KMultibandCompressorParam_OutputAmplitude2     AudioUnitParameterID = 10000
-	KMultibandCompressorParam_OutputAmplitude3     AudioUnitParameterID = 11000
-	KMultibandCompressorParam_OutputAmplitude4     AudioUnitParameterID = 12000
-	KMultibandCompressorParam_Postgain             AudioUnitParameterID = 1
-	KMultibandCompressorParam_Pregain              AudioUnitParameterID = 0
-	KMultibandCompressorParam_ReleaseTime          AudioUnitParameterID = 14
-	KMultibandCompressorParam_Threshold1           AudioUnitParameterID = 5
-	KMultibandCompressorParam_Threshold2           AudioUnitParameterID = 6
-	KMultibandCompressorParam_Threshold3           AudioUnitParameterID = 7
-	KMultibandCompressorParam_Threshold4           AudioUnitParameterID = 8
-	KMultibandFilter_Bandwidth1                    AudioUnitParameterID = 5
-	KMultibandFilter_Bandwidth2                    AudioUnitParameterID = 8
-	KMultibandFilter_Bandwidth3                    AudioUnitParameterID = 11
-	KMultibandFilter_CenterFreq1                   AudioUnitParameterID = 3
-	KMultibandFilter_CenterFreq2                   AudioUnitParameterID = 6
-	KMultibandFilter_CenterFreq3                   AudioUnitParameterID = 9
-	KMultibandFilter_CenterGain1                   AudioUnitParameterID = 4
-	KMultibandFilter_CenterGain2                   AudioUnitParameterID = 7
-	KMultibandFilter_CenterGain3                   AudioUnitParameterID = 10
-	KMultibandFilter_HighFilterType                AudioUnitParameterID = 12
-	KMultibandFilter_HighFrequency                 AudioUnitParameterID = 13
-	KMultibandFilter_HighGain                      AudioUnitParameterID = 14
-	KMultibandFilter_LowFilterType                 AudioUnitParameterID = 0
-	KMultibandFilter_LowFrequency                  AudioUnitParameterID = 1
-	KMultibandFilter_LowGain                       AudioUnitParameterID = 2
-	KMusicDeviceParam_ReverbVolume                 AudioUnitParameterID = 2
-	KMusicDeviceParam_Tuning                       AudioUnitParameterID = 0
-	KMusicDeviceParam_Volume                       AudioUnitParameterID = 1
-	KNewTimePitchParam_EnableSpectralCoherence     AudioUnitParameterID = 6
-	KNewTimePitchParam_EnableTransientPreservation AudioUnitParameterID = 7
-	KNewTimePitchParam_Pitch                       AudioUnitParameterID = 1
-	KNewTimePitchParam_Rate                        AudioUnitParameterID = 0
-	KNewTimePitchParam_Smoothness                  AudioUnitParameterID = 4
-	KPannerParam_Azimuth                           AudioUnitParameterID = 1
-	KPannerParam_CoordScale                        AudioUnitParameterID = 4
-	KPannerParam_Distance                          AudioUnitParameterID = 3
-	KPannerParam_Elevation                         AudioUnitParameterID = 2
-	KPannerParam_Gain                              AudioUnitParameterID = 0
-	KPannerParam_RefDistance                       AudioUnitParameterID = 5
-	KParametricEQParam_CenterFreq                  AudioUnitParameterID = 0
-	KParametricEQParam_Gain                        AudioUnitParameterID = 2
-	KParametricEQParam_Q                           AudioUnitParameterID = 1
-	KRandomParam_BoundA                            AudioUnitParameterID = 0
-	KRandomParam_BoundB                            AudioUnitParameterID = 1
-	KRandomParam_Curve                             AudioUnitParameterID = 2
-	KReverbParam_DryWetMix                         AudioUnitParameterID = 0
-	KReverbParam_FilterBandwidth                   AudioUnitParameterID = 15
-	KReverbParam_FilterEnable                      AudioUnitParameterID = 18
-	KReverbParam_FilterFrequency                   AudioUnitParameterID = 14
-	KReverbParam_FilterGain                        AudioUnitParameterID = 16
-	KReverbParam_FilterType                        AudioUnitParameterID = 17
-	KReverbParam_LargeBrightness                   AudioUnitParameterID = 10
-	KReverbParam_LargeDelay                        AudioUnitParameterID = 5
-	KReverbParam_LargeDelayRange                   AudioUnitParameterID = 8
-	KReverbParam_LargeDensity                      AudioUnitParameterID = 7
-	KReverbParam_LargeSize                         AudioUnitParameterID = 3
-	KReverbParam_ModulationDepth                   AudioUnitParameterID = 13
-	KReverbParam_ModulationRate                    AudioUnitParameterID = 12
-	KReverbParam_PreDelay                          AudioUnitParameterID = 4
-	KReverbParam_SmallBrightness                   AudioUnitParameterID = 9
-	KReverbParam_SmallDelayRange                   AudioUnitParameterID = 11
-	KReverbParam_SmallDensity                      AudioUnitParameterID = 6
-	KReverbParam_SmallLargeMix                     AudioUnitParameterID = 1
-	KReverbParam_SmallSize                         AudioUnitParameterID = 2
-	KRogerBeepParam_InGateThreshold                AudioUnitParameterID = 0
-	KRogerBeepParam_InGateThresholdTime            AudioUnitParameterID = 1
-	KRogerBeepParam_OutGateThreshold               AudioUnitParameterID = 2
-	KRogerBeepParam_OutGateThresholdTime           AudioUnitParameterID = 3
-	KRogerBeepParam_RogerGain                      AudioUnitParameterID = 6
-	KRogerBeepParam_RogerType                      AudioUnitParameterID = 5
-	KRogerBeepParam_Sensitivity                    AudioUnitParameterID = 4
-	KRoundTripAACParam_BitRate                     AudioUnitParameterID = 1
-	KRoundTripAACParam_CompressedFormatSampleRate  AudioUnitParameterID = 3
-	KRoundTripAACParam_EncodingStrategy            AudioUnitParameterID = 1
-	KRoundTripAACParam_Format                      AudioUnitParameterID = 0
-	KRoundTripAACParam_Quality                     AudioUnitParameterID = 2
-	KRoundTripAACParam_RateOrQuality               AudioUnitParameterID = 2
-	KSampleDelayParam_DelayFrames                  AudioUnitParameterID = 0
-	KSpatialMixerParam_Azimuth                     AudioUnitParameterID = 0
-	KSpatialMixerParam_Distance                    AudioUnitParameterID = 2
-	KSpatialMixerParam_Elevation                   AudioUnitParameterID = 1
-	KSpatialMixerParam_Enable                      AudioUnitParameterID = 5
-	KSpatialMixerParam_Gain                        AudioUnitParameterID = 3
-	KSpatialMixerParam_GlobalReverbGain            AudioUnitParameterID = 9
-	KSpatialMixerParam_HeadPitch                   AudioUnitParameterID = 20
-	KSpatialMixerParam_HeadRoll                    AudioUnitParameterID = 21
-	KSpatialMixerParam_HeadYaw                     AudioUnitParameterID = 19
-	KSpatialMixerParam_MaxGain                     AudioUnitParameterID = 7
-	KSpatialMixerParam_MinGain                     AudioUnitParameterID = 6
-	KSpatialMixerParam_ObstructionAttenuation      AudioUnitParameterID = 11
-	KSpatialMixerParam_OcclusionAttenuation        AudioUnitParameterID = 10
-	KSpatialMixerParam_PlaybackRate                AudioUnitParameterID = 4
-	KSpatialMixerParam_ReverbBlend                 AudioUnitParameterID = 8
-	KStereoMixerParam_Pan                          AudioUnitParameterID = 1
-	KStereoMixerParam_PostAveragePower             AudioUnitParameterID = 3000
-	KStereoMixerParam_PostPeakHoldLevel            AudioUnitParameterID = 4000
-	KStereoMixerParam_PreAveragePower              AudioUnitParameterID = 1000
-	KStereoMixerParam_PrePeakHoldLevel             AudioUnitParameterID = 2000
-	KStereoMixerParam_Volume                       AudioUnitParameterID = 0
-	KTimePitchParam_EffectBlend                    AudioUnitParameterID = 2
-	KTimePitchParam_Pitch                          AudioUnitParameterID = 1
-	KTimePitchParam_Rate                           AudioUnitParameterID = 0
-	KVarispeedParam_PlaybackCents                  AudioUnitParameterID = 1
-	KVarispeedParam_PlaybackRate                   AudioUnitParameterID = 0
-	// Deprecated: use KDynamicsProcessorParam_OverallGain.
-	KDynamicsProcessorParam_MasterGain AudioUnitParameterID = 6
-	// Deprecated: use KNewTimePitchParam_EnableSpectralCoherence.
-	KNewTimePitchParam_EnablePeakLocking AudioUnitParameterID = 6
-	// Deprecated: use KNewTimePitchParam_Smoothness.
-	KNewTimePitchParam_Overlap AudioUnitParameterID = 4
-)
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitParameterOptions
 type AudioUnitParameterOptions uint32
@@ -1858,243 +1153,6 @@ func (e AudioUnitParameterUnit) String() string {
 	}
 }
 
-const (
-	KAUAudioMixProperty_EnableSpatialization    AudioUnitPropertyID = 5001
-	KAUAudioMixProperty_SpatialAudioMixMetadata AudioUnitPropertyID = 5000
-	KAUMIDISynthProperty_EnablePreload          AudioUnitPropertyID = 4119
-	KAUNBandEQProperty_BiquadCoefficients       AudioUnitPropertyID = 2203
-	KAUNBandEQProperty_MaxNumberOfBands         AudioUnitPropertyID = 2201
-	KAUNBandEQProperty_NumberOfBands            AudioUnitPropertyID = 2200
-	KAUNetReceiveProperty_Hostname              AudioUnitPropertyID = 3511
-	KAUNetReceiveProperty_Password              AudioUnitPropertyID = 3512
-	KAUNetSendNumPresetFormats                  AudioUnitPropertyID = 18
-	KAUNetSendPresetFormat_AAC_128kbpspc        AudioUnitPropertyID = 7
-	KAUNetSendPresetFormat_AAC_32kbpspc         AudioUnitPropertyID = 13
-	KAUNetSendPresetFormat_AAC_40kbpspc         AudioUnitPropertyID = 12
-	KAUNetSendPresetFormat_AAC_48kbpspc         AudioUnitPropertyID = 11
-	KAUNetSendPresetFormat_AAC_64kbpspc         AudioUnitPropertyID = 10
-	KAUNetSendPresetFormat_AAC_80kbpspc         AudioUnitPropertyID = 9
-	KAUNetSendPresetFormat_AAC_96kbpspc         AudioUnitPropertyID = 8
-	KAUNetSendPresetFormat_AAC_LD_32kbpspc      AudioUnitPropertyID = 17
-	KAUNetSendPresetFormat_AAC_LD_40kbpspc      AudioUnitPropertyID = 16
-	KAUNetSendPresetFormat_AAC_LD_48kbpspc      AudioUnitPropertyID = 15
-	KAUNetSendPresetFormat_AAC_LD_64kbpspc      AudioUnitPropertyID = 14
-	KAUNetSendPresetFormat_IMA4                 AudioUnitPropertyID = 6
-	KAUNetSendPresetFormat_Lossless16           AudioUnitPropertyID = 4
-	KAUNetSendPresetFormat_Lossless24           AudioUnitPropertyID = 3
-	KAUNetSendPresetFormat_PCMFloat32           AudioUnitPropertyID = 0
-	KAUNetSendPresetFormat_PCMInt16             AudioUnitPropertyID = 2
-	KAUNetSendPresetFormat_PCMInt24             AudioUnitPropertyID = 1
-	KAUNetSendPresetFormat_ULaw                 AudioUnitPropertyID = 5
-	KAUNetSendProperty_Disconnect               AudioUnitPropertyID = 3517
-	KAUNetSendProperty_Password                 AudioUnitPropertyID = 3518
-	KAUNetSendProperty_PortNum                  AudioUnitPropertyID = 3513
-	KAUNetSendProperty_ServiceName              AudioUnitPropertyID = 3516
-	KAUNetSendProperty_TransmissionFormat       AudioUnitPropertyID = 3514
-	KAUNetSendProperty_TransmissionFormatIndex  AudioUnitPropertyID = 3515
-	KAUSamplerProperty_BankAndPreset            AudioUnitPropertyID = 4100
-	KAUSamplerProperty_LoadAudioFiles           AudioUnitPropertyID = 4101
-	KAUSamplerProperty_LoadInstrument           AudioUnitPropertyID = 4102
-	KAUSamplerProperty_LoadPresetFromBank       AudioUnitPropertyID = 4100
-	// KAUVoiceIOProperty_BypassVoiceProcessing: A property that bypasses all processing for microphone uplink done by the voice processing unit.
-	KAUVoiceIOProperty_BypassVoiceProcessing AudioUnitPropertyID = 2100
-	// KAUVoiceIOProperty_MuteOutput: A property to mute the output of the processed microphone uplink.
-	KAUVoiceIOProperty_MuteOutput AudioUnitPropertyID = 2104
-	// KAUVoiceIOProperty_MutedSpeechActivityEventListener: A property to register a listener that the system calls when it detects speech while the user has the microphone muted.
-	KAUVoiceIOProperty_MutedSpeechActivityEventListener AudioUnitPropertyID = 2106
-	KAUVoiceIOProperty_OtherAudioDuckingConfiguration   AudioUnitPropertyID = 2108
-	// KAUVoiceIOProperty_VoiceProcessingEnableAGC: A property to enable automatic gain control on the processed microphone uplink.
-	KAUVoiceIOProperty_VoiceProcessingEnableAGC AudioUnitPropertyID = 2101
-	KAUVoiceIOProperty_VoiceProcessingQuality   AudioUnitPropertyID = 2103
-	KAudioOfflineUnitProperty_InputSize         AudioUnitPropertyID = 3020
-	KAudioOfflineUnitProperty_OutputSize        AudioUnitPropertyID = 3021
-	KAudioOutputUnitProperty_ChannelMap         AudioUnitPropertyID = 2002
-	// KAudioOutputUnitProperty_CurrentDevice: A read/write audio device ID object, of type [AudioDeviceID], valid on the audio unit global scope.
-	KAudioOutputUnitProperty_CurrentDevice AudioUnitPropertyID = 2000
-	// KAudioOutputUnitProperty_EnableIO: Specifies whether audio I/O is enabled for an I/O unit bus-scope combination.
-	KAudioOutputUnitProperty_EnableIO                        AudioUnitPropertyID = 2003
-	KAudioOutputUnitProperty_HasIO                           AudioUnitPropertyID = 2006
-	KAudioOutputUnitProperty_HostReceivesRemoteControlEvents AudioUnitPropertyID = 2011
-	KAudioOutputUnitProperty_HostTransportState              AudioUnitPropertyID = 2013
-	KAudioOutputUnitProperty_IntendedSpatialExperience       AudioUnitPropertyID = 2016
-	// KAudioOutputUnitProperty_IsRunning: Indicates whether an audio unit is running ([TRUE]) or not ([FALSE]).
-	KAudioOutputUnitProperty_IsRunning                AudioUnitPropertyID = 2001
-	KAudioOutputUnitProperty_MIDICallbacks            AudioUnitPropertyID = 2010
-	KAudioOutputUnitProperty_NodeComponentDescription AudioUnitPropertyID = 2014
-	// KAudioOutputUnitProperty_OSWorkgroup: The workgroup associated with the audio device underlying this Audio Unit.
-	KAudioOutputUnitProperty_OSWorkgroup         AudioUnitPropertyID = 2015
-	KAudioOutputUnitProperty_RemoteControlToHost AudioUnitPropertyID = 2012
-	// KAudioOutputUnitProperty_SetInputCallback: A read/write [AURenderCallbackStruct] data structure valid on the audio unit global scope.
-	KAudioOutputUnitProperty_SetInputCallback AudioUnitPropertyID = 2005
-	// KAudioOutputUnitProperty_StartTime: A write-only [AudioOutputUnitStartAtTimeParams] data structure valid on the audio unit global scope.
-	KAudioOutputUnitProperty_StartTime AudioUnitPropertyID = 2004
-	// KAudioOutputUnitProperty_StartTimestampsAtZero: A read/write [UInt32] value valid on the audio unit global scope.
-	KAudioOutputUnitProperty_StartTimestampsAtZero  AudioUnitPropertyID = 2007
-	KAudioUnitMigrateProperty_FromPlugin            AudioUnitPropertyID = 4000
-	KAudioUnitMigrateProperty_OldAutomation         AudioUnitPropertyID = 4001
-	KAudioUnitOfflineProperty_InputSize             AudioUnitPropertyID = 3020
-	KAudioUnitOfflineProperty_OutputSize            AudioUnitPropertyID = 3021
-	KAudioUnitOfflineProperty_PreflightName         AudioUnitPropertyID = 3024
-	KAudioUnitOfflineProperty_PreflightRequirements AudioUnitPropertyID = 3023
-	KAudioUnitOfflineProperty_StartOffset           AudioUnitPropertyID = 3022
-	KAudioUnitProperty_3DMixerAttenuationCurve      AudioUnitPropertyID = 3013
-	KAudioUnitProperty_3DMixerDistanceAtten         AudioUnitPropertyID = 3004
-	KAudioUnitProperty_3DMixerDistanceParams        AudioUnitPropertyID = 3010
-	KAudioUnitProperty_3DMixerRenderingFlags        AudioUnitPropertyID = 3003
-	KAudioUnitProperty_AUHostIdentifier             AudioUnitPropertyID = 46
-	KAudioUnitProperty_AddParameterMIDIMapping      AudioUnitPropertyID = 42
-	KAudioUnitProperty_AllParameterMIDIMappings     AudioUnitPropertyID = 41
-	// KAudioUnitProperty_AudioChannelLayout: A read/write [AudioChannelLayout] data structure valid on the audio unit input and output scopes.
-	KAudioUnitProperty_AudioChannelLayout    AudioUnitPropertyID = 19
-	KAudioUnitProperty_AudioUnitMIDIProtocol AudioUnitPropertyID = 64
-	KAudioUnitProperty_BusCount              AudioUnitPropertyID = 11
-	// KAudioUnitProperty_BypassEffect: A read/write [UInt32] value, representing a Boolean value, valid on the audio unit global scope.
-	KAudioUnitProperty_BypassEffect AudioUnitPropertyID = 21
-	// KAudioUnitProperty_CPULoad: A read-only [Float64] value valid on the audio unit global scope.
-	KAudioUnitProperty_CPULoad AudioUnitPropertyID = 6
-	// KAudioUnitProperty_ClassInfo: Describes the state of an audio unit.
-	KAudioUnitProperty_ClassInfo AudioUnitPropertyID = 0
-	// KAudioUnitProperty_ClassInfoFromDocument: A read/write CFDictionary object, valid on the audio unit global scope.
-	KAudioUnitProperty_ClassInfoFromDocument AudioUnitPropertyID = 50
-	// KAudioUnitProperty_CocoaUI: A read-only [AudioUnitCocoaViewInfo] data structure valid on the audio unit global scope.
-	KAudioUnitProperty_CocoaUI                      AudioUnitPropertyID = 31
-	KAudioUnitProperty_ContextName                  AudioUnitPropertyID = 25
-	KAudioUnitProperty_CurrentPlayTime              AudioUnitPropertyID = 3302
-	KAudioUnitProperty_CurrentPreset                AudioUnitPropertyID = 28
-	KAudioUnitProperty_DeferredRendererExtraLatency AudioUnitPropertyID = 3321
-	KAudioUnitProperty_DeferredRendererPullSize     AudioUnitPropertyID = 3320
-	KAudioUnitProperty_DeferredRendererWaitFrames   AudioUnitPropertyID = 3322
-	KAudioUnitProperty_DependentParameters          AudioUnitPropertyID = 45
-	KAudioUnitProperty_DistanceAttenuationData      AudioUnitPropertyID = 3600
-	KAudioUnitProperty_DopplerShift                 AudioUnitPropertyID = 3002
-	// KAudioUnitProperty_ElementCount: A read/write [UInt32] value valid on any audio unit scope.
-	KAudioUnitProperty_ElementCount AudioUnitPropertyID = 11
-	// KAudioUnitProperty_ElementName: The name of the specified element.
-	KAudioUnitProperty_ElementName AudioUnitPropertyID = 30
-	// KAudioUnitProperty_FactoryPresets: So-called factory presets (as opposed to user-configured presets) are ones supplied with an audio unit by the manufacturer.
-	KAudioUnitProperty_FactoryPresets AudioUnitPropertyID = 24
-	// KAudioUnitProperty_FastDispatch: A read-only `void *` value valid on the audio unit global scope.
-	KAudioUnitProperty_FastDispatch               AudioUnitPropertyID = 5
-	KAudioUnitProperty_FrequencyResponse          AudioUnitPropertyID = 52
-	KAudioUnitProperty_GetUIComponentList         AudioUnitPropertyID = 18
-	KAudioUnitProperty_HostCallbacks              AudioUnitPropertyID = 27
-	KAudioUnitProperty_HostMIDIProtocol           AudioUnitPropertyID = 65
-	KAudioUnitProperty_HotMapParameterMIDIMapping AudioUnitPropertyID = 44
-	KAudioUnitProperty_IconLocation               AudioUnitPropertyID = 39
-	// KAudioUnitProperty_InPlaceProcessing: A read/write [UInt32] value, representing a Boolean value, valid on the audio unit global scope.
-	KAudioUnitProperty_InPlaceProcessing    AudioUnitPropertyID = 29
-	KAudioUnitProperty_InputAnchorTimeStamp AudioUnitPropertyID = 3016
-	// KAudioUnitProperty_InputSamplesInOutput: A read/write AUInputSamplesInOutputCallbackStruct struct, valid on the audio unit global scope.
-	KAudioUnitProperty_InputSamplesInOutput AudioUnitPropertyID = 49
-	KAudioUnitProperty_IsInterAppConnected  AudioUnitPropertyID = 101
-	// KAudioUnitProperty_LastRenderError: A read-only [OSStatus] value valid on the audio unit global scope.
-	KAudioUnitProperty_LastRenderError      AudioUnitPropertyID = 22
-	KAudioUnitProperty_LastRenderSampleTime AudioUnitPropertyID = 61
-	// KAudioUnitProperty_Latency: A read-only [Float64] value valid on the audio unit global scope.
-	KAudioUnitProperty_Latency                  AudioUnitPropertyID = 12
-	KAudioUnitProperty_LoadedOutOfProcess       AudioUnitPropertyID = 62
-	KAudioUnitProperty_MIDIControlMapping       AudioUnitPropertyID = 17
-	KAudioUnitProperty_MIDIOutputBufferSizeHint AudioUnitPropertyID = 66
-	// KAudioUnitProperty_MIDIOutputCallback: A write-only AUMIDIOutputCallbackStruct struct, valid on the audio unit global scope.
-	KAudioUnitProperty_MIDIOutputCallback AudioUnitPropertyID = 48
-	// KAudioUnitProperty_MIDIOutputCallbackInfo: A read-only CFArray object valid on the audio unit global scope.
-	KAudioUnitProperty_MIDIOutputCallbackInfo      AudioUnitPropertyID = 47
-	KAudioUnitProperty_MIDIOutputEventListCallback AudioUnitPropertyID = 63
-	// KAudioUnitProperty_MakeConnection: A write-only AudioUnitConnection data structure valid on the audio unit input scope.
-	KAudioUnitProperty_MakeConnection AudioUnitPropertyID = 1
-	// KAudioUnitProperty_MatrixDimensions: Indicates the total number of channels for input and output of a given matrix mixer.
-	KAudioUnitProperty_MatrixDimensions AudioUnitPropertyID = 3009
-	// KAudioUnitProperty_MatrixLevels: Describes the internal state of a matrix mixer.
-	KAudioUnitProperty_MatrixLevels AudioUnitPropertyID = 3006
-	// KAudioUnitProperty_MaximumFramesPerSlice: Specifies the maximum number of sample frames an audio unit is prepared to supply on one invocation of its AudioUnitRender(_:_:_:_:_:_:) function.
-	KAudioUnitProperty_MaximumFramesPerSlice AudioUnitPropertyID = 14
-	// KAudioUnitProperty_MeterClipping: Indicates audio clipping that has occurred since this property was last accessed.
-	KAudioUnitProperty_MeterClipping AudioUnitPropertyID = 3011
-	// KAudioUnitProperty_MeteringMode: Specifies whether metering is enabled or disabled for a particular scope-element combination.
-	KAudioUnitProperty_MeteringMode  AudioUnitPropertyID = 3007
-	KAudioUnitProperty_NickName      AudioUnitPropertyID = 54
-	KAudioUnitProperty_OfflineRender AudioUnitPropertyID = 37
-	KAudioUnitProperty_PannerMode    AudioUnitPropertyID = 3008
-	// KAudioUnitProperty_ParameterClumpName: A read-only [AudioUnitParameterNameInfo] struct, valid on any audio unit scope.
-	KAudioUnitProperty_ParameterClumpName AudioUnitPropertyID = 35
-	// KAudioUnitProperty_ParameterHistoryInfo: For parameters that have the flag_PlotHistory flag set, getting this property fills out the AudioUnitParameterHistoryInfo struct containing the recommended update rate and history duration.
-	KAudioUnitProperty_ParameterHistoryInfo AudioUnitPropertyID = 53
-	// KAudioUnitProperty_ParameterIDName: A shortened version of an audio unit parameter name, suitable for compact display situations.
-	KAudioUnitProperty_ParameterIDName AudioUnitPropertyID = 34
-	KAudioUnitProperty_ParameterInfo   AudioUnitPropertyID = 4
-	// KAudioUnitProperty_ParameterList: A list of read-only parameter ID values valid on any audio unit scope.
-	KAudioUnitProperty_ParameterList AudioUnitPropertyID = 3
-	// KAudioUnitProperty_ParameterStringFromValue: A read-only AudioUnitParameterStringFromValue struct, valid on any audio unit scope.
-	KAudioUnitProperty_ParameterStringFromValue AudioUnitPropertyID = 33
-	KAudioUnitProperty_ParameterValueFromString AudioUnitPropertyID = 38
-	KAudioUnitProperty_ParameterValueName       AudioUnitPropertyID = 33
-	// KAudioUnitProperty_ParameterValueStrings: An array of names for a named, indexed audio unit parameter.
-	KAudioUnitProperty_ParameterValueStrings AudioUnitPropertyID = 16
-	KAudioUnitProperty_ParametersForOverview AudioUnitPropertyID = 57
-	KAudioUnitProperty_PeerURL               AudioUnitPropertyID = 102
-	// KAudioUnitProperty_PresentPreset: The active factory preset for an audio unit.
-	KAudioUnitProperty_PresentPreset              AudioUnitPropertyID = 36
-	KAudioUnitProperty_PresentationLatency        AudioUnitPropertyID = 40
-	KAudioUnitProperty_RemoteControlEventListener AudioUnitPropertyID = 100
-	KAudioUnitProperty_RemoveParameterMIDIMapping AudioUnitPropertyID = 43
-	// KAudioUnitProperty_RenderContextObserver: The block that the system calls when the rendering context changes.
-	KAudioUnitProperty_RenderContextObserver AudioUnitPropertyID = 60
-	// KAudioUnitProperty_RenderQuality: A read/write [UInt32] value valid on the audio unit global scope.
-	KAudioUnitProperty_RenderQuality                 AudioUnitPropertyID = 26
-	KAudioUnitProperty_RequestViewController         AudioUnitPropertyID = 56
-	KAudioUnitProperty_ReverbPreset                  AudioUnitPropertyID = 3012
-	KAudioUnitProperty_ReverbRoomType                AudioUnitPropertyID = 10
-	KAudioUnitProperty_SRCAlgorithm                  AudioUnitPropertyID = 9
-	KAudioUnitProperty_SampleRate                    AudioUnitPropertyID = 2
-	KAudioUnitProperty_SampleRateConverterComplexity AudioUnitPropertyID = 3014
-	KAudioUnitProperty_ScheduleAudioSlice            AudioUnitPropertyID = 3300
-	KAudioUnitProperty_ScheduleStartTimeStamp        AudioUnitPropertyID = 3301
-	KAudioUnitProperty_ScheduledFileBufferSizeFrames AudioUnitPropertyID = 3313
-	KAudioUnitProperty_ScheduledFileIDs              AudioUnitPropertyID = 3310
-	KAudioUnitProperty_ScheduledFileNumberBuffers    AudioUnitPropertyID = 3314
-	KAudioUnitProperty_ScheduledFilePrime            AudioUnitPropertyID = 3312
-	KAudioUnitProperty_ScheduledFileRegion           AudioUnitPropertyID = 3311
-	KAudioUnitProperty_SetExternalBuffer             AudioUnitPropertyID = 15
-	KAudioUnitProperty_SetRenderCallback             AudioUnitPropertyID = 23
-	// KAudioUnitProperty_ShouldAllocateBuffer: A read/write [UInt32] value valid on the audio unit input and output scopes, settable individually on each element.
-	KAudioUnitProperty_ShouldAllocateBuffer                        AudioUnitPropertyID = 51
-	KAudioUnitProperty_SpatialMixerAnyInputIsUsingPersonalizedHRTF AudioUnitPropertyID = 3116
-	KAudioUnitProperty_SpatialMixerAttenuationCurve                AudioUnitPropertyID = 3013
-	KAudioUnitProperty_SpatialMixerDistanceParams                  AudioUnitPropertyID = 3010
-	KAudioUnitProperty_SpatialMixerEnableHeadTracking              AudioUnitPropertyID = 3111
-	KAudioUnitProperty_SpatialMixerOutputType                      AudioUnitPropertyID = 3100
-	KAudioUnitProperty_SpatialMixerPersonalizedHRTFMode            AudioUnitPropertyID = 3113
-	KAudioUnitProperty_SpatialMixerPointSourceInHeadMode           AudioUnitPropertyID = 3103
-	KAudioUnitProperty_SpatialMixerRenderingFlags                  AudioUnitPropertyID = 3003
-	KAudioUnitProperty_SpatialMixerSourceMode                      AudioUnitPropertyID = 3005
-	KAudioUnitProperty_SpatializationAlgorithm                     AudioUnitPropertyID = 3000
-	KAudioUnitProperty_SpeakerConfiguration                        AudioUnitPropertyID = 3001
-	KAudioUnitProperty_StreamFormat                                AudioUnitPropertyID = 8
-	// KAudioUnitProperty_SupportedChannelLayoutTags: A read-only array on [AudioChannelLayoutTag] structures, valid on the audio unit input and output scopes.
-	KAudioUnitProperty_SupportedChannelLayoutTags AudioUnitPropertyID = 32
-	// KAudioUnitProperty_SupportedNumChannels: A read-only array of channel information structures valid on the audio unit global scope.
-	KAudioUnitProperty_SupportedNumChannels AudioUnitPropertyID = 13
-	KAudioUnitProperty_SupportsMPE          AudioUnitPropertyID = 58
-	// KAudioUnitProperty_TailTime: A read-only [Float64] value valid on the audio unit global scope.
-	KAudioUnitProperty_TailTime                AudioUnitPropertyID = 20
-	KAudioUnitProperty_UsesInternalReverb      AudioUnitPropertyID = 1005
-	KMusicDeviceProperty_BankName              AudioUnitPropertyID = 1007
-	KMusicDeviceProperty_DualSchedulingMode    AudioUnitPropertyID = 1013
-	KMusicDeviceProperty_GroupOutputBus        AudioUnitPropertyID = 1002
-	KMusicDeviceProperty_InstrumentCount       AudioUnitPropertyID = 1000
-	KMusicDeviceProperty_InstrumentName        AudioUnitPropertyID = 1001
-	KMusicDeviceProperty_InstrumentNumber      AudioUnitPropertyID = 1004
-	KMusicDeviceProperty_MIDIXMLNames          AudioUnitPropertyID = 1006
-	KMusicDeviceProperty_PartGroup             AudioUnitPropertyID = 1010
-	KMusicDeviceProperty_SoundBankData         AudioUnitPropertyID = 1008
-	KMusicDeviceProperty_SoundBankFSRef        AudioUnitPropertyID = 1012
-	KMusicDeviceProperty_SoundBankFSSpec       AudioUnitPropertyID = 1003
-	KMusicDeviceProperty_SoundBankURL          AudioUnitPropertyID = 1100
-	KMusicDeviceProperty_StreamFromDisk        AudioUnitPropertyID = 1011
-	KMusicDeviceProperty_SupportsStartStopNote AudioUnitPropertyID = 1014
-	KMusicDeviceProperty_UsesInternalReverb    AudioUnitPropertyID = 1005
-)
-
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioUnitRemoteControlEvent
 type AudioUnitRemoteControlEvent uint32
 
@@ -2161,21 +1219,6 @@ func (e AudioUnitRenderActionFlags) String() string {
 		return fmt.Sprintf("AudioUnitRenderActionFlags(%d)", e)
 	}
 }
-
-const (
-	KAudioUnitScope_Global AudioUnitScope = 0
-	// KAudioUnitScope_Group: In macOS, a context specific to the control scope of audio unit parameters.
-	KAudioUnitScope_Group AudioUnitScope = 3
-	// KAudioUnitScope_Input: The context for audio data coming into an audio unit.
-	KAudioUnitScope_Input     AudioUnitScope = 1
-	KAudioUnitScope_Layer     AudioUnitScope = 6
-	KAudioUnitScope_LayerItem AudioUnitScope = 7
-	// KAudioUnitScope_Note: In macOS, a scope for changes to an individual musical note.
-	KAudioUnitScope_Note AudioUnitScope = 5
-	// KAudioUnitScope_Output: The context for audio data leaving an audio unit.
-	KAudioUnitScope_Output AudioUnitScope = 2
-	KAudioUnitScope_Part   AudioUnitScope = 4
-)
 
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockMessage
 type CAClockMessage uint32
@@ -2382,42 +1425,6 @@ func (e CAFRegionFlags) String() string {
 	}
 }
 
-const (
-	KExtAudioFilePacketTableInfoOverride_UseFileValue        ExtAudioFilePacketTableInfoOverride = -1
-	KExtAudioFilePacketTableInfoOverride_UseFileValueIfValid ExtAudioFilePacketTableInfoOverride = -2
-)
-
-const (
-	// KExtAudioFileProperty_AudioConverter: The audio converter object associated with the extended audio file object, if a converter is associated.
-	KExtAudioFileProperty_AudioConverter ExtAudioFilePropertyID = 'a'<<24 | 'c'<<16 | 'n'<<8 | 'v' // 'acnv'
-	// KExtAudioFileProperty_AudioFile: The audio file object associated with the extended audio file object.
-	KExtAudioFileProperty_AudioFile ExtAudioFilePropertyID = 'a'<<24 | 'f'<<16 | 'i'<<8 | 'l' // 'afil'
-	// KExtAudioFileProperty_ClientChannelLayout: The audio channel layout for your application.
-	KExtAudioFileProperty_ClientChannelLayout ExtAudioFilePropertyID = 'c'<<24 | 'c'<<16 | 'l'<<8 | 'o' // 'cclo'
-	// KExtAudioFileProperty_ClientDataFormat: The audio stream format for your application.
-	KExtAudioFileProperty_ClientDataFormat ExtAudioFilePropertyID = 'c'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'cfmt'
-	// KExtAudioFileProperty_ClientMaxPacketSize: Your application audio data format’s maximum packet size, in bytes.
-	KExtAudioFileProperty_ClientMaxPacketSize ExtAudioFilePropertyID = 'c'<<24 | 'm'<<16 | 'p'<<8 | 's' // 'cmps'
-	// KExtAudioFileProperty_CodecManufacturer: The manufacturer of the codec to be used by the extended audio file object.
-	KExtAudioFileProperty_CodecManufacturer ExtAudioFilePropertyID = 'c'<<24 | 'm'<<16 | 'a'<<8 | 'n' // 'cman'
-	// KExtAudioFileProperty_ConverterConfig: The configuration of the extended audio file object’s associated audio converter, as specified by the `kAudioConverterPropertySettings` property.
-	KExtAudioFileProperty_ConverterConfig ExtAudioFilePropertyID = 'a'<<24 | 'c'<<16 | 'c'<<8 | 'f' // 'accf'
-	// KExtAudioFileProperty_FileChannelLayout: A file’s channel layout.
-	KExtAudioFileProperty_FileChannelLayout ExtAudioFilePropertyID = 'f'<<24 | 'c'<<16 | 'l'<<8 | 'o' // 'fclo'
-	// KExtAudioFileProperty_FileDataFormat: A file’s data format.
-	KExtAudioFileProperty_FileDataFormat ExtAudioFilePropertyID = 'f'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ffmt'
-	// KExtAudioFileProperty_FileLengthFrames: The associated audio file’s length in sample frames.
-	KExtAudioFileProperty_FileLengthFrames ExtAudioFilePropertyID = '#'<<24 | 'f'<<16 | 'r'<<8 | 'm' // '#frm'
-	// KExtAudioFileProperty_FileMaxPacketSize: The file data format’s maximum packet size, in bytes.
-	KExtAudioFileProperty_FileMaxPacketSize ExtAudioFilePropertyID = 'f'<<24 | 'm'<<16 | 'p'<<8 | 's' // 'fmps'
-	// KExtAudioFileProperty_IOBuffer: An audio data buffer.
-	KExtAudioFileProperty_IOBuffer ExtAudioFilePropertyID = 'i'<<24 | 'o'<<16 | 'b'<<8 | 'f' // 'iobf'
-	// KExtAudioFileProperty_IOBufferSizeBytes: The size of the buffer that the extended audio file object’s associated audio converter uses to read or write the associated audio file.
-	KExtAudioFileProperty_IOBufferSizeBytes ExtAudioFilePropertyID = 'i'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'iobs'
-	// KExtAudioFileProperty_PacketTable: This property can be used to override the priming and remainder information in an audio file, and also to retrieve the current priming and remainder frames information for an extended audio file object.
-	KExtAudioFileProperty_PacketTable ExtAudioFilePropertyID = 'x'<<24 | 'p'<<16 | 't'<<8 | 'i' // 'xpti'
-)
-
 type K3DMixerParam uint32
 
 const (
@@ -2502,6 +1509,42 @@ func (e K3DMixerParam) String() string {
 	}
 }
 
+type KAUAudioMixParameter uint32
+
+const (
+	KAUAudioMixParameter_RemixAmount KAUAudioMixParameter = 1
+	KAUAudioMixParameter_Style       KAUAudioMixParameter = 0
+)
+
+func (e KAUAudioMixParameter) String() string {
+	switch e {
+	case KAUAudioMixParameter_RemixAmount:
+		return "KAUAudioMixParameter_RemixAmount"
+	case KAUAudioMixParameter_Style:
+		return "KAUAudioMixParameter_Style"
+	default:
+		return fmt.Sprintf("KAUAudioMixParameter(%d)", e)
+	}
+}
+
+type KAUAudioMixProperty uint32
+
+const (
+	KAUAudioMixProperty_EnableSpatialization    KAUAudioMixProperty = 5001
+	KAUAudioMixProperty_SpatialAudioMixMetadata KAUAudioMixProperty = 5000
+)
+
+func (e KAUAudioMixProperty) String() string {
+	switch e {
+	case KAUAudioMixProperty_EnableSpatialization:
+		return "KAUAudioMixProperty_EnableSpatialization"
+	case KAUAudioMixProperty_SpatialAudioMixMetadata:
+		return "KAUAudioMixProperty_SpatialAudioMixMetadata"
+	default:
+		return fmt.Sprintf("KAUAudioMixProperty(%d)", e)
+	}
+}
+
 type KAUGraphErr int32
 
 const (
@@ -2530,6 +1573,306 @@ func (e KAUGraphErr) String() string {
 		return "KAUGraphErr_OutputNodeErr"
 	default:
 		return fmt.Sprintf("KAUGraphErr(%d)", e)
+	}
+}
+
+type KAUGroupParameterID uint32
+
+const (
+	KAUGroupParameterID_AllNotesOff          KAUGroupParameterID = 123
+	KAUGroupParameterID_AllSoundOff          KAUGroupParameterID = 120
+	KAUGroupParameterID_ChannelPressure      KAUGroupParameterID = 0xd0
+	KAUGroupParameterID_DataEntry            KAUGroupParameterID = 6
+	KAUGroupParameterID_DataEntry_LSB        KAUGroupParameterID = 38
+	KAUGroupParameterID_Expression           KAUGroupParameterID = 11
+	KAUGroupParameterID_Expression_LSB       KAUGroupParameterID = 43
+	KAUGroupParameterID_Foot                 KAUGroupParameterID = 4
+	KAUGroupParameterID_Foot_LSB             KAUGroupParameterID = 36
+	KAUGroupParameterID_KeyPressure          KAUGroupParameterID = 0xa0
+	KAUGroupParameterID_KeyPressure_FirstKey KAUGroupParameterID = 256
+	KAUGroupParameterID_KeyPressure_LastKey  KAUGroupParameterID = 383
+	KAUGroupParameterID_ModWheel             KAUGroupParameterID = 1
+	KAUGroupParameterID_ModWheel_LSB         KAUGroupParameterID = 33
+	KAUGroupParameterID_Pan                  KAUGroupParameterID = 10
+	KAUGroupParameterID_Pan_LSB              KAUGroupParameterID = 42
+	KAUGroupParameterID_PitchBend            KAUGroupParameterID = 0xe0
+	KAUGroupParameterID_ResetAllControllers  KAUGroupParameterID = 121
+	KAUGroupParameterID_Sostenuto            KAUGroupParameterID = 66
+	KAUGroupParameterID_Sustain              KAUGroupParameterID = 64
+	KAUGroupParameterID_Volume               KAUGroupParameterID = 7
+	KAUGroupParameterID_Volume_LSB           KAUGroupParameterID = 39
+)
+
+func (e KAUGroupParameterID) String() string {
+	switch e {
+	case KAUGroupParameterID_AllNotesOff:
+		return "KAUGroupParameterID_AllNotesOff"
+	case KAUGroupParameterID_AllSoundOff:
+		return "KAUGroupParameterID_AllSoundOff"
+	case KAUGroupParameterID_ChannelPressure:
+		return "KAUGroupParameterID_ChannelPressure"
+	case KAUGroupParameterID_DataEntry:
+		return "KAUGroupParameterID_DataEntry"
+	case KAUGroupParameterID_DataEntry_LSB:
+		return "KAUGroupParameterID_DataEntry_LSB"
+	case KAUGroupParameterID_Expression:
+		return "KAUGroupParameterID_Expression"
+	case KAUGroupParameterID_Expression_LSB:
+		return "KAUGroupParameterID_Expression_LSB"
+	case KAUGroupParameterID_Foot:
+		return "KAUGroupParameterID_Foot"
+	case KAUGroupParameterID_Foot_LSB:
+		return "KAUGroupParameterID_Foot_LSB"
+	case KAUGroupParameterID_KeyPressure:
+		return "KAUGroupParameterID_KeyPressure"
+	case KAUGroupParameterID_KeyPressure_FirstKey:
+		return "KAUGroupParameterID_KeyPressure_FirstKey"
+	case KAUGroupParameterID_KeyPressure_LastKey:
+		return "KAUGroupParameterID_KeyPressure_LastKey"
+	case KAUGroupParameterID_ModWheel:
+		return "KAUGroupParameterID_ModWheel"
+	case KAUGroupParameterID_ModWheel_LSB:
+		return "KAUGroupParameterID_ModWheel_LSB"
+	case KAUGroupParameterID_Pan:
+		return "KAUGroupParameterID_Pan"
+	case KAUGroupParameterID_Pan_LSB:
+		return "KAUGroupParameterID_Pan_LSB"
+	case KAUGroupParameterID_PitchBend:
+		return "KAUGroupParameterID_PitchBend"
+	case KAUGroupParameterID_ResetAllControllers:
+		return "KAUGroupParameterID_ResetAllControllers"
+	case KAUGroupParameterID_Sostenuto:
+		return "KAUGroupParameterID_Sostenuto"
+	case KAUGroupParameterID_Sustain:
+		return "KAUGroupParameterID_Sustain"
+	case KAUGroupParameterID_Volume:
+		return "KAUGroupParameterID_Volume"
+	case KAUGroupParameterID_Volume_LSB:
+		return "KAUGroupParameterID_Volume_LSB"
+	default:
+		return fmt.Sprintf("KAUGroupParameterID(%d)", e)
+	}
+}
+
+type KAULowShelfParam uint32
+
+const (
+	KAULowShelfParam_CutoffFrequency KAULowShelfParam = 0
+	KAULowShelfParam_Gain            KAULowShelfParam = 1
+)
+
+func (e KAULowShelfParam) String() string {
+	switch e {
+	case KAULowShelfParam_CutoffFrequency:
+		return "KAULowShelfParam_CutoffFrequency"
+	case KAULowShelfParam_Gain:
+		return "KAULowShelfParam_Gain"
+	default:
+		return fmt.Sprintf("KAULowShelfParam(%d)", e)
+	}
+}
+
+type KAUNBandEQParam uint32
+
+const (
+	KAUNBandEQParam_Bandwidth  KAUNBandEQParam = 5000
+	KAUNBandEQParam_BypassBand KAUNBandEQParam = 1000
+	KAUNBandEQParam_FilterType KAUNBandEQParam = 2000
+	KAUNBandEQParam_Frequency  KAUNBandEQParam = 3000
+	KAUNBandEQParam_Gain       KAUNBandEQParam = 4000
+	KAUNBandEQParam_GlobalGain KAUNBandEQParam = 0
+)
+
+func (e KAUNBandEQParam) String() string {
+	switch e {
+	case KAUNBandEQParam_Bandwidth:
+		return "KAUNBandEQParam_Bandwidth"
+	case KAUNBandEQParam_BypassBand:
+		return "KAUNBandEQParam_BypassBand"
+	case KAUNBandEQParam_FilterType:
+		return "KAUNBandEQParam_FilterType"
+	case KAUNBandEQParam_Frequency:
+		return "KAUNBandEQParam_Frequency"
+	case KAUNBandEQParam_Gain:
+		return "KAUNBandEQParam_Gain"
+	case KAUNBandEQParam_GlobalGain:
+		return "KAUNBandEQParam_GlobalGain"
+	default:
+		return fmt.Sprintf("KAUNBandEQParam(%d)", e)
+	}
+}
+
+type KAUNBandEQProperty uint32
+
+const (
+	KAUNBandEQProperty_BiquadCoefficients KAUNBandEQProperty = 2203
+	KAUNBandEQProperty_MaxNumberOfBands   KAUNBandEQProperty = 2201
+	KAUNBandEQProperty_NumberOfBands      KAUNBandEQProperty = 2200
+)
+
+func (e KAUNBandEQProperty) String() string {
+	switch e {
+	case KAUNBandEQProperty_BiquadCoefficients:
+		return "KAUNBandEQProperty_BiquadCoefficients"
+	case KAUNBandEQProperty_MaxNumberOfBands:
+		return "KAUNBandEQProperty_MaxNumberOfBands"
+	case KAUNBandEQProperty_NumberOfBands:
+		return "KAUNBandEQProperty_NumberOfBands"
+	default:
+		return fmt.Sprintf("KAUNBandEQProperty(%d)", e)
+	}
+}
+
+type KAUNetReceiveParam uint32
+
+const (
+	KAUNetReceiveParam_NumParameters KAUNetReceiveParam = 1
+	KAUNetReceiveParam_Status        KAUNetReceiveParam = 0
+)
+
+func (e KAUNetReceiveParam) String() string {
+	switch e {
+	case KAUNetReceiveParam_NumParameters:
+		return "KAUNetReceiveParam_NumParameters"
+	case KAUNetReceiveParam_Status:
+		return "KAUNetReceiveParam_Status"
+	default:
+		return fmt.Sprintf("KAUNetReceiveParam(%d)", e)
+	}
+}
+
+type KAUNetReceiveProperty uint32
+
+const (
+	KAUNetReceiveProperty_Hostname KAUNetReceiveProperty = 3511
+	KAUNetReceiveProperty_Password KAUNetReceiveProperty = 3512
+)
+
+func (e KAUNetReceiveProperty) String() string {
+	switch e {
+	case KAUNetReceiveProperty_Hostname:
+		return "KAUNetReceiveProperty_Hostname"
+	case KAUNetReceiveProperty_Password:
+		return "KAUNetReceiveProperty_Password"
+	default:
+		return fmt.Sprintf("KAUNetReceiveProperty(%d)", e)
+	}
+}
+
+type KAUNetSend uint32
+
+const (
+	KAUNetSendNumPresetFormats             KAUNetSend = 18
+	KAUNetSendPresetFormat_AAC_128kbpspc   KAUNetSend = 7
+	KAUNetSendPresetFormat_AAC_32kbpspc    KAUNetSend = 13
+	KAUNetSendPresetFormat_AAC_40kbpspc    KAUNetSend = 12
+	KAUNetSendPresetFormat_AAC_48kbpspc    KAUNetSend = 11
+	KAUNetSendPresetFormat_AAC_64kbpspc    KAUNetSend = 10
+	KAUNetSendPresetFormat_AAC_80kbpspc    KAUNetSend = 9
+	KAUNetSendPresetFormat_AAC_96kbpspc    KAUNetSend = 8
+	KAUNetSendPresetFormat_AAC_LD_32kbpspc KAUNetSend = 17
+	KAUNetSendPresetFormat_AAC_LD_40kbpspc KAUNetSend = 16
+	KAUNetSendPresetFormat_AAC_LD_48kbpspc KAUNetSend = 15
+	KAUNetSendPresetFormat_AAC_LD_64kbpspc KAUNetSend = 14
+	KAUNetSendPresetFormat_IMA4            KAUNetSend = 6
+	KAUNetSendPresetFormat_Lossless16      KAUNetSend = 4
+	KAUNetSendPresetFormat_Lossless24      KAUNetSend = 3
+	KAUNetSendPresetFormat_PCMFloat32      KAUNetSend = 0
+	KAUNetSendPresetFormat_PCMInt16        KAUNetSend = 2
+	KAUNetSendPresetFormat_PCMInt24        KAUNetSend = 1
+	KAUNetSendPresetFormat_ULaw            KAUNetSend = 5
+)
+
+func (e KAUNetSend) String() string {
+	switch e {
+	case KAUNetSendNumPresetFormats:
+		return "KAUNetSendNumPresetFormats"
+	case KAUNetSendPresetFormat_AAC_128kbpspc:
+		return "KAUNetSendPresetFormat_AAC_128kbpspc"
+	case KAUNetSendPresetFormat_AAC_32kbpspc:
+		return "KAUNetSendPresetFormat_AAC_32kbpspc"
+	case KAUNetSendPresetFormat_AAC_40kbpspc:
+		return "KAUNetSendPresetFormat_AAC_40kbpspc"
+	case KAUNetSendPresetFormat_AAC_48kbpspc:
+		return "KAUNetSendPresetFormat_AAC_48kbpspc"
+	case KAUNetSendPresetFormat_AAC_64kbpspc:
+		return "KAUNetSendPresetFormat_AAC_64kbpspc"
+	case KAUNetSendPresetFormat_AAC_80kbpspc:
+		return "KAUNetSendPresetFormat_AAC_80kbpspc"
+	case KAUNetSendPresetFormat_AAC_96kbpspc:
+		return "KAUNetSendPresetFormat_AAC_96kbpspc"
+	case KAUNetSendPresetFormat_AAC_LD_32kbpspc:
+		return "KAUNetSendPresetFormat_AAC_LD_32kbpspc"
+	case KAUNetSendPresetFormat_AAC_LD_40kbpspc:
+		return "KAUNetSendPresetFormat_AAC_LD_40kbpspc"
+	case KAUNetSendPresetFormat_AAC_LD_48kbpspc:
+		return "KAUNetSendPresetFormat_AAC_LD_48kbpspc"
+	case KAUNetSendPresetFormat_AAC_LD_64kbpspc:
+		return "KAUNetSendPresetFormat_AAC_LD_64kbpspc"
+	case KAUNetSendPresetFormat_IMA4:
+		return "KAUNetSendPresetFormat_IMA4"
+	case KAUNetSendPresetFormat_Lossless16:
+		return "KAUNetSendPresetFormat_Lossless16"
+	case KAUNetSendPresetFormat_Lossless24:
+		return "KAUNetSendPresetFormat_Lossless24"
+	case KAUNetSendPresetFormat_PCMFloat32:
+		return "KAUNetSendPresetFormat_PCMFloat32"
+	case KAUNetSendPresetFormat_PCMInt16:
+		return "KAUNetSendPresetFormat_PCMInt16"
+	case KAUNetSendPresetFormat_PCMInt24:
+		return "KAUNetSendPresetFormat_PCMInt24"
+	case KAUNetSendPresetFormat_ULaw:
+		return "KAUNetSendPresetFormat_ULaw"
+	default:
+		return fmt.Sprintf("KAUNetSend(%d)", e)
+	}
+}
+
+type KAUNetSendParam uint32
+
+const (
+	KAUNetSendParam_NumParameters KAUNetSendParam = 1
+	KAUNetSendParam_Status        KAUNetSendParam = 0
+)
+
+func (e KAUNetSendParam) String() string {
+	switch e {
+	case KAUNetSendParam_NumParameters:
+		return "KAUNetSendParam_NumParameters"
+	case KAUNetSendParam_Status:
+		return "KAUNetSendParam_Status"
+	default:
+		return fmt.Sprintf("KAUNetSendParam(%d)", e)
+	}
+}
+
+type KAUNetSendProperty uint32
+
+const (
+	KAUNetSendProperty_Disconnect              KAUNetSendProperty = 3517
+	KAUNetSendProperty_Password                KAUNetSendProperty = 3518
+	KAUNetSendProperty_PortNum                 KAUNetSendProperty = 3513
+	KAUNetSendProperty_ServiceName             KAUNetSendProperty = 3516
+	KAUNetSendProperty_TransmissionFormat      KAUNetSendProperty = 3514
+	KAUNetSendProperty_TransmissionFormatIndex KAUNetSendProperty = 3515
+)
+
+func (e KAUNetSendProperty) String() string {
+	switch e {
+	case KAUNetSendProperty_Disconnect:
+		return "KAUNetSendProperty_Disconnect"
+	case KAUNetSendProperty_Password:
+		return "KAUNetSendProperty_Password"
+	case KAUNetSendProperty_PortNum:
+		return "KAUNetSendProperty_PortNum"
+	case KAUNetSendProperty_ServiceName:
+		return "KAUNetSendProperty_ServiceName"
+	case KAUNetSendProperty_TransmissionFormat:
+		return "KAUNetSendProperty_TransmissionFormat"
+	case KAUNetSendProperty_TransmissionFormatIndex:
+		return "KAUNetSendProperty_TransmissionFormatIndex"
+	default:
+		return fmt.Sprintf("KAUNetSendProperty(%d)", e)
 	}
 }
 
@@ -2583,6 +1926,64 @@ func (e KAUNodeInteraction) String() string {
 	}
 }
 
+type KAUSamplerParam uint32
+
+const (
+	KAUSamplerParam_CoarseTuning KAUSamplerParam = 901
+	KAUSamplerParam_FineTuning   KAUSamplerParam = 902
+	KAUSamplerParam_Gain         KAUSamplerParam = 900
+	KAUSamplerParam_Pan          KAUSamplerParam = 903
+)
+
+func (e KAUSamplerParam) String() string {
+	switch e {
+	case KAUSamplerParam_CoarseTuning:
+		return "KAUSamplerParam_CoarseTuning"
+	case KAUSamplerParam_FineTuning:
+		return "KAUSamplerParam_FineTuning"
+	case KAUSamplerParam_Gain:
+		return "KAUSamplerParam_Gain"
+	case KAUSamplerParam_Pan:
+		return "KAUSamplerParam_Pan"
+	default:
+		return fmt.Sprintf("KAUSamplerParam(%d)", e)
+	}
+}
+
+type KAUSamplerProperty uint32
+
+const (
+	KAUSamplerProperty_BankAndPreset      KAUSamplerProperty = 4100
+	KAUSamplerProperty_LoadPresetFromBank KAUSamplerProperty = 4100
+)
+
+func (e KAUSamplerProperty) String() string {
+	switch e {
+	case KAUSamplerProperty_BankAndPreset:
+		return "KAUSamplerProperty_BankAndPreset"
+	default:
+		return fmt.Sprintf("KAUSamplerProperty(%d)", e)
+	}
+}
+
+type KAUSoundIsolationParam uint32
+
+const (
+	KAUSoundIsolationParam_SoundToIsolate   KAUSoundIsolationParam = 1
+	KAUSoundIsolationParam_WetDryMixPercent KAUSoundIsolationParam = 0
+)
+
+func (e KAUSoundIsolationParam) String() string {
+	switch e {
+	case KAUSoundIsolationParam_SoundToIsolate:
+		return "KAUSoundIsolationParam_SoundToIsolate"
+	case KAUSoundIsolationParam_WetDryMixPercent:
+		return "KAUSoundIsolationParam_WetDryMixPercent"
+	default:
+		return fmt.Sprintf("KAUSoundIsolationParam(%d)", e)
+	}
+}
+
 type KAUSoundIsolationSoundType int
 
 const (
@@ -2598,6 +1999,30 @@ func (e KAUSoundIsolationSoundType) String() string {
 		return "KAUSoundIsolationSoundType_Voice"
 	default:
 		return fmt.Sprintf("KAUSoundIsolationSoundType(%d)", e)
+	}
+}
+
+type KAUVoiceIOProperty uint32
+
+const (
+	// KAUVoiceIOProperty_BypassVoiceProcessing: A property that bypasses all processing for microphone uplink done by the voice processing unit.
+	KAUVoiceIOProperty_BypassVoiceProcessing KAUVoiceIOProperty = 2100
+	// KAUVoiceIOProperty_MuteOutput: A property to mute the output of the processed microphone uplink.
+	KAUVoiceIOProperty_MuteOutput KAUVoiceIOProperty = 2104
+	// KAUVoiceIOProperty_VoiceProcessingEnableAGC: A property to enable automatic gain control on the processed microphone uplink.
+	KAUVoiceIOProperty_VoiceProcessingEnableAGC KAUVoiceIOProperty = 2101
+)
+
+func (e KAUVoiceIOProperty) String() string {
+	switch e {
+	case KAUVoiceIOProperty_BypassVoiceProcessing:
+		return "KAUVoiceIOProperty_BypassVoiceProcessing"
+	case KAUVoiceIOProperty_MuteOutput:
+		return "KAUVoiceIOProperty_MuteOutput"
+	case KAUVoiceIOProperty_VoiceProcessingEnableAGC:
+		return "KAUVoiceIOProperty_VoiceProcessingEnableAGC"
+	default:
+		return fmt.Sprintf("KAUVoiceIOProperty(%d)", e)
 	}
 }
 
@@ -2772,29 +2197,29 @@ func (e KAudioCodecDynamicRangeControlConfiguration) String() string {
 	}
 }
 
-type KAudioCodecGetPropertyInfoSelectConstants uint32
+type KAudioCodecGetPropertyInfoSelect uint32
 
 const (
-	KAudioCodecAppendInputBufferListSelect   KAudioCodecGetPropertyInfoSelectConstants = 0x9
-	KAudioCodecAppendInputDataSelect         KAudioCodecGetPropertyInfoSelectConstants = 0x6
-	KAudioCodecGetPropertyInfoSelect         KAudioCodecGetPropertyInfoSelectConstants = 0x1
-	KAudioCodecGetPropertySelect             KAudioCodecGetPropertyInfoSelectConstants = 0x2
-	KAudioCodecInitializeSelect              KAudioCodecGetPropertyInfoSelectConstants = 0x4
-	KAudioCodecProduceOutputBufferListSelect KAudioCodecGetPropertyInfoSelectConstants = 0xa
-	KAudioCodecProduceOutputDataSelect       KAudioCodecGetPropertyInfoSelectConstants = 0x7
-	KAudioCodecResetSelect                   KAudioCodecGetPropertyInfoSelectConstants = 0x8
-	KAudioCodecSetPropertySelect             KAudioCodecGetPropertyInfoSelectConstants = 0x3
-	KAudioCodecUninitializeSelect            KAudioCodecGetPropertyInfoSelectConstants = 0x5
+	KAudioCodecAppendInputBufferListSelect   KAudioCodecGetPropertyInfoSelect = 0x9
+	KAudioCodecAppendInputDataSelect         KAudioCodecGetPropertyInfoSelect = 0x6
+	KAudioCodecGetPropertyInfoSelectValue    KAudioCodecGetPropertyInfoSelect = 0x1
+	KAudioCodecGetPropertySelect             KAudioCodecGetPropertyInfoSelect = 0x2
+	KAudioCodecInitializeSelect              KAudioCodecGetPropertyInfoSelect = 0x4
+	KAudioCodecProduceOutputBufferListSelect KAudioCodecGetPropertyInfoSelect = 0xa
+	KAudioCodecProduceOutputDataSelect       KAudioCodecGetPropertyInfoSelect = 0x7
+	KAudioCodecResetSelect                   KAudioCodecGetPropertyInfoSelect = 0x8
+	KAudioCodecSetPropertySelect             KAudioCodecGetPropertyInfoSelect = 0x3
+	KAudioCodecUninitializeSelect            KAudioCodecGetPropertyInfoSelect = 0x5
 )
 
-func (e KAudioCodecGetPropertyInfoSelectConstants) String() string {
+func (e KAudioCodecGetPropertyInfoSelect) String() string {
 	switch e {
 	case KAudioCodecAppendInputBufferListSelect:
 		return "KAudioCodecAppendInputBufferListSelect"
 	case KAudioCodecAppendInputDataSelect:
 		return "KAudioCodecAppendInputDataSelect"
-	case KAudioCodecGetPropertyInfoSelect:
-		return "KAudioCodecGetPropertyInfoSelect"
+	case KAudioCodecGetPropertyInfoSelectValue:
+		return "KAudioCodecGetPropertyInfoSelectValue"
 	case KAudioCodecGetPropertySelect:
 		return "KAudioCodecGetPropertySelect"
 	case KAudioCodecInitializeSelect:
@@ -2810,25 +2235,25 @@ func (e KAudioCodecGetPropertyInfoSelectConstants) String() string {
 	case KAudioCodecUninitializeSelect:
 		return "KAudioCodecUninitializeSelect"
 	default:
-		return fmt.Sprintf("KAudioCodecGetPropertyInfoSelectConstants(%d)", e)
+		return fmt.Sprintf("KAudioCodecGetPropertyInfoSelect(%d)", e)
 	}
 }
 
-type KAudioCodecNoErrorConstants int32
+type KAudioCodecNoError int32
 
 const (
-	KAudioCodecBadDataError              KAudioCodecNoErrorConstants = 'b'<<24 | 'a'<<16 | 'd'<<8 | 'a' // 'bada'
-	KAudioCodecBadPropertySizeError      KAudioCodecNoErrorConstants = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
-	KAudioCodecIllegalOperationError     KAudioCodecNoErrorConstants = 'n'<<24 | 'o'<<16 | 'p'<<8 | 'e' // 'nope'
-	KAudioCodecNoError                   KAudioCodecNoErrorConstants = 0
-	KAudioCodecNotEnoughBufferSpaceError KAudioCodecNoErrorConstants = '!'<<24 | 'b'<<16 | 'u'<<8 | 'f' // '!buf'
-	KAudioCodecStateError                KAudioCodecNoErrorConstants = '!'<<24 | 's'<<16 | 't'<<8 | 't' // '!stt'
-	KAudioCodecUnknownPropertyError      KAudioCodecNoErrorConstants = 'w'<<24 | 'h'<<16 | 'o'<<8 | '?' // 'who?'
-	KAudioCodecUnspecifiedError          KAudioCodecNoErrorConstants = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
-	KAudioCodecUnsupportedFormatError    KAudioCodecNoErrorConstants = '!'<<24 | 'd'<<16 | 'a'<<8 | 't' // '!dat'
+	KAudioCodecBadDataError              KAudioCodecNoError = 'b'<<24 | 'a'<<16 | 'd'<<8 | 'a' // 'bada'
+	KAudioCodecBadPropertySizeError      KAudioCodecNoError = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
+	KAudioCodecIllegalOperationError     KAudioCodecNoError = 'n'<<24 | 'o'<<16 | 'p'<<8 | 'e' // 'nope'
+	KAudioCodecNoErrorValue              KAudioCodecNoError = 0
+	KAudioCodecNotEnoughBufferSpaceError KAudioCodecNoError = '!'<<24 | 'b'<<16 | 'u'<<8 | 'f' // '!buf'
+	KAudioCodecStateError                KAudioCodecNoError = '!'<<24 | 's'<<16 | 't'<<8 | 't' // '!stt'
+	KAudioCodecUnknownPropertyError      KAudioCodecNoError = 'w'<<24 | 'h'<<16 | 'o'<<8 | '?' // 'who?'
+	KAudioCodecUnspecifiedError          KAudioCodecNoError = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
+	KAudioCodecUnsupportedFormatError    KAudioCodecNoError = '!'<<24 | 'd'<<16 | 'a'<<8 | 't' // '!dat'
 )
 
-func (e KAudioCodecNoErrorConstants) String() string {
+func (e KAudioCodecNoError) String() string {
 	switch e {
 	case KAudioCodecBadDataError:
 		return "KAudioCodecBadDataError"
@@ -2836,8 +2261,8 @@ func (e KAudioCodecNoErrorConstants) String() string {
 		return "KAudioCodecBadPropertySizeError"
 	case KAudioCodecIllegalOperationError:
 		return "KAudioCodecIllegalOperationError"
-	case KAudioCodecNoError:
-		return "KAudioCodecNoError"
+	case KAudioCodecNoErrorValue:
+		return "KAudioCodecNoErrorValue"
 	case KAudioCodecNotEnoughBufferSpaceError:
 		return "KAudioCodecNotEnoughBufferSpaceError"
 	case KAudioCodecStateError:
@@ -2849,7 +2274,7 @@ func (e KAudioCodecNoErrorConstants) String() string {
 	case KAudioCodecUnsupportedFormatError:
 		return "KAudioCodecUnsupportedFormatError"
 	default:
-		return fmt.Sprintf("KAudioCodecNoErrorConstants(%d)", e)
+		return fmt.Sprintf("KAudioCodecNoError(%d)", e)
 	}
 }
 
@@ -2925,6 +2350,269 @@ func (e KAudioCodecProduceOutputPacket) String() string {
 	}
 }
 
+type KAudioCodecPropertyInputBufferSize uint32
+
+const (
+	KAudioCodecPropertyASPFrequency                     KAudioCodecPropertyInputBufferSize = 'a'<<24 | 's'<<16 | 'p'<<8 | 'f' // 'aspf'
+	KAudioCodecPropertyAdjustCompressionProfile         KAudioCodecPropertyInputBufferSize = '^'<<24 | 'p'<<16 | 'r'<<8 | 'o' // '^pro'
+	KAudioCodecPropertyAdjustLocalQuality               KAudioCodecPropertyInputBufferSize = '^'<<24 | 'q'<<16 | 'a'<<8 | 'l' // '^qal'
+	KAudioCodecPropertyAdjustTargetLevel                KAudioCodecPropertyInputBufferSize = '^'<<24 | 'p'<<16 | 't'<<8 | 'l' // '^ptl'
+	KAudioCodecPropertyAdjustTargetLevelConstant        KAudioCodecPropertyInputBufferSize = '^'<<24 | 't'<<16 | 'l'<<8 | 'c' // '^tlc'
+	KAudioCodecPropertyApplicableBitRateRange           KAudioCodecPropertyInputBufferSize = 'b'<<24 | 'r'<<16 | 't'<<8 | 'a' // 'brta'
+	KAudioCodecPropertyApplicableInputSampleRates       KAudioCodecPropertyInputBufferSize = 'i'<<24 | 's'<<16 | 'r'<<8 | 'a' // 'isra'
+	KAudioCodecPropertyApplicableOutputSampleRates      KAudioCodecPropertyInputBufferSize = 'o'<<24 | 's'<<16 | 'r'<<8 | 'a' // 'osra'
+	KAudioCodecPropertyBitRateControlMode               KAudioCodecPropertyInputBufferSize = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'acbf'
+	KAudioCodecPropertyBitRateForVBR                    KAudioCodecPropertyInputBufferSize = 'v'<<24 | 'b'<<16 | 'r'<<8 | 'b' // 'vbrb'
+	KAudioCodecPropertyContentSource                    KAudioCodecPropertyInputBufferSize = 'c'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'csrc'
+	KAudioCodecPropertyCurrentInputChannelLayout        KAudioCodecPropertyInputBufferSize = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
+	KAudioCodecPropertyCurrentInputFormat               KAudioCodecPropertyInputBufferSize = 'i'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ifmt'
+	KAudioCodecPropertyCurrentInputSampleRate           KAudioCodecPropertyInputBufferSize = 'c'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'cisr'
+	KAudioCodecPropertyCurrentOutputChannelLayout       KAudioCodecPropertyInputBufferSize = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
+	KAudioCodecPropertyCurrentOutputFormat              KAudioCodecPropertyInputBufferSize = 'o'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ofmt'
+	KAudioCodecPropertyCurrentOutputSampleRate          KAudioCodecPropertyInputBufferSize = 'c'<<24 | 'o'<<16 | 's'<<8 | 'r' // 'cosr'
+	KAudioCodecPropertyCurrentTargetBitRate             KAudioCodecPropertyInputBufferSize = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
+	KAudioCodecPropertyDelayMode                        KAudioCodecPropertyInputBufferSize = 'd'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'dmod'
+	KAudioCodecPropertyDynamicRangeControlConfiguration KAudioCodecPropertyInputBufferSize = 'c'<<24 | 'd'<<16 | 'r'<<8 | 'c' // 'cdrc'
+	KAudioCodecPropertyDynamicRangeControlMode          KAudioCodecPropertyInputBufferSize = 'm'<<24 | 'd'<<16 | 'r'<<8 | 'c' // 'mdrc'
+	KAudioCodecPropertyEmploysDependentPackets          KAudioCodecPropertyInputBufferSize = 'd'<<24 | 'p'<<16 | 'k'<<8 | '?' // 'dpk?'
+	KAudioCodecPropertyFormatList                       KAudioCodecPropertyInputBufferSize = 'a'<<24 | 'c'<<16 | 'f'<<8 | 'l' // 'acfl'
+	KAudioCodecPropertyHasVariablePacketByteSizes       KAudioCodecPropertyInputBufferSize = 'v'<<24 | 'p'<<16 | 'k'<<8 | '?' // 'vpk?'
+	KAudioCodecPropertyInputBufferSizeValue             KAudioCodecPropertyInputBufferSize = 't'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'tbuf'
+	KAudioCodecPropertyIsInitialized                    KAudioCodecPropertyInputBufferSize = 'i'<<24 | 'n'<<16 | 'i'<<8 | 't' // 'init'
+	KAudioCodecPropertyMagicCookie                      KAudioCodecPropertyInputBufferSize = 'k'<<24 | 'u'<<16 | 'k'<<8 | 'i' // 'kuki'
+	KAudioCodecPropertyMaximumPacketByteSize            KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'b' // 'pakb'
+	KAudioCodecPropertyPacketFrameSize                  KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'f' // 'pakf'
+	KAudioCodecPropertyPacketSizeLimitForVBR            KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'l' // 'pakl'
+	KAudioCodecPropertyPaddedZeros                      KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'a'<<16 | 'd'<<8 | '0' // 'pad0'
+	KAudioCodecPropertyPrimeInfo                        KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'r'<<16 | 'i'<<8 | 'm' // 'prim'
+	KAudioCodecPropertyPrimeMethod                      KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'r'<<16 | 'm'<<8 | 'm' // 'prmm'
+	KAudioCodecPropertyProgramTargetLevel               KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'p'<<16 | 't'<<8 | 'l' // 'pptl'
+	KAudioCodecPropertyProgramTargetLevelConstant       KAudioCodecPropertyInputBufferSize = 'p'<<24 | 't'<<16 | 'l'<<8 | 'c' // 'ptlc'
+	KAudioCodecPropertyQualitySetting                   KAudioCodecPropertyInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'q' // 'srcq'
+	KAudioCodecPropertyRecommendedBitRateRange          KAudioCodecPropertyInputBufferSize = 'b'<<24 | 'r'<<16 | 't'<<8 | 'r' // 'brtr'
+	KAudioCodecPropertySettings                         KAudioCodecPropertyInputBufferSize = 'a'<<24 | 'c'<<16 | 's'<<8 | ' ' // 'acs '
+	KAudioCodecPropertySoundQualityForVBR               KAudioCodecPropertyInputBufferSize = 'v'<<24 | 'b'<<16 | 'r'<<8 | 'q' // 'vbrq'
+	KAudioCodecPropertyUsedInputBufferSize              KAudioCodecPropertyInputBufferSize = 'u'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'ubuf'
+)
+
+func (e KAudioCodecPropertyInputBufferSize) String() string {
+	switch e {
+	case KAudioCodecPropertyASPFrequency:
+		return "KAudioCodecPropertyASPFrequency"
+	case KAudioCodecPropertyAdjustCompressionProfile:
+		return "KAudioCodecPropertyAdjustCompressionProfile"
+	case KAudioCodecPropertyAdjustLocalQuality:
+		return "KAudioCodecPropertyAdjustLocalQuality"
+	case KAudioCodecPropertyAdjustTargetLevel:
+		return "KAudioCodecPropertyAdjustTargetLevel"
+	case KAudioCodecPropertyAdjustTargetLevelConstant:
+		return "KAudioCodecPropertyAdjustTargetLevelConstant"
+	case KAudioCodecPropertyApplicableBitRateRange:
+		return "KAudioCodecPropertyApplicableBitRateRange"
+	case KAudioCodecPropertyApplicableInputSampleRates:
+		return "KAudioCodecPropertyApplicableInputSampleRates"
+	case KAudioCodecPropertyApplicableOutputSampleRates:
+		return "KAudioCodecPropertyApplicableOutputSampleRates"
+	case KAudioCodecPropertyBitRateControlMode:
+		return "KAudioCodecPropertyBitRateControlMode"
+	case KAudioCodecPropertyBitRateForVBR:
+		return "KAudioCodecPropertyBitRateForVBR"
+	case KAudioCodecPropertyContentSource:
+		return "KAudioCodecPropertyContentSource"
+	case KAudioCodecPropertyCurrentInputChannelLayout:
+		return "KAudioCodecPropertyCurrentInputChannelLayout"
+	case KAudioCodecPropertyCurrentInputFormat:
+		return "KAudioCodecPropertyCurrentInputFormat"
+	case KAudioCodecPropertyCurrentInputSampleRate:
+		return "KAudioCodecPropertyCurrentInputSampleRate"
+	case KAudioCodecPropertyCurrentOutputChannelLayout:
+		return "KAudioCodecPropertyCurrentOutputChannelLayout"
+	case KAudioCodecPropertyCurrentOutputFormat:
+		return "KAudioCodecPropertyCurrentOutputFormat"
+	case KAudioCodecPropertyCurrentOutputSampleRate:
+		return "KAudioCodecPropertyCurrentOutputSampleRate"
+	case KAudioCodecPropertyCurrentTargetBitRate:
+		return "KAudioCodecPropertyCurrentTargetBitRate"
+	case KAudioCodecPropertyDelayMode:
+		return "KAudioCodecPropertyDelayMode"
+	case KAudioCodecPropertyDynamicRangeControlConfiguration:
+		return "KAudioCodecPropertyDynamicRangeControlConfiguration"
+	case KAudioCodecPropertyDynamicRangeControlMode:
+		return "KAudioCodecPropertyDynamicRangeControlMode"
+	case KAudioCodecPropertyEmploysDependentPackets:
+		return "KAudioCodecPropertyEmploysDependentPackets"
+	case KAudioCodecPropertyFormatList:
+		return "KAudioCodecPropertyFormatList"
+	case KAudioCodecPropertyHasVariablePacketByteSizes:
+		return "KAudioCodecPropertyHasVariablePacketByteSizes"
+	case KAudioCodecPropertyInputBufferSizeValue:
+		return "KAudioCodecPropertyInputBufferSizeValue"
+	case KAudioCodecPropertyIsInitialized:
+		return "KAudioCodecPropertyIsInitialized"
+	case KAudioCodecPropertyMagicCookie:
+		return "KAudioCodecPropertyMagicCookie"
+	case KAudioCodecPropertyMaximumPacketByteSize:
+		return "KAudioCodecPropertyMaximumPacketByteSize"
+	case KAudioCodecPropertyPacketFrameSize:
+		return "KAudioCodecPropertyPacketFrameSize"
+	case KAudioCodecPropertyPacketSizeLimitForVBR:
+		return "KAudioCodecPropertyPacketSizeLimitForVBR"
+	case KAudioCodecPropertyPaddedZeros:
+		return "KAudioCodecPropertyPaddedZeros"
+	case KAudioCodecPropertyPrimeInfo:
+		return "KAudioCodecPropertyPrimeInfo"
+	case KAudioCodecPropertyPrimeMethod:
+		return "KAudioCodecPropertyPrimeMethod"
+	case KAudioCodecPropertyProgramTargetLevel:
+		return "KAudioCodecPropertyProgramTargetLevel"
+	case KAudioCodecPropertyProgramTargetLevelConstant:
+		return "KAudioCodecPropertyProgramTargetLevelConstant"
+	case KAudioCodecPropertyQualitySetting:
+		return "KAudioCodecPropertyQualitySetting"
+	case KAudioCodecPropertyRecommendedBitRateRange:
+		return "KAudioCodecPropertyRecommendedBitRateRange"
+	case KAudioCodecPropertySettings:
+		return "KAudioCodecPropertySettings"
+	case KAudioCodecPropertySoundQualityForVBR:
+		return "KAudioCodecPropertySoundQualityForVBR"
+	case KAudioCodecPropertyUsedInputBufferSize:
+		return "KAudioCodecPropertyUsedInputBufferSize"
+	default:
+		return fmt.Sprintf("KAudioCodecPropertyInputBufferSize(%d)", e)
+	}
+}
+
+const KAudioCodecPropertyMinimumDelayMode uint32 = 'm'<<24 | 'd'<<16 | 'e'<<8 | 'l' // 'mdel'
+
+type KAudioCodecPropertyNameCFString uint32
+
+const (
+	KAudioCodecPropertyFormatCFString       KAudioCodecPropertyNameCFString = 'l'<<24 | 'f'<<16 | 'o'<<8 | 'r' // 'lfor'
+	KAudioCodecPropertyManufacturerCFString KAudioCodecPropertyNameCFString = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
+	KAudioCodecPropertyNameCFStringValue    KAudioCodecPropertyNameCFString = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
+)
+
+func (e KAudioCodecPropertyNameCFString) String() string {
+	switch e {
+	case KAudioCodecPropertyFormatCFString:
+		return "KAudioCodecPropertyFormatCFString"
+	case KAudioCodecPropertyManufacturerCFString:
+		return "KAudioCodecPropertyManufacturerCFString"
+	case KAudioCodecPropertyNameCFStringValue:
+		return "KAudioCodecPropertyNameCFStringValue"
+	default:
+		return fmt.Sprintf("KAudioCodecPropertyNameCFString(%d)", e)
+	}
+}
+
+type KAudioCodecPropertyRequiresPacketDescription uint32
+
+const (
+	KAudioCodecBitRateFormatValue                     KAudioCodecPropertyRequiresPacketDescription = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'acbf'
+	KAudioCodecDoesSampleRateConversion               KAudioCodecPropertyRequiresPacketDescription = 'l'<<24 | 'm'<<16 | 'r'<<8 | 'c' // 'lmrc'
+	KAudioCodecExtendFrequencies                      KAudioCodecPropertyRequiresPacketDescription = 'a'<<24 | 'c'<<16 | 'e'<<8 | 'f' // 'acef'
+	KAudioCodecInputFormatsForOutputFormat            KAudioCodecPropertyRequiresPacketDescription = 'i'<<24 | 'f'<<16 | '4'<<8 | 'o' // 'if4o'
+	KAudioCodecOutputFormatsForInputFormat            KAudioCodecPropertyRequiresPacketDescription = 'o'<<24 | 'f'<<16 | '4'<<8 | 'i' // 'of4i'
+	KAudioCodecOutputPrecedenceValue                  KAudioCodecPropertyRequiresPacketDescription = 'o'<<24 | 'p'<<16 | 'p'<<8 | 'r' // 'oppr'
+	KAudioCodecPropertyAvailableBitRates              KAudioCodecPropertyRequiresPacketDescription = 'b'<<24 | 'r'<<16 | 't'<<8 | '#' // 'brt#'
+	KAudioCodecPropertyAvailableInputChannelLayouts   KAudioCodecPropertyRequiresPacketDescription = 'a'<<24 | 'i'<<16 | 'c'<<8 | 'l' // 'aicl'
+	KAudioCodecPropertyAvailableOutputChannelLayouts  KAudioCodecPropertyRequiresPacketDescription = 'a'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'aocl'
+	KAudioCodecPropertyInputChannelLayout             KAudioCodecPropertyRequiresPacketDescription = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
+	KAudioCodecPropertyOutputChannelLayout            KAudioCodecPropertyRequiresPacketDescription = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
+	KAudioCodecPropertyRequiresPacketDescriptionValue KAudioCodecPropertyRequiresPacketDescription = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'd' // 'pakd'
+	KAudioCodecPropertyZeroFramesPadded               KAudioCodecPropertyRequiresPacketDescription = 'p'<<24 | 'a'<<16 | 'd'<<8 | '0' // 'pad0'
+	KAudioCodecUseRecommendedSampleRate               KAudioCodecPropertyRequiresPacketDescription = 'u'<<24 | 'r'<<16 | 's'<<8 | 'r' // 'ursr'
+)
+
+func (e KAudioCodecPropertyRequiresPacketDescription) String() string {
+	switch e {
+	case KAudioCodecBitRateFormatValue:
+		return "KAudioCodecBitRateFormatValue"
+	case KAudioCodecDoesSampleRateConversion:
+		return "KAudioCodecDoesSampleRateConversion"
+	case KAudioCodecExtendFrequencies:
+		return "KAudioCodecExtendFrequencies"
+	case KAudioCodecInputFormatsForOutputFormat:
+		return "KAudioCodecInputFormatsForOutputFormat"
+	case KAudioCodecOutputFormatsForInputFormat:
+		return "KAudioCodecOutputFormatsForInputFormat"
+	case KAudioCodecOutputPrecedenceValue:
+		return "KAudioCodecOutputPrecedenceValue"
+	case KAudioCodecPropertyAvailableBitRates:
+		return "KAudioCodecPropertyAvailableBitRates"
+	case KAudioCodecPropertyAvailableInputChannelLayouts:
+		return "KAudioCodecPropertyAvailableInputChannelLayouts"
+	case KAudioCodecPropertyAvailableOutputChannelLayouts:
+		return "KAudioCodecPropertyAvailableOutputChannelLayouts"
+	case KAudioCodecPropertyInputChannelLayout:
+		return "KAudioCodecPropertyInputChannelLayout"
+	case KAudioCodecPropertyOutputChannelLayout:
+		return "KAudioCodecPropertyOutputChannelLayout"
+	case KAudioCodecPropertyRequiresPacketDescriptionValue:
+		return "KAudioCodecPropertyRequiresPacketDescriptionValue"
+	case KAudioCodecPropertyZeroFramesPadded:
+		return "KAudioCodecPropertyZeroFramesPadded"
+	case KAudioCodecUseRecommendedSampleRate:
+		return "KAudioCodecUseRecommendedSampleRate"
+	default:
+		return fmt.Sprintf("KAudioCodecPropertyRequiresPacketDescription(%d)", e)
+	}
+}
+
+type KAudioCodecPropertySupportedInputFormats uint32
+
+const (
+	KAudioCodecPropertyAvailableBitRateRange            KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'b'<<16 | 'r'<<8 | 't' // 'abrt'
+	KAudioCodecPropertyAvailableInputChannelLayoutTags  KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'i'<<16 | 'c'<<8 | 'l' // 'aicl'
+	KAudioCodecPropertyAvailableInputSampleRates        KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'aisr'
+	KAudioCodecPropertyAvailableNumberChannels          KAudioCodecPropertySupportedInputFormats = 'c'<<24 | 'm'<<16 | 'n'<<8 | 'c' // 'cmnc'
+	KAudioCodecPropertyAvailableOutputChannelLayoutTags KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'aocl'
+	KAudioCodecPropertyAvailableOutputSampleRates       KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'o'<<16 | 's'<<8 | 'r' // 'aosr'
+	KAudioCodecPropertyDoesSampleRateConversion         KAudioCodecPropertySupportedInputFormats = 'l'<<24 | 'm'<<16 | 'r'<<8 | 'c' // 'lmrc'
+	KAudioCodecPropertyFormatInfo                       KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'c'<<16 | 'f'<<8 | 'i' // 'acfi'
+	KAudioCodecPropertyInputFormatsForOutputFormat      KAudioCodecPropertySupportedInputFormats = 'i'<<24 | 'f'<<16 | '4'<<8 | 'o' // 'if4o'
+	KAudioCodecPropertyMinimumNumberInputPackets        KAudioCodecPropertySupportedInputFormats = 'm'<<24 | 'n'<<16 | 'i'<<8 | 'p' // 'mnip'
+	KAudioCodecPropertyMinimumNumberOutputPackets       KAudioCodecPropertySupportedInputFormats = 'm'<<24 | 'n'<<16 | 'o'<<8 | 'p' // 'mnop'
+	KAudioCodecPropertyOutputFormatsForInputFormat      KAudioCodecPropertySupportedInputFormats = 'o'<<24 | 'f'<<16 | '4'<<8 | 'i' // 'of4i'
+	KAudioCodecPropertySupportedInputFormatsValue       KAudioCodecPropertySupportedInputFormats = 'i'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'ifm#'
+	KAudioCodecPropertySupportedOutputFormats           KAudioCodecPropertySupportedInputFormats = 'o'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'ofm#'
+)
+
+func (e KAudioCodecPropertySupportedInputFormats) String() string {
+	switch e {
+	case KAudioCodecPropertyAvailableBitRateRange:
+		return "KAudioCodecPropertyAvailableBitRateRange"
+	case KAudioCodecPropertyAvailableInputChannelLayoutTags:
+		return "KAudioCodecPropertyAvailableInputChannelLayoutTags"
+	case KAudioCodecPropertyAvailableInputSampleRates:
+		return "KAudioCodecPropertyAvailableInputSampleRates"
+	case KAudioCodecPropertyAvailableNumberChannels:
+		return "KAudioCodecPropertyAvailableNumberChannels"
+	case KAudioCodecPropertyAvailableOutputChannelLayoutTags:
+		return "KAudioCodecPropertyAvailableOutputChannelLayoutTags"
+	case KAudioCodecPropertyAvailableOutputSampleRates:
+		return "KAudioCodecPropertyAvailableOutputSampleRates"
+	case KAudioCodecPropertyDoesSampleRateConversion:
+		return "KAudioCodecPropertyDoesSampleRateConversion"
+	case KAudioCodecPropertyFormatInfo:
+		return "KAudioCodecPropertyFormatInfo"
+	case KAudioCodecPropertyInputFormatsForOutputFormat:
+		return "KAudioCodecPropertyInputFormatsForOutputFormat"
+	case KAudioCodecPropertyMinimumNumberInputPackets:
+		return "KAudioCodecPropertyMinimumNumberInputPackets"
+	case KAudioCodecPropertyMinimumNumberOutputPackets:
+		return "KAudioCodecPropertyMinimumNumberOutputPackets"
+	case KAudioCodecPropertyOutputFormatsForInputFormat:
+		return "KAudioCodecPropertyOutputFormatsForInputFormat"
+	case KAudioCodecPropertySupportedInputFormatsValue:
+		return "KAudioCodecPropertySupportedInputFormatsValue"
+	case KAudioCodecPropertySupportedOutputFormats:
+		return "KAudioCodecPropertySupportedOutputFormats"
+	default:
+		return fmt.Sprintf("KAudioCodecPropertySupportedInputFormats(%d)", e)
+	}
+}
+
 type KAudioCodecQuality uint32
 
 const (
@@ -2979,6 +2667,186 @@ func (e KAudioComponentErr) String() string {
 		return "KAudioComponentErr_UnsupportedType"
 	default:
 		return fmt.Sprintf("KAudioComponentErr(%d)", e)
+	}
+}
+
+type KAudioConverterProperty uint32
+
+const (
+	KAudioConverterPropertyDitherBitDepth KAudioConverterProperty = 'd'<<24 | 'b'<<16 | 'i'<<8 | 't' // 'dbit'
+	KAudioConverterPropertyDithering      KAudioConverterProperty = 'd'<<24 | 'i'<<16 | 't'<<8 | 'h' // 'dith'
+)
+
+func (e KAudioConverterProperty) String() string {
+	switch e {
+	case KAudioConverterPropertyDitherBitDepth:
+		return "KAudioConverterPropertyDitherBitDepth"
+	case KAudioConverterPropertyDithering:
+		return "KAudioConverterPropertyDithering"
+	default:
+		return fmt.Sprintf("KAudioConverterProperty(%d)", e)
+	}
+}
+
+type KAudioConverterPropertyMaximumInputBufferSize uint32
+
+const (
+	// KAudioConverterPropertyMaximumInputBufferSizeValue: Deprecated.
+	KAudioConverterPropertyMaximumInputBufferSizeValue KAudioConverterPropertyMaximumInputBufferSize = 'x'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'xibs'
+	// KAudioConverterSampleRateConverterAlgorithm: A value that indicates the sample rate conversion algorithm.
+	KAudioConverterSampleRateConverterAlgorithm KAudioConverterPropertyMaximumInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'i' // 'srci'
+)
+
+func (e KAudioConverterPropertyMaximumInputBufferSize) String() string {
+	switch e {
+	case KAudioConverterPropertyMaximumInputBufferSizeValue:
+		return "KAudioConverterPropertyMaximumInputBufferSizeValue"
+	case KAudioConverterSampleRateConverterAlgorithm:
+		return "KAudioConverterSampleRateConverterAlgorithm"
+	default:
+		return fmt.Sprintf("KAudioConverterPropertyMaximumInputBufferSize(%d)", e)
+	}
+}
+
+type KAudioConverterPropertyMinimumInputBufferSize uint32
+
+const (
+	// KAudioConverterApplicableEncodeBitRates: An array of [AudioValueRange] structures that describes applicable bit rates based on current settings.
+	KAudioConverterApplicableEncodeBitRates KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'aebr'
+	// KAudioConverterApplicableEncodeSampleRates: An array of [AudioValueRange] structures that describes applicable sample rates based on current settings.
+	KAudioConverterApplicableEncodeSampleRates KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'aesr'
+	// KAudioConverterAvailableEncodeBitRates: An array of [AudioValueRange] structures that describes the available bit rates based on the input format.
+	KAudioConverterAvailableEncodeBitRates KAudioConverterPropertyMinimumInputBufferSize = 'v'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'vebr'
+	// KAudioConverterAvailableEncodeChannelLayoutTags: An array of [AudioChannelLayoutTag] values for the format and number of channels specified in the encoder’s input format.
+	KAudioConverterAvailableEncodeChannelLayoutTags KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'e'<<16 | 'c'<<8 | 'l' // 'aecl'
+	// KAudioConverterAvailableEncodeSampleRates: An array of [AudioValueRange] structures that describes the available sample rates based on the input format.
+	KAudioConverterAvailableEncodeSampleRates KAudioConverterPropertyMinimumInputBufferSize = 'v'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'vesr'
+	// KAudioConverterChannelMap: An array of [SInt32] values that specify an input-to-output channel mapping.
+	KAudioConverterChannelMap KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'h'<<16 | 'm'<<8 | 'p' // 'chmp'
+	// KAudioConverterCodecQuality: The rendering quality of a codec.
+	KAudioConverterCodecQuality KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'd'<<16 | 'q'<<8 | 'u' // 'cdqu'
+	// KAudioConverterCompressionMagicCookie: A `void*` value that points to memory set up by the caller.
+	KAudioConverterCompressionMagicCookie KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'm'<<16 | 'g'<<8 | 'c' // 'cmgc'
+	// KAudioConverterCurrentInputStreamDescription: The current, completely specified input [AudioStreamBasicDescription] structure.
+	KAudioConverterCurrentInputStreamDescription KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'c'<<16 | 'i'<<8 | 'd' // 'acid'
+	// KAudioConverterCurrentOutputStreamDescription: The current, completely specified output [AudioStreamBasicDescription] structure.
+	KAudioConverterCurrentOutputStreamDescription KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'c'<<16 | 'o'<<8 | 'd' // 'acod'
+	// KAudioConverterDecompressionMagicCookie: A `void*` value that points to memory set up by the caller.
+	KAudioConverterDecompressionMagicCookie KAudioConverterPropertyMinimumInputBufferSize = 'd'<<24 | 'm'<<16 | 'g'<<8 | 'c' // 'dmgc'
+	// KAudioConverterEncodeAdjustableSampleRate: A [Float64] value that specifies an output sample rate.
+	KAudioConverterEncodeAdjustableSampleRate KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'j'<<16 | 's'<<8 | 'r' // 'ajsr'
+	// KAudioConverterEncodeBitRate: A [UInt32] value containing the number of bits per second to aim for when encoding data.
+	KAudioConverterEncodeBitRate KAudioConverterPropertyMinimumInputBufferSize = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
+	// KAudioConverterInputChannelLayout: An [AudioChannelLayout] structure that specifies an audio converter’s input channel layout.
+	KAudioConverterInputChannelLayout KAudioConverterPropertyMinimumInputBufferSize = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
+	// KAudioConverterOutputChannelLayout: An [AudioChannelLayout] structure that specifies an audio converter’s output channel layout.
+	KAudioConverterOutputChannelLayout KAudioConverterPropertyMinimumInputBufferSize = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
+	// KAudioConverterPrimeInfo: An AudioConverterPrimeInfo structure.
+	KAudioConverterPrimeInfo KAudioConverterPropertyMinimumInputBufferSize = 'p'<<24 | 'r'<<16 | 'i'<<8 | 'm' // 'prim'
+	// KAudioConverterPrimeMethod: The priming method, usually for sample-rate conversion.
+	KAudioConverterPrimeMethod KAudioConverterPropertyMinimumInputBufferSize = 'p'<<24 | 'r'<<16 | 'm'<<8 | 'm' // 'prmm'
+	// KAudioConverterPropertyBitDepthHint: A [UInt32] value that designates the source bit depth to preserve.
+	KAudioConverterPropertyBitDepthHint KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'd' // 'acbd'
+	// KAudioConverterPropertyCalculateInputBufferSize: A [UInt32] value that on input holds a size, in bytes, that is desired for the output data.
+	KAudioConverterPropertyCalculateInputBufferSize KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'cibs'
+	// KAudioConverterPropertyCalculateOutputBufferSize: A [UInt32] value that on input holds a size, in bytes, that is desired for the input data.
+	KAudioConverterPropertyCalculateOutputBufferSize KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'cobs'
+	KAudioConverterPropertyChannelMixMap             KAudioConverterPropertyMinimumInputBufferSize = 'm'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'mmap'
+	// KAudioConverterPropertyFormatList: An array of [AudioFormatListItem] structures that describes the set of data formats produced by the encoder end of an audio converter.
+	KAudioConverterPropertyFormatList KAudioConverterPropertyMinimumInputBufferSize = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
+	// KAudioConverterPropertyInputCodecParameters: The value of this property varies from format to format and is considered private to the format.
+	KAudioConverterPropertyInputCodecParameters KAudioConverterPropertyMinimumInputBufferSize = 'i'<<24 | 'c'<<16 | 'd'<<8 | 'p' // 'icdp'
+	// KAudioConverterPropertyMaximumInputPacketSize: A [UInt32] value that indicates the size, in bytes, of the largest single packet of data in the input format.
+	KAudioConverterPropertyMaximumInputPacketSize KAudioConverterPropertyMinimumInputBufferSize = 'x'<<24 | 'i'<<16 | 'p'<<8 | 's' // 'xips'
+	// KAudioConverterPropertyMaximumOutputPacketSize: A [UInt32] value that indicates the size, in bytes, of the largest single packet of data in the output format.
+	KAudioConverterPropertyMaximumOutputPacketSize KAudioConverterPropertyMinimumInputBufferSize = 'x'<<24 | 'o'<<16 | 'p'<<8 | 's' // 'xops'
+	// KAudioConverterPropertyMinimumInputBufferSizeValue: A [UInt32] value that indicates the size, in bytes, of the smallest buffer of input data that can be supplied via the audio converter input callback or as the input to the AudioConverterConvertBuffer(_:_:_:_:_:) function.
+	KAudioConverterPropertyMinimumInputBufferSizeValue KAudioConverterPropertyMinimumInputBufferSize = 'm'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'mibs'
+	// KAudioConverterPropertyMinimumOutputBufferSize: A [UInt32] value that indicates the size, in bytes, of the smallest buffer of output data that can be supplied to AudioConverterFillComplexBuffer or as the output to AudioConverterConvertBuffer
+	KAudioConverterPropertyMinimumOutputBufferSize KAudioConverterPropertyMinimumInputBufferSize = 'm'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'mobs'
+	// KAudioConverterPropertyOutputCodecParameters: The value of this property varies from format to format and is considered private to the format.
+	KAudioConverterPropertyOutputCodecParameters KAudioConverterPropertyMinimumInputBufferSize = 'o'<<24 | 'c'<<16 | 'd'<<8 | 'p' // 'ocdp'
+	KAudioConverterPropertyPerformDownmix        KAudioConverterPropertyMinimumInputBufferSize = 'd'<<24 | 'm'<<16 | 'i'<<8 | 'x' // 'dmix'
+	// KAudioConverterPropertySettings: An array (of type [CFArray]) of property settings for converters.
+	KAudioConverterPropertySettings KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'c'<<16 | 'p'<<8 | 's' // 'acps'
+	// KAudioConverterSampleRateConverterComplexityValue: The sample rate conversion algorithm.
+	KAudioConverterSampleRateConverterComplexityValue KAudioConverterPropertyMinimumInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'a' // 'srca'
+	// KAudioConverterSampleRateConverterInitialPhase: A [Float64] value equal to `0.0`.
+	KAudioConverterSampleRateConverterInitialPhase KAudioConverterPropertyMinimumInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'p' // 'srcp'
+	// KAudioConverterSampleRateConverterQuality: The rendering quality of the sample rate converter.
+	KAudioConverterSampleRateConverterQuality KAudioConverterPropertyMinimumInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'q' // 'srcq'
+)
+
+func (e KAudioConverterPropertyMinimumInputBufferSize) String() string {
+	switch e {
+	case KAudioConverterApplicableEncodeBitRates:
+		return "KAudioConverterApplicableEncodeBitRates"
+	case KAudioConverterApplicableEncodeSampleRates:
+		return "KAudioConverterApplicableEncodeSampleRates"
+	case KAudioConverterAvailableEncodeBitRates:
+		return "KAudioConverterAvailableEncodeBitRates"
+	case KAudioConverterAvailableEncodeChannelLayoutTags:
+		return "KAudioConverterAvailableEncodeChannelLayoutTags"
+	case KAudioConverterAvailableEncodeSampleRates:
+		return "KAudioConverterAvailableEncodeSampleRates"
+	case KAudioConverterChannelMap:
+		return "KAudioConverterChannelMap"
+	case KAudioConverterCodecQuality:
+		return "KAudioConverterCodecQuality"
+	case KAudioConverterCompressionMagicCookie:
+		return "KAudioConverterCompressionMagicCookie"
+	case KAudioConverterCurrentInputStreamDescription:
+		return "KAudioConverterCurrentInputStreamDescription"
+	case KAudioConverterCurrentOutputStreamDescription:
+		return "KAudioConverterCurrentOutputStreamDescription"
+	case KAudioConverterDecompressionMagicCookie:
+		return "KAudioConverterDecompressionMagicCookie"
+	case KAudioConverterEncodeAdjustableSampleRate:
+		return "KAudioConverterEncodeAdjustableSampleRate"
+	case KAudioConverterEncodeBitRate:
+		return "KAudioConverterEncodeBitRate"
+	case KAudioConverterInputChannelLayout:
+		return "KAudioConverterInputChannelLayout"
+	case KAudioConverterOutputChannelLayout:
+		return "KAudioConverterOutputChannelLayout"
+	case KAudioConverterPrimeInfo:
+		return "KAudioConverterPrimeInfo"
+	case KAudioConverterPrimeMethod:
+		return "KAudioConverterPrimeMethod"
+	case KAudioConverterPropertyBitDepthHint:
+		return "KAudioConverterPropertyBitDepthHint"
+	case KAudioConverterPropertyCalculateInputBufferSize:
+		return "KAudioConverterPropertyCalculateInputBufferSize"
+	case KAudioConverterPropertyCalculateOutputBufferSize:
+		return "KAudioConverterPropertyCalculateOutputBufferSize"
+	case KAudioConverterPropertyChannelMixMap:
+		return "KAudioConverterPropertyChannelMixMap"
+	case KAudioConverterPropertyFormatList:
+		return "KAudioConverterPropertyFormatList"
+	case KAudioConverterPropertyInputCodecParameters:
+		return "KAudioConverterPropertyInputCodecParameters"
+	case KAudioConverterPropertyMaximumInputPacketSize:
+		return "KAudioConverterPropertyMaximumInputPacketSize"
+	case KAudioConverterPropertyMaximumOutputPacketSize:
+		return "KAudioConverterPropertyMaximumOutputPacketSize"
+	case KAudioConverterPropertyMinimumInputBufferSizeValue:
+		return "KAudioConverterPropertyMinimumInputBufferSizeValue"
+	case KAudioConverterPropertyMinimumOutputBufferSize:
+		return "KAudioConverterPropertyMinimumOutputBufferSize"
+	case KAudioConverterPropertyOutputCodecParameters:
+		return "KAudioConverterPropertyOutputCodecParameters"
+	case KAudioConverterPropertyPerformDownmix:
+		return "KAudioConverterPropertyPerformDownmix"
+	case KAudioConverterPropertySettings:
+		return "KAudioConverterPropertySettings"
+	case KAudioConverterSampleRateConverterComplexityValue:
+		return "KAudioConverterSampleRateConverterComplexityValue"
+	case KAudioConverterSampleRateConverterInitialPhase:
+		return "KAudioConverterSampleRateConverterInitialPhase"
+	case KAudioConverterSampleRateConverterQuality:
+		return "KAudioConverterSampleRateConverterQuality"
+	default:
+		return fmt.Sprintf("KAudioConverterPropertyMinimumInputBufferSize(%d)", e)
 	}
 }
 
@@ -3041,72 +2909,208 @@ func (e KAudioConverterSampleRateConverterComplexity) String() string {
 	}
 }
 
-type KAudioDecoderComponentTypeConstants uint32
+type KAudioDecoderComponentType uint32
 
 const (
-	// KAudioDecoderComponentType: A codec that translates data in some other format into linear PCM.
-	KAudioDecoderComponentType KAudioDecoderComponentTypeConstants = 'a'<<24 | 'd'<<16 | 'e'<<8 | 'c' // 'adec'
+	// KAudioDecoderComponentTypeValue: A codec that translates data in some other format into linear PCM.
+	KAudioDecoderComponentTypeValue KAudioDecoderComponentType = 'a'<<24 | 'd'<<16 | 'e'<<8 | 'c' // 'adec'
 	// KAudioEncoderComponentType: A codec that translates linear PCM data into some other format
-	KAudioEncoderComponentType    KAudioDecoderComponentTypeConstants = 'a'<<24 | 'e'<<16 | 'n'<<8 | 'c' // 'aenc'
-	KAudioUnityCodecComponentType KAudioDecoderComponentTypeConstants = 'a'<<24 | 'c'<<16 | 'd'<<8 | 'c' // 'acdc'
+	KAudioEncoderComponentType    KAudioDecoderComponentType = 'a'<<24 | 'e'<<16 | 'n'<<8 | 'c' // 'aenc'
+	KAudioUnityCodecComponentType KAudioDecoderComponentType = 'a'<<24 | 'c'<<16 | 'd'<<8 | 'c' // 'acdc'
 )
 
-func (e KAudioDecoderComponentTypeConstants) String() string {
+func (e KAudioDecoderComponentType) String() string {
 	switch e {
-	case KAudioDecoderComponentType:
-		return "KAudioDecoderComponentType"
+	case KAudioDecoderComponentTypeValue:
+		return "KAudioDecoderComponentTypeValue"
 	case KAudioEncoderComponentType:
 		return "KAudioEncoderComponentType"
 	case KAudioUnityCodecComponentType:
 		return "KAudioUnityCodecComponentType"
 	default:
-		return fmt.Sprintf("KAudioDecoderComponentTypeConstants(%d)", e)
+		return fmt.Sprintf("KAudioDecoderComponentType(%d)", e)
 	}
 }
 
-type KAudioFileCreateSelectConstants uint32
+type KAudioFileAIFFType uint32
 
 const (
-	KAudioFileCloseSelect                   KAudioFileCreateSelectConstants = 0x6
-	KAudioFileCountUserDataSelect           KAudioFileCreateSelectConstants = 0x14
-	KAudioFileCreateSelect                  KAudioFileCreateSelectConstants = 0x1
-	KAudioFileCreateURLSelect               KAudioFileCreateSelectConstants = 0x19
-	KAudioFileDataIsThisFormatSelect        KAudioFileCreateSelectConstants = 0x11
-	KAudioFileExtensionIsThisFormatSelect   KAudioFileCreateSelectConstants = 0xf
-	KAudioFileFileDataIsThisFormatSelect    KAudioFileCreateSelectConstants = 0x1b
-	KAudioFileFileIsThisFormatSelect        KAudioFileCreateSelectConstants = 0x10
-	KAudioFileGetGlobalInfoSelect           KAudioFileCreateSelectConstants = 0x13
-	KAudioFileGetGlobalInfoSizeSelect       KAudioFileCreateSelectConstants = 0x12
-	KAudioFileGetPropertyInfoSelect         KAudioFileCreateSelectConstants = 0xc
-	KAudioFileGetPropertySelect             KAudioFileCreateSelectConstants = 0xd
-	KAudioFileGetUserDataAtOffsetSelect     KAudioFileCreateSelectConstants = 0x1e
-	KAudioFileGetUserDataSelect             KAudioFileCreateSelectConstants = 0x16
-	KAudioFileGetUserDataSize64Select       KAudioFileCreateSelectConstants = 0x1d
-	KAudioFileGetUserDataSizeSelect         KAudioFileCreateSelectConstants = 0x15
-	KAudioFileInitializeSelect              KAudioFileCreateSelectConstants = 0x3
-	KAudioFileInitializeWithCallbacksSelect KAudioFileCreateSelectConstants = 0x5
-	KAudioFileOpenSelect                    KAudioFileCreateSelectConstants = 0x2
-	KAudioFileOpenURLSelect                 KAudioFileCreateSelectConstants = 0x1a
-	KAudioFileOpenWithCallbacksSelect       KAudioFileCreateSelectConstants = 0x4
-	KAudioFileOptimizeSelect                KAudioFileCreateSelectConstants = 0x7
-	KAudioFileReadBytesSelect               KAudioFileCreateSelectConstants = 0x8
-	KAudioFileReadPacketDataSelect          KAudioFileCreateSelectConstants = 0x1c
-	KAudioFileReadPacketsSelect             KAudioFileCreateSelectConstants = 0xa
-	KAudioFileRemoveUserDataSelect          KAudioFileCreateSelectConstants = 0x18
-	KAudioFileSetPropertySelect             KAudioFileCreateSelectConstants = 0xe
-	KAudioFileSetUserDataSelect             KAudioFileCreateSelectConstants = 0x17
-	KAudioFileWriteBytesSelect              KAudioFileCreateSelectConstants = 0x9
-	KAudioFileWritePacketsSelect            KAudioFileCreateSelectConstants = 0xb
+	// KAudioFile3GP2Type: A 3GPP2 file, suitable for video content on CDMA mobile phones.
+	KAudioFile3GP2Type KAudioFileAIFFType = '3'<<24 | 'g'<<16 | 'p'<<8 | '2' // '3gp2'
+	// KAudioFile3GPType: A 3GPP file, suitable for video content on GSM mobile phones.
+	KAudioFile3GPType KAudioFileAIFFType = '3'<<24 | 'g'<<16 | 'p'<<8 | 'p' // '3gpp'
+	// KAudioFileAAC_ADTSType: An Advanced Audio Coding (AAC) Audio Data Transport Stream (ADTS) file.
+	KAudioFileAAC_ADTSType KAudioFileAIFFType = 'a'<<24 | 'd'<<16 | 't'<<8 | 's' // 'adts'
+	// KAudioFileAC3Type: An AC-3 file.
+	KAudioFileAC3Type KAudioFileAIFFType = 'a'<<24 | 'c'<<16 | '-'<<8 | '3' // 'ac-3'
+	// KAudioFileAIFCType: An Audio Interchange File Format Compressed (AIFF-C) file.
+	KAudioFileAIFCType KAudioFileAIFFType = 'A'<<24 | 'I'<<16 | 'F'<<8 | 'C' // 'AIFC'
+	// KAudioFileAIFFTypeValue: An Audio Interchange File Format (AIFF) file.
+	KAudioFileAIFFTypeValue KAudioFileAIFFType = 'A'<<24 | 'I'<<16 | 'F'<<8 | 'F' // 'AIFF'
+	// KAudioFileAMRType: An AMR (Adaptive Multi-Rate) file suitable for compressed speech.
+	KAudioFileAMRType  KAudioFileAIFFType = 'a'<<24 | 'm'<<16 | 'r'<<8 | 'f' // 'amrf'
+	KAudioFileBW64Type KAudioFileAIFFType = 'B'<<24 | 'W'<<16 | '6'<<8 | '4' // 'BW64'
+	// KAudioFileCAFType: A Core Audio File Format file.
+	KAudioFileCAFType        KAudioFileAIFFType = 'c'<<24 | 'a'<<16 | 'f'<<8 | 'f' // 'caff'
+	KAudioFileFLACType       KAudioFileAIFFType = 'f'<<24 | 'l'<<16 | 'a'<<8 | 'c' // 'flac'
+	KAudioFileLATMInLOASType KAudioFileAIFFType = 'l'<<24 | 'o'<<16 | 'a'<<8 | 's' // 'loas'
+	// KAudioFileM4AType: An M4A file.
+	KAudioFileM4AType KAudioFileAIFFType = 'm'<<24 | '4'<<16 | 'a'<<8 | 'f' // 'm4af'
+	KAudioFileM4BType KAudioFileAIFFType = 'm'<<24 | '4'<<16 | 'b'<<8 | 'f' // 'm4bf'
+	// KAudioFileMP1Type: An MPEG Audio Layer 1 (`XCUIElementTypeMp1`) file.
+	KAudioFileMP1Type KAudioFileAIFFType = 'M'<<24 | 'P'<<16 | 'G'<<8 | '1' // 'MPG1'
+	// KAudioFileMP2Type: An MPEG Audio Layer 2 (`XCUIElementTypeMp2`) file.
+	KAudioFileMP2Type KAudioFileAIFFType = 'M'<<24 | 'P'<<16 | 'G'<<8 | '2' // 'MPG2'
+	// KAudioFileMP3Type: An MPEG Audio Layer 3 (`XCUIElementTypeMp3`) file.
+	KAudioFileMP3Type KAudioFileAIFFType = 'M'<<24 | 'P'<<16 | 'G'<<8 | '3' // 'MPG3'
+	// KAudioFileMPEG4Type: An MPEG 4 file.
+	KAudioFileMPEG4Type KAudioFileAIFFType = 'm'<<24 | 'p'<<16 | '4'<<8 | 'f' // 'mp4f'
+	// KAudioFileNextType: A NeXT or Sun Microsystems file.
+	KAudioFileNextType KAudioFileAIFFType = 'N'<<24 | 'e'<<16 | 'X'<<8 | 'T' // 'NeXT'
+	KAudioFileRF64Type KAudioFileAIFFType = 'R'<<24 | 'F'<<16 | '6'<<8 | '4' // 'RF64'
+	// KAudioFileSoundDesigner2Type: A Sound Designer II file.
+	KAudioFileSoundDesigner2Type KAudioFileAIFFType = 'S'<<24 | 'd'<<16 | '2'<<8 | 'f' // 'Sd2f'
+	// KAudioFileWAVEType: A Microsoft WAVE file.
+	KAudioFileWAVEType   KAudioFileAIFFType = 'W'<<24 | 'A'<<16 | 'V'<<8 | 'E' // 'WAVE'
+	KAudioFileWave64Type KAudioFileAIFFType = 'W'<<24 | '6'<<16 | '4'<<8 | 'f' // 'W64f'
 )
 
-func (e KAudioFileCreateSelectConstants) String() string {
+func (e KAudioFileAIFFType) String() string {
+	switch e {
+	case KAudioFile3GP2Type:
+		return "KAudioFile3GP2Type"
+	case KAudioFile3GPType:
+		return "KAudioFile3GPType"
+	case KAudioFileAAC_ADTSType:
+		return "KAudioFileAAC_ADTSType"
+	case KAudioFileAC3Type:
+		return "KAudioFileAC3Type"
+	case KAudioFileAIFCType:
+		return "KAudioFileAIFCType"
+	case KAudioFileAIFFTypeValue:
+		return "KAudioFileAIFFTypeValue"
+	case KAudioFileAMRType:
+		return "KAudioFileAMRType"
+	case KAudioFileBW64Type:
+		return "KAudioFileBW64Type"
+	case KAudioFileCAFType:
+		return "KAudioFileCAFType"
+	case KAudioFileFLACType:
+		return "KAudioFileFLACType"
+	case KAudioFileLATMInLOASType:
+		return "KAudioFileLATMInLOASType"
+	case KAudioFileM4AType:
+		return "KAudioFileM4AType"
+	case KAudioFileM4BType:
+		return "KAudioFileM4BType"
+	case KAudioFileMP1Type:
+		return "KAudioFileMP1Type"
+	case KAudioFileMP2Type:
+		return "KAudioFileMP2Type"
+	case KAudioFileMP3Type:
+		return "KAudioFileMP3Type"
+	case KAudioFileMPEG4Type:
+		return "KAudioFileMPEG4Type"
+	case KAudioFileNextType:
+		return "KAudioFileNextType"
+	case KAudioFileRF64Type:
+		return "KAudioFileRF64Type"
+	case KAudioFileSoundDesigner2Type:
+		return "KAudioFileSoundDesigner2Type"
+	case KAudioFileWAVEType:
+		return "KAudioFileWAVEType"
+	case KAudioFileWave64Type:
+		return "KAudioFileWave64Type"
+	default:
+		return fmt.Sprintf("KAudioFileAIFFType(%d)", e)
+	}
+}
+
+type KAudioFileComponent uint32
+
+const (
+	KAudioFileComponent_AvailableFormatIDs                   KAudioFileComponent = 'f'<<24 | 'm'<<16 | 'i'<<8 | 'd' // 'fmid'
+	KAudioFileComponent_AvailableStreamDescriptionsForFormat KAudioFileComponent = 's'<<24 | 'd'<<16 | 'i'<<8 | 'd' // 'sdid'
+	KAudioFileComponent_CanRead                              KAudioFileComponent = 'c'<<24 | 'n'<<16 | 'r'<<8 | 'd' // 'cnrd'
+	KAudioFileComponent_CanWrite                             KAudioFileComponent = 'c'<<24 | 'n'<<16 | 'w'<<8 | 'r' // 'cnwr'
+	KAudioFileComponent_ExtensionsForType                    KAudioFileComponent = 'f'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'fext'
+	KAudioFileComponent_FastDispatchTable                    KAudioFileComponent = 'f'<<24 | 'd'<<16 | 'f'<<8 | 't' // 'fdft'
+	KAudioFileComponent_FileTypeName                         KAudioFileComponent = 'f'<<24 | 't'<<16 | 'n'<<8 | 'm' // 'ftnm'
+	KAudioFileComponent_HFSTypeCodesForType                  KAudioFileComponent = 'f'<<24 | 'h'<<16 | 'f'<<8 | 's' // 'fhfs'
+	KAudioFileComponent_MIMETypesForType                     KAudioFileComponent = 'f'<<24 | 'm'<<16 | 'i'<<8 | 'm' // 'fmim'
+	KAudioFileComponent_UTIsForType                          KAudioFileComponent = 'f'<<24 | 'u'<<16 | 't'<<8 | 'i' // 'futi'
+)
+
+func (e KAudioFileComponent) String() string {
+	switch e {
+	case KAudioFileComponent_AvailableFormatIDs:
+		return "KAudioFileComponent_AvailableFormatIDs"
+	case KAudioFileComponent_AvailableStreamDescriptionsForFormat:
+		return "KAudioFileComponent_AvailableStreamDescriptionsForFormat"
+	case KAudioFileComponent_CanRead:
+		return "KAudioFileComponent_CanRead"
+	case KAudioFileComponent_CanWrite:
+		return "KAudioFileComponent_CanWrite"
+	case KAudioFileComponent_ExtensionsForType:
+		return "KAudioFileComponent_ExtensionsForType"
+	case KAudioFileComponent_FastDispatchTable:
+		return "KAudioFileComponent_FastDispatchTable"
+	case KAudioFileComponent_FileTypeName:
+		return "KAudioFileComponent_FileTypeName"
+	case KAudioFileComponent_HFSTypeCodesForType:
+		return "KAudioFileComponent_HFSTypeCodesForType"
+	case KAudioFileComponent_MIMETypesForType:
+		return "KAudioFileComponent_MIMETypesForType"
+	case KAudioFileComponent_UTIsForType:
+		return "KAudioFileComponent_UTIsForType"
+	default:
+		return fmt.Sprintf("KAudioFileComponent(%d)", e)
+	}
+}
+
+type KAudioFileCreateSelect uint32
+
+const (
+	KAudioFileCloseSelect                   KAudioFileCreateSelect = 0x6
+	KAudioFileCountUserDataSelect           KAudioFileCreateSelect = 0x14
+	KAudioFileCreateSelectValue             KAudioFileCreateSelect = 0x1
+	KAudioFileCreateURLSelect               KAudioFileCreateSelect = 0x19
+	KAudioFileDataIsThisFormatSelect        KAudioFileCreateSelect = 0x11
+	KAudioFileExtensionIsThisFormatSelect   KAudioFileCreateSelect = 0xf
+	KAudioFileFileDataIsThisFormatSelect    KAudioFileCreateSelect = 0x1b
+	KAudioFileFileIsThisFormatSelect        KAudioFileCreateSelect = 0x10
+	KAudioFileGetGlobalInfoSelect           KAudioFileCreateSelect = 0x13
+	KAudioFileGetGlobalInfoSizeSelect       KAudioFileCreateSelect = 0x12
+	KAudioFileGetPropertyInfoSelect         KAudioFileCreateSelect = 0xc
+	KAudioFileGetPropertySelect             KAudioFileCreateSelect = 0xd
+	KAudioFileGetUserDataAtOffsetSelect     KAudioFileCreateSelect = 0x1e
+	KAudioFileGetUserDataSelect             KAudioFileCreateSelect = 0x16
+	KAudioFileGetUserDataSize64Select       KAudioFileCreateSelect = 0x1d
+	KAudioFileGetUserDataSizeSelect         KAudioFileCreateSelect = 0x15
+	KAudioFileInitializeSelect              KAudioFileCreateSelect = 0x3
+	KAudioFileInitializeWithCallbacksSelect KAudioFileCreateSelect = 0x5
+	KAudioFileOpenSelect                    KAudioFileCreateSelect = 0x2
+	KAudioFileOpenURLSelect                 KAudioFileCreateSelect = 0x1a
+	KAudioFileOpenWithCallbacksSelect       KAudioFileCreateSelect = 0x4
+	KAudioFileOptimizeSelect                KAudioFileCreateSelect = 0x7
+	KAudioFileReadBytesSelect               KAudioFileCreateSelect = 0x8
+	KAudioFileReadPacketDataSelect          KAudioFileCreateSelect = 0x1c
+	KAudioFileReadPacketsSelect             KAudioFileCreateSelect = 0xa
+	KAudioFileRemoveUserDataSelect          KAudioFileCreateSelect = 0x18
+	KAudioFileSetPropertySelect             KAudioFileCreateSelect = 0xe
+	KAudioFileSetUserDataSelect             KAudioFileCreateSelect = 0x17
+	KAudioFileWriteBytesSelect              KAudioFileCreateSelect = 0x9
+	KAudioFileWritePacketsSelect            KAudioFileCreateSelect = 0xb
+)
+
+func (e KAudioFileCreateSelect) String() string {
 	switch e {
 	case KAudioFileCloseSelect:
 		return "KAudioFileCloseSelect"
 	case KAudioFileCountUserDataSelect:
 		return "KAudioFileCountUserDataSelect"
-	case KAudioFileCreateSelect:
-		return "KAudioFileCreateSelect"
+	case KAudioFileCreateSelectValue:
+		return "KAudioFileCreateSelectValue"
 	case KAudioFileCreateURLSelect:
 		return "KAudioFileCreateURLSelect"
 	case KAudioFileDataIsThisFormatSelect:
@@ -3162,7 +3166,87 @@ func (e KAudioFileCreateSelectConstants) String() string {
 	case KAudioFileWritePacketsSelect:
 		return "KAudioFileWritePacketsSelect"
 	default:
-		return fmt.Sprintf("KAudioFileCreateSelectConstants(%d)", e)
+		return fmt.Sprintf("KAudioFileCreateSelect(%d)", e)
+	}
+}
+
+type KAudioFileGlobalInfo uint32
+
+const (
+	// KAudioFileGlobalInfo_AllExtensions: A [CFArray] of [CFStrings] containing all recognized file extensions.
+	KAudioFileGlobalInfo_AllExtensions KAudioFileGlobalInfo = 'a'<<24 | 'l'<<16 | 'x'<<8 | 't' // 'alxt'
+	// KAudioFileGlobalInfo_AllHFSTypeCodes: An array of HFS type codes containing all recognized HFS type codes.
+	KAudioFileGlobalInfo_AllHFSTypeCodes KAudioFileGlobalInfo = 'a'<<24 | 'h'<<16 | 'f'<<8 | 's' // 'ahfs'
+	// KAudioFileGlobalInfo_AllMIMETypes: A [CFArray] of CF strings of all MIME types are recognized by Audio File Services.
+	KAudioFileGlobalInfo_AllMIMETypes KAudioFileGlobalInfo = 'a'<<24 | 'm'<<16 | 'i'<<8 | 'm' // 'amim'
+	// KAudioFileGlobalInfo_AllUTIs: A [CFArray] of [CFString] of all UTIs (Universal Type Identifiers) recognized by Audio File Services.
+	KAudioFileGlobalInfo_AllUTIs KAudioFileGlobalInfo = 'a'<<24 | 'u'<<16 | 't'<<8 | 'i' // 'auti'
+	// KAudioFileGlobalInfo_AvailableFormatIDs: An array of format IDs for formats that can be read.
+	KAudioFileGlobalInfo_AvailableFormatIDs KAudioFileGlobalInfo = 'f'<<24 | 'm'<<16 | 'i'<<8 | 'd' // 'fmid'
+	// KAudioFileGlobalInfo_AvailableStreamDescriptionsForFormat: An array of audio stream basic description structures, which contain all the formats for a particular file type and format ID.
+	KAudioFileGlobalInfo_AvailableStreamDescriptionsForFormat KAudioFileGlobalInfo = 's'<<24 | 'd'<<16 | 'i'<<8 | 'd' // 'sdid'
+	// KAudioFileGlobalInfo_ExtensionsForType: A [CFArray] of CF strings containing the recognized file extensions for a specified type.
+	KAudioFileGlobalInfo_ExtensionsForType KAudioFileGlobalInfo = 'f'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'fext'
+	// KAudioFileGlobalInfo_FileTypeName: The name for the file type.
+	KAudioFileGlobalInfo_FileTypeName KAudioFileGlobalInfo = 'f'<<24 | 't'<<16 | 'n'<<8 | 'm' // 'ftnm'
+	// KAudioFileGlobalInfo_HFSTypeCodesForType: An array of HFS type codes corresponding to a specified file type.
+	KAudioFileGlobalInfo_HFSTypeCodesForType KAudioFileGlobalInfo = 'f'<<24 | 'h'<<16 | 'f'<<8 | 's' // 'fhfs'
+	// KAudioFileGlobalInfo_MIMETypesForType: A [CFArray] of [CFString] of all MIME types recognized by a specified file type.
+	KAudioFileGlobalInfo_MIMETypesForType KAudioFileGlobalInfo = 'f'<<24 | 'm'<<16 | 'i'<<8 | 'm' // 'fmim'
+	// KAudioFileGlobalInfo_ReadableTypes: An array of [UInt32] values containing the file types (such as AIFF, WAVE, and so forth) that can be opened for reading.
+	KAudioFileGlobalInfo_ReadableTypes KAudioFileGlobalInfo = 'a'<<24 | 'f'<<16 | 'r'<<8 | 'f' // 'afrf'
+	// KAudioFileGlobalInfo_TypesForExtension: An array of all audio file type IDs that support a specified filename extension.
+	KAudioFileGlobalInfo_TypesForExtension KAudioFileGlobalInfo = 't'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'text'
+	// KAudioFileGlobalInfo_TypesForHFSTypeCode: An array of all audio file type IDs that support a specified [HFSTypeCode].
+	KAudioFileGlobalInfo_TypesForHFSTypeCode KAudioFileGlobalInfo = 't'<<24 | 'h'<<16 | 'f'<<8 | 's' // 'thfs'
+	// KAudioFileGlobalInfo_TypesForMIMEType: An array of all audio file type IDs that support a specified MIME type.
+	KAudioFileGlobalInfo_TypesForMIMEType KAudioFileGlobalInfo = 't'<<24 | 'm'<<16 | 'i'<<8 | 'm' // 'tmim'
+	// KAudioFileGlobalInfo_TypesForUTI: An array of all audio file type IDs that support a specified UTI.
+	KAudioFileGlobalInfo_TypesForUTI KAudioFileGlobalInfo = 't'<<24 | 'u'<<16 | 't'<<8 | 'i' // 'tuti'
+	// KAudioFileGlobalInfo_UTIsForType: A [CFArray] of [CFString] of all Universal Type Identifiers recognized by a specified file type.
+	KAudioFileGlobalInfo_UTIsForType KAudioFileGlobalInfo = 'f'<<24 | 'u'<<16 | 't'<<8 | 'i' // 'futi'
+	// KAudioFileGlobalInfo_WritableTypes: An array of [UInt32] values containing the file types (such as AIFF, WAVE, and so forth) that can be opened for writing.
+	KAudioFileGlobalInfo_WritableTypes KAudioFileGlobalInfo = 'a'<<24 | 'f'<<16 | 'w'<<8 | 'f' // 'afwf'
+)
+
+func (e KAudioFileGlobalInfo) String() string {
+	switch e {
+	case KAudioFileGlobalInfo_AllExtensions:
+		return "KAudioFileGlobalInfo_AllExtensions"
+	case KAudioFileGlobalInfo_AllHFSTypeCodes:
+		return "KAudioFileGlobalInfo_AllHFSTypeCodes"
+	case KAudioFileGlobalInfo_AllMIMETypes:
+		return "KAudioFileGlobalInfo_AllMIMETypes"
+	case KAudioFileGlobalInfo_AllUTIs:
+		return "KAudioFileGlobalInfo_AllUTIs"
+	case KAudioFileGlobalInfo_AvailableFormatIDs:
+		return "KAudioFileGlobalInfo_AvailableFormatIDs"
+	case KAudioFileGlobalInfo_AvailableStreamDescriptionsForFormat:
+		return "KAudioFileGlobalInfo_AvailableStreamDescriptionsForFormat"
+	case KAudioFileGlobalInfo_ExtensionsForType:
+		return "KAudioFileGlobalInfo_ExtensionsForType"
+	case KAudioFileGlobalInfo_FileTypeName:
+		return "KAudioFileGlobalInfo_FileTypeName"
+	case KAudioFileGlobalInfo_HFSTypeCodesForType:
+		return "KAudioFileGlobalInfo_HFSTypeCodesForType"
+	case KAudioFileGlobalInfo_MIMETypesForType:
+		return "KAudioFileGlobalInfo_MIMETypesForType"
+	case KAudioFileGlobalInfo_ReadableTypes:
+		return "KAudioFileGlobalInfo_ReadableTypes"
+	case KAudioFileGlobalInfo_TypesForExtension:
+		return "KAudioFileGlobalInfo_TypesForExtension"
+	case KAudioFileGlobalInfo_TypesForHFSTypeCode:
+		return "KAudioFileGlobalInfo_TypesForHFSTypeCode"
+	case KAudioFileGlobalInfo_TypesForMIMEType:
+		return "KAudioFileGlobalInfo_TypesForMIMEType"
+	case KAudioFileGlobalInfo_TypesForUTI:
+		return "KAudioFileGlobalInfo_TypesForUTI"
+	case KAudioFileGlobalInfo_UTIsForType:
+		return "KAudioFileGlobalInfo_UTIsForType"
+	case KAudioFileGlobalInfo_WritableTypes:
+		return "KAudioFileGlobalInfo_WritableTypes"
+	default:
+		return fmt.Sprintf("KAudioFileGlobalInfo(%d)", e)
 	}
 }
 
@@ -3191,6 +3275,157 @@ func (e KAudioFileLoopDirection) String() string {
 		return "KAudioFileLoopDirection_NoLooping"
 	default:
 		return fmt.Sprintf("KAudioFileLoopDirection(%d)", e)
+	}
+}
+
+type KAudioFileProperty uint32
+
+const (
+	// KAudioFilePropertyAlbumArtwork: An object containing the image data for the album artwork associated with an audio file.
+	KAudioFilePropertyAlbumArtwork KAudioFileProperty = 'a'<<24 | 'a'<<16 | 'r'<<8 | 't' // 'aart'
+	// KAudioFilePropertyAudioDataByteCount: Indicates the number of bytes of audio data in the designated file.
+	KAudioFilePropertyAudioDataByteCount KAudioFileProperty = 'b'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'bcnt'
+	// KAudioFilePropertyAudioDataPacketCount: Indicates the number of packets of audio data in the designated file.
+	KAudioFilePropertyAudioDataPacketCount KAudioFileProperty = 'p'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'pcnt'
+	KAudioFilePropertyAudioTrackCount      KAudioFileProperty = 'a'<<24 | 't'<<16 | 'c'<<8 | 't' // 'atct'
+	// KAudioFilePropertyBitRate: The actual bit rate (number of audio data bits in the file divided by the duration of the file) for some file types, and the nominal bit rate (which bit rate the encoder was set to) for others.
+	KAudioFilePropertyBitRate KAudioFileProperty = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
+	// KAudioFilePropertyByteToPacket: Passes an audio byte packet translation structure with the `mByte` field filled out and returns the `mPacket` and `mByteOffsetInPacket` fields.
+	KAudioFilePropertyByteToPacket KAudioFileProperty = 'b'<<24 | 'y'<<16 | 'p'<<8 | 'k' // 'bypk'
+	// KAudioFilePropertyChannelLayout: An audio channel layout structure.
+	KAudioFilePropertyChannelLayout KAudioFileProperty = 'c'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'cmap'
+	// KAudioFilePropertyChunkIDs: An array of  four-character codes for each kind of chunk in the file.
+	KAudioFilePropertyChunkIDs KAudioFileProperty = 'c'<<24 | 'h'<<16 | 'i'<<8 | 'd' // 'chid'
+	// KAudioFilePropertyDataFormat: An audio stream basic description containing the format of the audio data.
+	KAudioFilePropertyDataFormat KAudioFileProperty = 'd'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'dfmt'
+	// KAudioFilePropertyDataFormatName: This constant is deprecated in macOS 10.5 and later.
+	KAudioFilePropertyDataFormatName KAudioFileProperty = 'f'<<24 | 'n'<<16 | 'm'<<8 | 'e' // 'fnme'
+	// KAudioFilePropertyDataOffset: Indicates the byte offset in the file of the designated audio data.
+	KAudioFilePropertyDataOffset KAudioFileProperty = 'd'<<24 | 'o'<<16 | 'f'<<8 | 'f' // 'doff'
+	// KAudioFilePropertyDeferSizeUpdates: The default value (`0`) always updates header.
+	KAudioFilePropertyDeferSizeUpdates KAudioFileProperty = 'd'<<24 | 's'<<16 | 'z'<<8 | 'u' // 'dszu'
+	// KAudioFilePropertyEstimatedDuration: An estimated duration in seconds.
+	KAudioFilePropertyEstimatedDuration KAudioFileProperty = 'e'<<24 | 'd'<<16 | 'u'<<8 | 'r' // 'edur'
+	// KAudioFilePropertyFileFormat: The format of the audio data file.
+	KAudioFilePropertyFileFormat KAudioFileProperty = 'f'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ffmt'
+	// KAudioFilePropertyFormatList: To support formats such as AAC SBR in which an encoded data stream can be decoded to multiple destination formats, this property’s value is an array of audio format list item values (declared in `AudioFormat.H()`) of those formats.
+	KAudioFilePropertyFormatList KAudioFileProperty = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
+	// KAudioFilePropertyFrameToPacket: Passes an audio frame packet translation structure with the `mFrame` field filled out and returns the `mPacket` and `mFrameOffsetInPacket` fields.
+	KAudioFilePropertyFrameToPacket KAudioFileProperty = 'f'<<24 | 'r'<<16 | 'p'<<8 | 'k' // 'frpk'
+	// KAudioFilePropertyID3Tag: A `void*` value pointing to memory set up by your application to contain a fully formatted ID3 tag.
+	KAudioFilePropertyID3Tag       KAudioFileProperty = 'i'<<24 | 'd'<<16 | '3'<<8 | 't' // 'id3t'
+	KAudioFilePropertyID3TagOffset KAudioFileProperty = 'i'<<24 | 'd'<<16 | '3'<<8 | 'o' // 'id3o'
+	// KAudioFilePropertyInfoDictionary: A CF Dictionary with information about the data in the file.
+	KAudioFilePropertyInfoDictionary KAudioFileProperty = 'i'<<24 | 'n'<<16 | 'f'<<8 | 'o' // 'info'
+	// KAudioFilePropertyIsOptimized: Indicates whether a designated audio file has been optimized, that is, ready to start having sound data written to it.
+	KAudioFilePropertyIsOptimized KAudioFileProperty = 'o'<<24 | 'p'<<16 | 't'<<8 | 'm' // 'optm'
+	// KAudioFilePropertyMagicCookieData: A pointer to memory set up by the caller.
+	KAudioFilePropertyMagicCookieData KAudioFileProperty = 'm'<<24 | 'g'<<16 | 'i'<<8 | 'c' // 'mgic'
+	// KAudioFilePropertyMarkerList: A list of audio file markers defined in the file.
+	KAudioFilePropertyMarkerList KAudioFileProperty = 'm'<<24 | 'k'<<16 | 'l'<<8 | 's' // 'mkls'
+	// KAudioFilePropertyMaximumPacketSize: Indicates the maximum size of a packet for the data in the designated file.
+	KAudioFilePropertyMaximumPacketSize              KAudioFileProperty = 'p'<<24 | 's'<<16 | 'z'<<8 | 'e' // 'psze'
+	KAudioFilePropertyNextIndependentPacket          KAudioFileProperty = 'n'<<24 | 'i'<<16 | 'n'<<8 | 'd' // 'nind'
+	KAudioFilePropertyPacketRangeByteCountUpperBound KAudioFileProperty = 'p'<<24 | 'r'<<16 | 'u'<<8 | 'b' // 'prub'
+	// KAudioFilePropertyPacketSizeUpperBound: The theoretical maximum packet size in the file.
+	KAudioFilePropertyPacketSizeUpperBound KAudioFileProperty = 'p'<<24 | 'k'<<16 | 'u'<<8 | 'b' // 'pkub'
+	// KAudioFilePropertyPacketTableInfo: Gets or sets an audio file packet table information structure for its supporting file types.
+	KAudioFilePropertyPacketTableInfo KAudioFileProperty = 'p'<<24 | 'n'<<16 | 'f'<<8 | 'o' // 'pnfo'
+	// KAudioFilePropertyPacketToByte: Passes an audio byte packet translation structure with the `mPacket` field filled out and returns the `mByte` field.
+	KAudioFilePropertyPacketToByte           KAudioFileProperty = 'p'<<24 | 'k'<<16 | 'b'<<8 | 'y' // 'pkby'
+	KAudioFilePropertyPacketToDependencyInfo KAudioFileProperty = 'p'<<24 | 'k'<<16 | 'd'<<8 | 'p' // 'pkdp'
+	// KAudioFilePropertyPacketToFrame: Passes an audio frame packet translation structure with the `mPacket` field filled out and returns the `mFrame` field.
+	KAudioFilePropertyPacketToFrame             KAudioFileProperty = 'p'<<24 | 'k'<<16 | 'f'<<8 | 'r' // 'pkfr'
+	KAudioFilePropertyPacketToRollDistance      KAudioFileProperty = 'p'<<24 | 'k'<<16 | 'r'<<8 | 'l' // 'pkrl'
+	KAudioFilePropertyPreviousIndependentPacket KAudioFileProperty = 'p'<<24 | 'i'<<16 | 'n'<<8 | 'd' // 'pind'
+	// KAudioFilePropertyRegionList: The list of audio file region values defined in the file.
+	KAudioFilePropertyRegionList KAudioFileProperty = 'r'<<24 | 'g'<<16 | 'l'<<8 | 's' // 'rgls'
+	// KAudioFilePropertyReserveDuration: The duration in seconds of the data expected to be written.
+	KAudioFilePropertyReserveDuration       KAudioFileProperty = 'r'<<24 | 's'<<16 | 'r'<<8 | 'v' // 'rsrv'
+	KAudioFilePropertyRestrictsRandomAccess KAudioFileProperty = 'r'<<24 | 'r'<<16 | 'a'<<8 | 'p' // 'rrap'
+	// KAudioFilePropertySourceBitDepth: For compressed data, this property’s value is the bit depth of the source, uncompressed audio stream as an [SInt32] value, if known.
+	KAudioFilePropertySourceBitDepth KAudioFileProperty = 's'<<24 | 'b'<<16 | 't'<<8 | 'd' // 'sbtd'
+	KAudioFilePropertyUseAudioTrack  KAudioFileProperty = 'u'<<24 | 'a'<<16 | 't'<<8 | 'k' // 'uatk'
+)
+
+func (e KAudioFileProperty) String() string {
+	switch e {
+	case KAudioFilePropertyAlbumArtwork:
+		return "KAudioFilePropertyAlbumArtwork"
+	case KAudioFilePropertyAudioDataByteCount:
+		return "KAudioFilePropertyAudioDataByteCount"
+	case KAudioFilePropertyAudioDataPacketCount:
+		return "KAudioFilePropertyAudioDataPacketCount"
+	case KAudioFilePropertyAudioTrackCount:
+		return "KAudioFilePropertyAudioTrackCount"
+	case KAudioFilePropertyBitRate:
+		return "KAudioFilePropertyBitRate"
+	case KAudioFilePropertyByteToPacket:
+		return "KAudioFilePropertyByteToPacket"
+	case KAudioFilePropertyChannelLayout:
+		return "KAudioFilePropertyChannelLayout"
+	case KAudioFilePropertyChunkIDs:
+		return "KAudioFilePropertyChunkIDs"
+	case KAudioFilePropertyDataFormat:
+		return "KAudioFilePropertyDataFormat"
+	case KAudioFilePropertyDataFormatName:
+		return "KAudioFilePropertyDataFormatName"
+	case KAudioFilePropertyDataOffset:
+		return "KAudioFilePropertyDataOffset"
+	case KAudioFilePropertyDeferSizeUpdates:
+		return "KAudioFilePropertyDeferSizeUpdates"
+	case KAudioFilePropertyEstimatedDuration:
+		return "KAudioFilePropertyEstimatedDuration"
+	case KAudioFilePropertyFileFormat:
+		return "KAudioFilePropertyFileFormat"
+	case KAudioFilePropertyFormatList:
+		return "KAudioFilePropertyFormatList"
+	case KAudioFilePropertyFrameToPacket:
+		return "KAudioFilePropertyFrameToPacket"
+	case KAudioFilePropertyID3Tag:
+		return "KAudioFilePropertyID3Tag"
+	case KAudioFilePropertyID3TagOffset:
+		return "KAudioFilePropertyID3TagOffset"
+	case KAudioFilePropertyInfoDictionary:
+		return "KAudioFilePropertyInfoDictionary"
+	case KAudioFilePropertyIsOptimized:
+		return "KAudioFilePropertyIsOptimized"
+	case KAudioFilePropertyMagicCookieData:
+		return "KAudioFilePropertyMagicCookieData"
+	case KAudioFilePropertyMarkerList:
+		return "KAudioFilePropertyMarkerList"
+	case KAudioFilePropertyMaximumPacketSize:
+		return "KAudioFilePropertyMaximumPacketSize"
+	case KAudioFilePropertyNextIndependentPacket:
+		return "KAudioFilePropertyNextIndependentPacket"
+	case KAudioFilePropertyPacketRangeByteCountUpperBound:
+		return "KAudioFilePropertyPacketRangeByteCountUpperBound"
+	case KAudioFilePropertyPacketSizeUpperBound:
+		return "KAudioFilePropertyPacketSizeUpperBound"
+	case KAudioFilePropertyPacketTableInfo:
+		return "KAudioFilePropertyPacketTableInfo"
+	case KAudioFilePropertyPacketToByte:
+		return "KAudioFilePropertyPacketToByte"
+	case KAudioFilePropertyPacketToDependencyInfo:
+		return "KAudioFilePropertyPacketToDependencyInfo"
+	case KAudioFilePropertyPacketToFrame:
+		return "KAudioFilePropertyPacketToFrame"
+	case KAudioFilePropertyPacketToRollDistance:
+		return "KAudioFilePropertyPacketToRollDistance"
+	case KAudioFilePropertyPreviousIndependentPacket:
+		return "KAudioFilePropertyPreviousIndependentPacket"
+	case KAudioFilePropertyRegionList:
+		return "KAudioFilePropertyRegionList"
+	case KAudioFilePropertyReserveDuration:
+		return "KAudioFilePropertyReserveDuration"
+	case KAudioFilePropertyRestrictsRandomAccess:
+		return "KAudioFilePropertyRestrictsRandomAccess"
+	case KAudioFilePropertySourceBitDepth:
+		return "KAudioFilePropertySourceBitDepth"
+	case KAudioFilePropertyUseAudioTrack:
+		return "KAudioFilePropertyUseAudioTrack"
+	default:
+		return fmt.Sprintf("KAudioFileProperty(%d)", e)
 	}
 }
 
@@ -3254,45 +3489,147 @@ func (e KAudioFileStreamError) String() string {
 	}
 }
 
-type KAudioFileUnspecifiedErrorConstants int32
+type KAudioFileStreamProperty uint32
+
+const (
+	// KAudioFileStreamProperty_AudioDataByteCount: A [UInt64] value indicating the number of bytes of audio data in the streamed file.
+	KAudioFileStreamProperty_AudioDataByteCount KAudioFileStreamProperty = 'b'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'bcnt'
+	// KAudioFileStreamProperty_AudioDataPacketCount: A [UInt64] value indicating the number of packets of audio data in the streamed file.
+	KAudioFileStreamProperty_AudioDataPacketCount KAudioFileStreamProperty = 'p'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'pcnt'
+	// KAudioFileStreamProperty_AverageBytesPerPacket: A [Float64] value indicating the average bytes per packet.
+	KAudioFileStreamProperty_AverageBytesPerPacket KAudioFileStreamProperty = 'a'<<24 | 'b'<<16 | 'p'<<8 | 'p' // 'abpp'
+	// KAudioFileStreamProperty_BitRate: A [UInt32] value indicating the bit rate of a stream in bits per second.
+	KAudioFileStreamProperty_BitRate KAudioFileStreamProperty = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
+	// KAudioFileStreamProperty_ByteToPacket: Obtains the packet number corresponding to a byte number.
+	KAudioFileStreamProperty_ByteToPacket KAudioFileStreamProperty = 'b'<<24 | 'y'<<16 | 'p'<<8 | 'k' // 'bypk'
+	// KAudioFileStreamProperty_ChannelLayout: An [AudioChannelLayout] structure.
+	KAudioFileStreamProperty_ChannelLayout KAudioFileStreamProperty = 'c'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'cmap'
+	// KAudioFileStreamProperty_DataFormat: An [AudioStreamBasicDescription] structure describing the format of the audio data in the stream.
+	KAudioFileStreamProperty_DataFormat KAudioFileStreamProperty = 'd'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'dfmt'
+	// KAudioFileStreamProperty_DataOffset: An [SInt64] value indicating the byte offset in the streamed file at which the audio data starts.
+	KAudioFileStreamProperty_DataOffset KAudioFileStreamProperty = 'd'<<24 | 'o'<<16 | 'f'<<8 | 'f' // 'doff'
+	// KAudioFileStreamProperty_FileFormat: A four-character code that identifies the audio data format.
+	KAudioFileStreamProperty_FileFormat KAudioFileStreamProperty = 'f'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ffmt'
+	// KAudioFileStreamProperty_FormatList: To support formats such as AAC with SBR where an encoded data stream can be decoded to multiple destination formats, this property returns an array of [AudioFormatListItem] structures (declared in `AudioFormat.H()`)—one for each of the destination formats.
+	KAudioFileStreamProperty_FormatList KAudioFileStreamProperty = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
+	// KAudioFileStreamProperty_FrameToPacket: Obtains the packet number corresponding to a frame number.
+	KAudioFileStreamProperty_FrameToPacket  KAudioFileStreamProperty = 'f'<<24 | 'r'<<16 | 'p'<<8 | 'k' // 'frpk'
+	KAudioFileStreamProperty_InfoDictionary KAudioFileStreamProperty = 'i'<<24 | 'n'<<16 | 'f'<<8 | 'o' // 'info'
+	// KAudioFileStreamProperty_MagicCookieData: A pointer (`void *`) to a magic cookie.
+	KAudioFileStreamProperty_MagicCookieData KAudioFileStreamProperty = 'm'<<24 | 'g'<<16 | 'i'<<8 | 'c' // 'mgic'
+	// KAudioFileStreamProperty_MaximumPacketSize: A [UInt32] value indicating the maximum packet size of the data in the streamed file.
+	KAudioFileStreamProperty_MaximumPacketSize     KAudioFileStreamProperty = 'p'<<24 | 's'<<16 | 'z'<<8 | 'e' // 'psze'
+	KAudioFileStreamProperty_NextIndependentPacket KAudioFileStreamProperty = 'n'<<24 | 'i'<<16 | 'n'<<8 | 'd' // 'nind'
+	// KAudioFileStreamProperty_PacketSizeUpperBound: A [UInt32] value indicating the theoretical maximum packet size in the streamed file.
+	KAudioFileStreamProperty_PacketSizeUpperBound KAudioFileStreamProperty = 'p'<<24 | 'k'<<16 | 'u'<<8 | 'b' // 'pkub'
+	// KAudioFileStreamProperty_PacketTableInfo: An [AudioFilePacketTableInfo] structure.
+	KAudioFileStreamProperty_PacketTableInfo KAudioFileStreamProperty = 'p'<<24 | 'n'<<16 | 'f'<<8 | 'o' // 'pnfo'
+	// KAudioFileStreamProperty_PacketToByte: Obtains the byte number corresponding to a packet number.
+	KAudioFileStreamProperty_PacketToByte           KAudioFileStreamProperty = 'p'<<24 | 'k'<<16 | 'b'<<8 | 'y' // 'pkby'
+	KAudioFileStreamProperty_PacketToDependencyInfo KAudioFileStreamProperty = 'p'<<24 | 'k'<<16 | 'd'<<8 | 'p' // 'pkdp'
+	// KAudioFileStreamProperty_PacketToFrame: Obtains the frame number corresponding to a packet number.
+	KAudioFileStreamProperty_PacketToFrame             KAudioFileStreamProperty = 'p'<<24 | 'k'<<16 | 'f'<<8 | 'r' // 'pkfr'
+	KAudioFileStreamProperty_PacketToRollDistance      KAudioFileStreamProperty = 'p'<<24 | 'k'<<16 | 'r'<<8 | 'l' // 'pkrl'
+	KAudioFileStreamProperty_PreviousIndependentPacket KAudioFileStreamProperty = 'p'<<24 | 'i'<<16 | 'n'<<8 | 'd' // 'pind'
+	// KAudioFileStreamProperty_ReadyToProducePackets: # Discussion
+	KAudioFileStreamProperty_ReadyToProducePackets KAudioFileStreamProperty = 'r'<<24 | 'e'<<16 | 'd'<<8 | 'y' // 'redy'
+	KAudioFileStreamProperty_RestrictsRandomAccess KAudioFileStreamProperty = 'r'<<24 | 'r'<<16 | 'a'<<8 | 'p' // 'rrap'
+)
+
+func (e KAudioFileStreamProperty) String() string {
+	switch e {
+	case KAudioFileStreamProperty_AudioDataByteCount:
+		return "KAudioFileStreamProperty_AudioDataByteCount"
+	case KAudioFileStreamProperty_AudioDataPacketCount:
+		return "KAudioFileStreamProperty_AudioDataPacketCount"
+	case KAudioFileStreamProperty_AverageBytesPerPacket:
+		return "KAudioFileStreamProperty_AverageBytesPerPacket"
+	case KAudioFileStreamProperty_BitRate:
+		return "KAudioFileStreamProperty_BitRate"
+	case KAudioFileStreamProperty_ByteToPacket:
+		return "KAudioFileStreamProperty_ByteToPacket"
+	case KAudioFileStreamProperty_ChannelLayout:
+		return "KAudioFileStreamProperty_ChannelLayout"
+	case KAudioFileStreamProperty_DataFormat:
+		return "KAudioFileStreamProperty_DataFormat"
+	case KAudioFileStreamProperty_DataOffset:
+		return "KAudioFileStreamProperty_DataOffset"
+	case KAudioFileStreamProperty_FileFormat:
+		return "KAudioFileStreamProperty_FileFormat"
+	case KAudioFileStreamProperty_FormatList:
+		return "KAudioFileStreamProperty_FormatList"
+	case KAudioFileStreamProperty_FrameToPacket:
+		return "KAudioFileStreamProperty_FrameToPacket"
+	case KAudioFileStreamProperty_InfoDictionary:
+		return "KAudioFileStreamProperty_InfoDictionary"
+	case KAudioFileStreamProperty_MagicCookieData:
+		return "KAudioFileStreamProperty_MagicCookieData"
+	case KAudioFileStreamProperty_MaximumPacketSize:
+		return "KAudioFileStreamProperty_MaximumPacketSize"
+	case KAudioFileStreamProperty_NextIndependentPacket:
+		return "KAudioFileStreamProperty_NextIndependentPacket"
+	case KAudioFileStreamProperty_PacketSizeUpperBound:
+		return "KAudioFileStreamProperty_PacketSizeUpperBound"
+	case KAudioFileStreamProperty_PacketTableInfo:
+		return "KAudioFileStreamProperty_PacketTableInfo"
+	case KAudioFileStreamProperty_PacketToByte:
+		return "KAudioFileStreamProperty_PacketToByte"
+	case KAudioFileStreamProperty_PacketToDependencyInfo:
+		return "KAudioFileStreamProperty_PacketToDependencyInfo"
+	case KAudioFileStreamProperty_PacketToFrame:
+		return "KAudioFileStreamProperty_PacketToFrame"
+	case KAudioFileStreamProperty_PacketToRollDistance:
+		return "KAudioFileStreamProperty_PacketToRollDistance"
+	case KAudioFileStreamProperty_PreviousIndependentPacket:
+		return "KAudioFileStreamProperty_PreviousIndependentPacket"
+	case KAudioFileStreamProperty_ReadyToProducePackets:
+		return "KAudioFileStreamProperty_ReadyToProducePackets"
+	case KAudioFileStreamProperty_RestrictsRandomAccess:
+		return "KAudioFileStreamProperty_RestrictsRandomAccess"
+	default:
+		return fmt.Sprintf("KAudioFileStreamProperty(%d)", e)
+	}
+}
+
+type KAudioFileUnspecifiedError int32
 
 const (
 	// KAudioFileBadPropertySizeError: The size of the property data was not correct.
-	KAudioFileBadPropertySizeError KAudioFileUnspecifiedErrorConstants = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
+	KAudioFileBadPropertySizeError KAudioFileUnspecifiedError = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
 	// KAudioFileDoesNotAllow64BitDataSizeError: The file offset was too large for the file type.
-	KAudioFileDoesNotAllow64BitDataSizeError KAudioFileUnspecifiedErrorConstants = 'o'<<24 | 'f'<<16 | 'f'<<8 | '?' // 'off?'
+	KAudioFileDoesNotAllow64BitDataSizeError KAudioFileUnspecifiedError = 'o'<<24 | 'f'<<16 | 'f'<<8 | '?' // 'off?'
 	// KAudioFileEndOfFileError: End of file.
-	KAudioFileEndOfFileError KAudioFileUnspecifiedErrorConstants = -39
+	KAudioFileEndOfFileError KAudioFileUnspecifiedError = -39
 	// KAudioFileFileNotFoundError: File not found.
-	KAudioFileFileNotFoundError KAudioFileUnspecifiedErrorConstants = -43
+	KAudioFileFileNotFoundError KAudioFileUnspecifiedError = -43
 	// KAudioFileInvalidChunkError: Either the chunk does not exist in the file or it is not supported by the file.
-	KAudioFileInvalidChunkError KAudioFileUnspecifiedErrorConstants = 'c'<<24 | 'h'<<16 | 'k'<<8 | '?' // 'chk?'
+	KAudioFileInvalidChunkError KAudioFileUnspecifiedError = 'c'<<24 | 'h'<<16 | 'k'<<8 | '?' // 'chk?'
 	// KAudioFileInvalidFileError: The file is malformed, or otherwise not a valid instance of an audio file of its type.
-	KAudioFileInvalidFileError             KAudioFileUnspecifiedErrorConstants = 'd'<<24 | 't'<<16 | 'a'<<8 | '?' // 'dta?'
-	KAudioFileInvalidPacketDependencyError KAudioFileUnspecifiedErrorConstants = 'd'<<24 | 'e'<<16 | 'p'<<8 | '?' // 'dep?'
+	KAudioFileInvalidFileError             KAudioFileUnspecifiedError = 'd'<<24 | 't'<<16 | 'a'<<8 | '?' // 'dta?'
+	KAudioFileInvalidPacketDependencyError KAudioFileUnspecifiedError = 'd'<<24 | 'e'<<16 | 'p'<<8 | '?' // 'dep?'
 	// KAudioFileInvalidPacketOffsetError: A packet offset was past the end of the file, or not at the end of the file when a VBR format was written,  or a corrupt packet size was read when the packet table was built.
-	KAudioFileInvalidPacketOffsetError KAudioFileUnspecifiedErrorConstants = 'p'<<24 | 'c'<<16 | 'k'<<8 | '?' // 'pck?'
+	KAudioFileInvalidPacketOffsetError KAudioFileUnspecifiedError = 'p'<<24 | 'c'<<16 | 'k'<<8 | '?' // 'pck?'
 	// KAudioFileNotOpenError: The file is closed.
-	KAudioFileNotOpenError KAudioFileUnspecifiedErrorConstants = -38
+	KAudioFileNotOpenError KAudioFileUnspecifiedError = -38
 	// KAudioFileNotOptimizedError: The chunks following the audio data chunk are preventing the extension of the audio data chunk.
-	KAudioFileNotOptimizedError KAudioFileUnspecifiedErrorConstants = 'o'<<24 | 'p'<<16 | 't'<<8 | 'm' // 'optm'
+	KAudioFileNotOptimizedError KAudioFileUnspecifiedError = 'o'<<24 | 'p'<<16 | 't'<<8 | 'm' // 'optm'
 	// KAudioFileOperationNotSupportedError: The operation cannot be performed.
-	KAudioFileOperationNotSupportedError KAudioFileUnspecifiedErrorConstants = 0x6f703f3f
+	KAudioFileOperationNotSupportedError KAudioFileUnspecifiedError = 0x6f703f3f
 	// KAudioFilePermissionsError: The operation violated the file permissions.
-	KAudioFilePermissionsError KAudioFileUnspecifiedErrorConstants = 'p'<<24 | 'r'<<16 | 'm'<<8 | '?' // 'prm?'
+	KAudioFilePermissionsError KAudioFileUnspecifiedError = 'p'<<24 | 'r'<<16 | 'm'<<8 | '?' // 'prm?'
 	// KAudioFilePositionError: Invalid file position.
-	KAudioFilePositionError KAudioFileUnspecifiedErrorConstants = -40
-	// KAudioFileUnspecifiedError: An unspecified error has occurred.
-	KAudioFileUnspecifiedError KAudioFileUnspecifiedErrorConstants = 'w'<<24 | 'h'<<16 | 't'<<8 | '?' // 'wht?'
+	KAudioFilePositionError KAudioFileUnspecifiedError = -40
+	// KAudioFileUnspecifiedErrorValue: An unspecified error has occurred.
+	KAudioFileUnspecifiedErrorValue KAudioFileUnspecifiedError = 'w'<<24 | 'h'<<16 | 't'<<8 | '?' // 'wht?'
 	// KAudioFileUnsupportedDataFormatError: The data format is not supported by this file type.
-	KAudioFileUnsupportedDataFormatError KAudioFileUnspecifiedErrorConstants = 'f'<<24 | 'm'<<16 | 't'<<8 | '?' // 'fmt?'
+	KAudioFileUnsupportedDataFormatError KAudioFileUnspecifiedError = 'f'<<24 | 'm'<<16 | 't'<<8 | '?' // 'fmt?'
 	// KAudioFileUnsupportedFileTypeError: The file type is not supported.
-	KAudioFileUnsupportedFileTypeError KAudioFileUnspecifiedErrorConstants = 't'<<24 | 'y'<<16 | 'p'<<8 | '?' // 'typ?'
+	KAudioFileUnsupportedFileTypeError KAudioFileUnspecifiedError = 't'<<24 | 'y'<<16 | 'p'<<8 | '?' // 'typ?'
 	// KAudioFileUnsupportedPropertyError: The property is not supported.
-	KAudioFileUnsupportedPropertyError KAudioFileUnspecifiedErrorConstants = 'p'<<24 | 't'<<16 | 'y'<<8 | '?' // 'pty?'
+	KAudioFileUnsupportedPropertyError KAudioFileUnspecifiedError = 'p'<<24 | 't'<<16 | 'y'<<8 | '?' // 'pty?'
 )
 
-func (e KAudioFileUnspecifiedErrorConstants) String() string {
+func (e KAudioFileUnspecifiedError) String() string {
 	switch e {
 	case KAudioFileBadPropertySizeError:
 		return "KAudioFileBadPropertySizeError"
@@ -3320,8 +3657,8 @@ func (e KAudioFileUnspecifiedErrorConstants) String() string {
 		return "KAudioFilePermissionsError"
 	case KAudioFilePositionError:
 		return "KAudioFilePositionError"
-	case KAudioFileUnspecifiedError:
-		return "KAudioFileUnspecifiedError"
+	case KAudioFileUnspecifiedErrorValue:
+		return "KAudioFileUnspecifiedErrorValue"
 	case KAudioFileUnsupportedDataFormatError:
 		return "KAudioFileUnsupportedDataFormatError"
 	case KAudioFileUnsupportedFileTypeError:
@@ -3329,7 +3666,7 @@ func (e KAudioFileUnspecifiedErrorConstants) String() string {
 	case KAudioFileUnsupportedPropertyError:
 		return "KAudioFileUnsupportedPropertyError"
 	default:
-		return fmt.Sprintf("KAudioFileUnspecifiedErrorConstants(%d)", e)
+		return fmt.Sprintf("KAudioFileUnspecifiedError(%d)", e)
 	}
 }
 
@@ -3364,6 +3701,173 @@ func (e KAudioFormat) String() string {
 		return "KAudioFormatUnsupportedPropertyError"
 	default:
 		return fmt.Sprintf("KAudioFormat(%d)", e)
+	}
+}
+
+type KAudioFormatProperty uint32
+
+const (
+	// KAudioFormatProperty_ASBDFromESDS: An [AudioStreamBasicDescription] structure for a given elementary stream descriptor (ESDS).
+	KAudioFormatProperty_ASBDFromESDS KAudioFormatProperty = 'e'<<24 | 's'<<16 | 's'<<8 | 'd' // 'essd'
+	// KAudioFormatProperty_ASBDFromMPEGPacket: An [AudioStreamBasicDescription] structure for a given MPEG Packet.
+	KAudioFormatProperty_ASBDFromMPEGPacket            KAudioFormatProperty = 'a'<<24 | 'd'<<16 | 'm'<<8 | 'p' // 'admp'
+	KAudioFormatProperty_AreChannelLayoutsEquivalent   KAudioFormatProperty = 'c'<<24 | 'h'<<16 | 'e'<<8 | 'q' // 'cheq'
+	KAudioFormatProperty_AvailableDecodeNumberChannels KAudioFormatProperty = 'a'<<24 | 'd'<<16 | 'n'<<8 | 'c' // 'adnc'
+	// KAudioFormatProperty_AvailableEncodeBitRates: An array of [AudioValueRange] structures describing all available bit rates.
+	KAudioFormatProperty_AvailableEncodeBitRates KAudioFormatProperty = 'a'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'aebr'
+	// KAudioFormatProperty_AvailableEncodeChannelLayoutTags: An array of [AudioChannelLayoutTag] values for the format and number of channels specified.
+	KAudioFormatProperty_AvailableEncodeChannelLayoutTags KAudioFormatProperty = 'a'<<24 | 'e'<<16 | 'c'<<8 | 'l' // 'aecl'
+	// KAudioFormatProperty_AvailableEncodeNumberChannels: An array of [UInt32] values indicating the number of channels that can be encoded.
+	KAudioFormatProperty_AvailableEncodeNumberChannels KAudioFormatProperty = 'a'<<24 | 'v'<<16 | 'n'<<8 | 'c' // 'avnc'
+	// KAudioFormatProperty_AvailableEncodeSampleRates: An array of [AudioValueRange] structures.
+	KAudioFormatProperty_AvailableEncodeSampleRates KAudioFormatProperty = 'a'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'aesr'
+	// KAudioFormatProperty_BalanceFade: An array of coefficients, each a [Float32] value, for applying left/right audio balance and front/back audio fade.
+	KAudioFormatProperty_BalanceFade KAudioFormatProperty = 'b'<<24 | 'a'<<16 | 'l'<<8 | 'f' // 'balf'
+	// KAudioFormatProperty_BitmapForLayoutTag: A bitmap for an [AudioChannelLayoutTag] value.
+	KAudioFormatProperty_BitmapForLayoutTag KAudioFormatProperty = 'b'<<24 | 'm'<<16 | 't'<<8 | 'g' // 'bmtg'
+	// KAudioFormatProperty_ChannelLayoutForBitmap: The channel descriptions for a standard channel layout,
+	KAudioFormatProperty_ChannelLayoutForBitmap KAudioFormatProperty = 'c'<<24 | 'm'<<16 | 'p'<<8 | 'b' // 'cmpb'
+	// KAudioFormatProperty_ChannelLayoutForTag: The channel descriptions for a standard channel layout.
+	KAudioFormatProperty_ChannelLayoutForTag KAudioFormatProperty = 'c'<<24 | 'm'<<16 | 'p'<<8 | 'l' // 'cmpl'
+	// KAudioFormatProperty_ChannelLayoutFromESDS: An [AudioChannelLayout] structure for a given elementary stream descriptor (ESDS).
+	KAudioFormatProperty_ChannelLayoutFromESDS KAudioFormatProperty = 'e'<<24 | 's'<<16 | 'c'<<8 | 'l' // 'escl'
+	KAudioFormatProperty_ChannelLayoutHash     KAudioFormatProperty = 'c'<<24 | 'h'<<16 | 'h'<<8 | 'a' // 'chha'
+	// KAudioFormatProperty_ChannelLayoutName: The a name for a particular channel layout.
+	KAudioFormatProperty_ChannelLayoutName KAudioFormatProperty = 'l'<<24 | 'o'<<16 | 'n'<<8 | 'm' // 'lonm'
+	// KAudioFormatProperty_ChannelLayoutSimpleName: A simplified name for channel layout.
+	KAudioFormatProperty_ChannelLayoutSimpleName KAudioFormatProperty = 'l'<<24 | 's'<<16 | 'n'<<8 | 'm' // 'lsnm'
+	// KAudioFormatProperty_ChannelMap: An array of [SInt32] values for reordering input channels.
+	KAudioFormatProperty_ChannelMap KAudioFormatProperty = 'c'<<24 | 'h'<<16 | 'm'<<8 | 'p' // 'chmp'
+	// KAudioFormatProperty_ChannelName: The name for a particular channel.
+	KAudioFormatProperty_ChannelName KAudioFormatProperty = 'c'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'cnam'
+	// KAudioFormatProperty_ChannelShortName: An abbreviated name for a particular channel.
+	KAudioFormatProperty_ChannelShortName KAudioFormatProperty = 'c'<<24 | 's'<<16 | 'n'<<8 | 'm' // 'csnm'
+	// KAudioFormatProperty_DecodeFormatIDs: An array of [UInt32] values representing format identifiers for formats that are valid input formats for a converter.
+	KAudioFormatProperty_DecodeFormatIDs KAudioFormatProperty = 'a'<<24 | 'c'<<16 | 'i'<<8 | 'f' // 'acif'
+	// KAudioFormatProperty_Decoders: An array of [AudioClassDescription] structures for all installed decoders for the specified audio format.
+	KAudioFormatProperty_Decoders KAudioFormatProperty = 'a'<<24 | 'v'<<16 | 'd'<<8 | 'e' // 'avde'
+	// KAudioFormatProperty_EncodeFormatIDs: An array of [UInt32] values representing format identifiers for formats that are valid output formats for a converter.
+	KAudioFormatProperty_EncodeFormatIDs KAudioFormatProperty = 'a'<<24 | 'c'<<16 | 'o'<<8 | 'f' // 'acof'
+	// KAudioFormatProperty_Encoders: An array of [AudioClassDescription] structures for all installed encoders for the specified audio format.
+	KAudioFormatProperty_Encoders KAudioFormatProperty = 'a'<<24 | 'v'<<16 | 'e'<<8 | 'n' // 'aven'
+	// KAudioFormatProperty_FirstPlayableFormatFromList: The index of the first [AudioFormatListItem] that represents an audio format.
+	KAudioFormatProperty_FirstPlayableFormatFromList   KAudioFormatProperty = 'f'<<24 | 'p'<<16 | 'f'<<8 | 'l' // 'fpfl'
+	KAudioFormatProperty_FormatEmploysDependentPackets KAudioFormatProperty = 'f'<<24 | 'd'<<16 | 'e'<<8 | 'p' // 'fdep'
+	// KAudioFormatProperty_FormatInfo: General information about a format.
+	KAudioFormatProperty_FormatInfo        KAudioFormatProperty = 'f'<<24 | 'm'<<16 | 't'<<8 | 'i' // 'fmti'
+	KAudioFormatProperty_FormatIsEncrypted KAudioFormatProperty = 'c'<<24 | 'r'<<16 | 'y'<<8 | 'p' // 'cryp'
+	// KAudioFormatProperty_FormatIsExternallyFramed: Indicates whether or not a format requires external framing information.
+	KAudioFormatProperty_FormatIsExternallyFramed KAudioFormatProperty = 'f'<<24 | 'e'<<16 | 'x'<<8 | 'f' // 'fexf'
+	// KAudioFormatProperty_FormatIsVBR: Indicates whether or not a format has a variable number of bytes-per-packet.
+	KAudioFormatProperty_FormatIsVBR KAudioFormatProperty = 'f'<<24 | 'v'<<16 | 'b'<<8 | 'r' // 'fvbr'
+	// KAudioFormatProperty_FormatList: A list of structures describing the audio formats.
+	KAudioFormatProperty_FormatList KAudioFormatProperty = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
+	// KAudioFormatProperty_FormatName: A name for a given format.
+	KAudioFormatProperty_FormatName KAudioFormatProperty = 'f'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'fnam'
+	// KAudioFormatProperty_ID3TagSize: A [UInt32] value indicating the ID3 tag size.
+	KAudioFormatProperty_ID3TagSize KAudioFormatProperty = 'i'<<24 | 'd'<<16 | '3'<<8 | 's' // 'id3s'
+	// KAudioFormatProperty_ID3TagToDictionary: A [CFDictionary] object containing key/value pairs for the frames in the ID3 tag.
+	KAudioFormatProperty_ID3TagToDictionary KAudioFormatProperty = 'i'<<24 | 'd'<<16 | '3'<<8 | 'd' // 'id3d'
+	// KAudioFormatProperty_MatrixMixMap: A matrix of scaling coefficients for converting audio from one channel map to another in a standard way, if one is known.
+	KAudioFormatProperty_MatrixMixMap KAudioFormatProperty = 'm'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'mmap'
+	// KAudioFormatProperty_NumberOfChannelsForLayout: The number of valid channels.
+	KAudioFormatProperty_NumberOfChannelsForLayout KAudioFormatProperty = 'n'<<24 | 'c'<<16 | 'h'<<8 | 'm' // 'nchm'
+	// KAudioFormatProperty_OutputFormatList: A list of structures describing the audio formats.
+	KAudioFormatProperty_OutputFormatList KAudioFormatProperty = 'o'<<24 | 'f'<<16 | 'l'<<8 | 's' // 'ofls'
+	// KAudioFormatProperty_PanningMatrix: An array of [Float32] values, each representing the audio level of one channel.
+	KAudioFormatProperty_PanningMatrix KAudioFormatProperty = 'p'<<24 | 'a'<<16 | 'n'<<8 | 'm' // 'panm'
+	// KAudioFormatProperty_TagForChannelLayout: An [AudioChannelLayoutTag] value for a layout.
+	KAudioFormatProperty_TagForChannelLayout KAudioFormatProperty = 'c'<<24 | 'm'<<16 | 'p'<<8 | 't' // 'cmpt'
+	// KAudioFormatProperty_TagsForNumberOfChannels: An array of AudioChannelLayoutTag values for the number of channels specified.
+	KAudioFormatProperty_TagsForNumberOfChannels KAudioFormatProperty = 't'<<24 | 'a'<<16 | 'g'<<8 | 'c' // 'tagc'
+	// KAudioFormatProperty_ValidateChannelLayout: The validity of an audio channel layout structure.
+	KAudioFormatProperty_ValidateChannelLayout KAudioFormatProperty = 'v'<<24 | 'a'<<16 | 'c'<<8 | 'l' // 'vacl'
+)
+
+func (e KAudioFormatProperty) String() string {
+	switch e {
+	case KAudioFormatProperty_ASBDFromESDS:
+		return "KAudioFormatProperty_ASBDFromESDS"
+	case KAudioFormatProperty_ASBDFromMPEGPacket:
+		return "KAudioFormatProperty_ASBDFromMPEGPacket"
+	case KAudioFormatProperty_AreChannelLayoutsEquivalent:
+		return "KAudioFormatProperty_AreChannelLayoutsEquivalent"
+	case KAudioFormatProperty_AvailableDecodeNumberChannels:
+		return "KAudioFormatProperty_AvailableDecodeNumberChannels"
+	case KAudioFormatProperty_AvailableEncodeBitRates:
+		return "KAudioFormatProperty_AvailableEncodeBitRates"
+	case KAudioFormatProperty_AvailableEncodeChannelLayoutTags:
+		return "KAudioFormatProperty_AvailableEncodeChannelLayoutTags"
+	case KAudioFormatProperty_AvailableEncodeNumberChannels:
+		return "KAudioFormatProperty_AvailableEncodeNumberChannels"
+	case KAudioFormatProperty_AvailableEncodeSampleRates:
+		return "KAudioFormatProperty_AvailableEncodeSampleRates"
+	case KAudioFormatProperty_BalanceFade:
+		return "KAudioFormatProperty_BalanceFade"
+	case KAudioFormatProperty_BitmapForLayoutTag:
+		return "KAudioFormatProperty_BitmapForLayoutTag"
+	case KAudioFormatProperty_ChannelLayoutForBitmap:
+		return "KAudioFormatProperty_ChannelLayoutForBitmap"
+	case KAudioFormatProperty_ChannelLayoutForTag:
+		return "KAudioFormatProperty_ChannelLayoutForTag"
+	case KAudioFormatProperty_ChannelLayoutFromESDS:
+		return "KAudioFormatProperty_ChannelLayoutFromESDS"
+	case KAudioFormatProperty_ChannelLayoutHash:
+		return "KAudioFormatProperty_ChannelLayoutHash"
+	case KAudioFormatProperty_ChannelLayoutName:
+		return "KAudioFormatProperty_ChannelLayoutName"
+	case KAudioFormatProperty_ChannelLayoutSimpleName:
+		return "KAudioFormatProperty_ChannelLayoutSimpleName"
+	case KAudioFormatProperty_ChannelMap:
+		return "KAudioFormatProperty_ChannelMap"
+	case KAudioFormatProperty_ChannelName:
+		return "KAudioFormatProperty_ChannelName"
+	case KAudioFormatProperty_ChannelShortName:
+		return "KAudioFormatProperty_ChannelShortName"
+	case KAudioFormatProperty_DecodeFormatIDs:
+		return "KAudioFormatProperty_DecodeFormatIDs"
+	case KAudioFormatProperty_Decoders:
+		return "KAudioFormatProperty_Decoders"
+	case KAudioFormatProperty_EncodeFormatIDs:
+		return "KAudioFormatProperty_EncodeFormatIDs"
+	case KAudioFormatProperty_Encoders:
+		return "KAudioFormatProperty_Encoders"
+	case KAudioFormatProperty_FirstPlayableFormatFromList:
+		return "KAudioFormatProperty_FirstPlayableFormatFromList"
+	case KAudioFormatProperty_FormatEmploysDependentPackets:
+		return "KAudioFormatProperty_FormatEmploysDependentPackets"
+	case KAudioFormatProperty_FormatInfo:
+		return "KAudioFormatProperty_FormatInfo"
+	case KAudioFormatProperty_FormatIsEncrypted:
+		return "KAudioFormatProperty_FormatIsEncrypted"
+	case KAudioFormatProperty_FormatIsExternallyFramed:
+		return "KAudioFormatProperty_FormatIsExternallyFramed"
+	case KAudioFormatProperty_FormatIsVBR:
+		return "KAudioFormatProperty_FormatIsVBR"
+	case KAudioFormatProperty_FormatList:
+		return "KAudioFormatProperty_FormatList"
+	case KAudioFormatProperty_FormatName:
+		return "KAudioFormatProperty_FormatName"
+	case KAudioFormatProperty_ID3TagSize:
+		return "KAudioFormatProperty_ID3TagSize"
+	case KAudioFormatProperty_ID3TagToDictionary:
+		return "KAudioFormatProperty_ID3TagToDictionary"
+	case KAudioFormatProperty_MatrixMixMap:
+		return "KAudioFormatProperty_MatrixMixMap"
+	case KAudioFormatProperty_NumberOfChannelsForLayout:
+		return "KAudioFormatProperty_NumberOfChannelsForLayout"
+	case KAudioFormatProperty_OutputFormatList:
+		return "KAudioFormatProperty_OutputFormatList"
+	case KAudioFormatProperty_PanningMatrix:
+		return "KAudioFormatProperty_PanningMatrix"
+	case KAudioFormatProperty_TagForChannelLayout:
+		return "KAudioFormatProperty_TagForChannelLayout"
+	case KAudioFormatProperty_TagsForNumberOfChannels:
+		return "KAudioFormatProperty_TagsForNumberOfChannels"
+	case KAudioFormatProperty_ValidateChannelLayout:
+		return "KAudioFormatProperty_ValidateChannelLayout"
+	default:
+		return fmt.Sprintf("KAudioFormatProperty(%d)", e)
 	}
 }
 
@@ -3414,6 +3918,82 @@ func (e KAudioOutputUnit) String() string {
 		return "KAudioOutputUnitStopSelect"
 	default:
 		return fmt.Sprintf("KAudioOutputUnit(%d)", e)
+	}
+}
+
+type KAudioQueue uint32
+
+const (
+	// KAudioQueueDeviceProperty_NumberChannels: Value is a read-only [UInt32] value representing the number of channels in the audio hardware device associated with an audio queue.
+	KAudioQueueDeviceProperty_NumberChannels KAudioQueue = 'a'<<24 | 'q'<<16 | 'd'<<8 | 'c' // 'aqdc'
+	// KAudioQueueDeviceProperty_SampleRate: Value is a read-only [Float64] value representing the sampling rate of the audio hardware device associated with an audio queue.
+	KAudioQueueDeviceProperty_SampleRate KAudioQueue = 'a'<<24 | 'q'<<16 | 's'<<8 | 'r' // 'aqsr'
+	// KAudioQueueProperty_ChannelLayout: Describes an audio queue channel layout.
+	KAudioQueueProperty_ChannelLayout KAudioQueue = 'a'<<24 | 'q'<<16 | 'c'<<8 | 'l' // 'aqcl'
+	// KAudioQueueProperty_ConverterError: Value is a  read-only [UInt32] value that indicates the most recent error (if any) encountered by the audio queue’s internal encoding/decoding process.
+	KAudioQueueProperty_ConverterError KAudioQueue = 'q'<<24 | 'c'<<16 | 'v'<<8 | 'e' // 'qcve'
+	// KAudioQueueProperty_CurrentDevice: The unique identifier (UID) of the audio hardware device.
+	KAudioQueueProperty_CurrentDevice KAudioQueue = 'a'<<24 | 'q'<<16 | 'c'<<8 | 'd' // 'aqcd'
+	// KAudioQueueProperty_CurrentLevelMeter: A read-only array of level meter status structures.
+	KAudioQueueProperty_CurrentLevelMeter KAudioQueue = 'a'<<24 | 'q'<<16 | 'm'<<8 | 'v' // 'aqmv'
+	// KAudioQueueProperty_CurrentLevelMeterDB: Value is a read-only array of AudioQueueLevelMeterState structures, one array element per audio channel.
+	KAudioQueueProperty_CurrentLevelMeterDB KAudioQueue = 'a'<<24 | 'q'<<16 | 'm'<<8 | 'd' // 'aqmd'
+	// KAudioQueueProperty_DecodeBufferSizeFrames: Value is a read/write [UInt32] value that is the size of the buffer into which a playback (output) audio queue decodes buffers.
+	KAudioQueueProperty_DecodeBufferSizeFrames KAudioQueue = 'd'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'dcbf'
+	// KAudioQueueProperty_EnableLevelMetering: Value is a read/write [UInt32] value that indicates whether audio level metering is enabled for an audio queue.
+	KAudioQueueProperty_EnableLevelMetering       KAudioQueue = 'a'<<24 | 'q'<<16 | 'm'<<8 | 'e' // 'aqme'
+	KAudioQueueProperty_EnableTimePitch           KAudioQueue = 'q'<<24 | '_'<<16 | 't'<<8 | 'p' // 'q_tp'
+	KAudioQueueProperty_IntendedSpatialExperience KAudioQueue = 'i'<<24 | 's'<<16 | 'e'<<8 | 'o' // 'iseo'
+	// KAudioQueueProperty_IsRunning: Value is a read-only [UInt32] value indicating whether or not the audio queue is running.
+	KAudioQueueProperty_IsRunning KAudioQueue = 'a'<<24 | 'q'<<16 | 'r'<<8 | 'n' // 'aqrn'
+	// KAudioQueueProperty_MagicCookie: Value is a read/write void pointer to a block of memory, which you set up, containing an audio format magic cookie.
+	KAudioQueueProperty_MagicCookie KAudioQueue = 'a'<<24 | 'q'<<16 | 'm'<<8 | 'c' // 'aqmc'
+	// KAudioQueueProperty_MaximumOutputPacketSize: Value is a read-only[UInt32] value that is the size, in bytes, of the largest single packet of data in the output format.
+	KAudioQueueProperty_MaximumOutputPacketSize KAudioQueue = 'x'<<24 | 'o'<<16 | 'p'<<8 | 's' // 'xops'
+	// KAudioQueueProperty_StreamDescription: An audio queue’s data format.
+	KAudioQueueProperty_StreamDescription  KAudioQueue = 'a'<<24 | 'q'<<16 | 'f'<<8 | 't' // 'aqft'
+	KAudioQueueProperty_TimePitchAlgorithm KAudioQueue = 'q'<<24 | 't'<<16 | 'p'<<8 | 'a' // 'qtpa'
+	KAudioQueueProperty_TimePitchBypass    KAudioQueue = 'q'<<24 | 't'<<16 | 'p'<<8 | 'b' // 'qtpb'
+)
+
+func (e KAudioQueue) String() string {
+	switch e {
+	case KAudioQueueDeviceProperty_NumberChannels:
+		return "KAudioQueueDeviceProperty_NumberChannels"
+	case KAudioQueueDeviceProperty_SampleRate:
+		return "KAudioQueueDeviceProperty_SampleRate"
+	case KAudioQueueProperty_ChannelLayout:
+		return "KAudioQueueProperty_ChannelLayout"
+	case KAudioQueueProperty_ConverterError:
+		return "KAudioQueueProperty_ConverterError"
+	case KAudioQueueProperty_CurrentDevice:
+		return "KAudioQueueProperty_CurrentDevice"
+	case KAudioQueueProperty_CurrentLevelMeter:
+		return "KAudioQueueProperty_CurrentLevelMeter"
+	case KAudioQueueProperty_CurrentLevelMeterDB:
+		return "KAudioQueueProperty_CurrentLevelMeterDB"
+	case KAudioQueueProperty_DecodeBufferSizeFrames:
+		return "KAudioQueueProperty_DecodeBufferSizeFrames"
+	case KAudioQueueProperty_EnableLevelMetering:
+		return "KAudioQueueProperty_EnableLevelMetering"
+	case KAudioQueueProperty_EnableTimePitch:
+		return "KAudioQueueProperty_EnableTimePitch"
+	case KAudioQueueProperty_IntendedSpatialExperience:
+		return "KAudioQueueProperty_IntendedSpatialExperience"
+	case KAudioQueueProperty_IsRunning:
+		return "KAudioQueueProperty_IsRunning"
+	case KAudioQueueProperty_MagicCookie:
+		return "KAudioQueueProperty_MagicCookie"
+	case KAudioQueueProperty_MaximumOutputPacketSize:
+		return "KAudioQueueProperty_MaximumOutputPacketSize"
+	case KAudioQueueProperty_StreamDescription:
+		return "KAudioQueueProperty_StreamDescription"
+	case KAudioQueueProperty_TimePitchAlgorithm:
+		return "KAudioQueueProperty_TimePitchAlgorithm"
+	case KAudioQueueProperty_TimePitchBypass:
+		return "KAudioQueueProperty_TimePitchBypass"
+	default:
+		return fmt.Sprintf("KAudioQueue(%d)", e)
 	}
 }
 
@@ -3524,6 +4104,53 @@ func (e KAudioQueueErr) String() string {
 	}
 }
 
+type KAudioQueueParam uint32
+
+const (
+	// KAudioQueueParam_Pan: The stereo panning position of a source.
+	KAudioQueueParam_Pan KAudioQueueParam = 13
+	// KAudioQueueParam_Pitch: The number of cents to pitch-shift the audio queue’s playback, in the range `-2400` through `2400` cents (where 1200 cents corresponds to one musical octave.)
+	KAudioQueueParam_Pitch KAudioQueueParam = 3
+	// KAudioQueueParam_PlayRate: The playback rate for the audio queue, in the range `0.5` through `2.0`.
+	KAudioQueueParam_PlayRate KAudioQueueParam = 2
+	// KAudioQueueParam_Volume: The playback volume for the audio queue, ranging from `0.0` through `1.0` on a linear scale.
+	KAudioQueueParam_Volume KAudioQueueParam = 1
+	// KAudioQueueParam_VolumeRampTime: The number of seconds over which a volume change is ramped.
+	KAudioQueueParam_VolumeRampTime KAudioQueueParam = 4
+)
+
+func (e KAudioQueueParam) String() string {
+	switch e {
+	case KAudioQueueParam_Pan:
+		return "KAudioQueueParam_Pan"
+	case KAudioQueueParam_Pitch:
+		return "KAudioQueueParam_Pitch"
+	case KAudioQueueParam_PlayRate:
+		return "KAudioQueueParam_PlayRate"
+	case KAudioQueueParam_Volume:
+		return "KAudioQueueParam_Volume"
+	case KAudioQueueParam_VolumeRampTime:
+		return "KAudioQueueParam_VolumeRampTime"
+	default:
+		return fmt.Sprintf("KAudioQueueParam(%d)", e)
+	}
+}
+
+type KAudioQueueProperty uint32
+
+const (
+	KAudioQueueProperty_ChannelAssignments KAudioQueueProperty = 'a'<<24 | 'q'<<16 | 'c'<<8 | 'a' // 'aqca'
+)
+
+func (e KAudioQueueProperty) String() string {
+	switch e {
+	case KAudioQueueProperty_ChannelAssignments:
+		return "KAudioQueueProperty_ChannelAssignments"
+	default:
+		return fmt.Sprintf("KAudioQueueProperty(%d)", e)
+	}
+}
+
 type KAudioQueueTimePitchAlgorithm uint32
 
 const (
@@ -3584,6 +4211,26 @@ func (e KAudioServices) String() string {
 	}
 }
 
+type KAudioServicesProperty uint32
+
+const (
+	// KAudioServicesPropertyCompletePlaybackIfAppDies: A [UInt32] value, where `1` means that the audio file specified by a system sound passed in the `inSpecifier` parameter should finish playing even if the client application terminates.
+	KAudioServicesPropertyCompletePlaybackIfAppDies KAudioServicesProperty = 'i'<<24 | 'f'<<16 | 'd'<<8 | 'i' // 'ifdi'
+	// KAudioServicesPropertyIsUISound: A [UInt32] value, where `1` means that, for the audio file specified by a system sound passed in the `inSpecifier` parameter, the System Sound server respects the user setting in the Sound Effects preference and is silent when the user turns off sound effects.
+	KAudioServicesPropertyIsUISound KAudioServicesProperty = 'i'<<24 | 's'<<16 | 'u'<<8 | 'i' // 'isui'
+)
+
+func (e KAudioServicesProperty) String() string {
+	switch e {
+	case KAudioServicesPropertyCompletePlaybackIfAppDies:
+		return "KAudioServicesPropertyCompletePlaybackIfAppDies"
+	case KAudioServicesPropertyIsUISound:
+		return "KAudioServicesPropertyIsUISound"
+	default:
+		return fmt.Sprintf("KAudioServicesProperty(%d)", e)
+	}
+}
+
 type KAudioSession uint32
 
 const (
@@ -3635,34 +4282,34 @@ func (e KAudioSessionMode) String() string {
 	}
 }
 
-type KAudioSessionNoErrorConstants uint32
+type KAudioSessionNoError uint32
 
 const (
 	// KAudioServicesNoHardwareError: The audio operation failed because the device has no audio input available.
-	KAudioServicesNoHardwareError KAudioSessionNoErrorConstants = 'n'<<24 | 'o'<<16 | 'h'<<8 | 'w' // 'nohw'
+	KAudioServicesNoHardwareError KAudioSessionNoError = 'n'<<24 | 'o'<<16 | 'h'<<8 | 'w' // 'nohw'
 	// KAudioSessionAlreadyInitialized: The [AudioSessionInitialize] function was called more than once during the lifetime of your application.
-	KAudioSessionAlreadyInitialized KAudioSessionNoErrorConstants = 'i'<<24 | 'n'<<16 | 'i'<<8 | 't' // 'init'
+	KAudioSessionAlreadyInitialized KAudioSessionNoError = 'i'<<24 | 'n'<<16 | 'i'<<8 | 't' // 'init'
 	// KAudioSessionBadPropertySizeError: The size of the audio session property data was not correct.
-	KAudioSessionBadPropertySizeError KAudioSessionNoErrorConstants = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
+	KAudioSessionBadPropertySizeError KAudioSessionNoError = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
 	// KAudioSessionIncompatibleCategory: The specified audio session category cannot be used for the attempted audio operation.
-	KAudioSessionIncompatibleCategory KAudioSessionNoErrorConstants = '!'<<24 | 'c'<<16 | 'a'<<8 | 't' // '!cat'
+	KAudioSessionIncompatibleCategory KAudioSessionNoError = '!'<<24 | 'c'<<16 | 'a'<<8 | 't' // '!cat'
 	// KAudioSessionInitializationError: There was an error during audio session initialization.
-	KAudioSessionInitializationError KAudioSessionNoErrorConstants = 'i'<<24 | 'n'<<16 | 'i'<<8 | '?' // 'ini?'
+	KAudioSessionInitializationError KAudioSessionNoError = 'i'<<24 | 'n'<<16 | 'i'<<8 | '?' // 'ini?'
 	// KAudioSessionNoCategorySet: The audio operation failed because it requires the audio session to have an explicitly-set category, but none was set.
-	KAudioSessionNoCategorySet KAudioSessionNoErrorConstants = '?'<<24 | 'c'<<16 | 'a'<<8 | 't' // '?cat'
-	// KAudioSessionNoError: No error has occurred.
-	KAudioSessionNoError KAudioSessionNoErrorConstants = 0
+	KAudioSessionNoCategorySet KAudioSessionNoError = '?'<<24 | 'c'<<16 | 'a'<<8 | 't' // '?cat'
+	// KAudioSessionNoErrorValue: No error has occurred.
+	KAudioSessionNoErrorValue KAudioSessionNoError = 0
 	// KAudioSessionNotActiveError: The audio operation failed because your application’s audio session was not active.
-	KAudioSessionNotActiveError KAudioSessionNoErrorConstants = '!'<<24 | 'a'<<16 | 'c'<<8 | 't' // '!act'
+	KAudioSessionNotActiveError KAudioSessionNoError = '!'<<24 | 'a'<<16 | 'c'<<8 | 't' // '!act'
 	// KAudioSessionNotInitialized: An Audio Session function was called without first initializing the session.
-	KAudioSessionNotInitialized KAudioSessionNoErrorConstants = '!'<<24 | 'i'<<16 | 'n'<<8 | 'i' // '!ini'
+	KAudioSessionNotInitialized KAudioSessionNoError = '!'<<24 | 'i'<<16 | 'n'<<8 | 'i' // '!ini'
 	// KAudioSessionUnspecifiedError: An unspecified audio session error has occurred.
-	KAudioSessionUnspecifiedError KAudioSessionNoErrorConstants = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
+	KAudioSessionUnspecifiedError KAudioSessionNoError = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
 	// KAudioSessionUnsupportedPropertyError: The audio session property is not supported.
-	KAudioSessionUnsupportedPropertyError KAudioSessionNoErrorConstants = 'p'<<24 | 't'<<16 | 'y'<<8 | '?' // 'pty?'
+	KAudioSessionUnsupportedPropertyError KAudioSessionNoError = 'p'<<24 | 't'<<16 | 'y'<<8 | '?' // 'pty?'
 )
 
-func (e KAudioSessionNoErrorConstants) String() string {
+func (e KAudioSessionNoError) String() string {
 	switch e {
 	case KAudioServicesNoHardwareError:
 		return "KAudioServicesNoHardwareError"
@@ -3676,8 +4323,8 @@ func (e KAudioSessionNoErrorConstants) String() string {
 		return "KAudioSessionInitializationError"
 	case KAudioSessionNoCategorySet:
 		return "KAudioSessionNoCategorySet"
-	case KAudioSessionNoError:
-		return "KAudioSessionNoError"
+	case KAudioSessionNoErrorValue:
+		return "KAudioSessionNoErrorValue"
 	case KAudioSessionNotActiveError:
 		return "KAudioSessionNotActiveError"
 	case KAudioSessionNotInitialized:
@@ -3687,7 +4334,7 @@ func (e KAudioSessionNoErrorConstants) String() string {
 	case KAudioSessionUnsupportedPropertyError:
 		return "KAudioSessionUnsupportedPropertyError"
 	default:
-		return fmt.Sprintf("KAudioSessionNoErrorConstants(%d)", e)
+		return fmt.Sprintf("KAudioSessionNoError(%d)", e)
 	}
 }
 
@@ -4018,19 +4665,19 @@ func (e KAudioUnitCarbonView) String() string {
 	}
 }
 
-type KAudioUnitCarbonViewComponentTypeConstants uint
+type KAudioUnitCarbonViewComponentType uint
 
 const (
-	KAUCarbonViewSubType_Generic      KAudioUnitCarbonViewComponentTypeConstants = 0
-	KAudioUnitCarbonViewComponentType KAudioUnitCarbonViewComponentTypeConstants = 0
+	KAUCarbonViewSubType_Generic           KAudioUnitCarbonViewComponentType = 0
+	KAudioUnitCarbonViewComponentTypeValue KAudioUnitCarbonViewComponentType = 0
 )
 
-func (e KAudioUnitCarbonViewComponentTypeConstants) String() string {
+func (e KAudioUnitCarbonViewComponentType) String() string {
 	switch e {
 	case KAUCarbonViewSubType_Generic:
 		return "KAUCarbonViewSubType_Generic"
 	default:
-		return fmt.Sprintf("KAudioUnitCarbonViewComponentTypeConstants(%d)", e)
+		return fmt.Sprintf("KAudioUnitCarbonViewComponentType(%d)", e)
 	}
 }
 
@@ -4049,6 +4696,51 @@ func (e KAudioUnitErr) String() string {
 		return "KAudioUnitErr_InstrumentTypeNotFound"
 	default:
 		return fmt.Sprintf("KAudioUnitErr(%d)", e)
+	}
+}
+
+type KAudioUnitMigrateProperty uint32
+
+const (
+	KAudioUnitMigrateProperty_FromPlugin    KAudioUnitMigrateProperty = 4000
+	KAudioUnitMigrateProperty_OldAutomation KAudioUnitMigrateProperty = 4001
+)
+
+func (e KAudioUnitMigrateProperty) String() string {
+	switch e {
+	case KAudioUnitMigrateProperty_FromPlugin:
+		return "KAudioUnitMigrateProperty_FromPlugin"
+	case KAudioUnitMigrateProperty_OldAutomation:
+		return "KAudioUnitMigrateProperty_OldAutomation"
+	default:
+		return fmt.Sprintf("KAudioUnitMigrateProperty(%d)", e)
+	}
+}
+
+type KAudioUnitOfflineProperty uint32
+
+const (
+	KAudioUnitOfflineProperty_InputSize             KAudioUnitOfflineProperty = 3020
+	KAudioUnitOfflineProperty_OutputSize            KAudioUnitOfflineProperty = 3021
+	KAudioUnitOfflineProperty_PreflightName         KAudioUnitOfflineProperty = 3024
+	KAudioUnitOfflineProperty_PreflightRequirements KAudioUnitOfflineProperty = 3023
+	KAudioUnitOfflineProperty_StartOffset           KAudioUnitOfflineProperty = 3022
+)
+
+func (e KAudioUnitOfflineProperty) String() string {
+	switch e {
+	case KAudioUnitOfflineProperty_InputSize:
+		return "KAudioUnitOfflineProperty_InputSize"
+	case KAudioUnitOfflineProperty_OutputSize:
+		return "KAudioUnitOfflineProperty_OutputSize"
+	case KAudioUnitOfflineProperty_PreflightName:
+		return "KAudioUnitOfflineProperty_PreflightName"
+	case KAudioUnitOfflineProperty_PreflightRequirements:
+		return "KAudioUnitOfflineProperty_PreflightRequirements"
+	case KAudioUnitOfflineProperty_StartOffset:
+		return "KAudioUnitOfflineProperty_StartOffset"
+	default:
+		return fmt.Sprintf("KAudioUnitOfflineProperty(%d)", e)
 	}
 }
 
@@ -4093,14 +4785,55 @@ func (e KAudioUnitSampleRateConverterComplexity) String() string {
 	}
 }
 
+type KAudioUnitScope uint32
+
+const (
+	KAudioUnitScope_Global KAudioUnitScope = 0
+	// KAudioUnitScope_Group: In macOS, a context specific to the control scope of audio unit parameters.
+	KAudioUnitScope_Group KAudioUnitScope = 3
+	// KAudioUnitScope_Input: The context for audio data coming into an audio unit.
+	KAudioUnitScope_Input     KAudioUnitScope = 1
+	KAudioUnitScope_Layer     KAudioUnitScope = 6
+	KAudioUnitScope_LayerItem KAudioUnitScope = 7
+	// KAudioUnitScope_Note: In macOS, a scope for changes to an individual musical note.
+	KAudioUnitScope_Note KAudioUnitScope = 5
+	// KAudioUnitScope_Output: The context for audio data leaving an audio unit.
+	KAudioUnitScope_Output KAudioUnitScope = 2
+	KAudioUnitScope_Part   KAudioUnitScope = 4
+)
+
+func (e KAudioUnitScope) String() string {
+	switch e {
+	case KAudioUnitScope_Global:
+		return "KAudioUnitScope_Global"
+	case KAudioUnitScope_Group:
+		return "KAudioUnitScope_Group"
+	case KAudioUnitScope_Input:
+		return "KAudioUnitScope_Input"
+	case KAudioUnitScope_Layer:
+		return "KAudioUnitScope_Layer"
+	case KAudioUnitScope_LayerItem:
+		return "KAudioUnitScope_LayerItem"
+	case KAudioUnitScope_Note:
+		return "KAudioUnitScope_Note"
+	case KAudioUnitScope_Output:
+		return "KAudioUnitScope_Output"
+	case KAudioUnitScope_Part:
+		return "KAudioUnitScope_Part"
+	default:
+		return fmt.Sprintf("KAudioUnitScope(%d)", e)
+	}
+}
+
 type KAudioUnitType uint32
 
 const (
 	KAudioUnitType_Effect          KAudioUnitType = 'a'<<24 | 'u'<<16 | 'f'<<8 | 'x' // 'aufx'
 	KAudioUnitType_FormatConverter KAudioUnitType = 'a'<<24 | 'u'<<16 | 'f'<<8 | 'c' // 'aufc'
 	// KAudioUnitType_Generator: A generator unit provides audio output but has no audio input.
-	KAudioUnitType_Generator     KAudioUnitType = 'a'<<24 | 'u'<<16 | 'g'<<8 | 'n' // 'augn'
-	KAudioUnitType_MIDIProcessor KAudioUnitType = 'a'<<24 | 'u'<<16 | 'm'<<8 | 'i' // 'aumi'
+	KAudioUnitType_Generator                    KAudioUnitType = 'a'<<24 | 'u'<<16 | 'g'<<8 | 'n' // 'augn'
+	KAudioUnitType_HeadTrackingBinauralRenderer KAudioUnitType = 'a'<<24 | 'u'<<16 | 'h'<<8 | 't' // 'auht'
+	KAudioUnitType_MIDIProcessor                KAudioUnitType = 'a'<<24 | 'u'<<16 | 'm'<<8 | 'i' // 'aumi'
 	// KAudioUnitType_Mixer: A mixer unit takes a number of input channels and mixes them to provide one or more output channels.
 	KAudioUnitType_Mixer KAudioUnitType = 'a'<<24 | 'u'<<16 | 'm'<<8 | 'x' // 'aumx'
 	// KAudioUnitType_MusicDevice: An instrument unit can be used as a software musical instrument, such as a sampler or synthesizer.
@@ -4123,6 +4856,8 @@ func (e KAudioUnitType) String() string {
 		return "KAudioUnitType_FormatConverter"
 	case KAudioUnitType_Generator:
 		return "KAudioUnitType_Generator"
+	case KAudioUnitType_HeadTrackingBinauralRenderer:
+		return "KAudioUnitType_HeadTrackingBinauralRenderer"
 	case KAudioUnitType_MIDIProcessor:
 		return "KAudioUnitType_MIDIProcessor"
 	case KAudioUnitType_Mixer:
@@ -4141,6 +4876,24 @@ func (e KAudioUnitType) String() string {
 		return "KAudioUnitType_SpeechSynthesizer"
 	default:
 		return fmt.Sprintf("KAudioUnitType(%d)", e)
+	}
+}
+
+type KBandpassParam uint32
+
+const (
+	KBandpassParam_Bandwidth       KBandpassParam = 1
+	KBandpassParam_CenterFrequency KBandpassParam = 0
+)
+
+func (e KBandpassParam) String() string {
+	switch e {
+	case KBandpassParam_Bandwidth:
+		return "KBandpassParam_Bandwidth"
+	case KBandpassParam_CenterFrequency:
+		return "KBandpassParam_CenterFrequency"
+	default:
+		return fmt.Sprintf("KBandpassParam(%d)", e)
 	}
 }
 
@@ -4366,6 +5119,90 @@ func (e KConverterPrimeMethod) String() string {
 	}
 }
 
+type KDelayParam uint32
+
+const (
+	KDelayParam_DelayTime    KDelayParam = 1
+	KDelayParam_Feedback     KDelayParam = 2
+	KDelayParam_LopassCutoff KDelayParam = 3
+	KDelayParam_WetDryMix    KDelayParam = 0
+)
+
+func (e KDelayParam) String() string {
+	switch e {
+	case KDelayParam_DelayTime:
+		return "KDelayParam_DelayTime"
+	case KDelayParam_Feedback:
+		return "KDelayParam_Feedback"
+	case KDelayParam_LopassCutoff:
+		return "KDelayParam_LopassCutoff"
+	case KDelayParam_WetDryMix:
+		return "KDelayParam_WetDryMix"
+	default:
+		return fmt.Sprintf("KDelayParam(%d)", e)
+	}
+}
+
+type KDistortionParam uint32
+
+const (
+	KDistortionParam_CubicTerm      KDistortionParam = 8
+	KDistortionParam_Decay          KDistortionParam = 1
+	KDistortionParam_Decimation     KDistortionParam = 3
+	KDistortionParam_DecimationMix  KDistortionParam = 5
+	KDistortionParam_Delay          KDistortionParam = 0
+	KDistortionParam_DelayMix       KDistortionParam = 2
+	KDistortionParam_FinalMix       KDistortionParam = 15
+	KDistortionParam_LinearTerm     KDistortionParam = 6
+	KDistortionParam_PolynomialMix  KDistortionParam = 9
+	KDistortionParam_RingModBalance KDistortionParam = 12
+	KDistortionParam_RingModFreq1   KDistortionParam = 10
+	KDistortionParam_RingModFreq2   KDistortionParam = 11
+	KDistortionParam_RingModMix     KDistortionParam = 13
+	KDistortionParam_Rounding       KDistortionParam = 4
+	KDistortionParam_SoftClipGain   KDistortionParam = 14
+	KDistortionParam_SquaredTerm    KDistortionParam = 7
+)
+
+func (e KDistortionParam) String() string {
+	switch e {
+	case KDistortionParam_CubicTerm:
+		return "KDistortionParam_CubicTerm"
+	case KDistortionParam_Decay:
+		return "KDistortionParam_Decay"
+	case KDistortionParam_Decimation:
+		return "KDistortionParam_Decimation"
+	case KDistortionParam_DecimationMix:
+		return "KDistortionParam_DecimationMix"
+	case KDistortionParam_Delay:
+		return "KDistortionParam_Delay"
+	case KDistortionParam_DelayMix:
+		return "KDistortionParam_DelayMix"
+	case KDistortionParam_FinalMix:
+		return "KDistortionParam_FinalMix"
+	case KDistortionParam_LinearTerm:
+		return "KDistortionParam_LinearTerm"
+	case KDistortionParam_PolynomialMix:
+		return "KDistortionParam_PolynomialMix"
+	case KDistortionParam_RingModBalance:
+		return "KDistortionParam_RingModBalance"
+	case KDistortionParam_RingModFreq1:
+		return "KDistortionParam_RingModFreq1"
+	case KDistortionParam_RingModFreq2:
+		return "KDistortionParam_RingModFreq2"
+	case KDistortionParam_RingModMix:
+		return "KDistortionParam_RingModMix"
+	case KDistortionParam_Rounding:
+		return "KDistortionParam_Rounding"
+	case KDistortionParam_SoftClipGain:
+		return "KDistortionParam_SoftClipGain"
+	case KDistortionParam_SquaredTerm:
+		return "KDistortionParam_SquaredTerm"
+	default:
+		return fmt.Sprintf("KDistortionParam(%d)", e)
+	}
+}
+
 type KDitherAlgorithm uint32
 
 const (
@@ -4432,6 +5269,50 @@ func (e KDynamicRangeControlMode) String() string {
 	}
 }
 
+type KDynamicsProcessorParam uint32
+
+const (
+	KDynamicsProcessorParam_AttackTime         KDynamicsProcessorParam = 4
+	KDynamicsProcessorParam_CompressionAmount  KDynamicsProcessorParam = 1000
+	KDynamicsProcessorParam_ExpansionRatio     KDynamicsProcessorParam = 2
+	KDynamicsProcessorParam_ExpansionThreshold KDynamicsProcessorParam = 3
+	KDynamicsProcessorParam_HeadRoom           KDynamicsProcessorParam = 1
+	KDynamicsProcessorParam_InputAmplitude     KDynamicsProcessorParam = 2000
+	KDynamicsProcessorParam_OutputAmplitude    KDynamicsProcessorParam = 3000
+	KDynamicsProcessorParam_OverallGain        KDynamicsProcessorParam = 6
+	KDynamicsProcessorParam_ReleaseTime        KDynamicsProcessorParam = 5
+	KDynamicsProcessorParam_Threshold          KDynamicsProcessorParam = 0
+	// Deprecated: use KDynamicsProcessorParam_OverallGain.
+	KDynamicsProcessorParam_MasterGain KDynamicsProcessorParam = 6
+)
+
+func (e KDynamicsProcessorParam) String() string {
+	switch e {
+	case KDynamicsProcessorParam_AttackTime:
+		return "KDynamicsProcessorParam_AttackTime"
+	case KDynamicsProcessorParam_CompressionAmount:
+		return "KDynamicsProcessorParam_CompressionAmount"
+	case KDynamicsProcessorParam_ExpansionRatio:
+		return "KDynamicsProcessorParam_ExpansionRatio"
+	case KDynamicsProcessorParam_ExpansionThreshold:
+		return "KDynamicsProcessorParam_ExpansionThreshold"
+	case KDynamicsProcessorParam_HeadRoom:
+		return "KDynamicsProcessorParam_HeadRoom"
+	case KDynamicsProcessorParam_InputAmplitude:
+		return "KDynamicsProcessorParam_InputAmplitude"
+	case KDynamicsProcessorParam_OutputAmplitude:
+		return "KDynamicsProcessorParam_OutputAmplitude"
+	case KDynamicsProcessorParam_OverallGain:
+		return "KDynamicsProcessorParam_OverallGain"
+	case KDynamicsProcessorParam_ReleaseTime:
+		return "KDynamicsProcessorParam_ReleaseTime"
+	case KDynamicsProcessorParam_Threshold:
+		return "KDynamicsProcessorParam_Threshold"
+	default:
+		return fmt.Sprintf("KDynamicsProcessorParam(%d)", e)
+	}
+}
+
 type KExtAudioFileError int32
 
 const (
@@ -4477,6 +5358,110 @@ func (e KExtAudioFileError) String() string {
 	}
 }
 
+type KExtAudioFilePacketTableInfoOverride int32
+
+const (
+	KExtAudioFilePacketTableInfoOverride_UseFileValue        KExtAudioFilePacketTableInfoOverride = -1
+	KExtAudioFilePacketTableInfoOverride_UseFileValueIfValid KExtAudioFilePacketTableInfoOverride = -2
+)
+
+func (e KExtAudioFilePacketTableInfoOverride) String() string {
+	switch e {
+	case KExtAudioFilePacketTableInfoOverride_UseFileValue:
+		return "KExtAudioFilePacketTableInfoOverride_UseFileValue"
+	case KExtAudioFilePacketTableInfoOverride_UseFileValueIfValid:
+		return "KExtAudioFilePacketTableInfoOverride_UseFileValueIfValid"
+	default:
+		return fmt.Sprintf("KExtAudioFilePacketTableInfoOverride(%d)", e)
+	}
+}
+
+type KExtAudioFileProperty uint32
+
+const (
+	// KExtAudioFileProperty_AudioConverter: The audio converter object associated with the extended audio file object, if a converter is associated.
+	KExtAudioFileProperty_AudioConverter KExtAudioFileProperty = 'a'<<24 | 'c'<<16 | 'n'<<8 | 'v' // 'acnv'
+	// KExtAudioFileProperty_AudioFile: The audio file object associated with the extended audio file object.
+	KExtAudioFileProperty_AudioFile KExtAudioFileProperty = 'a'<<24 | 'f'<<16 | 'i'<<8 | 'l' // 'afil'
+	// KExtAudioFileProperty_ClientChannelLayout: The audio channel layout for your application.
+	KExtAudioFileProperty_ClientChannelLayout KExtAudioFileProperty = 'c'<<24 | 'c'<<16 | 'l'<<8 | 'o' // 'cclo'
+	// KExtAudioFileProperty_ClientDataFormat: The audio stream format for your application.
+	KExtAudioFileProperty_ClientDataFormat KExtAudioFileProperty = 'c'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'cfmt'
+	// KExtAudioFileProperty_ClientMaxPacketSize: Your application audio data format’s maximum packet size, in bytes.
+	KExtAudioFileProperty_ClientMaxPacketSize KExtAudioFileProperty = 'c'<<24 | 'm'<<16 | 'p'<<8 | 's' // 'cmps'
+	// KExtAudioFileProperty_CodecManufacturer: The manufacturer of the codec to be used by the extended audio file object.
+	KExtAudioFileProperty_CodecManufacturer KExtAudioFileProperty = 'c'<<24 | 'm'<<16 | 'a'<<8 | 'n' // 'cman'
+	// KExtAudioFileProperty_ConverterConfig: The configuration of the extended audio file object’s associated audio converter, as specified by the `kAudioConverterPropertySettings` property.
+	KExtAudioFileProperty_ConverterConfig KExtAudioFileProperty = 'a'<<24 | 'c'<<16 | 'c'<<8 | 'f' // 'accf'
+	// KExtAudioFileProperty_FileChannelLayout: A file’s channel layout.
+	KExtAudioFileProperty_FileChannelLayout KExtAudioFileProperty = 'f'<<24 | 'c'<<16 | 'l'<<8 | 'o' // 'fclo'
+	// KExtAudioFileProperty_FileDataFormat: A file’s data format.
+	KExtAudioFileProperty_FileDataFormat KExtAudioFileProperty = 'f'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ffmt'
+	// KExtAudioFileProperty_FileLengthFrames: The associated audio file’s length in sample frames.
+	KExtAudioFileProperty_FileLengthFrames KExtAudioFileProperty = '#'<<24 | 'f'<<16 | 'r'<<8 | 'm' // '#frm'
+	// KExtAudioFileProperty_FileMaxPacketSize: The file data format’s maximum packet size, in bytes.
+	KExtAudioFileProperty_FileMaxPacketSize KExtAudioFileProperty = 'f'<<24 | 'm'<<16 | 'p'<<8 | 's' // 'fmps'
+	// KExtAudioFileProperty_IOBuffer: An audio data buffer.
+	KExtAudioFileProperty_IOBuffer KExtAudioFileProperty = 'i'<<24 | 'o'<<16 | 'b'<<8 | 'f' // 'iobf'
+	// KExtAudioFileProperty_IOBufferSizeBytes: The size of the buffer that the extended audio file object’s associated audio converter uses to read or write the associated audio file.
+	KExtAudioFileProperty_IOBufferSizeBytes KExtAudioFileProperty = 'i'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'iobs'
+	// KExtAudioFileProperty_PacketTable: This property can be used to override the priming and remainder information in an audio file, and also to retrieve the current priming and remainder frames information for an extended audio file object.
+	KExtAudioFileProperty_PacketTable KExtAudioFileProperty = 'x'<<24 | 'p'<<16 | 't'<<8 | 'i' // 'xpti'
+)
+
+func (e KExtAudioFileProperty) String() string {
+	switch e {
+	case KExtAudioFileProperty_AudioConverter:
+		return "KExtAudioFileProperty_AudioConverter"
+	case KExtAudioFileProperty_AudioFile:
+		return "KExtAudioFileProperty_AudioFile"
+	case KExtAudioFileProperty_ClientChannelLayout:
+		return "KExtAudioFileProperty_ClientChannelLayout"
+	case KExtAudioFileProperty_ClientDataFormat:
+		return "KExtAudioFileProperty_ClientDataFormat"
+	case KExtAudioFileProperty_ClientMaxPacketSize:
+		return "KExtAudioFileProperty_ClientMaxPacketSize"
+	case KExtAudioFileProperty_CodecManufacturer:
+		return "KExtAudioFileProperty_CodecManufacturer"
+	case KExtAudioFileProperty_ConverterConfig:
+		return "KExtAudioFileProperty_ConverterConfig"
+	case KExtAudioFileProperty_FileChannelLayout:
+		return "KExtAudioFileProperty_FileChannelLayout"
+	case KExtAudioFileProperty_FileDataFormat:
+		return "KExtAudioFileProperty_FileDataFormat"
+	case KExtAudioFileProperty_FileLengthFrames:
+		return "KExtAudioFileProperty_FileLengthFrames"
+	case KExtAudioFileProperty_FileMaxPacketSize:
+		return "KExtAudioFileProperty_FileMaxPacketSize"
+	case KExtAudioFileProperty_IOBuffer:
+		return "KExtAudioFileProperty_IOBuffer"
+	case KExtAudioFileProperty_IOBufferSizeBytes:
+		return "KExtAudioFileProperty_IOBufferSizeBytes"
+	case KExtAudioFileProperty_PacketTable:
+		return "KExtAudioFileProperty_PacketTable"
+	default:
+		return fmt.Sprintf("KExtAudioFileProperty(%d)", e)
+	}
+}
+
+type KHighShelfParam uint32
+
+const (
+	KHighShelfParam_CutOffFrequency KHighShelfParam = 0
+	KHighShelfParam_Gain            KHighShelfParam = 1
+)
+
+func (e KHighShelfParam) String() string {
+	switch e {
+	case KHighShelfParam_CutOffFrequency:
+		return "KHighShelfParam_CutOffFrequency"
+	case KHighShelfParam_Gain:
+		return "KHighShelfParam_Gain"
+	default:
+		return fmt.Sprintf("KHighShelfParam(%d)", e)
+	}
+}
+
 type KHint uint32
 
 const (
@@ -4495,6 +5480,24 @@ func (e KHint) String() string {
 		return "KHintHidden"
 	default:
 		return fmt.Sprintf("KHint(%d)", e)
+	}
+}
+
+type KHipassParam uint32
+
+const (
+	KHipassParam_CutoffFrequency KHipassParam = 0
+	KHipassParam_Resonance       KHipassParam = 1
+)
+
+func (e KHipassParam) String() string {
+	switch e {
+	case KHipassParam_CutoffFrequency:
+		return "KHipassParam_CutoffFrequency"
+	case KHipassParam_Resonance:
+		return "KHipassParam_Resonance"
+	default:
+		return fmt.Sprintf("KHipassParam(%d)", e)
 	}
 }
 
@@ -4520,6 +5523,289 @@ func (e KInstrumentType) String() string {
 		return "KInstrumentType_EXS24"
 	default:
 		return fmt.Sprintf("KInstrumentType(%d)", e)
+	}
+}
+
+type KLimiterParam uint32
+
+const (
+	KLimiterParam_AttackTime KLimiterParam = 0
+	KLimiterParam_DecayTime  KLimiterParam = 1
+	KLimiterParam_PreGain    KLimiterParam = 2
+)
+
+func (e KLimiterParam) String() string {
+	switch e {
+	case KLimiterParam_AttackTime:
+		return "KLimiterParam_AttackTime"
+	case KLimiterParam_DecayTime:
+		return "KLimiterParam_DecayTime"
+	case KLimiterParam_PreGain:
+		return "KLimiterParam_PreGain"
+	default:
+		return fmt.Sprintf("KLimiterParam(%d)", e)
+	}
+}
+
+type KLowPassParam uint32
+
+const (
+	KLowPassParam_CutoffFrequency KLowPassParam = 0
+	KLowPassParam_Resonance       KLowPassParam = 1
+)
+
+func (e KLowPassParam) String() string {
+	switch e {
+	case KLowPassParam_CutoffFrequency:
+		return "KLowPassParam_CutoffFrequency"
+	case KLowPassParam_Resonance:
+		return "KLowPassParam_Resonance"
+	default:
+		return fmt.Sprintf("KLowPassParam(%d)", e)
+	}
+}
+
+type KMatrixMixerParam uint32
+
+const (
+	KMatrixMixerParam_Enable                  KMatrixMixerParam = 1
+	KMatrixMixerParam_PostAveragePower        KMatrixMixerParam = 3000
+	KMatrixMixerParam_PostAveragePowerLinear  KMatrixMixerParam = 7000
+	KMatrixMixerParam_PostPeakHoldLevel       KMatrixMixerParam = 4000
+	KMatrixMixerParam_PostPeakHoldLevelLinear KMatrixMixerParam = 8000
+	KMatrixMixerParam_PreAveragePower         KMatrixMixerParam = 1000
+	KMatrixMixerParam_PreAveragePowerLinear   KMatrixMixerParam = 5000
+	KMatrixMixerParam_PrePeakHoldLevel        KMatrixMixerParam = 2000
+	KMatrixMixerParam_PrePeakHoldLevelLinear  KMatrixMixerParam = 6000
+	KMatrixMixerParam_Volume                  KMatrixMixerParam = 0
+)
+
+func (e KMatrixMixerParam) String() string {
+	switch e {
+	case KMatrixMixerParam_Enable:
+		return "KMatrixMixerParam_Enable"
+	case KMatrixMixerParam_PostAveragePower:
+		return "KMatrixMixerParam_PostAveragePower"
+	case KMatrixMixerParam_PostAveragePowerLinear:
+		return "KMatrixMixerParam_PostAveragePowerLinear"
+	case KMatrixMixerParam_PostPeakHoldLevel:
+		return "KMatrixMixerParam_PostPeakHoldLevel"
+	case KMatrixMixerParam_PostPeakHoldLevelLinear:
+		return "KMatrixMixerParam_PostPeakHoldLevelLinear"
+	case KMatrixMixerParam_PreAveragePower:
+		return "KMatrixMixerParam_PreAveragePower"
+	case KMatrixMixerParam_PreAveragePowerLinear:
+		return "KMatrixMixerParam_PreAveragePowerLinear"
+	case KMatrixMixerParam_PrePeakHoldLevel:
+		return "KMatrixMixerParam_PrePeakHoldLevel"
+	case KMatrixMixerParam_PrePeakHoldLevelLinear:
+		return "KMatrixMixerParam_PrePeakHoldLevelLinear"
+	case KMatrixMixerParam_Volume:
+		return "KMatrixMixerParam_Volume"
+	default:
+		return fmt.Sprintf("KMatrixMixerParam(%d)", e)
+	}
+}
+
+type KMultiChannelMixerParam uint32
+
+const (
+	// KMultiChannelMixerParam_Enable: Enables a channel.
+	KMultiChannelMixerParam_Enable KMultiChannelMixerParam = 1
+	// KMultiChannelMixerParam_Pan: The panning value for the mixer.
+	KMultiChannelMixerParam_Pan KMultiChannelMixerParam = 2
+	// KMultiChannelMixerParam_PostAveragePower: The average power level of the channel, after the mixer, in decibels.
+	KMultiChannelMixerParam_PostAveragePower KMultiChannelMixerParam = 3000
+	// KMultiChannelMixerParam_PostPeakHoldLevel: The peak hold level of the channel, after the mixer, in decibels.
+	KMultiChannelMixerParam_PostPeakHoldLevel KMultiChannelMixerParam = 4000
+	// KMultiChannelMixerParam_PreAveragePower: The average power level of the channel, prior to the mixer, in decibels.
+	KMultiChannelMixerParam_PreAveragePower KMultiChannelMixerParam = 1000
+	// KMultiChannelMixerParam_PrePeakHoldLevel: The peak hold level of the channel, prior to the mixer, in decibels.
+	KMultiChannelMixerParam_PrePeakHoldLevel KMultiChannelMixerParam = 2000
+	// KMultiChannelMixerParam_Volume: The linear gain of the channel.
+	KMultiChannelMixerParam_Volume KMultiChannelMixerParam = 0
+)
+
+func (e KMultiChannelMixerParam) String() string {
+	switch e {
+	case KMultiChannelMixerParam_Enable:
+		return "KMultiChannelMixerParam_Enable"
+	case KMultiChannelMixerParam_Pan:
+		return "KMultiChannelMixerParam_Pan"
+	case KMultiChannelMixerParam_PostAveragePower:
+		return "KMultiChannelMixerParam_PostAveragePower"
+	case KMultiChannelMixerParam_PostPeakHoldLevel:
+		return "KMultiChannelMixerParam_PostPeakHoldLevel"
+	case KMultiChannelMixerParam_PreAveragePower:
+		return "KMultiChannelMixerParam_PreAveragePower"
+	case KMultiChannelMixerParam_PrePeakHoldLevel:
+		return "KMultiChannelMixerParam_PrePeakHoldLevel"
+	case KMultiChannelMixerParam_Volume:
+		return "KMultiChannelMixerParam_Volume"
+	default:
+		return fmt.Sprintf("KMultiChannelMixerParam(%d)", e)
+	}
+}
+
+type KMultibandCompressorParam uint32
+
+const (
+	KMultibandCompressorParam_AttackTime         KMultibandCompressorParam = 13
+	KMultibandCompressorParam_CompressionAmount1 KMultibandCompressorParam = 1000
+	KMultibandCompressorParam_CompressionAmount2 KMultibandCompressorParam = 2000
+	KMultibandCompressorParam_CompressionAmount3 KMultibandCompressorParam = 3000
+	KMultibandCompressorParam_CompressionAmount4 KMultibandCompressorParam = 4000
+	KMultibandCompressorParam_Crossover1         KMultibandCompressorParam = 2
+	KMultibandCompressorParam_Crossover2         KMultibandCompressorParam = 3
+	KMultibandCompressorParam_Crossover3         KMultibandCompressorParam = 4
+	KMultibandCompressorParam_EQ1                KMultibandCompressorParam = 15
+	KMultibandCompressorParam_EQ2                KMultibandCompressorParam = 16
+	KMultibandCompressorParam_EQ3                KMultibandCompressorParam = 17
+	KMultibandCompressorParam_EQ4                KMultibandCompressorParam = 18
+	KMultibandCompressorParam_Headroom1          KMultibandCompressorParam = 9
+	KMultibandCompressorParam_Headroom2          KMultibandCompressorParam = 10
+	KMultibandCompressorParam_Headroom3          KMultibandCompressorParam = 11
+	KMultibandCompressorParam_Headroom4          KMultibandCompressorParam = 12
+	KMultibandCompressorParam_InputAmplitude1    KMultibandCompressorParam = 5000
+	KMultibandCompressorParam_InputAmplitude2    KMultibandCompressorParam = 6000
+	KMultibandCompressorParam_InputAmplitude3    KMultibandCompressorParam = 7000
+	KMultibandCompressorParam_InputAmplitude4    KMultibandCompressorParam = 8000
+	KMultibandCompressorParam_OutputAmplitude1   KMultibandCompressorParam = 9000
+	KMultibandCompressorParam_OutputAmplitude2   KMultibandCompressorParam = 10000
+	KMultibandCompressorParam_OutputAmplitude3   KMultibandCompressorParam = 11000
+	KMultibandCompressorParam_OutputAmplitude4   KMultibandCompressorParam = 12000
+	KMultibandCompressorParam_Postgain           KMultibandCompressorParam = 1
+	KMultibandCompressorParam_Pregain            KMultibandCompressorParam = 0
+	KMultibandCompressorParam_ReleaseTime        KMultibandCompressorParam = 14
+	KMultibandCompressorParam_Threshold1         KMultibandCompressorParam = 5
+	KMultibandCompressorParam_Threshold2         KMultibandCompressorParam = 6
+	KMultibandCompressorParam_Threshold3         KMultibandCompressorParam = 7
+	KMultibandCompressorParam_Threshold4         KMultibandCompressorParam = 8
+)
+
+func (e KMultibandCompressorParam) String() string {
+	switch e {
+	case KMultibandCompressorParam_AttackTime:
+		return "KMultibandCompressorParam_AttackTime"
+	case KMultibandCompressorParam_CompressionAmount1:
+		return "KMultibandCompressorParam_CompressionAmount1"
+	case KMultibandCompressorParam_CompressionAmount2:
+		return "KMultibandCompressorParam_CompressionAmount2"
+	case KMultibandCompressorParam_CompressionAmount3:
+		return "KMultibandCompressorParam_CompressionAmount3"
+	case KMultibandCompressorParam_CompressionAmount4:
+		return "KMultibandCompressorParam_CompressionAmount4"
+	case KMultibandCompressorParam_Crossover1:
+		return "KMultibandCompressorParam_Crossover1"
+	case KMultibandCompressorParam_Crossover2:
+		return "KMultibandCompressorParam_Crossover2"
+	case KMultibandCompressorParam_Crossover3:
+		return "KMultibandCompressorParam_Crossover3"
+	case KMultibandCompressorParam_EQ1:
+		return "KMultibandCompressorParam_EQ1"
+	case KMultibandCompressorParam_EQ2:
+		return "KMultibandCompressorParam_EQ2"
+	case KMultibandCompressorParam_EQ3:
+		return "KMultibandCompressorParam_EQ3"
+	case KMultibandCompressorParam_EQ4:
+		return "KMultibandCompressorParam_EQ4"
+	case KMultibandCompressorParam_Headroom1:
+		return "KMultibandCompressorParam_Headroom1"
+	case KMultibandCompressorParam_Headroom2:
+		return "KMultibandCompressorParam_Headroom2"
+	case KMultibandCompressorParam_Headroom3:
+		return "KMultibandCompressorParam_Headroom3"
+	case KMultibandCompressorParam_Headroom4:
+		return "KMultibandCompressorParam_Headroom4"
+	case KMultibandCompressorParam_InputAmplitude1:
+		return "KMultibandCompressorParam_InputAmplitude1"
+	case KMultibandCompressorParam_InputAmplitude2:
+		return "KMultibandCompressorParam_InputAmplitude2"
+	case KMultibandCompressorParam_InputAmplitude3:
+		return "KMultibandCompressorParam_InputAmplitude3"
+	case KMultibandCompressorParam_InputAmplitude4:
+		return "KMultibandCompressorParam_InputAmplitude4"
+	case KMultibandCompressorParam_OutputAmplitude1:
+		return "KMultibandCompressorParam_OutputAmplitude1"
+	case KMultibandCompressorParam_OutputAmplitude2:
+		return "KMultibandCompressorParam_OutputAmplitude2"
+	case KMultibandCompressorParam_OutputAmplitude3:
+		return "KMultibandCompressorParam_OutputAmplitude3"
+	case KMultibandCompressorParam_OutputAmplitude4:
+		return "KMultibandCompressorParam_OutputAmplitude4"
+	case KMultibandCompressorParam_Postgain:
+		return "KMultibandCompressorParam_Postgain"
+	case KMultibandCompressorParam_Pregain:
+		return "KMultibandCompressorParam_Pregain"
+	case KMultibandCompressorParam_ReleaseTime:
+		return "KMultibandCompressorParam_ReleaseTime"
+	case KMultibandCompressorParam_Threshold1:
+		return "KMultibandCompressorParam_Threshold1"
+	case KMultibandCompressorParam_Threshold2:
+		return "KMultibandCompressorParam_Threshold2"
+	case KMultibandCompressorParam_Threshold3:
+		return "KMultibandCompressorParam_Threshold3"
+	case KMultibandCompressorParam_Threshold4:
+		return "KMultibandCompressorParam_Threshold4"
+	default:
+		return fmt.Sprintf("KMultibandCompressorParam(%d)", e)
+	}
+}
+
+type KMultibandFilter uint32
+
+const (
+	KMultibandFilter_Bandwidth1     KMultibandFilter = 5
+	KMultibandFilter_Bandwidth2     KMultibandFilter = 8
+	KMultibandFilter_Bandwidth3     KMultibandFilter = 11
+	KMultibandFilter_CenterFreq1    KMultibandFilter = 3
+	KMultibandFilter_CenterFreq2    KMultibandFilter = 6
+	KMultibandFilter_CenterFreq3    KMultibandFilter = 9
+	KMultibandFilter_CenterGain1    KMultibandFilter = 4
+	KMultibandFilter_CenterGain2    KMultibandFilter = 7
+	KMultibandFilter_CenterGain3    KMultibandFilter = 10
+	KMultibandFilter_HighFilterType KMultibandFilter = 12
+	KMultibandFilter_HighFrequency  KMultibandFilter = 13
+	KMultibandFilter_HighGain       KMultibandFilter = 14
+	KMultibandFilter_LowFilterType  KMultibandFilter = 0
+	KMultibandFilter_LowFrequency   KMultibandFilter = 1
+	KMultibandFilter_LowGain        KMultibandFilter = 2
+)
+
+func (e KMultibandFilter) String() string {
+	switch e {
+	case KMultibandFilter_Bandwidth1:
+		return "KMultibandFilter_Bandwidth1"
+	case KMultibandFilter_Bandwidth2:
+		return "KMultibandFilter_Bandwidth2"
+	case KMultibandFilter_Bandwidth3:
+		return "KMultibandFilter_Bandwidth3"
+	case KMultibandFilter_CenterFreq1:
+		return "KMultibandFilter_CenterFreq1"
+	case KMultibandFilter_CenterFreq2:
+		return "KMultibandFilter_CenterFreq2"
+	case KMultibandFilter_CenterFreq3:
+		return "KMultibandFilter_CenterFreq3"
+	case KMultibandFilter_CenterGain1:
+		return "KMultibandFilter_CenterGain1"
+	case KMultibandFilter_CenterGain2:
+		return "KMultibandFilter_CenterGain2"
+	case KMultibandFilter_CenterGain3:
+		return "KMultibandFilter_CenterGain3"
+	case KMultibandFilter_HighFilterType:
+		return "KMultibandFilter_HighFilterType"
+	case KMultibandFilter_HighFrequency:
+		return "KMultibandFilter_HighFrequency"
+	case KMultibandFilter_HighGain:
+		return "KMultibandFilter_HighGain"
+	case KMultibandFilter_LowFilterType:
+		return "KMultibandFilter_LowFilterType"
+	case KMultibandFilter_LowFrequency:
+		return "KMultibandFilter_LowFrequency"
+	case KMultibandFilter_LowGain:
+		return "KMultibandFilter_LowGain"
+	default:
+		return fmt.Sprintf("KMultibandFilter(%d)", e)
 	}
 }
 
@@ -4556,6 +5842,27 @@ func (e KMusicDevice) String() string {
 		return "KMusicDeviceSysExSelect"
 	default:
 		return fmt.Sprintf("KMusicDevice(%d)", e)
+	}
+}
+
+type KMusicDeviceParam uint32
+
+const (
+	KMusicDeviceParam_ReverbVolume KMusicDeviceParam = 2
+	KMusicDeviceParam_Tuning       KMusicDeviceParam = 0
+	KMusicDeviceParam_Volume       KMusicDeviceParam = 1
+)
+
+func (e KMusicDeviceParam) String() string {
+	switch e {
+	case KMusicDeviceParam_ReverbVolume:
+		return "KMusicDeviceParam_ReverbVolume"
+	case KMusicDeviceParam_Tuning:
+		return "KMusicDeviceParam_Tuning"
+	case KMusicDeviceParam_Volume:
+		return "KMusicDeviceParam_Volume"
+	default:
+		return fmt.Sprintf("KMusicDeviceParam(%d)", e)
 	}
 }
 
@@ -4645,6 +5952,37 @@ func (e KMusicNoteEvent) String() string {
 	}
 }
 
+type KNewTimePitchParam uint32
+
+const (
+	KNewTimePitchParam_EnableSpectralCoherence     KNewTimePitchParam = 6
+	KNewTimePitchParam_EnableTransientPreservation KNewTimePitchParam = 7
+	KNewTimePitchParam_Pitch                       KNewTimePitchParam = 1
+	KNewTimePitchParam_Rate                        KNewTimePitchParam = 0
+	KNewTimePitchParam_Smoothness                  KNewTimePitchParam = 4
+	// Deprecated: use KNewTimePitchParam_EnableSpectralCoherence.
+	KNewTimePitchParam_EnablePeakLocking KNewTimePitchParam = 6
+	// Deprecated: use KNewTimePitchParam_Smoothness.
+	KNewTimePitchParam_Overlap KNewTimePitchParam = 4
+)
+
+func (e KNewTimePitchParam) String() string {
+	switch e {
+	case KNewTimePitchParam_EnableSpectralCoherence:
+		return "KNewTimePitchParam_EnableSpectralCoherence"
+	case KNewTimePitchParam_EnableTransientPreservation:
+		return "KNewTimePitchParam_EnableTransientPreservation"
+	case KNewTimePitchParam_Pitch:
+		return "KNewTimePitchParam_Pitch"
+	case KNewTimePitchParam_Rate:
+		return "KNewTimePitchParam_Rate"
+	case KNewTimePitchParam_Smoothness:
+		return "KNewTimePitchParam_Smoothness"
+	default:
+		return fmt.Sprintf("KNewTimePitchParam(%d)", e)
+	}
+}
+
 const KNumberOfResponseFrequencies uint32 = 1024
 
 type KOfflinePreflight uint32
@@ -4692,6 +6030,57 @@ func (e KOtherPluginFormat) String() string {
 	}
 }
 
+type KPannerParam uint32
+
+const (
+	KPannerParam_Azimuth     KPannerParam = 1
+	KPannerParam_CoordScale  KPannerParam = 4
+	KPannerParam_Distance    KPannerParam = 3
+	KPannerParam_Elevation   KPannerParam = 2
+	KPannerParam_Gain        KPannerParam = 0
+	KPannerParam_RefDistance KPannerParam = 5
+)
+
+func (e KPannerParam) String() string {
+	switch e {
+	case KPannerParam_Azimuth:
+		return "KPannerParam_Azimuth"
+	case KPannerParam_CoordScale:
+		return "KPannerParam_CoordScale"
+	case KPannerParam_Distance:
+		return "KPannerParam_Distance"
+	case KPannerParam_Elevation:
+		return "KPannerParam_Elevation"
+	case KPannerParam_Gain:
+		return "KPannerParam_Gain"
+	case KPannerParam_RefDistance:
+		return "KPannerParam_RefDistance"
+	default:
+		return fmt.Sprintf("KPannerParam(%d)", e)
+	}
+}
+
+type KParametricEQParam uint32
+
+const (
+	KParametricEQParam_CenterFreq KParametricEQParam = 0
+	KParametricEQParam_Gain       KParametricEQParam = 2
+	KParametricEQParam_Q          KParametricEQParam = 1
+)
+
+func (e KParametricEQParam) String() string {
+	switch e {
+	case KParametricEQParam_CenterFreq:
+		return "KParametricEQParam_CenterFreq"
+	case KParametricEQParam_Gain:
+		return "KParametricEQParam_Gain"
+	case KParametricEQParam_Q:
+		return "KParametricEQParam_Q"
+	default:
+		return fmt.Sprintf("KParametricEQParam(%d)", e)
+	}
+}
+
 type KProgramTargetLevel uint32
 
 const (
@@ -4713,6 +6102,27 @@ func (e KProgramTargetLevel) String() string {
 		return "KProgramTargetLevel_None"
 	default:
 		return fmt.Sprintf("KProgramTargetLevel(%d)", e)
+	}
+}
+
+type KRandomParam uint32
+
+const (
+	KRandomParam_BoundA KRandomParam = 0
+	KRandomParam_BoundB KRandomParam = 1
+	KRandomParam_Curve  KRandomParam = 2
+)
+
+func (e KRandomParam) String() string {
+	switch e {
+	case KRandomParam_BoundA:
+		return "KRandomParam_BoundA"
+	case KRandomParam_BoundB:
+		return "KRandomParam_BoundB"
+	case KRandomParam_Curve:
+		return "KRandomParam_Curve"
+	default:
+		return fmt.Sprintf("KRandomParam(%d)", e)
 	}
 }
 
@@ -4750,7 +6160,7 @@ const (
 	KReverb2Param_DecayTimeAtNyquist   KReverb2Param = 5
 	KReverb2Param_DryWetMix            KReverb2Param = 0
 	KReverb2Param_Gain                 KReverb2Param = 1
-	KReverb2Param_LegacyMode           KReverb2Param = 0
+	KReverb2Param_LegacyMode           KReverb2Param = 7
 	KReverb2Param_MaxDelayTime         KReverb2Param = 3
 	KReverb2Param_MinDelayTime         KReverb2Param = 2
 	KReverb2Param_RandomizeReflections KReverb2Param = 6
@@ -4766,6 +6176,8 @@ func (e KReverb2Param) String() string {
 		return "KReverb2Param_DryWetMix"
 	case KReverb2Param_Gain:
 		return "KReverb2Param_Gain"
+	case KReverb2Param_LegacyMode:
+		return "KReverb2Param_LegacyMode"
 	case KReverb2Param_MaxDelayTime:
 		return "KReverb2Param_MaxDelayTime"
 	case KReverb2Param_MinDelayTime:
@@ -4774,6 +6186,119 @@ func (e KReverb2Param) String() string {
 		return "KReverb2Param_RandomizeReflections"
 	default:
 		return fmt.Sprintf("KReverb2Param(%d)", e)
+	}
+}
+
+type KReverbParam uint32
+
+const (
+	KReverbParam_DryWetMix       KReverbParam = 0
+	KReverbParam_LargeBrightness KReverbParam = 10
+	KReverbParam_LargeDelay      KReverbParam = 5
+	KReverbParam_LargeDelayRange KReverbParam = 8
+	KReverbParam_LargeDensity    KReverbParam = 7
+	KReverbParam_LargeSize       KReverbParam = 3
+	KReverbParam_ModulationDepth KReverbParam = 13
+	KReverbParam_ModulationRate  KReverbParam = 12
+	KReverbParam_PreDelay        KReverbParam = 4
+	KReverbParam_SmallBrightness KReverbParam = 9
+	KReverbParam_SmallDelayRange KReverbParam = 11
+	KReverbParam_SmallDensity    KReverbParam = 6
+	KReverbParam_SmallLargeMix   KReverbParam = 1
+	KReverbParam_SmallSize       KReverbParam = 2
+)
+
+func (e KReverbParam) String() string {
+	switch e {
+	case KReverbParam_DryWetMix:
+		return "KReverbParam_DryWetMix"
+	case KReverbParam_LargeBrightness:
+		return "KReverbParam_LargeBrightness"
+	case KReverbParam_LargeDelay:
+		return "KReverbParam_LargeDelay"
+	case KReverbParam_LargeDelayRange:
+		return "KReverbParam_LargeDelayRange"
+	case KReverbParam_LargeDensity:
+		return "KReverbParam_LargeDensity"
+	case KReverbParam_LargeSize:
+		return "KReverbParam_LargeSize"
+	case KReverbParam_ModulationDepth:
+		return "KReverbParam_ModulationDepth"
+	case KReverbParam_ModulationRate:
+		return "KReverbParam_ModulationRate"
+	case KReverbParam_PreDelay:
+		return "KReverbParam_PreDelay"
+	case KReverbParam_SmallBrightness:
+		return "KReverbParam_SmallBrightness"
+	case KReverbParam_SmallDelayRange:
+		return "KReverbParam_SmallDelayRange"
+	case KReverbParam_SmallDensity:
+		return "KReverbParam_SmallDensity"
+	case KReverbParam_SmallLargeMix:
+		return "KReverbParam_SmallLargeMix"
+	case KReverbParam_SmallSize:
+		return "KReverbParam_SmallSize"
+	default:
+		return fmt.Sprintf("KReverbParam(%d)", e)
+	}
+}
+
+type KRogerBeepParam uint32
+
+const (
+	KRogerBeepParam_InGateThreshold      KRogerBeepParam = 0
+	KRogerBeepParam_InGateThresholdTime  KRogerBeepParam = 1
+	KRogerBeepParam_OutGateThreshold     KRogerBeepParam = 2
+	KRogerBeepParam_OutGateThresholdTime KRogerBeepParam = 3
+	KRogerBeepParam_RogerGain            KRogerBeepParam = 6
+	KRogerBeepParam_RogerType            KRogerBeepParam = 5
+	KRogerBeepParam_Sensitivity          KRogerBeepParam = 4
+)
+
+func (e KRogerBeepParam) String() string {
+	switch e {
+	case KRogerBeepParam_InGateThreshold:
+		return "KRogerBeepParam_InGateThreshold"
+	case KRogerBeepParam_InGateThresholdTime:
+		return "KRogerBeepParam_InGateThresholdTime"
+	case KRogerBeepParam_OutGateThreshold:
+		return "KRogerBeepParam_OutGateThreshold"
+	case KRogerBeepParam_OutGateThresholdTime:
+		return "KRogerBeepParam_OutGateThresholdTime"
+	case KRogerBeepParam_RogerGain:
+		return "KRogerBeepParam_RogerGain"
+	case KRogerBeepParam_RogerType:
+		return "KRogerBeepParam_RogerType"
+	case KRogerBeepParam_Sensitivity:
+		return "KRogerBeepParam_Sensitivity"
+	default:
+		return fmt.Sprintf("KRogerBeepParam(%d)", e)
+	}
+}
+
+type KRoundTripAACParam uint32
+
+const (
+	KRoundTripAACParam_BitRate                    KRoundTripAACParam = 1
+	KRoundTripAACParam_CompressedFormatSampleRate KRoundTripAACParam = 3
+	KRoundTripAACParam_EncodingStrategy           KRoundTripAACParam = 1
+	KRoundTripAACParam_Format                     KRoundTripAACParam = 0
+	KRoundTripAACParam_Quality                    KRoundTripAACParam = 2
+	KRoundTripAACParam_RateOrQuality              KRoundTripAACParam = 2
+)
+
+func (e KRoundTripAACParam) String() string {
+	switch e {
+	case KRoundTripAACParam_BitRate:
+		return "KRoundTripAACParam_BitRate"
+	case KRoundTripAACParam_CompressedFormatSampleRate:
+		return "KRoundTripAACParam_CompressedFormatSampleRate"
+	case KRoundTripAACParam_Format:
+		return "KRoundTripAACParam_Format"
+	case KRoundTripAACParam_Quality:
+		return "KRoundTripAACParam_Quality"
+	default:
+		return fmt.Sprintf("KRoundTripAACParam(%d)", e)
 	}
 }
 
@@ -4817,6 +6342,63 @@ func (e KSequenceTrackProperty) String() string {
 	}
 }
 
+type KSpatialMixerParam uint32
+
+const (
+	KSpatialMixerParam_Azimuth                KSpatialMixerParam = 0
+	KSpatialMixerParam_Distance               KSpatialMixerParam = 2
+	KSpatialMixerParam_Elevation              KSpatialMixerParam = 1
+	KSpatialMixerParam_Enable                 KSpatialMixerParam = 5
+	KSpatialMixerParam_Gain                   KSpatialMixerParam = 3
+	KSpatialMixerParam_GlobalReverbGain       KSpatialMixerParam = 9
+	KSpatialMixerParam_HeadPitch              KSpatialMixerParam = 20
+	KSpatialMixerParam_HeadRoll               KSpatialMixerParam = 21
+	KSpatialMixerParam_HeadYaw                KSpatialMixerParam = 19
+	KSpatialMixerParam_MaxGain                KSpatialMixerParam = 7
+	KSpatialMixerParam_MinGain                KSpatialMixerParam = 6
+	KSpatialMixerParam_ObstructionAttenuation KSpatialMixerParam = 11
+	KSpatialMixerParam_OcclusionAttenuation   KSpatialMixerParam = 10
+	KSpatialMixerParam_PlaybackRate           KSpatialMixerParam = 4
+	KSpatialMixerParam_ReverbBlend            KSpatialMixerParam = 8
+)
+
+func (e KSpatialMixerParam) String() string {
+	switch e {
+	case KSpatialMixerParam_Azimuth:
+		return "KSpatialMixerParam_Azimuth"
+	case KSpatialMixerParam_Distance:
+		return "KSpatialMixerParam_Distance"
+	case KSpatialMixerParam_Elevation:
+		return "KSpatialMixerParam_Elevation"
+	case KSpatialMixerParam_Enable:
+		return "KSpatialMixerParam_Enable"
+	case KSpatialMixerParam_Gain:
+		return "KSpatialMixerParam_Gain"
+	case KSpatialMixerParam_GlobalReverbGain:
+		return "KSpatialMixerParam_GlobalReverbGain"
+	case KSpatialMixerParam_HeadPitch:
+		return "KSpatialMixerParam_HeadPitch"
+	case KSpatialMixerParam_HeadRoll:
+		return "KSpatialMixerParam_HeadRoll"
+	case KSpatialMixerParam_HeadYaw:
+		return "KSpatialMixerParam_HeadYaw"
+	case KSpatialMixerParam_MaxGain:
+		return "KSpatialMixerParam_MaxGain"
+	case KSpatialMixerParam_MinGain:
+		return "KSpatialMixerParam_MinGain"
+	case KSpatialMixerParam_ObstructionAttenuation:
+		return "KSpatialMixerParam_ObstructionAttenuation"
+	case KSpatialMixerParam_OcclusionAttenuation:
+		return "KSpatialMixerParam_OcclusionAttenuation"
+	case KSpatialMixerParam_PlaybackRate:
+		return "KSpatialMixerParam_PlaybackRate"
+	case KSpatialMixerParam_ReverbBlend:
+		return "KSpatialMixerParam_ReverbBlend"
+	default:
+		return fmt.Sprintf("KSpatialMixerParam(%d)", e)
+	}
+}
+
 type KSpeakerConfiguration uint32
 
 const (
@@ -4839,6 +6421,57 @@ func (e KSpeakerConfiguration) String() string {
 		return "KSpeakerConfiguration_Stereo"
 	default:
 		return fmt.Sprintf("KSpeakerConfiguration(%d)", e)
+	}
+}
+
+type KStereoMixerParam uint32
+
+const (
+	KStereoMixerParam_Pan               KStereoMixerParam = 1
+	KStereoMixerParam_PostAveragePower  KStereoMixerParam = 3000
+	KStereoMixerParam_PostPeakHoldLevel KStereoMixerParam = 4000
+	KStereoMixerParam_PreAveragePower   KStereoMixerParam = 1000
+	KStereoMixerParam_PrePeakHoldLevel  KStereoMixerParam = 2000
+	KStereoMixerParam_Volume            KStereoMixerParam = 0
+)
+
+func (e KStereoMixerParam) String() string {
+	switch e {
+	case KStereoMixerParam_Pan:
+		return "KStereoMixerParam_Pan"
+	case KStereoMixerParam_PostAveragePower:
+		return "KStereoMixerParam_PostAveragePower"
+	case KStereoMixerParam_PostPeakHoldLevel:
+		return "KStereoMixerParam_PostPeakHoldLevel"
+	case KStereoMixerParam_PreAveragePower:
+		return "KStereoMixerParam_PreAveragePower"
+	case KStereoMixerParam_PrePeakHoldLevel:
+		return "KStereoMixerParam_PrePeakHoldLevel"
+	case KStereoMixerParam_Volume:
+		return "KStereoMixerParam_Volume"
+	default:
+		return fmt.Sprintf("KStereoMixerParam(%d)", e)
+	}
+}
+
+type KTimePitchParam uint32
+
+const (
+	KTimePitchParam_EffectBlend KTimePitchParam = 2
+	KTimePitchParam_Pitch       KTimePitchParam = 1
+	KTimePitchParam_Rate        KTimePitchParam = 0
+)
+
+func (e KTimePitchParam) String() string {
+	switch e {
+	case KTimePitchParam_EffectBlend:
+		return "KTimePitchParam_EffectBlend"
+	case KTimePitchParam_Pitch:
+		return "KTimePitchParam_Pitch"
+	case KTimePitchParam_Rate:
+		return "KTimePitchParam_Rate"
+	default:
+		return fmt.Sprintf("KTimePitchParam(%d)", e)
 	}
 }
 
@@ -4898,6 +6531,82 @@ func (e KaudiofilemarkertypeGeneric) String() string {
 		return "KAudioFileMarkerType_Generic"
 	default:
 		return fmt.Sprintf("KaudiofilemarkertypeGeneric(%d)", e)
+	}
+}
+
+type KaudiooutputunitpropertyCurrentdevice uint32
+
+const (
+	KAudioOutputUnitProperty_ChannelMap KaudiooutputunitpropertyCurrentdevice = 2002
+	// KAudioOutputUnitProperty_CurrentDevice: A read/write audio device ID object, of type [AudioDeviceID], valid on the audio unit global scope.
+	KAudioOutputUnitProperty_CurrentDevice KaudiooutputunitpropertyCurrentdevice = 2000
+	// KAudioOutputUnitProperty_EnableIO: Specifies whether audio I/O is enabled for an I/O unit bus-scope combination.
+	KAudioOutputUnitProperty_EnableIO                  KaudiooutputunitpropertyCurrentdevice = 2003
+	KAudioOutputUnitProperty_HasIO                     KaudiooutputunitpropertyCurrentdevice = 2006
+	KAudioOutputUnitProperty_IntendedSpatialExperience KaudiooutputunitpropertyCurrentdevice = 2016
+	// KAudioOutputUnitProperty_IsRunning: Indicates whether an audio unit is running ([TRUE]) or not ([FALSE]).
+	KAudioOutputUnitProperty_IsRunning KaudiooutputunitpropertyCurrentdevice = 2001
+	// KAudioOutputUnitProperty_OSWorkgroup: The workgroup associated with the audio device underlying this Audio Unit.
+	KAudioOutputUnitProperty_OSWorkgroup KaudiooutputunitpropertyCurrentdevice = 2015
+	// KAudioOutputUnitProperty_SetInputCallback: A read/write [AURenderCallbackStruct] data structure valid on the audio unit global scope.
+	KAudioOutputUnitProperty_SetInputCallback KaudiooutputunitpropertyCurrentdevice = 2005
+	// KAudioOutputUnitProperty_StartTime: A write-only [AudioOutputUnitStartAtTimeParams] data structure valid on the audio unit global scope.
+	KAudioOutputUnitProperty_StartTime KaudiooutputunitpropertyCurrentdevice = 2004
+	// KAudioOutputUnitProperty_StartTimestampsAtZero: A read/write [UInt32] value valid on the audio unit global scope.
+	KAudioOutputUnitProperty_StartTimestampsAtZero KaudiooutputunitpropertyCurrentdevice = 2007
+)
+
+func (e KaudiooutputunitpropertyCurrentdevice) String() string {
+	switch e {
+	case KAudioOutputUnitProperty_ChannelMap:
+		return "KAudioOutputUnitProperty_ChannelMap"
+	case KAudioOutputUnitProperty_CurrentDevice:
+		return "KAudioOutputUnitProperty_CurrentDevice"
+	case KAudioOutputUnitProperty_EnableIO:
+		return "KAudioOutputUnitProperty_EnableIO"
+	case KAudioOutputUnitProperty_HasIO:
+		return "KAudioOutputUnitProperty_HasIO"
+	case KAudioOutputUnitProperty_IntendedSpatialExperience:
+		return "KAudioOutputUnitProperty_IntendedSpatialExperience"
+	case KAudioOutputUnitProperty_IsRunning:
+		return "KAudioOutputUnitProperty_IsRunning"
+	case KAudioOutputUnitProperty_OSWorkgroup:
+		return "KAudioOutputUnitProperty_OSWorkgroup"
+	case KAudioOutputUnitProperty_SetInputCallback:
+		return "KAudioOutputUnitProperty_SetInputCallback"
+	case KAudioOutputUnitProperty_StartTime:
+		return "KAudioOutputUnitProperty_StartTime"
+	case KAudioOutputUnitProperty_StartTimestampsAtZero:
+		return "KAudioOutputUnitProperty_StartTimestampsAtZero"
+	default:
+		return fmt.Sprintf("KaudiooutputunitpropertyCurrentdevice(%d)", e)
+	}
+}
+
+type KaudiooutputunitpropertyMidicallbacks uint32
+
+const (
+	KAudioOutputUnitProperty_HostReceivesRemoteControlEvents KaudiooutputunitpropertyMidicallbacks = 2011
+	KAudioOutputUnitProperty_HostTransportState              KaudiooutputunitpropertyMidicallbacks = 2013
+	KAudioOutputUnitProperty_MIDICallbacks                   KaudiooutputunitpropertyMidicallbacks = 2010
+	KAudioOutputUnitProperty_NodeComponentDescription        KaudiooutputunitpropertyMidicallbacks = 2014
+	KAudioOutputUnitProperty_RemoteControlToHost             KaudiooutputunitpropertyMidicallbacks = 2012
+)
+
+func (e KaudiooutputunitpropertyMidicallbacks) String() string {
+	switch e {
+	case KAudioOutputUnitProperty_HostReceivesRemoteControlEvents:
+		return "KAudioOutputUnitProperty_HostReceivesRemoteControlEvents"
+	case KAudioOutputUnitProperty_HostTransportState:
+		return "KAudioOutputUnitProperty_HostTransportState"
+	case KAudioOutputUnitProperty_MIDICallbacks:
+		return "KAudioOutputUnitProperty_MIDICallbacks"
+	case KAudioOutputUnitProperty_NodeComponentDescription:
+		return "KAudioOutputUnitProperty_NodeComponentDescription"
+	case KAudioOutputUnitProperty_RemoteControlToHost:
+		return "KAudioOutputUnitProperty_RemoteControlToHost"
+	default:
+		return fmt.Sprintf("KaudiooutputunitpropertyMidicallbacks(%d)", e)
 	}
 }
 
@@ -5205,6 +6914,518 @@ func (e KaudiounitparameternameFull) String() string {
 		return "KAudioUnitParameterName_Full"
 	default:
 		return fmt.Sprintf("KaudiounitparameternameFull(%d)", e)
+	}
+}
+
+type Kaudiounitproperty3dmixerdistanceparams uint32
+
+const (
+	KAudioUnitProperty_3DMixerAttenuationCurve Kaudiounitproperty3dmixerdistanceparams = 3013
+	KAudioUnitProperty_3DMixerDistanceAtten    Kaudiounitproperty3dmixerdistanceparams = 3004
+	KAudioUnitProperty_3DMixerDistanceParams   Kaudiounitproperty3dmixerdistanceparams = 3010
+	KAudioUnitProperty_3DMixerRenderingFlags   Kaudiounitproperty3dmixerdistanceparams = 3003
+	KAudioUnitProperty_DopplerShift            Kaudiounitproperty3dmixerdistanceparams = 3002
+	KAudioUnitProperty_ReverbPreset            Kaudiounitproperty3dmixerdistanceparams = 3012
+)
+
+func (e Kaudiounitproperty3dmixerdistanceparams) String() string {
+	switch e {
+	case KAudioUnitProperty_3DMixerAttenuationCurve:
+		return "KAudioUnitProperty_3DMixerAttenuationCurve"
+	case KAudioUnitProperty_3DMixerDistanceAtten:
+		return "KAudioUnitProperty_3DMixerDistanceAtten"
+	case KAudioUnitProperty_3DMixerDistanceParams:
+		return "KAudioUnitProperty_3DMixerDistanceParams"
+	case KAudioUnitProperty_3DMixerRenderingFlags:
+		return "KAudioUnitProperty_3DMixerRenderingFlags"
+	case KAudioUnitProperty_DopplerShift:
+		return "KAudioUnitProperty_DopplerShift"
+	case KAudioUnitProperty_ReverbPreset:
+		return "KAudioUnitProperty_ReverbPreset"
+	default:
+		return fmt.Sprintf("Kaudiounitproperty3dmixerdistanceparams(%d)", e)
+	}
+}
+
+type KaudiounitpropertyAllparametermidimappings uint32
+
+const (
+	KAudioUnitProperty_AddParameterMIDIMapping    KaudiounitpropertyAllparametermidimappings = 42
+	KAudioUnitProperty_AllParameterMIDIMappings   KaudiounitpropertyAllparametermidimappings = 41
+	KAudioUnitProperty_HotMapParameterMIDIMapping KaudiounitpropertyAllparametermidimappings = 44
+	KAudioUnitProperty_RemoveParameterMIDIMapping KaudiounitpropertyAllparametermidimappings = 43
+)
+
+func (e KaudiounitpropertyAllparametermidimappings) String() string {
+	switch e {
+	case KAudioUnitProperty_AddParameterMIDIMapping:
+		return "KAudioUnitProperty_AddParameterMIDIMapping"
+	case KAudioUnitProperty_AllParameterMIDIMappings:
+		return "KAudioUnitProperty_AllParameterMIDIMappings"
+	case KAudioUnitProperty_HotMapParameterMIDIMapping:
+		return "KAudioUnitProperty_HotMapParameterMIDIMapping"
+	case KAudioUnitProperty_RemoveParameterMIDIMapping:
+		return "KAudioUnitProperty_RemoveParameterMIDIMapping"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyAllparametermidimappings(%d)", e)
+	}
+}
+
+type KaudiounitpropertyClassinfo uint32
+
+const (
+	KAudioUnitProperty_AUHostIdentifier KaudiounitpropertyClassinfo = 46
+	// KAudioUnitProperty_AudioChannelLayout: A read/write [AudioChannelLayout] data structure valid on the audio unit input and output scopes.
+	KAudioUnitProperty_AudioChannelLayout    KaudiounitpropertyClassinfo = 19
+	KAudioUnitProperty_AudioUnitMIDIProtocol KaudiounitpropertyClassinfo = 64
+	// KAudioUnitProperty_BypassEffect: A read/write [UInt32] value, representing a Boolean value, valid on the audio unit global scope.
+	KAudioUnitProperty_BypassEffect KaudiounitpropertyClassinfo = 21
+	// KAudioUnitProperty_CPULoad: A read-only [Float64] value valid on the audio unit global scope.
+	KAudioUnitProperty_CPULoad KaudiounitpropertyClassinfo = 6
+	// KAudioUnitProperty_ClassInfo: Describes the state of an audio unit.
+	KAudioUnitProperty_ClassInfo KaudiounitpropertyClassinfo = 0
+	// KAudioUnitProperty_ClassInfoFromDocument: A read/write CFDictionary object, valid on the audio unit global scope.
+	KAudioUnitProperty_ClassInfoFromDocument KaudiounitpropertyClassinfo = 50
+	// KAudioUnitProperty_CocoaUI: A read-only [AudioUnitCocoaViewInfo] data structure valid on the audio unit global scope.
+	KAudioUnitProperty_CocoaUI             KaudiounitpropertyClassinfo = 31
+	KAudioUnitProperty_ContextName         KaudiounitpropertyClassinfo = 25
+	KAudioUnitProperty_DependentParameters KaudiounitpropertyClassinfo = 45
+	// KAudioUnitProperty_ElementCount: A read/write [UInt32] value valid on any audio unit scope.
+	KAudioUnitProperty_ElementCount KaudiounitpropertyClassinfo = 11
+	// KAudioUnitProperty_ElementName: The name of the specified element.
+	KAudioUnitProperty_ElementName KaudiounitpropertyClassinfo = 30
+	// KAudioUnitProperty_FactoryPresets: So-called factory presets (as opposed to user-configured presets) are ones supplied with an audio unit by the manufacturer.
+	KAudioUnitProperty_FactoryPresets KaudiounitpropertyClassinfo = 24
+	// KAudioUnitProperty_FastDispatch: A read-only `void *` value valid on the audio unit global scope.
+	KAudioUnitProperty_FastDispatch       KaudiounitpropertyClassinfo = 5
+	KAudioUnitProperty_FrequencyResponse  KaudiounitpropertyClassinfo = 52
+	KAudioUnitProperty_GetUIComponentList KaudiounitpropertyClassinfo = 18
+	KAudioUnitProperty_HostCallbacks      KaudiounitpropertyClassinfo = 27
+	KAudioUnitProperty_HostMIDIProtocol   KaudiounitpropertyClassinfo = 65
+	KAudioUnitProperty_IconLocation       KaudiounitpropertyClassinfo = 39
+	// KAudioUnitProperty_InPlaceProcessing: A read/write [UInt32] value, representing a Boolean value, valid on the audio unit global scope.
+	KAudioUnitProperty_InPlaceProcessing KaudiounitpropertyClassinfo = 29
+	// KAudioUnitProperty_InputSamplesInOutput: A read/write AUInputSamplesInOutputCallbackStruct struct, valid on the audio unit global scope.
+	KAudioUnitProperty_InputSamplesInOutput KaudiounitpropertyClassinfo = 49
+	// KAudioUnitProperty_LastRenderError: A read-only [OSStatus] value valid on the audio unit global scope.
+	KAudioUnitProperty_LastRenderError      KaudiounitpropertyClassinfo = 22
+	KAudioUnitProperty_LastRenderSampleTime KaudiounitpropertyClassinfo = 61
+	// KAudioUnitProperty_Latency: A read-only [Float64] value valid on the audio unit global scope.
+	KAudioUnitProperty_Latency                  KaudiounitpropertyClassinfo = 12
+	KAudioUnitProperty_LoadedOutOfProcess       KaudiounitpropertyClassinfo = 62
+	KAudioUnitProperty_MIDIOutputBufferSizeHint KaudiounitpropertyClassinfo = 66
+	// KAudioUnitProperty_MIDIOutputCallback: A write-only AUMIDIOutputCallbackStruct struct, valid on the audio unit global scope.
+	KAudioUnitProperty_MIDIOutputCallback KaudiounitpropertyClassinfo = 48
+	// KAudioUnitProperty_MIDIOutputCallbackInfo: A read-only CFArray object valid on the audio unit global scope.
+	KAudioUnitProperty_MIDIOutputCallbackInfo      KaudiounitpropertyClassinfo = 47
+	KAudioUnitProperty_MIDIOutputEventListCallback KaudiounitpropertyClassinfo = 63
+	// KAudioUnitProperty_MakeConnection: A write-only AudioUnitConnection data structure valid on the audio unit input scope.
+	KAudioUnitProperty_MakeConnection KaudiounitpropertyClassinfo = 1
+	// KAudioUnitProperty_MaximumFramesPerSlice: Specifies the maximum number of sample frames an audio unit is prepared to supply on one invocation of its AudioUnitRender(_:_:_:_:_:_:) function.
+	KAudioUnitProperty_MaximumFramesPerSlice KaudiounitpropertyClassinfo = 14
+	KAudioUnitProperty_NickName              KaudiounitpropertyClassinfo = 54
+	KAudioUnitProperty_OfflineRender         KaudiounitpropertyClassinfo = 37
+	// KAudioUnitProperty_ParameterClumpName: A read-only [AudioUnitParameterNameInfo] struct, valid on any audio unit scope.
+	KAudioUnitProperty_ParameterClumpName KaudiounitpropertyClassinfo = 35
+	// KAudioUnitProperty_ParameterHistoryInfo: For parameters that have the flag_PlotHistory flag set, getting this property fills out the AudioUnitParameterHistoryInfo struct containing the recommended update rate and history duration.
+	KAudioUnitProperty_ParameterHistoryInfo KaudiounitpropertyClassinfo = 53
+	// KAudioUnitProperty_ParameterIDName: A shortened version of an audio unit parameter name, suitable for compact display situations.
+	KAudioUnitProperty_ParameterIDName KaudiounitpropertyClassinfo = 34
+	KAudioUnitProperty_ParameterInfo   KaudiounitpropertyClassinfo = 4
+	// KAudioUnitProperty_ParameterList: A list of read-only parameter ID values valid on any audio unit scope.
+	KAudioUnitProperty_ParameterList KaudiounitpropertyClassinfo = 3
+	// KAudioUnitProperty_ParameterStringFromValue: A read-only AudioUnitParameterStringFromValue struct, valid on any audio unit scope.
+	KAudioUnitProperty_ParameterStringFromValue KaudiounitpropertyClassinfo = 33
+	KAudioUnitProperty_ParameterValueFromString KaudiounitpropertyClassinfo = 38
+	// KAudioUnitProperty_ParameterValueStrings: An array of names for a named, indexed audio unit parameter.
+	KAudioUnitProperty_ParameterValueStrings KaudiounitpropertyClassinfo = 16
+	KAudioUnitProperty_ParametersForOverview KaudiounitpropertyClassinfo = 57
+	// KAudioUnitProperty_PresentPreset: The active factory preset for an audio unit.
+	KAudioUnitProperty_PresentPreset       KaudiounitpropertyClassinfo = 36
+	KAudioUnitProperty_PresentationLatency KaudiounitpropertyClassinfo = 40
+	// KAudioUnitProperty_RenderContextObserver: The block that the system calls when the rendering context changes.
+	KAudioUnitProperty_RenderContextObserver KaudiounitpropertyClassinfo = 60
+	// KAudioUnitProperty_RenderQuality: A read/write [UInt32] value valid on the audio unit global scope.
+	KAudioUnitProperty_RenderQuality         KaudiounitpropertyClassinfo = 26
+	KAudioUnitProperty_RequestViewController KaudiounitpropertyClassinfo = 56
+	KAudioUnitProperty_SampleRate            KaudiounitpropertyClassinfo = 2
+	KAudioUnitProperty_SetExternalBuffer     KaudiounitpropertyClassinfo = 15
+	KAudioUnitProperty_SetRenderCallback     KaudiounitpropertyClassinfo = 23
+	// KAudioUnitProperty_ShouldAllocateBuffer: A read/write [UInt32] value valid on the audio unit input and output scopes, settable individually on each element.
+	KAudioUnitProperty_ShouldAllocateBuffer KaudiounitpropertyClassinfo = 51
+	KAudioUnitProperty_StreamFormat         KaudiounitpropertyClassinfo = 8
+	// KAudioUnitProperty_SupportedChannelLayoutTags: A read-only array on [AudioChannelLayoutTag] structures, valid on the audio unit input and output scopes.
+	KAudioUnitProperty_SupportedChannelLayoutTags KaudiounitpropertyClassinfo = 32
+	// KAudioUnitProperty_SupportedNumChannels: A read-only array of channel information structures valid on the audio unit global scope.
+	KAudioUnitProperty_SupportedNumChannels KaudiounitpropertyClassinfo = 13
+	KAudioUnitProperty_SupportsMPE          KaudiounitpropertyClassinfo = 58
+	// KAudioUnitProperty_TailTime: A read-only [Float64] value valid on the audio unit global scope.
+	KAudioUnitProperty_TailTime KaudiounitpropertyClassinfo = 20
+)
+
+func (e KaudiounitpropertyClassinfo) String() string {
+	switch e {
+	case KAudioUnitProperty_AUHostIdentifier:
+		return "KAudioUnitProperty_AUHostIdentifier"
+	case KAudioUnitProperty_AudioChannelLayout:
+		return "KAudioUnitProperty_AudioChannelLayout"
+	case KAudioUnitProperty_AudioUnitMIDIProtocol:
+		return "KAudioUnitProperty_AudioUnitMIDIProtocol"
+	case KAudioUnitProperty_BypassEffect:
+		return "KAudioUnitProperty_BypassEffect"
+	case KAudioUnitProperty_CPULoad:
+		return "KAudioUnitProperty_CPULoad"
+	case KAudioUnitProperty_ClassInfo:
+		return "KAudioUnitProperty_ClassInfo"
+	case KAudioUnitProperty_ClassInfoFromDocument:
+		return "KAudioUnitProperty_ClassInfoFromDocument"
+	case KAudioUnitProperty_CocoaUI:
+		return "KAudioUnitProperty_CocoaUI"
+	case KAudioUnitProperty_ContextName:
+		return "KAudioUnitProperty_ContextName"
+	case KAudioUnitProperty_DependentParameters:
+		return "KAudioUnitProperty_DependentParameters"
+	case KAudioUnitProperty_ElementCount:
+		return "KAudioUnitProperty_ElementCount"
+	case KAudioUnitProperty_ElementName:
+		return "KAudioUnitProperty_ElementName"
+	case KAudioUnitProperty_FactoryPresets:
+		return "KAudioUnitProperty_FactoryPresets"
+	case KAudioUnitProperty_FastDispatch:
+		return "KAudioUnitProperty_FastDispatch"
+	case KAudioUnitProperty_FrequencyResponse:
+		return "KAudioUnitProperty_FrequencyResponse"
+	case KAudioUnitProperty_GetUIComponentList:
+		return "KAudioUnitProperty_GetUIComponentList"
+	case KAudioUnitProperty_HostCallbacks:
+		return "KAudioUnitProperty_HostCallbacks"
+	case KAudioUnitProperty_HostMIDIProtocol:
+		return "KAudioUnitProperty_HostMIDIProtocol"
+	case KAudioUnitProperty_IconLocation:
+		return "KAudioUnitProperty_IconLocation"
+	case KAudioUnitProperty_InPlaceProcessing:
+		return "KAudioUnitProperty_InPlaceProcessing"
+	case KAudioUnitProperty_InputSamplesInOutput:
+		return "KAudioUnitProperty_InputSamplesInOutput"
+	case KAudioUnitProperty_LastRenderError:
+		return "KAudioUnitProperty_LastRenderError"
+	case KAudioUnitProperty_LastRenderSampleTime:
+		return "KAudioUnitProperty_LastRenderSampleTime"
+	case KAudioUnitProperty_Latency:
+		return "KAudioUnitProperty_Latency"
+	case KAudioUnitProperty_LoadedOutOfProcess:
+		return "KAudioUnitProperty_LoadedOutOfProcess"
+	case KAudioUnitProperty_MIDIOutputBufferSizeHint:
+		return "KAudioUnitProperty_MIDIOutputBufferSizeHint"
+	case KAudioUnitProperty_MIDIOutputCallback:
+		return "KAudioUnitProperty_MIDIOutputCallback"
+	case KAudioUnitProperty_MIDIOutputCallbackInfo:
+		return "KAudioUnitProperty_MIDIOutputCallbackInfo"
+	case KAudioUnitProperty_MIDIOutputEventListCallback:
+		return "KAudioUnitProperty_MIDIOutputEventListCallback"
+	case KAudioUnitProperty_MakeConnection:
+		return "KAudioUnitProperty_MakeConnection"
+	case KAudioUnitProperty_MaximumFramesPerSlice:
+		return "KAudioUnitProperty_MaximumFramesPerSlice"
+	case KAudioUnitProperty_NickName:
+		return "KAudioUnitProperty_NickName"
+	case KAudioUnitProperty_OfflineRender:
+		return "KAudioUnitProperty_OfflineRender"
+	case KAudioUnitProperty_ParameterClumpName:
+		return "KAudioUnitProperty_ParameterClumpName"
+	case KAudioUnitProperty_ParameterHistoryInfo:
+		return "KAudioUnitProperty_ParameterHistoryInfo"
+	case KAudioUnitProperty_ParameterIDName:
+		return "KAudioUnitProperty_ParameterIDName"
+	case KAudioUnitProperty_ParameterInfo:
+		return "KAudioUnitProperty_ParameterInfo"
+	case KAudioUnitProperty_ParameterList:
+		return "KAudioUnitProperty_ParameterList"
+	case KAudioUnitProperty_ParameterStringFromValue:
+		return "KAudioUnitProperty_ParameterStringFromValue"
+	case KAudioUnitProperty_ParameterValueFromString:
+		return "KAudioUnitProperty_ParameterValueFromString"
+	case KAudioUnitProperty_ParameterValueStrings:
+		return "KAudioUnitProperty_ParameterValueStrings"
+	case KAudioUnitProperty_ParametersForOverview:
+		return "KAudioUnitProperty_ParametersForOverview"
+	case KAudioUnitProperty_PresentPreset:
+		return "KAudioUnitProperty_PresentPreset"
+	case KAudioUnitProperty_PresentationLatency:
+		return "KAudioUnitProperty_PresentationLatency"
+	case KAudioUnitProperty_RenderContextObserver:
+		return "KAudioUnitProperty_RenderContextObserver"
+	case KAudioUnitProperty_RenderQuality:
+		return "KAudioUnitProperty_RenderQuality"
+	case KAudioUnitProperty_RequestViewController:
+		return "KAudioUnitProperty_RequestViewController"
+	case KAudioUnitProperty_SampleRate:
+		return "KAudioUnitProperty_SampleRate"
+	case KAudioUnitProperty_SetExternalBuffer:
+		return "KAudioUnitProperty_SetExternalBuffer"
+	case KAudioUnitProperty_SetRenderCallback:
+		return "KAudioUnitProperty_SetRenderCallback"
+	case KAudioUnitProperty_ShouldAllocateBuffer:
+		return "KAudioUnitProperty_ShouldAllocateBuffer"
+	case KAudioUnitProperty_StreamFormat:
+		return "KAudioUnitProperty_StreamFormat"
+	case KAudioUnitProperty_SupportedChannelLayoutTags:
+		return "KAudioUnitProperty_SupportedChannelLayoutTags"
+	case KAudioUnitProperty_SupportedNumChannels:
+		return "KAudioUnitProperty_SupportedNumChannels"
+	case KAudioUnitProperty_SupportsMPE:
+		return "KAudioUnitProperty_SupportsMPE"
+	case KAudioUnitProperty_TailTime:
+		return "KAudioUnitProperty_TailTime"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyClassinfo(%d)", e)
+	}
+}
+
+type KaudiounitpropertyDeferredrenderer uint32
+
+const (
+	KAudioUnitProperty_DeferredRendererExtraLatency KaudiounitpropertyDeferredrenderer = 3321
+	KAudioUnitProperty_DeferredRendererPullSize     KaudiounitpropertyDeferredrenderer = 3320
+	KAudioUnitProperty_DeferredRendererWaitFrames   KaudiounitpropertyDeferredrenderer = 3322
+)
+
+func (e KaudiounitpropertyDeferredrenderer) String() string {
+	switch e {
+	case KAudioUnitProperty_DeferredRendererExtraLatency:
+		return "KAudioUnitProperty_DeferredRendererExtraLatency"
+	case KAudioUnitProperty_DeferredRendererPullSize:
+		return "KAudioUnitProperty_DeferredRendererPullSize"
+	case KAudioUnitProperty_DeferredRendererWaitFrames:
+		return "KAudioUnitProperty_DeferredRendererWaitFrames"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyDeferredrenderer(%d)", e)
+	}
+}
+
+type KaudiounitpropertyDistanceattenuationdata uint32
+
+const (
+	KAudioUnitProperty_DistanceAttenuationData KaudiounitpropertyDistanceattenuationdata = 3600
+)
+
+func (e KaudiounitpropertyDistanceattenuationdata) String() string {
+	switch e {
+	case KAudioUnitProperty_DistanceAttenuationData:
+		return "KAudioUnitProperty_DistanceAttenuationData"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyDistanceattenuationdata(%d)", e)
+	}
+}
+
+type KaudiounitpropertyMeteringmode uint32
+
+const (
+	KAudioUnitProperty_InputAnchorTimeStamp KaudiounitpropertyMeteringmode = 3016
+	// KAudioUnitProperty_MatrixDimensions: Indicates the total number of channels for input and output of a given matrix mixer.
+	KAudioUnitProperty_MatrixDimensions KaudiounitpropertyMeteringmode = 3009
+	// KAudioUnitProperty_MatrixLevels: Describes the internal state of a matrix mixer.
+	KAudioUnitProperty_MatrixLevels KaudiounitpropertyMeteringmode = 3006
+	// KAudioUnitProperty_MeterClipping: Indicates audio clipping that has occurred since this property was last accessed.
+	KAudioUnitProperty_MeterClipping KaudiounitpropertyMeteringmode = 3011
+	// KAudioUnitProperty_MeteringMode: Specifies whether metering is enabled or disabled for a particular scope-element combination.
+	KAudioUnitProperty_MeteringMode KaudiounitpropertyMeteringmode = 3007
+)
+
+func (e KaudiounitpropertyMeteringmode) String() string {
+	switch e {
+	case KAudioUnitProperty_InputAnchorTimeStamp:
+		return "KAudioUnitProperty_InputAnchorTimeStamp"
+	case KAudioUnitProperty_MatrixDimensions:
+		return "KAudioUnitProperty_MatrixDimensions"
+	case KAudioUnitProperty_MatrixLevels:
+		return "KAudioUnitProperty_MatrixLevels"
+	case KAudioUnitProperty_MeterClipping:
+		return "KAudioUnitProperty_MeterClipping"
+	case KAudioUnitProperty_MeteringMode:
+		return "KAudioUnitProperty_MeteringMode"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyMeteringmode(%d)", e)
+	}
+}
+
+type KaudiounitpropertyRemotecontroleventlistener uint32
+
+const (
+	KAudioUnitProperty_IsInterAppConnected        KaudiounitpropertyRemotecontroleventlistener = 101
+	KAudioUnitProperty_PeerURL                    KaudiounitpropertyRemotecontroleventlistener = 102
+	KAudioUnitProperty_RemoteControlEventListener KaudiounitpropertyRemotecontroleventlistener = 100
+)
+
+func (e KaudiounitpropertyRemotecontroleventlistener) String() string {
+	switch e {
+	case KAudioUnitProperty_IsInterAppConnected:
+		return "KAudioUnitProperty_IsInterAppConnected"
+	case KAudioUnitProperty_PeerURL:
+		return "KAudioUnitProperty_PeerURL"
+	case KAudioUnitProperty_RemoteControlEventListener:
+		return "KAudioUnitProperty_RemoteControlEventListener"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyRemotecontroleventlistener(%d)", e)
+	}
+}
+
+type KaudiounitpropertyReverbroomtype uint32
+
+const (
+	KAudioUnitProperty_ReverbRoomType                              KaudiounitpropertyReverbroomtype = 10
+	KAudioUnitProperty_SpatialMixerAnyInputIsUsingPersonalizedHRTF KaudiounitpropertyReverbroomtype = 3116
+	KAudioUnitProperty_SpatialMixerAttenuationCurve                KaudiounitpropertyReverbroomtype = 3013
+	KAudioUnitProperty_SpatialMixerDistanceParams                  KaudiounitpropertyReverbroomtype = 3010
+	KAudioUnitProperty_SpatialMixerEnableHeadTracking              KaudiounitpropertyReverbroomtype = 3111
+	KAudioUnitProperty_SpatialMixerOutputType                      KaudiounitpropertyReverbroomtype = 3100
+	KAudioUnitProperty_SpatialMixerPersonalizedHRTFMode            KaudiounitpropertyReverbroomtype = 3113
+	KAudioUnitProperty_SpatialMixerPointSourceInHeadMode           KaudiounitpropertyReverbroomtype = 3103
+	KAudioUnitProperty_SpatialMixerRenderingFlags                  KaudiounitpropertyReverbroomtype = 3003
+	KAudioUnitProperty_SpatialMixerSourceMode                      KaudiounitpropertyReverbroomtype = 3005
+	KAudioUnitProperty_SpatializationAlgorithm                     KaudiounitpropertyReverbroomtype = 3000
+	KAudioUnitProperty_UsesInternalReverb                          KaudiounitpropertyReverbroomtype = 1005
+)
+
+func (e KaudiounitpropertyReverbroomtype) String() string {
+	switch e {
+	case KAudioUnitProperty_ReverbRoomType:
+		return "KAudioUnitProperty_ReverbRoomType"
+	case KAudioUnitProperty_SpatialMixerAnyInputIsUsingPersonalizedHRTF:
+		return "KAudioUnitProperty_SpatialMixerAnyInputIsUsingPersonalizedHRTF"
+	case KAudioUnitProperty_SpatialMixerAttenuationCurve:
+		return "KAudioUnitProperty_SpatialMixerAttenuationCurve"
+	case KAudioUnitProperty_SpatialMixerDistanceParams:
+		return "KAudioUnitProperty_SpatialMixerDistanceParams"
+	case KAudioUnitProperty_SpatialMixerEnableHeadTracking:
+		return "KAudioUnitProperty_SpatialMixerEnableHeadTracking"
+	case KAudioUnitProperty_SpatialMixerOutputType:
+		return "KAudioUnitProperty_SpatialMixerOutputType"
+	case KAudioUnitProperty_SpatialMixerPersonalizedHRTFMode:
+		return "KAudioUnitProperty_SpatialMixerPersonalizedHRTFMode"
+	case KAudioUnitProperty_SpatialMixerPointSourceInHeadMode:
+		return "KAudioUnitProperty_SpatialMixerPointSourceInHeadMode"
+	case KAudioUnitProperty_SpatialMixerRenderingFlags:
+		return "KAudioUnitProperty_SpatialMixerRenderingFlags"
+	case KAudioUnitProperty_SpatialMixerSourceMode:
+		return "KAudioUnitProperty_SpatialMixerSourceMode"
+	case KAudioUnitProperty_SpatializationAlgorithm:
+		return "KAudioUnitProperty_SpatializationAlgorithm"
+	case KAudioUnitProperty_UsesInternalReverb:
+		return "KAudioUnitProperty_UsesInternalReverb"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyReverbroomtype(%d)", e)
+	}
+}
+
+type KaudiounitpropertySamplerateconvertercomplexity uint32
+
+const (
+	KAudioUnitProperty_SampleRateConverterComplexity KaudiounitpropertySamplerateconvertercomplexity = 3014
+)
+
+func (e KaudiounitpropertySamplerateconvertercomplexity) String() string {
+	switch e {
+	case KAudioUnitProperty_SampleRateConverterComplexity:
+		return "KAudioUnitProperty_SampleRateConverterComplexity"
+	default:
+		return fmt.Sprintf("KaudiounitpropertySamplerateconvertercomplexity(%d)", e)
+	}
+}
+
+type KaudiounitpropertyScheduleaudioslice uint32
+
+const (
+	KAudioUnitProperty_CurrentPlayTime        KaudiounitpropertyScheduleaudioslice = 3302
+	KAudioUnitProperty_ScheduleAudioSlice     KaudiounitpropertyScheduleaudioslice = 3300
+	KAudioUnitProperty_ScheduleStartTimeStamp KaudiounitpropertyScheduleaudioslice = 3301
+)
+
+func (e KaudiounitpropertyScheduleaudioslice) String() string {
+	switch e {
+	case KAudioUnitProperty_CurrentPlayTime:
+		return "KAudioUnitProperty_CurrentPlayTime"
+	case KAudioUnitProperty_ScheduleAudioSlice:
+		return "KAudioUnitProperty_ScheduleAudioSlice"
+	case KAudioUnitProperty_ScheduleStartTimeStamp:
+		return "KAudioUnitProperty_ScheduleStartTimeStamp"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyScheduleaudioslice(%d)", e)
+	}
+}
+
+type KaudiounitpropertyScheduledfile uint32
+
+const (
+	KAudioUnitProperty_ScheduledFileBufferSizeFrames KaudiounitpropertyScheduledfile = 3313
+	KAudioUnitProperty_ScheduledFileIDs              KaudiounitpropertyScheduledfile = 3310
+	KAudioUnitProperty_ScheduledFileNumberBuffers    KaudiounitpropertyScheduledfile = 3314
+	KAudioUnitProperty_ScheduledFilePrime            KaudiounitpropertyScheduledfile = 3312
+	KAudioUnitProperty_ScheduledFileRegion           KaudiounitpropertyScheduledfile = 3311
+)
+
+func (e KaudiounitpropertyScheduledfile) String() string {
+	switch e {
+	case KAudioUnitProperty_ScheduledFileBufferSizeFrames:
+		return "KAudioUnitProperty_ScheduledFileBufferSizeFrames"
+	case KAudioUnitProperty_ScheduledFileIDs:
+		return "KAudioUnitProperty_ScheduledFileIDs"
+	case KAudioUnitProperty_ScheduledFileNumberBuffers:
+		return "KAudioUnitProperty_ScheduledFileNumberBuffers"
+	case KAudioUnitProperty_ScheduledFilePrime:
+		return "KAudioUnitProperty_ScheduledFilePrime"
+	case KAudioUnitProperty_ScheduledFileRegion:
+		return "KAudioUnitProperty_ScheduledFileRegion"
+	default:
+		return fmt.Sprintf("KaudiounitpropertyScheduledfile(%d)", e)
+	}
+}
+
+type KaudiounitpropertySpeakerconfiguration uint32
+
+const (
+	KAudioUnitProperty_SpeakerConfiguration KaudiounitpropertySpeakerconfiguration = 3001
+)
+
+func (e KaudiounitpropertySpeakerconfiguration) String() string {
+	switch e {
+	case KAudioUnitProperty_SpeakerConfiguration:
+		return "KAudioUnitProperty_SpeakerConfiguration"
+	default:
+		return fmt.Sprintf("KaudiounitpropertySpeakerconfiguration(%d)", e)
+	}
+}
+
+type KaudiounitpropertySrcalgorithm uint32
+
+const (
+	KAudioOfflineUnitProperty_InputSize   KaudiounitpropertySrcalgorithm = 3020
+	KAudioOfflineUnitProperty_OutputSize  KaudiounitpropertySrcalgorithm = 3021
+	KAudioUnitProperty_BusCount           KaudiounitpropertySrcalgorithm = 11
+	KAudioUnitProperty_CurrentPreset      KaudiounitpropertySrcalgorithm = 28
+	KAudioUnitProperty_MIDIControlMapping KaudiounitpropertySrcalgorithm = 17
+	KAudioUnitProperty_ParameterValueName KaudiounitpropertySrcalgorithm = 33
+	KAudioUnitProperty_SRCAlgorithm       KaudiounitpropertySrcalgorithm = 9
+)
+
+func (e KaudiounitpropertySrcalgorithm) String() string {
+	switch e {
+	case KAudioOfflineUnitProperty_InputSize:
+		return "KAudioOfflineUnitProperty_InputSize"
+	case KAudioOfflineUnitProperty_OutputSize:
+		return "KAudioOfflineUnitProperty_OutputSize"
+	case KAudioUnitProperty_BusCount:
+		return "KAudioUnitProperty_BusCount"
+	case KAudioUnitProperty_CurrentPreset:
+		return "KAudioUnitProperty_CurrentPreset"
+	case KAudioUnitProperty_MIDIControlMapping:
+		return "KAudioUnitProperty_MIDIControlMapping"
+	case KAudioUnitProperty_ParameterValueName:
+		return "KAudioUnitProperty_ParameterValueName"
+	case KAudioUnitProperty_SRCAlgorithm:
+		return "KAudioUnitProperty_SRCAlgorithm"
+	default:
+		return fmt.Sprintf("KaudiounitpropertySrcalgorithm(%d)", e)
 	}
 }
 
@@ -5545,6 +7766,21 @@ func (e KaudiounittypeRemote) String() string {
 	}
 }
 
+type KaumidisynthpropertyEnablepreload uint32
+
+const (
+	KAUMIDISynthProperty_EnablePreload KaumidisynthpropertyEnablepreload = 4119
+)
+
+func (e KaumidisynthpropertyEnablepreload) String() string {
+	switch e {
+	case KAUMIDISynthProperty_EnablePreload:
+		return "KAUMIDISynthProperty_EnablePreload"
+	default:
+		return fmt.Sprintf("KaumidisynthpropertyEnablepreload(%d)", e)
+	}
+}
+
 type KaunbandeqfiltertypeParametric int
 
 const (
@@ -5593,6 +7829,21 @@ func (e KaunbandeqfiltertypeParametric) String() string {
 	}
 }
 
+type KauparameterlistenerAnyparameter uint32
+
+const (
+	KAUParameterListener_AnyParameter KauparameterlistenerAnyparameter = 0xffffffff
+)
+
+func (e KauparameterlistenerAnyparameter) String() string {
+	switch e {
+	case KAUParameterListener_AnyParameter:
+		return "KAUParameterListener_AnyParameter"
+	default:
+		return fmt.Sprintf("KauparameterlistenerAnyparameter(%d)", e)
+	}
+}
+
 type KausamplerDefault uint32
 
 const (
@@ -5614,6 +7865,24 @@ func (e KausamplerDefault) String() string {
 	}
 }
 
+type KausamplerpropertyLoad uint32
+
+const (
+	KAUSamplerProperty_LoadAudioFiles KausamplerpropertyLoad = 4101
+	KAUSamplerProperty_LoadInstrument KausamplerpropertyLoad = 4102
+)
+
+func (e KausamplerpropertyLoad) String() string {
+	switch e {
+	case KAUSamplerProperty_LoadAudioFiles:
+		return "KAUSamplerProperty_LoadAudioFiles"
+	case KAUSamplerProperty_LoadInstrument:
+		return "KAUSamplerProperty_LoadInstrument"
+	default:
+		return fmt.Sprintf("KausamplerpropertyLoad(%d)", e)
+	}
+}
+
 type KauvoiceioerrUnexpectednumberofinputchannels int32
 
 const (
@@ -5627,6 +7896,52 @@ func (e KauvoiceioerrUnexpectednumberofinputchannels) String() string {
 		return "KAUVoiceIOErr_UnexpectedNumberOfInputChannels"
 	default:
 		return fmt.Sprintf("KauvoiceioerrUnexpectednumberofinputchannels(%d)", e)
+	}
+}
+
+type KauvoiceiopropertyMutedspeechactivityeventlistener uint32
+
+const (
+	// KAUVoiceIOProperty_MutedSpeechActivityEventListener: A property to register a listener that the system calls when it detects speech while the user has the microphone muted.
+	KAUVoiceIOProperty_MutedSpeechActivityEventListener KauvoiceiopropertyMutedspeechactivityeventlistener = 2106
+)
+
+func (e KauvoiceiopropertyMutedspeechactivityeventlistener) String() string {
+	switch e {
+	case KAUVoiceIOProperty_MutedSpeechActivityEventListener:
+		return "KAUVoiceIOProperty_MutedSpeechActivityEventListener"
+	default:
+		return fmt.Sprintf("KauvoiceiopropertyMutedspeechactivityeventlistener(%d)", e)
+	}
+}
+
+type KauvoiceiopropertyOtheraudioduckingconfiguration uint32
+
+const (
+	KAUVoiceIOProperty_OtherAudioDuckingConfiguration KauvoiceiopropertyOtheraudioduckingconfiguration = 2108
+)
+
+func (e KauvoiceiopropertyOtheraudioduckingconfiguration) String() string {
+	switch e {
+	case KAUVoiceIOProperty_OtherAudioDuckingConfiguration:
+		return "KAUVoiceIOProperty_OtherAudioDuckingConfiguration"
+	default:
+		return fmt.Sprintf("KauvoiceiopropertyOtheraudioduckingconfiguration(%d)", e)
+	}
+}
+
+type KauvoiceiopropertyVoiceprocessingquality uint32
+
+const (
+	KAUVoiceIOProperty_VoiceProcessingQuality KauvoiceiopropertyVoiceprocessingquality = 2103
+)
+
+func (e KauvoiceiopropertyVoiceprocessingquality) String() string {
+	switch e {
+	case KAUVoiceIOProperty_VoiceProcessingQuality:
+		return "KAUVoiceIOProperty_VoiceProcessingQuality"
+	default:
+		return fmt.Sprintf("KauvoiceiopropertyVoiceprocessingquality(%d)", e)
 	}
 }
 
@@ -5699,6 +8014,144 @@ func (e KcafSmpte) String() string {
 	}
 }
 
+type KgraphiceqparamNumberofbands uint32
+
+const (
+	KGraphicEQParam_NumberOfBands KgraphiceqparamNumberofbands = 10000
+)
+
+func (e KgraphiceqparamNumberofbands) String() string {
+	switch e {
+	case KGraphicEQParam_NumberOfBands:
+		return "KGraphicEQParam_NumberOfBands"
+	default:
+		return fmt.Sprintf("KgraphiceqparamNumberofbands(%d)", e)
+	}
+}
+
+type KhaloutputparamVolume uint32
+
+const (
+	KHALOutputParam_Volume KhaloutputparamVolume = 14
+)
+
+func (e KhaloutputparamVolume) String() string {
+	switch e {
+	case KHALOutputParam_Volume:
+		return "KHALOutputParam_Volume"
+	default:
+		return fmt.Sprintf("KhaloutputparamVolume(%d)", e)
+	}
+}
+
+type KmusicdevicepropertyGroupoutputbus uint32
+
+const (
+	KAudioUnitProperty_PannerMode        KmusicdevicepropertyGroupoutputbus = 3008
+	KMusicDeviceProperty_GroupOutputBus  KmusicdevicepropertyGroupoutputbus = 1002
+	KMusicDeviceProperty_SoundBankFSSpec KmusicdevicepropertyGroupoutputbus = 1003
+)
+
+func (e KmusicdevicepropertyGroupoutputbus) String() string {
+	switch e {
+	case KAudioUnitProperty_PannerMode:
+		return "KAudioUnitProperty_PannerMode"
+	case KMusicDeviceProperty_GroupOutputBus:
+		return "KMusicDeviceProperty_GroupOutputBus"
+	case KMusicDeviceProperty_SoundBankFSSpec:
+		return "KMusicDeviceProperty_SoundBankFSSpec"
+	default:
+		return fmt.Sprintf("KmusicdevicepropertyGroupoutputbus(%d)", e)
+	}
+}
+
+type KmusicdevicepropertyInstrumentcount uint32
+
+const (
+	KMusicDeviceProperty_BankName        KmusicdevicepropertyInstrumentcount = 1007
+	KMusicDeviceProperty_InstrumentCount KmusicdevicepropertyInstrumentcount = 1000
+	KMusicDeviceProperty_SoundBankURL    KmusicdevicepropertyInstrumentcount = 1100
+)
+
+func (e KmusicdevicepropertyInstrumentcount) String() string {
+	switch e {
+	case KMusicDeviceProperty_BankName:
+		return "KMusicDeviceProperty_BankName"
+	case KMusicDeviceProperty_InstrumentCount:
+		return "KMusicDeviceProperty_InstrumentCount"
+	case KMusicDeviceProperty_SoundBankURL:
+		return "KMusicDeviceProperty_SoundBankURL"
+	default:
+		return fmt.Sprintf("KmusicdevicepropertyInstrumentcount(%d)", e)
+	}
+}
+
+type KmusicdevicepropertyInstrumentname uint32
+
+const (
+	KMusicDeviceProperty_InstrumentName   KmusicdevicepropertyInstrumentname = 1001
+	KMusicDeviceProperty_InstrumentNumber KmusicdevicepropertyInstrumentname = 1004
+)
+
+func (e KmusicdevicepropertyInstrumentname) String() string {
+	switch e {
+	case KMusicDeviceProperty_InstrumentName:
+		return "KMusicDeviceProperty_InstrumentName"
+	case KMusicDeviceProperty_InstrumentNumber:
+		return "KMusicDeviceProperty_InstrumentNumber"
+	default:
+		return fmt.Sprintf("KmusicdevicepropertyInstrumentname(%d)", e)
+	}
+}
+
+type KmusicdevicepropertyMidixmlnames uint32
+
+const (
+	KMusicDeviceProperty_DualSchedulingMode    KmusicdevicepropertyMidixmlnames = 1013
+	KMusicDeviceProperty_MIDIXMLNames          KmusicdevicepropertyMidixmlnames = 1006
+	KMusicDeviceProperty_PartGroup             KmusicdevicepropertyMidixmlnames = 1010
+	KMusicDeviceProperty_SupportsStartStopNote KmusicdevicepropertyMidixmlnames = 1014
+)
+
+func (e KmusicdevicepropertyMidixmlnames) String() string {
+	switch e {
+	case KMusicDeviceProperty_DualSchedulingMode:
+		return "KMusicDeviceProperty_DualSchedulingMode"
+	case KMusicDeviceProperty_MIDIXMLNames:
+		return "KMusicDeviceProperty_MIDIXMLNames"
+	case KMusicDeviceProperty_PartGroup:
+		return "KMusicDeviceProperty_PartGroup"
+	case KMusicDeviceProperty_SupportsStartStopNote:
+		return "KMusicDeviceProperty_SupportsStartStopNote"
+	default:
+		return fmt.Sprintf("KmusicdevicepropertyMidixmlnames(%d)", e)
+	}
+}
+
+type KmusicdevicepropertyUsesinternalreverb uint32
+
+const (
+	KMusicDeviceProperty_SoundBankData      KmusicdevicepropertyUsesinternalreverb = 1008
+	KMusicDeviceProperty_SoundBankFSRef     KmusicdevicepropertyUsesinternalreverb = 1012
+	KMusicDeviceProperty_StreamFromDisk     KmusicdevicepropertyUsesinternalreverb = 1011
+	KMusicDeviceProperty_UsesInternalReverb KmusicdevicepropertyUsesinternalreverb = 1005
+)
+
+func (e KmusicdevicepropertyUsesinternalreverb) String() string {
+	switch e {
+	case KMusicDeviceProperty_SoundBankData:
+		return "KMusicDeviceProperty_SoundBankData"
+	case KMusicDeviceProperty_SoundBankFSRef:
+		return "KMusicDeviceProperty_SoundBankFSRef"
+	case KMusicDeviceProperty_StreamFromDisk:
+		return "KMusicDeviceProperty_StreamFromDisk"
+	case KMusicDeviceProperty_UsesInternalReverb:
+		return "KMusicDeviceProperty_UsesInternalReverb"
+	default:
+		return fmt.Sprintf("KmusicdevicepropertyUsesinternalreverb(%d)", e)
+	}
+}
+
 type KmusiceventtypeExtendedcontrol uint32
 
 const (
@@ -5711,6 +8164,104 @@ func (e KmusiceventtypeExtendedcontrol) String() string {
 		return "KMusicEventType_ExtendedControl"
 	default:
 		return fmt.Sprintf("KmusiceventtypeExtendedcontrol(%d)", e)
+	}
+}
+
+type KreverbparamFilter uint32
+
+const (
+	KReverbParam_FilterBandwidth KreverbparamFilter = 15
+	KReverbParam_FilterEnable    KreverbparamFilter = 18
+	KReverbParam_FilterFrequency KreverbparamFilter = 14
+	KReverbParam_FilterGain      KreverbparamFilter = 16
+	KReverbParam_FilterType      KreverbparamFilter = 17
+)
+
+func (e KreverbparamFilter) String() string {
+	switch e {
+	case KReverbParam_FilterBandwidth:
+		return "KReverbParam_FilterBandwidth"
+	case KReverbParam_FilterEnable:
+		return "KReverbParam_FilterEnable"
+	case KReverbParam_FilterFrequency:
+		return "KReverbParam_FilterFrequency"
+	case KReverbParam_FilterGain:
+		return "KReverbParam_FilterGain"
+	case KReverbParam_FilterType:
+		return "KReverbParam_FilterType"
+	default:
+		return fmt.Sprintf("KreverbparamFilter(%d)", e)
+	}
+}
+
+type KsampledelayparamDelayframes uint32
+
+const (
+	KSampleDelayParam_DelayFrames KsampledelayparamDelayframes = 0
+)
+
+func (e KsampledelayparamDelayframes) String() string {
+	switch e {
+	case KSampleDelayParam_DelayFrames:
+		return "KSampleDelayParam_DelayFrames"
+	default:
+		return fmt.Sprintf("KsampledelayparamDelayframes(%d)", e)
+	}
+}
+
+type KsystemsoundidUserpreferredalert uint32
+
+const (
+	// KSystemSoundID_FlashScreen: On the desktop, use this constant with the AudioServicesPlayAlertSound(_:) function to display a flash of light on the screen.
+	KSystemSoundID_FlashScreen KsystemsoundidUserpreferredalert = 0xffe
+	// KSystemSoundID_UserPreferredAlert: On the desktop, use this constant with the AudioServicesPlayAlertSound(_:) function to play the alert specified in the Sound preference pane.
+	KSystemSoundID_UserPreferredAlert KsystemsoundidUserpreferredalert = 0x1000
+	// KUserPreferredAlert: A deprecated sound identifier.
+	KUserPreferredAlert KsystemsoundidUserpreferredalert = 4096
+)
+
+func (e KsystemsoundidUserpreferredalert) String() string {
+	switch e {
+	case KSystemSoundID_FlashScreen:
+		return "KSystemSoundID_FlashScreen"
+	case KSystemSoundID_UserPreferredAlert:
+		return "KSystemSoundID_UserPreferredAlert"
+	default:
+		return fmt.Sprintf("KsystemsoundidUserpreferredalert(%d)", e)
+	}
+}
+
+type KsystemsoundidVibrate uint32
+
+const (
+	// KSystemSoundID_Vibrate: On the iPhone, use this constant with the AudioServicesPlayAlertSound(_:) function to invoke a brief vibration.
+	KSystemSoundID_Vibrate KsystemsoundidVibrate = 0xfff
+)
+
+func (e KsystemsoundidVibrate) String() string {
+	switch e {
+	case KSystemSoundID_Vibrate:
+		return "KSystemSoundID_Vibrate"
+	default:
+		return fmt.Sprintf("KsystemsoundidVibrate(%d)", e)
+	}
+}
+
+type KvarispeedparamPlayback uint32
+
+const (
+	KVarispeedParam_PlaybackCents KvarispeedparamPlayback = 1
+	KVarispeedParam_PlaybackRate  KvarispeedparamPlayback = 0
+)
+
+func (e KvarispeedparamPlayback) String() string {
+	switch e {
+	case KVarispeedParam_PlaybackCents:
+		return "KVarispeedParam_PlaybackCents"
+	case KVarispeedParam_PlaybackRate:
+		return "KVarispeedParam_PlaybackRate"
+	default:
+		return fmt.Sprintf("KvarispeedparamPlayback(%d)", e)
 	}
 }
 
@@ -5802,14 +8353,3 @@ func (e MusicSequenceType) String() string {
 		return fmt.Sprintf("MusicSequenceType(%d)", e)
 	}
 }
-
-const (
-	// KSystemSoundID_FlashScreen: On the desktop, use this constant with the AudioServicesPlayAlertSound(_:) function to display a flash of light on the screen.
-	KSystemSoundID_FlashScreen SystemSoundID = 0xffe
-	// KSystemSoundID_UserPreferredAlert: On the desktop, use this constant with the AudioServicesPlayAlertSound(_:) function to play the alert specified in the Sound preference pane.
-	KSystemSoundID_UserPreferredAlert SystemSoundID = 0x1000
-	// KSystemSoundID_Vibrate: On the iPhone, use this constant with the AudioServicesPlayAlertSound(_:) function to invoke a brief vibration.
-	KSystemSoundID_Vibrate SystemSoundID = 0xfff
-	// KUserPreferredAlert: A deprecated sound identifier.
-	KUserPreferredAlert SystemSoundID = 4096
-)

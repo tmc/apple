@@ -82,13 +82,6 @@ func (ac AVPlayerItemClass) Alloc() AVPlayerItem {
 //   - [AVPlayerItem.CanPlaySlowForward]: A Boolean value that indicates whether the item can play slower than normal.
 //   - [AVPlayerItem.CanPlaySlowReverse]: A Boolean value that indicates whether the item can play slowly backward.
 //
-// # Setting playback boundaries
-//
-//   - [AVPlayerItem.ForwardPlaybackEndTime]: The time at which forward playback ends.
-//   - [AVPlayerItem.SetForwardPlaybackEndTime]
-//   - [AVPlayerItem.ReversePlaybackEndTime]: The time at which reverse playback ends.
-//   - [AVPlayerItem.SetReversePlaybackEndTime]
-//
 // # Stepping through media
 //
 //   - [AVPlayerItem.CanStepForward]: A Boolean value that indicates whether the item supports stepping forward.
@@ -97,8 +90,6 @@ func (ac AVPlayerItemClass) Alloc() AVPlayerItem {
 //
 // # Seeking through media
 //
-//   - [AVPlayerItem.SeekToTimeCompletionHandler]: Sets the current playback time to the specified time.
-//   - [AVPlayerItem.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler]: Sets the current playback time within a specified time bound and invokes the specified block when the seek operation completes or is interrupted.
 //   - [AVPlayerItem.SeekToDateCompletionHandler]: Sets the current playback time to the time specified by the date object.
 //   - [AVPlayerItem.CancelPendingSeeks]: Cancels any pending seek requests and invokes the corresponding completion handlers if present.
 //
@@ -131,9 +122,7 @@ func (ac AVPlayerItemClass) Alloc() AVPlayerItem {
 //
 // # Accessing timing information
 //
-//   - [AVPlayerItem.CurrentTime]: Returns the current time of the item.
 //   - [AVPlayerItem.CurrentDate]: Returns the current time of the item as a date.
-//   - [AVPlayerItem.Duration]: The duration of the item.
 //   - [AVPlayerItem.Timebase]: The timebase information for the item.
 //
 // # Determining available time ranges
@@ -168,9 +157,6 @@ func (ac AVPlayerItemClass) Alloc() AVPlayerItem {
 //
 //   - [AVPlayerItem.AutomaticallyPreservesTimeOffsetFromLive]: A Boolean value that indicates whether the player preserves its time offset from the live time after a buffering operation.
 //   - [AVPlayerItem.SetAutomaticallyPreservesTimeOffsetFromLive]
-//   - [AVPlayerItem.RecommendedTimeOffsetFromLive]: A recommended time offset from the live time based on observed network conditions.
-//   - [AVPlayerItem.ConfiguredTimeOffsetFromLive]: A time value that indicates the offset from the live time to start playback, or resume playback after a seek to positive infinity.
-//   - [AVPlayerItem.SetConfiguredTimeOffsetFromLive]
 //
 // # Configuring presentation
 //
@@ -287,13 +273,6 @@ func AVPlayerItemFromID(id objc.ID) AVPlayerItem {
 //   - [IAVPlayerItem.CanPlaySlowForward]: A Boolean value that indicates whether the item can play slower than normal.
 //   - [IAVPlayerItem.CanPlaySlowReverse]: A Boolean value that indicates whether the item can play slowly backward.
 //
-// # Setting playback boundaries
-//
-//   - [IAVPlayerItem.ForwardPlaybackEndTime]: The time at which forward playback ends.
-//   - [IAVPlayerItem.SetForwardPlaybackEndTime]
-//   - [IAVPlayerItem.ReversePlaybackEndTime]: The time at which reverse playback ends.
-//   - [IAVPlayerItem.SetReversePlaybackEndTime]
-//
 // # Stepping through media
 //
 //   - [IAVPlayerItem.CanStepForward]: A Boolean value that indicates whether the item supports stepping forward.
@@ -302,8 +281,6 @@ func AVPlayerItemFromID(id objc.ID) AVPlayerItem {
 //
 // # Seeking through media
 //
-//   - [IAVPlayerItem.SeekToTimeCompletionHandler]: Sets the current playback time to the specified time.
-//   - [IAVPlayerItem.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler]: Sets the current playback time within a specified time bound and invokes the specified block when the seek operation completes or is interrupted.
 //   - [IAVPlayerItem.SeekToDateCompletionHandler]: Sets the current playback time to the time specified by the date object.
 //   - [IAVPlayerItem.CancelPendingSeeks]: Cancels any pending seek requests and invokes the corresponding completion handlers if present.
 //
@@ -336,9 +313,7 @@ func AVPlayerItemFromID(id objc.ID) AVPlayerItem {
 //
 // # Accessing timing information
 //
-//   - [IAVPlayerItem.CurrentTime]: Returns the current time of the item.
 //   - [IAVPlayerItem.CurrentDate]: Returns the current time of the item as a date.
-//   - [IAVPlayerItem.Duration]: The duration of the item.
 //   - [IAVPlayerItem.Timebase]: The timebase information for the item.
 //
 // # Determining available time ranges
@@ -373,9 +348,6 @@ func AVPlayerItemFromID(id objc.ID) AVPlayerItem {
 //
 //   - [IAVPlayerItem.AutomaticallyPreservesTimeOffsetFromLive]: A Boolean value that indicates whether the player preserves its time offset from the live time after a buffering operation.
 //   - [IAVPlayerItem.SetAutomaticallyPreservesTimeOffsetFromLive]
-//   - [IAVPlayerItem.RecommendedTimeOffsetFromLive]: A recommended time offset from the live time based on observed network conditions.
-//   - [IAVPlayerItem.ConfiguredTimeOffsetFromLive]: A time value that indicates the offset from the live time to start playback, or resume playback after a seek to positive infinity.
-//   - [IAVPlayerItem.SetConfiguredTimeOffsetFromLive]
 //
 // # Configuring presentation
 //
@@ -487,15 +459,6 @@ type IAVPlayerItem interface {
 	// A Boolean value that indicates whether the item can play slowly backward.
 	CanPlaySlowReverse() bool
 
-	// Topic: Setting playback boundaries
-
-	// The time at which forward playback ends.
-	ForwardPlaybackEndTime() coremedia.CMTime
-	SetForwardPlaybackEndTime(value coremedia.CMTime)
-	// The time at which reverse playback ends.
-	ReversePlaybackEndTime() coremedia.CMTime
-	SetReversePlaybackEndTime(value coremedia.CMTime)
-
 	// Topic: Stepping through media
 
 	// A Boolean value that indicates whether the item supports stepping forward.
@@ -507,10 +470,6 @@ type IAVPlayerItem interface {
 
 	// Topic: Seeking through media
 
-	// Sets the current playback time to the specified time.
-	SeekToTimeCompletionHandler(time coremedia.CMTime, completionHandler BoolHandler)
-	// Sets the current playback time within a specified time bound and invokes the specified block when the seek operation completes or is interrupted.
-	SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler)
 	// Sets the current playback time to the time specified by the date object.
 	SeekToDateCompletionHandler(date foundation.NSDate, completionHandler BoolHandler) bool
 	// Cancels any pending seek requests and invokes the corresponding completion handlers if present.
@@ -559,12 +518,8 @@ type IAVPlayerItem interface {
 
 	// Topic: Accessing timing information
 
-	// Returns the current time of the item.
-	CurrentTime() coremedia.CMTime
 	// Returns the current time of the item as a date.
 	CurrentDate() foundation.NSDate
-	// The duration of the item.
-	Duration() coremedia.CMTime
 	// The timebase information for the item.
 	Timebase() coremedia.CMTimebaseRef
 
@@ -611,11 +566,6 @@ type IAVPlayerItem interface {
 	// A Boolean value that indicates whether the player preserves its time offset from the live time after a buffering operation.
 	AutomaticallyPreservesTimeOffsetFromLive() bool
 	SetAutomaticallyPreservesTimeOffsetFromLive(value bool)
-	// A recommended time offset from the live time based on observed network conditions.
-	RecommendedTimeOffsetFromLive() coremedia.CMTime
-	// A time value that indicates the offset from the live time to start playback, or resume playback after a seek to positive infinity.
-	ConfiguredTimeOffsetFromLive() coremedia.CMTime
-	SetConfiguredTimeOffsetFromLive(value coremedia.CMTime)
 
 	// Topic: Configuring presentation
 
@@ -684,8 +634,8 @@ type IAVPlayerItem interface {
 	PreferredPeakBitRate() float64
 	SetPreferredPeakBitRate(value float64)
 	// The duration the player should buffer media from the network ahead of the playhead to guard against playback disruption.
-	PreferredForwardBufferDuration() foundation.TimeInterval
-	SetPreferredForwardBufferDuration(value foundation.TimeInterval)
+	PreferredForwardBufferDuration() foundation.NSTimeInterval
+	SetPreferredForwardBufferDuration(value foundation.NSTimeInterval)
 	// A Boolean value that indicates whether the player item can use network resources to keep the playback state up to date while paused.
 	CanUseNetworkResourcesForLiveStreamingWhilePaused() bool
 	SetCanUseNetworkResourcesForLiveStreamingWhilePaused(value bool)
@@ -740,12 +690,8 @@ func NewAVPlayerItem() AVPlayerItem {
 	return rv
 }
 
-// Deprecated: Use [NewAVPlayerItem] instead.
-//
-//go:fix inline
-func NewPlayerItem() AVPlayerItem {
-	return NewAVPlayerItem()
-}
+// Deprecated: use NewAVPlayerItem instead.
+var NewPlayerItem = NewAVPlayerItem
 
 // Creates a player item for a specified asset.
 //
@@ -762,12 +708,8 @@ func NewAVPlayerItemWithAsset(asset IAVAsset) AVPlayerItem {
 	return AVPlayerItemFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerItemWithAsset] instead.
-//
-//go:fix inline
-func NewPlayerItemWithAsset(asset IAVAsset) AVPlayerItem {
-	return NewAVPlayerItemWithAsset(asset)
-}
+// Deprecated: use NewAVPlayerItemWithAsset instead.
+var NewPlayerItemWithAsset = NewAVPlayerItemWithAsset
 
 // Creates a player item with the specified asset and the asset keys to
 // automatically load.
@@ -797,12 +739,8 @@ func NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automa
 	return AVPlayerItemFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys] instead.
-//
-//go:fix inline
-func NewPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automaticallyLoadedAssetKeys []string) AVPlayerItem {
-	return NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset, automaticallyLoadedAssetKeys)
-}
+// Deprecated: use NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys instead.
+var NewPlayerItemWithAssetAutomaticallyLoadedAssetKeys = NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys
 
 // Creates a player item with a specified URL.
 //
@@ -832,12 +770,8 @@ func NewAVPlayerItemWithURL(URL foundation.NSURL) AVPlayerItem {
 	return AVPlayerItemFromID(rv)
 }
 
-// Deprecated: Use [NewAVPlayerItemWithURL] instead.
-//
-//go:fix inline
-func NewPlayerItemWithURL(URL foundation.NSURL) AVPlayerItem {
-	return NewAVPlayerItemWithURL(URL)
-}
+// Deprecated: use NewAVPlayerItemWithURL instead.
+var NewPlayerItemWithURL = NewAVPlayerItemWithURL
 
 // Creates a player item with a specified URL.
 //
@@ -924,76 +858,6 @@ func (p AVPlayerItem) StepByCount(stepCount int) {
 	objc.Send[struct{}](p.ID, objc.Sel("stepByCount:"), stepCount)
 }
 
-// Sets the current playback time to the specified time.
-//
-// time: The time to which to seek.
-//
-// completionHandler: The block to invoke when the seek operation has either been completed or
-// been interrupted. The block takes one argument:
-//
-// finished: Indicates whether the seek operation completed.
-//
-// # Discussion
-//
-// Use this method to seek to a specified time in the player item and be
-// notified when the operation completes. If the seek request completes
-// without being interrupted (either by another seek request or by any other
-// operation), the completion handler you provide is executed with the
-// `finished` parameter set to true.
-//
-// If another seek request is already in progress when you call this method,
-// the completion handler for the in-progress seek request is executed
-// immediately with the `finished` parameter set to false.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/seek(to:completionHandler:)-91gnw
-func (p AVPlayerItem) SeekToTimeCompletionHandler(time coremedia.CMTime, completionHandler BoolHandler) {
-	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:completionHandler:"), time, _block1)
-}
-
-// Sets the current playback time within a specified time bound and invokes
-// the specified block when the seek operation completes or is interrupted.
-//
-// time: The time to which to seek.
-//
-// toleranceBefore: The temporal tolerance before `time`.
-//
-// Pass [zero] to request sample accurate seeking (this may incur additional
-// decoding delay).
-//
-// toleranceAfter: The temporal tolerance after `time`.
-//
-// Pass [zero] to request sample accurate seeking (this may incur additional
-// decoding delay).
-//
-// completionHandler: The block to invoke when the seek operation has finished.
-//
-// # Discussion
-//
-// Use this method to seek to a specified time for the item.
-//
-// The time seeked to will be within the range `[time-toleranceBefore,
-// time+toleranceAfter]` and may differ from `time` for efficiency.
-//
-// Invoking this method with [positiveInfinity] for `toleranceBefore` and
-// `toleranceAfter` is the same as invoking
-// [AVPlayerItem.SeekToDateCompletionHandler] directly.
-//
-// Seeking is constrained by the collection of seekable time ranges. If you
-// seek to a time outside all of the seekable ranges, the seek will result in
-// a current time within the seekable ranges.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/seek(to:toleranceBefore:toleranceAfter:completionHandler:)
-//
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-// [positiveInfinity]: https://developer.apple.com/documentation/CoreMedia/CMTime/positiveInfinity
-//
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (p AVPlayerItem) SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler) {
-	_block3, _ := NewBoolBlock(completionHandler)
-	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
-}
-
 // Sets the current playback time to the time specified by the date object.
 //
 // date: The time to which to seek.
@@ -1021,7 +885,8 @@ func (p AVPlayerItem) SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(t
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/seek(to:completionHandler:)-1dibq
 func (p AVPlayerItem) SeekToDateCompletionHandler(date foundation.NSDate, completionHandler BoolHandler) bool {
-	_block1, _ := NewBoolBlock(completionHandler)
+	_block1, _cleanup1 := NewBoolBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[bool](p.ID, objc.Sel("seekToDate:completionHandler:"), date, _block1)
 	return rv
 }
@@ -1212,18 +1077,6 @@ func (p AVPlayerItem) SelectMediaOptionAutomaticallyInMediaSelectionGroup(mediaS
 	objc.Send[struct{}](p.ID, objc.Sel("selectMediaOptionAutomaticallyInMediaSelectionGroup:"), mediaSelectionGroup)
 }
 
-// Returns the current time of the item.
-//
-// # Return Value
-//
-// The current time of the item.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/currentTime()
-func (p AVPlayerItem) CurrentTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("currentTime"))
-	return coremedia.CMTime(rv)
-}
-
 // Returns the current time of the item as a date.
 //
 // # Return Value
@@ -1237,8 +1090,8 @@ func (p AVPlayerItem) CurrentTime() coremedia.CMTime {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/currentDate()
 func (p AVPlayerItem) CurrentDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("currentDate"))
-	return foundation.NSDateFromID(rv)
+	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("currentDate"))
+	return foundation.NSDate(rv)
 }
 
 // Returns an object that represents a snapshot of the network access log.
@@ -1358,7 +1211,8 @@ func (p AVPlayerItem) RemoveMediaDataCollector(collector IAVPlayerItemMediaDataC
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/requestContentAuthorizationAsynchronously(withTimeoutInterval:completionHandler:)
 func (p AVPlayerItem) RequestContentAuthorizationAsynchronouslyWithTimeoutIntervalCompletionHandler(timeoutInterval foundation.NSTimeInterval, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](p.ID, objc.Sel("requestContentAuthorizationAsynchronouslyWithTimeoutInterval:completionHandler:"), timeoutInterval, _block1)
 }
 
@@ -1501,8 +1355,8 @@ func (p AVPlayerItem) Status() AVPlayerItemStatus {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/error
 func (p AVPlayerItem) Error() foundation.NSError {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSError](p.ID, objc.Sel("error"))
+	return foundation.NSError(rv)
 }
 
 // A Boolean value that indicates whether the item can play in reverse.
@@ -1548,57 +1402,6 @@ func (p AVPlayerItem) CanPlaySlowForward() bool {
 func (p AVPlayerItem) CanPlaySlowReverse() bool {
 	rv := objc.Send[bool](p.ID, objc.Sel("canPlaySlowReverse"))
 	return rv
-}
-
-// The time at which forward playback ends.
-//
-// # Discussion
-//
-// The value indicates the time at which playback should end when the playback
-// rate is positive (see [AVPlayer]’s [AVPlayer.Rate] property).
-//
-// The default value is [invalid], which indicates that no end time for
-// forward playback is specified. In this case, the effective end time for
-// forward playback is the item’s duration.
-//
-// The value of this property has no effect on playback when the rate is
-// negative.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/forwardPlaybackEndTime
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (p AVPlayerItem) ForwardPlaybackEndTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("forwardPlaybackEndTime"))
-	return coremedia.CMTime(rv)
-}
-func (p AVPlayerItem) SetForwardPlaybackEndTime(value coremedia.CMTime) {
-	objc.Send[struct{}](p.ID, objc.Sel("setForwardPlaybackEndTime:"), value)
-}
-
-// The time at which reverse playback ends.
-//
-// # Discussion
-//
-// The value indicated the time at which playback should end when the playback
-// rate is negative (see [AVPlayer]’s [AVPlayer.Rate] property).
-//
-// The default value is [invalid], which indicates that no end time for
-// reverse playback is specified. In this case, the effective end time for
-// reverse playback is [zero].
-//
-// The value of this property has no effect on playback when the rate is
-// positive.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/reversePlaybackEndTime
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (p AVPlayerItem) ReversePlaybackEndTime() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("reversePlaybackEndTime"))
-	return coremedia.CMTime(rv)
-}
-func (p AVPlayerItem) SetReversePlaybackEndTime(value coremedia.CMTime) {
-	objc.Send[struct{}](p.ID, objc.Sel("setReversePlaybackEndTime:"), value)
 }
 
 // A Boolean value that indicates whether the item supports stepping forward.
@@ -1721,33 +1524,6 @@ func (p AVPlayerItem) SetAutomaticallyHandlesInterstitialEvents(value bool) {
 func (p AVPlayerItem) TemplatePlayerItem() IAVPlayerItem {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("templatePlayerItem"))
 	return AVPlayerItemFromID(objc.ID(rv))
-}
-
-// The duration of the item.
-//
-// # Discussion
-//
-// This property indicates the duration of the item, not considering either
-// its [AVPlayerItem.ForwardPlaybackEndTime] or
-// [AVPlayerItem.ReversePlaybackEndTime].
-//
-// The system reports the value of this property as [indefinite] until it
-// loads the duration of the underlying asset. There are two ways to make sure
-// you don’t access the value of duration until the system makes it
-// available:
-//
-// - Wait until the [AVPlayerItem.Status] of the player item is
-// [AVPlayerItemStatusReadyToPlay]. - Register for key-value observation of
-// the property and request the initial value. If the system reports the
-// initial value as [indefinite], wait for the player item to notify you when
-// [AVPlayerItem.Duration] becomes available.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/duration
-//
-// [indefinite]: https://developer.apple.com/documentation/CoreMedia/CMTime/indefinite
-func (p AVPlayerItem) Duration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("duration"))
-	return coremedia.CMTime(rv)
 }
 
 // The timebase information for the item.
@@ -1922,39 +1698,6 @@ func (p AVPlayerItem) AutomaticallyPreservesTimeOffsetFromLive() bool {
 }
 func (p AVPlayerItem) SetAutomaticallyPreservesTimeOffsetFromLive(value bool) {
 	objc.Send[struct{}](p.ID, objc.Sel("setAutomaticallyPreservesTimeOffsetFromLive:"), value)
-}
-
-// A recommended time offset from the live time based on observed network
-// conditions.
-//
-// # Discussion
-//
-// For nonlive stream content, the value is [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/recommendedTimeOffsetFromLive
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (p AVPlayerItem) RecommendedTimeOffsetFromLive() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("recommendedTimeOffsetFromLive"))
-	return coremedia.CMTime(rv)
-}
-
-// A time value that indicates the offset from the live time to start
-// playback, or resume playback after a seek to positive infinity.
-//
-// # Discussion
-//
-// For nonlive stream content, the value is [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/configuredTimeOffsetFromLive
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (p AVPlayerItem) ConfiguredTimeOffsetFromLive() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("configuredTimeOffsetFromLive"))
-	return coremedia.CMTime(rv)
-}
-func (p AVPlayerItem) SetConfiguredTimeOffsetFromLive(value coremedia.CMTime) {
-	objc.Send[struct{}](p.ID, objc.Sel("setConfiguredTimeOffsetFromLive:"), value)
 }
 
 // The size at which the visual portion of the item is presented by the
@@ -2226,11 +1969,11 @@ func (p AVPlayerItem) SetPreferredPeakBitRate(value float64) {
 // will increase demand on system resources.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/preferredForwardBufferDuration
-func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.TimeInterval {
+func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("preferredForwardBufferDuration"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.TimeInterval) {
+func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPreferredForwardBufferDuration:"), value)
 }
 
@@ -2377,15 +2120,6 @@ func (p AVPlayerItem) InterstitialEventIdentifier() string {
 	return foundation.NSStringFromID(rv).String()
 }
 
-// InterstitialEventIdentifierChecked calls InterstitialEventIdentifier if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (p AVPlayerItem) InterstitialEventIdentifierChecked() (string, error) {
-	if !objc.RespondsToSelector(p.ID, objc.Sel("interstitialEventIdentifier")) {
-		return "", &objc.UnrecognizedSelectorError{Selector: "interstitialEventIdentifier"}
-	}
-	return p.InterstitialEventIdentifier(), nil
-}
-
 // An array of the most recently encountered timed metadata.
 //
 // # Return Value
@@ -2408,39 +2142,9 @@ func (p AVPlayerItem) TimedMetadata() []AVMetadataItem {
 
 // Protocol methods for AVMetricEventStreamPublisher
 
-// SeekToTime is a synchronous wrapper around [AVPlayerItem.SeekToTimeCompletionHandler].
+// SeekToDateSync is a synchronous wrapper around [AVPlayerItem.SeekToDateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (p AVPlayerItem) SeekToTime(ctx context.Context, time coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToTimeCompletionHandler(time, func(val bool) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
-	}
-}
-
-// SeekToTimeToleranceBeforeToleranceAfter is a synchronous wrapper around [AVPlayerItem.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p AVPlayerItem) SeekToTimeToleranceBeforeToleranceAfter(ctx context.Context, time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
-	}
-}
-
-// SeekToDate is a synchronous wrapper around [AVPlayerItem.SeekToDateCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p AVPlayerItem) SeekToDate(ctx context.Context, date foundation.NSDate) (bool, error) {
+func (p AVPlayerItem) SeekToDateSync(ctx context.Context, date foundation.NSDate) (bool, error) {
 	done := make(chan bool, 1)
 	p.SeekToDateCompletionHandler(date, func(val bool) {
 		done <- val

@@ -46,11 +46,7 @@ func (mc MPSNDArrayUnaryKernelClass) Alloc() MPSNDArrayUnaryKernel {
 
 // # Instance Properties
 //
-//   - [MPSNDArrayUnaryKernel.DilationRates]
 //   - [MPSNDArrayUnaryKernel.EdgeMode]
-//   - [MPSNDArrayUnaryKernel.KernelSizes]
-//   - [MPSNDArrayUnaryKernel.Offsets]
-//   - [MPSNDArrayUnaryKernel.Strides]
 //
 // # Instance Methods
 //
@@ -76,11 +72,7 @@ func MPSNDArrayUnaryKernelFromID(id objc.ID) MPSNDArrayUnaryKernel {
 //
 // # Instance Properties
 //
-//   - [IMPSNDArrayUnaryKernel.DilationRates]
 //   - [IMPSNDArrayUnaryKernel.EdgeMode]
-//   - [IMPSNDArrayUnaryKernel.KernelSizes]
-//   - [IMPSNDArrayUnaryKernel.Offsets]
-//   - [IMPSNDArrayUnaryKernel.Strides]
 //
 // # Instance Methods
 //
@@ -95,11 +87,7 @@ type IMPSNDArrayUnaryKernel interface {
 
 	// Topic: Instance Properties
 
-	DilationRates() MPSNDArraySizes
 	EdgeMode() MPSImageEdgeMode
-	KernelSizes() MPSNDArraySizes
-	Offsets() MPSNDArrayOffsets
-	Strides() MPSNDArrayOffsets
 
 	// Topic: Instance Methods
 
@@ -128,12 +116,8 @@ func NewMPSNDArrayUnaryKernel() MPSNDArrayUnaryKernel {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNDArrayUnaryKernel] instead.
-//
-//go:fix inline
-func NewNDArrayUnaryKernel() MPSNDArrayUnaryKernel {
-	return NewMPSNDArrayUnaryKernel()
-}
+// Deprecated: use NewMPSNDArrayUnaryKernel instead.
+var NewNDArrayUnaryKernel = NewMPSNDArrayUnaryKernel
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayUnaryKernel {
@@ -142,12 +126,8 @@ func NewMPSNDArrayUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayU
 	return MPSNDArrayUnaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayUnaryKernelWithCoder] instead.
-//
-//go:fix inline
-func NewNDArrayUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayUnaryKernel {
-	return NewMPSNDArrayUnaryKernelWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNDArrayUnaryKernelWithCoder instead.
+var NewNDArrayUnaryKernelWithCoder = NewMPSNDArrayUnaryKernelWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/init(coder:device:)
 func NewMPSNDArrayUnaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayUnaryKernel {
@@ -156,12 +136,8 @@ func NewMPSNDArrayUnaryKernelWithCoderDevice(coder foundation.INSCoder, device m
 	return MPSNDArrayUnaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayUnaryKernelWithCoderDevice] instead.
-//
-//go:fix inline
-func NewNDArrayUnaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayUnaryKernel {
-	return NewMPSNDArrayUnaryKernelWithCoderDevice(coder, device)
-}
+// Deprecated: use NewMPSNDArrayUnaryKernelWithCoderDevice instead.
+var NewNDArrayUnaryKernelWithCoderDevice = NewMPSNDArrayUnaryKernelWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/init(device:)
 func NewMPSNDArrayUnaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayUnaryKernel {
@@ -170,12 +146,8 @@ func NewMPSNDArrayUnaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayUnaryK
 	return MPSNDArrayUnaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayUnaryKernelWithDevice] instead.
-//
-//go:fix inline
-func NewNDArrayUnaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayUnaryKernel {
-	return NewMPSNDArrayUnaryKernelWithDevice(device)
-}
+// Deprecated: use NewMPSNDArrayUnaryKernelWithDevice instead.
+var NewNDArrayUnaryKernelWithDevice = NewMPSNDArrayUnaryKernelWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayUnaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayUnaryKernel {
@@ -184,12 +156,8 @@ func NewMPSNDArrayUnaryKernelWithDeviceSourceCount(device metal.MTLDevice, count
 	return MPSNDArrayUnaryKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayUnaryKernelWithDeviceSourceCount] instead.
-//
-//go:fix inline
-func NewNDArrayUnaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayUnaryKernel {
-	return NewMPSNDArrayUnaryKernelWithDeviceSourceCount(device, count)
-}
+// Deprecated: use NewMPSNDArrayUnaryKernelWithDeviceSourceCount instead.
+var NewNDArrayUnaryKernelWithDeviceSourceCount = NewMPSNDArrayUnaryKernelWithDeviceSourceCount
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/encode(to:sourceArray:)
 func (n MPSNDArrayUnaryKernel) EncodeToCommandBufferSourceArray(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray) IMPSNDArray {
@@ -213,32 +181,8 @@ func (n MPSNDArrayUnaryKernel) EncodeToCommandBufferSourceArrayResultStateOutput
 	return MPSNDArrayFromID(rv)
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/dilationRates
-func (n MPSNDArrayUnaryKernel) DilationRates() MPSNDArraySizes {
-	rv := objc.Send[MPSNDArraySizes](n.ID, objc.Sel("dilationRates"))
-	return MPSNDArraySizes(rv)
-}
-
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/edgeMode
 func (n MPSNDArrayUnaryKernel) EdgeMode() MPSImageEdgeMode {
 	rv := objc.Send[MPSImageEdgeMode](n.ID, objc.Sel("edgeMode"))
 	return MPSImageEdgeMode(rv)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/kernelSizes
-func (n MPSNDArrayUnaryKernel) KernelSizes() MPSNDArraySizes {
-	rv := objc.Send[MPSNDArraySizes](n.ID, objc.Sel("kernelSizes"))
-	return MPSNDArraySizes(rv)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/offsets
-func (n MPSNDArrayUnaryKernel) Offsets() MPSNDArrayOffsets {
-	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("offsets"))
-	return MPSNDArrayOffsets(rv)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/strides
-func (n MPSNDArrayUnaryKernel) Strides() MPSNDArrayOffsets {
-	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("strides"))
-	return MPSNDArrayOffsets(rv)
 }

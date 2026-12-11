@@ -104,12 +104,8 @@ func NewAVMetadataBodyObject() AVMetadataBodyObject {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetadataBodyObject] instead.
-//
-//go:fix inline
-func NewMetadataBodyObject() AVMetadataBodyObject {
-	return NewAVMetadataBodyObject()
-}
+// Deprecated: use NewAVMetadataBodyObject instead.
+var NewMetadataBodyObject = NewAVMetadataBodyObject
 
 // An integer value that defines the unique identifier of an object in a
 // picture.

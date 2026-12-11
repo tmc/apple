@@ -275,9 +275,9 @@ type INSFont interface {
 	// The x-height of the font.
 	XHeight() float64
 	// Returns the nominal spacing for the given glyph—the distance the current point moves after showing the glyph—accounting for the receiver’s size.
-	AdvancementForCGGlyph(glyph coregraphics.CGGlyph) corefoundation.CGSize
+	AdvancementForCGGlyph(glyph unsafe.Pointer) corefoundation.CGSize
 	// Returns the bounding rectangle for the specified glyph, scaled to the receiver’s size.
-	BoundingRectForCGGlyph(glyph coregraphics.CGGlyph) corefoundation.CGRect
+	BoundingRectForCGGlyph(glyph unsafe.Pointer) corefoundation.CGRect
 	// Returns an array of the advancements for the specified glyphs rendered by the receiver.
 	GetAdvancementsForCGGlyphsCount(advancements foundation.NSSizeArray, glyphs []coregraphics.CGGlyph, glyphCount uint)
 	// Returns an array of the bounding rectangles for the specified glyphs rendered by the receiver.
@@ -607,7 +607,7 @@ func (f NSFont) FontWithSize(fontSize float64) INSFont {
 // is either strictly horizontal or strictly vertical.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/advancement(forCGGlyph:)
-func (f NSFont) AdvancementForCGGlyph(glyph coregraphics.CGGlyph) corefoundation.CGSize {
+func (f NSFont) AdvancementForCGGlyph(glyph unsafe.Pointer) corefoundation.CGSize {
 	rv := objc.Send[corefoundation.CGSize](f.ID, objc.Sel("advancementForCGGlyph:"), glyph)
 	return corefoundation.CGSize(rv)
 }
@@ -623,7 +623,7 @@ func (f NSFont) AdvancementForCGGlyph(glyph coregraphics.CGGlyph) corefoundation
 // font instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/boundingRect(forCGGlyph:)
-func (f NSFont) BoundingRectForCGGlyph(glyph coregraphics.CGGlyph) corefoundation.CGRect {
+func (f NSFont) BoundingRectForCGGlyph(glyph unsafe.Pointer) corefoundation.CGRect {
 	rv := objc.Send[corefoundation.CGRect](f.ID, objc.Sel("boundingRectForCGGlyph:"), glyph)
 	return corefoundation.CGRect(rv)
 }

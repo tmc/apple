@@ -148,12 +148,8 @@ func NewAVCaptureExternalDisplayConfigurator() AVCaptureExternalDisplayConfigura
 	return rv
 }
 
-// Deprecated: Use [NewAVCaptureExternalDisplayConfigurator] instead.
-//
-//go:fix inline
-func NewCaptureExternalDisplayConfigurator() AVCaptureExternalDisplayConfigurator {
-	return NewAVCaptureExternalDisplayConfigurator()
-}
+// Deprecated: use NewAVCaptureExternalDisplayConfigurator instead.
+var NewCaptureExternalDisplayConfigurator = NewAVCaptureExternalDisplayConfigurator
 
 // An external display configurator instance that attempts to synchronize the
 // preview layer configuration with the device capture configuration.
@@ -190,12 +186,8 @@ func NewAVCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration(
 	return AVCaptureExternalDisplayConfiguratorFromID(rv)
 }
 
-// Deprecated: Use [NewAVCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration] instead.
-//
-//go:fix inline
-func NewCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration(device IAVCaptureDevice, previewLayer quartzcore.CALayer, configuration IAVCaptureExternalDisplayConfiguration) AVCaptureExternalDisplayConfigurator {
-	return NewAVCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration(device, previewLayer, configuration)
-}
+// Deprecated: use NewAVCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration instead.
+var NewCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration = NewAVCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration
 
 // An external display configurator instance that attempts to synchronize the
 // preview layer configuration with the device capture configuration.
@@ -311,8 +303,8 @@ func (c AVCaptureExternalDisplayConfigurator) IsActive() bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureExternalDisplayConfigurator/previewLayer
 func (c AVCaptureExternalDisplayConfigurator) PreviewLayer() quartzcore.CALayer {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("previewLayer"))
-	return quartzcore.CALayerFromID(objc.ID(rv))
+	rv := objc.Send[quartzcore.CALayer](c.ID, objc.Sel("previewLayer"))
+	return quartzcore.CALayer(rv)
 }
 
 // Whether the external display supports matching frame rate to a capture

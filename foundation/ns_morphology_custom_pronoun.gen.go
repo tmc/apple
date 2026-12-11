@@ -148,12 +148,8 @@ func NewNSMorphologyCustomPronoun() NSMorphologyCustomPronoun {
 	return rv
 }
 
-// Deprecated: Use [NewNSMorphologyCustomPronoun] instead.
-//
-//go:fix inline
-func NewMorphologyCustomPronoun() NSMorphologyCustomPronoun {
-	return NewNSMorphologyCustomPronoun()
-}
+// Deprecated: use NewNSMorphologyCustomPronoun instead.
+var NewMorphologyCustomPronoun = NewNSMorphologyCustomPronoun
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func (m NSMorphologyCustomPronoun) InitWithCoder(coder INSCoder) NSMorphologyCustomPronoun {

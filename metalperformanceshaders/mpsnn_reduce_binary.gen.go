@@ -45,13 +45,6 @@ func (mc MPSNNReduceBinaryClass) Alloc() MPSNNReduceBinary {
 
 // The base class for binary reduction filters.
 //
-// # Instance Properties
-//
-//   - [MPSNNReduceBinary.PrimarySourceClipRect]
-//   - [MPSNNReduceBinary.SetPrimarySourceClipRect]
-//   - [MPSNNReduceBinary.SecondarySourceClipRect]
-//   - [MPSNNReduceBinary.SetSecondarySourceClipRect]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceBinary
 type MPSNNReduceBinary struct {
 	MPSCNNBinaryKernel
@@ -69,23 +62,9 @@ func MPSNNReduceBinaryFromID(id objc.ID) MPSNNReduceBinary {
 
 // An interface definition for the [MPSNNReduceBinary] class.
 //
-// # Instance Properties
-//
-//   - [IMPSNNReduceBinary.PrimarySourceClipRect]
-//   - [IMPSNNReduceBinary.SetPrimarySourceClipRect]
-//   - [IMPSNNReduceBinary.SecondarySourceClipRect]
-//   - [IMPSNNReduceBinary.SetSecondarySourceClipRect]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceBinary
 type IMPSNNReduceBinary interface {
 	IMPSCNNBinaryKernel
-
-	// Topic: Instance Properties
-
-	PrimarySourceClipRect() metal.MTLRegion
-	SetPrimarySourceClipRect(value metal.MTLRegion)
-	SecondarySourceClipRect() metal.MTLRegion
-	SetSecondarySourceClipRect(value metal.MTLRegion)
 }
 
 // Init initializes the instance.
@@ -107,12 +86,8 @@ func NewMPSNNReduceBinary() MPSNNReduceBinary {
 	return rv
 }
 
-// Deprecated: Use [NewMPSNNReduceBinary] instead.
-//
-//go:fix inline
-func NewReduceBinary() MPSNNReduceBinary {
-	return NewMPSNNReduceBinary()
-}
+// Deprecated: use NewMPSNNReduceBinary instead.
+var NewReduceBinary = NewMPSNNReduceBinary
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceBinaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceBinary {
@@ -121,12 +96,8 @@ func NewMPSNNReduceBinaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceBina
 	return MPSNNReduceBinaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceBinaryWithCoder] instead.
-//
-//go:fix inline
-func NewReduceBinaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceBinary {
-	return NewMPSNNReduceBinaryWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSNNReduceBinaryWithCoder instead.
+var NewReduceBinaryWithCoder = NewMPSNNReduceBinaryWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
 func NewMPSNNReduceBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceBinary {
@@ -135,12 +106,8 @@ func NewMPSNNReduceBinaryWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSNNReduceBinaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceBinaryWithCoderDevice] instead.
-//
-//go:fix inline
-func NewReduceBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceBinary {
-	return NewMPSNNReduceBinaryWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSNNReduceBinaryWithCoderDevice instead.
+var NewReduceBinaryWithCoderDevice = NewMPSNNReduceBinaryWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(device:)
 func NewMPSNNReduceBinaryWithDevice(device metal.MTLDevice) MPSNNReduceBinary {
@@ -149,27 +116,5 @@ func NewMPSNNReduceBinaryWithDevice(device metal.MTLDevice) MPSNNReduceBinary {
 	return MPSNNReduceBinaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNNReduceBinaryWithDevice] instead.
-//
-//go:fix inline
-func NewReduceBinaryWithDevice(device metal.MTLDevice) MPSNNReduceBinary {
-	return NewMPSNNReduceBinaryWithDevice(device)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceBinary/primarySourceClipRect
-func (r MPSNNReduceBinary) PrimarySourceClipRect() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](r.ID, objc.Sel("primarySourceClipRect"))
-	return metal.MTLRegion(rv)
-}
-func (r MPSNNReduceBinary) SetPrimarySourceClipRect(value metal.MTLRegion) {
-	objc.Send[struct{}](r.ID, objc.Sel("setPrimarySourceClipRect:"), value)
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceBinary/secondarySourceClipRect
-func (r MPSNNReduceBinary) SecondarySourceClipRect() metal.MTLRegion {
-	rv := objc.Send[metal.MTLRegion](r.ID, objc.Sel("secondarySourceClipRect"))
-	return metal.MTLRegion(rv)
-}
-func (r MPSNNReduceBinary) SetSecondarySourceClipRect(value metal.MTLRegion) {
-	objc.Send[struct{}](r.ID, objc.Sel("setSecondarySourceClipRect:"), value)
-}
+// Deprecated: use NewMPSNNReduceBinaryWithDevice instead.
+var NewReduceBinaryWithDevice = NewMPSNNReduceBinaryWithDevice

@@ -50,11 +50,6 @@ func (mc MPSCNNPoolingGradientClass) Alloc() MPSCNNPoolingGradient {
 //   - [MPSCNNPoolingGradient.InitWithDeviceKernelWidthKernelHeight]
 //   - [MPSCNNPoolingGradient.InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY]
 //
-// # Instance Properties
-//
-//   - [MPSCNNPoolingGradient.SourceSize]
-//   - [MPSCNNPoolingGradient.SetSourceSize]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient
 type MPSCNNPoolingGradient struct {
 	MPSCNNGradientKernel
@@ -77,11 +72,6 @@ func MPSCNNPoolingGradientFromID(id objc.ID) MPSCNNPoolingGradient {
 //   - [IMPSCNNPoolingGradient.InitWithDeviceKernelWidthKernelHeight]
 //   - [IMPSCNNPoolingGradient.InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY]
 //
-// # Instance Properties
-//
-//   - [IMPSCNNPoolingGradient.SourceSize]
-//   - [IMPSCNNPoolingGradient.SetSourceSize]
-//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient
 type IMPSCNNPoolingGradient interface {
 	IMPSCNNGradientKernel
@@ -90,11 +80,6 @@ type IMPSCNNPoolingGradient interface {
 
 	InitWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingGradient
 	InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingGradient
-
-	// Topic: Instance Properties
-
-	SourceSize() metal.MTLSize
-	SetSourceSize(value metal.MTLSize)
 }
 
 // Init initializes the instance.
@@ -116,12 +101,8 @@ func NewMPSCNNPoolingGradient() MPSCNNPoolingGradient {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNPoolingGradient] instead.
-//
-//go:fix inline
-func NewCNNPoolingGradient() MPSCNNPoolingGradient {
-	return NewMPSCNNPoolingGradient()
-}
+// Deprecated: use NewMPSCNNPoolingGradient instead.
+var NewCNNPoolingGradient = NewMPSCNNPoolingGradient
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNPoolingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingGradient {
@@ -130,12 +111,8 @@ func NewMPSCNNPoolingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPooli
 	return MPSCNNPoolingGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingGradientWithCoder] instead.
-//
-//go:fix inline
-func NewCNNPoolingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingGradient {
-	return NewMPSCNNPoolingGradientWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNPoolingGradientWithCoder instead.
+var NewCNNPoolingGradientWithCoder = NewMPSCNNPoolingGradientWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(coder:device:)
 func NewMPSCNNPoolingGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingGradient {
@@ -144,12 +121,8 @@ func NewMPSCNNPoolingGradientWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSCNNPoolingGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingGradientWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNPoolingGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingGradient {
-	return NewMPSCNNPoolingGradientWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNPoolingGradientWithCoderDevice instead.
+var NewCNNPoolingGradientWithCoderDevice = NewMPSCNNPoolingGradientWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNPoolingGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingGradient {
@@ -158,12 +131,8 @@ func NewMPSCNNPoolingGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingGra
 	return MPSCNNPoolingGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingGradientWithDevice] instead.
-//
-//go:fix inline
-func NewCNNPoolingGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingGradient {
-	return NewMPSCNNPoolingGradientWithDevice(device)
-}
+// Deprecated: use NewMPSCNNPoolingGradientWithDevice instead.
+var NewCNNPoolingGradientWithDevice = NewMPSCNNPoolingGradientWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(device:kernelWidth:kernelHeight:)
 func NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingGradient {
@@ -172,12 +141,8 @@ func NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeight(device metal.MTLD
 	return MPSCNNPoolingGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeight] instead.
-//
-//go:fix inline
-func NewCNNPoolingGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingGradient {
-	return NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
-}
+// Deprecated: use NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeight instead.
+var NewCNNPoolingGradientWithDeviceKernelWidthKernelHeight = NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeight
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
 func NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingGradient {
@@ -186,12 +151,8 @@ func NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStr
 	return MPSCNNPoolingGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
-//
-//go:fix inline
-func NewCNNPoolingGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingGradient {
-	return NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
-}
+// Deprecated: use NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY instead.
+var NewCNNPoolingGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY = NewMPSCNNPoolingGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(device:kernelWidth:kernelHeight:)
 func (c MPSCNNPoolingGradient) InitWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingGradient {
@@ -203,13 +164,4 @@ func (c MPSCNNPoolingGradient) InitWithDeviceKernelWidthKernelHeight(device meta
 func (c MPSCNNPoolingGradient) InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingGradient {
 	rv := objc.Send[MPSCNNPoolingGradient](c.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return rv
-}
-
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/sourceSize
-func (c MPSCNNPoolingGradient) SourceSize() metal.MTLSize {
-	rv := objc.Send[metal.MTLSize](c.ID, objc.Sel("sourceSize"))
-	return metal.MTLSize(rv)
-}
-func (c MPSCNNPoolingGradient) SetSourceSize(value metal.MTLSize) {
-	objc.Send[struct{}](c.ID, objc.Sel("setSourceSize:"), value)
 }

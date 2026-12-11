@@ -387,12 +387,8 @@ func NewSKPhysicsBody() SKPhysicsBody {
 	return rv
 }
 
-// Deprecated: Use [NewSKPhysicsBody] instead.
-//
-//go:fix inline
-func NewPhysicsBody() SKPhysicsBody {
-	return NewSKPhysicsBody()
-}
+// Deprecated: use NewSKPhysicsBody instead.
+var NewPhysicsBody = NewSKPhysicsBody
 
 // Creates a physics body that’s shaped like a union of the argument physics
 // bodies.
@@ -424,12 +420,8 @@ func NewSKPhysicsBodyWithBodies(bodies []SKPhysicsBody) SKPhysicsBody {
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithBodies] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithBodies(bodies []SKPhysicsBody) SKPhysicsBody {
-	return NewSKPhysicsBodyWithBodies(bodies)
-}
+// Deprecated: use NewSKPhysicsBodyWithBodies instead.
+var NewPhysicsBodyWithBodies = NewSKPhysicsBodyWithBodies
 
 // Creates a circular physics body centered on the owning node’s origin.
 //
@@ -459,12 +451,8 @@ func NewSKPhysicsBodyWithCircleOfRadius(r float64) SKPhysicsBody {
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithCircleOfRadius] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithCircleOfRadius(r float64) SKPhysicsBody {
-	return NewSKPhysicsBodyWithCircleOfRadius(r)
-}
+// Deprecated: use NewSKPhysicsBodyWithCircleOfRadius instead.
+var NewPhysicsBodyWithCircleOfRadius = NewSKPhysicsBodyWithCircleOfRadius
 
 // Creates a circular physics body centered on an arbitrary point.
 //
@@ -482,12 +470,8 @@ func NewSKPhysicsBodyWithCircleOfRadiusCenter(r float64, center corefoundation.C
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithCircleOfRadiusCenter] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithCircleOfRadiusCenter(r float64, center corefoundation.CGPoint) SKPhysicsBody {
-	return NewSKPhysicsBodyWithCircleOfRadiusCenter(r, center)
-}
+// Deprecated: use NewSKPhysicsBodyWithCircleOfRadiusCenter instead.
+var NewPhysicsBodyWithCircleOfRadiusCenter = NewSKPhysicsBodyWithCircleOfRadiusCenter
 
 // Creates an edge chain from a path.
 //
@@ -510,12 +494,8 @@ func NewSKPhysicsBodyWithEdgeChainFromPath(path coregraphics.CGPathRef) SKPhysic
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithEdgeChainFromPath] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithEdgeChainFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
-	return NewSKPhysicsBodyWithEdgeChainFromPath(path)
-}
+// Deprecated: use NewSKPhysicsBodyWithEdgeChainFromPath instead.
+var NewPhysicsBodyWithEdgeChainFromPath = NewSKPhysicsBodyWithEdgeChainFromPath
 
 // Creates an edge between two points.
 //
@@ -539,12 +519,8 @@ func NewSKPhysicsBodyWithEdgeFromPointToPoint(p1 corefoundation.CGPoint, p2 core
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithEdgeFromPointToPoint] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithEdgeFromPointToPoint(p1 corefoundation.CGPoint, p2 corefoundation.CGPoint) SKPhysicsBody {
-	return NewSKPhysicsBodyWithEdgeFromPointToPoint(p1, p2)
-}
+// Deprecated: use NewSKPhysicsBodyWithEdgeFromPointToPoint instead.
+var NewPhysicsBodyWithEdgeFromPointToPoint = NewSKPhysicsBodyWithEdgeFromPointToPoint
 
 // Creates an edge loop from a path.
 //
@@ -570,12 +546,8 @@ func NewSKPhysicsBodyWithEdgeLoopFromPath(path coregraphics.CGPathRef) SKPhysics
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithEdgeLoopFromPath] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithEdgeLoopFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
-	return NewSKPhysicsBodyWithEdgeLoopFromPath(path)
-}
+// Deprecated: use NewSKPhysicsBodyWithEdgeLoopFromPath instead.
+var NewPhysicsBodyWithEdgeLoopFromPath = NewSKPhysicsBodyWithEdgeLoopFromPath
 
 // Creates an edge loop from a rectangle.
 //
@@ -598,12 +570,8 @@ func NewSKPhysicsBodyWithEdgeLoopFromRect(rect corefoundation.CGRect) SKPhysicsB
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithEdgeLoopFromRect] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithEdgeLoopFromRect(rect corefoundation.CGRect) SKPhysicsBody {
-	return NewSKPhysicsBodyWithEdgeLoopFromRect(rect)
-}
+// Deprecated: use NewSKPhysicsBodyWithEdgeLoopFromRect instead.
+var NewPhysicsBodyWithEdgeLoopFromRect = NewSKPhysicsBodyWithEdgeLoopFromRect
 
 // Creates a polygonal physics body.
 //
@@ -621,12 +589,8 @@ func NewSKPhysicsBodyWithPolygonFromPath(path coregraphics.CGPathRef) SKPhysicsB
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithPolygonFromPath] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithPolygonFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
-	return NewSKPhysicsBodyWithPolygonFromPath(path)
-}
+// Deprecated: use NewSKPhysicsBodyWithPolygonFromPath instead.
+var NewPhysicsBodyWithPolygonFromPath = NewSKPhysicsBodyWithPolygonFromPath
 
 // Creates a rectangular physics body centered on the owning node’s origin.
 //
@@ -642,12 +606,8 @@ func NewSKPhysicsBodyWithRectangleOfSize(s corefoundation.CGSize) SKPhysicsBody 
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithRectangleOfSize] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithRectangleOfSize(s corefoundation.CGSize) SKPhysicsBody {
-	return NewSKPhysicsBodyWithRectangleOfSize(s)
-}
+// Deprecated: use NewSKPhysicsBodyWithRectangleOfSize instead.
+var NewPhysicsBodyWithRectangleOfSize = NewSKPhysicsBodyWithRectangleOfSize
 
 // Creates a rectangular physics body centered on an arbitrary point.
 //
@@ -665,12 +625,8 @@ func NewSKPhysicsBodyWithRectangleOfSizeCenter(s corefoundation.CGSize, center c
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithRectangleOfSizeCenter] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithRectangleOfSizeCenter(s corefoundation.CGSize, center corefoundation.CGPoint) SKPhysicsBody {
-	return NewSKPhysicsBodyWithRectangleOfSizeCenter(s, center)
-}
+// Deprecated: use NewSKPhysicsBodyWithRectangleOfSizeCenter instead.
+var NewPhysicsBodyWithRectangleOfSizeCenter = NewSKPhysicsBodyWithRectangleOfSizeCenter
 
 // Creates a physics body from the contents of a texture, capturing only the
 // texels that exceed a specified transparency value.
@@ -702,12 +658,8 @@ func NewSKPhysicsBodyWithTextureAlphaThresholdSize(texture ISKTexture, alphaThre
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithTextureAlphaThresholdSize] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithTextureAlphaThresholdSize(texture ISKTexture, alphaThreshold float32, size corefoundation.CGSize) SKPhysicsBody {
-	return NewSKPhysicsBodyWithTextureAlphaThresholdSize(texture, alphaThreshold, size)
-}
+// Deprecated: use NewSKPhysicsBodyWithTextureAlphaThresholdSize instead.
+var NewPhysicsBodyWithTextureAlphaThresholdSize = NewSKPhysicsBodyWithTextureAlphaThresholdSize
 
 // Creates a physics body from the contents of a texture.
 //
@@ -735,12 +687,8 @@ func NewSKPhysicsBodyWithTextureSize(texture ISKTexture, size corefoundation.CGS
 	return SKPhysicsBodyFromID(rv)
 }
 
-// Deprecated: Use [NewSKPhysicsBodyWithTextureSize] instead.
-//
-//go:fix inline
-func NewPhysicsBodyWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKPhysicsBody {
-	return NewSKPhysicsBodyWithTextureSize(texture, size)
-}
+// Deprecated: use NewSKPhysicsBodyWithTextureSize instead.
+var NewPhysicsBodyWithTextureSize = NewSKPhysicsBodyWithTextureSize
 
 // The physics bodies that this physics body is in contact with.
 //

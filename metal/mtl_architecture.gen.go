@@ -99,12 +99,8 @@ func NewMTLArchitecture() MTLArchitecture {
 	return rv
 }
 
-// Deprecated: Use [NewMTLArchitecture] instead.
-//
-//go:fix inline
-func NewArchitecture() MTLArchitecture {
-	return NewMTLArchitecture()
-}
+// Deprecated: use NewMTLArchitecture instead.
+var NewArchitecture = NewMTLArchitecture
 
 // The name of a GPU device’s architecture.
 //

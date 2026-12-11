@@ -76,8 +76,8 @@ func (o CIAttributedTextImageGeneratorObject) SetScaleFactor(value float32) {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIAttributedTextImageGenerator/text
 func (o CIAttributedTextImageGeneratorObject) Text() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("text"))
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("text"))
+	return foundation.NSAttributedString(rv)
 }
 
 func (o CIAttributedTextImageGeneratorObject) SetText(value foundation.NSAttributedString) {

@@ -86,12 +86,8 @@ func NewMPSCNNPoolingMaxGradient() MPSCNNPoolingMaxGradient {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNPoolingMaxGradient] instead.
-//
-//go:fix inline
-func NewCNNPoolingMaxGradient() MPSCNNPoolingMaxGradient {
-	return NewMPSCNNPoolingMaxGradient()
-}
+// Deprecated: use NewMPSCNNPoolingMaxGradient instead.
+var NewCNNPoolingMaxGradient = NewMPSCNNPoolingMaxGradient
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNPoolingMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingMaxGradient {
@@ -100,12 +96,8 @@ func NewMPSCNNPoolingMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPo
 	return MPSCNNPoolingMaxGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingMaxGradientWithCoder] instead.
-//
-//go:fix inline
-func NewCNNPoolingMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingMaxGradient {
-	return NewMPSCNNPoolingMaxGradientWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNPoolingMaxGradientWithCoder instead.
+var NewCNNPoolingMaxGradientWithCoder = NewMPSCNNPoolingMaxGradientWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingMaxGradient/init(coder:device:)
 func NewMPSCNNPoolingMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingMaxGradient {
@@ -114,12 +106,8 @@ func NewMPSCNNPoolingMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSCNNPoolingMaxGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingMaxGradientWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNPoolingMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingMaxGradient {
-	return NewMPSCNNPoolingMaxGradientWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNPoolingMaxGradientWithCoderDevice instead.
+var NewCNNPoolingMaxGradientWithCoderDevice = NewMPSCNNPoolingMaxGradientWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNPoolingMaxGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingMaxGradient {
@@ -128,12 +116,8 @@ func NewMPSCNNPoolingMaxGradientWithDevice(device metal.MTLDevice) MPSCNNPooling
 	return MPSCNNPoolingMaxGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingMaxGradientWithDevice] instead.
-//
-//go:fix inline
-func NewCNNPoolingMaxGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingMaxGradient {
-	return NewMPSCNNPoolingMaxGradientWithDevice(device)
-}
+// Deprecated: use NewMPSCNNPoolingMaxGradientWithDevice instead.
+var NewCNNPoolingMaxGradientWithDevice = NewMPSCNNPoolingMaxGradientWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(device:kernelWidth:kernelHeight:)
 func NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingMaxGradient {
@@ -142,12 +126,8 @@ func NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeight(device metal.M
 	return MPSCNNPoolingMaxGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeight] instead.
-//
-//go:fix inline
-func NewCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingMaxGradient {
-	return NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
-}
+// Deprecated: use NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeight instead.
+var NewCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeight = NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeight
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingMaxGradient/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
 func NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingMaxGradient {
@@ -156,9 +136,5 @@ func NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsX
 	return MPSCNNPoolingMaxGradientFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
-//
-//go:fix inline
-func NewCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingMaxGradient {
-	return NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
-}
+// Deprecated: use NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY instead.
+var NewCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY = NewMPSCNNPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY

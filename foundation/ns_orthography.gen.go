@@ -183,12 +183,8 @@ func NewNSOrthography() NSOrthography {
 	return rv
 }
 
-// Deprecated: Use [NewNSOrthography] instead.
-//
-//go:fix inline
-func NewOrthography() NSOrthography {
-	return NewNSOrthography()
-}
+// Deprecated: use NewNSOrthography instead.
+var NewOrthography = NewNSOrthography
 
 // See: https://developer.apple.com/documentation/Foundation/NSOrthography/init(coder:)
 func NewNSOrthographyWithCoder(coder INSCoder) NSOrthography {
@@ -197,12 +193,8 @@ func NewNSOrthographyWithCoder(coder INSCoder) NSOrthography {
 	return NSOrthographyFromID(rv)
 }
 
-// Deprecated: Use [NewNSOrthographyWithCoder] instead.
-//
-//go:fix inline
-func NewOrthographyWithCoder(coder INSCoder) NSOrthography {
-	return NewNSOrthographyWithCoder(coder)
-}
+// Deprecated: use NewNSOrthographyWithCoder instead.
+var NewOrthographyWithCoder = NewNSOrthographyWithCoder
 
 // Creates an orthography object with the specified dominant script and
 // language map.
@@ -231,12 +223,8 @@ func NewNSOrthographyWithDominantScriptLanguageMap(script string, map_ INSDictio
 	return NSOrthographyFromID(rv)
 }
 
-// Deprecated: Use [NewNSOrthographyWithDominantScriptLanguageMap] instead.
-//
-//go:fix inline
-func NewOrthographyWithDominantScriptLanguageMap(script string, map_ INSDictionary) NSOrthography {
-	return NewNSOrthographyWithDominantScriptLanguageMap(script, map_)
-}
+// Deprecated: use NewNSOrthographyWithDominantScriptLanguageMap instead.
+var NewOrthographyWithDominantScriptLanguageMap = NewNSOrthographyWithDominantScriptLanguageMap
 
 // Creates an orthography object with the specified dominant script and
 // language map.

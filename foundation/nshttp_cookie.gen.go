@@ -255,12 +255,8 @@ func NewNSHTTPCookieWithProperties(properties INSDictionary) HTTPCookie {
 	return HTTPCookieFromID(rv)
 }
 
-// Deprecated: Use [NewNSHTTPCookieWithProperties] instead.
-//
-//go:fix inline
-func NewHTTPCookieWithProperties(properties INSDictionary) HTTPCookie {
-	return NewNSHTTPCookieWithProperties(properties)
-}
+// Deprecated: use NewNSHTTPCookieWithProperties instead.
+var NewHTTPCookieWithProperties = NewNSHTTPCookieWithProperties
 
 // Initializes an HTTP cookie object with the given cookie properties.
 //

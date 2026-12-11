@@ -247,12 +247,8 @@ func NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity uint
 	return URLCacheFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL] instead.
-//
-//go:fix inline
-func NewURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity uint, diskCapacity uint, directoryURL INSURL) URLCache {
-	return NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity, diskCapacity, directoryURL)
-}
+// Deprecated: use NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL instead.
+var NewURLCacheWithMemoryCapacityDiskCapacityDirectoryURL = NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL
 
 // Creates a URL cache object with the specified values.
 //
@@ -283,12 +279,8 @@ func NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity uint, di
 	return URLCacheFromID(rv)
 }
 
-// Deprecated: Use [NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath] instead.
-//
-//go:fix inline
-func NewURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity uint, diskCapacity uint, path string) URLCache {
-	return NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity, diskCapacity, path)
-}
+// Deprecated: use NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath instead.
+var NewURLCacheWithMemoryCapacityDiskCapacityDiskPath = NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath
 
 // Returns the cached URL response in the cache for the specified URL request.
 //

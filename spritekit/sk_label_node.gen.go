@@ -254,12 +254,8 @@ func NewSKLabelNode() SKLabelNode {
 	return rv
 }
 
-// Deprecated: Use [NewSKLabelNode] instead.
-//
-//go:fix inline
-func NewLabelNode() SKLabelNode {
-	return NewSKLabelNode()
-}
+// Deprecated: use NewSKLabelNode instead.
+var NewLabelNode = NewSKLabelNode
 
 // Initializes a new label object with an attributed text string.
 //
@@ -277,12 +273,8 @@ func NewSKLabelNodeWithAttributedText(attributedText foundation.NSAttributedStri
 	return SKLabelNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKLabelNodeWithAttributedText] instead.
-//
-//go:fix inline
-func NewLabelNodeWithAttributedText(attributedText foundation.NSAttributedString) SKLabelNode {
-	return NewSKLabelNodeWithAttributedText(attributedText)
-}
+// Deprecated: use NewSKLabelNodeWithAttributedText instead.
+var NewLabelNodeWithAttributedText = NewSKLabelNodeWithAttributedText
 
 // Called when a node is initialized from an .sks file.
 //
@@ -293,12 +285,8 @@ func NewSKLabelNodeWithCoder(aDecoder foundation.INSCoder) SKLabelNode {
 	return SKLabelNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKLabelNodeWithCoder] instead.
-//
-//go:fix inline
-func NewLabelNodeWithCoder(aDecoder foundation.INSCoder) SKLabelNode {
-	return NewSKLabelNodeWithCoder(aDecoder)
-}
+// Deprecated: use NewSKLabelNodeWithCoder instead.
+var NewLabelNodeWithCoder = NewSKLabelNodeWithCoder
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -323,12 +311,8 @@ func NewSKLabelNodeWithFileNamed(filename string) SKLabelNode {
 	return SKLabelNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKLabelNodeWithFileNamed] instead.
-//
-//go:fix inline
-func NewLabelNodeWithFileNamed(filename string) SKLabelNode {
-	return NewSKLabelNodeWithFileNamed(filename)
-}
+// Deprecated: use NewSKLabelNodeWithFileNamed instead.
+var NewLabelNodeWithFileNamed = NewSKLabelNodeWithFileNamed
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKLabelNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLabelNode, error) {
@@ -344,12 +328,8 @@ func NewSKLabelNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 	return SKLabelNodeFromID(rv), nil
 }
 
-// Deprecated: Use [NewSKLabelNodeWithFileNamedSecurelyWithClassesAndError] instead.
-//
-//go:fix inline
-func NewLabelNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLabelNode, error) {
-	return NewSKLabelNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
-}
+// Deprecated: use NewSKLabelNodeWithFileNamedSecurelyWithClassesAndError instead.
+var NewLabelNodeWithFileNamedSecurelyWithClassesAndError = NewSKLabelNodeWithFileNamedSecurelyWithClassesAndError
 
 // Initializes a new label object with a specified font.
 //
@@ -366,12 +346,8 @@ func NewSKLabelNodeWithFontNamed(fontName string) SKLabelNode {
 	return SKLabelNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKLabelNodeWithFontNamed] instead.
-//
-//go:fix inline
-func NewLabelNodeWithFontNamed(fontName string) SKLabelNode {
-	return NewSKLabelNodeWithFontNamed(fontName)
-}
+// Deprecated: use NewSKLabelNodeWithFontNamed instead.
+var NewLabelNodeWithFontNamed = NewSKLabelNodeWithFontNamed
 
 // Initializes a new label object with a text string.
 //
@@ -391,12 +367,8 @@ func NewSKLabelNodeWithText(text string) SKLabelNode {
 	return SKLabelNodeFromID(rv)
 }
 
-// Deprecated: Use [NewSKLabelNodeWithText] instead.
-//
-//go:fix inline
-func NewLabelNodeWithText(text string) SKLabelNode {
-	return NewSKLabelNodeWithText(text)
-}
+// Deprecated: use NewSKLabelNodeWithText instead.
+var NewLabelNodeWithText = NewSKLabelNodeWithText
 
 // Initializes a new label object with a specified font.
 //
@@ -437,8 +409,8 @@ func (l SKLabelNode) SetText(value string) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKLabelNode/attributedText
 func (l SKLabelNode) AttributedText() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](l.ID, objc.Sel("attributedText"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](l.ID, objc.Sel("attributedText"))
+	return foundation.NSAttributedString(rv)
 }
 func (l SKLabelNode) SetAttributedText(value foundation.NSAttributedString) {
 	objc.Send[struct{}](l.ID, objc.Sel("setAttributedText:"), value)

@@ -95,12 +95,8 @@ func NewMPSNDArrayLUTQuantizationDescriptor() MPSNDArrayLUTQuantizationDescripto
 	return rv
 }
 
-// Deprecated: Use [NewMPSNDArrayLUTQuantizationDescriptor] instead.
-//
-//go:fix inline
-func NewNDArrayLUTQuantizationDescriptor() MPSNDArrayLUTQuantizationDescriptor {
-	return NewMPSNDArrayLUTQuantizationDescriptor()
-}
+// Deprecated: use NewMPSNDArrayLUTQuantizationDescriptor instead.
+var NewNDArrayLUTQuantizationDescriptor = NewMPSNDArrayLUTQuantizationDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayLUTQuantizationDescriptor/init(dataType:)
 func NewMPSNDArrayLUTQuantizationDescriptorWithDataType(quantizationDataType MPSDataType) MPSNDArrayLUTQuantizationDescriptor {
@@ -109,12 +105,8 @@ func NewMPSNDArrayLUTQuantizationDescriptorWithDataType(quantizationDataType MPS
 	return MPSNDArrayLUTQuantizationDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayLUTQuantizationDescriptorWithDataType] instead.
-//
-//go:fix inline
-func NewNDArrayLUTQuantizationDescriptorWithDataType(quantizationDataType MPSDataType) MPSNDArrayLUTQuantizationDescriptor {
-	return NewMPSNDArrayLUTQuantizationDescriptorWithDataType(quantizationDataType)
-}
+// Deprecated: use NewMPSNDArrayLUTQuantizationDescriptorWithDataType instead.
+var NewNDArrayLUTQuantizationDescriptorWithDataType = NewMPSNDArrayLUTQuantizationDescriptorWithDataType
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayLUTQuantizationDescriptor/init(dataType:vectorAxis:)
 func NewMPSNDArrayLUTQuantizationDescriptorWithDataTypeVectorAxis(quantizationDataType MPSDataType, vectorAxis uint) MPSNDArrayLUTQuantizationDescriptor {
@@ -123,12 +115,8 @@ func NewMPSNDArrayLUTQuantizationDescriptorWithDataTypeVectorAxis(quantizationDa
 	return MPSNDArrayLUTQuantizationDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewMPSNDArrayLUTQuantizationDescriptorWithDataTypeVectorAxis] instead.
-//
-//go:fix inline
-func NewNDArrayLUTQuantizationDescriptorWithDataTypeVectorAxis(quantizationDataType MPSDataType, vectorAxis uint) MPSNDArrayLUTQuantizationDescriptor {
-	return NewMPSNDArrayLUTQuantizationDescriptorWithDataTypeVectorAxis(quantizationDataType, vectorAxis)
-}
+// Deprecated: use NewMPSNDArrayLUTQuantizationDescriptorWithDataTypeVectorAxis instead.
+var NewNDArrayLUTQuantizationDescriptorWithDataTypeVectorAxis = NewMPSNDArrayLUTQuantizationDescriptorWithDataTypeVectorAxis
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayLUTQuantizationDescriptor/init(dataType:)
 func (n MPSNDArrayLUTQuantizationDescriptor) InitWithDataType(quantizationDataType MPSDataType) MPSNDArrayLUTQuantizationDescriptor {

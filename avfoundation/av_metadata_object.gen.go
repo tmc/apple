@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -63,8 +62,6 @@ func (ac AVMetadataObjectClass) Alloc() AVMetadataObject {
 // # Inspecting the metadata
 //
 //   - [AVMetadataObject.Bounds]: The bounding rectangle associated with the metadata.
-//   - [AVMetadataObject.Duration]: The duration of the media associated with this metadata object.
-//   - [AVMetadataObject.Time]: The media time value associated with the metadata object.
 //   - [AVMetadataObject.Type]: The type of metadata that this object provides.
 //   - [AVMetadataObject.IsFixedFocus]: A BOOL indicating whether this metadata object represents a fixed focus.
 //   - [AVMetadataObject.CinematicVideoFocusMode]: The current focus mode when an object is detected during a Cinematic Video recording.
@@ -91,8 +88,6 @@ func AVMetadataObjectFromID(id objc.ID) AVMetadataObject {
 // # Inspecting the metadata
 //
 //   - [IAVMetadataObject.Bounds]: The bounding rectangle associated with the metadata.
-//   - [IAVMetadataObject.Duration]: The duration of the media associated with this metadata object.
-//   - [IAVMetadataObject.Time]: The media time value associated with the metadata object.
 //   - [IAVMetadataObject.Type]: The type of metadata that this object provides.
 //   - [IAVMetadataObject.IsFixedFocus]: A BOOL indicating whether this metadata object represents a fixed focus.
 //   - [IAVMetadataObject.CinematicVideoFocusMode]: The current focus mode when an object is detected during a Cinematic Video recording.
@@ -107,10 +102,6 @@ type IAVMetadataObject interface {
 
 	// The bounding rectangle associated with the metadata.
 	Bounds() corefoundation.CGRect
-	// The duration of the media associated with this metadata object.
-	Duration() coremedia.CMTime
-	// The media time value associated with the metadata object.
-	Time() coremedia.CMTime
 	// The type of metadata that this object provides.
 	Type() AVMetadataObjectType
 	// A BOOL indicating whether this metadata object represents a fixed focus.
@@ -142,12 +133,8 @@ func NewAVMetadataObject() AVMetadataObject {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetadataObject] instead.
-//
-//go:fix inline
-func NewMetadataObject() AVMetadataObject {
-	return NewAVMetadataObject()
-}
+// Deprecated: use NewAVMetadataObject instead.
+var NewMetadataObject = NewAVMetadataObject
 
 // The bounding rectangle associated with the metadata.
 //
@@ -170,43 +157,6 @@ func NewMetadataObject() AVMetadataObject {
 func (m AVMetadataObject) Bounds() corefoundation.CGRect {
 	rv := objc.Send[corefoundation.CGRect](m.ID, objc.Sel("bounds"))
 	return corefoundation.CGRect(rv)
-}
-
-// The duration of the media associated with this metadata object.
-//
-// # Discussion
-//
-// For metadata originating from a sample buffer ([CMSampleBuffer]), the
-// duration reflects the duration of the sample buffer. If there is no valid
-// duration value associated with the metadata, this property should contain
-// [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataObject/duration
-//
-// [CMSampleBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (m AVMetadataObject) Duration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("duration"))
-	return coremedia.CMTime(rv)
-}
-
-// The media time value associated with the metadata object.
-//
-// # Discussion
-//
-// For captured media, this property represents the time when the metadata was
-// captured. For metadata originating from a sample buffer ([CMSampleBuffer]),
-// the time is the sample buffer’s presentation time. If there is no valid
-// time value associated with the metadata, this property should contain
-// [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataObject/time
-//
-// [CMSampleBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (m AVMetadataObject) Time() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("time"))
-	return coremedia.CMTime(rv)
 }
 
 // The type of metadata that this object provides.

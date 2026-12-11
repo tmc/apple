@@ -99,12 +99,8 @@ func NewMPSCNNDropoutGradientState() MPSCNNDropoutGradientState {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNDropoutGradientState] instead.
-//
-//go:fix inline
-func NewCNNDropoutGradientState() MPSCNNDropoutGradientState {
-	return NewMPSCNNDropoutGradientState()
-}
+// Deprecated: use NewMPSCNNDropoutGradientState instead.
+var NewCNNDropoutGradientState = NewMPSCNNDropoutGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSCNNDropoutGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNDropoutGradientState {
@@ -113,12 +109,8 @@ func NewMPSCNNDropoutGradientStateWithDeviceBufferSize(device metal.MTLDevice, b
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDropoutGradientStateWithDeviceBufferSize] instead.
-//
-//go:fix inline
-func NewCNNDropoutGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNDropoutGradientState {
-	return NewMPSCNNDropoutGradientStateWithDeviceBufferSize(device, bufferSize)
-}
+// Deprecated: use NewMPSCNNDropoutGradientStateWithDeviceBufferSize instead.
+var NewCNNDropoutGradientStateWithDeviceBufferSize = NewMPSCNNDropoutGradientStateWithDeviceBufferSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSCNNDropoutGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNDropoutGradientState {
@@ -127,12 +119,8 @@ func NewMPSCNNDropoutGradientStateWithDeviceResourceList(device metal.MTLDevice,
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDropoutGradientStateWithDeviceResourceList] instead.
-//
-//go:fix inline
-func NewCNNDropoutGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNDropoutGradientState {
-	return NewMPSCNNDropoutGradientStateWithDeviceResourceList(device, resourceList)
-}
+// Deprecated: use NewMPSCNNDropoutGradientStateWithDeviceResourceList instead.
+var NewCNNDropoutGradientStateWithDeviceResourceList = NewMPSCNNDropoutGradientStateWithDeviceResourceList
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNDropoutGradientState {
@@ -141,12 +129,8 @@ func NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor(device metal.MTLDe
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor] instead.
-//
-//go:fix inline
-func NewCNNDropoutGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNDropoutGradientState {
-	return NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor(device, descriptor)
-}
+// Deprecated: use NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor instead.
+var NewCNNDropoutGradientStateWithDeviceTextureDescriptor = NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSCNNDropoutGradientStateWithResource(resource metal.MTLResource) MPSCNNDropoutGradientState {
@@ -155,12 +139,8 @@ func NewMPSCNNDropoutGradientStateWithResource(resource metal.MTLResource) MPSCN
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDropoutGradientStateWithResource] instead.
-//
-//go:fix inline
-func NewCNNDropoutGradientStateWithResource(resource metal.MTLResource) MPSCNNDropoutGradientState {
-	return NewMPSCNNDropoutGradientStateWithResource(resource)
-}
+// Deprecated: use NewMPSCNNDropoutGradientStateWithResource instead.
+var NewCNNDropoutGradientStateWithResource = NewMPSCNNDropoutGradientStateWithResource
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSCNNDropoutGradientStateWithResources(resources []objectivec.IObject) MPSCNNDropoutGradientState {
@@ -169,15 +149,11 @@ func NewMPSCNNDropoutGradientStateWithResources(resources []objectivec.IObject) 
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNDropoutGradientStateWithResources] instead.
-//
-//go:fix inline
-func NewCNNDropoutGradientStateWithResources(resources []objectivec.IObject) MPSCNNDropoutGradientState {
-	return NewMPSCNNDropoutGradientStateWithResources(resources)
-}
+// Deprecated: use NewMPSCNNDropoutGradientStateWithResources instead.
+var NewCNNDropoutGradientStateWithResources = NewMPSCNNDropoutGradientStateWithResources
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientState/maskData()
 func (c MPSCNNDropoutGradientState) MaskData() foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("maskData"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("maskData"))
+	return foundation.NSData(rv)
 }

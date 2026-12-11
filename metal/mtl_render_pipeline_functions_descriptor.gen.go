@@ -127,12 +127,8 @@ func NewMTLRenderPipelineFunctionsDescriptor() MTLRenderPipelineFunctionsDescrip
 	return rv
 }
 
-// Deprecated: Use [NewMTLRenderPipelineFunctionsDescriptor] instead.
-//
-//go:fix inline
-func NewRenderPipelineFunctionsDescriptor() MTLRenderPipelineFunctionsDescriptor {
-	return NewMTLRenderPipelineFunctionsDescriptor()
-}
+// Deprecated: use NewMTLRenderPipelineFunctionsDescriptor instead.
+var NewRenderPipelineFunctionsDescriptor = NewMTLRenderPipelineFunctionsDescriptor
 
 // The vertex functions to add to the render pipeline.
 //

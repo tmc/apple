@@ -152,12 +152,8 @@ func NewMPSCNNArithmetic() MPSCNNArithmetic {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNArithmetic] instead.
-//
-//go:fix inline
-func NewCNNArithmetic() MPSCNNArithmetic {
-	return NewMPSCNNArithmetic()
-}
+// Deprecated: use NewMPSCNNArithmetic instead.
+var NewCNNArithmetic = NewMPSCNNArithmetic
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNArithmeticWithCoder(aDecoder foundation.INSCoder) MPSCNNArithmetic {
@@ -166,12 +162,8 @@ func NewMPSCNNArithmeticWithCoder(aDecoder foundation.INSCoder) MPSCNNArithmetic
 	return MPSCNNArithmeticFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticWithCoder] instead.
-//
-//go:fix inline
-func NewCNNArithmeticWithCoder(aDecoder foundation.INSCoder) MPSCNNArithmetic {
-	return NewMPSCNNArithmeticWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSCNNArithmeticWithCoder instead.
+var NewCNNArithmeticWithCoder = NewMPSCNNArithmeticWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
 func NewMPSCNNArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNArithmetic {
@@ -180,12 +172,8 @@ func NewMPSCNNArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device met
 	return MPSCNNArithmeticFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticWithCoderDevice] instead.
-//
-//go:fix inline
-func NewCNNArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNArithmetic {
-	return NewMPSCNNArithmeticWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSCNNArithmeticWithCoderDevice instead.
+var NewCNNArithmeticWithCoderDevice = NewMPSCNNArithmeticWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(device:)
 func NewMPSCNNArithmeticWithDevice(device metal.MTLDevice) MPSCNNArithmetic {
@@ -194,12 +182,8 @@ func NewMPSCNNArithmeticWithDevice(device metal.MTLDevice) MPSCNNArithmetic {
 	return MPSCNNArithmeticFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNArithmeticWithDevice] instead.
-//
-//go:fix inline
-func NewCNNArithmeticWithDevice(device metal.MTLDevice) MPSCNNArithmetic {
-	return NewMPSCNNArithmeticWithDevice(device)
-}
+// Deprecated: use NewMPSCNNArithmeticWithDevice instead.
+var NewCNNArithmeticWithDevice = NewMPSCNNArithmeticWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNArithmetic/encode(commandBuffer:primaryImage:secondaryImage:destinationState:destinationImage:)
 func (c MPSCNNArithmetic) EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationImage(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, destinationState IMPSCNNArithmeticGradientState, destinationImage IMPSImage) {

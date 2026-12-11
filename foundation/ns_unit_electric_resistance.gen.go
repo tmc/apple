@@ -116,12 +116,8 @@ func NewNSUnitElectricResistanceWithCoder(coder INSCoder) UnitElectricResistance
 	return UnitElectricResistanceFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitElectricResistanceWithCoder] instead.
-//
-//go:fix inline
-func NewUnitElectricResistanceWithCoder(coder INSCoder) UnitElectricResistance {
-	return NewNSUnitElectricResistanceWithCoder(coder)
-}
+// Deprecated: use NewNSUnitElectricResistanceWithCoder instead.
+var NewUnitElectricResistanceWithCoder = NewNSUnitElectricResistanceWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -138,12 +134,8 @@ func NewNSUnitElectricResistanceWithSymbol(symbol string) UnitElectricResistance
 	return UnitElectricResistanceFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitElectricResistanceWithSymbol] instead.
-//
-//go:fix inline
-func NewUnitElectricResistanceWithSymbol(symbol string) UnitElectricResistance {
-	return NewNSUnitElectricResistanceWithSymbol(symbol)
-}
+// Deprecated: use NewNSUnitElectricResistanceWithSymbol instead.
+var NewUnitElectricResistanceWithSymbol = NewNSUnitElectricResistanceWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -168,12 +160,8 @@ func NewNSUnitElectricResistanceWithSymbolConverter(symbol string, converter INS
 	return UnitElectricResistanceFromID(rv)
 }
 
-// Deprecated: Use [NewNSUnitElectricResistanceWithSymbolConverter] instead.
-//
-//go:fix inline
-func NewUnitElectricResistanceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricResistance {
-	return NewNSUnitElectricResistanceWithSymbolConverter(symbol, converter)
-}
+// Deprecated: use NewNSUnitElectricResistanceWithSymbolConverter instead.
+var NewUnitElectricResistanceWithSymbolConverter = NewNSUnitElectricResistanceWithSymbolConverter
 
 // The megaohms unit of electric resistance.
 //

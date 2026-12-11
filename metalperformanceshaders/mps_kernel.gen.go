@@ -184,12 +184,8 @@ func NewMPSKernel() MPSKernel {
 	return rv
 }
 
-// Deprecated: Use [NewMPSKernel] instead.
-//
-//go:fix inline
-func NewKernel() MPSKernel {
-	return NewMPSKernel()
-}
+// Deprecated: use NewMPSKernel instead.
+var NewKernel = NewMPSKernel
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSKernelWithCoder(aDecoder foundation.INSCoder) MPSKernel {
@@ -198,12 +194,8 @@ func NewMPSKernelWithCoder(aDecoder foundation.INSCoder) MPSKernel {
 	return MPSKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSKernelWithCoder] instead.
-//
-//go:fix inline
-func NewKernelWithCoder(aDecoder foundation.INSCoder) MPSKernel {
-	return NewMPSKernelWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSKernelWithCoder instead.
+var NewKernelWithCoder = NewMPSKernelWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSKernel {
@@ -212,12 +204,8 @@ func NewMPSKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLD
 	return MPSKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSKernelWithCoderDevice] instead.
-//
-//go:fix inline
-func NewKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSKernel {
-	return NewMPSKernelWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSKernelWithCoderDevice instead.
+var NewKernelWithCoderDevice = NewMPSKernelWithCoderDevice
 
 // Initializes a new kernel object.
 //
@@ -240,12 +228,8 @@ func NewMPSKernelWithDevice(device metal.MTLDevice) MPSKernel {
 	return MPSKernelFromID(rv)
 }
 
-// Deprecated: Use [NewMPSKernelWithDevice] instead.
-//
-//go:fix inline
-func NewKernelWithDevice(device metal.MTLDevice) MPSKernel {
-	return NewMPSKernelWithDevice(device)
-}
+// Deprecated: use NewMPSKernelWithDevice instead.
+var NewKernelWithDevice = NewMPSKernelWithDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func (k MPSKernel) InitWithCoder(aDecoder foundation.INSCoder) MPSKernel {

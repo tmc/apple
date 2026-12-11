@@ -202,12 +202,8 @@ func NewNSDateInterval() NSDateInterval {
 	return rv
 }
 
-// Deprecated: Use [NewNSDateInterval] instead.
-//
-//go:fix inline
-func NewDateInterval() NSDateInterval {
-	return NewNSDateInterval()
-}
+// Deprecated: use NewNSDateInterval instead.
+var NewDateInterval = NewNSDateInterval
 
 // Returns a date interval initialized from data in the given unarchiver.
 //
@@ -218,12 +214,8 @@ func NewNSDateIntervalWithCoder(coder INSCoder) NSDateInterval {
 	return NSDateIntervalFromID(rv)
 }
 
-// Deprecated: Use [NewNSDateIntervalWithCoder] instead.
-//
-//go:fix inline
-func NewDateIntervalWithCoder(coder INSCoder) NSDateInterval {
-	return NewNSDateIntervalWithCoder(coder)
-}
+// Deprecated: use NewNSDateIntervalWithCoder instead.
+var NewDateIntervalWithCoder = NewNSDateIntervalWithCoder
 
 // Initializes a date interval with a given start date and duration.
 //
@@ -242,12 +234,8 @@ func NewNSDateIntervalWithStartDateDuration(startDate INSDate, duration float64)
 	return NSDateIntervalFromID(rv)
 }
 
-// Deprecated: Use [NewNSDateIntervalWithStartDateDuration] instead.
-//
-//go:fix inline
-func NewDateIntervalWithStartDateDuration(startDate INSDate, duration float64) NSDateInterval {
-	return NewNSDateIntervalWithStartDateDuration(startDate, duration)
-}
+// Deprecated: use NewNSDateIntervalWithStartDateDuration instead.
+var NewDateIntervalWithStartDateDuration = NewNSDateIntervalWithStartDateDuration
 
 // Initializes a date interval from a given start date and end date.
 //
@@ -262,12 +250,8 @@ func NewNSDateIntervalWithStartDateEndDate(startDate INSDate, endDate INSDate) N
 	return NSDateIntervalFromID(rv)
 }
 
-// Deprecated: Use [NewNSDateIntervalWithStartDateEndDate] instead.
-//
-//go:fix inline
-func NewDateIntervalWithStartDateEndDate(startDate INSDate, endDate INSDate) NSDateInterval {
-	return NewNSDateIntervalWithStartDateEndDate(startDate, endDate)
-}
+// Deprecated: use NewNSDateIntervalWithStartDateEndDate instead.
+var NewDateIntervalWithStartDateEndDate = NewNSDateIntervalWithStartDateEndDate
 
 // Initializes a date interval with a given start date and duration.
 //

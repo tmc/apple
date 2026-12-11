@@ -308,8 +308,8 @@ func (a AXChartDescriptor) SetTitle(value string) {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXChartDescriptor/attributedTitle
 func (a AXChartDescriptor) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](a.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedString(rv)
 }
 func (a AXChartDescriptor) SetAttributedTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](a.ID, objc.Sel("setAttributedTitle:"), value)

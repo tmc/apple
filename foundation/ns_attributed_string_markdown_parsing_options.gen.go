@@ -131,12 +131,8 @@ func NewNSAttributedStringMarkdownParsingOptions() NSAttributedStringMarkdownPar
 	return rv
 }
 
-// Deprecated: Use [NewNSAttributedStringMarkdownParsingOptions] instead.
-//
-//go:fix inline
-func NewAttributedStringMarkdownParsingOptions() NSAttributedStringMarkdownParsingOptions {
-	return NewNSAttributedStringMarkdownParsingOptions()
-}
+// Deprecated: use NewNSAttributedStringMarkdownParsingOptions instead.
+var NewAttributedStringMarkdownParsingOptions = NewNSAttributedStringMarkdownParsingOptions
 
 // A Boolean value that indicates whether parsing allows extensions to
 // Markdown that specify extended attributes.

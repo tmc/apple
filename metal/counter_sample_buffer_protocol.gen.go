@@ -76,8 +76,8 @@ func MTLCounterSampleBufferObjectFromID(id objc.ID) MTLCounterSampleBufferObject
 // [NSData]: https://developer.apple.com/documentation/Foundation/NSData
 // [Converting a GPU’s counter data into a readable format]: https://developer.apple.com/documentation/Metal/converting-a-gpus-counter-data-into-a-readable-format
 func (o MTLCounterSampleBufferObject) ResolveCounterRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("resolveCounterRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("resolveCounterRange:"), range_)
+	return rv
 }
 
 // A string that identifies the counter sample buffer.

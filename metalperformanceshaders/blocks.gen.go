@@ -16,7 +16,12 @@ func NewMPSAccelerationStructureCompletionHandlerBlock(handler MPSAccelerationSt
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal MPSAccelerationStructure) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal MPSAccelerationStructure
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = MPSAccelerationStructureFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -57,7 +62,27 @@ func NewMPSGradientNodeBlock(handler MPSGradientNodeBlock) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive MPSNNFilterNode, extra0 MPSNNFilterNode, extra1 MPSNNImageNode, extra2 MPSNNImageNode) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1ID objc.ID, extra2ID objc.ID) {
+		var primitive MPSNNFilterNode
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = MPSNNFilterNodeFromID(primitiveID)
+		}
+		var extra0 MPSNNFilterNode
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = MPSNNFilterNodeFromID(extra0ID)
+		}
+		var extra1 MPSNNImageNode
+		if extra1ID != 0 {
+			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
+			extra1 = MPSNNImageNodeFromID(extra1ID)
+		}
+		var extra2 MPSNNImageNode
+		if extra2ID != 0 {
+			objc.Send[objc.ID](extra2ID, objc.Sel("retain"))
+			extra2 = MPSNNImageNodeFromID(extra2ID)
+		}
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -143,7 +168,17 @@ func NewMPSNNGraphCompletionHandlerBlock(handler MPSNNGraphCompletionHandler) (o
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive MPSImage, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
+		var primitive MPSImage
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = MPSImageFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -168,7 +203,7 @@ func NewMTLTextureMPSKernelMTLCommandBufferMTLTextureBlock(handler MTLTextureMPS
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0ID objc.ID, extra1ID objc.ID) metal.MTLTexture {
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0ID objc.ID, extra1ID objc.ID) objc.ID {
 		var result *MPSKernel
 		if resultID != 0 {
 			objc.Send[objc.ID](resultID, objc.Sel("retain"))
@@ -185,7 +220,10 @@ func NewMTLTextureMPSKernelMTLCommandBufferMTLTextureBlock(handler MTLTextureMPS
 			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
 			extra1 = metal.MTLTextureObjectFromID(extra1ID)
 		}
-		return handler(result, extra0, extra1)
+		if r := handler(result, extra0, extra1); r != nil {
+			return r.GetID()
+		}
+		return 0
 	})
 	return objc.ID(block), func() { block.Release() }
 }

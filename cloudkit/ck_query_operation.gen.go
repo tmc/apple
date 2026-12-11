@@ -103,10 +103,8 @@ func (cc CKQueryOperationClass) Alloc() CKQueryOperation {
 //
 // # Processing the Query Results
 //
-//   - [CKQueryOperation.RecordFetchedBlock]: The closure to execute when a record becomes available.
-//   - [CKQueryOperation.SetRecordFetchedBlock]
-//   - [CKQueryOperation.QueryCompletionBlock]: The closure to execute after CloudKit retrieves all of the records.
-//   - [CKQueryOperation.SetQueryCompletionBlock]
+//   - [CKQueryOperation.SetRecordFetchedBlock]: The closure to execute when a record becomes available.
+//   - [CKQueryOperation.SetQueryCompletionBlock]: The closure to execute after CloudKit retrieves all of the records.
 //
 // # Instance Properties
 //
@@ -153,10 +151,8 @@ func CKQueryOperationFromID(id objc.ID) CKQueryOperation {
 //
 // # Processing the Query Results
 //
-//   - [ICKQueryOperation.RecordFetchedBlock]: The closure to execute when a record becomes available.
-//   - [ICKQueryOperation.SetRecordFetchedBlock]
-//   - [ICKQueryOperation.QueryCompletionBlock]: The closure to execute after CloudKit retrieves all of the records.
-//   - [ICKQueryOperation.SetQueryCompletionBlock]
+//   - [ICKQueryOperation.SetRecordFetchedBlock]: The closure to execute when a record becomes available.
+//   - [ICKQueryOperation.SetQueryCompletionBlock]: The closure to execute after CloudKit retrieves all of the records.
 //
 // # Instance Properties
 //
@@ -195,10 +191,8 @@ type ICKQueryOperation interface {
 	// Topic: Processing the Query Results
 
 	// The closure to execute when a record becomes available.
-	RecordFetchedBlock() CKRecordHandler
 	SetRecordFetchedBlock(value CKRecordHandler)
 	// The closure to execute after CloudKit retrieves all of the records.
-	QueryCompletionBlock() CKQueryCursorErrorHandler
 	SetQueryCompletionBlock(value CKQueryCursorErrorHandler)
 
 	// Topic: Instance Properties
@@ -429,11 +423,6 @@ func (c CKQueryOperation) SetDesiredKeys(value []CKRecordFieldKey) {
 // a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/recordFetchedBlock
-func (c CKQueryOperation) RecordFetchedBlock() CKRecordHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordFetchedBlock"))
-	_ = rv
-	return nil
-}
 func (c CKQueryOperation) SetRecordFetchedBlock(value CKRecordHandler) {
 	block, cleanup := NewCKRecordBlock(value)
 	defer cleanup()
@@ -466,11 +455,6 @@ func (c CKQueryOperation) SetRecordFetchedBlock(value CKRecordHandler) {
 // submit it to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/queryCompletionBlock
-func (c CKQueryOperation) QueryCompletionBlock() CKQueryCursorErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("queryCompletionBlock"))
-	_ = rv
-	return nil
-}
 func (c CKQueryOperation) SetQueryCompletionBlock(value CKQueryCursorErrorHandler) {
 	block, cleanup := NewCKQueryCursorErrorBlock(value)
 	defer cleanup()

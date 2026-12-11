@@ -118,12 +118,8 @@ func NewMTLMotionKeyframeData() MTLMotionKeyframeData {
 	return rv
 }
 
-// Deprecated: Use [NewMTLMotionKeyframeData] instead.
-//
-//go:fix inline
-func NewMotionKeyframeData() MTLMotionKeyframeData {
-	return NewMTLMotionKeyframeData()
-}
+// Deprecated: use NewMTLMotionKeyframeData instead.
+var NewMotionKeyframeData = NewMTLMotionKeyframeData
 
 // Creates a new keyframe object.
 //

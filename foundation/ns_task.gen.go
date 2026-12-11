@@ -288,12 +288,8 @@ func NewNSTask() NSTask {
 	return rv
 }
 
-// Deprecated: Use [NewNSTask] instead.
-//
-//go:fix inline
-func NewTask() NSTask {
-	return NewNSTask()
-}
+// Deprecated: use NewNSTask instead.
+var NewTask = NewNSTask
 
 // Runs the process with the current environment.
 //

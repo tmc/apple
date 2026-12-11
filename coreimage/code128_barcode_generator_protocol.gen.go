@@ -76,8 +76,8 @@ func (o CICode128BarcodeGeneratorObject) SetBarcodeHeight(value float32) {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CICode128BarcodeGenerator/message
 func (o CICode128BarcodeGeneratorObject) Message() foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("message"))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("message"))
+	return foundation.NSData(rv)
 }
 
 func (o CICode128BarcodeGeneratorObject) SetMessage(value foundation.NSData) {

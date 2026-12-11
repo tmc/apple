@@ -126,12 +126,8 @@ func NewNSRelativeSpecifier() NSRelativeSpecifier {
 	return rv
 }
 
-// Deprecated: Use [NewNSRelativeSpecifier] instead.
-//
-//go:fix inline
-func NewRelativeSpecifier() NSRelativeSpecifier {
-	return NewNSRelativeSpecifier()
-}
+// Deprecated: use NewNSRelativeSpecifier instead.
+var NewRelativeSpecifier = NewNSRelativeSpecifier
 
 // See: https://developer.apple.com/documentation/Foundation/NSRelativeSpecifier/init(coder:)
 func NewNSRelativeSpecifierWithCoder(inCoder INSCoder) NSRelativeSpecifier {
@@ -140,12 +136,8 @@ func NewNSRelativeSpecifierWithCoder(inCoder INSCoder) NSRelativeSpecifier {
 	return NSRelativeSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSRelativeSpecifierWithCoder] instead.
-//
-//go:fix inline
-func NewRelativeSpecifierWithCoder(inCoder INSCoder) NSRelativeSpecifier {
-	return NewNSRelativeSpecifierWithCoder(inCoder)
-}
+// Deprecated: use NewNSRelativeSpecifierWithCoder instead.
+var NewRelativeSpecifierWithCoder = NewNSRelativeSpecifierWithCoder
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -170,12 +162,8 @@ func NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey(cl
 	return NSRelativeSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
-//
-//go:fix inline
-func NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRelativeSpecifier {
-	return NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
-}
+// Deprecated: use NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
+var NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey
 
 // Invokes the super class’s
 // [NSWhoseSpecifier.InitWithContainerClassDescriptionContainerSpecifierKey]
@@ -189,12 +177,8 @@ func NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRel
 	return NSRelativeSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier] instead.
-//
-//go:fix inline
-func NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, relPos NSRelativePosition, baseSpecifier INSScriptObjectSpecifier) NSRelativeSpecifier {
-	return NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier(classDesc, container, property, relPos, baseSpecifier)
-}
+// Deprecated: use NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier instead.
+var NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier = NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -215,12 +199,8 @@ func NewNSRelativeSpecifierWithContainerSpecifierKey(container INSScriptObjectSp
 	return NSRelativeSpecifierFromID(rv)
 }
 
-// Deprecated: Use [NewNSRelativeSpecifierWithContainerSpecifierKey] instead.
-//
-//go:fix inline
-func NewRelativeSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRelativeSpecifier {
-	return NewNSRelativeSpecifierWithContainerSpecifierKey(container, property)
-}
+// Deprecated: use NewNSRelativeSpecifierWithContainerSpecifierKey instead.
+var NewRelativeSpecifierWithContainerSpecifierKey = NewNSRelativeSpecifierWithContainerSpecifierKey
 
 // Invokes the super class’s
 // [NSWhoseSpecifier.InitWithContainerClassDescriptionContainerSpecifierKey]

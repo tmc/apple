@@ -135,12 +135,8 @@ func NewMPSImageThresholdBinary() MPSImageThresholdBinary {
 	return rv
 }
 
-// Deprecated: Use [NewMPSImageThresholdBinary] instead.
-//
-//go:fix inline
-func NewImageThresholdBinary() MPSImageThresholdBinary {
-	return NewMPSImageThresholdBinary()
-}
+// Deprecated: use NewMPSImageThresholdBinary instead.
+var NewImageThresholdBinary = NewMPSImageThresholdBinary
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageThresholdBinaryWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdBinary {
@@ -149,12 +145,8 @@ func NewMPSImageThresholdBinaryWithCoder(aDecoder foundation.INSCoder) MPSImageT
 	return MPSImageThresholdBinaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdBinaryWithCoder] instead.
-//
-//go:fix inline
-func NewImageThresholdBinaryWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdBinary {
-	return NewMPSImageThresholdBinaryWithCoder(aDecoder)
-}
+// Deprecated: use NewMPSImageThresholdBinaryWithCoder instead.
+var NewImageThresholdBinaryWithCoder = NewMPSImageThresholdBinaryWithCoder
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdBinary/init(coder:device:)
 func NewMPSImageThresholdBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdBinary {
@@ -163,12 +155,8 @@ func NewMPSImageThresholdBinaryWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSImageThresholdBinaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdBinaryWithCoderDevice] instead.
-//
-//go:fix inline
-func NewImageThresholdBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdBinary {
-	return NewMPSImageThresholdBinaryWithCoderDevice(aDecoder, device)
-}
+// Deprecated: use NewMPSImageThresholdBinaryWithCoderDevice instead.
+var NewImageThresholdBinaryWithCoderDevice = NewMPSImageThresholdBinaryWithCoderDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageThresholdBinaryWithDevice(device metal.MTLDevice) MPSImageThresholdBinary {
@@ -177,12 +165,8 @@ func NewMPSImageThresholdBinaryWithDevice(device metal.MTLDevice) MPSImageThresh
 	return MPSImageThresholdBinaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdBinaryWithDevice] instead.
-//
-//go:fix inline
-func NewImageThresholdBinaryWithDevice(device metal.MTLDevice) MPSImageThresholdBinary {
-	return NewMPSImageThresholdBinaryWithDevice(device)
-}
+// Deprecated: use NewMPSImageThresholdBinaryWithDevice instead.
+var NewImageThresholdBinaryWithDevice = NewMPSImageThresholdBinaryWithDevice
 
 // Initializes the kernel.
 //
@@ -206,12 +190,8 @@ func NewMPSImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayCol
 	return MPSImageThresholdBinaryFromID(rv)
 }
 
-// Deprecated: Use [NewMPSImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform] instead.
-//
-//go:fix inline
-func NewImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, maximumValue float32, transform *float32) MPSImageThresholdBinary {
-	return NewMPSImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device, thresholdValue, maximumValue, transform)
-}
+// Deprecated: use NewMPSImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform instead.
+var NewImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform = NewMPSImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform
 
 // Initializes the kernel.
 //

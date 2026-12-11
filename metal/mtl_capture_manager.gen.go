@@ -196,12 +196,8 @@ func NewMTLCaptureManager() MTLCaptureManager {
 	return rv
 }
 
-// Deprecated: Use [NewMTLCaptureManager] instead.
-//
-//go:fix inline
-func NewCaptureManager() MTLCaptureManager {
-	return NewMTLCaptureManager()
-}
+// Deprecated: use NewMTLCaptureManager instead.
+var NewCaptureManager = NewMTLCaptureManager
 
 // Checks to see whether a particular capture destination is supported.
 //

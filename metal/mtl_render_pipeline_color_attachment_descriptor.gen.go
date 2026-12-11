@@ -211,12 +211,8 @@ func NewMTLRenderPipelineColorAttachmentDescriptor() MTLRenderPipelineColorAttac
 	return rv
 }
 
-// Deprecated: Use [NewMTLRenderPipelineColorAttachmentDescriptor] instead.
-//
-//go:fix inline
-func NewRenderPipelineColorAttachmentDescriptor() MTLRenderPipelineColorAttachmentDescriptor {
-	return NewMTLRenderPipelineColorAttachmentDescriptor()
-}
+// Deprecated: use NewMTLRenderPipelineColorAttachmentDescriptor instead.
+var NewRenderPipelineColorAttachmentDescriptor = NewMTLRenderPipelineColorAttachmentDescriptor
 
 // The pixel format of the color attachment’s texture.
 //

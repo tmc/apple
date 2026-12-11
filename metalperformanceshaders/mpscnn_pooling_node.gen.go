@@ -123,12 +123,8 @@ func NewMPSCNNPoolingNode() MPSCNNPoolingNode {
 	return rv
 }
 
-// Deprecated: Use [NewMPSCNNPoolingNode] instead.
-//
-//go:fix inline
-func NewCNNPoolingNode() MPSCNNPoolingNode {
-	return NewMPSCNNPoolingNode()
-}
+// Deprecated: use NewMPSCNNPoolingNode instead.
+var NewCNNPoolingNode = NewMPSCNNPoolingNode
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:filterSize:)
 func NewMPSCNNPoolingNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNPoolingNode {
@@ -137,12 +133,8 @@ func NewMPSCNNPoolingNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size u
 	return MPSCNNPoolingNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingNodeWithSourceFilterSize] instead.
-//
-//go:fix inline
-func NewCNNPoolingNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNPoolingNode {
-	return NewMPSCNNPoolingNodeWithSourceFilterSize(sourceNode, size)
-}
+// Deprecated: use NewMPSCNNPoolingNodeWithSourceFilterSize instead.
+var NewCNNPoolingNodeWithSourceFilterSize = NewMPSCNNPoolingNodeWithSourceFilterSize
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:filterSize:stride:)
 func NewMPSCNNPoolingNodeWithSourceFilterSizeStride(sourceNode IMPSNNImageNode, size uint, stride uint) MPSCNNPoolingNode {
@@ -151,12 +143,8 @@ func NewMPSCNNPoolingNodeWithSourceFilterSizeStride(sourceNode IMPSNNImageNode, 
 	return MPSCNNPoolingNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingNodeWithSourceFilterSizeStride] instead.
-//
-//go:fix inline
-func NewCNNPoolingNodeWithSourceFilterSizeStride(sourceNode IMPSNNImageNode, size uint, stride uint) MPSCNNPoolingNode {
-	return NewMPSCNNPoolingNodeWithSourceFilterSizeStride(sourceNode, size, stride)
-}
+// Deprecated: use NewMPSCNNPoolingNodeWithSourceFilterSizeStride instead.
+var NewCNNPoolingNodeWithSourceFilterSizeStride = NewMPSCNNPoolingNodeWithSourceFilterSizeStride
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
 func NewMPSCNNPoolingNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingNode {
@@ -165,12 +153,8 @@ func NewMPSCNNPoolingNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideI
 	return MPSCNNPoolingNodeFromID(rv)
 }
 
-// Deprecated: Use [NewMPSCNNPoolingNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
-//
-//go:fix inline
-func NewCNNPoolingNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingNode {
-	return NewMPSCNNPoolingNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
-}
+// Deprecated: use NewMPSCNNPoolingNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY instead.
+var NewCNNPoolingNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY = NewMPSCNNPoolingNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:filterSize:)
 func (c MPSCNNPoolingNode) InitWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNPoolingNode {

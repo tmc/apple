@@ -127,12 +127,8 @@ func NewNSCompoundPredicate() NSCompoundPredicate {
 	return rv
 }
 
-// Deprecated: Use [NewNSCompoundPredicate] instead.
-//
-//go:fix inline
-func NewCompoundPredicate() NSCompoundPredicate {
-	return NewNSCompoundPredicate()
-}
+// Deprecated: use NewNSCompoundPredicate instead.
+var NewCompoundPredicate = NewNSCompoundPredicate
 
 // Returns a new predicate that you form using an AND operation on the
 // predicates in a specified array.
@@ -160,12 +156,8 @@ func NewNSCompoundPredicateAndPredicateWithSubpredicates(subpredicates []NSPredi
 	return NSCompoundPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCompoundPredicateAndPredicateWithSubpredicates] instead.
-//
-//go:fix inline
-func NewCompoundPredicateAndPredicateWithSubpredicates(subpredicates []NSPredicate) NSCompoundPredicate {
-	return NewNSCompoundPredicateAndPredicateWithSubpredicates(subpredicates)
-}
+// Deprecated: use NewNSCompoundPredicateAndPredicateWithSubpredicates instead.
+var NewCompoundPredicateAndPredicateWithSubpredicates = NewNSCompoundPredicateAndPredicateWithSubpredicates
 
 // Returns a new predicate that you form using a NOT operation on a specified
 // predicate.
@@ -188,12 +180,8 @@ func NewNSCompoundPredicateNotPredicateWithSubpredicate(predicate INSPredicate) 
 	return NSCompoundPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCompoundPredicateNotPredicateWithSubpredicate] instead.
-//
-//go:fix inline
-func NewCompoundPredicateNotPredicateWithSubpredicate(predicate INSPredicate) NSCompoundPredicate {
-	return NewNSCompoundPredicateNotPredicateWithSubpredicate(predicate)
-}
+// Deprecated: use NewNSCompoundPredicateNotPredicateWithSubpredicate instead.
+var NewCompoundPredicateNotPredicateWithSubpredicate = NewNSCompoundPredicateNotPredicateWithSubpredicate
 
 // Returns a new predicate that you form using an OR operation on the
 // predicates in a specified array.
@@ -221,12 +209,8 @@ func NewNSCompoundPredicateOrPredicateWithSubpredicates(subpredicates []NSPredic
 	return NSCompoundPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCompoundPredicateOrPredicateWithSubpredicates] instead.
-//
-//go:fix inline
-func NewCompoundPredicateOrPredicateWithSubpredicates(subpredicates []NSPredicate) NSCompoundPredicate {
-	return NewNSCompoundPredicateOrPredicateWithSubpredicates(subpredicates)
-}
+// Deprecated: use NewNSCompoundPredicateOrPredicateWithSubpredicates instead.
+var NewCompoundPredicateOrPredicateWithSubpredicates = NewNSCompoundPredicateOrPredicateWithSubpredicates
 
 // Creates a predicate by decoding from the coder you specify.
 //
@@ -239,12 +223,8 @@ func NewNSCompoundPredicateWithCoder(coder INSCoder) NSCompoundPredicate {
 	return NSCompoundPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCompoundPredicateWithCoder] instead.
-//
-//go:fix inline
-func NewCompoundPredicateWithCoder(coder INSCoder) NSCompoundPredicate {
-	return NewNSCompoundPredicateWithCoder(coder)
-}
+// Deprecated: use NewNSCompoundPredicateWithCoder instead.
+var NewCompoundPredicateWithCoder = NewNSCompoundPredicateWithCoder
 
 // Returns the receiver that a specified type initializes using predicates
 // from a specified array.
@@ -271,12 +251,8 @@ func NewNSCompoundPredicateWithTypeSubpredicates(type_ NSCompoundPredicateType, 
 	return NSCompoundPredicateFromID(rv)
 }
 
-// Deprecated: Use [NewNSCompoundPredicateWithTypeSubpredicates] instead.
-//
-//go:fix inline
-func NewCompoundPredicateWithTypeSubpredicates(type_ NSCompoundPredicateType, subpredicates []NSPredicate) NSCompoundPredicate {
-	return NewNSCompoundPredicateWithTypeSubpredicates(type_, subpredicates)
-}
+// Deprecated: use NewNSCompoundPredicateWithTypeSubpredicates instead.
+var NewCompoundPredicateWithTypeSubpredicates = NewNSCompoundPredicateWithTypeSubpredicates
 
 // Returns the receiver that a specified type initializes using predicates
 // from a specified array.

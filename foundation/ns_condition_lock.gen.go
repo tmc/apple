@@ -173,12 +173,8 @@ func NewNSConditionLock() NSConditionLock {
 	return rv
 }
 
-// Deprecated: Use [NewNSConditionLock] instead.
-//
-//go:fix inline
-func NewConditionLock() NSConditionLock {
-	return NewNSConditionLock()
-}
+// Deprecated: use NewNSConditionLock instead.
+var NewConditionLock = NewNSConditionLock
 
 // Initializes a newly allocated [NSConditionLock] object and sets its
 // condition.
@@ -198,12 +194,8 @@ func NewNSConditionLockWithCondition(condition int) NSConditionLock {
 	return NSConditionLockFromID(rv)
 }
 
-// Deprecated: Use [NewNSConditionLockWithCondition] instead.
-//
-//go:fix inline
-func NewConditionLockWithCondition(condition int) NSConditionLock {
-	return NewNSConditionLockWithCondition(condition)
-}
+// Deprecated: use NewNSConditionLockWithCondition instead.
+var NewConditionLockWithCondition = NewNSConditionLockWithCondition
 
 // Initializes a newly allocated [NSConditionLock] object and sets its
 // condition.

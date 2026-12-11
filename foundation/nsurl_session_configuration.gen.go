@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -346,11 +347,11 @@ type IURLSessionConfiguration interface {
 	URLCredentialStorage() INSURLCredentialStorage
 	SetURLCredentialStorage(value INSURLCredentialStorage)
 	// The minimum TLS protocol to accept during protocol negotiation.
-	TLSMinimumSupportedProtocol() int32
-	SetTLSMinimumSupportedProtocol(value int32)
+	TLSMinimumSupportedProtocol() unsafe.Pointer
+	SetTLSMinimumSupportedProtocol(value unsafe.Pointer)
 	// The maximum TLS protocol version that the client should request when making connections in this session.
-	TLSMaximumSupportedProtocol() int32
-	SetTLSMaximumSupportedProtocol(value int32)
+	TLSMaximumSupportedProtocol() unsafe.Pointer
+	SetTLSMaximumSupportedProtocol(value unsafe.Pointer)
 	RequiresDNSSECValidation() bool
 	SetRequiresDNSSECValidation(value bool)
 
@@ -798,11 +799,11 @@ func (u URLSessionConfiguration) SetURLCredentialStorage(value INSURLCredentialS
 // tasks within sessions based on this configuration.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionConfiguration/tlsMinimumSupportedProtocol
-func (u URLSessionConfiguration) TLSMinimumSupportedProtocol() int32 {
-	rv := objc.Send[int32](u.ID, objc.Sel("TLSMinimumSupportedProtocol"))
+func (u URLSessionConfiguration) TLSMinimumSupportedProtocol() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("TLSMinimumSupportedProtocol"))
 	return rv
 }
-func (u URLSessionConfiguration) SetTLSMinimumSupportedProtocol(value int32) {
+func (u URLSessionConfiguration) SetTLSMinimumSupportedProtocol(value unsafe.Pointer) {
 	objc.Send[struct{}](u.ID, objc.Sel("setTLSMinimumSupportedProtocol:"), value)
 }
 
@@ -815,11 +816,11 @@ func (u URLSessionConfiguration) SetTLSMinimumSupportedProtocol(value int32) {
 // tasks within sessions based on this configuration.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionConfiguration/tlsMaximumSupportedProtocol
-func (u URLSessionConfiguration) TLSMaximumSupportedProtocol() int32 {
-	rv := objc.Send[int32](u.ID, objc.Sel("TLSMaximumSupportedProtocol"))
+func (u URLSessionConfiguration) TLSMaximumSupportedProtocol() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("TLSMaximumSupportedProtocol"))
 	return rv
 }
-func (u URLSessionConfiguration) SetTLSMaximumSupportedProtocol(value int32) {
+func (u URLSessionConfiguration) SetTLSMaximumSupportedProtocol(value unsafe.Pointer) {
 	objc.Send[struct{}](u.ID, objc.Sel("setTLSMaximumSupportedProtocol:"), value)
 }
 
@@ -1187,27 +1188,8 @@ func (u URLSessionConfiguration) AllowsUltraConstrainedNetworkAccess() bool {
 	rv := objc.Send[bool](u.ID, objc.Sel("allowsUltraConstrainedNetworkAccess"))
 	return rv
 }
-
-// AllowsUltraConstrainedNetworkAccessChecked calls AllowsUltraConstrainedNetworkAccess if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (u URLSessionConfiguration) AllowsUltraConstrainedNetworkAccessChecked() (bool, error) {
-	if !objc.RespondsToSelector(u.ID, objc.Sel("allowsUltraConstrainedNetworkAccess")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "allowsUltraConstrainedNetworkAccess"}
-	}
-	return u.AllowsUltraConstrainedNetworkAccess(), nil
-}
 func (u URLSessionConfiguration) SetAllowsUltraConstrainedNetworkAccess(value bool) {
 	objc.Send[struct{}](u.ID, objc.Sel("setAllowsUltraConstrainedNetworkAccess:"), value)
-}
-
-// SetAllowsUltraConstrainedNetworkAccessChecked calls SetAllowsUltraConstrainedNetworkAccess if the receiver responds to the setter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (u URLSessionConfiguration) SetAllowsUltraConstrainedNetworkAccessChecked(value bool) error {
-	if !objc.RespondsToSelector(u.ID, objc.Sel("setAllowsUltraConstrainedNetworkAccess:")) {
-		return &objc.UnrecognizedSelectorError{Selector: "setAllowsUltraConstrainedNetworkAccess:"}
-	}
-	u.SetAllowsUltraConstrainedNetworkAccess(value)
-	return nil
 }
 
 // See: https://developer.apple.com/documentation/Foundation/URLSessionConfiguration/enablesEarlyData

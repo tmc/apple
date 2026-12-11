@@ -7,7 +7,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -100,9 +99,7 @@ func (ac AVMetadataItemClass) Alloc() AVMetadataItem {
 //
 // # Accessing timing
 //
-//   - [AVMetadataItem.Time]: The timestamp of the metadata item.
 //   - [AVMetadataItem.StartDate]: The start date of the timed metadata.
-//   - [AVMetadataItem.Duration]: The duration of the metadata item.
 //
 // # Accessing language support
 //
@@ -153,9 +150,7 @@ func AVMetadataItemFromID(id objc.ID) AVMetadataItem {
 //
 // # Accessing timing
 //
-//   - [IAVMetadataItem.Time]: The timestamp of the metadata item.
 //   - [IAVMetadataItem.StartDate]: The start date of the timed metadata.
-//   - [IAVMetadataItem.Duration]: The duration of the metadata item.
 //
 // # Accessing language support
 //
@@ -196,12 +191,8 @@ type IAVMetadataItem interface {
 
 	// Topic: Accessing timing
 
-	// The timestamp of the metadata item.
-	Time() coremedia.CMTime
 	// The start date of the timed metadata.
 	StartDate() foundation.NSDate
-	// The duration of the metadata item.
-	Duration() coremedia.CMTime
 
 	// Topic: Accessing language support
 
@@ -250,12 +241,8 @@ func NewAVMetadataItem() AVMetadataItem {
 	return rv
 }
 
-// Deprecated: Use [NewAVMetadataItem] instead.
-//
-//go:fix inline
-func NewMetadataItem() AVMetadataItem {
-	return NewAVMetadataItem()
-}
+// Deprecated: use NewAVMetadataItem instead.
+var NewMetadataItem = NewAVMetadataItem
 
 // Tells the object to load the values of any of the specified keys that
 // aren’t already loaded.
@@ -273,7 +260,8 @@ func NewMetadataItem() AVMetadataItem {
 //
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (m AVMetadataItem) LoadValuesAsynchronouslyForKeysCompletionHandler(keys []string, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](m.ID, objc.Sel("loadValuesAsynchronouslyForKeys:completionHandler:"), keys, _block1)
 }
 
@@ -494,7 +482,8 @@ func (_AVMetadataItemClass AVMetadataItemClass) KeySpaceForIdentifier(identifier
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/init(propertiesOf:valueLoadingHandler:)
 func (_AVMetadataItemClass AVMetadataItemClass) MetadataItemWithPropertiesOfMetadataItemValueLoadingHandler(metadataItem IAVMetadataItem, handler AVMetadataItemValueRequestHandler) AVMetadataItem {
-	_block1, _ := NewAVMetadataItemValueRequestBlock(handler)
+	_block1, _cleanup1 := NewAVMetadataItemValueRequestBlock(handler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](objc.ID(_AVMetadataItemClass.class), objc.Sel("metadataItemWithPropertiesOfMetadataItem:valueLoadingHandler:"), metadataItem, _block1)
 	return AVMetadataItemFromID(rv)
 }
@@ -567,14 +556,6 @@ func (m AVMetadataItem) KeySpace() AVMetadataKeySpace {
 	return AVMetadataKeySpace(foundation.NSStringFromID(rv).String())
 }
 
-// The timestamp of the metadata item.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/time
-func (m AVMetadataItem) Time() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("time"))
-	return coremedia.CMTime(rv)
-}
-
 // The start date of the timed metadata.
 //
 // # Discussion
@@ -583,16 +564,8 @@ func (m AVMetadataItem) Time() coremedia.CMTime {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/startDate
 func (m AVMetadataItem) StartDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("startDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-
-// The duration of the metadata item.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/duration
-func (m AVMetadataItem) Duration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("duration"))
-	return coremedia.CMTime(rv)
+	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("startDate"))
+	return foundation.NSDate(rv)
 }
 
 // The locale of the metadata item.
@@ -604,8 +577,8 @@ func (m AVMetadataItem) Duration() coremedia.CMTime {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/locale
 func (m AVMetadataItem) Locale() foundation.NSLocale {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("locale"))
-	return foundation.NSLocaleFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSLocale](m.ID, objc.Sel("locale"))
+	return foundation.NSLocale(rv)
 }
 
 // The IETF BCP 47 (RFC 4646) language identifier of the metadata item.
@@ -669,8 +642,8 @@ func (m AVMetadataItem) StringValue() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/numberValue
 func (m AVMetadataItem) NumberValue() foundation.NSNumber {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("numberValue"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSNumber](m.ID, objc.Sel("numberValue"))
+	return foundation.NSNumber(rv)
 }
 
 // The value of the metadata item as a date.
@@ -681,16 +654,16 @@ func (m AVMetadataItem) NumberValue() foundation.NSNumber {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/dateValue
 func (m AVMetadataItem) DateValue() foundation.NSDate {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("dateValue"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("dateValue"))
+	return foundation.NSDate(rv)
 }
 
 // The value of the metadata item as a data value.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/dataValue
 func (m AVMetadataItem) DataValue() foundation.NSData {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("dataValue"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](m.ID, objc.Sel("dataValue"))
+	return foundation.NSData(rv)
 }
 
 // Protocol methods for AVAsynchronousKeyValueLoading
