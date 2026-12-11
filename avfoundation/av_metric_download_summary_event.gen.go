@@ -95,7 +95,7 @@ type IAVMetricDownloadSummaryEvent interface {
 	// Returns the total number of bytes downloaded by the download task.
 	BytesDownloadedCount() int
 	// Returns the total duration of the download in seconds.
-	DownloadDuration() foundation.NSTimeInterval
+	DownloadDuration() foundation.TimeInterval
 	// Returns the error event if any. If no value is available, returns nil.
 	ErrorEvent() IAVMetricErrorEvent
 	// Returns the total number of media requests performed by the download task. This includes playlist requests, media segment requests, and content key requests.
@@ -149,9 +149,9 @@ func (m AVMetricDownloadSummaryEvent) BytesDownloadedCount() int {
 // Returns the total duration of the download in seconds.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricDownloadSummaryEvent/downloadDuration
-func (m AVMetricDownloadSummaryEvent) DownloadDuration() foundation.NSTimeInterval {
+func (m AVMetricDownloadSummaryEvent) DownloadDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("downloadDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // Returns the error event if any. If no value is available, returns nil.

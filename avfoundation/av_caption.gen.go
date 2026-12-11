@@ -4,6 +4,7 @@ package avfoundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
@@ -127,20 +128,20 @@ type IAVCaption interface {
 	Animation() AVCaptionAnimation
 
 	// Returns the background color at the index position.
-	BackgroundColorAtIndexRange(index int, outRange foundation.NSRange) coregraphics.CGColorRef
+	BackgroundColorAtIndexRange(index int, outRange *foundation.NSRange) coregraphics.CGColorRef
 	// Returns the text decoration at the index position.
-	DecorationAtIndexRange(index int, outRange foundation.NSRange) AVCaptionDecoration
+	DecorationAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionDecoration
 	// Returns the font style and range at the index position.
-	FontStyleAtIndexRange(index int, outRange foundation.NSRange) AVCaptionFontStyle
+	FontStyleAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionFontStyle
 	// Returns the font weight and range at the index position.
-	FontWeightAtIndexRange(index int, outRange foundation.NSRange) AVCaptionFontWeight
+	FontWeightAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionFontWeight
 	InitWithCoder(coder foundation.INSCoder) AVCaption
 	// Returns the ruby text at the index position.
-	RubyAtIndexRange(index int, outRange foundation.NSRange) IAVCaptionRuby
+	RubyAtIndexRange(index int, outRange *foundation.NSRange) IAVCaptionRuby
 	// Returns the text color at the index position.
-	TextColorAtIndexRange(index int, outRange foundation.NSRange) coregraphics.CGColorRef
+	TextColorAtIndexRange(index int, outRange *foundation.NSRange) coregraphics.CGColorRef
 	// Returns the text combine at the index position.
-	TextCombineAtIndexRange(index int, outRange foundation.NSRange) AVCaptionTextCombine
+	TextCombineAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionTextCombine
 	EncodeWithCoder(coder foundation.INSCoder)
 }
 
@@ -188,8 +189,8 @@ var NewCaptionWithCoder = NewAVCaptionWithCoder
 // The background color.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/backgroundColorAtIndex:range:
-func (c AVCaption) BackgroundColorAtIndexRange(index int, outRange foundation.NSRange) coregraphics.CGColorRef {
-	rv := objc.Send[coregraphics.CGColorRef](c.ID, objc.Sel("backgroundColorAtIndex:range:"), index, outRange)
+func (c AVCaption) BackgroundColorAtIndexRange(index int, outRange *foundation.NSRange) coregraphics.CGColorRef {
+	rv := objc.Send[coregraphics.CGColorRef](c.ID, objc.Sel("backgroundColorAtIndex:range:"), index, unsafe.Pointer(outRange))
 	return coregraphics.CGColorRef(rv)
 }
 
@@ -204,8 +205,8 @@ func (c AVCaption) BackgroundColorAtIndexRange(index int, outRange foundation.NS
 // The text decoration.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/decorationAtIndex:range:
-func (c AVCaption) DecorationAtIndexRange(index int, outRange foundation.NSRange) AVCaptionDecoration {
-	rv := objc.Send[AVCaptionDecoration](c.ID, objc.Sel("decorationAtIndex:range:"), index, outRange)
+func (c AVCaption) DecorationAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionDecoration {
+	rv := objc.Send[AVCaptionDecoration](c.ID, objc.Sel("decorationAtIndex:range:"), index, unsafe.Pointer(outRange))
 	return AVCaptionDecoration(rv)
 }
 
@@ -220,8 +221,8 @@ func (c AVCaption) DecorationAtIndexRange(index int, outRange foundation.NSRange
 // The font style.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/fontStyleAtIndex:range:
-func (c AVCaption) FontStyleAtIndexRange(index int, outRange foundation.NSRange) AVCaptionFontStyle {
-	rv := objc.Send[AVCaptionFontStyle](c.ID, objc.Sel("fontStyleAtIndex:range:"), index, outRange)
+func (c AVCaption) FontStyleAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionFontStyle {
+	rv := objc.Send[AVCaptionFontStyle](c.ID, objc.Sel("fontStyleAtIndex:range:"), index, unsafe.Pointer(outRange))
 	return AVCaptionFontStyle(rv)
 }
 
@@ -236,8 +237,8 @@ func (c AVCaption) FontStyleAtIndexRange(index int, outRange foundation.NSRange)
 // The font weight.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/fontWeightAtIndex:range:
-func (c AVCaption) FontWeightAtIndexRange(index int, outRange foundation.NSRange) AVCaptionFontWeight {
-	rv := objc.Send[AVCaptionFontWeight](c.ID, objc.Sel("fontWeightAtIndex:range:"), index, outRange)
+func (c AVCaption) FontWeightAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionFontWeight {
+	rv := objc.Send[AVCaptionFontWeight](c.ID, objc.Sel("fontWeightAtIndex:range:"), index, unsafe.Pointer(outRange))
 	return AVCaptionFontWeight(rv)
 }
 
@@ -258,8 +259,8 @@ func (c AVCaption) InitWithCoder(coder foundation.INSCoder) AVCaption {
 // The ruby text.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/rubyAtIndex:range:
-func (c AVCaption) RubyAtIndexRange(index int, outRange foundation.NSRange) IAVCaptionRuby {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("rubyAtIndex:range:"), index, outRange)
+func (c AVCaption) RubyAtIndexRange(index int, outRange *foundation.NSRange) IAVCaptionRuby {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("rubyAtIndex:range:"), index, unsafe.Pointer(outRange))
 	return AVCaptionRubyFromID(rv)
 }
 
@@ -274,8 +275,8 @@ func (c AVCaption) RubyAtIndexRange(index int, outRange foundation.NSRange) IAVC
 // The text color.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/textColorAtIndex:range:
-func (c AVCaption) TextColorAtIndexRange(index int, outRange foundation.NSRange) coregraphics.CGColorRef {
-	rv := objc.Send[coregraphics.CGColorRef](c.ID, objc.Sel("textColorAtIndex:range:"), index, outRange)
+func (c AVCaption) TextColorAtIndexRange(index int, outRange *foundation.NSRange) coregraphics.CGColorRef {
+	rv := objc.Send[coregraphics.CGColorRef](c.ID, objc.Sel("textColorAtIndex:range:"), index, unsafe.Pointer(outRange))
 	return coregraphics.CGColorRef(rv)
 }
 
@@ -290,8 +291,8 @@ func (c AVCaption) TextColorAtIndexRange(index int, outRange foundation.NSRange)
 // The text combine.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/textCombineAtIndex:range:
-func (c AVCaption) TextCombineAtIndexRange(index int, outRange foundation.NSRange) AVCaptionTextCombine {
-	rv := objc.Send[AVCaptionTextCombine](c.ID, objc.Sel("textCombineAtIndex:range:"), index, outRange)
+func (c AVCaption) TextCombineAtIndexRange(index int, outRange *foundation.NSRange) AVCaptionTextCombine {
+	rv := objc.Send[AVCaptionTextCombine](c.ID, objc.Sel("textCombineAtIndex:range:"), index, unsafe.Pointer(outRange))
 	return AVCaptionTextCombine(rv)
 }
 func (c AVCaption) EncodeWithCoder(coder foundation.INSCoder) {

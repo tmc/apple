@@ -119,8 +119,8 @@ var NewMetricErrorEventWithCoder = NewAVMetricErrorEventWithCoder
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricErrorEvent/error
 func (m AVMetricErrorEvent) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](m.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // A Boolean value that indicates whether the error was recoverable.

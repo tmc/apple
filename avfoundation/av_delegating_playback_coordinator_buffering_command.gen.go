@@ -136,6 +136,6 @@ func (d AVDelegatingPlaybackCoordinatorBufferingCommand) AnticipatedPlaybackRate
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorBufferingCommand/completionDueDate
 func (d AVDelegatingPlaybackCoordinatorBufferingCommand) CompletionDueDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](d.ID, objc.Sel("completionDueDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("completionDueDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }

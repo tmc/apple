@@ -164,6 +164,6 @@ func (m AVMediaDataStorage) InitWithURLOptions(URL foundation.NSURL, options fou
 //
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 func (m AVMediaDataStorage) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(rv)
 }

@@ -634,8 +634,8 @@ type IAVPlayerItem interface {
 	PreferredPeakBitRate() float64
 	SetPreferredPeakBitRate(value float64)
 	// The duration the player should buffer media from the network ahead of the playhead to guard against playback disruption.
-	PreferredForwardBufferDuration() foundation.NSTimeInterval
-	SetPreferredForwardBufferDuration(value foundation.NSTimeInterval)
+	PreferredForwardBufferDuration() foundation.TimeInterval
+	SetPreferredForwardBufferDuration(value foundation.TimeInterval)
 	// A Boolean value that indicates whether the player item can use network resources to keep the playback state up to date while paused.
 	CanUseNetworkResourcesForLiveStreamingWhilePaused() bool
 	SetCanUseNetworkResourcesForLiveStreamingWhilePaused(value bool)
@@ -1090,8 +1090,8 @@ func (p AVPlayerItem) SelectMediaOptionAutomaticallyInMediaSelectionGroup(mediaS
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/currentDate()
 func (p AVPlayerItem) CurrentDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("currentDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("currentDate"))
+	return foundation.NSDateFromID(rv)
 }
 
 // Returns an object that represents a snapshot of the network access log.
@@ -1355,8 +1355,8 @@ func (p AVPlayerItem) Status() AVPlayerItemStatus {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/error
 func (p AVPlayerItem) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](p.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // A Boolean value that indicates whether the item can play in reverse.
@@ -1969,11 +1969,11 @@ func (p AVPlayerItem) SetPreferredPeakBitRate(value float64) {
 // will increase demand on system resources.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/preferredForwardBufferDuration
-func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.NSTimeInterval {
+func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("preferredForwardBufferDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.NSTimeInterval) {
+func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPreferredForwardBufferDuration:"), value)
 }
 
@@ -2142,9 +2142,9 @@ func (p AVPlayerItem) TimedMetadata() []AVMetadataItem {
 
 // Protocol methods for AVMetricEventStreamPublisher
 
-// SeekToDateSync is a synchronous wrapper around [AVPlayerItem.SeekToDateCompletionHandler].
+// SeekToDate is a synchronous wrapper around [AVPlayerItem.SeekToDateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (p AVPlayerItem) SeekToDateSync(ctx context.Context, date foundation.NSDate) (bool, error) {
+func (p AVPlayerItem) SeekToDate(ctx context.Context, date foundation.NSDate) (bool, error) {
 	done := make(chan bool, 1)
 	p.SeekToDateCompletionHandler(date, func(val bool) {
 		done <- val

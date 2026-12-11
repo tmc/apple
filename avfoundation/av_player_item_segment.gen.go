@@ -155,8 +155,8 @@ func (p AVPlayerItemSegment) LoadedTimeRanges() []foundation.NSValue {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemSegment/startDate
 func (p AVPlayerItemSegment) StartDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("startDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("startDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // The associated interstitial event for this segment.

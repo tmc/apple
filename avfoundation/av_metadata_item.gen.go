@@ -564,8 +564,8 @@ func (m AVMetadataItem) KeySpace() AVMetadataKeySpace {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/startDate
 func (m AVMetadataItem) StartDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("startDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("startDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // The locale of the metadata item.
@@ -577,8 +577,8 @@ func (m AVMetadataItem) StartDate() foundation.NSDate {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/locale
 func (m AVMetadataItem) Locale() foundation.NSLocale {
-	rv := objc.Send[foundation.NSLocale](m.ID, objc.Sel("locale"))
-	return foundation.NSLocale(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("locale"))
+	return foundation.NSLocaleFromID(objc.ID(rv))
 }
 
 // The IETF BCP 47 (RFC 4646) language identifier of the metadata item.
@@ -642,8 +642,8 @@ func (m AVMetadataItem) StringValue() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/numberValue
 func (m AVMetadataItem) NumberValue() foundation.NSNumber {
-	rv := objc.Send[foundation.NSNumber](m.ID, objc.Sel("numberValue"))
-	return foundation.NSNumber(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("numberValue"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 
 // The value of the metadata item as a date.
@@ -654,16 +654,16 @@ func (m AVMetadataItem) NumberValue() foundation.NSNumber {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/dateValue
 func (m AVMetadataItem) DateValue() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("dateValue"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("dateValue"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // The value of the metadata item as a data value.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/dataValue
 func (m AVMetadataItem) DataValue() foundation.NSData {
-	rv := objc.Send[foundation.NSData](m.ID, objc.Sel("dataValue"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("dataValue"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // Protocol methods for AVAsynchronousKeyValueLoading

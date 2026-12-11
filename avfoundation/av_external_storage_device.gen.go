@@ -249,8 +249,8 @@ func (e AVExternalStorageDevice) DisplayName() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVExternalStorageDevice/uuid
 func (e AVExternalStorageDevice) Uuid() foundation.NSUUID {
-	rv := objc.Send[foundation.NSUUID](e.ID, objc.Sel("uuid"))
-	return foundation.NSUUID(rv)
+	rv := objc.Send[objc.ID](e.ID, objc.Sel("uuid"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
 }
 
 // The amount of free storage space, in bytes, that’s available on the

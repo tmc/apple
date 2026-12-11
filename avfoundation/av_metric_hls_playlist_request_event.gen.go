@@ -139,6 +139,6 @@ func (m AVMetricHLSPlaylistRequestEvent) MediaType() AVMediaType {
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSPlaylistRequestEvent/url
 func (m AVMetricHLSPlaylistRequestEvent) Url() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("url"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("url"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }

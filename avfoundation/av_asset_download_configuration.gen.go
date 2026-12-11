@@ -178,8 +178,8 @@ func (a AVAssetDownloadConfiguration) SetInterstitialMediaSelectionCriteriaForMe
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadConfiguration/artworkData
 func (a AVAssetDownloadConfiguration) ArtworkData() foundation.NSData {
-	rv := objc.Send[foundation.NSData](a.ID, objc.Sel("artworkData"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("artworkData"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (a AVAssetDownloadConfiguration) SetArtworkData(value foundation.NSData) {
 	objc.Send[struct{}](a.ID, objc.Sel("setArtworkData:"), value)

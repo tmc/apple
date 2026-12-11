@@ -376,8 +376,8 @@ func (m AVMutableMovieTrack) SetModified(value bool) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/sampleReferenceBaseURL
 func (m AVMutableMovieTrack) SampleReferenceBaseURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("sampleReferenceBaseURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("sampleReferenceBaseURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (m AVMutableMovieTrack) SetSampleReferenceBaseURL(value foundation.NSURL) {
 	objc.Send[struct{}](m.ID, objc.Sel("setSampleReferenceBaseURL:"), value)

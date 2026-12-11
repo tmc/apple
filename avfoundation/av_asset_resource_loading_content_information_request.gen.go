@@ -269,8 +269,8 @@ func (a AVAssetResourceLoadingContentInformationRequest) SetByteRangeAccessSuppo
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingContentInformationRequest/renewalDate
 func (a AVAssetResourceLoadingContentInformationRequest) RenewalDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](a.ID, objc.Sel("renewalDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("renewalDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (a AVAssetResourceLoadingContentInformationRequest) SetRenewalDate(value foundation.NSDate) {
 	objc.Send[struct{}](a.ID, objc.Sel("setRenewalDate:"), value)

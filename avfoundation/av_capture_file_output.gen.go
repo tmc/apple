@@ -338,8 +338,8 @@ func (c AVCaptureFileOutput) SetMinFreeDiskSpaceLimit(value int64) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureFileOutput/outputFileURL
 func (c AVCaptureFileOutput) OutputFileURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("outputFileURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("outputFileURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // Indicates the size, in bytes, of the data recorded to the current output

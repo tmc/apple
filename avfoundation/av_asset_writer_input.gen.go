@@ -4,7 +4,6 @@ package avfoundation
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
@@ -296,7 +295,7 @@ type IAVAssetWriterInput interface {
 	PerformsMultiPassEncodingIfSupported() bool
 	SetPerformsMultiPassEncodingIfSupported(value bool)
 	// Tells the input to invoke a callback whenever it begins a new pass.
-	RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block unsafe.Pointer)
+	RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block dispatch.DispatchBlock)
 
 	// Topic: Inspecting an input
 
@@ -660,7 +659,7 @@ func (a AVAssetWriterInput) MarkCurrentPassAsFinished() {
 // [AVAssetWriterInput.CurrentPassDescription] becoming `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/respondToEachPassDescription(on:using:)
-func (a AVAssetWriterInput) RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block unsafe.Pointer) {
+func (a AVAssetWriterInput) RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block dispatch.DispatchBlock) {
 	objc.Send[struct{}](a.ID, objc.Sel("respondToEachPassDescriptionOnQueue:usingBlock:"), uintptr(queue.Handle()), block)
 }
 
@@ -962,8 +961,8 @@ func (a AVAssetWriterInput) SetPreferredMediaChunkAlignment(value int) {
 //
 // [kCMSampleBufferAttachmentKey_SampleReferenceURL]: https://developer.apple.com/documentation/CoreMedia/kCMSampleBufferAttachmentKey_SampleReferenceURL
 func (a AVAssetWriterInput) SampleReferenceBaseURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("sampleReferenceBaseURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("sampleReferenceBaseURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (a AVAssetWriterInput) SetSampleReferenceBaseURL(value foundation.NSURL) {
 	objc.Send[struct{}](a.ID, objc.Sel("setSampleReferenceBaseURL:"), value)

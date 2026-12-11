@@ -199,8 +199,8 @@ var NewCapturePhoto = NewAVCapturePhoto
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhoto/fileDataRepresentation()
 func (c AVCapturePhoto) FileDataRepresentation() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("fileDataRepresentation"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("fileDataRepresentation"))
+	return foundation.NSDataFromID(rv)
 }
 
 // Extracts and returns the captured photo’s primary image as a Core

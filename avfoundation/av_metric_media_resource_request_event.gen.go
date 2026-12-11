@@ -93,7 +93,7 @@ type IAVMetricMediaResourceRequestEvent interface {
 
 	// Topic: Inspecting the event
 
-	ByteRange() foundation.NSRange
+	ByteRange() foundation.Range
 	ErrorEvent() IAVMetricErrorEvent
 	NetworkTransactionMetrics() foundation.URLSessionTaskMetrics
 	RequestEndTime() foundation.NSDate
@@ -138,9 +138,9 @@ func NewAVMetricMediaResourceRequestEventWithCoder(coder foundation.INSCoder) AV
 var NewMetricMediaResourceRequestEventWithCoder = NewAVMetricMediaResourceRequestEventWithCoder
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/byteRange
-func (m AVMetricMediaResourceRequestEvent) ByteRange() foundation.NSRange {
+func (m AVMetricMediaResourceRequestEvent) ByteRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("byteRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/errorEvent
@@ -151,32 +151,32 @@ func (m AVMetricMediaResourceRequestEvent) ErrorEvent() IAVMetricErrorEvent {
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/networkTransactionMetrics
 func (m AVMetricMediaResourceRequestEvent) NetworkTransactionMetrics() foundation.URLSessionTaskMetrics {
-	rv := objc.Send[foundation.NSURLSessionTaskMetrics](m.ID, objc.Sel("networkTransactionMetrics"))
-	return foundation.URLSessionTaskMetrics(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("networkTransactionMetrics"))
+	return foundation.URLSessionTaskMetricsFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/requestEndTime
 func (m AVMetricMediaResourceRequestEvent) RequestEndTime() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("requestEndTime"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("requestEndTime"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/requestStartTime
 func (m AVMetricMediaResourceRequestEvent) RequestStartTime() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("requestStartTime"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("requestStartTime"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/responseEndTime
 func (m AVMetricMediaResourceRequestEvent) ResponseEndTime() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("responseEndTime"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("responseEndTime"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/responseStartTime
 func (m AVMetricMediaResourceRequestEvent) ResponseStartTime() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("responseStartTime"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("responseStartTime"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/serverAddress
@@ -187,8 +187,8 @@ func (m AVMetricMediaResourceRequestEvent) ServerAddress() string {
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/url
 func (m AVMetricMediaResourceRequestEvent) Url() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("url"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("url"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/wasReadFromCache

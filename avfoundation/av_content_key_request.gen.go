@@ -360,8 +360,8 @@ func (c AVContentKeyRequest) CanProvidePersistableContentKey() bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeyRequest/error
 func (c AVContentKeyRequest) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](c.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // The data used to obtain a key response.
@@ -372,8 +372,8 @@ func (c AVContentKeyRequest) Error() foundation.NSError {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeyRequest/initializationData
 func (c AVContentKeyRequest) InitializationData() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("initializationData"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("initializationData"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // A Boolean value that indicates whether the content key request renews

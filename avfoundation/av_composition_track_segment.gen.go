@@ -117,8 +117,8 @@ var NewCompositionTrackSegment = NewAVCompositionTrackSegment
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackSegment/sourceURL
 func (c AVCompositionTrackSegment) SourceURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("sourceURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("sourceURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // An identifier of a track in the container file whose media this track

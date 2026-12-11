@@ -297,8 +297,8 @@ func (s AVSampleBufferDisplayLayer) SetPreventsDisplaySleepDuringVideoPlayback(v
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferDisplayLayer/error
 func (s AVSampleBufferDisplayLayer) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](s.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // A Boolean value that indicates whether the enqueued media data meets the

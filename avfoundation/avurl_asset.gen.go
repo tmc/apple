@@ -403,8 +403,8 @@ func (u AVURLAsset) AssetCache() IAVAssetCache {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/url
 func (u AVURLAsset) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](u.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](u.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // An array of variants that an asset contains.
@@ -426,8 +426,8 @@ func (u AVURLAsset) Variants() []AVAssetVariant {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/httpSessionIdentifier
 func (u AVURLAsset) HttpSessionIdentifier() foundation.NSUUID {
-	rv := objc.Send[foundation.NSUUID](u.ID, objc.Sel("httpSessionIdentifier"))
-	return foundation.NSUUID(rv)
+	rv := objc.Send[objc.ID](u.ID, objc.Sel("httpSessionIdentifier"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
 }
 
 // The properties of the media extension format reader that decodes the asset.
@@ -454,8 +454,8 @@ func (u AVURLAsset) MediaExtensionProperties() IAVMediaExtensionProperties {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/sidecarURL
 func (u AVURLAsset) SidecarURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](u.ID, objc.Sel("sidecarURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](u.ID, objc.Sel("sidecarURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // Provides the content types the AVURLAsset class understands.

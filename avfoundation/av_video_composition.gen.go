@@ -495,9 +495,9 @@ func (v AVVideoComposition) PerFrameHDRDisplayMetadataPolicy() AVVideoCompositio
 	return AVVideoCompositionPerFrameHDRDisplayMetadataPolicy(foundation.NSStringFromID(rv).String())
 }
 
-// VideoCompositionWithPropertiesOfAssetSync is a synchronous wrapper around [AVVideoComposition.VideoCompositionWithPropertiesOfAssetCompletionHandler].
+// VideoCompositionWithPropertiesOfAsset is a synchronous wrapper around [AVVideoComposition.VideoCompositionWithPropertiesOfAssetCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (vc AVVideoCompositionClass) VideoCompositionWithPropertiesOfAssetSync(ctx context.Context, asset IAVAsset) (*AVVideoComposition, error) {
+func (vc AVVideoCompositionClass) VideoCompositionWithPropertiesOfAsset(ctx context.Context, asset IAVAsset) (*AVVideoComposition, error) {
 	type result struct {
 		val *AVVideoComposition
 		err error

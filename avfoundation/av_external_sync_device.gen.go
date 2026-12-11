@@ -177,8 +177,8 @@ func (e AVExternalSyncDevice) Status() AVExternalSyncDeviceStatus {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVExternalSyncDevice/uuid
 func (e AVExternalSyncDevice) Uuid() foundation.NSUUID {
-	rv := objc.Send[foundation.NSUUID](e.ID, objc.Sel("uuid"))
-	return foundation.NSUUID(rv)
+	rv := objc.Send[objc.ID](e.ID, objc.Sel("uuid"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
 }
 
 // The USB vendor identifier associated with the external sync device.

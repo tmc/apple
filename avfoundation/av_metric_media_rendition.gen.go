@@ -140,6 +140,6 @@ func (m AVMetricMediaRendition) StableID() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaRendition/url
 func (m AVMetricMediaRendition) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }

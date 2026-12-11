@@ -310,12 +310,12 @@ func (m AVMovie) IsCompatibleWithFileType(fileType AVFileType) bool {
 // [NSData]: https://developer.apple.com/documentation/Foundation/NSData
 func (m AVMovie) MovieHeaderWithFileTypeError(fileType AVFileType) (foundation.NSData, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[foundation.NSData](m.ID, objc.Sel("movieHeaderWithFileType:error:"), objc.String(string(fileType)), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("movieHeaderWithFileType:error:"), objc.String(string(fileType)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return rv, nil
+	return foundation.NSDataFromID(rv), nil
 
 }
 
@@ -436,8 +436,8 @@ func (m AVMovie) ContainsMovieFragments() bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/url
 func (m AVMovie) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](m.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // A data object that contains the movie file’s data.
@@ -448,8 +448,8 @@ func (m AVMovie) URL() foundation.NSURL {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/data
 func (m AVMovie) Data() foundation.NSData {
-	rv := objc.Send[foundation.NSData](m.ID, objc.Sel("data"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("data"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // The default storage container for media data added to a movie.

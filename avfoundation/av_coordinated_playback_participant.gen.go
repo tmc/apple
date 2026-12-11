@@ -120,8 +120,8 @@ var NewCoordinatedPlaybackParticipant = NewAVCoordinatedPlaybackParticipant
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackParticipant/identifier
 func (c AVCoordinatedPlaybackParticipant) Identifier() foundation.NSUUID {
-	rv := objc.Send[foundation.NSUUID](c.ID, objc.Sel("identifier"))
-	return foundation.NSUUID(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("identifier"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
 }
 
 // A Boolean value that indicates whether the participant is ready to start

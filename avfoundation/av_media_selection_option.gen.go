@@ -439,8 +439,8 @@ func (m AVMediaSelectionOption) DisplayName() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMediaSelectionOption/locale
 func (m AVMediaSelectionOption) Locale() foundation.NSLocale {
-	rv := objc.Send[foundation.NSLocale](m.ID, objc.Sel("locale"))
-	return foundation.NSLocale(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("locale"))
+	return foundation.NSLocaleFromID(objc.ID(rv))
 }
 
 // The IETF BCP 47 language tag associated with the option

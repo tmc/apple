@@ -453,8 +453,8 @@ func (s AVSampleBufferAudioRenderer) SetAudioOutputDeviceUniqueID(value string) 
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferAudioRenderer/error
 func (s AVSampleBufferAudioRenderer) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](s.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // Protocol methods for AVQueuedSampleBufferRendering

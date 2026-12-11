@@ -151,8 +151,8 @@ var NewPlayerItemErrorLogEvent = NewAVPlayerItemErrorLogEvent
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemErrorLogEvent/date
 func (p AVPlayerItemErrorLogEvent) Date() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("date"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("date"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // The URI of the playback item that had an error.

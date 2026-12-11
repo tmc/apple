@@ -305,8 +305,8 @@ func (a AVAssetReader) Status() AVAssetReaderStatus {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReader/error
 func (a AVAssetReader) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](a.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // The asset from which to read media data.

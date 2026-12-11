@@ -187,8 +187,8 @@ func (_AVPlayerInterstitialEventControllerClass AVPlayerInterstitialEventControl
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEventController/localizedStringsBundle
 func (p AVPlayerInterstitialEventController) LocalizedStringsBundle() foundation.Bundle {
-	rv := objc.Send[foundation.NSBundle](p.ID, objc.Sel("localizedStringsBundle"))
-	return foundation.Bundle(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("localizedStringsBundle"))
+	return foundation.BundleFromID(objc.ID(rv))
 }
 func (p AVPlayerInterstitialEventController) SetLocalizedStringsBundle(value foundation.Bundle) {
 	objc.Send[struct{}](p.ID, objc.Sel("setLocalizedStringsBundle:"), value)

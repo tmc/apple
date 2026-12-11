@@ -468,8 +468,8 @@ func (a AVAssetExportSession) PresetName() string {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/outputURL
 func (a AVAssetExportSession) OutputURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("outputURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("outputURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (a AVAssetExportSession) SetOutputURL(value foundation.NSURL) {
 	objc.Send[struct{}](a.ID, objc.Sel("setOutputURL:"), value)
@@ -567,8 +567,8 @@ func (a AVAssetExportSession) SetFileLengthLimit(value int64) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/directoryForTemporaryFiles
 func (a AVAssetExportSession) DirectoryForTemporaryFiles() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("directoryForTemporaryFiles"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("directoryForTemporaryFiles"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (a AVAssetExportSession) SetDirectoryForTemporaryFiles(value foundation.NSURL) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDirectoryForTemporaryFiles:"), value)
@@ -725,8 +725,8 @@ func (a AVAssetExportSession) Progress() float32 {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/error
 func (a AVAssetExportSession) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](a.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // The estimated length of the exported file, in bytes.

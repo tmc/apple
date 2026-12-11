@@ -186,8 +186,8 @@ func (d AVDateRangeMetadataGroup) InitWithItemsStartDateEndDate(items []AVMetada
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDateRangeMetadataGroup/startDate
 func (d AVDateRangeMetadataGroup) StartDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](d.ID, objc.Sel("startDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("startDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // The end date for the metadata date range group.
@@ -199,6 +199,6 @@ func (d AVDateRangeMetadataGroup) StartDate() foundation.NSDate {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDateRangeMetadataGroup/endDate
 func (d AVDateRangeMetadataGroup) EndDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](d.ID, objc.Sel("endDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("endDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }

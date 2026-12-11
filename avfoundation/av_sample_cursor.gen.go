@@ -311,8 +311,8 @@ func (s AVSampleCursor) ComparePositionInDecodeOrderWithPositionOfCursor(cursor 
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentChunkStorageURL
 func (s AVSampleCursor) CurrentChunkStorageURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("currentChunkStorageURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("currentChunkStorageURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // The index of the current sample within the chunk to which it belongs.

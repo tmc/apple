@@ -150,8 +150,8 @@ var NewPlannedSegmentWritingRequest = NewAVPlannedSegmentWritingRequest
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentWritingRequest/segmentFileOutputURL
 func (p AVPlannedSegmentWritingRequest) SegmentFileOutputURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](p.ID, objc.Sel("segmentFileOutputURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("segmentFileOutputURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // The current progress for the track identified by assemblyTrackID.
@@ -189,6 +189,6 @@ func (p AVPlannedSegmentWritingRequest) AssemblyTrackID() coremedia.CMPersistent
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentWritingRequest/clientStateToRestore
 func (p AVPlannedSegmentWritingRequest) ClientStateToRestore() foundation.NSData {
-	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("clientStateToRestore"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("clientStateToRestore"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }

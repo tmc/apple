@@ -125,8 +125,8 @@ var NewAssetVariantQualifierWithVariant = NewAVAssetVariantQualifierWithVariant
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forAudioSampleRate:mediaSelectionOption:operatorType:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForAudioSampleRateMediaSelectionOptionOperatorType(sampleRate float64, mediaSelectionOption IAVMediaSelectionOption, operatorType foundation.NSPredicateOperatorType) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForAudioSampleRate:mediaSelectionOption:operatorType:"), sampleRate, mediaSelectionOption, operatorType)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForAudioSampleRate:mediaSelectionOption:operatorType:"), sampleRate, mediaSelectionOption, operatorType)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a NSPredicate for audio sample rate which can be used with other
@@ -151,8 +151,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForAu
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forAudioSampleRate:operatorType:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForAudioSampleRateOperatorType(sampleRate float64, operatorType foundation.NSPredicateOperatorType) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForAudioSampleRate:operatorType:"), sampleRate, operatorType)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForAudioSampleRate:operatorType:"), sampleRate, operatorType)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a NSPredicate for binaural which can be used with other
@@ -160,8 +160,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForAu
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forBinauralAudio:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForBinauralAudio(isBinauralAudio bool) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForBinauralAudio:"), isBinauralAudio)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForBinauralAudio:"), isBinauralAudio)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a predicate for binaural audio.
@@ -182,8 +182,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForBi
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forBinauralAudio:mediaSelectionOption:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForBinauralAudioMediaSelectionOption(isBinauralAudio bool, mediaSelectionOption IAVMediaSelectionOption) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForBinauralAudio:mediaSelectionOption:"), isBinauralAudio, mediaSelectionOption)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForBinauralAudio:mediaSelectionOption:"), isBinauralAudio, mediaSelectionOption)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a predicate with a channel count, media selection option, and
@@ -201,8 +201,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForBi
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forChannelCount:mediaSelectionOption:operatorType:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForChannelCountMediaSelectionOptionOperatorType(channelCount int, mediaSelectionOption IAVMediaSelectionOption, operatorType foundation.NSPredicateOperatorType) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForChannelCount:mediaSelectionOption:operatorType:"), channelCount, mediaSelectionOption, operatorType)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForChannelCount:mediaSelectionOption:operatorType:"), channelCount, mediaSelectionOption, operatorType)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a NSPredicate for audio channel count which can be used with other
@@ -227,8 +227,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForCh
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forChannelCount:operatorType:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForChannelCountOperatorType(channelCount int, operatorType foundation.NSPredicateOperatorType) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForChannelCount:operatorType:"), channelCount, operatorType)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForChannelCount:operatorType:"), channelCount, operatorType)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a NSPredicate for immersive audio which can be used with other
@@ -247,8 +247,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForCh
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forDownmixAudio:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForDownmixAudio(isDownmixAudio bool) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForDownmixAudio:"), isDownmixAudio)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForDownmixAudio:"), isDownmixAudio)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a predicate for downmix audio.
@@ -266,8 +266,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForDo
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forDownmixAudio:mediaSelectionOption:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForDownmixAudioMediaSelectionOption(isDownmixAudio bool, mediaSelectionOption IAVMediaSelectionOption) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForDownmixAudio:mediaSelectionOption:"), isDownmixAudio, mediaSelectionOption)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForDownmixAudio:mediaSelectionOption:"), isDownmixAudio, mediaSelectionOption)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a NSPredicate for immersive audio which can be used with other
@@ -286,8 +286,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForDo
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forImmersiveAudio:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForImmersiveAudio(isImmersiveAudio bool) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForImmersiveAudio:"), isImmersiveAudio)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForImmersiveAudio:"), isImmersiveAudio)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a predicate for immersive audio.
@@ -305,8 +305,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForIm
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forImmersiveAudio:mediaSelectionOption:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForImmersiveAudioMediaSelectionOption(isImmersiveAudio bool, mediaSelectionOption IAVMediaSelectionOption) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForImmersiveAudio:mediaSelectionOption:"), isImmersiveAudio, mediaSelectionOption)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForImmersiveAudio:mediaSelectionOption:"), isImmersiveAudio, mediaSelectionOption)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a predicate with a height and operator type.
@@ -321,8 +321,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForIm
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forPresentationHeight:operatorType:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForPresentationHeightOperatorType(height float64, operatorType foundation.NSPredicateOperatorType) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForPresentationHeight:operatorType:"), height, operatorType)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForPresentationHeight:operatorType:"), height, operatorType)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Creates a predicate with a width and operator type.
@@ -337,8 +337,8 @@ func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForPr
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/predicate(forPresentationWidth:operatorType:)
 func (_AVAssetVariantQualifierClass AVAssetVariantQualifierClass) PredicateForPresentationWidthOperatorType(width float64, operatorType foundation.NSPredicateOperatorType) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForPresentationWidth:operatorType:"), width, operatorType)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVAssetVariantQualifierClass.class), objc.Sel("predicateForPresentationWidth:operatorType:"), width, operatorType)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // Returns a qualifer for finding variant with maximum value in the input key

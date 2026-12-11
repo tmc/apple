@@ -85,7 +85,7 @@ type IAVPlayerItemErrorLog interface {
 	// Returns a serialized representation of the error log in the Extended Log File Format.
 	ExtendedLogData() foundation.NSData
 	// The string encoding of the extended log data.
-	ExtendedLogDataStringEncoding() uint
+	ExtendedLogDataStringEncoding() foundation.NSStringEncoding
 }
 
 // Init initializes the instance.
@@ -130,8 +130,8 @@ var NewPlayerItemErrorLog = NewAVPlayerItemErrorLog
 //
 // [http://www.w3.org/pub/WWW/TR/WD-logfile.html]: http://www.w3.org/pub/WWW/TR/WD-logfile.html
 func (p AVPlayerItemErrorLog) ExtendedLogData() foundation.NSData {
-	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("extendedLogData"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("extendedLogData"))
+	return foundation.NSDataFromID(rv)
 }
 
 // A chronologically ordered array of player item error log event objects.
@@ -157,7 +157,7 @@ func (p AVPlayerItemErrorLog) Events() []AVPlayerItemErrorLogEvent {
 // The string encoding of the extended log data.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemErrorLog/extendedLogDataStringEncoding
-func (p AVPlayerItemErrorLog) ExtendedLogDataStringEncoding() uint {
-	rv := objc.Send[uint](p.ID, objc.Sel("extendedLogDataStringEncoding"))
-	return rv
+func (p AVPlayerItemErrorLog) ExtendedLogDataStringEncoding() foundation.NSStringEncoding {
+	rv := objc.Send[foundation.NSStringEncoding](p.ID, objc.Sel("extendedLogDataStringEncoding"))
+	return foundation.NSStringEncoding(rv)
 }

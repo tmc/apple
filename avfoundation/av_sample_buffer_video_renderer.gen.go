@@ -389,8 +389,8 @@ func (s AVSampleBufferVideoRenderer) Status() AVQueuedSampleBufferRenderingStatu
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/error
 func (s AVSampleBufferVideoRenderer) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](s.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // # Discussion

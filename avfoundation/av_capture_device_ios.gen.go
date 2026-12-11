@@ -90,8 +90,8 @@ func (c AVCaptureDevice) RampToVideoZoomFactorWithRate(factor float64, rate floa
 // [Data]: https://developer.apple.com/documentation/Foundation/Data
 // [matrix_float4x3]: https://developer.apple.com/documentation/simd/matrix_float4x3
 func (_AVCaptureDeviceClass AVCaptureDeviceClass) ExtrinsicMatrixFromDeviceToDevice(fromDevice IAVCaptureDevice, toDevice IAVCaptureDevice) foundation.NSData {
-	rv := objc.Send[foundation.NSData](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("extrinsicMatrixFromDevice:toDevice:"), fromDevice, toDevice)
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("extrinsicMatrixFromDevice:toDevice:"), fromDevice, toDevice)
+	return foundation.NSDataFromID(rv)
 }
 
 // A Boolean value that indicates whether the device consists of two or more

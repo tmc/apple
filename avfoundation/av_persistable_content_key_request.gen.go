@@ -123,11 +123,11 @@ var NewPersistableContentKeyRequest = NewAVPersistableContentKeyRequest
 // See: https://developer.apple.com/documentation/AVFoundation/AVPersistableContentKeyRequest/persistableContentKey(fromKeyVendorResponse:options:)
 func (p AVPersistableContentKeyRequest) PersistableContentKeyFromKeyVendorResponseOptionsError(keyVendorResponse foundation.NSData, options foundation.INSDictionary) (foundation.NSData, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("persistableContentKeyFromKeyVendorResponse:options:error:"), keyVendorResponse, options, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("persistableContentKeyFromKeyVendorResponse:options:error:"), keyVendorResponse, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return rv, nil
+	return foundation.NSDataFromID(rv), nil
 
 }

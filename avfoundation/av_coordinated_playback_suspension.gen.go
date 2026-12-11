@@ -145,8 +145,8 @@ func (c AVCoordinatedPlaybackSuspension) End() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackSuspension/beginDate
 func (c AVCoordinatedPlaybackSuspension) BeginDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](c.ID, objc.Sel("beginDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("beginDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // The reason for the suspension.

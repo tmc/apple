@@ -112,8 +112,8 @@ var NewAssetDownloadStorageManagementPolicy = NewAVAssetDownloadStorageManagemen
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadStorageManagementPolicy/expirationDate
 func (a AVAssetDownloadStorageManagementPolicy) ExpirationDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](a.ID, objc.Sel("expirationDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("expirationDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // The eviction priority for an asset.

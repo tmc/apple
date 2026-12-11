@@ -346,8 +346,8 @@ func (p AVPlayerInterstitialEvent) Cue() AVPlayerInterstitialEventCue {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/date
 func (p AVPlayerInterstitialEvent) Date() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("date"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("date"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // A Boolean value that indicates whether to schedule this event one time only

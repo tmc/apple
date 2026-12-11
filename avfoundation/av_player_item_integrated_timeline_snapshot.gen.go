@@ -150,6 +150,6 @@ func (p AVPlayerItemIntegratedTimelineSnapshot) Segments() []AVPlayerItemSegment
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimelineSnapshot/currentDate
 func (p AVPlayerItemIntegratedTimelineSnapshot) CurrentDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("currentDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("currentDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }

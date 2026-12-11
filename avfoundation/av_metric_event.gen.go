@@ -128,8 +128,8 @@ func (m AVMetricEvent) EncodeWithCoder(coder foundation.INSCoder) {
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/date
 func (m AVMetricEvent) Date() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](m.ID, objc.Sel("date"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("date"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/sessionID

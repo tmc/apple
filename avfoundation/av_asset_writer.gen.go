@@ -640,8 +640,8 @@ func (a AVAssetWriter) SetShouldOptimizeForNetworkUse(value bool) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/directoryForTemporaryFiles
 func (a AVAssetWriter) DirectoryForTemporaryFiles() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("directoryForTemporaryFiles"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("directoryForTemporaryFiles"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (a AVAssetWriter) SetDirectoryForTemporaryFiles(value foundation.NSURL) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDirectoryForTemporaryFiles:"), value)
@@ -721,8 +721,8 @@ func (a AVAssetWriter) Status() AVAssetWriterStatus {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/error
 func (a AVAssetWriter) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](a.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // A delegate object that responds to asset-writing events.
@@ -765,8 +765,8 @@ func (a AVAssetWriter) SetOutputFileTypeProfile(value AVFileTypeProfile) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/outputURL
 func (a AVAssetWriter) OutputURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](a.ID, objc.Sel("outputURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("outputURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // The type of container file that the writer outputs.
@@ -777,9 +777,9 @@ func (a AVAssetWriter) OutputFileType() AVFileType {
 	return AVFileType(foundation.NSStringFromID(rv).String())
 }
 
-// FinishWritingSync is a synchronous wrapper around [AVAssetWriter.FinishWritingWithCompletionHandler].
+// FinishWriting is a synchronous wrapper around [AVAssetWriter.FinishWritingWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (a AVAssetWriter) FinishWritingSync(ctx context.Context) error {
+func (a AVAssetWriter) FinishWriting(ctx context.Context) error {
 	done := make(chan struct{}, 1)
 	a.FinishWritingWithCompletionHandler(func() {
 		done <- struct{}{}

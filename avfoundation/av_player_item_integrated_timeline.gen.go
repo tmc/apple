@@ -197,8 +197,8 @@ func (p AVPlayerItemIntegratedTimeline) CurrentSnapshot() IAVPlayerItemIntegrate
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/currentDate
 func (p AVPlayerItemIntegratedTimeline) CurrentDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](p.ID, objc.Sel("currentDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("currentDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 
 // SeekToDate is a synchronous wrapper around [AVPlayerItemIntegratedTimeline.SeekToDateCompletionHandler].

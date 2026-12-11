@@ -458,8 +458,8 @@ func (c AVContentKeySession) KeySystem() AVContentKeySystem {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/storageURL
 func (c AVContentKeySession) StorageURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("storageURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("storageURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // The content key session’s delegate object.
@@ -502,8 +502,8 @@ func (c AVContentKeySession) ContentKeyRecipients() []objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/contentProtectionSessionIdentifier
 func (c AVContentKeySession) ContentProtectionSessionIdentifier() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("contentProtectionSessionIdentifier"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("contentProtectionSessionIdentifier"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // Boolean indicating whether advisory keys are enabled on the client.

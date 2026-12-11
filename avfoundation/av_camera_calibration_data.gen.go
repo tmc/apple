@@ -181,8 +181,8 @@ func (c AVCameraCalibrationData) PixelSize() float32 {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCameraCalibrationData/lensDistortionLookupTable
 func (c AVCameraCalibrationData) LensDistortionLookupTable() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("lensDistortionLookupTable"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("lensDistortionLookupTable"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // A map of floating-point values describing radial distortions for use in
@@ -198,8 +198,8 @@ func (c AVCameraCalibrationData) LensDistortionLookupTable() foundation.NSData {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCameraCalibrationData/inverseLensDistortionLookupTable
 func (c AVCameraCalibrationData) InverseLensDistortionLookupTable() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("inverseLensDistortionLookupTable"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("inverseLensDistortionLookupTable"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // The offset of the distortion center of the camera lens from the top-left

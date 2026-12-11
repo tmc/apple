@@ -147,8 +147,8 @@ var NewCaptionRenderer = NewAVCaptionRenderer
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer/captionPreview(forProfileID:extendedLanguageTag:renderSize:)
 func (_AVCaptionRendererClass AVCaptionRendererClass) CaptionPreviewForProfileIDExtendedLanguageTagRenderSize(profileID string, extendedLanguageTag string, renderSize corefoundation.CGSize) foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](objc.ID(_AVCaptionRendererClass.class), objc.Sel("captionPreviewForProfileID:extendedLanguageTag:renderSize:"), objc.String(profileID), objc.String(extendedLanguageTag), renderSize)
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](objc.ID(_AVCaptionRendererClass.class), objc.Sel("captionPreviewForProfileID:extendedLanguageTag:renderSize:"), objc.String(profileID), objc.String(extendedLanguageTag), renderSize)
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // The captions to render.
