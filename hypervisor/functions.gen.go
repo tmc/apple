@@ -152,6 +152,49 @@ func directSyscallBool(b bool) uintptr {
 	return 0
 }
 
+//go:uintptrescapes
+func directSyscall1(fn, a1 uintptr) uintptr {
+	_args := directSyscallArgsPool.Get().(*[8]uintptr)
+	_args[0] = a1
+	_r1, _, _ := purego.SyscallN(fn, _args[:1]...)
+	directSyscallArgsPool.Put(_args)
+	return _r1
+}
+
+//go:uintptrescapes
+func directSyscall2(fn, a1, a2 uintptr) uintptr {
+	_args := directSyscallArgsPool.Get().(*[8]uintptr)
+	_args[0] = a1
+	_args[1] = a2
+	_r1, _, _ := purego.SyscallN(fn, _args[:2]...)
+	directSyscallArgsPool.Put(_args)
+	return _r1
+}
+
+//go:uintptrescapes
+func directSyscall3(fn, a1, a2, a3 uintptr) uintptr {
+	_args := directSyscallArgsPool.Get().(*[8]uintptr)
+	_args[0] = a1
+	_args[1] = a2
+	_args[2] = a3
+	_r1, _, _ := purego.SyscallN(fn, _args[:3]...)
+	directSyscallArgsPool.Put(_args)
+	return _r1
+}
+
+//go:uintptrescapes
+func directSyscall4(fn, a1, a2, a3, a4 uintptr) uintptr {
+	_args := directSyscallArgsPool.Get().(*[8]uintptr)
+	_args[0] = a1
+	_args[1] = a2
+	_args[2] = a3
+	_args[3] = a4
+	_r1, _, _ := purego.SyscallN(fn, _args[:4]...)
+	directSyscallArgsPool.Put(_args)
+	return _r1
+}
+
+
 var _hVGICConfigCreateSymbol uintptr
 var _hVGICConfigCreateErr error
 
@@ -180,11 +223,7 @@ func HVGICConfigSetDistributorBase(config unsafe.Pointer, distributor_base_addre
 	if _hVGICConfigSetDistributorBaseSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(distributor_base_address)
-	_r1, _, _ := purego.SyscallN(_hVGICConfigSetDistributorBaseSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICConfigSetDistributorBaseSymbol, uintptr(config), uintptr(distributor_base_address))
 	runtime.KeepAlive(config)
 	return HVReturn(_r1)
 }
@@ -201,12 +240,7 @@ func HVGICConfigSetMsiInterruptRange(config unsafe.Pointer, msi_intid_base uint3
 	if _hVGICConfigSetMsiInterruptRangeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(msi_intid_base)
-	_args[2] = uintptr(msi_intid_count)
-	_r1, _, _ := purego.SyscallN(_hVGICConfigSetMsiInterruptRangeSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICConfigSetMsiInterruptRangeSymbol, uintptr(config), uintptr(msi_intid_base), uintptr(msi_intid_count))
 	runtime.KeepAlive(config)
 	return HVReturn(_r1)
 }
@@ -223,11 +257,7 @@ func HVGICConfigSetMsiRegionBase(config unsafe.Pointer, msi_region_base_address 
 	if _hVGICConfigSetMsiRegionBaseSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(msi_region_base_address)
-	_r1, _, _ := purego.SyscallN(_hVGICConfigSetMsiRegionBaseSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICConfigSetMsiRegionBaseSymbol, uintptr(config), uintptr(msi_region_base_address))
 	runtime.KeepAlive(config)
 	return HVReturn(_r1)
 }
@@ -244,11 +274,7 @@ func HVGICConfigSetRedistributorBase(config unsafe.Pointer, redistributor_base_a
 	if _hVGICConfigSetRedistributorBaseSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(redistributor_base_address)
-	_r1, _, _ := purego.SyscallN(_hVGICConfigSetRedistributorBaseSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICConfigSetRedistributorBaseSymbol, uintptr(config), uintptr(redistributor_base_address))
 	runtime.KeepAlive(config)
 	return HVReturn(_r1)
 }
@@ -265,10 +291,7 @@ func HVGICCreate(gic_config unsafe.Pointer) HVReturn {
 	if _hVGICCreateSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(gic_config)
-	_r1, _, _ := purego.SyscallN(_hVGICCreateSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVGICCreateSymbol, uintptr(gic_config))
 	runtime.KeepAlive(gic_config)
 	return HVReturn(_r1)
 }
@@ -285,10 +308,7 @@ func HVGICGetDistributorBaseAlignment(distributor_base_alignment *uintptr) HVRet
 	if _hVGICGetDistributorBaseAlignmentSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(distributor_base_alignment))
-	_r1, _, _ := purego.SyscallN(_hVGICGetDistributorBaseAlignmentSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVGICGetDistributorBaseAlignmentSymbol, uintptr(unsafe.Pointer(distributor_base_alignment)))
 	runtime.KeepAlive(distributor_base_alignment)
 	return HVReturn(_r1)
 }
@@ -305,11 +325,7 @@ func HVGICGetDistributorReg(reg HVGICDistributorReg, value *uint64) HVReturn {
 	if _hVGICGetDistributorRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(reg)
-	_args[1] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVGICGetDistributorRegSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICGetDistributorRegSymbol, uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -326,10 +342,7 @@ func HVGICGetDistributorSize(distributor_size *uintptr) HVReturn {
 	if _hVGICGetDistributorSizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(distributor_size))
-	_r1, _, _ := purego.SyscallN(_hVGICGetDistributorSizeSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVGICGetDistributorSizeSymbol, uintptr(unsafe.Pointer(distributor_size)))
 	runtime.KeepAlive(distributor_size)
 	return HVReturn(_r1)
 }
@@ -346,12 +359,7 @@ func HVGICGetIccReg(vcpu HVVCPU, reg HVGICIccReg, value *uint64) HVReturn {
 	if _hVGICGetIccRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVGICGetIccRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICGetIccRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -368,12 +376,7 @@ func HVGICGetIchReg(vcpu HVVCPU, reg HVGICIchReg, value *uint64) HVReturn {
 	if _hVGICGetIchRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVGICGetIchRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICGetIchRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -390,12 +393,7 @@ func HVGICGetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value *uint64) HVReturn {
 	if _hVGICGetIcvRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVGICGetIcvRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICGetIcvRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -412,11 +410,7 @@ func HVGICGetIntid(interrupt HVGICIntid, intid *uint32) HVReturn {
 	if _hVGICGetIntidSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(interrupt)
-	_args[1] = uintptr(unsafe.Pointer(intid))
-	_r1, _, _ := purego.SyscallN(_hVGICGetIntidSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICGetIntidSymbol, uintptr(interrupt), uintptr(unsafe.Pointer(intid)))
 	runtime.KeepAlive(intid)
 	return HVReturn(_r1)
 }
@@ -433,11 +427,7 @@ func HVGICGetMsiReg(reg HVGICMsiReg, value *uint64) HVReturn {
 	if _hVGICGetMsiRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(reg)
-	_args[1] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVGICGetMsiRegSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICGetMsiRegSymbol, uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -454,10 +444,7 @@ func HVGICGetMsiRegionBaseAlignment(msi_region_base_alignment *uintptr) HVReturn
 	if _hVGICGetMsiRegionBaseAlignmentSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(msi_region_base_alignment))
-	_r1, _, _ := purego.SyscallN(_hVGICGetMsiRegionBaseAlignmentSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVGICGetMsiRegionBaseAlignmentSymbol, uintptr(unsafe.Pointer(msi_region_base_alignment)))
 	runtime.KeepAlive(msi_region_base_alignment)
 	return HVReturn(_r1)
 }
@@ -474,10 +461,7 @@ func HVGICGetMsiRegionSize(msi_region_size *uintptr) HVReturn {
 	if _hVGICGetMsiRegionSizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(msi_region_size))
-	_r1, _, _ := purego.SyscallN(_hVGICGetMsiRegionSizeSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVGICGetMsiRegionSizeSymbol, uintptr(unsafe.Pointer(msi_region_size)))
 	runtime.KeepAlive(msi_region_size)
 	return HVReturn(_r1)
 }
@@ -494,11 +478,7 @@ func HVGICGetRedistributorBase(vcpu HVVCPU, redistributor_base_address *HVIPA) H
 	if _hVGICGetRedistributorBaseSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(redistributor_base_address))
-	_r1, _, _ := purego.SyscallN(_hVGICGetRedistributorBaseSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICGetRedistributorBaseSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(redistributor_base_address)))
 	runtime.KeepAlive(redistributor_base_address)
 	return HVReturn(_r1)
 }
@@ -515,10 +495,7 @@ func HVGICGetRedistributorBaseAlignment(redistributor_base_alignment *uintptr) H
 	if _hVGICGetRedistributorBaseAlignmentSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(redistributor_base_alignment))
-	_r1, _, _ := purego.SyscallN(_hVGICGetRedistributorBaseAlignmentSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVGICGetRedistributorBaseAlignmentSymbol, uintptr(unsafe.Pointer(redistributor_base_alignment)))
 	runtime.KeepAlive(redistributor_base_alignment)
 	return HVReturn(_r1)
 }
@@ -535,12 +512,7 @@ func HVGICGetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value *uin
 	if _hVGICGetRedistributorRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVGICGetRedistributorRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICGetRedistributorRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -557,10 +529,7 @@ func HVGICGetRedistributorRegionSize(redistributor_region_size *uintptr) HVRetur
 	if _hVGICGetRedistributorRegionSizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(redistributor_region_size))
-	_r1, _, _ := purego.SyscallN(_hVGICGetRedistributorRegionSizeSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVGICGetRedistributorRegionSizeSymbol, uintptr(unsafe.Pointer(redistributor_region_size)))
 	runtime.KeepAlive(redistributor_region_size)
 	return HVReturn(_r1)
 }
@@ -577,10 +546,7 @@ func HVGICGetRedistributorSize(redistributor_size *uintptr) HVReturn {
 	if _hVGICGetRedistributorSizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(redistributor_size))
-	_r1, _, _ := purego.SyscallN(_hVGICGetRedistributorSizeSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVGICGetRedistributorSizeSymbol, uintptr(unsafe.Pointer(redistributor_size)))
 	runtime.KeepAlive(redistributor_size)
 	return HVReturn(_r1)
 }
@@ -597,11 +563,7 @@ func HVGICGetSpiInterruptRange(spi_intid_base *uint32, spi_intid_count *uint32) 
 	if _hVGICGetSpiInterruptRangeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(spi_intid_base))
-	_args[1] = uintptr(unsafe.Pointer(spi_intid_count))
-	_r1, _, _ := purego.SyscallN(_hVGICGetSpiInterruptRangeSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICGetSpiInterruptRangeSymbol, uintptr(unsafe.Pointer(spi_intid_base)), uintptr(unsafe.Pointer(spi_intid_count)))
 	runtime.KeepAlive(spi_intid_base)
 	runtime.KeepAlive(spi_intid_count)
 	return HVReturn(_r1)
@@ -635,11 +597,7 @@ func HVGICSendMsi(address HVIPA, intid uint32) HVReturn {
 	if _hVGICSendMsiSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(address)
-	_args[1] = uintptr(intid)
-	_r1, _, _ := purego.SyscallN(_hVGICSendMsiSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICSendMsiSymbol, uintptr(address), uintptr(intid))
 	return HVReturn(_r1)
 }
 
@@ -655,11 +613,7 @@ func HVGICSetDistributorReg(reg HVGICDistributorReg, value uint64) HVReturn {
 	if _hVGICSetDistributorRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(reg)
-	_args[1] = uintptr(value)
-	_r1, _, _ := purego.SyscallN(_hVGICSetDistributorRegSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICSetDistributorRegSymbol, uintptr(reg), uintptr(value))
 	return HVReturn(_r1)
 }
 
@@ -675,12 +629,7 @@ func HVGICSetIccReg(vcpu HVVCPU, reg HVGICIccReg, value uint64) HVReturn {
 	if _hVGICSetIccRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(value)
-	_r1, _, _ := purego.SyscallN(_hVGICSetIccRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICSetIccRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(value))
 	return HVReturn(_r1)
 }
 
@@ -696,12 +645,7 @@ func HVGICSetIchReg(vcpu HVVCPU, reg HVGICIchReg, value uint64) HVReturn {
 	if _hVGICSetIchRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(value)
-	_r1, _, _ := purego.SyscallN(_hVGICSetIchRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICSetIchRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(value))
 	return HVReturn(_r1)
 }
 
@@ -717,12 +661,7 @@ func HVGICSetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value uint64) HVReturn {
 	if _hVGICSetIcvRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(value)
-	_r1, _, _ := purego.SyscallN(_hVGICSetIcvRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICSetIcvRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(value))
 	return HVReturn(_r1)
 }
 
@@ -738,11 +677,7 @@ func HVGICSetMsiReg(reg HVGICMsiReg, value uint64) HVReturn {
 	if _hVGICSetMsiRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(reg)
-	_args[1] = uintptr(value)
-	_r1, _, _ := purego.SyscallN(_hVGICSetMsiRegSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICSetMsiRegSymbol, uintptr(reg), uintptr(value))
 	return HVReturn(_r1)
 }
 
@@ -758,12 +693,7 @@ func HVGICSetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value uint
 	if _hVGICSetRedistributorRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(value)
-	_r1, _, _ := purego.SyscallN(_hVGICSetRedistributorRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVGICSetRedistributorRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(value))
 	return HVReturn(_r1)
 }
 
@@ -779,11 +709,7 @@ func HVGICSetSpi(intid uint32, level bool) HVReturn {
 	if _hVGICSetSpiSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(intid)
-	_args[1] = directSyscallBool(level)
-	_r1, _, _ := purego.SyscallN(_hVGICSetSpiSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICSetSpiSymbol, uintptr(intid), directSyscallBool(level))
 	return HVReturn(_r1)
 }
 
@@ -799,11 +725,7 @@ func HVGICSetState(gic_state_data unsafe.Pointer, gic_state_size uintptr) HVRetu
 	if _hVGICSetStateSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(gic_state_data)
-	_args[1] = gic_state_size
-	_r1, _, _ := purego.SyscallN(_hVGICSetStateSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICSetStateSymbol, uintptr(gic_state_data), gic_state_size)
 	runtime.KeepAlive(gic_state_data)
 	return HVReturn(_r1)
 }
@@ -836,11 +758,7 @@ func HVGICStateGetData(state unsafe.Pointer, gic_state_data unsafe.Pointer) HVRe
 	if _hVGICStateGetDataSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(state)
-	_args[1] = uintptr(gic_state_data)
-	_r1, _, _ := purego.SyscallN(_hVGICStateGetDataSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICStateGetDataSymbol, uintptr(state), uintptr(gic_state_data))
 	runtime.KeepAlive(state)
 	runtime.KeepAlive(gic_state_data)
 	return HVReturn(_r1)
@@ -858,11 +776,7 @@ func HVGICStateGetSize(state unsafe.Pointer, gic_state_size *uintptr) HVReturn {
 	if _hVGICStateGetSizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(state)
-	_args[1] = uintptr(unsafe.Pointer(gic_state_size))
-	_r1, _, _ := purego.SyscallN(_hVGICStateGetSizeSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVGICStateGetSizeSymbol, uintptr(state), uintptr(unsafe.Pointer(gic_state_size)))
 	runtime.KeepAlive(state)
 	runtime.KeepAlive(gic_state_size)
 	return HVReturn(_r1)
@@ -880,10 +794,7 @@ func HVSMEConfigGetMaxSvlBytes(value *uintptr) HVReturn {
 	if _hVSMEConfigGetMaxSvlBytesSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVSMEConfigGetMaxSvlBytesSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVSMEConfigGetMaxSvlBytesSymbol, uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -916,12 +827,7 @@ func HVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCa
 	if _hVVCPUConfigGetCcsidrEl1SysRegValuesSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(cache_type)
-	_args[2] = uintptr(unsafe.Pointer(values))
-	_r1, _, _ := purego.SyscallN(_hVVCPUConfigGetCcsidrEl1SysRegValuesSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUConfigGetCcsidrEl1SysRegValuesSymbol, uintptr(config), uintptr(cache_type), uintptr(unsafe.Pointer(values)))
 	runtime.KeepAlive(config)
 	runtime.KeepAlive(values)
 	return HVReturn(_r1)
@@ -939,12 +845,7 @@ func HVVCPUConfigGetFeatureReg(config unsafe.Pointer, feature_reg HVFeatureReg, 
 	if _hVVCPUConfigGetFeatureRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(feature_reg)
-	_args[2] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVVCPUConfigGetFeatureRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUConfigGetFeatureRegSymbol, uintptr(config), uintptr(feature_reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(config)
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
@@ -962,12 +863,7 @@ func HVVCPUCreate(vcpu *HVVCPU, exit **HVVCPUExit, config unsafe.Pointer) HVRetu
 	if _hVVCPUCreateSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(vcpu))
-	_args[1] = uintptr(unsafe.Pointer(exit))
-	_args[2] = uintptr(config)
-	_r1, _, _ := purego.SyscallN(_hVVCPUCreateSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUCreateSymbol, uintptr(unsafe.Pointer(vcpu)), uintptr(unsafe.Pointer(exit)), uintptr(config))
 	runtime.KeepAlive(vcpu)
 	runtime.KeepAlive(exit)
 	runtime.KeepAlive(config)
@@ -986,10 +882,7 @@ func HVVCPUDestroy(vcpu HVVCPU) HVReturn {
 	if _hVVCPUDestroySymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_r1, _, _ := purego.SyscallN(_hVVCPUDestroySymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVVCPUDestroySymbol, uintptr(vcpu))
 	return HVReturn(_r1)
 }
 
@@ -1005,11 +898,7 @@ func HVVCPUGetExecTime(vcpu HVVCPU, time *uint64) HVReturn {
 	if _hVVCPUGetExecTimeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(time))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetExecTimeSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetExecTimeSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(time)))
 	runtime.KeepAlive(time)
 	return HVReturn(_r1)
 }
@@ -1026,12 +915,7 @@ func HVVCPUGetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending *bool
 	if _hVVCPUGetPendingInterruptSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(type_)
-	_args[2] = uintptr(unsafe.Pointer(pending))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetPendingInterruptSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUGetPendingInterruptSymbol, uintptr(vcpu), uintptr(type_), uintptr(unsafe.Pointer(pending)))
 	runtime.KeepAlive(pending)
 	return HVReturn(_r1)
 }
@@ -1048,12 +932,7 @@ func HVVCPUGetReg(vcpu HVVCPU, reg HVReg, value *uint64) HVReturn {
 	if _hVVCPUGetRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUGetRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -1068,11 +947,7 @@ func HVVCPUGetSerror(vcpu HVVCPU, pending *bool) HVReturn {
 	if _hVVCPUGetSerrorSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(pending))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetSerrorSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetSerrorSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(pending)))
 	runtime.KeepAlive(pending)
 	return HVReturn(_r1)
 }
@@ -1089,12 +964,7 @@ func HVVCPUGetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) HVReturn 
 	if _hVVCPUGetSIMDFPRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetSIMDFPRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUGetSIMDFPRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -1126,11 +996,7 @@ func HVVCPUGetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) HVReturn {
 	if _hVVCPUGetSMEStateSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(sme_state))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetSMEStateSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetSMEStateSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(sme_state)))
 	runtime.KeepAlive(sme_state)
 	return HVReturn(_r1)
 }
@@ -1177,11 +1043,7 @@ func HVVCPUGetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) HVReturn {
 	if _hVVCPUGetSMEZt0RegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetSMEZt0RegSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetSMEZt0RegSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -1198,12 +1060,7 @@ func HVVCPUGetSysReg(vcpu HVVCPU, reg HVSysReg, value *uint64) HVReturn {
 	if _hVVCPUGetSysRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetSysRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUGetSysRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -1220,11 +1077,7 @@ func HVVCPUGetTrapDebugExceptions(vcpu HVVCPU, value *bool) HVReturn {
 	if _hVVCPUGetTrapDebugExceptionsSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetTrapDebugExceptionsSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetTrapDebugExceptionsSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -1241,11 +1094,7 @@ func HVVCPUGetTrapDebugRegAccesses(vcpu HVVCPU, value *bool) HVReturn {
 	if _hVVCPUGetTrapDebugRegAccessesSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetTrapDebugRegAccessesSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetTrapDebugRegAccessesSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -1262,11 +1111,7 @@ func HVVCPUGetVtimerMask(vcpu HVVCPU, vtimer_is_masked *bool) HVReturn {
 	if _hVVCPUGetVtimerMaskSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(vtimer_is_masked))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetVtimerMaskSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetVtimerMaskSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(vtimer_is_masked)))
 	runtime.KeepAlive(vtimer_is_masked)
 	return HVReturn(_r1)
 }
@@ -1283,11 +1128,7 @@ func HVVCPUGetVtimerOffset(vcpu HVVCPU, vtimer_offset *uint64) HVReturn {
 	if _hVVCPUGetVtimerOffsetSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(vtimer_offset))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetVtimerOffsetSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetVtimerOffsetSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(vtimer_offset)))
 	runtime.KeepAlive(vtimer_offset)
 	return HVReturn(_r1)
 }
@@ -1302,11 +1143,7 @@ func HVVCPUGetWaitForInterruptTime(vcpu HVVCPU, time *uint64) HVReturn {
 	if _hVVCPUGetWaitForInterruptTimeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(time))
-	_r1, _, _ := purego.SyscallN(_hVVCPUGetWaitForInterruptTimeSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUGetWaitForInterruptTimeSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(time)))
 	runtime.KeepAlive(time)
 	return HVReturn(_r1)
 }
@@ -1321,12 +1158,7 @@ func HVVCPUInvalidateTlb(vcpu HVVCPU, op HVTlbiOp, param uint64) HVReturn {
 	if _hVVCPUInvalidateTlbSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(op)
-	_args[2] = uintptr(param)
-	_r1, _, _ := purego.SyscallN(_hVVCPUInvalidateTlbSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUInvalidateTlbSymbol, uintptr(vcpu), uintptr(op), uintptr(param))
 	return HVReturn(_r1)
 }
 
@@ -1342,10 +1174,7 @@ func HVVCPURun(vcpu HVVCPU) HVReturn {
 	if _hVVCPURunSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_r1, _, _ := purego.SyscallN(_hVVCPURunSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVVCPURunSymbol, uintptr(vcpu))
 	return HVReturn(_r1)
 }
 
@@ -1361,12 +1190,7 @@ func HVVCPUSetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending bool)
 	if _hVVCPUSetPendingInterruptSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(type_)
-	_args[2] = directSyscallBool(pending)
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetPendingInterruptSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUSetPendingInterruptSymbol, uintptr(vcpu), uintptr(type_), directSyscallBool(pending))
 	return HVReturn(_r1)
 }
 
@@ -1382,12 +1206,7 @@ func HVVCPUSetReg(vcpu HVVCPU, reg HVReg, value uint64) HVReturn {
 	if _hVVCPUSetRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(value)
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUSetRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(value))
 	return HVReturn(_r1)
 }
 
@@ -1401,11 +1220,7 @@ func HVVCPUSetSerror(vcpu HVVCPU, pending bool) HVReturn {
 	if _hVVCPUSetSerrorSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = directSyscallBool(pending)
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetSerrorSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUSetSerrorSymbol, uintptr(vcpu), directSyscallBool(pending))
 	return HVReturn(_r1)
 }
 
@@ -1436,11 +1251,7 @@ func HVVCPUSetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) HVReturn {
 	if _hVVCPUSetSMEStateSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(sme_state))
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetSMEStateSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUSetSMEStateSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(sme_state)))
 	runtime.KeepAlive(sme_state)
 	return HVReturn(_r1)
 }
@@ -1487,11 +1298,7 @@ func HVVCPUSetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) HVReturn {
 	if _hVVCPUSetSMEZt0RegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(unsafe.Pointer(value))
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetSMEZt0RegSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUSetSMEZt0RegSymbol, uintptr(vcpu), uintptr(unsafe.Pointer(value)))
 	runtime.KeepAlive(value)
 	return HVReturn(_r1)
 }
@@ -1508,12 +1315,7 @@ func HVVCPUSetSysReg(vcpu HVVCPU, reg HVSysReg, value uint64) HVReturn {
 	if _hVVCPUSetSysRegSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(reg)
-	_args[2] = uintptr(value)
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetSysRegSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVCPUSetSysRegSymbol, uintptr(vcpu), uintptr(reg), uintptr(value))
 	return HVReturn(_r1)
 }
 
@@ -1529,11 +1331,7 @@ func HVVCPUSetTrapDebugExceptions(vcpu HVVCPU, value bool) HVReturn {
 	if _hVVCPUSetTrapDebugExceptionsSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = directSyscallBool(value)
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetTrapDebugExceptionsSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUSetTrapDebugExceptionsSymbol, uintptr(vcpu), directSyscallBool(value))
 	return HVReturn(_r1)
 }
 
@@ -1549,11 +1347,7 @@ func HVVCPUSetTrapDebugRegAccesses(vcpu HVVCPU, value bool) HVReturn {
 	if _hVVCPUSetTrapDebugRegAccessesSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = directSyscallBool(value)
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetTrapDebugRegAccessesSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUSetTrapDebugRegAccessesSymbol, uintptr(vcpu), directSyscallBool(value))
 	return HVReturn(_r1)
 }
 
@@ -1569,11 +1363,7 @@ func HVVCPUSetVtimerMask(vcpu HVVCPU, vtimer_is_masked bool) HVReturn {
 	if _hVVCPUSetVtimerMaskSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = directSyscallBool(vtimer_is_masked)
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetVtimerMaskSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUSetVtimerMaskSymbol, uintptr(vcpu), directSyscallBool(vtimer_is_masked))
 	return HVReturn(_r1)
 }
 
@@ -1589,11 +1379,7 @@ func HVVCPUSetVtimerOffset(vcpu HVVCPU, vtimer_offset uint64) HVReturn {
 	if _hVVCPUSetVtimerOffsetSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(vcpu)
-	_args[1] = uintptr(vtimer_offset)
-	_r1, _, _ := purego.SyscallN(_hVVCPUSetVtimerOffsetSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVCPUSetVtimerOffsetSymbol, uintptr(vcpu), uintptr(vtimer_offset))
 	return HVReturn(_r1)
 }
 
@@ -1609,11 +1395,7 @@ func HVVcpusExit(vcpus *HVVCPU, vcpu_count uint32) HVReturn {
 	if _hVVcpusExitSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(vcpus))
-	_args[1] = uintptr(vcpu_count)
-	_r1, _, _ := purego.SyscallN(_hVVcpusExitSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVcpusExitSymbol, uintptr(unsafe.Pointer(vcpus)), uintptr(vcpu_count))
 	runtime.KeepAlive(vcpus)
 	return HVReturn(_r1)
 }
@@ -1630,12 +1412,7 @@ func HVVmAllocate(uvap unsafe.Pointer, size uintptr, flags HVAllocateFlags) HVRe
 	if _hVVmAllocateSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(uvap)
-	_args[1] = size
-	_args[2] = uintptr(flags)
-	_r1, _, _ := purego.SyscallN(_hVVmAllocateSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVmAllocateSymbol, uintptr(uvap), size, uintptr(flags))
 	runtime.KeepAlive(uvap)
 	return HVReturn(_r1)
 }
@@ -1668,10 +1445,7 @@ func HVVmConfigGetDefaultIPAGranule(granule *HVIPAGranule) HVReturn {
 	if _hVVmConfigGetDefaultIPAGranuleSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(granule))
-	_r1, _, _ := purego.SyscallN(_hVVmConfigGetDefaultIPAGranuleSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVVmConfigGetDefaultIPAGranuleSymbol, uintptr(unsafe.Pointer(granule)))
 	runtime.KeepAlive(granule)
 	return HVReturn(_r1)
 }
@@ -1688,10 +1462,7 @@ func HVVmConfigGetDefaultIPASize(ipa_bit_length *uint32) HVReturn {
 	if _hVVmConfigGetDefaultIPASizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(ipa_bit_length))
-	_r1, _, _ := purego.SyscallN(_hVVmConfigGetDefaultIPASizeSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVVmConfigGetDefaultIPASizeSymbol, uintptr(unsafe.Pointer(ipa_bit_length)))
 	runtime.KeepAlive(ipa_bit_length)
 	return HVReturn(_r1)
 }
@@ -1708,11 +1479,7 @@ func HVVmConfigGetEl2Enabled(config unsafe.Pointer, el2_enabled *bool) HVReturn 
 	if _hVVmConfigGetEl2EnabledSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(unsafe.Pointer(el2_enabled))
-	_r1, _, _ := purego.SyscallN(_hVVmConfigGetEl2EnabledSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVmConfigGetEl2EnabledSymbol, uintptr(config), uintptr(unsafe.Pointer(el2_enabled)))
 	runtime.KeepAlive(config)
 	runtime.KeepAlive(el2_enabled)
 	return HVReturn(_r1)
@@ -1730,10 +1497,7 @@ func HVVmConfigGetEl2Supported(el2_supported *bool) HVReturn {
 	if _hVVmConfigGetEl2SupportedSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(el2_supported))
-	_r1, _, _ := purego.SyscallN(_hVVmConfigGetEl2SupportedSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVVmConfigGetEl2SupportedSymbol, uintptr(unsafe.Pointer(el2_supported)))
 	runtime.KeepAlive(el2_supported)
 	return HVReturn(_r1)
 }
@@ -1750,11 +1514,7 @@ func HVVmConfigGetIPAGranule(config unsafe.Pointer, granule *HVIPAGranule) HVRet
 	if _hVVmConfigGetIPAGranuleSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(unsafe.Pointer(granule))
-	_r1, _, _ := purego.SyscallN(_hVVmConfigGetIPAGranuleSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVmConfigGetIPAGranuleSymbol, uintptr(config), uintptr(unsafe.Pointer(granule)))
 	runtime.KeepAlive(config)
 	runtime.KeepAlive(granule)
 	return HVReturn(_r1)
@@ -1772,11 +1532,7 @@ func HVVmConfigGetIPASize(config unsafe.Pointer, ipa_bit_length *uint32) HVRetur
 	if _hVVmConfigGetIPASizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(unsafe.Pointer(ipa_bit_length))
-	_r1, _, _ := purego.SyscallN(_hVVmConfigGetIPASizeSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVmConfigGetIPASizeSymbol, uintptr(config), uintptr(unsafe.Pointer(ipa_bit_length)))
 	runtime.KeepAlive(config)
 	runtime.KeepAlive(ipa_bit_length)
 	return HVReturn(_r1)
@@ -1794,10 +1550,7 @@ func HVVmConfigGetMaxIPASize(ipa_bit_length *uint32) HVReturn {
 	if _hVVmConfigGetMaxIPASizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(ipa_bit_length))
-	_r1, _, _ := purego.SyscallN(_hVVmConfigGetMaxIPASizeSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVVmConfigGetMaxIPASizeSymbol, uintptr(unsafe.Pointer(ipa_bit_length)))
 	runtime.KeepAlive(ipa_bit_length)
 	return HVReturn(_r1)
 }
@@ -1814,11 +1567,7 @@ func HVVmConfigSetEl2Enabled(config unsafe.Pointer, el2_enabled bool) HVReturn {
 	if _hVVmConfigSetEl2EnabledSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = directSyscallBool(el2_enabled)
-	_r1, _, _ := purego.SyscallN(_hVVmConfigSetEl2EnabledSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVmConfigSetEl2EnabledSymbol, uintptr(config), directSyscallBool(el2_enabled))
 	runtime.KeepAlive(config)
 	return HVReturn(_r1)
 }
@@ -1835,11 +1584,7 @@ func HVVmConfigSetIPAGranule(config unsafe.Pointer, granule HVIPAGranule) HVRetu
 	if _hVVmConfigSetIPAGranuleSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(granule)
-	_r1, _, _ := purego.SyscallN(_hVVmConfigSetIPAGranuleSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVmConfigSetIPAGranuleSymbol, uintptr(config), uintptr(granule))
 	runtime.KeepAlive(config)
 	return HVReturn(_r1)
 }
@@ -1856,11 +1601,7 @@ func HVVmConfigSetIPASize(config unsafe.Pointer, ipa_bit_length uint32) HVReturn
 	if _hVVmConfigSetIPASizeSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_args[1] = uintptr(ipa_bit_length)
-	_r1, _, _ := purego.SyscallN(_hVVmConfigSetIPASizeSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVmConfigSetIPASizeSymbol, uintptr(config), uintptr(ipa_bit_length))
 	runtime.KeepAlive(config)
 	return HVReturn(_r1)
 }
@@ -1877,10 +1618,7 @@ func HVVmCreate(config unsafe.Pointer) HVReturn {
 	if _hVVmCreateSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(config)
-	_r1, _, _ := purego.SyscallN(_hVVmCreateSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVVmCreateSymbol, uintptr(config))
 	runtime.KeepAlive(config)
 	return HVReturn(_r1)
 }
@@ -1897,11 +1635,7 @@ func HVVmDeallocate(uva unsafe.Pointer, size uintptr) HVReturn {
 	if _hVVmDeallocateSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(uva)
-	_args[1] = size
-	_r1, _, _ := purego.SyscallN(_hVVmDeallocateSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVmDeallocateSymbol, uintptr(uva), size)
 	runtime.KeepAlive(uva)
 	return HVReturn(_r1)
 }
@@ -1934,10 +1668,7 @@ func HVVmGetMaxVCPUCount(max_vcpu_count *uint32) HVReturn {
 	if _hVVmGetMaxVCPUCountSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(unsafe.Pointer(max_vcpu_count))
-	_r1, _, _ := purego.SyscallN(_hVVmGetMaxVCPUCountSymbol, _args[:1]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall1(_hVVmGetMaxVCPUCountSymbol, uintptr(unsafe.Pointer(max_vcpu_count)))
 	runtime.KeepAlive(max_vcpu_count)
 	return HVReturn(_r1)
 }
@@ -1954,13 +1685,7 @@ func HVVmMap(addr unsafe.Pointer, ipa HVIPA, size uintptr, flags HVMemoryFlags) 
 	if _hVVmMapSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(addr)
-	_args[1] = uintptr(ipa)
-	_args[2] = size
-	_args[3] = uintptr(flags)
-	_r1, _, _ := purego.SyscallN(_hVVmMapSymbol, _args[:4]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall4(_hVVmMapSymbol, uintptr(addr), uintptr(ipa), size, uintptr(flags))
 	runtime.KeepAlive(addr)
 	return HVReturn(_r1)
 }
@@ -1977,12 +1702,7 @@ func HVVmProtect(ipa HVIPA, size uintptr, flags HVMemoryFlags) HVReturn {
 	if _hVVmProtectSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(ipa)
-	_args[1] = size
-	_args[2] = uintptr(flags)
-	_r1, _, _ := purego.SyscallN(_hVVmProtectSymbol, _args[:3]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall3(_hVVmProtectSymbol, uintptr(ipa), size, uintptr(flags))
 	return HVReturn(_r1)
 }
 
@@ -1998,11 +1718,7 @@ func HVVmUnmap(ipa HVIPA, size uintptr) HVReturn {
 	if _hVVmUnmapSymbol == 0 {
 		return HVUnsupported
 	}
-	_args := directSyscallArgsPool.Get().(*[8]uintptr)
-	_args[0] = uintptr(ipa)
-	_args[1] = size
-	_r1, _, _ := purego.SyscallN(_hVVmUnmapSymbol, _args[:2]...)
-	directSyscallArgsPool.Put(_args)
+	_r1 := directSyscall2(_hVVmUnmapSymbol, uintptr(ipa), size)
 	return HVReturn(_r1)
 }
 

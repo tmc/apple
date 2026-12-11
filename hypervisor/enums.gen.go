@@ -7867,7 +7867,7 @@ func (e HVSysReg) String() string {
 	}
 }
 
-// HVTlbiOp: // A TLB invalidation operation.
+// HVTlbiOp: A TLB invalidation operation.
 
 type HVTlbiOp uint16
 
