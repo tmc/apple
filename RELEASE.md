@@ -5,22 +5,26 @@
 ### Hypervisor, Kernel FFI, and `internal/appleffi`
 
 - **`internal/appleffi` and `purego v0.11.3`:** Adds the ejected inline FFI
-  dispatch package under `internal/appleffi` and routes `hypervisor`,
-  `kernel` (`Mach_msg`, `Thread_get_state`, `Thread_set_state`), `objc`, and
-  `objc/objcinspect` hot paths through zero-allocation `appleffi.CallN`
-  dispatch (bypassing `reflect.MakeFunc`).
+  dispatch package under `internal/appleffi` (including sibling
+  `CallFloat4`/`CallFloat4Widths`, `CallV128`, and opt-in g0-stack
+  `CallOut1..7` dispatchers with zero drift on `ffi-eject`-generated files)
+  and routes `hypervisor`, `kernel` (`Mach_msg`, `Thread_get_state`,
+  `Thread_set_state`), `objc`, and `objc/objcinspect` hot paths through
+  zero-allocation `appleffi` dispatch (bypassing `reflect.MakeFunc`).
 - **`hypervisor` ABI, performance, and macOS 27 support:**
-  - Fixes `HVVCPUSetSIMDFPReg` (passes 128-bit vector by value in `V0` via an
-    arm64 trampoline), `HVVCPUConfigGetCcsidrEl1SysRegValues` (`*uint64`
-    out-param), 64-bit `HVMemoryFlags`/`HVAllocateFlags` constant types,
-    `HVReturn` arm64 error codes/`Error()`/`Err()`, and adds `OSRelease` for
-    retained `os_object` handles.
+  - Fixes `HVVCPUSetSIMDFPReg` (128-bit vector by value via `appleffi.CallV128`),
+    `HVVCPUConfigGetCcsidrEl1SysRegValues` (`*[8]uint64` matching C's
+    `uint64_t values[8]`), 64-bit `HVMemoryFlags`/`HVAllocateFlags` constant
+    types, declarative `HVReturn` arm64 error codes/`Error()`/`Err()`, and
+    adds `OSRelease` for retained `os_object` handles.
   - Adds batched arm64 register-bank trampolines (`SaveGPRegs`, `LoadGPRegs`,
-    `SaveFPRegs`, `LoadFPRegs`) and zero-alloc g0-stack `GetReg`/`GetSysReg`
-    trampolines (`0 B/op`, `0 allocs/op`, `-99.11%` geomean latency in
+    `SaveFPRegs`, `LoadFPRegs` via `appleffi.Call3`/`Call4`), zero-alloc
+    g0-stack `GetReg`/`GetSysReg`, and `CallOut*`-backed `HVVCPUGetReg`/
+    `HVVCPUGetSysReg` (`0 B/op`, `0 allocs/op`, `-99.11%` geomean latency in
     `benchstat`).
   - Drops `Try*` twins in favor of returning `HVUnsupported` with
-    `SymbolAvailable`/`SymbolError`, adds macOS 27.0 arm64 symbols and
+    `SymbolAvailable`/`SymbolError`, splits arch-divergent symbols into
+    `functions_{arm64,amd64}.gen.go`, adds macOS 27.0 arm64 symbols and
     `HVTlbiOp`, removes `objc`/`objectivec` dependencies (`purego` + stdlib
     only), and adds entitlement-gated arm64 VM/vCPU smoke, ABI, and zero-alloc
     tests.
@@ -98,12 +102,15 @@
 
 ### Notes for maintainers
 
-Verified with `GOWORK=off`: full non-worktree `go build`, `GOOS=linux
-GOARCH=arm64 go build ./hypervisor ./x/ane/... ./x/espresso ./x/coreml*`,
-`go test -race -count=1 ./x/jaccl ./rdma ./objc/... ./hypervisor/...
-./kernel/...`, runtime `global_vars` smoke tests (`./coreimage`, `./vmnet`,
-`./accelerate`), and ad-hoc signed Hypervisor entitlement tests (12/12 PASS,
-0 allocs/op on all hot-path calls).
+Verified with `GOWORK=off`: full non-worktree `go build` (454 packages + 3
+test-only packages) and `go test -run='^$'`, `darwin/amd64` (251 packages +
+7/7 Rosetta 2 ABI tests), `GOOS=linux GOARCH=arm64`, `GOOS=windows
+GOARCH=amd64`, `CGO_ENABLED=0`, `go test -race -count=1 ./internal/appleffi
+./x/jaccl ./rdma ./objc/... ./hypervisor/... ./kernel/... ./glkit
+./coregraphics ./accelerate ./coremedia`, runtime `global_vars` smoke tests
+(`./coreimage`, `./vmnet`, `./accelerate`), `ffi-eject -verify`, and ad-hoc
+signed Hypervisor entitlement tests (12/12 PASS, 0 allocs/op on all hot-path
+calls).
 
 ## v0.6.21
 
