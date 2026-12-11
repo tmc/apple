@@ -206,6 +206,11 @@ func registerOptionalFunc(fptr any, name string) {
 	purego.RegisterFunc(fptr, sym)
 }
 
+//go:uintptrescapes
+func syscallMemcpy(copyMemory, dst, src, n uintptr) {
+	purego.SyscallN(copyMemory, dst, src, n)
+}
+
 func blockInvoke(block objc.ID) (uintptr, error) {
 	if block == 0 {
 		return 0, errors.New("nil block")
@@ -215,7 +220,7 @@ func blockInvoke(block objc.ID) (uintptr, error) {
 		return 0, err
 	}
 	var invoke uintptr
-	purego.SyscallN(
+	syscallMemcpy(
 		copyMemory,
 		uintptr(unsafe.Pointer(&invoke)),
 		uintptr(block)+unsafe.Offsetof(blockLayout{}.invoke),
