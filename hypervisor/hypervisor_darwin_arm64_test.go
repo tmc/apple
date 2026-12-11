@@ -588,6 +588,24 @@ func TestHotPathZeroAllocs(t *testing.T) {
 				t.Fatalf("HVVCPURun = %v", ret)
 			}
 		}},
+		{"GetReg", func() {
+			got, ret := hypervisor.GetReg(vcpu, hypervisor.HVRegX16)
+			if ret != hypervisor.HVSuccess || got != 0x1122334455667788 {
+				t.Fatalf("GetReg(X16) = (%#x, %v), want (0x1122334455667788, HVSuccess)", got, ret)
+			}
+		}},
+		{"GetSysReg", func() {
+			got, ret := hypervisor.GetSysReg(vcpu, hypervisor.HVSysRegTpidrEl0)
+			if ret != hypervisor.HVSuccess || got != 0x8877665544332211 {
+				t.Fatalf("GetSysReg(TPIDR_EL0) = (%#x, %v), want (0x8877665544332211, HVSuccess)", got, ret)
+			}
+		}},
+	}
+	if ret := hypervisor.HVVCPUSetReg(vcpu, hypervisor.HVRegX16, 0x1122334455667788); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUSetReg(X16) = %v", ret)
+	}
+	if ret := hypervisor.HVVCPUSetSysReg(vcpu, hypervisor.HVSysRegTpidrEl0, 0x8877665544332211); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUSetSysReg(TPIDR_EL0) = %v", ret)
 	}
 	for _, tc := range checks {
 		allocs := testing.AllocsPerRun(50, tc.fn)
