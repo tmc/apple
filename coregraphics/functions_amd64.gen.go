@@ -1793,6 +1793,34 @@ func CGRectUnion(r1 corefoundation.CGRect, r2 corefoundation.CGRect) corefoundat
 	return result
 }
 
+var _cGSetDisplayTransferByFormula func(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) CGError
+var _cGSetDisplayTransferByFormulaErr error
+
+// TryCGSetDisplayTransferByFormula is like [CGSetDisplayTransferByFormula] but returns an error
+// instead of panicking if CGSetDisplayTransferByFormula is unavailable at run time.
+func TryCGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) (CGError, error) {
+	if _cGSetDisplayTransferByFormula == nil {
+		return *new(CGError), symbolCallError("CGSetDisplayTransferByFormula", "10.0", _cGSetDisplayTransferByFormulaErr)
+	}
+	return _cGSetDisplayTransferByFormula(display, redMin, redMax, redGamma, greenMin, greenMax, greenGamma, blueMin, blueMax, blueGamma), nil
+}
+
+// CGSetDisplayTransferByFormula sets the gamma function for a display by specifying the coefficients of the gamma transfer formula.
+//
+// It panics if CGSetDisplayTransferByFormula is unavailable at run time;
+// use [TryCGSetDisplayTransferByFormula] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGSetDisplayTransferByFormula(_:_:_:_:_:_:_:_:_:_:)
+func CGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) CGError {
+	result, callErr := TryCGSetDisplayTransferByFormula(display, redMin, redMax, redGamma, greenMin, greenMax, greenGamma, blueMin, blueMax, blueGamma)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cGWindowListCreateImage func(screenBounds corefoundation.CGRect, listOption CGWindowListOption, windowID CGWindowID, imageOption CGWindowImageOption) CGImageRef
 var _cGWindowListCreateImageErr error
 
@@ -1921,6 +1949,7 @@ func init() {
 	registerFunc(&_cGRectOffset, &_cGRectOffsetErr, frameworkHandle, "CGRectOffset", "10.0")
 	registerFunc(&_cGRectStandardize, &_cGRectStandardizeErr, frameworkHandle, "CGRectStandardize", "10.0")
 	registerFunc(&_cGRectUnion, &_cGRectUnionErr, frameworkHandle, "CGRectUnion", "10.0")
+	registerFunc(&_cGSetDisplayTransferByFormula, &_cGSetDisplayTransferByFormulaErr, frameworkHandle, "CGSetDisplayTransferByFormula", "10.0")
 	registerFunc(&_cGWindowListCreateImage, &_cGWindowListCreateImageErr, frameworkHandle, "CGWindowListCreateImage", "10.5")
 	registerFunc(&_cGWindowListCreateImageFromArray, &_cGWindowListCreateImageFromArrayErr, frameworkHandle, "CGWindowListCreateImageFromArray", "10.5")
 }

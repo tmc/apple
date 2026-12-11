@@ -10646,12 +10646,12 @@ func SecAccessGetTypeID() uint {
 	return result
 }
 
-var _secAddSharedWebCredential func(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(unsafe.Pointer))
+var _secAddSharedWebCredential func(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(corefoundation.CFErrorRef))
 var _secAddSharedWebCredentialErr error
 
 // TrySecAddSharedWebCredential is like [SecAddSharedWebCredential] but returns an error
 // instead of panicking if SecAddSharedWebCredential is unavailable at run time.
-func TrySecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(unsafe.Pointer)) error {
+func TrySecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(corefoundation.CFErrorRef)) error {
 	if _secAddSharedWebCredential == nil {
 		return symbolCallError("SecAddSharedWebCredential", "11.0", _secAddSharedWebCredentialErr)
 	}
@@ -10669,7 +10669,7 @@ func TrySecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account coref
 // Deprecated: Deprecated since macOS 26.2. Use ASCredentialDataManager.save(password:for:title:anchor:) (AuthenticationServices framework)
 //
 // See: https://developer.apple.com/documentation/Security/SecAddSharedWebCredential(_:_:_:_:)
-func SecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(unsafe.Pointer)) {
+func SecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(corefoundation.CFErrorRef)) {
 	if callErr := TrySecAddSharedWebCredential(fqdn, account, password, completionHandler); callErr != nil {
 		panic(callErr)
 	}
@@ -16465,12 +16465,12 @@ func SecRandomCopyBytes(rnd SecRandomRef, count uintptr, bytes unsafe.Pointer) i
 	return result
 }
 
-var _secRequestSharedWebCredential func(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(unsafe.Pointer, unsafe.Pointer))
+var _secRequestSharedWebCredential func(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(corefoundation.CFArrayRef, corefoundation.CFErrorRef))
 var _secRequestSharedWebCredentialErr error
 
 // TrySecRequestSharedWebCredential is like [SecRequestSharedWebCredential] but returns an error
 // instead of panicking if SecRequestSharedWebCredential is unavailable at run time.
-func TrySecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(unsafe.Pointer, unsafe.Pointer)) error {
+func TrySecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(corefoundation.CFArrayRef, corefoundation.CFErrorRef)) error {
 	if _secRequestSharedWebCredential == nil {
 		return symbolCallError("SecRequestSharedWebCredential", "11.0", _secRequestSharedWebCredentialErr)
 	}
@@ -16488,7 +16488,7 @@ func TrySecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account c
 // Deprecated: Deprecated since macOS 11.0. Use [ASAuthorizationController](<https://developer.apple.com/documentation/AuthenticationServices/ASAuthorizationController>) to make an [ASAuthorizationPasswordRequest](<https://developer.apple.com/documentation/AuthenticationServices/ASAuthorizationPasswordRequest>) instead.
 //
 // See: https://developer.apple.com/documentation/Security/SecRequestSharedWebCredential(_:_:_:)
-func SecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(unsafe.Pointer, unsafe.Pointer)) {
+func SecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(corefoundation.CFArrayRef, corefoundation.CFErrorRef)) {
 	if callErr := TrySecRequestSharedWebCredential(fqdn, account, completionHandler); callErr != nil {
 		panic(callErr)
 	}
@@ -19632,12 +19632,12 @@ func Sec_identity_create_with_certificates(identity SecIdentityRef, certificates
 	return result
 }
 
-var _sec_protocol_metadata_access_distinguished_names func(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) bool
+var _sec_protocol_metadata_access_distinguished_names func(metadata Sec_protocol_metadata_t, handler func(dispatch.Data)) bool
 var _sec_protocol_metadata_access_distinguished_namesErr error
 
 // TrySec_protocol_metadata_access_distinguished_names is like [Sec_protocol_metadata_access_distinguished_names] but returns an error
 // instead of panicking if sec_protocol_metadata_access_distinguished_names is unavailable at run time.
-func TrySec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) (bool, error) {
+func TrySec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_metadata_t, handler func(dispatch.Data)) (bool, error) {
 	if _sec_protocol_metadata_access_distinguished_names == nil {
 		return false, symbolCallError("sec_protocol_metadata_access_distinguished_names", "10.14", _sec_protocol_metadata_access_distinguished_namesErr)
 	}
@@ -19652,7 +19652,7 @@ func TrySec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_m
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_access_distinguished_names(_:_:)
-func Sec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) bool {
+func Sec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_metadata_t, handler func(dispatch.Data)) bool {
 	result, callErr := TrySec_protocol_metadata_access_distinguished_names(metadata, handler)
 	if callErr != nil {
 		panic(callErr)
@@ -19660,12 +19660,12 @@ func Sec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_meta
 	return result
 }
 
-var _sec_protocol_metadata_access_ocsp_response func(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) bool
+var _sec_protocol_metadata_access_ocsp_response func(metadata Sec_protocol_metadata_t, handler func(dispatch.Data)) bool
 var _sec_protocol_metadata_access_ocsp_responseErr error
 
 // TrySec_protocol_metadata_access_ocsp_response is like [Sec_protocol_metadata_access_ocsp_response] but returns an error
 // instead of panicking if sec_protocol_metadata_access_ocsp_response is unavailable at run time.
-func TrySec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) (bool, error) {
+func TrySec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadata_t, handler func(dispatch.Data)) (bool, error) {
 	if _sec_protocol_metadata_access_ocsp_response == nil {
 		return false, symbolCallError("sec_protocol_metadata_access_ocsp_response", "10.14", _sec_protocol_metadata_access_ocsp_responseErr)
 	}
@@ -19680,7 +19680,7 @@ func TrySec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadat
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_access_ocsp_response(_:_:)
-func Sec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) bool {
+func Sec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadata_t, handler func(dispatch.Data)) bool {
 	result, callErr := TrySec_protocol_metadata_access_ocsp_response(metadata, handler)
 	if callErr != nil {
 		panic(callErr)
@@ -19716,12 +19716,12 @@ func Sec_protocol_metadata_access_peer_certificate_chain(metadata Sec_protocol_m
 	return result
 }
 
-var _sec_protocol_metadata_access_pre_shared_keys func(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer, unsafe.Pointer)) bool
+var _sec_protocol_metadata_access_pre_shared_keys func(metadata Sec_protocol_metadata_t, handler func(dispatch.Data, dispatch.Data)) bool
 var _sec_protocol_metadata_access_pre_shared_keysErr error
 
 // TrySec_protocol_metadata_access_pre_shared_keys is like [Sec_protocol_metadata_access_pre_shared_keys] but returns an error
 // instead of panicking if sec_protocol_metadata_access_pre_shared_keys is unavailable at run time.
-func TrySec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer, unsafe.Pointer)) (bool, error) {
+func TrySec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metadata_t, handler func(dispatch.Data, dispatch.Data)) (bool, error) {
 	if _sec_protocol_metadata_access_pre_shared_keys == nil {
 		return false, symbolCallError("sec_protocol_metadata_access_pre_shared_keys", "10.15", _sec_protocol_metadata_access_pre_shared_keysErr)
 	}
@@ -19736,7 +19736,7 @@ func TrySec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metad
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_access_pre_shared_keys(_:_:)
-func Sec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer, unsafe.Pointer)) bool {
+func Sec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metadata_t, handler func(dispatch.Data, dispatch.Data)) bool {
 	result, callErr := TrySec_protocol_metadata_access_pre_shared_keys(metadata, handler)
 	if callErr != nil {
 		panic(callErr)
@@ -19912,16 +19912,16 @@ func Sec_protocol_metadata_create_secret(metadata Sec_protocol_metadata_t, label
 	return result
 }
 
-var _sec_protocol_metadata_create_secret_with_context func(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context *uint8, exporter_length uintptr) uintptr
+var _sec_protocol_metadata_create_secret_with_context func(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context *byte, exporter_length uintptr) uintptr
 var _sec_protocol_metadata_create_secret_with_contextErr error
 
 // TrySec_protocol_metadata_create_secret_with_context is like [Sec_protocol_metadata_create_secret_with_context] but returns an error
 // instead of panicking if sec_protocol_metadata_create_secret_with_context is unavailable at run time.
-func TrySec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context *uint8, exporter_length uintptr) (dispatch.Data, error) {
+func TrySec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context []byte, exporter_length uintptr) (dispatch.Data, error) {
 	if _sec_protocol_metadata_create_secret_with_context == nil {
 		return dispatch.DataFromHandle(0), symbolCallError("sec_protocol_metadata_create_secret_with_context", "10.14", _sec_protocol_metadata_create_secret_with_contextErr)
 	}
-	return dispatch.DataFromHandle(_sec_protocol_metadata_create_secret_with_context(metadata, label_len, label, context_len, context, exporter_length)), nil
+	return dispatch.DataFromHandle(_sec_protocol_metadata_create_secret_with_context(metadata, label_len, label, context_len, unsafe.SliceData(context), exporter_length)), nil
 }
 
 // Sec_protocol_metadata_create_secret_with_context.
@@ -19932,7 +19932,7 @@ func TrySec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_m
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_create_secret_with_context(_:_:_:_:_:_:)
-func Sec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context *uint8, exporter_length uintptr) dispatch.Data {
+func Sec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context []byte, exporter_length uintptr) dispatch.Data {
 	result, callErr := TrySec_protocol_metadata_create_secret_with_context(metadata, label_len, label, context_len, context, exporter_length)
 	if callErr != nil {
 		panic(callErr)
@@ -20482,6 +20482,58 @@ func Sec_protocol_options_get_default_min_tls_protocol_version() Tls_protocol_ve
 	return result
 }
 
+var _sec_protocol_options_get_enable_encrypted_client_hello func(options Sec_protocol_options_t) bool
+var _sec_protocol_options_get_enable_encrypted_client_helloErr error
+
+// TrySec_protocol_options_get_enable_encrypted_client_hello is like [Sec_protocol_options_get_enable_encrypted_client_hello] but returns an error
+// instead of panicking if sec_protocol_options_get_enable_encrypted_client_hello is unavailable at run time.
+func TrySec_protocol_options_get_enable_encrypted_client_hello(options Sec_protocol_options_t) (bool, error) {
+	if _sec_protocol_options_get_enable_encrypted_client_hello == nil {
+		return false, symbolCallError("sec_protocol_options_get_enable_encrypted_client_hello", "", _sec_protocol_options_get_enable_encrypted_client_helloErr)
+	}
+	return _sec_protocol_options_get_enable_encrypted_client_hello(options), nil
+}
+
+// Sec_protocol_options_get_enable_encrypted_client_hello.
+//
+// It panics if sec_protocol_options_get_enable_encrypted_client_hello is unavailable at run time;
+// use [TrySec_protocol_options_get_enable_encrypted_client_hello] to get an error instead.
+//
+// See: https://developer.apple.com/documentation/Security/sec_protocol_options_get_enable_encrypted_client_hello
+func Sec_protocol_options_get_enable_encrypted_client_hello(options Sec_protocol_options_t) bool {
+	result, callErr := TrySec_protocol_options_get_enable_encrypted_client_hello(options)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _sec_protocol_options_get_quic_use_legacy_codepoint func(options Sec_protocol_options_t) bool
+var _sec_protocol_options_get_quic_use_legacy_codepointErr error
+
+// TrySec_protocol_options_get_quic_use_legacy_codepoint is like [Sec_protocol_options_get_quic_use_legacy_codepoint] but returns an error
+// instead of panicking if sec_protocol_options_get_quic_use_legacy_codepoint is unavailable at run time.
+func TrySec_protocol_options_get_quic_use_legacy_codepoint(options Sec_protocol_options_t) (bool, error) {
+	if _sec_protocol_options_get_quic_use_legacy_codepoint == nil {
+		return false, symbolCallError("sec_protocol_options_get_quic_use_legacy_codepoint", "", _sec_protocol_options_get_quic_use_legacy_codepointErr)
+	}
+	return _sec_protocol_options_get_quic_use_legacy_codepoint(options), nil
+}
+
+// Sec_protocol_options_get_quic_use_legacy_codepoint.
+//
+// It panics if sec_protocol_options_get_quic_use_legacy_codepoint is unavailable at run time;
+// use [TrySec_protocol_options_get_quic_use_legacy_codepoint] to get an error instead.
+//
+// See: https://developer.apple.com/documentation/Security/sec_protocol_options_get_quic_use_legacy_codepoint
+func Sec_protocol_options_get_quic_use_legacy_codepoint(options Sec_protocol_options_t) bool {
+	result, callErr := TrySec_protocol_options_get_quic_use_legacy_codepoint(options)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _sec_protocol_options_set_challenge_block func(options Sec_protocol_options_t, challenge_block unsafe.Pointer, challenge_queue uintptr)
 var _sec_protocol_options_set_challenge_blockErr error
 
@@ -20510,6 +20562,31 @@ func TrySec_protocol_options_set_challenge_block(options Sec_protocol_options_t,
 // See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_challenge_block(_:_:_:)
 func Sec_protocol_options_set_challenge_block(options Sec_protocol_options_t, challenge_block Sec_protocol_challenge_t, challenge_queue dispatch.Queue) {
 	if callErr := TrySec_protocol_options_set_challenge_block(options, challenge_block, challenge_queue); callErr != nil {
+		panic(callErr)
+	}
+}
+
+var _sec_protocol_options_set_enable_encrypted_client_hello func(options Sec_protocol_options_t, enable_encrypted_client_hello bool)
+var _sec_protocol_options_set_enable_encrypted_client_helloErr error
+
+// TrySec_protocol_options_set_enable_encrypted_client_hello is like [Sec_protocol_options_set_enable_encrypted_client_hello] but returns an error
+// instead of panicking if sec_protocol_options_set_enable_encrypted_client_hello is unavailable at run time.
+func TrySec_protocol_options_set_enable_encrypted_client_hello(options Sec_protocol_options_t, enable_encrypted_client_hello bool) error {
+	if _sec_protocol_options_set_enable_encrypted_client_hello == nil {
+		return symbolCallError("sec_protocol_options_set_enable_encrypted_client_hello", "", _sec_protocol_options_set_enable_encrypted_client_helloErr)
+	}
+	_sec_protocol_options_set_enable_encrypted_client_hello(options, enable_encrypted_client_hello)
+	return nil
+}
+
+// Sec_protocol_options_set_enable_encrypted_client_hello.
+//
+// It panics if sec_protocol_options_set_enable_encrypted_client_hello is unavailable at run time;
+// use [TrySec_protocol_options_set_enable_encrypted_client_hello] to get an error instead.
+//
+// See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_enable_encrypted_client_hello
+func Sec_protocol_options_set_enable_encrypted_client_hello(options Sec_protocol_options_t, enable_encrypted_client_hello bool) {
+	if callErr := TrySec_protocol_options_set_enable_encrypted_client_hello(options, enable_encrypted_client_hello); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -20627,6 +20704,31 @@ func Sec_protocol_options_set_min_tls_protocol_version(options Sec_protocol_opti
 	}
 }
 
+var _sec_protocol_options_set_peer_authentication_optional func(options Sec_protocol_options_t, peer_authentication_optional bool)
+var _sec_protocol_options_set_peer_authentication_optionalErr error
+
+// TrySec_protocol_options_set_peer_authentication_optional is like [Sec_protocol_options_set_peer_authentication_optional] but returns an error
+// instead of panicking if sec_protocol_options_set_peer_authentication_optional is unavailable at run time.
+func TrySec_protocol_options_set_peer_authentication_optional(options Sec_protocol_options_t, peer_authentication_optional bool) error {
+	if _sec_protocol_options_set_peer_authentication_optional == nil {
+		return symbolCallError("sec_protocol_options_set_peer_authentication_optional", "", _sec_protocol_options_set_peer_authentication_optionalErr)
+	}
+	_sec_protocol_options_set_peer_authentication_optional(options, peer_authentication_optional)
+	return nil
+}
+
+// Sec_protocol_options_set_peer_authentication_optional.
+//
+// It panics if sec_protocol_options_set_peer_authentication_optional is unavailable at run time;
+// use [TrySec_protocol_options_set_peer_authentication_optional] to get an error instead.
+//
+// See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_peer_authentication_optional
+func Sec_protocol_options_set_peer_authentication_optional(options Sec_protocol_options_t, peer_authentication_optional bool) {
+	if callErr := TrySec_protocol_options_set_peer_authentication_optional(options, peer_authentication_optional); callErr != nil {
+		panic(callErr)
+	}
+}
+
 var _sec_protocol_options_set_peer_authentication_required func(options Sec_protocol_options_t, peer_authentication_required bool)
 var _sec_protocol_options_set_peer_authentication_requiredErr error
 
@@ -20682,6 +20784,31 @@ func TrySec_protocol_options_set_pre_shared_key_selection_block(options Sec_prot
 // See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_pre_shared_key_selection_block(_:_:_:)
 func Sec_protocol_options_set_pre_shared_key_selection_block(options Sec_protocol_options_t, psk_selection_block Sec_protocol_pre_shared_key_selection_t, psk_selection_queue dispatch.Queue) {
 	if callErr := TrySec_protocol_options_set_pre_shared_key_selection_block(options, psk_selection_block, psk_selection_queue); callErr != nil {
+		panic(callErr)
+	}
+}
+
+var _sec_protocol_options_set_quic_use_legacy_codepoint func(options Sec_protocol_options_t, quic_use_legacy_codepoint bool)
+var _sec_protocol_options_set_quic_use_legacy_codepointErr error
+
+// TrySec_protocol_options_set_quic_use_legacy_codepoint is like [Sec_protocol_options_set_quic_use_legacy_codepoint] but returns an error
+// instead of panicking if sec_protocol_options_set_quic_use_legacy_codepoint is unavailable at run time.
+func TrySec_protocol_options_set_quic_use_legacy_codepoint(options Sec_protocol_options_t, quic_use_legacy_codepoint bool) error {
+	if _sec_protocol_options_set_quic_use_legacy_codepoint == nil {
+		return symbolCallError("sec_protocol_options_set_quic_use_legacy_codepoint", "", _sec_protocol_options_set_quic_use_legacy_codepointErr)
+	}
+	_sec_protocol_options_set_quic_use_legacy_codepoint(options, quic_use_legacy_codepoint)
+	return nil
+}
+
+// Sec_protocol_options_set_quic_use_legacy_codepoint.
+//
+// It panics if sec_protocol_options_set_quic_use_legacy_codepoint is unavailable at run time;
+// use [TrySec_protocol_options_set_quic_use_legacy_codepoint] to get an error instead.
+//
+// See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_quic_use_legacy_codepoint
+func Sec_protocol_options_set_quic_use_legacy_codepoint(options Sec_protocol_options_t, quic_use_legacy_codepoint bool) {
+	if callErr := TrySec_protocol_options_set_quic_use_legacy_codepoint(options, quic_use_legacy_codepoint); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -21828,13 +21955,18 @@ func init() {
 	registerSymbol(&_sec_protocol_options_get_default_max_tls_protocol_versionSymbol, &_sec_protocol_options_get_default_max_tls_protocol_versionErr, frameworkHandle, "sec_protocol_options_get_default_max_tls_protocol_version", "10.15")
 	registerSymbol(&_sec_protocol_options_get_default_min_dtls_protocol_versionSymbol, &_sec_protocol_options_get_default_min_dtls_protocol_versionErr, frameworkHandle, "sec_protocol_options_get_default_min_dtls_protocol_version", "10.15")
 	registerSymbol(&_sec_protocol_options_get_default_min_tls_protocol_versionSymbol, &_sec_protocol_options_get_default_min_tls_protocol_versionErr, frameworkHandle, "sec_protocol_options_get_default_min_tls_protocol_version", "10.15")
+	registerFunc(&_sec_protocol_options_get_enable_encrypted_client_hello, &_sec_protocol_options_get_enable_encrypted_client_helloErr, frameworkHandle, "sec_protocol_options_get_enable_encrypted_client_hello", "")
+	registerFunc(&_sec_protocol_options_get_quic_use_legacy_codepoint, &_sec_protocol_options_get_quic_use_legacy_codepointErr, frameworkHandle, "sec_protocol_options_get_quic_use_legacy_codepoint", "")
 	registerFunc(&_sec_protocol_options_set_challenge_block, &_sec_protocol_options_set_challenge_blockErr, frameworkHandle, "sec_protocol_options_set_challenge_block", "10.14")
+	registerFunc(&_sec_protocol_options_set_enable_encrypted_client_hello, &_sec_protocol_options_set_enable_encrypted_client_helloErr, frameworkHandle, "sec_protocol_options_set_enable_encrypted_client_hello", "")
 	registerFunc(&_sec_protocol_options_set_key_update_block, &_sec_protocol_options_set_key_update_blockErr, frameworkHandle, "sec_protocol_options_set_key_update_block", "10.14")
 	registerFunc(&_sec_protocol_options_set_local_identity, &_sec_protocol_options_set_local_identityErr, frameworkHandle, "sec_protocol_options_set_local_identity", "10.14")
 	registerFunc(&_sec_protocol_options_set_max_tls_protocol_version, &_sec_protocol_options_set_max_tls_protocol_versionErr, frameworkHandle, "sec_protocol_options_set_max_tls_protocol_version", "10.15")
 	registerFunc(&_sec_protocol_options_set_min_tls_protocol_version, &_sec_protocol_options_set_min_tls_protocol_versionErr, frameworkHandle, "sec_protocol_options_set_min_tls_protocol_version", "10.15")
+	registerFunc(&_sec_protocol_options_set_peer_authentication_optional, &_sec_protocol_options_set_peer_authentication_optionalErr, frameworkHandle, "sec_protocol_options_set_peer_authentication_optional", "")
 	registerFunc(&_sec_protocol_options_set_peer_authentication_required, &_sec_protocol_options_set_peer_authentication_requiredErr, frameworkHandle, "sec_protocol_options_set_peer_authentication_required", "10.14")
 	registerFunc(&_sec_protocol_options_set_pre_shared_key_selection_block, &_sec_protocol_options_set_pre_shared_key_selection_blockErr, frameworkHandle, "sec_protocol_options_set_pre_shared_key_selection_block", "10.15")
+	registerFunc(&_sec_protocol_options_set_quic_use_legacy_codepoint, &_sec_protocol_options_set_quic_use_legacy_codepointErr, frameworkHandle, "sec_protocol_options_set_quic_use_legacy_codepoint", "")
 	registerFunc(&_sec_protocol_options_set_tls_diffie_hellman_parameters, &_sec_protocol_options_set_tls_diffie_hellman_parametersErr, frameworkHandle, "sec_protocol_options_set_tls_diffie_hellman_parameters", "10.14")
 	registerFunc(&_sec_protocol_options_set_tls_false_start_enabled, &_sec_protocol_options_set_tls_false_start_enabledErr, frameworkHandle, "sec_protocol_options_set_tls_false_start_enabled", "10.14")
 	registerFunc(&_sec_protocol_options_set_tls_is_fallback_attempt, &_sec_protocol_options_set_tls_is_fallback_attemptErr, frameworkHandle, "sec_protocol_options_set_tls_is_fallback_attempt", "10.14")

@@ -642,12 +642,12 @@ func CGBitmapContextCreate(data unsafe.Pointer, width uintptr, height uintptr, b
 	return result
 }
 
-var _cGBitmapContextCreateAdaptive func(width uintptr, height uintptr, auxiliaryInfo corefoundation.CFDictionaryRef, onResolve func(*CGContentInfo, *CGBitmapParameters) bool, onAllocate func(*CGContentInfo, *CGBitmapParameters) *CGRenderingBufferProvider, onFree func(*CGRenderingBufferProvider, *CGContentInfo, *CGBitmapParameters), onError func(unsafe.Pointer, *CGContentInfo, *CGBitmapParameters)) CGContextRef
+var _cGBitmapContextCreateAdaptive func(width uintptr, height uintptr, auxiliaryInfo corefoundation.CFDictionaryRef, onResolve func(*CGContentInfo, *CGBitmapParameters) bool, onAllocate func(*CGContentInfo, *CGBitmapParameters) *CGRenderingBufferProvider, onFree func(*CGRenderingBufferProvider, *CGContentInfo, *CGBitmapParameters), onError func(corefoundation.CFErrorRef, *CGContentInfo, *CGBitmapParameters)) CGContextRef
 var _cGBitmapContextCreateAdaptiveErr error
 
 // TryCGBitmapContextCreateAdaptive is like [CGBitmapContextCreateAdaptive] but returns an error
 // instead of panicking if CGBitmapContextCreateAdaptive is unavailable at run time.
-func TryCGBitmapContextCreateAdaptive(width uintptr, height uintptr, auxiliaryInfo corefoundation.CFDictionaryRef, onResolve func(*CGContentInfo, *CGBitmapParameters) bool, onAllocate func(*CGContentInfo, *CGBitmapParameters) *CGRenderingBufferProvider, onFree func(*CGRenderingBufferProvider, *CGContentInfo, *CGBitmapParameters), onError func(unsafe.Pointer, *CGContentInfo, *CGBitmapParameters)) (CGContextRef, error) {
+func TryCGBitmapContextCreateAdaptive(width uintptr, height uintptr, auxiliaryInfo corefoundation.CFDictionaryRef, onResolve func(*CGContentInfo, *CGBitmapParameters) bool, onAllocate func(*CGContentInfo, *CGBitmapParameters) *CGRenderingBufferProvider, onFree func(*CGRenderingBufferProvider, *CGContentInfo, *CGBitmapParameters), onError func(corefoundation.CFErrorRef, *CGContentInfo, *CGBitmapParameters)) (CGContextRef, error) {
 	if _cGBitmapContextCreateAdaptive == nil {
 		return *new(CGContextRef), symbolCallError("CGBitmapContextCreateAdaptive", "26.0", _cGBitmapContextCreateAdaptiveErr)
 	}
@@ -662,7 +662,7 @@ func TryCGBitmapContextCreateAdaptive(width uintptr, height uintptr, auxiliaryIn
 // Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGBitmapContextCreateAdaptive
-func CGBitmapContextCreateAdaptive(width uintptr, height uintptr, auxiliaryInfo corefoundation.CFDictionaryRef, onResolve func(*CGContentInfo, *CGBitmapParameters) bool, onAllocate func(*CGContentInfo, *CGBitmapParameters) *CGRenderingBufferProvider, onFree func(*CGRenderingBufferProvider, *CGContentInfo, *CGBitmapParameters), onError func(unsafe.Pointer, *CGContentInfo, *CGBitmapParameters)) CGContextRef {
+func CGBitmapContextCreateAdaptive(width uintptr, height uintptr, auxiliaryInfo corefoundation.CFDictionaryRef, onResolve func(*CGContentInfo, *CGBitmapParameters) bool, onAllocate func(*CGContentInfo, *CGBitmapParameters) *CGRenderingBufferProvider, onFree func(*CGRenderingBufferProvider, *CGContentInfo, *CGBitmapParameters), onError func(corefoundation.CFErrorRef, *CGContentInfo, *CGBitmapParameters)) CGContextRef {
 	result, callErr := TryCGBitmapContextCreateAdaptive(width, height, auxiliaryInfo, onResolve, onAllocate, onFree, onError)
 	if callErr != nil {
 		panic(callErr)
@@ -2336,16 +2336,16 @@ func CGColorSpaceCreateICCBased(nComponents uintptr, range_ *float64, profile CG
 	return result
 }
 
-var _cGColorSpaceCreateIndexed func(baseSpace CGColorSpaceRef, lastIndex uintptr, colorTable string) CGColorSpaceRef
+var _cGColorSpaceCreateIndexed func(baseSpace CGColorSpaceRef, lastIndex uintptr, colorTable *byte) CGColorSpaceRef
 var _cGColorSpaceCreateIndexedErr error
 
 // TryCGColorSpaceCreateIndexed is like [CGColorSpaceCreateIndexed] but returns an error
 // instead of panicking if CGColorSpaceCreateIndexed is unavailable at run time.
-func TryCGColorSpaceCreateIndexed(baseSpace CGColorSpaceRef, lastIndex uintptr, colorTable string) (CGColorSpaceRef, error) {
+func TryCGColorSpaceCreateIndexed(baseSpace CGColorSpaceRef, lastIndex uintptr, colorTable []byte) (CGColorSpaceRef, error) {
 	if _cGColorSpaceCreateIndexed == nil {
 		return *new(CGColorSpaceRef), symbolCallError("CGColorSpaceCreateIndexed", "10.0", _cGColorSpaceCreateIndexedErr)
 	}
-	return _cGColorSpaceCreateIndexed(baseSpace, lastIndex, colorTable), nil
+	return _cGColorSpaceCreateIndexed(baseSpace, lastIndex, unsafe.SliceData(colorTable)), nil
 }
 
 // CGColorSpaceCreateIndexed creates an indexed color space, consisting of colors specified by a color lookup table.
@@ -2356,7 +2356,7 @@ func TryCGColorSpaceCreateIndexed(baseSpace CGColorSpaceRef, lastIndex uintptr, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(indexedBaseSpace:last:colorTable:)
-func CGColorSpaceCreateIndexed(baseSpace CGColorSpaceRef, lastIndex uintptr, colorTable string) CGColorSpaceRef {
+func CGColorSpaceCreateIndexed(baseSpace CGColorSpaceRef, lastIndex uintptr, colorTable []byte) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateIndexed(baseSpace, lastIndex, colorTable)
 	if callErr != nil {
 		panic(callErr)
@@ -2656,16 +2656,16 @@ func CGColorSpaceGetBaseColorSpace(space CGColorSpaceRef) CGColorSpaceRef {
 	return result
 }
 
-var _cGColorSpaceGetColorTableSymbol uintptr
+var _cGColorSpaceGetColorTable func(space CGColorSpaceRef, table *byte)
 var _cGColorSpaceGetColorTableErr error
 
 // TryCGColorSpaceGetColorTable is like [CGColorSpaceGetColorTable] but returns an error
 // instead of panicking if CGColorSpaceGetColorTable is unavailable at run time.
-func TryCGColorSpaceGetColorTable(space CGColorSpaceRef, table *uint8) error {
-	if _cGColorSpaceGetColorTableSymbol == 0 {
+func TryCGColorSpaceGetColorTable(space CGColorSpaceRef, table []byte) error {
+	if _cGColorSpaceGetColorTable == nil {
 		return symbolCallError("CGColorSpaceGetColorTable", "10.5", _cGColorSpaceGetColorTableErr)
 	}
-	appleffi.Call2(_cGColorSpaceGetColorTableSymbol, uintptr(space), uintptr(unsafe.Pointer(table)))
+	_cGColorSpaceGetColorTable(space, unsafe.SliceData(table))
 	return nil
 }
 
@@ -2677,7 +2677,7 @@ func TryCGColorSpaceGetColorTable(space CGColorSpaceRef, table *uint8) error {
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceGetColorTable
-func CGColorSpaceGetColorTable(space CGColorSpaceRef, table *uint8) {
+func CGColorSpaceGetColorTable(space CGColorSpaceRef, table []byte) {
 	if callErr := TryCGColorSpaceGetColorTable(space, table); callErr != nil {
 		panic(callErr)
 	}
@@ -17956,17 +17956,16 @@ func CGSessionCopyCurrentDictionary() corefoundation.CFDictionaryRef {
 	return result
 }
 
-var _cGSetDisplayTransferByByteTableSymbol uintptr
+var _cGSetDisplayTransferByByteTable func(display CGDirectDisplayID, tableSize uint32, redTable *byte, greenTable *byte, blueTable *byte) CGError
 var _cGSetDisplayTransferByByteTableErr error
 
 // TryCGSetDisplayTransferByByteTable is like [CGSetDisplayTransferByByteTable] but returns an error
 // instead of panicking if CGSetDisplayTransferByByteTable is unavailable at run time.
-func TryCGSetDisplayTransferByByteTable(display CGDirectDisplayID, tableSize uint32, redTable *uint8, greenTable *uint8, blueTable *uint8) (CGError, error) {
-	if _cGSetDisplayTransferByByteTableSymbol == 0 {
+func TryCGSetDisplayTransferByByteTable(display CGDirectDisplayID, tableSize uint32, redTable []byte, greenTable []byte, blueTable []byte) (CGError, error) {
+	if _cGSetDisplayTransferByByteTable == nil {
 		return *new(CGError), symbolCallError("CGSetDisplayTransferByByteTable", "10.0", _cGSetDisplayTransferByByteTableErr)
 	}
-	_r1 := appleffi.Call5(_cGSetDisplayTransferByByteTableSymbol, uintptr(display), uintptr(tableSize), uintptr(unsafe.Pointer(redTable)), uintptr(unsafe.Pointer(greenTable)), uintptr(unsafe.Pointer(blueTable)))
-	return CGError(_r1), nil
+	return _cGSetDisplayTransferByByteTable(display, tableSize, unsafe.SliceData(redTable), unsafe.SliceData(greenTable), unsafe.SliceData(blueTable)), nil
 }
 
 // CGSetDisplayTransferByByteTable sets the byte values in the 8-bit RGB gamma tables for a display.
@@ -17977,36 +17976,8 @@ func TryCGSetDisplayTransferByByteTable(display CGDirectDisplayID, tableSize uin
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSetDisplayTransferByByteTable(_:_:_:_:_:)
-func CGSetDisplayTransferByByteTable(display CGDirectDisplayID, tableSize uint32, redTable *uint8, greenTable *uint8, blueTable *uint8) CGError {
+func CGSetDisplayTransferByByteTable(display CGDirectDisplayID, tableSize uint32, redTable []byte, greenTable []byte, blueTable []byte) CGError {
 	result, callErr := TryCGSetDisplayTransferByByteTable(display, tableSize, redTable, greenTable, blueTable)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cGSetDisplayTransferByFormula func(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) CGError
-var _cGSetDisplayTransferByFormulaErr error
-
-// TryCGSetDisplayTransferByFormula is like [CGSetDisplayTransferByFormula] but returns an error
-// instead of panicking if CGSetDisplayTransferByFormula is unavailable at run time.
-func TryCGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) (CGError, error) {
-	if _cGSetDisplayTransferByFormula == nil {
-		return *new(CGError), symbolCallError("CGSetDisplayTransferByFormula", "10.0", _cGSetDisplayTransferByFormulaErr)
-	}
-	return _cGSetDisplayTransferByFormula(display, redMin, redMax, redGamma, greenMin, greenMax, greenGamma, blueMin, blueMax, blueGamma), nil
-}
-
-// CGSetDisplayTransferByFormula sets the gamma function for a display by specifying the coefficients of the gamma transfer formula.
-//
-// It panics if CGSetDisplayTransferByFormula is unavailable at run time;
-// use [TryCGSetDisplayTransferByFormula] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/CoreGraphics/CGSetDisplayTransferByFormula(_:_:_:_:_:_:_:_:_:_:)
-func CGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) CGError {
-	result, callErr := TryCGSetDisplayTransferByFormula(display, redMin, redMax, redGamma, greenMin, greenMax, greenGamma, blueMin, blueMax, blueGamma)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -18775,7 +18746,7 @@ func init() {
 	registerSymbol(&_cGColorSpaceCreateWithPlatformColorSpaceSymbol, &_cGColorSpaceCreateWithPlatformColorSpaceErr, frameworkHandle, "CGColorSpaceCreateWithPlatformColorSpace", "10.0")
 	registerSymbol(&_cGColorSpaceCreateWithPropertyListSymbol, &_cGColorSpaceCreateWithPropertyListErr, frameworkHandle, "CGColorSpaceCreateWithPropertyList", "10.12")
 	registerSymbol(&_cGColorSpaceGetBaseColorSpaceSymbol, &_cGColorSpaceGetBaseColorSpaceErr, frameworkHandle, "CGColorSpaceGetBaseColorSpace", "10.5")
-	registerSymbol(&_cGColorSpaceGetColorTableSymbol, &_cGColorSpaceGetColorTableErr, frameworkHandle, "CGColorSpaceGetColorTable", "10.5")
+	registerFunc(&_cGColorSpaceGetColorTable, &_cGColorSpaceGetColorTableErr, frameworkHandle, "CGColorSpaceGetColorTable", "10.5")
 	registerSymbol(&_cGColorSpaceGetColorTableCountSymbol, &_cGColorSpaceGetColorTableCountErr, frameworkHandle, "CGColorSpaceGetColorTableCount", "10.5")
 	registerSymbol(&_cGColorSpaceGetModelSymbol, &_cGColorSpaceGetModelErr, frameworkHandle, "CGColorSpaceGetModel", "10.5")
 	registerSymbol(&_cGColorSpaceGetNameSymbol, &_cGColorSpaceGetNameErr, frameworkHandle, "CGColorSpaceGetName", "10.13")
@@ -19294,8 +19265,7 @@ func init() {
 	registerSymbol(&_cGRequestScreenCaptureAccessSymbol, &_cGRequestScreenCaptureAccessErr, frameworkHandle, "CGRequestScreenCaptureAccess", "10.15")
 	registerSymbol(&_cGRestorePermanentDisplayConfigurationSymbol, &_cGRestorePermanentDisplayConfigurationErr, frameworkHandle, "CGRestorePermanentDisplayConfiguration", "10.2")
 	registerSymbol(&_cGSessionCopyCurrentDictionarySymbol, &_cGSessionCopyCurrentDictionaryErr, frameworkHandle, "CGSessionCopyCurrentDictionary", "10.3")
-	registerSymbol(&_cGSetDisplayTransferByByteTableSymbol, &_cGSetDisplayTransferByByteTableErr, frameworkHandle, "CGSetDisplayTransferByByteTable", "10.0")
-	registerFunc(&_cGSetDisplayTransferByFormula, &_cGSetDisplayTransferByFormulaErr, frameworkHandle, "CGSetDisplayTransferByFormula", "10.0")
+	registerFunc(&_cGSetDisplayTransferByByteTable, &_cGSetDisplayTransferByByteTableErr, frameworkHandle, "CGSetDisplayTransferByByteTable", "10.0")
 	registerSymbol(&_cGSetDisplayTransferByTableSymbol, &_cGSetDisplayTransferByTableErr, frameworkHandle, "CGSetDisplayTransferByTable", "10.0")
 	registerSymbol(&_cGShadingCreateAxialSymbol, &_cGShadingCreateAxialErr, frameworkHandle, "CGShadingCreateAxial", "10.2")
 	registerSymbol(&_cGShadingCreateAxialWithContentHeadroomSymbol, &_cGShadingCreateAxialWithContentHeadroomErr, frameworkHandle, "CGShadingCreateAxialWithContentHeadroom", "26.0")

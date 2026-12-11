@@ -23545,12 +23545,12 @@ func MDItemCreateWithURL(allocator corefoundation.CFAllocatorRef, url corefounda
 	return result
 }
 
-var _mDItemGetCacheFileDescriptors func(items corefoundation.CFArrayRef, completionHandler func(unsafe.Pointer))
+var _mDItemGetCacheFileDescriptors func(items corefoundation.CFArrayRef, completionHandler func(corefoundation.CFArrayRef))
 var _mDItemGetCacheFileDescriptorsErr error
 
 // TryMDItemGetCacheFileDescriptors is like [MDItemGetCacheFileDescriptors] but returns an error
 // instead of panicking if MDItemGetCacheFileDescriptors is unavailable at run time.
-func TryMDItemGetCacheFileDescriptors(items corefoundation.CFArrayRef, completionHandler func(unsafe.Pointer)) error {
+func TryMDItemGetCacheFileDescriptors(items corefoundation.CFArrayRef, completionHandler func(corefoundation.CFArrayRef)) error {
 	if _mDItemGetCacheFileDescriptors == nil {
 		return symbolCallError("MDItemGetCacheFileDescriptors", "15.2", _mDItemGetCacheFileDescriptorsErr)
 	}
@@ -23566,7 +23566,7 @@ func TryMDItemGetCacheFileDescriptors(items corefoundation.CFArrayRef, completio
 // Introduced in macOS 15.2.
 //
 // See: https://developer.apple.com/documentation/coreservices/4485578-mditemgetcachefiledescriptors
-func MDItemGetCacheFileDescriptors(items corefoundation.CFArrayRef, completionHandler func(unsafe.Pointer)) {
+func MDItemGetCacheFileDescriptors(items corefoundation.CFArrayRef, completionHandler func(corefoundation.CFArrayRef)) {
 	if callErr := TryMDItemGetCacheFileDescriptors(items, completionHandler); callErr != nil {
 		panic(callErr)
 	}
@@ -24595,12 +24595,12 @@ func MDQuerySetSortComparator(query MDQueryRef, comparator MDQuerySortComparator
 	}
 }
 
-var _mDQuerySetSortComparatorBlock func(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) unsafe.Pointer)
+var _mDQuerySetSortComparatorBlock func(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) corefoundation.CFComparisonResult)
 var _mDQuerySetSortComparatorBlockErr error
 
 // TryMDQuerySetSortComparatorBlock is like [MDQuerySetSortComparatorBlock] but returns an error
 // instead of panicking if MDQuerySetSortComparatorBlock is unavailable at run time.
-func TryMDQuerySetSortComparatorBlock(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) unsafe.Pointer) error {
+func TryMDQuerySetSortComparatorBlock(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) corefoundation.CFComparisonResult) error {
 	if _mDQuerySetSortComparatorBlock == nil {
 		return symbolCallError("MDQuerySetSortComparatorBlock", "10.6", _mDQuerySetSortComparatorBlockErr)
 	}
@@ -24616,7 +24616,7 @@ func TryMDQuerySetSortComparatorBlock(query MDQueryRef, comparator func(*corefou
 // Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/coreservices/1413021-mdquerysetsortcomparatorblock
-func MDQuerySetSortComparatorBlock(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) unsafe.Pointer) {
+func MDQuerySetSortComparatorBlock(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) corefoundation.CFComparisonResult) {
 	if callErr := TryMDQuerySetSortComparatorBlock(query, comparator); callErr != nil {
 		panic(callErr)
 	}

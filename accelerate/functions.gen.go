@@ -21692,16 +21692,16 @@ func VDSP_vfixru32D(__A []float64, __IA VDSP_Stride, __C *uint32, __IC VDSP_Stri
 	}
 }
 
-var _vDSP_vfixru8 func(__A *float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfixru8 func(__A *float32, __IA VDSP_Stride, __C *byte, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfixru8Err error
 
 // TryVDSP_vfixru8 is like [VDSP_vfixru8] but returns an error
 // instead of panicking if vDSP_vfixru8 is unavailable at run time.
-func TryVDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfixru8 == nil {
 		return symbolCallError("vDSP_vfixru8", "10.4", _vDSP_vfixru8Err)
 	}
-	_vDSP_vfixru8(unsafe.SliceData(__A), __IA, __C, __IC, __N)
+	_vDSP_vfixru8(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
 	return nil
 }
 
@@ -21713,22 +21713,22 @@ func TryVDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stri
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfixru8
-func VDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfixru8(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_vfixru8D func(__A *float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfixru8D func(__A *float64, __IA VDSP_Stride, __C *byte, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfixru8DErr error
 
 // TryVDSP_vfixru8D is like [VDSP_vfixru8D] but returns an error
 // instead of panicking if vDSP_vfixru8D is unavailable at run time.
-func TryVDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfixru8D == nil {
 		return symbolCallError("vDSP_vfixru8D", "10.4", _vDSP_vfixru8DErr)
 	}
-	_vDSP_vfixru8D(unsafe.SliceData(__A), __IA, __C, __IC, __N)
+	_vDSP_vfixru8D(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
 	return nil
 }
 
@@ -21740,7 +21740,7 @@ func TryVDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Str
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfixru8D
-func VDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfixru8D(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -21854,16 +21854,16 @@ func VDSP_vfixu32D(__A []float64, __IA VDSP_Stride, __C *uint32, __IC VDSP_Strid
 	}
 }
 
-var _vDSP_vfixu8 func(__A *float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfixu8 func(__A *float32, __IA VDSP_Stride, __C *byte, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfixu8Err error
 
 // TryVDSP_vfixu8 is like [VDSP_vfixu8] but returns an error
 // instead of panicking if vDSP_vfixu8 is unavailable at run time.
-func TryVDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfixu8 == nil {
 		return symbolCallError("vDSP_vfixu8", "10.4", _vDSP_vfixu8Err)
 	}
-	_vDSP_vfixu8(unsafe.SliceData(__A), __IA, __C, __IC, __N)
+	_vDSP_vfixu8(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
 	return nil
 }
 
@@ -21875,22 +21875,22 @@ func TryVDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Strid
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfixu8
-func VDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfixu8(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_vfixu8D func(__A *float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfixu8D func(__A *float64, __IA VDSP_Stride, __C *byte, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfixu8DErr error
 
 // TryVDSP_vfixu8D is like [VDSP_vfixu8D] but returns an error
 // instead of panicking if vDSP_vfixu8D is unavailable at run time.
-func TryVDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfixu8D == nil {
 		return symbolCallError("vDSP_vfixu8D", "10.4", _vDSP_vfixu8DErr)
 	}
-	_vDSP_vfixu8D(unsafe.SliceData(__A), __IA, __C, __IC, __N)
+	_vDSP_vfixu8D(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
 	return nil
 }
 
@@ -21902,7 +21902,7 @@ func TryVDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stri
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfixu8D
-func VDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfixu8D(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -22286,16 +22286,16 @@ func VDSP_vfltu32D(__A *uint32, __IA VDSP_Stride, __C []float64, __IC VDSP_Strid
 	}
 }
 
-var _vDSP_vfltu8 func(__A string, __IA VDSP_Stride, __C *float32, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfltu8 func(__A *byte, __IA VDSP_Stride, __C *float32, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfltu8Err error
 
 // TryVDSP_vfltu8 is like [VDSP_vfltu8] but returns an error
 // instead of panicking if vDSP_vfltu8 is unavailable at run time.
-func TryVDSP_vfltu8(__A string, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfltu8(__A []byte, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfltu8 == nil {
 		return symbolCallError("vDSP_vfltu8", "10.4", _vDSP_vfltu8Err)
 	}
-	_vDSP_vfltu8(__A, __IA, unsafe.SliceData(__C), __IC, __N)
+	_vDSP_vfltu8(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
 	return nil
 }
 
@@ -22307,22 +22307,22 @@ func TryVDSP_vfltu8(__A string, __IA VDSP_Stride, __C []float32, __IC VDSP_Strid
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfltu8
-func VDSP_vfltu8(__A string, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfltu8(__A []byte, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfltu8(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_vfltu8D func(__A string, __IA VDSP_Stride, __C *float64, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfltu8D func(__A *byte, __IA VDSP_Stride, __C *float64, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfltu8DErr error
 
 // TryVDSP_vfltu8D is like [VDSP_vfltu8D] but returns an error
 // instead of panicking if vDSP_vfltu8D is unavailable at run time.
-func TryVDSP_vfltu8D(__A string, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfltu8D(__A []byte, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfltu8D == nil {
 		return symbolCallError("vDSP_vfltu8D", "10.4", _vDSP_vfltu8DErr)
 	}
-	_vDSP_vfltu8D(__A, __IA, unsafe.SliceData(__C), __IC, __N)
+	_vDSP_vfltu8D(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
 	return nil
 }
 
@@ -22334,7 +22334,7 @@ func TryVDSP_vfltu8D(__A string, __IA VDSP_Stride, __C []float64, __IC VDSP_Stri
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfltu8D
-func VDSP_vfltu8D(__A string, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfltu8D(__A []byte, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfltu8D(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -29526,17 +29526,16 @@ func VImageBufferFill_CbCr8(dest *VImage_Buffer, color Pixel_88, flags VImage_Fl
 	return result
 }
 
-var _vImageBuffer_CopyToCVPixelBufferSymbol uintptr
+var _vImageBuffer_CopyToCVPixelBuffer func(buffer *VImage_Buffer, bufferFormat *VImage_CGImageFormat, cvPixelBuffer corevideo.CVPixelBufferRef, cvImageFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags) VImage_Error
 var _vImageBuffer_CopyToCVPixelBufferErr error
 
 // TryVImageBuffer_CopyToCVPixelBuffer is like [VImageBuffer_CopyToCVPixelBuffer] but returns an error
 // instead of panicking if vImageBuffer_CopyToCVPixelBuffer is unavailable at run time.
 func TryVImageBuffer_CopyToCVPixelBuffer(buffer *VImage_Buffer, bufferFormat *VImage_CGImageFormat, cvPixelBuffer corevideo.CVPixelBufferRef, cvImageFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageBuffer_CopyToCVPixelBufferSymbol == 0 {
+	if _vImageBuffer_CopyToCVPixelBuffer == nil {
 		return *new(VImage_Error), symbolCallError("vImageBuffer_CopyToCVPixelBuffer", "10.10", _vImageBuffer_CopyToCVPixelBufferErr)
 	}
-	_r1 := appleffi.Call6(_vImageBuffer_CopyToCVPixelBufferSymbol, uintptr(unsafe.Pointer(buffer)), uintptr(unsafe.Pointer(bufferFormat)), uintptr(cvPixelBuffer), uintptr(cvImageFormat), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageBuffer_CopyToCVPixelBuffer(buffer, bufferFormat, cvPixelBuffer, cvImageFormat, backgroundColor, flags), nil
 }
 
 // VImageBuffer_CopyToCVPixelBuffer copies the contents of a vImage buffer to a Core Video pixel buffer.
@@ -29621,17 +29620,16 @@ func VImageBuffer_Init(buf *VImage_Buffer, height VImagePixelCount, width VImage
 	return result
 }
 
-var _vImageBuffer_InitForCopyFromCVPixelBufferSymbol uintptr
+var _vImageBuffer_InitForCopyFromCVPixelBuffer func(buffers *VImage_Buffer, converter VImageConverterRef, pixelBuffer corevideo.CVPixelBufferRef, flags VImage_Flags) VImage_Error
 var _vImageBuffer_InitForCopyFromCVPixelBufferErr error
 
 // TryVImageBuffer_InitForCopyFromCVPixelBuffer is like [VImageBuffer_InitForCopyFromCVPixelBuffer] but returns an error
 // instead of panicking if vImageBuffer_InitForCopyFromCVPixelBuffer is unavailable at run time.
 func TryVImageBuffer_InitForCopyFromCVPixelBuffer(buffers *VImage_Buffer, converter VImageConverterRef, pixelBuffer corevideo.CVPixelBufferRef, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageBuffer_InitForCopyFromCVPixelBufferSymbol == 0 {
+	if _vImageBuffer_InitForCopyFromCVPixelBuffer == nil {
 		return *new(VImage_Error), symbolCallError("vImageBuffer_InitForCopyFromCVPixelBuffer", "10.10", _vImageBuffer_InitForCopyFromCVPixelBufferErr)
 	}
-	_r1 := appleffi.Call4(_vImageBuffer_InitForCopyFromCVPixelBufferSymbol, uintptr(unsafe.Pointer(buffers)), uintptr(converter), uintptr(pixelBuffer), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageBuffer_InitForCopyFromCVPixelBuffer(buffers, converter, pixelBuffer, flags), nil
 }
 
 // VImageBuffer_InitForCopyFromCVPixelBuffer initializes an array of vImage buffers in the order necessary to copy from a Core Video pixel buffer.
@@ -29650,17 +29648,16 @@ func VImageBuffer_InitForCopyFromCVPixelBuffer(buffers *VImage_Buffer, converter
 	return result
 }
 
-var _vImageBuffer_InitForCopyToCVPixelBufferSymbol uintptr
+var _vImageBuffer_InitForCopyToCVPixelBuffer func(buffers *VImage_Buffer, converter VImageConverterRef, pixelBuffer corevideo.CVPixelBufferRef, flags VImage_Flags) VImage_Error
 var _vImageBuffer_InitForCopyToCVPixelBufferErr error
 
 // TryVImageBuffer_InitForCopyToCVPixelBuffer is like [VImageBuffer_InitForCopyToCVPixelBuffer] but returns an error
 // instead of panicking if vImageBuffer_InitForCopyToCVPixelBuffer is unavailable at run time.
 func TryVImageBuffer_InitForCopyToCVPixelBuffer(buffers *VImage_Buffer, converter VImageConverterRef, pixelBuffer corevideo.CVPixelBufferRef, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageBuffer_InitForCopyToCVPixelBufferSymbol == 0 {
+	if _vImageBuffer_InitForCopyToCVPixelBuffer == nil {
 		return *new(VImage_Error), symbolCallError("vImageBuffer_InitForCopyToCVPixelBuffer", "10.10", _vImageBuffer_InitForCopyToCVPixelBufferErr)
 	}
-	_r1 := appleffi.Call4(_vImageBuffer_InitForCopyToCVPixelBufferSymbol, uintptr(unsafe.Pointer(buffers)), uintptr(converter), uintptr(pixelBuffer), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageBuffer_InitForCopyToCVPixelBuffer(buffers, converter, pixelBuffer, flags), nil
 }
 
 // VImageBuffer_InitForCopyToCVPixelBuffer initializes an array of vImage buffers in the order necessary to copy to a Core Video pixel buffer.
@@ -29708,17 +29705,16 @@ func VImageBuffer_InitWithCGImage(buf *VImage_Buffer, format *VImage_CGImageForm
 	return result
 }
 
-var _vImageBuffer_InitWithCVPixelBufferSymbol uintptr
+var _vImageBuffer_InitWithCVPixelBuffer func(buffer *VImage_Buffer, desiredFormat *VImage_CGImageFormat, cvPixelBuffer corevideo.CVPixelBufferRef, cvImageFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags) VImage_Error
 var _vImageBuffer_InitWithCVPixelBufferErr error
 
 // TryVImageBuffer_InitWithCVPixelBuffer is like [VImageBuffer_InitWithCVPixelBuffer] but returns an error
 // instead of panicking if vImageBuffer_InitWithCVPixelBuffer is unavailable at run time.
 func TryVImageBuffer_InitWithCVPixelBuffer(buffer *VImage_Buffer, desiredFormat *VImage_CGImageFormat, cvPixelBuffer corevideo.CVPixelBufferRef, cvImageFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageBuffer_InitWithCVPixelBufferSymbol == 0 {
+	if _vImageBuffer_InitWithCVPixelBuffer == nil {
 		return *new(VImage_Error), symbolCallError("vImageBuffer_InitWithCVPixelBuffer", "10.10", _vImageBuffer_InitWithCVPixelBufferErr)
 	}
-	_r1 := appleffi.Call6(_vImageBuffer_InitWithCVPixelBufferSymbol, uintptr(unsafe.Pointer(buffer)), uintptr(unsafe.Pointer(desiredFormat)), uintptr(cvPixelBuffer), uintptr(cvImageFormat), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageBuffer_InitWithCVPixelBuffer(buffer, desiredFormat, cvPixelBuffer, cvImageFormat, backgroundColor, flags), nil
 }
 
 // VImageBuffer_InitWithCVPixelBuffer initializes a vImage buffer with a copy of the contents of a Core Video pixel buffer.
@@ -29940,17 +29936,16 @@ func VImageCVImageFormat_Create(imageFormatType uint32, matrix *VImage_ARGBToYpC
 	return result
 }
 
-var _vImageCVImageFormat_CreateWithCVPixelBufferSymbol uintptr
+var _vImageCVImageFormat_CreateWithCVPixelBuffer func(buffer corevideo.CVPixelBufferRef) VImageCVImageFormatRef
 var _vImageCVImageFormat_CreateWithCVPixelBufferErr error
 
 // TryVImageCVImageFormat_CreateWithCVPixelBuffer is like [VImageCVImageFormat_CreateWithCVPixelBuffer] but returns an error
 // instead of panicking if vImageCVImageFormat_CreateWithCVPixelBuffer is unavailable at run time.
 func TryVImageCVImageFormat_CreateWithCVPixelBuffer(buffer corevideo.CVPixelBufferRef) (VImageCVImageFormatRef, error) {
-	if _vImageCVImageFormat_CreateWithCVPixelBufferSymbol == 0 {
+	if _vImageCVImageFormat_CreateWithCVPixelBuffer == nil {
 		return *new(VImageCVImageFormatRef), symbolCallError("vImageCVImageFormat_CreateWithCVPixelBuffer", "10.10", _vImageCVImageFormat_CreateWithCVPixelBufferErr)
 	}
-	_r1 := appleffi.Call1(_vImageCVImageFormat_CreateWithCVPixelBufferSymbol, uintptr(buffer))
-	return VImageCVImageFormatRef(_r1), nil
+	return _vImageCVImageFormat_CreateWithCVPixelBuffer(buffer), nil
 }
 
 // VImageCVImageFormat_CreateWithCVPixelBuffer creates the description of the image encoding in an existing Core Video pixel buffer.
@@ -30371,12 +30366,12 @@ func VImageCVImageFormat_SetColorSpace(format VImageCVImageFormatRef, colorspace
 	return result
 }
 
-var _vImageCVImageFormat_SetUserData func(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(unsafe.Pointer, unsafe.Pointer)) VImage_Error
+var _vImageCVImageFormat_SetUserData func(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(VImageCVImageFormatRef, unsafe.Pointer)) VImage_Error
 var _vImageCVImageFormat_SetUserDataErr error
 
 // TryVImageCVImageFormat_SetUserData is like [VImageCVImageFormat_SetUserData] but returns an error
 // instead of panicking if vImageCVImageFormat_SetUserData is unavailable at run time.
-func TryVImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(unsafe.Pointer, unsafe.Pointer)) (VImage_Error, error) {
+func TryVImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(VImageCVImageFormatRef, unsafe.Pointer)) (VImage_Error, error) {
 	if _vImageCVImageFormat_SetUserData == nil {
 		return *new(VImage_Error), symbolCallError("vImageCVImageFormat_SetUserData", "10.10", _vImageCVImageFormat_SetUserDataErr)
 	}
@@ -30391,7 +30386,7 @@ func TryVImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData 
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageCVImageFormat_SetUserData(_:_:_:)
-func VImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(unsafe.Pointer, unsafe.Pointer)) VImage_Error {
+func VImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(VImageCVImageFormatRef, unsafe.Pointer)) VImage_Error {
 	result, callErr := TryVImageCVImageFormat_SetUserData(format, userData, userDataReleaseCallback)
 	if callErr != nil {
 		panic(callErr)
@@ -36653,6 +36648,62 @@ func VImageConvolveFloatKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
+var _vImageConvolveMultiKernel_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4]*int16, kernel_height uint32, kernel_width uint32, divisors *[4]int32, biases *[4]int32, backgroundColor *Pixel_8888, flags VImage_Flags) VImage_Error
+var _vImageConvolveMultiKernel_ARGB8888Err error
+
+// TryVImageConvolveMultiKernel_ARGB8888 is like [VImageConvolveMultiKernel_ARGB8888] but returns an error
+// instead of panicking if vImageConvolveMultiKernel_ARGB8888 is unavailable at run time.
+func TryVImageConvolveMultiKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4]*int16, kernel_height uint32, kernel_width uint32, divisors *[4]int32, biases *[4]int32, backgroundColor Pixel_8888, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageConvolveMultiKernel_ARGB8888 == nil {
+		return *new(VImage_Error), symbolCallError("vImageConvolveMultiKernel_ARGB8888", "10.4", _vImageConvolveMultiKernel_ARGB8888Err)
+	}
+	return _vImageConvolveMultiKernel_ARGB8888(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, divisors, biases, &backgroundColor, flags), nil
+}
+
+// VImageConvolveMultiKernel_ARGB8888 convolves each channel of an 8-bit-per-channel, 4-channel interleaved image by one of the four 2D kernels.
+//
+// It panics if vImageConvolveMultiKernel_ARGB8888 is unavailable at run time;
+// use [TryVImageConvolveMultiKernel_ARGB8888] to get an error instead.
+//
+// Introduced in macOS 10.4.
+//
+// See: https://developer.apple.com/documentation/Accelerate/vImageConvolveMultiKernel_ARGB8888(_:_:_:_:_:_:_:_:_:_:_:_:)
+func VImageConvolveMultiKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4]*int16, kernel_height uint32, kernel_width uint32, divisors *[4]int32, biases *[4]int32, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
+	result, callErr := TryVImageConvolveMultiKernel_ARGB8888(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, divisors, biases, backgroundColor, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _vImageConvolveMultiKernel_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4][]float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor *Pixel_FFFF, flags VImage_Flags) VImage_Error
+var _vImageConvolveMultiKernel_ARGBFFFFErr error
+
+// TryVImageConvolveMultiKernel_ARGBFFFF is like [VImageConvolveMultiKernel_ARGBFFFF] but returns an error
+// instead of panicking if vImageConvolveMultiKernel_ARGBFFFF is unavailable at run time.
+func TryVImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4][]float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageConvolveMultiKernel_ARGBFFFF == nil {
+		return *new(VImage_Error), symbolCallError("vImageConvolveMultiKernel_ARGBFFFF", "10.4", _vImageConvolveMultiKernel_ARGBFFFFErr)
+	}
+	return _vImageConvolveMultiKernel_ARGBFFFF(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, biases, &backgroundColor, flags), nil
+}
+
+// VImageConvolveMultiKernel_ARGBFFFF convolves each channel of a floating-point 32-bit-per-channel, 4-channel interleaved image by one of the four 2D kernels.
+//
+// It panics if vImageConvolveMultiKernel_ARGBFFFF is unavailable at run time;
+// use [TryVImageConvolveMultiKernel_ARGBFFFF] to get an error instead.
+//
+// Introduced in macOS 10.4.
+//
+// See: https://developer.apple.com/documentation/Accelerate/vImageConvolveMultiKernel_ARGBFFFF(_:_:_:_:_:_:_:_:_:_:_:)
+func VImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4][]float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor Pixel_FFFF, flags VImage_Flags) VImage_Error {
+	result, callErr := TryVImageConvolveMultiKernel_ARGBFFFF(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, biases, backgroundColor, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _vImageConvolveWithBias_ARGB16F func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernel *float32, kernel_height uint32, kernel_width uint32, bias float32, backgroundColor *Pixel_ARGB_16F, flags VImage_Flags) VImage_Error
 var _vImageConvolveWithBias_ARGB16FErr error
 
@@ -38431,6 +38482,34 @@ func VImageGamma_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, gamma
 	return result
 }
 
+var _vImageGetPerspectiveWarp func(srcPoints *[4][2]float32, destPoints *[4][2]float32, transform *VImage_PerpsectiveTransform, flags VImage_Flags) VImage_Error
+var _vImageGetPerspectiveWarpErr error
+
+// TryVImageGetPerspectiveWarp is like [VImageGetPerspectiveWarp] but returns an error
+// instead of panicking if vImageGetPerspectiveWarp is unavailable at run time.
+func TryVImageGetPerspectiveWarp(srcPoints *[4][2]float32, destPoints *[4][2]float32, transform *VImage_PerpsectiveTransform, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageGetPerspectiveWarp == nil {
+		return *new(VImage_Error), symbolCallError("vImageGetPerspectiveWarp", "13.0", _vImageGetPerspectiveWarpErr)
+	}
+	return _vImageGetPerspectiveWarp(srcPoints, destPoints, transform, flags), nil
+}
+
+// VImageGetPerspectiveWarp returns a projective-transformation structure that defines the mapping between a source quadrilateral and a destination quadrilateral.
+//
+// It panics if vImageGetPerspectiveWarp is unavailable at run time;
+// use [TryVImageGetPerspectiveWarp] to get an error instead.
+//
+// Introduced in macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/Accelerate/vImageGetPerspectiveWarp(_:_:_:_:)
+func VImageGetPerspectiveWarp(srcPoints *[4][2]float32, destPoints *[4][2]float32, transform *VImage_PerpsectiveTransform, flags VImage_Flags) VImage_Error {
+	result, callErr := TryVImageGetPerspectiveWarp(srcPoints, destPoints, transform, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _vImageGetResamplingFilterExtent func(filter ResamplingFilter, flags VImage_Flags) VImagePixelCount
 var _vImageGetResamplingFilterExtentErr error
 
@@ -38481,6 +38560,62 @@ func TryVImageGetResamplingFilterSize(scale float32, kernelFunc func([]float32, 
 // See: https://developer.apple.com/documentation/Accelerate/vImageGetResamplingFilterSize(_:_:_:_:)
 func VImageGetResamplingFilterSize(scale float32, kernelFunc func([]float32, []float32, uint, unsafe.Pointer), kernelWidth float32, flags VImage_Flags) uintptr {
 	result, callErr := TryVImageGetResamplingFilterSize(scale, kernelFunc, kernelWidth, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _vImageHistogramCalculation_ARGB8888 func(src *VImage_Buffer, histogram *[4]*VImagePixelCount, flags VImage_Flags) VImage_Error
+var _vImageHistogramCalculation_ARGB8888Err error
+
+// TryVImageHistogramCalculation_ARGB8888 is like [VImageHistogramCalculation_ARGB8888] but returns an error
+// instead of panicking if vImageHistogramCalculation_ARGB8888 is unavailable at run time.
+func TryVImageHistogramCalculation_ARGB8888(src *VImage_Buffer, histogram *[4]*VImagePixelCount, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageHistogramCalculation_ARGB8888 == nil {
+		return *new(VImage_Error), symbolCallError("vImageHistogramCalculation_ARGB8888", "10.3", _vImageHistogramCalculation_ARGB8888Err)
+	}
+	return _vImageHistogramCalculation_ARGB8888(src, histogram, flags), nil
+}
+
+// VImageHistogramCalculation_ARGB8888 calculates the histogram of an 8-bit-per-channel, 4-channel interleaved buffer.
+//
+// It panics if vImageHistogramCalculation_ARGB8888 is unavailable at run time;
+// use [TryVImageHistogramCalculation_ARGB8888] to get an error instead.
+//
+// Introduced in macOS 10.3.
+//
+// See: https://developer.apple.com/documentation/Accelerate/vImageHistogramCalculation_ARGB8888(_:_:_:)
+func VImageHistogramCalculation_ARGB8888(src *VImage_Buffer, histogram *[4]*VImagePixelCount, flags VImage_Flags) VImage_Error {
+	result, callErr := TryVImageHistogramCalculation_ARGB8888(src, histogram, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _vImageHistogramCalculation_ARGBFFFF func(src *VImage_Buffer, histogram *[4]*VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error
+var _vImageHistogramCalculation_ARGBFFFFErr error
+
+// TryVImageHistogramCalculation_ARGBFFFF is like [VImageHistogramCalculation_ARGBFFFF] but returns an error
+// instead of panicking if vImageHistogramCalculation_ARGBFFFF is unavailable at run time.
+func TryVImageHistogramCalculation_ARGBFFFF(src *VImage_Buffer, histogram *[4]*VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageHistogramCalculation_ARGBFFFF == nil {
+		return *new(VImage_Error), symbolCallError("vImageHistogramCalculation_ARGBFFFF", "10.3", _vImageHistogramCalculation_ARGBFFFFErr)
+	}
+	return _vImageHistogramCalculation_ARGBFFFF(src, histogram, histogram_entries, minVal, maxVal, flags), nil
+}
+
+// VImageHistogramCalculation_ARGBFFFF calculates the histogram of a 32-bit-per-channel, 4-channel interleaved buffer.
+//
+// It panics if vImageHistogramCalculation_ARGBFFFF is unavailable at run time;
+// use [TryVImageHistogramCalculation_ARGBFFFF] to get an error instead.
+//
+// Introduced in macOS 10.3.
+//
+// See: https://developer.apple.com/documentation/Accelerate/vImageHistogramCalculation_ARGBFFFF(_:_:_:_:_:_:)
+func VImageHistogramCalculation_ARGBFFFF(src *VImage_Buffer, histogram *[4]*VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error {
+	result, callErr := TryVImageHistogramCalculation_ARGBFFFF(src, histogram, histogram_entries, minVal, maxVal, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -38554,6 +38689,62 @@ func TryVImageHistogramCalculation_PlanarF(src *VImage_Buffer, histogram *VImage
 // See: https://developer.apple.com/documentation/Accelerate/vImageHistogramCalculation_PlanarF(_:_:_:_:_:_:)
 func VImageHistogramCalculation_PlanarF(src *VImage_Buffer, histogram *VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageHistogramCalculation_PlanarF(src, histogram, histogram_entries, minVal, maxVal, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _vImageHistogramSpecification_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, desired_histogram *[4]*VImagePixelCount, flags VImage_Flags) VImage_Error
+var _vImageHistogramSpecification_ARGB8888Err error
+
+// TryVImageHistogramSpecification_ARGB8888 is like [VImageHistogramSpecification_ARGB8888] but returns an error
+// instead of panicking if vImageHistogramSpecification_ARGB8888 is unavailable at run time.
+func TryVImageHistogramSpecification_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, desired_histogram *[4]*VImagePixelCount, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageHistogramSpecification_ARGB8888 == nil {
+		return *new(VImage_Error), symbolCallError("vImageHistogramSpecification_ARGB8888", "10.3", _vImageHistogramSpecification_ARGB8888Err)
+	}
+	return _vImageHistogramSpecification_ARGB8888(src, dest, desired_histogram, flags), nil
+}
+
+// VImageHistogramSpecification_ARGB8888 specifies the histogram of an 8-bit-per-channel, 4-channel interleaved buffer.
+//
+// It panics if vImageHistogramSpecification_ARGB8888 is unavailable at run time;
+// use [TryVImageHistogramSpecification_ARGB8888] to get an error instead.
+//
+// Introduced in macOS 10.3.
+//
+// See: https://developer.apple.com/documentation/Accelerate/vImageHistogramSpecification_ARGB8888(_:_:_:_:)
+func VImageHistogramSpecification_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, desired_histogram *[4]*VImagePixelCount, flags VImage_Flags) VImage_Error {
+	result, callErr := TryVImageHistogramSpecification_ARGB8888(src, dest, desired_histogram, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _vImageHistogramSpecification_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, desired_histogram *[4]*VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error
+var _vImageHistogramSpecification_ARGBFFFFErr error
+
+// TryVImageHistogramSpecification_ARGBFFFF is like [VImageHistogramSpecification_ARGBFFFF] but returns an error
+// instead of panicking if vImageHistogramSpecification_ARGBFFFF is unavailable at run time.
+func TryVImageHistogramSpecification_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, desired_histogram *[4]*VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageHistogramSpecification_ARGBFFFF == nil {
+		return *new(VImage_Error), symbolCallError("vImageHistogramSpecification_ARGBFFFF", "10.3", _vImageHistogramSpecification_ARGBFFFFErr)
+	}
+	return _vImageHistogramSpecification_ARGBFFFF(src, dest, tempBuffer, desired_histogram, histogram_entries, minVal, maxVal, flags), nil
+}
+
+// VImageHistogramSpecification_ARGBFFFF specifes the histogram of a 32-bit-per-channel, 4-channel interleaved buffer.
+//
+// It panics if vImageHistogramSpecification_ARGBFFFF is unavailable at run time;
+// use [TryVImageHistogramSpecification_ARGBFFFF] to get an error instead.
+//
+// Introduced in macOS 10.3.
+//
+// See: https://developer.apple.com/documentation/Accelerate/vImageHistogramSpecification_ARGBFFFF(_:_:_:_:_:_:_:_:)
+func VImageHistogramSpecification_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, desired_histogram *[4]*VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error {
+	result, callErr := TryVImageHistogramSpecification_ARGBFFFF(src, dest, tempBuffer, desired_histogram, histogram_entries, minVal, maxVal, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -51547,13 +51738,13 @@ func init() {
 	registerFunc(&_vImageBufferFill_CbCr16S, &_vImageBufferFill_CbCr16SErr, frameworkHandle, "vImageBufferFill_CbCr16S", "12.0")
 	registerFunc(&_vImageBufferFill_CbCr16U, &_vImageBufferFill_CbCr16UErr, frameworkHandle, "vImageBufferFill_CbCr16U", "10.12")
 	registerFunc(&_vImageBufferFill_CbCr8, &_vImageBufferFill_CbCr8Err, frameworkHandle, "vImageBufferFill_CbCr8", "10.12")
-	registerSymbol(&_vImageBuffer_CopyToCVPixelBufferSymbol, &_vImageBuffer_CopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_CopyToCVPixelBuffer", "10.10")
+	registerFunc(&_vImageBuffer_CopyToCVPixelBuffer, &_vImageBuffer_CopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_CopyToCVPixelBuffer", "10.10")
 	registerSymbol(&_vImageBuffer_GetSizeSymbol, &_vImageBuffer_GetSizeErr, frameworkHandle, "vImageBuffer_GetSize", "10.9")
 	registerSymbol(&_vImageBuffer_InitSymbol, &_vImageBuffer_InitErr, frameworkHandle, "vImageBuffer_Init", "10.9")
-	registerSymbol(&_vImageBuffer_InitForCopyFromCVPixelBufferSymbol, &_vImageBuffer_InitForCopyFromCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyFromCVPixelBuffer", "10.10")
-	registerSymbol(&_vImageBuffer_InitForCopyToCVPixelBufferSymbol, &_vImageBuffer_InitForCopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyToCVPixelBuffer", "10.10")
+	registerFunc(&_vImageBuffer_InitForCopyFromCVPixelBuffer, &_vImageBuffer_InitForCopyFromCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyFromCVPixelBuffer", "10.10")
+	registerFunc(&_vImageBuffer_InitForCopyToCVPixelBuffer, &_vImageBuffer_InitForCopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyToCVPixelBuffer", "10.10")
 	registerSymbol(&_vImageBuffer_InitWithCGImageSymbol, &_vImageBuffer_InitWithCGImageErr, frameworkHandle, "vImageBuffer_InitWithCGImage", "10.9")
-	registerSymbol(&_vImageBuffer_InitWithCVPixelBufferSymbol, &_vImageBuffer_InitWithCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitWithCVPixelBuffer", "10.10")
+	registerFunc(&_vImageBuffer_InitWithCVPixelBuffer, &_vImageBuffer_InitWithCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitWithCVPixelBuffer", "10.10")
 	registerSymbol(&_vImageByteSwap_Planar16USymbol, &_vImageByteSwap_Planar16UErr, frameworkHandle, "vImageByteSwap_Planar16U", "10.9")
 	registerSymbol(&_vImageCGImageFormat_GetComponentCountSymbol, &_vImageCGImageFormat_GetComponentCountErr, frameworkHandle, "vImageCGImageFormat_GetComponentCount", "10.9")
 	registerSymbol(&_vImageCGImageFormat_IsEqualSymbol, &_vImageCGImageFormat_IsEqualErr, frameworkHandle, "vImageCGImageFormat_IsEqual", "10.9")
@@ -51561,7 +51752,7 @@ func init() {
 	registerSymbol(&_vImageCVImageFormat_CopyChannelDescriptionSymbol, &_vImageCVImageFormat_CopyChannelDescriptionErr, frameworkHandle, "vImageCVImageFormat_CopyChannelDescription", "10.10")
 	registerSymbol(&_vImageCVImageFormat_CopyConversionMatrixSymbol, &_vImageCVImageFormat_CopyConversionMatrixErr, frameworkHandle, "vImageCVImageFormat_CopyConversionMatrix", "10.10")
 	registerSymbol(&_vImageCVImageFormat_CreateSymbol, &_vImageCVImageFormat_CreateErr, frameworkHandle, "vImageCVImageFormat_Create", "10.10")
-	registerSymbol(&_vImageCVImageFormat_CreateWithCVPixelBufferSymbol, &_vImageCVImageFormat_CreateWithCVPixelBufferErr, frameworkHandle, "vImageCVImageFormat_CreateWithCVPixelBuffer", "10.10")
+	registerFunc(&_vImageCVImageFormat_CreateWithCVPixelBuffer, &_vImageCVImageFormat_CreateWithCVPixelBufferErr, frameworkHandle, "vImageCVImageFormat_CreateWithCVPixelBuffer", "10.10")
 	registerSymbol(&_vImageCVImageFormat_GetAlphaHintSymbol, &_vImageCVImageFormat_GetAlphaHintErr, frameworkHandle, "vImageCVImageFormat_GetAlphaHint", "10.10")
 	registerSymbol(&_vImageCVImageFormat_GetChannelCountSymbol, &_vImageCVImageFormat_GetChannelCountErr, frameworkHandle, "vImageCVImageFormat_GetChannelCount", "10.10")
 	registerSymbol(&_vImageCVImageFormat_GetChannelDescriptionSymbol, &_vImageCVImageFormat_GetChannelDescriptionErr, frameworkHandle, "vImageCVImageFormat_GetChannelDescription", "10.10")
@@ -51787,6 +51978,8 @@ func init() {
 	registerSymbol(&_vImageConverter_ReleaseSymbol, &_vImageConverter_ReleaseErr, frameworkHandle, "vImageConverter_Release", "10.9")
 	registerSymbol(&_vImageConverter_RetainSymbol, &_vImageConverter_RetainErr, frameworkHandle, "vImageConverter_Retain", "10.9")
 	registerFunc(&_vImageConvolveFloatKernel_ARGB8888, &_vImageConvolveFloatKernel_ARGB8888Err, frameworkHandle, "vImageConvolveFloatKernel_ARGB8888", "14.0")
+	registerFunc(&_vImageConvolveMultiKernel_ARGB8888, &_vImageConvolveMultiKernel_ARGB8888Err, frameworkHandle, "vImageConvolveMultiKernel_ARGB8888", "10.4")
+	registerFunc(&_vImageConvolveMultiKernel_ARGBFFFF, &_vImageConvolveMultiKernel_ARGBFFFFErr, frameworkHandle, "vImageConvolveMultiKernel_ARGBFFFF", "10.4")
 	registerFunc(&_vImageConvolveWithBias_ARGB16F, &_vImageConvolveWithBias_ARGB16FErr, frameworkHandle, "vImageConvolveWithBias_ARGB16F", "13.0")
 	registerFunc(&_vImageConvolveWithBias_ARGB8888, &_vImageConvolveWithBias_ARGB8888Err, frameworkHandle, "vImageConvolveWithBias_ARGB8888", "10.4")
 	registerFunc(&_vImageConvolveWithBias_ARGBFFFF, &_vImageConvolveWithBias_ARGBFFFFErr, frameworkHandle, "vImageConvolveWithBias_ARGBFFFF", "10.4")
@@ -51846,10 +52039,15 @@ func init() {
 	registerFunc(&_vImageGamma_Planar8toPlanarF, &_vImageGamma_Planar8toPlanarFErr, frameworkHandle, "vImageGamma_Planar8toPlanarF", "10.4")
 	registerFunc(&_vImageGamma_PlanarF, &_vImageGamma_PlanarFErr, frameworkHandle, "vImageGamma_PlanarF", "10.4")
 	registerFunc(&_vImageGamma_PlanarFtoPlanar8, &_vImageGamma_PlanarFtoPlanar8Err, frameworkHandle, "vImageGamma_PlanarFtoPlanar8", "10.4")
+	registerFunc(&_vImageGetPerspectiveWarp, &_vImageGetPerspectiveWarpErr, frameworkHandle, "vImageGetPerspectiveWarp", "13.0")
 	registerFunc(&_vImageGetResamplingFilterExtent, &_vImageGetResamplingFilterExtentErr, frameworkHandle, "vImageGetResamplingFilterExtent", "10.9")
 	registerFunc(&_vImageGetResamplingFilterSize, &_vImageGetResamplingFilterSizeErr, frameworkHandle, "vImageGetResamplingFilterSize", "10.3")
+	registerFunc(&_vImageHistogramCalculation_ARGB8888, &_vImageHistogramCalculation_ARGB8888Err, frameworkHandle, "vImageHistogramCalculation_ARGB8888", "10.3")
+	registerFunc(&_vImageHistogramCalculation_ARGBFFFF, &_vImageHistogramCalculation_ARGBFFFFErr, frameworkHandle, "vImageHistogramCalculation_ARGBFFFF", "10.3")
 	registerSymbol(&_vImageHistogramCalculation_Planar8Symbol, &_vImageHistogramCalculation_Planar8Err, frameworkHandle, "vImageHistogramCalculation_Planar8", "10.3")
 	registerSymbol(&_vImageHistogramCalculation_PlanarFSymbol, &_vImageHistogramCalculation_PlanarFErr, frameworkHandle, "vImageHistogramCalculation_PlanarF", "10.3")
+	registerFunc(&_vImageHistogramSpecification_ARGB8888, &_vImageHistogramSpecification_ARGB8888Err, frameworkHandle, "vImageHistogramSpecification_ARGB8888", "10.3")
+	registerFunc(&_vImageHistogramSpecification_ARGBFFFF, &_vImageHistogramSpecification_ARGBFFFFErr, frameworkHandle, "vImageHistogramSpecification_ARGBFFFF", "10.3")
 	registerSymbol(&_vImageHistogramSpecification_Planar8Symbol, &_vImageHistogramSpecification_Planar8Err, frameworkHandle, "vImageHistogramSpecification_Planar8", "10.3")
 	registerSymbol(&_vImageHistogramSpecification_PlanarFSymbol, &_vImageHistogramSpecification_PlanarFErr, frameworkHandle, "vImageHistogramSpecification_PlanarF", "10.3")
 	registerSymbol(&_vImageHorizontalReflect_ARGB16FSymbol, &_vImageHorizontalReflect_ARGB16FErr, frameworkHandle, "vImageHorizontalReflect_ARGB16F", "13.0")

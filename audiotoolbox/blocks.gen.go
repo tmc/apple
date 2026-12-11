@@ -321,6 +321,27 @@ type BoolAUHostTransportStateFlagsHandler = func([]float64, []float64, []float64
 // BoolFloat64Handler is the signature for a completion handler block.
 type BoolFloat64Handler = func([]float64, *int, []float64, *int, []float64) bool
 
+// ByteByteMIDICIProfileBoolHandler handles completion with primitive and object results.
+type ByteByteMIDICIProfileBoolHandler = func(byte, byte, *coremidi.MIDICIProfile, bool)
+
+// NewByteByteMIDICIProfileBoolBlock wraps a Go [ByteByteMIDICIProfileBoolHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+func NewByteByteMIDICIProfileBoolBlock(handler ByteByteMIDICIProfileBoolHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive byte, extra0 byte, extra1ID objc.ID, extra2 bool) {
+		var extra1 *coremidi.MIDICIProfile
+		if extra1ID != 0 {
+			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
+			v := coremidi.MIDICIProfileFromID(extra1ID)
+			extra1 = &v
+		}
+		handler(primitive, extra0, extra1, extra2)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // CallHostBlock handles a primitive value and returns a primitive value.
 
 // NewCallHostBlock wraps a Go [CallHostBlock] as an Objective-C block.
@@ -513,27 +534,6 @@ func NewUint64Float32Block(handler Uint64Float32Handler) (objc.ID, func()) {
 	}
 	block := objc.NewBlock(func(b objc.Block, primitive uint64, extra0 float32) {
 		handler(primitive, extra0)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
-// Uint8Uint8MIDICIProfileBoolHandler handles completion with primitive and object results.
-type Uint8Uint8MIDICIProfileBoolHandler = func(uint8, uint8, *coremidi.MIDICIProfile, bool)
-
-// NewUint8Uint8MIDICIProfileBoolBlock wraps a Go [Uint8Uint8MIDICIProfileBoolHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-func NewUint8Uint8MIDICIProfileBoolBlock(handler Uint8Uint8MIDICIProfileBoolHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitive uint8, extra0 uint8, extra1ID objc.ID, extra2 bool) {
-		var extra1 *coremidi.MIDICIProfile
-		if extra1ID != 0 {
-			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
-			v := coremidi.MIDICIProfileFromID(extra1ID)
-			extra1 = &v
-		}
-		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
 }

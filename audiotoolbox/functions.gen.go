@@ -2393,12 +2393,12 @@ func AudioComponentInstanceNew(inComponent AudioComponent, outInstance *AudioCom
 	return result
 }
 
-var _audioComponentInstantiate func(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, unsafe.Pointer))
+var _audioComponentInstantiate func(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, int32))
 var _audioComponentInstantiateErr error
 
 // TryAudioComponentInstantiate is like [AudioComponentInstantiate] but returns an error
 // instead of panicking if AudioComponentInstantiate is unavailable at run time.
-func TryAudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, unsafe.Pointer)) error {
+func TryAudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, int32)) error {
 	if _audioComponentInstantiate == nil {
 		return symbolCallError("AudioComponentInstantiate", "10.11", _audioComponentInstantiateErr)
 	}
@@ -2414,7 +2414,7 @@ func TryAudioComponentInstantiate(inComponent AudioComponent, inOptions AudioCom
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentInstantiate(_:_:_:)
-func AudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, unsafe.Pointer)) {
+func AudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, int32)) {
 	if callErr := TryAudioComponentInstantiate(inComponent, inOptions, inCompletionHandler); callErr != nil {
 		panic(callErr)
 	}
@@ -2477,12 +2477,12 @@ func AudioComponentValidate(inComponent AudioComponent, inValidationParameters c
 	return result
 }
 
-var _audioComponentValidateWithResults func(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, unsafe.Pointer)) int32
+var _audioComponentValidateWithResults func(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, corefoundation.CFDictionaryRef)) int32
 var _audioComponentValidateWithResultsErr error
 
 // TryAudioComponentValidateWithResults is like [AudioComponentValidateWithResults] but returns an error
 // instead of panicking if AudioComponentValidateWithResults is unavailable at run time.
-func TryAudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, unsafe.Pointer)) (int32, error) {
+func TryAudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, corefoundation.CFDictionaryRef)) (int32, error) {
 	if _audioComponentValidateWithResults == nil {
 		return 0, symbolCallError("AudioComponentValidateWithResults", "13.0", _audioComponentValidateWithResultsErr)
 	}
@@ -2497,7 +2497,7 @@ func TryAudioComponentValidateWithResults(inComponent AudioComponent, inValidati
 // Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentValidateWithResults(_:_:_:)
-func AudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, unsafe.Pointer)) int32 {
+func AudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, corefoundation.CFDictionaryRef)) int32 {
 	result, callErr := TryAudioComponentValidateWithResults(inComponent, inValidationParameters, inCompletionHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -2851,12 +2851,12 @@ func AudioConverterNewWithOptions(inSourceFormat *coreaudiotypes.AudioStreamBasi
 	return result
 }
 
-var _audioConverterPrepare func(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(unsafe.Pointer))
+var _audioConverterPrepare func(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(int32))
 var _audioConverterPrepareErr error
 
 // TryAudioConverterPrepare is like [AudioConverterPrepare] but returns an error
 // instead of panicking if AudioConverterPrepare is unavailable at run time.
-func TryAudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(unsafe.Pointer)) error {
+func TryAudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(int32)) error {
 	if _audioConverterPrepare == nil {
 		return symbolCallError("AudioConverterPrepare", "15.0", _audioConverterPrepareErr)
 	}
@@ -2872,7 +2872,7 @@ func TryAudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer, inCompl
 // Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterPrepare(_:_:_:)
-func AudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(unsafe.Pointer)) {
+func AudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(int32)) {
 	if callErr := TryAudioConverterPrepare(inFlags, ioReserved, inCompletionBlock); callErr != nil {
 		panic(callErr)
 	}
@@ -8602,17 +8602,16 @@ func MusicDeviceStopNote(inUnit MusicDeviceComponent, inGroupID MusicDeviceGroup
 	return result
 }
 
-var _musicDeviceSysExSymbol uintptr
+var _musicDeviceSysEx func(inUnit MusicDeviceComponent, inData *byte, inLength uint32) int32
 var _musicDeviceSysExErr error
 
 // TryMusicDeviceSysEx is like [MusicDeviceSysEx] but returns an error
 // instead of panicking if MusicDeviceSysEx is unavailable at run time.
-func TryMusicDeviceSysEx(inUnit MusicDeviceComponent, inData *uint8, inLength uint32) (int32, error) {
-	if _musicDeviceSysExSymbol == 0 {
+func TryMusicDeviceSysEx(inUnit MusicDeviceComponent, inData []byte, inLength uint32) (int32, error) {
+	if _musicDeviceSysEx == nil {
 		return 0, symbolCallError("MusicDeviceSysEx", "10.0", _musicDeviceSysExErr)
 	}
-	_r1 := appleffi.Call3(_musicDeviceSysExSymbol, uintptr(inUnit), uintptr(unsafe.Pointer(inData)), uintptr(inLength))
-	return int32(_r1), nil
+	return _musicDeviceSysEx(inUnit, unsafe.SliceData(inData), inLength), nil
 }
 
 // MusicDeviceSysEx.
@@ -8623,7 +8622,7 @@ func TryMusicDeviceSysEx(inUnit MusicDeviceComponent, inData *uint8, inLength ui
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceSysEx(_:_:_:)
-func MusicDeviceSysEx(inUnit MusicDeviceComponent, inData *uint8, inLength uint32) int32 {
+func MusicDeviceSysEx(inUnit MusicDeviceComponent, inData []byte, inLength uint32) int32 {
 	result, callErr := TryMusicDeviceSysEx(inUnit, inData, inLength)
 	if callErr != nil {
 		panic(callErr)
@@ -11277,7 +11276,7 @@ func init() {
 	registerSymbol(&_musicDeviceReleaseInstrumentSymbol, &_musicDeviceReleaseInstrumentErr, frameworkHandle, "MusicDeviceReleaseInstrument", "10.0")
 	registerSymbol(&_musicDeviceStartNoteSymbol, &_musicDeviceStartNoteErr, frameworkHandle, "MusicDeviceStartNote", "10.0")
 	registerSymbol(&_musicDeviceStopNoteSymbol, &_musicDeviceStopNoteErr, frameworkHandle, "MusicDeviceStopNote", "10.0")
-	registerSymbol(&_musicDeviceSysExSymbol, &_musicDeviceSysExErr, frameworkHandle, "MusicDeviceSysEx", "10.0")
+	registerFunc(&_musicDeviceSysEx, &_musicDeviceSysExErr, frameworkHandle, "MusicDeviceSysEx", "10.0")
 	registerSymbol(&_musicEventIteratorDeleteEventSymbol, &_musicEventIteratorDeleteEventErr, frameworkHandle, "MusicEventIteratorDeleteEvent", "10.0")
 	registerSymbol(&_musicEventIteratorGetEventInfoSymbol, &_musicEventIteratorGetEventInfoErr, frameworkHandle, "MusicEventIteratorGetEventInfo", "10.0")
 	registerSymbol(&_musicEventIteratorHasCurrentEventSymbol, &_musicEventIteratorHasCurrentEventErr, frameworkHandle, "MusicEventIteratorHasCurrentEvent", "10.2")

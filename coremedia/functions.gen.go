@@ -385,16 +385,16 @@ func CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionBlockBuffer(allo
 	return result
 }
 
-var _cMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData func(allocator corefoundation.CFAllocatorRef, soundDescriptionData *uint8, size uintptr, flavor CMSoundDescriptionFlavor, formatDescriptionOut *CMAudioFormatDescriptionRef) int32
+var _cMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData func(allocator corefoundation.CFAllocatorRef, soundDescriptionData *byte, size uintptr, flavor CMSoundDescriptionFlavor, formatDescriptionOut *CMAudioFormatDescriptionRef) int32
 var _cMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionDataErr error
 
 // TryCMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData is like [CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData] but returns an error
 // instead of panicking if CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData is unavailable at run time.
-func TryCMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocator corefoundation.CFAllocatorRef, soundDescriptionData *uint8, size uintptr, flavor CMSoundDescriptionFlavor, formatDescriptionOut *CMAudioFormatDescriptionRef) (int32, error) {
+func TryCMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocator corefoundation.CFAllocatorRef, soundDescriptionData []byte, size uintptr, flavor CMSoundDescriptionFlavor, formatDescriptionOut *CMAudioFormatDescriptionRef) (int32, error) {
 	if _cMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData == nil {
 		return 0, symbolCallError("CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData", "10.10", _cMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionDataErr)
 	}
-	return _cMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocator, soundDescriptionData, size, flavor, formatDescriptionOut), nil
+	return _cMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocator, unsafe.SliceData(soundDescriptionData), size, flavor, formatDescriptionOut), nil
 }
 
 // CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData creates an audio format description from a big-endian sound description data structure.
@@ -405,7 +405,7 @@ func TryCMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocato
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocator:bigEndianSoundDescriptionData:size:flavor:formatDescriptionOut:)
-func CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocator corefoundation.CFAllocatorRef, soundDescriptionData *uint8, size uintptr, flavor CMSoundDescriptionFlavor, formatDescriptionOut *CMAudioFormatDescriptionRef) int32 {
+func CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocator corefoundation.CFAllocatorRef, soundDescriptionData []byte, size uintptr, flavor CMSoundDescriptionFlavor, formatDescriptionOut *CMAudioFormatDescriptionRef) int32 {
 	result, callErr := TryCMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(allocator, soundDescriptionData, size, flavor, formatDescriptionOut)
 	if callErr != nil {
 		panic(callErr)
@@ -1220,12 +1220,12 @@ func CMBlockBufferReplaceDataBytes(sourceBytes unsafe.Pointer, destinationBuffer
 	return result
 }
 
-var _cMBufferQueueCallForEachBuffer func(queue CMBufferQueueRef, callback func(unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) int32
+var _cMBufferQueueCallForEachBuffer func(queue CMBufferQueueRef, callback func(CMBufferRef, unsafe.Pointer) int32, refcon uintptr) int32
 var _cMBufferQueueCallForEachBufferErr error
 
 // TryCMBufferQueueCallForEachBuffer is like [CMBufferQueueCallForEachBuffer] but returns an error
 // instead of panicking if CMBufferQueueCallForEachBuffer is unavailable at run time.
-func TryCMBufferQueueCallForEachBuffer(queue CMBufferQueueRef, callback func(unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) (int32, error) {
+func TryCMBufferQueueCallForEachBuffer(queue CMBufferQueueRef, callback func(CMBufferRef, unsafe.Pointer) int32, refcon uintptr) (int32, error) {
 	if _cMBufferQueueCallForEachBuffer == nil {
 		return 0, symbolCallError("CMBufferQueueCallForEachBuffer", "10.7", _cMBufferQueueCallForEachBufferErr)
 	}
@@ -1240,7 +1240,7 @@ func TryCMBufferQueueCallForEachBuffer(queue CMBufferQueueRef, callback func(uns
 // Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMBufferQueueCallForEachBuffer(_:callback:refcon:)
-func CMBufferQueueCallForEachBuffer(queue CMBufferQueueRef, callback func(unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) int32 {
+func CMBufferQueueCallForEachBuffer(queue CMBufferQueueRef, callback func(CMBufferRef, unsafe.Pointer) int32, refcon uintptr) int32 {
 	result, callErr := TryCMBufferQueueCallForEachBuffer(queue, callback, refcon)
 	if callErr != nil {
 		panic(callErr)
@@ -2087,12 +2087,12 @@ func CMBufferQueueReset(queue CMBufferQueueRef) int32 {
 	return result
 }
 
-var _cMBufferQueueResetWithCallback func(queue CMBufferQueueRef, callback func(unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) int32
+var _cMBufferQueueResetWithCallback func(queue CMBufferQueueRef, callback func(CMBufferRef, unsafe.Pointer), refcon uintptr) int32
 var _cMBufferQueueResetWithCallbackErr error
 
 // TryCMBufferQueueResetWithCallback is like [CMBufferQueueResetWithCallback] but returns an error
 // instead of panicking if CMBufferQueueResetWithCallback is unavailable at run time.
-func TryCMBufferQueueResetWithCallback(queue CMBufferQueueRef, callback func(unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) (int32, error) {
+func TryCMBufferQueueResetWithCallback(queue CMBufferQueueRef, callback func(CMBufferRef, unsafe.Pointer), refcon uintptr) (int32, error) {
 	if _cMBufferQueueResetWithCallback == nil {
 		return 0, symbolCallError("CMBufferQueueResetWithCallback", "10.7", _cMBufferQueueResetWithCallbackErr)
 	}
@@ -2107,7 +2107,7 @@ func TryCMBufferQueueResetWithCallback(queue CMBufferQueueRef, callback func(uns
 // Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMBufferQueueResetWithCallback(_:callback:refcon:)
-func CMBufferQueueResetWithCallback(queue CMBufferQueueRef, callback func(unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) int32 {
+func CMBufferQueueResetWithCallback(queue CMBufferQueueRef, callback func(CMBufferRef, unsafe.Pointer), refcon uintptr) int32 {
 	result, callErr := TryCMBufferQueueResetWithCallback(queue, callback, refcon)
 	if callErr != nil {
 		panic(callErr)
@@ -2569,16 +2569,16 @@ func CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescription
 	return result
 }
 
-var _cMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData func(allocator corefoundation.CFAllocatorRef, closedCaptionDescriptionData *uint8, size uintptr, flavor CMClosedCaptionDescriptionFlavor, formatDescriptionOut *CMClosedCaptionFormatDescriptionRef) int32
+var _cMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData func(allocator corefoundation.CFAllocatorRef, closedCaptionDescriptionData *byte, size uintptr, flavor CMClosedCaptionDescriptionFlavor, formatDescriptionOut *CMClosedCaptionFormatDescriptionRef) int32
 var _cMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionDataErr error
 
 // TryCMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData is like [CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData] but returns an error
 // instead of panicking if CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData is unavailable at run time.
-func TryCMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(allocator corefoundation.CFAllocatorRef, closedCaptionDescriptionData *uint8, size uintptr, flavor CMClosedCaptionDescriptionFlavor, formatDescriptionOut *CMClosedCaptionFormatDescriptionRef) (int32, error) {
+func TryCMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(allocator corefoundation.CFAllocatorRef, closedCaptionDescriptionData []byte, size uintptr, flavor CMClosedCaptionDescriptionFlavor, formatDescriptionOut *CMClosedCaptionFormatDescriptionRef) (int32, error) {
 	if _cMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData == nil {
 		return 0, symbolCallError("CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData", "10.10", _cMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionDataErr)
 	}
-	return _cMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(allocator, closedCaptionDescriptionData, size, flavor, formatDescriptionOut), nil
+	return _cMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(allocator, unsafe.SliceData(closedCaptionDescriptionData), size, flavor, formatDescriptionOut), nil
 }
 
 // CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData creates a closed caption format description from a big-endian closed caption description structure.
@@ -2589,7 +2589,7 @@ func TryCMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescript
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(allocator:bigEndianClosedCaptionDescriptionData:size:flavor:formatDescriptionOut:)
-func CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(allocator corefoundation.CFAllocatorRef, closedCaptionDescriptionData *uint8, size uintptr, flavor CMClosedCaptionDescriptionFlavor, formatDescriptionOut *CMClosedCaptionFormatDescriptionRef) int32 {
+func CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(allocator corefoundation.CFAllocatorRef, closedCaptionDescriptionData []byte, size uintptr, flavor CMClosedCaptionDescriptionFlavor, formatDescriptionOut *CMClosedCaptionFormatDescriptionRef) int32 {
 	result, callErr := TryCMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(allocator, closedCaptionDescriptionData, size, flavor, formatDescriptionOut)
 	if callErr != nil {
 		panic(callErr)
@@ -3512,16 +3512,16 @@ func CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionBlockBuffe
 	return result
 }
 
-var _cMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData func(allocator corefoundation.CFAllocatorRef, metadataDescriptionData *uint8, size uintptr, flavor CMMetadataDescriptionFlavor, formatDescriptionOut *CMMetadataFormatDescriptionRef) int32
+var _cMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData func(allocator corefoundation.CFAllocatorRef, metadataDescriptionData *byte, size uintptr, flavor CMMetadataDescriptionFlavor, formatDescriptionOut *CMMetadataFormatDescriptionRef) int32
 var _cMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionDataErr error
 
 // TryCMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData is like [CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData] but returns an error
 // instead of panicking if CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData is unavailable at run time.
-func TryCMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(allocator corefoundation.CFAllocatorRef, metadataDescriptionData *uint8, size uintptr, flavor CMMetadataDescriptionFlavor, formatDescriptionOut *CMMetadataFormatDescriptionRef) (int32, error) {
+func TryCMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(allocator corefoundation.CFAllocatorRef, metadataDescriptionData []byte, size uintptr, flavor CMMetadataDescriptionFlavor, formatDescriptionOut *CMMetadataFormatDescriptionRef) (int32, error) {
 	if _cMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData == nil {
 		return 0, symbolCallError("CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData", "10.10", _cMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionDataErr)
 	}
-	return _cMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(allocator, metadataDescriptionData, size, flavor, formatDescriptionOut), nil
+	return _cMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(allocator, unsafe.SliceData(metadataDescriptionData), size, flavor, formatDescriptionOut), nil
 }
 
 // CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData creates a metadata format description from a big-endian metadata description structure.
@@ -3532,7 +3532,7 @@ func TryCMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(al
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(allocator:bigEndianMetadataDescriptionData:size:flavor:formatDescriptionOut:)
-func CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(allocator corefoundation.CFAllocatorRef, metadataDescriptionData *uint8, size uintptr, flavor CMMetadataDescriptionFlavor, formatDescriptionOut *CMMetadataFormatDescriptionRef) int32 {
+func CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(allocator corefoundation.CFAllocatorRef, metadataDescriptionData []byte, size uintptr, flavor CMMetadataDescriptionFlavor, formatDescriptionOut *CMMetadataFormatDescriptionRef) int32 {
 	result, callErr := TryCMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(allocator, metadataDescriptionData, size, flavor, formatDescriptionOut)
 	if callErr != nil {
 		panic(callErr)
@@ -3795,12 +3795,12 @@ func CMRemoveAttachment(target CMAttachmentBearerRef, key corefoundation.CFStrin
 	}
 }
 
-var _cMSampleBufferCallBlockForEachSample func(sbuf CMSampleBufferRef, handler func(uintptr, unsafe.Pointer) unsafe.Pointer) int32
+var _cMSampleBufferCallBlockForEachSample func(sbuf CMSampleBufferRef, handler func(uintptr, CMItemCount) int32) int32
 var _cMSampleBufferCallBlockForEachSampleErr error
 
 // TryCMSampleBufferCallBlockForEachSample is like [CMSampleBufferCallBlockForEachSample] but returns an error
 // instead of panicking if CMSampleBufferCallBlockForEachSample is unavailable at run time.
-func TryCMSampleBufferCallBlockForEachSample(sbuf CMSampleBufferRef, handler func(uintptr, unsafe.Pointer) unsafe.Pointer) (int32, error) {
+func TryCMSampleBufferCallBlockForEachSample(sbuf CMSampleBufferRef, handler func(uintptr, CMItemCount) int32) (int32, error) {
 	if _cMSampleBufferCallBlockForEachSample == nil {
 		return 0, symbolCallError("CMSampleBufferCallBlockForEachSample", "10.10", _cMSampleBufferCallBlockForEachSampleErr)
 	}
@@ -3815,7 +3815,7 @@ func TryCMSampleBufferCallBlockForEachSample(sbuf CMSampleBufferRef, handler fun
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSampleBufferCallBlockForEachSample(_:_:)
-func CMSampleBufferCallBlockForEachSample(sbuf CMSampleBufferRef, handler func(uintptr, unsafe.Pointer) unsafe.Pointer) int32 {
+func CMSampleBufferCallBlockForEachSample(sbuf CMSampleBufferRef, handler func(uintptr, CMItemCount) int32) int32 {
 	result, callErr := TryCMSampleBufferCallBlockForEachSample(sbuf, handler)
 	if callErr != nil {
 		panic(callErr)
@@ -3823,12 +3823,12 @@ func CMSampleBufferCallBlockForEachSample(sbuf CMSampleBufferRef, handler func(u
 	return result
 }
 
-var _cMSampleBufferCallForEachSample func(sbuf CMSampleBufferRef, callback func(unsafe.Pointer, unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) int32
+var _cMSampleBufferCallForEachSample func(sbuf CMSampleBufferRef, callback func(CMSampleBufferRef, CMItemCount, unsafe.Pointer) int32, refcon uintptr) int32
 var _cMSampleBufferCallForEachSampleErr error
 
 // TryCMSampleBufferCallForEachSample is like [CMSampleBufferCallForEachSample] but returns an error
 // instead of panicking if CMSampleBufferCallForEachSample is unavailable at run time.
-func TryCMSampleBufferCallForEachSample(sbuf CMSampleBufferRef, callback func(unsafe.Pointer, unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) (int32, error) {
+func TryCMSampleBufferCallForEachSample(sbuf CMSampleBufferRef, callback func(CMSampleBufferRef, CMItemCount, unsafe.Pointer) int32, refcon uintptr) (int32, error) {
 	if _cMSampleBufferCallForEachSample == nil {
 		return 0, symbolCallError("CMSampleBufferCallForEachSample", "10.7", _cMSampleBufferCallForEachSampleErr)
 	}
@@ -3843,7 +3843,7 @@ func TryCMSampleBufferCallForEachSample(sbuf CMSampleBufferRef, callback func(un
 // Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSampleBufferCallForEachSample(_:callback:refcon:)
-func CMSampleBufferCallForEachSample(sbuf CMSampleBufferRef, callback func(unsafe.Pointer, unsafe.Pointer, unsafe.Pointer) unsafe.Pointer, refcon uintptr) int32 {
+func CMSampleBufferCallForEachSample(sbuf CMSampleBufferRef, callback func(CMSampleBufferRef, CMItemCount, unsafe.Pointer) int32, refcon uintptr) int32 {
 	result, callErr := TryCMSampleBufferCallForEachSample(sbuf, callback, refcon)
 	if callErr != nil {
 		panic(callErr)
@@ -5490,17 +5490,16 @@ func CMSimpleQueueReset(queue CMSimpleQueueRef) int32 {
 	return result
 }
 
-var _cMSwapBigEndianClosedCaptionDescriptionToHostSymbol uintptr
+var _cMSwapBigEndianClosedCaptionDescriptionToHost func(closedCaptionDescriptionData *byte, closedCaptionDescriptionSize uintptr) int32
 var _cMSwapBigEndianClosedCaptionDescriptionToHostErr error
 
 // TryCMSwapBigEndianClosedCaptionDescriptionToHost is like [CMSwapBigEndianClosedCaptionDescriptionToHost] but returns an error
 // instead of panicking if CMSwapBigEndianClosedCaptionDescriptionToHost is unavailable at run time.
-func TryCMSwapBigEndianClosedCaptionDescriptionToHost(closedCaptionDescriptionData *uint8, closedCaptionDescriptionSize uintptr) (int32, error) {
-	if _cMSwapBigEndianClosedCaptionDescriptionToHostSymbol == 0 {
+func TryCMSwapBigEndianClosedCaptionDescriptionToHost(closedCaptionDescriptionData []byte, closedCaptionDescriptionSize uintptr) (int32, error) {
+	if _cMSwapBigEndianClosedCaptionDescriptionToHost == nil {
 		return 0, symbolCallError("CMSwapBigEndianClosedCaptionDescriptionToHost", "10.10", _cMSwapBigEndianClosedCaptionDescriptionToHostErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapBigEndianClosedCaptionDescriptionToHostSymbol, uintptr(unsafe.Pointer(closedCaptionDescriptionData)), closedCaptionDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapBigEndianClosedCaptionDescriptionToHost(unsafe.SliceData(closedCaptionDescriptionData), closedCaptionDescriptionSize), nil
 }
 
 // CMSwapBigEndianClosedCaptionDescriptionToHost converts a closed caption description structure from big-endian to host-endian, in place.
@@ -5511,7 +5510,7 @@ func TryCMSwapBigEndianClosedCaptionDescriptionToHost(closedCaptionDescriptionDa
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapBigEndianClosedCaptionDescriptionToHost(_:_:)
-func CMSwapBigEndianClosedCaptionDescriptionToHost(closedCaptionDescriptionData *uint8, closedCaptionDescriptionSize uintptr) int32 {
+func CMSwapBigEndianClosedCaptionDescriptionToHost(closedCaptionDescriptionData []byte, closedCaptionDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapBigEndianClosedCaptionDescriptionToHost(closedCaptionDescriptionData, closedCaptionDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5519,17 +5518,16 @@ func CMSwapBigEndianClosedCaptionDescriptionToHost(closedCaptionDescriptionData 
 	return result
 }
 
-var _cMSwapBigEndianImageDescriptionToHostSymbol uintptr
+var _cMSwapBigEndianImageDescriptionToHost func(imageDescriptionData *byte, imageDescriptionSize uintptr) int32
 var _cMSwapBigEndianImageDescriptionToHostErr error
 
 // TryCMSwapBigEndianImageDescriptionToHost is like [CMSwapBigEndianImageDescriptionToHost] but returns an error
 // instead of panicking if CMSwapBigEndianImageDescriptionToHost is unavailable at run time.
-func TryCMSwapBigEndianImageDescriptionToHost(imageDescriptionData *uint8, imageDescriptionSize uintptr) (int32, error) {
-	if _cMSwapBigEndianImageDescriptionToHostSymbol == 0 {
+func TryCMSwapBigEndianImageDescriptionToHost(imageDescriptionData []byte, imageDescriptionSize uintptr) (int32, error) {
+	if _cMSwapBigEndianImageDescriptionToHost == nil {
 		return 0, symbolCallError("CMSwapBigEndianImageDescriptionToHost", "10.10", _cMSwapBigEndianImageDescriptionToHostErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapBigEndianImageDescriptionToHostSymbol, uintptr(unsafe.Pointer(imageDescriptionData)), imageDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapBigEndianImageDescriptionToHost(unsafe.SliceData(imageDescriptionData), imageDescriptionSize), nil
 }
 
 // CMSwapBigEndianImageDescriptionToHost converts an image description data structure from big-endian to host-endian, in place.
@@ -5540,7 +5538,7 @@ func TryCMSwapBigEndianImageDescriptionToHost(imageDescriptionData *uint8, image
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapBigEndianImageDescriptionToHost(_:_:)
-func CMSwapBigEndianImageDescriptionToHost(imageDescriptionData *uint8, imageDescriptionSize uintptr) int32 {
+func CMSwapBigEndianImageDescriptionToHost(imageDescriptionData []byte, imageDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapBigEndianImageDescriptionToHost(imageDescriptionData, imageDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5548,17 +5546,16 @@ func CMSwapBigEndianImageDescriptionToHost(imageDescriptionData *uint8, imageDes
 	return result
 }
 
-var _cMSwapBigEndianMetadataDescriptionToHostSymbol uintptr
+var _cMSwapBigEndianMetadataDescriptionToHost func(metadataDescriptionData *byte, metadataDescriptionSize uintptr) int32
 var _cMSwapBigEndianMetadataDescriptionToHostErr error
 
 // TryCMSwapBigEndianMetadataDescriptionToHost is like [CMSwapBigEndianMetadataDescriptionToHost] but returns an error
 // instead of panicking if CMSwapBigEndianMetadataDescriptionToHost is unavailable at run time.
-func TryCMSwapBigEndianMetadataDescriptionToHost(metadataDescriptionData *uint8, metadataDescriptionSize uintptr) (int32, error) {
-	if _cMSwapBigEndianMetadataDescriptionToHostSymbol == 0 {
+func TryCMSwapBigEndianMetadataDescriptionToHost(metadataDescriptionData []byte, metadataDescriptionSize uintptr) (int32, error) {
+	if _cMSwapBigEndianMetadataDescriptionToHost == nil {
 		return 0, symbolCallError("CMSwapBigEndianMetadataDescriptionToHost", "10.10", _cMSwapBigEndianMetadataDescriptionToHostErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapBigEndianMetadataDescriptionToHostSymbol, uintptr(unsafe.Pointer(metadataDescriptionData)), metadataDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapBigEndianMetadataDescriptionToHost(unsafe.SliceData(metadataDescriptionData), metadataDescriptionSize), nil
 }
 
 // CMSwapBigEndianMetadataDescriptionToHost converts a metadata description data structure from big-endian to host-endian, in place.
@@ -5569,7 +5566,7 @@ func TryCMSwapBigEndianMetadataDescriptionToHost(metadataDescriptionData *uint8,
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapBigEndianMetadataDescriptionToHost(_:_:)
-func CMSwapBigEndianMetadataDescriptionToHost(metadataDescriptionData *uint8, metadataDescriptionSize uintptr) int32 {
+func CMSwapBigEndianMetadataDescriptionToHost(metadataDescriptionData []byte, metadataDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapBigEndianMetadataDescriptionToHost(metadataDescriptionData, metadataDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5577,17 +5574,16 @@ func CMSwapBigEndianMetadataDescriptionToHost(metadataDescriptionData *uint8, me
 	return result
 }
 
-var _cMSwapBigEndianSoundDescriptionToHostSymbol uintptr
+var _cMSwapBigEndianSoundDescriptionToHost func(soundDescriptionData *byte, soundDescriptionSize uintptr) int32
 var _cMSwapBigEndianSoundDescriptionToHostErr error
 
 // TryCMSwapBigEndianSoundDescriptionToHost is like [CMSwapBigEndianSoundDescriptionToHost] but returns an error
 // instead of panicking if CMSwapBigEndianSoundDescriptionToHost is unavailable at run time.
-func TryCMSwapBigEndianSoundDescriptionToHost(soundDescriptionData *uint8, soundDescriptionSize uintptr) (int32, error) {
-	if _cMSwapBigEndianSoundDescriptionToHostSymbol == 0 {
+func TryCMSwapBigEndianSoundDescriptionToHost(soundDescriptionData []byte, soundDescriptionSize uintptr) (int32, error) {
+	if _cMSwapBigEndianSoundDescriptionToHost == nil {
 		return 0, symbolCallError("CMSwapBigEndianSoundDescriptionToHost", "10.10", _cMSwapBigEndianSoundDescriptionToHostErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapBigEndianSoundDescriptionToHostSymbol, uintptr(unsafe.Pointer(soundDescriptionData)), soundDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapBigEndianSoundDescriptionToHost(unsafe.SliceData(soundDescriptionData), soundDescriptionSize), nil
 }
 
 // CMSwapBigEndianSoundDescriptionToHost converts a sound description data structure from big-endian to host-endian, in place.
@@ -5598,7 +5594,7 @@ func TryCMSwapBigEndianSoundDescriptionToHost(soundDescriptionData *uint8, sound
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapBigEndianSoundDescriptionToHost(_:_:)
-func CMSwapBigEndianSoundDescriptionToHost(soundDescriptionData *uint8, soundDescriptionSize uintptr) int32 {
+func CMSwapBigEndianSoundDescriptionToHost(soundDescriptionData []byte, soundDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapBigEndianSoundDescriptionToHost(soundDescriptionData, soundDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5606,17 +5602,16 @@ func CMSwapBigEndianSoundDescriptionToHost(soundDescriptionData *uint8, soundDes
 	return result
 }
 
-var _cMSwapBigEndianTextDescriptionToHostSymbol uintptr
+var _cMSwapBigEndianTextDescriptionToHost func(textDescriptionData *byte, textDescriptionSize uintptr) int32
 var _cMSwapBigEndianTextDescriptionToHostErr error
 
 // TryCMSwapBigEndianTextDescriptionToHost is like [CMSwapBigEndianTextDescriptionToHost] but returns an error
 // instead of panicking if CMSwapBigEndianTextDescriptionToHost is unavailable at run time.
-func TryCMSwapBigEndianTextDescriptionToHost(textDescriptionData *uint8, textDescriptionSize uintptr) (int32, error) {
-	if _cMSwapBigEndianTextDescriptionToHostSymbol == 0 {
+func TryCMSwapBigEndianTextDescriptionToHost(textDescriptionData []byte, textDescriptionSize uintptr) (int32, error) {
+	if _cMSwapBigEndianTextDescriptionToHost == nil {
 		return 0, symbolCallError("CMSwapBigEndianTextDescriptionToHost", "10.10", _cMSwapBigEndianTextDescriptionToHostErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapBigEndianTextDescriptionToHostSymbol, uintptr(unsafe.Pointer(textDescriptionData)), textDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapBigEndianTextDescriptionToHost(unsafe.SliceData(textDescriptionData), textDescriptionSize), nil
 }
 
 // CMSwapBigEndianTextDescriptionToHost converts a text description structure from big-endian to host-endian, in place.
@@ -5627,7 +5622,7 @@ func TryCMSwapBigEndianTextDescriptionToHost(textDescriptionData *uint8, textDes
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapBigEndianTextDescriptionToHost(_:_:)
-func CMSwapBigEndianTextDescriptionToHost(textDescriptionData *uint8, textDescriptionSize uintptr) int32 {
+func CMSwapBigEndianTextDescriptionToHost(textDescriptionData []byte, textDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapBigEndianTextDescriptionToHost(textDescriptionData, textDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5635,17 +5630,16 @@ func CMSwapBigEndianTextDescriptionToHost(textDescriptionData *uint8, textDescri
 	return result
 }
 
-var _cMSwapBigEndianTimeCodeDescriptionToHostSymbol uintptr
+var _cMSwapBigEndianTimeCodeDescriptionToHost func(timeCodeDescriptionData *byte, timeCodeDescriptionSize uintptr) int32
 var _cMSwapBigEndianTimeCodeDescriptionToHostErr error
 
 // TryCMSwapBigEndianTimeCodeDescriptionToHost is like [CMSwapBigEndianTimeCodeDescriptionToHost] but returns an error
 // instead of panicking if CMSwapBigEndianTimeCodeDescriptionToHost is unavailable at run time.
-func TryCMSwapBigEndianTimeCodeDescriptionToHost(timeCodeDescriptionData *uint8, timeCodeDescriptionSize uintptr) (int32, error) {
-	if _cMSwapBigEndianTimeCodeDescriptionToHostSymbol == 0 {
+func TryCMSwapBigEndianTimeCodeDescriptionToHost(timeCodeDescriptionData []byte, timeCodeDescriptionSize uintptr) (int32, error) {
+	if _cMSwapBigEndianTimeCodeDescriptionToHost == nil {
 		return 0, symbolCallError("CMSwapBigEndianTimeCodeDescriptionToHost", "10.10", _cMSwapBigEndianTimeCodeDescriptionToHostErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapBigEndianTimeCodeDescriptionToHostSymbol, uintptr(unsafe.Pointer(timeCodeDescriptionData)), timeCodeDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapBigEndianTimeCodeDescriptionToHost(unsafe.SliceData(timeCodeDescriptionData), timeCodeDescriptionSize), nil
 }
 
 // CMSwapBigEndianTimeCodeDescriptionToHost converts a time code description data structure from big-endian to host-endian, in place.
@@ -5656,7 +5650,7 @@ func TryCMSwapBigEndianTimeCodeDescriptionToHost(timeCodeDescriptionData *uint8,
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapBigEndianTimeCodeDescriptionToHost(_:_:)
-func CMSwapBigEndianTimeCodeDescriptionToHost(timeCodeDescriptionData *uint8, timeCodeDescriptionSize uintptr) int32 {
+func CMSwapBigEndianTimeCodeDescriptionToHost(timeCodeDescriptionData []byte, timeCodeDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapBigEndianTimeCodeDescriptionToHost(timeCodeDescriptionData, timeCodeDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5664,17 +5658,16 @@ func CMSwapBigEndianTimeCodeDescriptionToHost(timeCodeDescriptionData *uint8, ti
 	return result
 }
 
-var _cMSwapHostEndianClosedCaptionDescriptionToBigSymbol uintptr
+var _cMSwapHostEndianClosedCaptionDescriptionToBig func(closedCaptionDescriptionData *byte, closedCaptionDescriptionSize uintptr) int32
 var _cMSwapHostEndianClosedCaptionDescriptionToBigErr error
 
 // TryCMSwapHostEndianClosedCaptionDescriptionToBig is like [CMSwapHostEndianClosedCaptionDescriptionToBig] but returns an error
 // instead of panicking if CMSwapHostEndianClosedCaptionDescriptionToBig is unavailable at run time.
-func TryCMSwapHostEndianClosedCaptionDescriptionToBig(closedCaptionDescriptionData *uint8, closedCaptionDescriptionSize uintptr) (int32, error) {
-	if _cMSwapHostEndianClosedCaptionDescriptionToBigSymbol == 0 {
+func TryCMSwapHostEndianClosedCaptionDescriptionToBig(closedCaptionDescriptionData []byte, closedCaptionDescriptionSize uintptr) (int32, error) {
+	if _cMSwapHostEndianClosedCaptionDescriptionToBig == nil {
 		return 0, symbolCallError("CMSwapHostEndianClosedCaptionDescriptionToBig", "10.10", _cMSwapHostEndianClosedCaptionDescriptionToBigErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapHostEndianClosedCaptionDescriptionToBigSymbol, uintptr(unsafe.Pointer(closedCaptionDescriptionData)), closedCaptionDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapHostEndianClosedCaptionDescriptionToBig(unsafe.SliceData(closedCaptionDescriptionData), closedCaptionDescriptionSize), nil
 }
 
 // CMSwapHostEndianClosedCaptionDescriptionToBig converts a closed caption description structure from host-endian to big-endian, in place.
@@ -5685,7 +5678,7 @@ func TryCMSwapHostEndianClosedCaptionDescriptionToBig(closedCaptionDescriptionDa
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapHostEndianClosedCaptionDescriptionToBig(_:_:)
-func CMSwapHostEndianClosedCaptionDescriptionToBig(closedCaptionDescriptionData *uint8, closedCaptionDescriptionSize uintptr) int32 {
+func CMSwapHostEndianClosedCaptionDescriptionToBig(closedCaptionDescriptionData []byte, closedCaptionDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapHostEndianClosedCaptionDescriptionToBig(closedCaptionDescriptionData, closedCaptionDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5693,17 +5686,16 @@ func CMSwapHostEndianClosedCaptionDescriptionToBig(closedCaptionDescriptionData 
 	return result
 }
 
-var _cMSwapHostEndianImageDescriptionToBigSymbol uintptr
+var _cMSwapHostEndianImageDescriptionToBig func(imageDescriptionData *byte, imageDescriptionSize uintptr) int32
 var _cMSwapHostEndianImageDescriptionToBigErr error
 
 // TryCMSwapHostEndianImageDescriptionToBig is like [CMSwapHostEndianImageDescriptionToBig] but returns an error
 // instead of panicking if CMSwapHostEndianImageDescriptionToBig is unavailable at run time.
-func TryCMSwapHostEndianImageDescriptionToBig(imageDescriptionData *uint8, imageDescriptionSize uintptr) (int32, error) {
-	if _cMSwapHostEndianImageDescriptionToBigSymbol == 0 {
+func TryCMSwapHostEndianImageDescriptionToBig(imageDescriptionData []byte, imageDescriptionSize uintptr) (int32, error) {
+	if _cMSwapHostEndianImageDescriptionToBig == nil {
 		return 0, symbolCallError("CMSwapHostEndianImageDescriptionToBig", "10.10", _cMSwapHostEndianImageDescriptionToBigErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapHostEndianImageDescriptionToBigSymbol, uintptr(unsafe.Pointer(imageDescriptionData)), imageDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapHostEndianImageDescriptionToBig(unsafe.SliceData(imageDescriptionData), imageDescriptionSize), nil
 }
 
 // CMSwapHostEndianImageDescriptionToBig converts an image description data structure from host-endian to big-endian, in place.
@@ -5714,7 +5706,7 @@ func TryCMSwapHostEndianImageDescriptionToBig(imageDescriptionData *uint8, image
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapHostEndianImageDescriptionToBig(_:_:)
-func CMSwapHostEndianImageDescriptionToBig(imageDescriptionData *uint8, imageDescriptionSize uintptr) int32 {
+func CMSwapHostEndianImageDescriptionToBig(imageDescriptionData []byte, imageDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapHostEndianImageDescriptionToBig(imageDescriptionData, imageDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5722,17 +5714,16 @@ func CMSwapHostEndianImageDescriptionToBig(imageDescriptionData *uint8, imageDes
 	return result
 }
 
-var _cMSwapHostEndianMetadataDescriptionToBigSymbol uintptr
+var _cMSwapHostEndianMetadataDescriptionToBig func(metadataDescriptionData *byte, metadataDescriptionSize uintptr) int32
 var _cMSwapHostEndianMetadataDescriptionToBigErr error
 
 // TryCMSwapHostEndianMetadataDescriptionToBig is like [CMSwapHostEndianMetadataDescriptionToBig] but returns an error
 // instead of panicking if CMSwapHostEndianMetadataDescriptionToBig is unavailable at run time.
-func TryCMSwapHostEndianMetadataDescriptionToBig(metadataDescriptionData *uint8, metadataDescriptionSize uintptr) (int32, error) {
-	if _cMSwapHostEndianMetadataDescriptionToBigSymbol == 0 {
+func TryCMSwapHostEndianMetadataDescriptionToBig(metadataDescriptionData []byte, metadataDescriptionSize uintptr) (int32, error) {
+	if _cMSwapHostEndianMetadataDescriptionToBig == nil {
 		return 0, symbolCallError("CMSwapHostEndianMetadataDescriptionToBig", "10.10", _cMSwapHostEndianMetadataDescriptionToBigErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapHostEndianMetadataDescriptionToBigSymbol, uintptr(unsafe.Pointer(metadataDescriptionData)), metadataDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapHostEndianMetadataDescriptionToBig(unsafe.SliceData(metadataDescriptionData), metadataDescriptionSize), nil
 }
 
 // CMSwapHostEndianMetadataDescriptionToBig converts a metadata description data structure from host-endian to big-endian, in place.
@@ -5743,7 +5734,7 @@ func TryCMSwapHostEndianMetadataDescriptionToBig(metadataDescriptionData *uint8,
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapHostEndianMetadataDescriptionToBig(_:_:)
-func CMSwapHostEndianMetadataDescriptionToBig(metadataDescriptionData *uint8, metadataDescriptionSize uintptr) int32 {
+func CMSwapHostEndianMetadataDescriptionToBig(metadataDescriptionData []byte, metadataDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapHostEndianMetadataDescriptionToBig(metadataDescriptionData, metadataDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5751,17 +5742,16 @@ func CMSwapHostEndianMetadataDescriptionToBig(metadataDescriptionData *uint8, me
 	return result
 }
 
-var _cMSwapHostEndianSoundDescriptionToBigSymbol uintptr
+var _cMSwapHostEndianSoundDescriptionToBig func(soundDescriptionData *byte, soundDescriptionSize uintptr) int32
 var _cMSwapHostEndianSoundDescriptionToBigErr error
 
 // TryCMSwapHostEndianSoundDescriptionToBig is like [CMSwapHostEndianSoundDescriptionToBig] but returns an error
 // instead of panicking if CMSwapHostEndianSoundDescriptionToBig is unavailable at run time.
-func TryCMSwapHostEndianSoundDescriptionToBig(soundDescriptionData *uint8, soundDescriptionSize uintptr) (int32, error) {
-	if _cMSwapHostEndianSoundDescriptionToBigSymbol == 0 {
+func TryCMSwapHostEndianSoundDescriptionToBig(soundDescriptionData []byte, soundDescriptionSize uintptr) (int32, error) {
+	if _cMSwapHostEndianSoundDescriptionToBig == nil {
 		return 0, symbolCallError("CMSwapHostEndianSoundDescriptionToBig", "10.10", _cMSwapHostEndianSoundDescriptionToBigErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapHostEndianSoundDescriptionToBigSymbol, uintptr(unsafe.Pointer(soundDescriptionData)), soundDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapHostEndianSoundDescriptionToBig(unsafe.SliceData(soundDescriptionData), soundDescriptionSize), nil
 }
 
 // CMSwapHostEndianSoundDescriptionToBig converts a sound description data structure from host-endian to big-endian, in place.
@@ -5772,7 +5762,7 @@ func TryCMSwapHostEndianSoundDescriptionToBig(soundDescriptionData *uint8, sound
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapHostEndianSoundDescriptionToBig(_:_:)
-func CMSwapHostEndianSoundDescriptionToBig(soundDescriptionData *uint8, soundDescriptionSize uintptr) int32 {
+func CMSwapHostEndianSoundDescriptionToBig(soundDescriptionData []byte, soundDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapHostEndianSoundDescriptionToBig(soundDescriptionData, soundDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5780,17 +5770,16 @@ func CMSwapHostEndianSoundDescriptionToBig(soundDescriptionData *uint8, soundDes
 	return result
 }
 
-var _cMSwapHostEndianTextDescriptionToBigSymbol uintptr
+var _cMSwapHostEndianTextDescriptionToBig func(textDescriptionData *byte, textDescriptionSize uintptr) int32
 var _cMSwapHostEndianTextDescriptionToBigErr error
 
 // TryCMSwapHostEndianTextDescriptionToBig is like [CMSwapHostEndianTextDescriptionToBig] but returns an error
 // instead of panicking if CMSwapHostEndianTextDescriptionToBig is unavailable at run time.
-func TryCMSwapHostEndianTextDescriptionToBig(textDescriptionData *uint8, textDescriptionSize uintptr) (int32, error) {
-	if _cMSwapHostEndianTextDescriptionToBigSymbol == 0 {
+func TryCMSwapHostEndianTextDescriptionToBig(textDescriptionData []byte, textDescriptionSize uintptr) (int32, error) {
+	if _cMSwapHostEndianTextDescriptionToBig == nil {
 		return 0, symbolCallError("CMSwapHostEndianTextDescriptionToBig", "10.10", _cMSwapHostEndianTextDescriptionToBigErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapHostEndianTextDescriptionToBigSymbol, uintptr(unsafe.Pointer(textDescriptionData)), textDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapHostEndianTextDescriptionToBig(unsafe.SliceData(textDescriptionData), textDescriptionSize), nil
 }
 
 // CMSwapHostEndianTextDescriptionToBig converts a text description structure from host-endian to big-endian, in place.
@@ -5801,7 +5790,7 @@ func TryCMSwapHostEndianTextDescriptionToBig(textDescriptionData *uint8, textDes
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapHostEndianTextDescriptionToBig(_:_:)
-func CMSwapHostEndianTextDescriptionToBig(textDescriptionData *uint8, textDescriptionSize uintptr) int32 {
+func CMSwapHostEndianTextDescriptionToBig(textDescriptionData []byte, textDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapHostEndianTextDescriptionToBig(textDescriptionData, textDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -5809,17 +5798,16 @@ func CMSwapHostEndianTextDescriptionToBig(textDescriptionData *uint8, textDescri
 	return result
 }
 
-var _cMSwapHostEndianTimeCodeDescriptionToBigSymbol uintptr
+var _cMSwapHostEndianTimeCodeDescriptionToBig func(timeCodeDescriptionData *byte, timeCodeDescriptionSize uintptr) int32
 var _cMSwapHostEndianTimeCodeDescriptionToBigErr error
 
 // TryCMSwapHostEndianTimeCodeDescriptionToBig is like [CMSwapHostEndianTimeCodeDescriptionToBig] but returns an error
 // instead of panicking if CMSwapHostEndianTimeCodeDescriptionToBig is unavailable at run time.
-func TryCMSwapHostEndianTimeCodeDescriptionToBig(timeCodeDescriptionData *uint8, timeCodeDescriptionSize uintptr) (int32, error) {
-	if _cMSwapHostEndianTimeCodeDescriptionToBigSymbol == 0 {
+func TryCMSwapHostEndianTimeCodeDescriptionToBig(timeCodeDescriptionData []byte, timeCodeDescriptionSize uintptr) (int32, error) {
+	if _cMSwapHostEndianTimeCodeDescriptionToBig == nil {
 		return 0, symbolCallError("CMSwapHostEndianTimeCodeDescriptionToBig", "10.10", _cMSwapHostEndianTimeCodeDescriptionToBigErr)
 	}
-	_r1 := appleffi.Call2(_cMSwapHostEndianTimeCodeDescriptionToBigSymbol, uintptr(unsafe.Pointer(timeCodeDescriptionData)), timeCodeDescriptionSize)
-	return int32(_r1), nil
+	return _cMSwapHostEndianTimeCodeDescriptionToBig(unsafe.SliceData(timeCodeDescriptionData), timeCodeDescriptionSize), nil
 }
 
 // CMSwapHostEndianTimeCodeDescriptionToBig converts a time code description data structure from host-endian to big-endian, in place.
@@ -5830,7 +5818,7 @@ func TryCMSwapHostEndianTimeCodeDescriptionToBig(timeCodeDescriptionData *uint8,
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMSwapHostEndianTimeCodeDescriptionToBig(_:_:)
-func CMSwapHostEndianTimeCodeDescriptionToBig(timeCodeDescriptionData *uint8, timeCodeDescriptionSize uintptr) int32 {
+func CMSwapHostEndianTimeCodeDescriptionToBig(timeCodeDescriptionData []byte, timeCodeDescriptionSize uintptr) int32 {
 	result, callErr := TryCMSwapHostEndianTimeCodeDescriptionToBig(timeCodeDescriptionData, timeCodeDescriptionSize)
 	if callErr != nil {
 		panic(callErr)
@@ -7975,16 +7963,16 @@ func CMTextFormatDescriptionCreateFromBigEndianTextDescriptionBlockBuffer(alloca
 	return result
 }
 
-var _cMTextFormatDescriptionCreateFromBigEndianTextDescriptionData func(allocator corefoundation.CFAllocatorRef, textDescriptionData *uint8, size uintptr, flavor CMTextDescriptionFlavor, mediaType CMMediaType, formatDescriptionOut *CMTextFormatDescriptionRef) int32
+var _cMTextFormatDescriptionCreateFromBigEndianTextDescriptionData func(allocator corefoundation.CFAllocatorRef, textDescriptionData *byte, size uintptr, flavor CMTextDescriptionFlavor, mediaType CMMediaType, formatDescriptionOut *CMTextFormatDescriptionRef) int32
 var _cMTextFormatDescriptionCreateFromBigEndianTextDescriptionDataErr error
 
 // TryCMTextFormatDescriptionCreateFromBigEndianTextDescriptionData is like [CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData] but returns an error
 // instead of panicking if CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData is unavailable at run time.
-func TryCMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator corefoundation.CFAllocatorRef, textDescriptionData *uint8, size uintptr, flavor CMTextDescriptionFlavor, mediaType CMMediaType, formatDescriptionOut *CMTextFormatDescriptionRef) (int32, error) {
+func TryCMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator corefoundation.CFAllocatorRef, textDescriptionData []byte, size uintptr, flavor CMTextDescriptionFlavor, mediaType CMMediaType, formatDescriptionOut *CMTextFormatDescriptionRef) (int32, error) {
 	if _cMTextFormatDescriptionCreateFromBigEndianTextDescriptionData == nil {
 		return 0, symbolCallError("CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData", "10.10", _cMTextFormatDescriptionCreateFromBigEndianTextDescriptionDataErr)
 	}
-	return _cMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator, textDescriptionData, size, flavor, mediaType, formatDescriptionOut), nil
+	return _cMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator, unsafe.SliceData(textDescriptionData), size, flavor, mediaType, formatDescriptionOut), nil
 }
 
 // CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData creates a text format description from a big-endian text description structure.
@@ -7995,7 +7983,7 @@ func TryCMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator 
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator:bigEndianTextDescriptionData:size:flavor:mediaType:formatDescriptionOut:)
-func CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator corefoundation.CFAllocatorRef, textDescriptionData *uint8, size uintptr, flavor CMTextDescriptionFlavor, mediaType CMMediaType, formatDescriptionOut *CMTextFormatDescriptionRef) int32 {
+func CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator corefoundation.CFAllocatorRef, textDescriptionData []byte, size uintptr, flavor CMTextDescriptionFlavor, mediaType CMMediaType, formatDescriptionOut *CMTextFormatDescriptionRef) int32 {
 	result, callErr := TryCMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(allocator, textDescriptionData, size, flavor, mediaType, formatDescriptionOut)
 	if callErr != nil {
 		panic(callErr)
@@ -8325,16 +8313,16 @@ func CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionBlockBuffe
 	return result
 }
 
-var _cMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData func(allocator corefoundation.CFAllocatorRef, timeCodeDescriptionData *uint8, size uintptr, flavor CMTimeCodeDescriptionFlavor, formatDescriptionOut *CMTimeCodeFormatDescriptionRef) int32
+var _cMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData func(allocator corefoundation.CFAllocatorRef, timeCodeDescriptionData *byte, size uintptr, flavor CMTimeCodeDescriptionFlavor, formatDescriptionOut *CMTimeCodeFormatDescriptionRef) int32
 var _cMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionDataErr error
 
 // TryCMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData is like [CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData] but returns an error
 // instead of panicking if CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData is unavailable at run time.
-func TryCMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(allocator corefoundation.CFAllocatorRef, timeCodeDescriptionData *uint8, size uintptr, flavor CMTimeCodeDescriptionFlavor, formatDescriptionOut *CMTimeCodeFormatDescriptionRef) (int32, error) {
+func TryCMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(allocator corefoundation.CFAllocatorRef, timeCodeDescriptionData []byte, size uintptr, flavor CMTimeCodeDescriptionFlavor, formatDescriptionOut *CMTimeCodeFormatDescriptionRef) (int32, error) {
 	if _cMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData == nil {
 		return 0, symbolCallError("CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData", "10.10", _cMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionDataErr)
 	}
-	return _cMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(allocator, timeCodeDescriptionData, size, flavor, formatDescriptionOut), nil
+	return _cMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(allocator, unsafe.SliceData(timeCodeDescriptionData), size, flavor, formatDescriptionOut), nil
 }
 
 // CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData creates a time code format description from a big-endian time code description structure.
@@ -8345,7 +8333,7 @@ func TryCMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(al
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(allocator:bigEndianTimeCodeDescriptionData:size:flavor:formatDescriptionOut:)
-func CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(allocator corefoundation.CFAllocatorRef, timeCodeDescriptionData *uint8, size uintptr, flavor CMTimeCodeDescriptionFlavor, formatDescriptionOut *CMTimeCodeFormatDescriptionRef) int32 {
+func CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(allocator corefoundation.CFAllocatorRef, timeCodeDescriptionData []byte, size uintptr, flavor CMTimeCodeDescriptionFlavor, formatDescriptionOut *CMTimeCodeFormatDescriptionRef) int32 {
 	result, callErr := TryCMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(allocator, timeCodeDescriptionData, size, flavor, formatDescriptionOut)
 	if callErr != nil {
 		panic(callErr)
@@ -10516,16 +10504,16 @@ func CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionBlockBuffer(allo
 	return result
 }
 
-var _cMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData func(allocator corefoundation.CFAllocatorRef, imageDescriptionData *uint8, size uintptr, stringEncoding uint32, flavor CMImageDescriptionFlavor, formatDescriptionOut *CMVideoFormatDescriptionRef) int32
+var _cMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData func(allocator corefoundation.CFAllocatorRef, imageDescriptionData *byte, size uintptr, stringEncoding uint32, flavor CMImageDescriptionFlavor, formatDescriptionOut *CMVideoFormatDescriptionRef) int32
 var _cMVideoFormatDescriptionCreateFromBigEndianImageDescriptionDataErr error
 
 // TryCMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData is like [CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData] but returns an error
 // instead of panicking if CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData is unavailable at run time.
-func TryCMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocator corefoundation.CFAllocatorRef, imageDescriptionData *uint8, size uintptr, stringEncoding uint32, flavor CMImageDescriptionFlavor, formatDescriptionOut *CMVideoFormatDescriptionRef) (int32, error) {
+func TryCMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocator corefoundation.CFAllocatorRef, imageDescriptionData []byte, size uintptr, stringEncoding uint32, flavor CMImageDescriptionFlavor, formatDescriptionOut *CMVideoFormatDescriptionRef) (int32, error) {
 	if _cMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData == nil {
 		return 0, symbolCallError("CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData", "10.10", _cMVideoFormatDescriptionCreateFromBigEndianImageDescriptionDataErr)
 	}
-	return _cMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocator, imageDescriptionData, size, stringEncoding, flavor, formatDescriptionOut), nil
+	return _cMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocator, unsafe.SliceData(imageDescriptionData), size, stringEncoding, flavor, formatDescriptionOut), nil
 }
 
 // CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData creates a video format description from a big-endian image description structure.
@@ -10536,7 +10524,7 @@ func TryCMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocato
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocator:bigEndianImageDescriptionData:size:stringEncoding:flavor:formatDescriptionOut:)
-func CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocator corefoundation.CFAllocatorRef, imageDescriptionData *uint8, size uintptr, stringEncoding uint32, flavor CMImageDescriptionFlavor, formatDescriptionOut *CMVideoFormatDescriptionRef) int32 {
+func CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocator corefoundation.CFAllocatorRef, imageDescriptionData []byte, size uintptr, stringEncoding uint32, flavor CMImageDescriptionFlavor, formatDescriptionOut *CMVideoFormatDescriptionRef) int32 {
 	result, callErr := TryCMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(allocator, imageDescriptionData, size, stringEncoding, flavor, formatDescriptionOut)
 	if callErr != nil {
 		panic(callErr)
@@ -10967,18 +10955,18 @@ func init() {
 	registerSymbol(&_cMSimpleQueueGetHeadSymbol, &_cMSimpleQueueGetHeadErr, frameworkHandle, "CMSimpleQueueGetHead", "10.7")
 	registerSymbol(&_cMSimpleQueueGetTypeIDSymbol, &_cMSimpleQueueGetTypeIDErr, frameworkHandle, "CMSimpleQueueGetTypeID", "10.7")
 	registerSymbol(&_cMSimpleQueueResetSymbol, &_cMSimpleQueueResetErr, frameworkHandle, "CMSimpleQueueReset", "10.7")
-	registerSymbol(&_cMSwapBigEndianClosedCaptionDescriptionToHostSymbol, &_cMSwapBigEndianClosedCaptionDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianClosedCaptionDescriptionToHost", "10.10")
-	registerSymbol(&_cMSwapBigEndianImageDescriptionToHostSymbol, &_cMSwapBigEndianImageDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianImageDescriptionToHost", "10.10")
-	registerSymbol(&_cMSwapBigEndianMetadataDescriptionToHostSymbol, &_cMSwapBigEndianMetadataDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianMetadataDescriptionToHost", "10.10")
-	registerSymbol(&_cMSwapBigEndianSoundDescriptionToHostSymbol, &_cMSwapBigEndianSoundDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianSoundDescriptionToHost", "10.10")
-	registerSymbol(&_cMSwapBigEndianTextDescriptionToHostSymbol, &_cMSwapBigEndianTextDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianTextDescriptionToHost", "10.10")
-	registerSymbol(&_cMSwapBigEndianTimeCodeDescriptionToHostSymbol, &_cMSwapBigEndianTimeCodeDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianTimeCodeDescriptionToHost", "10.10")
-	registerSymbol(&_cMSwapHostEndianClosedCaptionDescriptionToBigSymbol, &_cMSwapHostEndianClosedCaptionDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianClosedCaptionDescriptionToBig", "10.10")
-	registerSymbol(&_cMSwapHostEndianImageDescriptionToBigSymbol, &_cMSwapHostEndianImageDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianImageDescriptionToBig", "10.10")
-	registerSymbol(&_cMSwapHostEndianMetadataDescriptionToBigSymbol, &_cMSwapHostEndianMetadataDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianMetadataDescriptionToBig", "10.10")
-	registerSymbol(&_cMSwapHostEndianSoundDescriptionToBigSymbol, &_cMSwapHostEndianSoundDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianSoundDescriptionToBig", "10.10")
-	registerSymbol(&_cMSwapHostEndianTextDescriptionToBigSymbol, &_cMSwapHostEndianTextDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianTextDescriptionToBig", "10.10")
-	registerSymbol(&_cMSwapHostEndianTimeCodeDescriptionToBigSymbol, &_cMSwapHostEndianTimeCodeDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianTimeCodeDescriptionToBig", "10.10")
+	registerFunc(&_cMSwapBigEndianClosedCaptionDescriptionToHost, &_cMSwapBigEndianClosedCaptionDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianClosedCaptionDescriptionToHost", "10.10")
+	registerFunc(&_cMSwapBigEndianImageDescriptionToHost, &_cMSwapBigEndianImageDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianImageDescriptionToHost", "10.10")
+	registerFunc(&_cMSwapBigEndianMetadataDescriptionToHost, &_cMSwapBigEndianMetadataDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianMetadataDescriptionToHost", "10.10")
+	registerFunc(&_cMSwapBigEndianSoundDescriptionToHost, &_cMSwapBigEndianSoundDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianSoundDescriptionToHost", "10.10")
+	registerFunc(&_cMSwapBigEndianTextDescriptionToHost, &_cMSwapBigEndianTextDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianTextDescriptionToHost", "10.10")
+	registerFunc(&_cMSwapBigEndianTimeCodeDescriptionToHost, &_cMSwapBigEndianTimeCodeDescriptionToHostErr, frameworkHandle, "CMSwapBigEndianTimeCodeDescriptionToHost", "10.10")
+	registerFunc(&_cMSwapHostEndianClosedCaptionDescriptionToBig, &_cMSwapHostEndianClosedCaptionDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianClosedCaptionDescriptionToBig", "10.10")
+	registerFunc(&_cMSwapHostEndianImageDescriptionToBig, &_cMSwapHostEndianImageDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianImageDescriptionToBig", "10.10")
+	registerFunc(&_cMSwapHostEndianMetadataDescriptionToBig, &_cMSwapHostEndianMetadataDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianMetadataDescriptionToBig", "10.10")
+	registerFunc(&_cMSwapHostEndianSoundDescriptionToBig, &_cMSwapHostEndianSoundDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianSoundDescriptionToBig", "10.10")
+	registerFunc(&_cMSwapHostEndianTextDescriptionToBig, &_cMSwapHostEndianTextDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianTextDescriptionToBig", "10.10")
+	registerFunc(&_cMSwapHostEndianTimeCodeDescriptionToBig, &_cMSwapHostEndianTimeCodeDescriptionToBigErr, frameworkHandle, "CMSwapHostEndianTimeCodeDescriptionToBig", "10.10")
 	registerFunc(&_cMSyncConvertTime, &_cMSyncConvertTimeErr, frameworkHandle, "CMSyncConvertTime", "10.8")
 	registerFunc(&_cMSyncGetRelativeRate, &_cMSyncGetRelativeRateErr, frameworkHandle, "CMSyncGetRelativeRate", "10.8")
 	registerFunc(&_cMSyncGetRelativeRateAndAnchorTime, &_cMSyncGetRelativeRateAndAnchorTimeErr, frameworkHandle, "CMSyncGetRelativeRateAndAnchorTime", "10.8")

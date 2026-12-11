@@ -399,16 +399,30 @@ func GLKQuaternionRotateVector4Array(quaternion struct{ Q [4]float32 }, vectors 
 	}
 }
 
-var _gLKQuaternionSlerp func(quaternionStart struct{ Q [4]float32 }, quaternionEnd struct{ Q [4]float32 }, t float32) struct{ Q [4]float32 }
+var _gLKQuaternionSlerpSymbol uintptr
 var _gLKQuaternionSlerpErr error
 
 // TryGLKQuaternionSlerp is like [GLKQuaternionSlerp] but returns an error
 // instead of panicking if GLKQuaternionSlerp is unavailable at run time.
 func TryGLKQuaternionSlerp(quaternionStart struct{ Q [4]float32 }, quaternionEnd struct{ Q [4]float32 }, t float32) (struct{ Q [4]float32 }, error) {
-	if _gLKQuaternionSlerp == nil {
+	if _gLKQuaternionSlerpSymbol == 0 {
 		return *new(struct{ Q [4]float32 }), symbolCallError("GLKQuaternionSlerp", "10.8", _gLKQuaternionSlerpErr)
 	}
-	return _gLKQuaternionSlerp(quaternionStart, quaternionEnd, t), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_hfa0 := *(*[4]float32)(unsafe.Pointer(&quaternionStart))
+	_args[0] = uintptr(math.Float32bits(_hfa0[0]))
+	_args[1] = uintptr(math.Float32bits(_hfa0[1]))
+	_args[2] = uintptr(math.Float32bits(_hfa0[2]))
+	_args[3] = uintptr(math.Float32bits(_hfa0[3]))
+	_hfa1 := *(*[4]float32)(unsafe.Pointer(&quaternionEnd))
+	_args[4] = uintptr(math.Float32bits(_hfa1[0]))
+	_args[5] = uintptr(math.Float32bits(_hfa1[1]))
+	_args[6] = uintptr(math.Float32bits(_hfa1[2]))
+	_args[7] = uintptr(math.Float32bits(_hfa1[3]))
+	_args[16] = uintptr(math.Float32bits(t))
+	_f1, _f2, _f3, _f4 := appleffi.CallFloat4Widths(_gLKQuaternionSlerpSymbol, 17, &_args, 0xff, 0x30000ffff)
+	_ret := [4]float32{math.Float32frombits(uint32(_f1)), math.Float32frombits(uint32(_f2)), math.Float32frombits(uint32(_f3)), math.Float32frombits(uint32(_f4))}
+	return *(*struct{ Q [4]float32 })(unsafe.Pointer(&_ret)), nil
 }
 
 // GLKQuaternionSlerp returns the spherical linear interpolation of two quaternions.
@@ -614,7 +628,7 @@ func init() {
 	registerSymbol(&_gLKQuaternionAxisSymbol, &_gLKQuaternionAxisErr, frameworkHandle, "GLKQuaternionAxis", "10.8")
 	registerSymbol(&_gLKQuaternionRotateVector3ArraySymbol, &_gLKQuaternionRotateVector3ArrayErr, frameworkHandle, "GLKQuaternionRotateVector3Array", "10.8")
 	registerSymbol(&_gLKQuaternionRotateVector4ArraySymbol, &_gLKQuaternionRotateVector4ArrayErr, frameworkHandle, "GLKQuaternionRotateVector4Array", "10.8")
-	registerFunc(&_gLKQuaternionSlerp, &_gLKQuaternionSlerpErr, frameworkHandle, "GLKQuaternionSlerp", "10.8")
+	registerSymbol(&_gLKQuaternionSlerpSymbol, &_gLKQuaternionSlerpErr, frameworkHandle, "GLKQuaternionSlerp", "10.8")
 	registerSymbol(&_nSStringFromGLKMatrix2Symbol, &_nSStringFromGLKMatrix2Err, frameworkHandle, "NSStringFromGLKMatrix2", "10.8")
 	registerSymbol(&_nSStringFromGLKQuaternionSymbol, &_nSStringFromGLKQuaternionErr, frameworkHandle, "NSStringFromGLKQuaternion", "10.8")
 	registerSymbol(&_nSStringFromGLKVector2Symbol, &_nSStringFromGLKVector2Err, frameworkHandle, "NSStringFromGLKVector2", "10.8")

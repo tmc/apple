@@ -11532,14 +11532,14 @@ func Semaphore_wait(semaphore Semaphore_t) Kern_return_t {
 	return result
 }
 
-var _signal func(arg0 int32, arg1 func(int32)) func(int32)
+var _signal func(arg0 int32, arg1 func(int32)) uintptr
 var _signalErr error
 
 // TrySignal is like [Signal] but returns an error
 // instead of panicking if signal is unavailable at run time.
-func TrySignal(arg0 int32, arg1 func(int32)) (func(int32), error) {
+func TrySignal(arg0 int32, arg1 func(int32)) (uintptr, error) {
 	if _signal == nil {
-		return nil, symbolCallError("signal", "10.0", _signalErr)
+		return 0, symbolCallError("signal", "10.0", _signalErr)
 	}
 	return _signal(arg0, arg1), nil
 }
@@ -11552,7 +11552,7 @@ func TrySignal(arg0 int32, arg1 func(int32)) (func(int32), error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/kernel/1591562-signal
-func Signal(arg0 int32, arg1 func(int32)) func(int32) {
+func Signal(arg0 int32, arg1 func(int32)) uintptr {
 	result, callErr := TrySignal(arg0, arg1)
 	if callErr != nil {
 		panic(callErr)

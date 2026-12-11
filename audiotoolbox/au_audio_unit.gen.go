@@ -523,7 +523,7 @@ type IAUAudioUnit interface {
 	ProfileStateForCableChannel(cable uint8, channel MIDIChannelNumber) coremidi.MIDICIProfileState
 	EnableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error)
 	DisableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error)
-	SetProfileChangedBlock(value Uint8Uint8MIDICIProfileBoolHandler)
+	SetProfileChangedBlock(value ByteByteMIDICIProfileBoolHandler)
 
 	// Topic: Configuring the Device
 
@@ -1700,8 +1700,8 @@ func (a AUAudioUnit) SetChannelMap(value []foundation.NSNumber) {
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/profileChangedBlock
-func (a AUAudioUnit) SetProfileChangedBlock(value Uint8Uint8MIDICIProfileBoolHandler) {
-	block, cleanup := NewUint8Uint8MIDICIProfileBoolBlock(value)
+func (a AUAudioUnit) SetProfileChangedBlock(value ByteByteMIDICIProfileBoolHandler) {
+	block, cleanup := NewByteByteMIDICIProfileBoolBlock(value)
 	defer cleanup()
 	objc.Send[struct{}](a.ID, objc.Sel("setProfileChangedBlock:"), block)
 }

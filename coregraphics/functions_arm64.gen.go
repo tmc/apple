@@ -2336,6 +2336,46 @@ func CGRectUnion(r1 corefoundation.CGRect, r2 corefoundation.CGRect) corefoundat
 	return result
 }
 
+var _cGSetDisplayTransferByFormulaSymbol uintptr
+var _cGSetDisplayTransferByFormulaErr error
+
+// TryCGSetDisplayTransferByFormula is like [CGSetDisplayTransferByFormula] but returns an error
+// instead of panicking if CGSetDisplayTransferByFormula is unavailable at run time.
+func TryCGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) (CGError, error) {
+	if _cGSetDisplayTransferByFormulaSymbol == 0 {
+		return *new(CGError), symbolCallError("CGSetDisplayTransferByFormula", "10.0", _cGSetDisplayTransferByFormulaErr)
+	}
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(display)
+	_args[1] = uintptr(math.Float32bits(float32(redMin)))
+	_args[2] = uintptr(math.Float32bits(float32(redMax)))
+	_args[3] = uintptr(math.Float32bits(float32(redGamma)))
+	_args[4] = uintptr(math.Float32bits(float32(greenMin)))
+	_args[5] = uintptr(math.Float32bits(float32(greenMax)))
+	_args[6] = uintptr(math.Float32bits(float32(greenGamma)))
+	_args[7] = uintptr(math.Float32bits(float32(blueMin)))
+	_args[8] = uintptr(math.Float32bits(float32(blueMax)))
+	_args[16] = uintptr(math.Float32bits(float32(blueGamma)))
+	_r1, _, _ := appleffi.CallWidths(_cGSetDisplayTransferByFormulaSymbol, 17, &_args, 0x1fe, 0x30003ffff)
+	return CGError(_r1), nil
+}
+
+// CGSetDisplayTransferByFormula sets the gamma function for a display by specifying the coefficients of the gamma transfer formula.
+//
+// It panics if CGSetDisplayTransferByFormula is unavailable at run time;
+// use [TryCGSetDisplayTransferByFormula] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGSetDisplayTransferByFormula(_:_:_:_:_:_:_:_:_:_:)
+func CGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) CGError {
+	result, callErr := TryCGSetDisplayTransferByFormula(display, redMin, redMax, redGamma, greenMin, greenMax, greenGamma, blueMin, blueMax, blueGamma)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cGWindowListCreateImageSymbol uintptr
 var _cGWindowListCreateImageErr error
 
@@ -2483,6 +2523,7 @@ func init() {
 	registerSymbol(&_cGRectOffsetSymbol, &_cGRectOffsetErr, frameworkHandle, "CGRectOffset", "10.0")
 	registerSymbol(&_cGRectStandardizeSymbol, &_cGRectStandardizeErr, frameworkHandle, "CGRectStandardize", "10.0")
 	registerSymbol(&_cGRectUnionSymbol, &_cGRectUnionErr, frameworkHandle, "CGRectUnion", "10.0")
+	registerSymbol(&_cGSetDisplayTransferByFormulaSymbol, &_cGSetDisplayTransferByFormulaErr, frameworkHandle, "CGSetDisplayTransferByFormula", "10.0")
 	registerSymbol(&_cGWindowListCreateImageSymbol, &_cGWindowListCreateImageErr, frameworkHandle, "CGWindowListCreateImage", "10.5")
 	registerSymbol(&_cGWindowListCreateImageFromArraySymbol, &_cGWindowListCreateImageFromArrayErr, frameworkHandle, "CGWindowListCreateImageFromArray", "10.5")
 }
