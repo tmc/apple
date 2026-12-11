@@ -8,6 +8,7 @@ package objc
 import (
 	"errors"
 	"fmt"
+	"math"
 	"reflect"
 	"runtime"
 	"strings"
@@ -16,6 +17,7 @@ import (
 
 	purego "github.com/ebitengine/purego"
 	pobjc "github.com/ebitengine/purego/objc"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 // Type aliases for convenience
@@ -257,12 +259,18 @@ func NSArrayToSlice(array ID) []ID {
 	if array == 0 {
 		return nil
 	}
-	count := pobjc.Send[uint](array, RegisterName("count"))
+	count := Send[uint](array, Sel("count"))
 	if count == 0 {
 		return nil
 	}
-	sel := RegisterName("objectAtIndex:")
+	sel := Sel("objectAtIndex:")
 	result := make([]ID, count)
+	if objcMsgSendAddr != 0 {
+		for i := uint(0); i < count; i++ {
+			result[i] = ID(appleffi.Call3(objcMsgSendAddr, uintptr(array), uintptr(sel), uintptr(i)))
+		}
+		return result
+	}
 	for i := uint(0); i < count; i++ {
 		result[i] = pobjc.Send[ID](array, sel, i)
 	}
@@ -288,53 +296,60 @@ func ConvertSliceToStrings(ids []ID) []string {
 
 // Send calls objc_msgSend with the given arguments.
 //
-// When all arguments are uintptr-sized primitives (ID, SEL, Class, uintptr, bool,
-// or integer types) and T is ID or struct{}, Send uses a pre-registered typed
-// function instead of the general argument-processing path: 300ns and 4
-// allocations against 520ns and 8 allocations under -tags objc_slowpath, so
-// roughly 1.7x. The pre-registered functions still allocate; purego's
-// RegisterFunc calls reflect.New on every invocation.
+// When T is a scalar, pointer, float, or empty struct and all arguments are
+// scalar, pointer, float, nil, or IDGetter values (up to appleffi.MaxArgs-2
+// arguments and at most 8 floating-point arguments), Send dispatches directly
+// through internal/appleffi using a stack argument array without purego's
+// reflection overhead. Narrow stack arguments past the eighth integer register
+// on darwin/arm64 are packed via appleffi.CallWidths / CallFloatWidths.
 //
 // Otherwise Send falls back to purego/objc with full argument processing:
-// IDGetter extraction, nil→ID(0), CArrayArg conversion, and NSArray→[]ID.
+// CArrayArg conversion, count-paired slices, Go string conversion, multi-word
+// struct arguments/returns, and NSArray→[]ID slice interception.
 //
 // Send keeps values in args alive until the Objective-C call returns, and
-// that reaches through unsafe.Pointer arguments: an unsafe.Pointer is a
-// reference the garbage collector can see, so keeping one alive also keeps
-// alive the storage it points into, including when it points into the
-// interior of a larger object. A caller passing
-// unsafe.Pointer(unsafe.SliceData(b)) — which is what BytesPointer returns —
-// therefore does not need its own runtime.KeepAlive(b); the backing array
-// survives the call. TestSendKeepsSliceAliveThroughDerivedPointer holds this
-// property down, and fails if the KeepAlive below is removed.
+// pins non-nil Go pointers across the foreign call. That reaches through
+// unsafe.Pointer arguments: an unsafe.Pointer is a reference the garbage
+// collector can see, so keeping one alive also keeps alive the storage it
+// points into, including when it points into the interior of a larger object.
+// A caller passing unsafe.Pointer(unsafe.SliceData(b)) — which is what
+// BytesPointer returns — therefore does not need its own runtime.KeepAlive(b);
+// the backing array survives the call.
+// TestSendKeepsSliceAliveThroughDerivedPointer holds this property down, and
+// fails if the KeepAlive below is removed.
 //
 // What Send cannot protect is storage behind a uintptr. A uintptr is a plain
 // integer that the collector does not trace, so a caller must never convert a
 // pointer to uintptr before handing it to Send; pass the unsafe.Pointer.
 func Send[T any](id ID, sel SEL, args ...any) T {
-	// Fast path: when T is ID or struct{} and all args are uintptr-castable,
-	// use the pre-registered typed msgSendN functions directly.
-	if objcMsgSendAddr != 0 && len(args) <= 8 {
+	// Fast path: dispatch directly through appleffi without purego reflection.
+	if objcMsgSendAddr != 0 && len(args) <= appleffi.MaxArgs-2 {
 		var zero T
 		tType := reflect.TypeOf(&zero).Elem()
-		tKind := tType.Kind()
-		isVoidStruct := tKind == reflect.Struct && tType.Size() == 0
-		if tKind == reflect.Uintptr || isVoidStruct {
-			if uargs, ok := tryFastArgs(args); ok {
-				rv := fastSend(id, sel, uargs)
+		if retKind, tKind := classifyFastReturn(tType); retKind != fastRetNone {
+			var uargs [appleffi.MaxArgs]uintptr
+			var pinner runtime.Pinner
+			if floatMask, widths, intCount, pinned, ok := fillFastArgs(id, sel, args, &uargs, &pinner); ok {
+				if pinned {
+					defer pinner.Unpin()
+				}
+				r1, rf1 := fastSend(2+len(args), &uargs, floatMask, widths, intCount, retKind == fastRetFloat32 || retKind == fastRetFloat64)
 				// Keep args alive through the msgSend call so GC does not
 				// collect backing storage behind unsafe.Pointer arguments
 				// (e.g. []byte → unsafe.SliceData, string → unsafe.StringData).
 				runtime.KeepAlive(args)
-				if isVoidStruct {
-					// void return — return zero value of T (struct{}{})
+				switch retKind {
+				case fastRetVoid:
 					return zero
+				case fastRetFloat32:
+					v := math.Float32frombits(uint32(rf1))
+					return *(*T)(unsafe.Pointer(&v))
+				case fastRetFloat64:
+					v := math.Float64frombits(uint64(rf1))
+					return *(*T)(unsafe.Pointer(&v))
+				default:
+					return decodeFastInt[T](tKind, r1)
 				}
-				// T is uintptr-kinded (ID, SEL, Class, uintptr, …). Convert the
-				// raw uintptr result to T by reinterpreting its bits; a plain
-				// result.(T) assertion would panic because the boxed dynamic
-				// type (ID) differs from named types like SEL or uintptr.
-				return *(*T)(unsafe.Pointer(&rv))
 			}
 		}
 	}
@@ -383,124 +398,273 @@ func Send[T any](id ID, sel SEL, args ...any) T {
 	return ret
 }
 
-// tryFastArgs attempts to convert all args to uintptr values.
-// Returns the uintptr slice and true if all args are uintptr-castable,
-// or nil, false if any arg requires the slow path.
-func tryFastArgs(args []any) ([]uintptr, bool) {
-	uargs := make([]uintptr, len(args))
-	for i, arg := range args {
-		switch v := arg.(type) {
-		case ID:
-			uargs[i] = uintptr(v)
-		case SEL:
-			uargs[i] = uintptr(v)
-		case Class:
-			uargs[i] = uintptr(v)
-		case uintptr:
-			uargs[i] = v
-		case bool:
-			if v {
-				uargs[i] = 1
-			}
-		case int:
-			uargs[i] = uintptr(v)
-		case int8:
-			uargs[i] = uintptr(v)
-		case int16:
-			uargs[i] = uintptr(v)
-		case int32:
-			uargs[i] = uintptr(v)
-		case int64:
-			uargs[i] = uintptr(v)
-		case uint:
-			uargs[i] = uintptr(v)
-		case uint8:
-			uargs[i] = uintptr(v)
-		case uint16:
-			uargs[i] = uintptr(v)
-		case uint32:
-			uargs[i] = uintptr(v)
-		case uint64:
-			uargs[i] = uintptr(v)
-		case unsafe.Pointer:
-			uargs[i] = uintptr(v)
-		default:
-			return nil, false
-		}
-	}
-	return uargs, true
-}
+type fastRetKind uint8
 
-// fastSend dispatches to the appropriate pre-registered msgSendN function.
-func fastSend(id ID, sel SEL, args []uintptr) uintptr {
-	switch len(args) {
-	case 0:
-		return msgSend0(uintptr(id), uintptr(sel))
-	case 1:
-		return msgSend1(uintptr(id), uintptr(sel), args[0])
-	case 2:
-		return msgSend2(uintptr(id), uintptr(sel), args[0], args[1])
-	case 3:
-		return msgSend3(uintptr(id), uintptr(sel), args[0], args[1], args[2])
-	case 4:
-		return msgSend4(uintptr(id), uintptr(sel), args[0], args[1], args[2], args[3])
-	case 5:
-		return msgSend5(uintptr(id), uintptr(sel), args[0], args[1], args[2], args[3], args[4])
-	case 6:
-		return msgSend6(uintptr(id), uintptr(sel), args[0], args[1], args[2], args[3], args[4], args[5])
-	case 7:
-		return msgSend7(uintptr(id), uintptr(sel), args[0], args[1], args[2], args[3], args[4], args[5], args[6])
-	case 8:
-		return msgSend8(uintptr(id), uintptr(sel), args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7])
-	default:
-		all := make([]uintptr, 0, 2+len(args))
-		all = append(all, uintptr(id), uintptr(sel))
-		all = append(all, args...)
-		r, _, _ := purego.SyscallN(objcMsgSendAddr, all...)
-		return r
-	}
-}
-
-// Pre-registered typed msgSend functions for the fast path. These are not
-// allocation-free: purego's RegisterFunc closure calls reflect.New on every
-// invocation, which profiles at roughly 60% of the fast path's allocated
-// bytes. purego.SyscallN measures about 4x cheaper (96ns and 1 allocation
-// against 386ns and 4 allocations at zero arguments) and is a candidate
-// replacement, but it is untested under -race and with a Go callback on the
-// stack.
-var (
-	msgSend0        func(id, sel uintptr) uintptr
-	msgSend1        func(id, sel, a1 uintptr) uintptr
-	msgSend2        func(id, sel, a1, a2 uintptr) uintptr
-	msgSend3        func(id, sel, a1, a2, a3 uintptr) uintptr
-	msgSend4        func(id, sel, a1, a2, a3, a4 uintptr) uintptr
-	msgSend5        func(id, sel, a1, a2, a3, a4, a5 uintptr) uintptr
-	msgSend6        func(id, sel, a1, a2, a3, a4, a5, a6 uintptr) uintptr
-	msgSend7        func(id, sel, a1, a2, a3, a4, a5, a6, a7 uintptr) uintptr
-	msgSend8        func(id, sel, a1, a2, a3, a4, a5, a6, a7, a8 uintptr) uintptr
-	objcMsgSendAddr uintptr
+const (
+	fastRetNone fastRetKind = iota
+	fastRetVoid
+	fastRetInt
+	fastRetFloat32
+	fastRetFloat64
 )
 
+func classifyFastReturn(t reflect.Type) (fastRetKind, reflect.Kind) {
+	k := t.Kind()
+	switch k {
+	case reflect.Struct:
+		if t.Size() == 0 {
+			return fastRetVoid, k
+		}
+	case reflect.Uintptr, reflect.UnsafePointer, reflect.Pointer,
+		reflect.Bool,
+		reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		return fastRetInt, k
+	case reflect.Float32:
+		return fastRetFloat32, k
+	case reflect.Float64:
+		return fastRetFloat64, k
+	}
+	return fastRetNone, k
+}
+
+func decodeFastInt[T any](k reflect.Kind, rv uintptr) T {
+	switch k {
+	case reflect.Bool:
+		v := byte(rv) != 0
+		return *(*T)(unsafe.Pointer(&v))
+	case reflect.Int8:
+		v := int8(rv)
+		return *(*T)(unsafe.Pointer(&v))
+	case reflect.Int16:
+		v := int16(rv)
+		return *(*T)(unsafe.Pointer(&v))
+	case reflect.Int32:
+		v := int32(rv)
+		return *(*T)(unsafe.Pointer(&v))
+	case reflect.Uint8:
+		v := uint8(rv)
+		return *(*T)(unsafe.Pointer(&v))
+	case reflect.Uint16:
+		v := uint16(rv)
+		return *(*T)(unsafe.Pointer(&v))
+	case reflect.Uint32:
+		v := uint32(rv)
+		return *(*T)(unsafe.Pointer(&v))
+	default:
+		// uintptr, int, int64, uint, uint64, unsafe.Pointer, *U (all 8 bytes on 64-bit).
+		// Reinterpreting the raw word avoids interface boxing panics for named types
+		// (SEL, Class, uintptr, enums) and keeps go vet unsafeptr clean for pointers.
+		return *(*T)(unsafe.Pointer(&rv))
+	}
+}
+
+// fillFastArgs packs (id, sel, args...) into uargs without heap allocation.
+// If any argument requires the slow path, any pointers pinned so far are unpinned
+// before returning ok=false.
+func fillFastArgs(id ID, sel SEL, args []any, uargs *[appleffi.MaxArgs]uintptr, pinner *runtime.Pinner) (floatMask uint32, widths uint64, intCount int, pinned bool, ok bool) {
+	uargs[0] = uintptr(id)
+	uargs[1] = uintptr(sel)
+	intCount = 2
+	floatCount := 0
+	for i, arg := range args {
+		pos := uint(i + 2)
+		switch v := arg.(type) {
+		case nil:
+			intCount++
+		case ID:
+			uargs[pos] = uintptr(v)
+			intCount++
+		case SEL:
+			uargs[pos] = uintptr(v)
+			intCount++
+		case Class:
+			uargs[pos] = uintptr(v)
+			intCount++
+		case uintptr:
+			uargs[pos] = v
+			intCount++
+		case bool:
+			if v {
+				uargs[pos] = 1
+			}
+			widths |= appleffi.Width1 << (2 * pos)
+			intCount++
+		case int:
+			uargs[pos] = uintptr(v)
+			intCount++
+		case int8:
+			uargs[pos] = uintptr(v)
+			widths |= appleffi.Width1 << (2 * pos)
+			intCount++
+		case int16:
+			uargs[pos] = uintptr(v)
+			widths |= appleffi.Width2 << (2 * pos)
+			intCount++
+		case int32:
+			uargs[pos] = uintptr(v)
+			widths |= appleffi.Width4 << (2 * pos)
+			intCount++
+		case int64:
+			uargs[pos] = uintptr(v)
+			intCount++
+		case uint:
+			uargs[pos] = uintptr(v)
+			intCount++
+		case uint8:
+			uargs[pos] = uintptr(v)
+			widths |= appleffi.Width1 << (2 * pos)
+			intCount++
+		case uint16:
+			uargs[pos] = uintptr(v)
+			widths |= appleffi.Width2 << (2 * pos)
+			intCount++
+		case uint32:
+			uargs[pos] = uintptr(v)
+			widths |= appleffi.Width4 << (2 * pos)
+			intCount++
+		case uint64:
+			uargs[pos] = uintptr(v)
+			intCount++
+		case float32:
+			if floatCount >= 8 {
+				if pinned {
+					pinner.Unpin()
+				}
+				return 0, 0, 0, false, false
+			}
+			uargs[pos] = uintptr(math.Float32bits(v))
+			floatMask |= 1 << pos
+			floatCount++
+		case float64:
+			if floatCount >= 8 {
+				if pinned {
+					pinner.Unpin()
+				}
+				return 0, 0, 0, false, false
+			}
+			uargs[pos] = uintptr(math.Float64bits(v))
+			floatMask |= 1 << pos
+			floatCount++
+		case unsafe.Pointer:
+			if v != nil {
+				pinner.Pin(v)
+				pinned = true
+			}
+			uargs[pos] = uintptr(v)
+			intCount++
+		case IDGetter:
+			uargs[pos] = uintptr(v.GetID())
+			intCount++
+		default:
+			rv := reflect.ValueOf(arg)
+			switch rv.Kind() {
+			case reflect.Bool:
+				if rv.Bool() {
+					uargs[pos] = 1
+				}
+				widths |= appleffi.Width1 << (2 * pos)
+				intCount++
+			case reflect.Int8:
+				uargs[pos] = uintptr(rv.Int())
+				widths |= appleffi.Width1 << (2 * pos)
+				intCount++
+			case reflect.Int16:
+				uargs[pos] = uintptr(rv.Int())
+				widths |= appleffi.Width2 << (2 * pos)
+				intCount++
+			case reflect.Int32:
+				uargs[pos] = uintptr(rv.Int())
+				widths |= appleffi.Width4 << (2 * pos)
+				intCount++
+			case reflect.Int, reflect.Int64:
+				uargs[pos] = uintptr(rv.Int())
+				intCount++
+			case reflect.Uint8:
+				uargs[pos] = uintptr(rv.Uint())
+				widths |= appleffi.Width1 << (2 * pos)
+				intCount++
+			case reflect.Uint16:
+				uargs[pos] = uintptr(rv.Uint())
+				widths |= appleffi.Width2 << (2 * pos)
+				intCount++
+			case reflect.Uint32:
+				uargs[pos] = uintptr(rv.Uint())
+				widths |= appleffi.Width4 << (2 * pos)
+				intCount++
+			case reflect.Uint, reflect.Uint64, reflect.Uintptr:
+				uargs[pos] = uintptr(rv.Uint())
+				intCount++
+			case reflect.Float32:
+				if floatCount >= 8 {
+					if pinned {
+						pinner.Unpin()
+					}
+					return 0, 0, 0, false, false
+				}
+				uargs[pos] = uintptr(math.Float32bits(float32(rv.Float())))
+				floatMask |= 1 << pos
+				floatCount++
+			case reflect.Float64:
+				if floatCount >= 8 {
+					if pinned {
+						pinner.Unpin()
+					}
+					return 0, 0, 0, false, false
+				}
+				uargs[pos] = uintptr(math.Float64bits(rv.Float()))
+				floatMask |= 1 << pos
+				floatCount++
+			case reflect.Pointer, reflect.UnsafePointer:
+				if !rv.IsNil() {
+					p := rv.UnsafePointer()
+					pinner.Pin(p)
+					pinned = true
+					uargs[pos] = uintptr(p)
+				}
+				intCount++
+			default:
+				if pinned {
+					pinner.Unpin()
+				}
+				return 0, 0, 0, false, false
+			}
+		}
+	}
+	return floatMask, widths, intCount, pinned, true
+}
+
+// fastSend dispatches objc_msgSend through internal/appleffi.
+func fastSend(n int, uargs *[appleffi.MaxArgs]uintptr, floatMask uint32, widths uint64, intCount int, isFloatRet bool) (r1, rf1 uintptr) {
+	if isFloatRet {
+		if intCount > 8 && widths != 0 {
+			return appleffi.CallFloatWidths(objcMsgSendAddr, n, uargs, floatMask, widths)
+		}
+		return appleffi.CallFloat(objcMsgSendAddr, n, uargs, floatMask)
+	}
+	if intCount > 8 && widths != 0 {
+		r1, _, _ = appleffi.CallWidths(objcMsgSendAddr, n, uargs, floatMask, widths)
+		return r1, 0
+	}
+	r1, _, _ = appleffi.Call(objcMsgSendAddr, n, uargs, floatMask)
+	return r1, 0
+}
+
+// objcMsgSendAddr holds the resolved address of objc_msgSend when the fast path
+// is armed by fastsend_enabled.gen.go (default darwin builds). It stays zero
+// under -tags objc_slowpath so Send falls back to purego/objc.
+var objcMsgSendAddr uintptr
+
 func initFastSend() {
-	var libobjcHandle uintptr
-	var err error
-	libobjcHandle, err = purego.Dlopen("/usr/lib/libobjc.A.dylib", purego.RTLD_LAZY|purego.RTLD_GLOBAL)
+	libobjcHandle, err := purego.Dlopen("/usr/lib/libobjc.A.dylib", purego.RTLD_LAZY|purego.RTLD_GLOBAL)
 	if err != nil {
 		return // non-darwin or libobjc unavailable
 	}
-	objcMsgSendAddr, err = purego.Dlsym(libobjcHandle, "objc_msgSend")
+	addr, err := purego.Dlsym(libobjcHandle, "objc_msgSend")
 	if err != nil {
 		return
 	}
-	purego.RegisterFunc(&msgSend0, objcMsgSendAddr)
-	purego.RegisterFunc(&msgSend1, objcMsgSendAddr)
-	purego.RegisterFunc(&msgSend2, objcMsgSendAddr)
-	purego.RegisterFunc(&msgSend3, objcMsgSendAddr)
-	purego.RegisterFunc(&msgSend4, objcMsgSendAddr)
-	purego.RegisterFunc(&msgSend5, objcMsgSendAddr)
-	purego.RegisterFunc(&msgSend6, objcMsgSendAddr)
-	purego.RegisterFunc(&msgSend7, objcMsgSendAddr)
-	purego.RegisterFunc(&msgSend8, objcMsgSendAddr)
+	objcMsgSendAddr = addr
 }
 
 func cArrayArgIndexes(selector string, argc int) map[int]struct{} {
@@ -752,12 +916,12 @@ func selName(sel SEL) string {
 }
 
 var (
-	class_addMethod          func(Class, SEL, uintptr, string) bool
-	objc_registerClassPair   func(Class)
-	objc_autoreleasePoolPush func() uintptr
-	objc_autoreleasePoolPop  func(uintptr)
-	libobjc                  uintptr
-	libObjCOnce              sync.Once
+	libObjCOnce                 sync.Once
+	class_addMethod             func(Class, SEL, uintptr, string) bool
+	objcRegisterClassPairAddr   uintptr
+	objcAutoreleasePoolPushAddr uintptr
+	objcAutoreleasePoolPopAddr  uintptr
+	libobjc                     uintptr
 )
 
 func ensureLibObjC() {
@@ -768,10 +932,27 @@ func ensureLibObjC() {
 			panic(err)
 		}
 		purego.RegisterLibFunc(&class_addMethod, libobjc, "class_addMethod")
-		purego.RegisterLibFunc(&objc_registerClassPair, libobjc, "objc_registerClassPair")
-		purego.RegisterLibFunc(&objc_autoreleasePoolPush, libobjc, "objc_autoreleasePoolPush")
-		purego.RegisterLibFunc(&objc_autoreleasePoolPop, libobjc, "objc_autoreleasePoolPop")
+		objcRegisterClassPairAddr, err = purego.Dlsym(libobjc, "objc_registerClassPair")
+		if err != nil {
+			panic(err)
+		}
+		objcAutoreleasePoolPushAddr, err = purego.Dlsym(libobjc, "objc_autoreleasePoolPush")
+		if err != nil {
+			panic(err)
+		}
+		objcAutoreleasePoolPopAddr, err = purego.Dlsym(libobjc, "objc_autoreleasePoolPop")
+		if err != nil {
+			panic(err)
+		}
 	})
+}
+
+func objc_autoreleasePoolPush() uintptr {
+	return appleffi.Call0(objcAutoreleasePoolPushAddr)
+}
+
+func objc_autoreleasePoolPop(pool uintptr) {
+	appleffi.Call1(objcAutoreleasePoolPopAddr, pool)
 }
 
 // MethodTypeEncoding returns the Objective-C type encoding for a Go method
@@ -891,7 +1072,11 @@ func AutoreleasePool(fn func()) {
 // RegisterClassPair registers a class pair with the runtime.
 func RegisterClassPair(cls Class) {
 	ensureLibObjC()
-	objc_registerClassPair(cls)
+	appleffi.Call1(objcRegisterClassPairAddr, uintptr(cls))
+}
+
+func objc_registerClassPair(cls Class) {
+	RegisterClassPair(cls)
 }
 
 // NewIMP returns an Objective-C method implementation for fn.

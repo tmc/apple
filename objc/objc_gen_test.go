@@ -12,14 +12,6 @@ import (
 
 var _ func(Class, SEL, IMP, string) bool = AddMethod
 
-func TestEnsureLibObjCConcurrent(t *testing.T) {
-	var wg sync.WaitGroup
-	for range 32 {
-		wg.Go(ensureLibObjC)
-	}
-	wg.Wait()
-}
-
 func TestGetClassIsExact(t *testing.T) {
 	const (
 		exactName = "_GoGetClassExactTest"
@@ -205,5 +197,126 @@ func TestSetBlockSignatureConcurrent(t *testing.T) {
 
 	if got := GoString(origDesc.signature); got != origSig {
 		t.Fatalf("shared descriptor signature mutated under concurrency to %q, want %q", got, origSig)
+	}
+}
+
+// growStack forces Go stack growth inside a reentrant ObjC callback to prove
+// appleffi's pooled heap syscallArgs survive stack relocation mid-call.
+//
+//go:noinline
+func growStack(depth int) byte {
+	var buf [4096]byte
+	buf[0] = byte(depth)
+	if depth <= 0 {
+		return buf[0]
+	}
+	return buf[0] ^ growStack(depth-1)
+}
+
+var (
+	reentrantProbeOnce  sync.Once
+	reentrantProbeClass Class
+	reentrantProbeErr   error
+)
+
+func ensureReentrantProbeClass(t *testing.T) Class {
+	t.Helper()
+	reentrantProbeOnce.Do(func() {
+		reentrantProbeClass, reentrantProbeErr = pobjc.RegisterClass(
+			"GoSendReentrantProbe",
+			pobjc.GetClass("NSObject"),
+			nil,
+			nil,
+			[]pobjc.MethodDef{
+				{
+					Cmd: Sel("nop"),
+					Fn:  func(_ ID, _ SEL) {},
+				},
+				{
+					Cmd: Sel("reenter:number:"),
+					Fn: func(self ID, cmd SEL, depth int64, num ID) int64 {
+						// Force stack growth while a parent Send is in flight.
+						_ = growStack(4)
+						if got := Send[ID](self, Sel("self")); got != self {
+							return -1
+						}
+						Send[struct{}](self, Sel("nop"))
+						if got := Send[float64](num, Sel("doubleValue")); got != 3.25 {
+							return -2
+						}
+						if depth <= 0 {
+							return 0
+						}
+						return depth + Send[int64](self, cmd, depth-1, num)
+					},
+				},
+			},
+		)
+	})
+	if reentrantProbeErr != nil {
+		t.Fatal(reentrantProbeErr)
+	}
+	return reentrantProbeClass
+}
+
+// TestSendReentrantCallback exercises nested Go -> objc_msgSend -> NewIMP ->
+// Go -> objc_msgSend calls (depth >= 4) with mid-call stack growth across ID,
+// int64, float64, and struct{} returns, both serially and concurrently under -race.
+func TestSendReentrantCallback(t *testing.T) {
+	cls := ensureReentrantProbeClass(t)
+	nsNumber := ID(GetClass("NSNumber"))
+	if nsNumber == 0 {
+		t.Skip("NSNumber unavailable")
+	}
+
+	const depth = int64(5)
+	const wantSum = depth * (depth + 1) / 2 // 15
+
+	runOnce := func() error {
+		var err error
+		AutoreleasePool(func() {
+			obj := Send[ID](ID(cls), Sel("new"))
+			defer Send[struct{}](obj, Sel("release"))
+
+			num := Send[ID](nsNumber, Sel("numberWithDouble:"), 3.25)
+			if got := Send[float64](num, Sel("doubleValue")); got != 3.25 {
+				err = errors.New("doubleValue mismatch")
+				return
+			}
+			num32 := Send[ID](nsNumber, Sel("numberWithFloat:"), float32(1.5))
+			if got := Send[float32](num32, Sel("floatValue")); got != 1.5 {
+				err = errors.New("floatValue mismatch")
+				return
+			}
+			if got := Send[int64](obj, Sel("reenter:number:"), depth, num); got != wantSum {
+				err = errors.New("reentrant sum mismatch")
+				return
+			}
+		})
+		return err
+	}
+
+	if err := runOnce(); err != nil {
+		t.Fatal(err)
+	}
+
+	var wg sync.WaitGroup
+	errs := make(chan error, 8)
+	for range 8 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for range 10 {
+				if err := runOnce(); err != nil {
+					errs <- err
+					return
+				}
+			}
+		}()
+	}
+	wg.Wait()
+	close(errs)
+	for err := range errs {
+		t.Error(err)
 	}
 }

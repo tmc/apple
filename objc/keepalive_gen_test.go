@@ -4,6 +4,7 @@ package objc
 
 import (
 	"runtime"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -16,38 +17,74 @@ import (
 // freed memory. Send is where that is arranged, so it is tested here rather
 // than at each of the hundreds of call sites.
 //
-// gcInsideCall replaces one of the pre-registered msgSendN stubs so that Go
-// code runs at the exact moment the process is inside objc_msgSend, which is
-// the only window in which the collection could happen.
-func gcInsideCall(freed *atomic.Bool, observed *bool) func(id, sel, a1, a2, a3 uintptr) uintptr {
-	return func(id, sel, a1, a2, a3 uintptr) uintptr {
-		for i := 0; i < 5; i++ {
-			runtime.GC()
-			time.Sleep(5 * time.Millisecond)
-		}
-		*observed = freed.Load()
-		return 0
+// keepAliveProbe registers a real Objective-C method whose NewIMP callback
+// runs runtime.GC() at the exact moment the process is inside objc_msgSend
+// through appleffi.Call, which is the only window in which collection could
+// happen.
+var (
+	keepAliveProbeOnce     sync.Once
+	keepAliveProbeClass    Class
+	keepAliveProbeErr      error
+	keepAliveProbeFreed    atomic.Pointer[atomic.Bool]
+	keepAliveProbeObserved atomic.Pointer[atomic.Bool]
+)
+
+func newKeepAliveProbe(t *testing.T) ID {
+	t.Helper()
+	keepAliveProbeOnce.Do(func() {
+		keepAliveProbeClass, keepAliveProbeErr = RegisterClass(
+			"GoSendKeepAliveProbe",
+			GetClass("NSObject"),
+			nil,
+			nil,
+			[]MethodDef{
+				{
+					Cmd: Sel("probePtr:len:flags:"),
+					Fn: func(_ ID, _ SEL, _ uintptr, _ uint, _ uintptr) {
+						for i := 0; i < 5; i++ {
+							runtime.GC()
+							time.Sleep(5 * time.Millisecond)
+						}
+						if freed := keepAliveProbeFreed.Load(); freed != nil {
+							if obs := keepAliveProbeObserved.Load(); obs != nil {
+								obs.Store(freed.Load())
+							}
+						}
+					},
+				},
+			},
+		)
+	})
+	if keepAliveProbeErr != nil {
+		t.Fatal(keepAliveProbeErr)
 	}
+	obj := Send[ID](ID(keepAliveProbeClass), Sel("new"))
+	t.Cleanup(func() { Send[struct{}](obj, Sel("release")) })
+	return obj
 }
 
 func TestSendKeepsSliceAliveThroughDerivedPointer(t *testing.T) {
 	if objcMsgSendAddr == 0 {
 		t.Skip("libobjc unavailable; fast path not registered")
 	}
-	orig := msgSend3
-	defer func() { msgSend3 = orig }()
+	probe := newKeepAliveProbe(t)
 
 	var freed atomic.Bool
-	var collectedDuringCall bool
-	msgSend3 = gcInsideCall(&freed, &collectedDuringCall)
+	var collectedDuringCall atomic.Bool
+	keepAliveProbeFreed.Store(&freed)
+	keepAliveProbeObserved.Store(&collectedDuringCall)
+	defer func() {
+		keepAliveProbeFreed.Store(nil)
+		keepAliveProbeObserved.Store(nil)
+	}()
 
 	func() {
 		b := make([]byte, 64)
 		runtime.SetFinalizer(&b[0], func(*byte) { freed.Store(true) })
-		Send[struct{}](ID(1), SEL(2), BytesPointer(b), uint(len(b)), uintptr(0))
+		Send[struct{}](probe, Sel("probePtr:len:flags:"), BytesPointer(b), uint(len(b)), uintptr(0))
 	}()
 
-	if collectedDuringCall {
+	if collectedDuringCall.Load() {
 		t.Error("GC reclaimed the []byte backing array while Objective-C still held the pointer; Send stopped keeping its arguments alive across the call")
 	}
 }
@@ -60,20 +97,24 @@ func TestKeepAliveProbeCanDetectCollection(t *testing.T) {
 	if objcMsgSendAddr == 0 {
 		t.Skip("libobjc unavailable; fast path not registered")
 	}
-	orig := msgSend3
-	defer func() { msgSend3 = orig }()
+	probe := newKeepAliveProbe(t)
 
 	var freed atomic.Bool
-	var collectedDuringCall bool
-	msgSend3 = gcInsideCall(&freed, &collectedDuringCall)
+	var collectedDuringCall atomic.Bool
+	keepAliveProbeFreed.Store(&freed)
+	keepAliveProbeObserved.Store(&collectedDuringCall)
+	defer func() {
+		keepAliveProbeFreed.Store(nil)
+		keepAliveProbeObserved.Store(nil)
+	}()
 
 	func() {
 		b := make([]byte, 64)
 		runtime.SetFinalizer(&b[0], func(*byte) { freed.Store(true) })
-		Send[struct{}](ID(1), SEL(2), uintptr(unsafe.Pointer(unsafe.SliceData(b))), uint(len(b)), uintptr(0))
+		Send[struct{}](probe, Sel("probePtr:len:flags:"), uintptr(unsafe.Pointer(unsafe.SliceData(b))), uint(len(b)), uintptr(0))
 	}()
 
-	if !collectedDuringCall {
+	if !collectedDuringCall.Load() {
 		t.Error("probe never observed a collection, so TestSendKeepsSliceAliveThroughDerivedPointer is vacuous")
 	}
 }
