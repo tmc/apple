@@ -1,5 +1,110 @@
 # Release notes
 
+## v0.6.22
+
+### Hypervisor, Kernel FFI, and `internal/appleffi`
+
+- **`internal/appleffi` and `purego v0.11.3`:** Adds the ejected inline FFI
+  dispatch package under `internal/appleffi` and routes `hypervisor`,
+  `kernel` (`Mach_msg`, `Thread_get_state`, `Thread_set_state`), `objc`, and
+  `objc/objcinspect` hot paths through zero-allocation `appleffi.CallN`
+  dispatch (bypassing `reflect.MakeFunc`).
+- **`hypervisor` ABI, performance, and macOS 27 support:**
+  - Fixes `HVVCPUSetSIMDFPReg` (passes 128-bit vector by value in `V0` via an
+    arm64 trampoline), `HVVCPUConfigGetCcsidrEl1SysRegValues` (`*uint64`
+    out-param), 64-bit `HVMemoryFlags`/`HVAllocateFlags` constant types,
+    `HVReturn` arm64 error codes/`Error()`/`Err()`, and adds `OSRelease` for
+    retained `os_object` handles.
+  - Adds batched arm64 register-bank trampolines (`SaveGPRegs`, `LoadGPRegs`,
+    `SaveFPRegs`, `LoadFPRegs`) and zero-alloc g0-stack `GetReg`/`GetSysReg`
+    trampolines (`0 B/op`, `0 allocs/op`, `-99.11%` geomean latency in
+    `benchstat`).
+  - Drops `Try*` twins in favor of returning `HVUnsupported` with
+    `SymbolAvailable`/`SymbolError`, adds macOS 27.0 arm64 symbols and
+    `HVTlbiOp`, removes `objc`/`objectivec` dependencies (`purego` + stdlib
+    only), and adds entitlement-gated arm64 VM/vCPU smoke, ABI, and zero-alloc
+    tests.
+- **`kernel` Mach exceptions:** Exports Mach exception constants and
+  `NDR_record` with live tests, and moves `Thread_get_state`/`Thread_set_state`
+  onto `appleffi.Call4` alongside `Mach_msg` (`appleffi.Call7`) for 0-alloc,
+  GC/STW-safe Mach exception handling.
+
+### Repo-wide ABI, block, global-var, struct, and enum fixes (32 frameworks)
+
+- **Block callback safety (`blocks.gen.go`):** Eliminates runtime panics in
+  `objc.NewBlock` by removing `string` params/returns, `float32`/`float64`
+  returns, and ObjC wrapper structs passed by value across regenerated
+  frameworks; fixes `SecKeyGeneratePairBlock` to use `SecKeyRef`.
+- **Global variable ABI (`global_vars.gen.go`):** Fixes `objc.ValueAt[T]`
+  widths and pointer dereferences in `coreimage` (`kCIFormat*` as `int32`),
+  `vmnet` (`vmnet_*_key` as C strings), and `accelerate`
+  (`kvImage_*Matrix_ITU_R_*` pointer deref), covered by runtime smoke tests.
+- **C FFI signatures, structs, and enums:** Fixes C array parameter decay
+  (`accelerate`, `coregraphics`, `appkit`, `coretext`, `coreservices`,
+  `corevideo`), multi-level `**T`/`***T` out-param depth (`accelerate`,
+  `iokit`, `appkit`, `corewlan`, `applicationservices`, `coreservices`),
+  `uuid_*` out-params, variadic (`...`) C function skipping, `[N]T`/`[]T`
+  `RegisterFunc` guards, 11 SIMD struct layouts (`metalperformanceshaders`,
+  `modelio`), `kernel.Vnode_attr.Va_type`, `Cblas_i*amax` `int32` returns,
+  `IOHIDGetParameter` `*IOByteCount`, 15 Flag/Options/Mask/Mode enums,
+  libclang enum value resolution, and removes 43 empty `os_*_protocol.gen.go`
+  shells.
+- **Protocol and sync-wrapper fixes:** Preserves inherited protocol erasure
+  weakenings in `appkit` (`NSTextCheckingClient.ValidAttributesForMarkedText`),
+  restores `avfoundation` `AVAssetWriter.FinishWriting(ctx)` alongside
+  `compat_deprecated.go`, and routes `objc/objcbridge` `blockInvoke` through a
+  `//go:uintptrescapes` helper.
+
+### ANE MIL helpers (`x/ane/mil`)
+
+- **ModernBERT/encoder lowering:** Adds `GenLayerNorm` (overflow- and
+  zero-safe FP16 LayerNorm over axis 1), `BuildSlidingWindowMaskBlob`, and
+  `BuildRoPEHalfSplitCosSinBlobsWithTheta` with live ANE value tests.
+
+### RDMA and JACCL (`x/jaccl`, `rdma`, `objc`)
+
+- **Page-aligned MR length guard:** Restores `length&mask == 0` in
+  `mrCache.isAligned` so non-page-multiple `RegisterBuffer` calls fall back
+  cleanly to staging rather than failing sends with `IBV_WC_LOC_PROT_ERR`
+  (status 4) or logging `IOConnectUnmapMemory kr=0xe00002bc` on Apple's
+  `IOUserRDMA` provider. Callers registering a page-aligned backing slab
+  continue to get zero-copy direct-MR hits on arbitrary sub-slices via
+  `Lookup`.
+- **Nil-context & macOS 26+ guards:** Validates nil context before symbol load
+  in `rdma` and guards macOS 26+ Virtualization selectors in `objc`.
+
+### macOS 27 runtime and toolchain compatibility
+
+- **`x/powersample`:** Tracks seen IOReport Energy Model channels instead of
+  treating zero combined delta as a channel-rename error, and skips
+  `TestLiveMeter` when host PMGR CPU Energy counters are frozen.
+- **`x/lldb`:** Prefers Xcode's `SharedFrameworks/LLDB.framework` over the
+  CommandLineTools copy whose `debugserver` stalls on macOS 27, and keeps
+  C-string arguments alive across `LaunchSimple`.
+- **`x/metal4` and `examples/metal/metal4-ml-network`:** Searches `Xcode.app`
+  and `Xcode-beta.app` for `metal-package-builder`, returns `ErrToolNotFound`
+  when `MetalToolchain` is uninstalled, and skips hardware ML package tests
+  accordingly.
+- **`examples/metalperformanceshadersgraph/flash-sdpa-bench`:** Uses `float32`
+  scales and dequantizes `int4` weights to `float32` before casting to `bf16`
+  to avoid macOS 27.2.1's broken fused `int4->bf16` matmul.
+- **`x/workgroup` and `examples/os/workgroup-decode`:** Avoids the Background
+  QoS syscall hang on build `26B131`, runs the decode comparison at `Utility`
+  on that build, and reports worker startup errors instead of hanging.
+- **`examples/corespotlight/semantic-index` and
+  `examples/audiotoolbox/opus-aac-stream`:** Cleans up Spotlight items by
+  recorded identifiers and moves AudioConverter timing assertions into a
+  benchmark while keeping quality/compression tests and CLI timing gates.
+
+### Notes for maintainers
+
+Verified with `GOWORK=off`: full non-worktree `go build`, `GOOS=linux
+GOARCH=arm64 go build ./hypervisor ./x/ane/... ./x/espresso ./x/coreml*`,
+`go test -race -count=1 ./x/jaccl ./rdma ./objc/... ./hypervisor/...
+./kernel/...`, runtime `global_vars` smoke tests (`./coreimage`, `./vmnet`,
+`./accelerate`), and ad-hoc signed Hypervisor entitlement tests (12/12 PASS,
+0 allocs/op on all hot-path calls).
+
 ## v0.6.21
 
 ### Hardened RDMA and JACCL (`x/jaccl`)
