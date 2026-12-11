@@ -225,8 +225,8 @@ func (t NSTextContentStorage) TextElementForAttributedString(attributedString fo
 //
 // [NSAttributedString]: https://developer.apple.com/documentation/Foundation/NSAttributedString
 func (t NSTextContentStorage) AttributedStringForTextElement(textElement INSTextElement) foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedStringForTextElement:"), textElement)
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedStringForTextElement:"), textElement)
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorageObserving/performEditingTransaction(for:using:)
@@ -266,8 +266,8 @@ func (t NSTextContentStorage) TextStorage() NSTextStorage {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentStorage/attributedString
 func (t NSTextContentStorage) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedString"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (t NSTextContentStorage) SetAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](t.ID, objc.Sel("setAttributedString:"), value)

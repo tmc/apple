@@ -1440,8 +1440,8 @@ func (c NSCollectionView) IndexPathsForVisibleSupplementaryElementsOfKind(elemen
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/indexPath(for:)
 func (c NSCollectionView) IndexPathForItem(item INSCollectionViewItem) foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPathForItem:"), item)
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPathForItem:"), item)
+	return foundation.NSIndexPathFromID(rv)
 }
 
 // Returns the index path of the item at the specified point.
@@ -1463,8 +1463,8 @@ func (c NSCollectionView) IndexPathForItem(item INSCollectionViewItem) foundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/indexPathForItem(at:)
 func (c NSCollectionView) IndexPathForItemAtPoint(point corefoundation.CGPoint) foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPathForItemAtPoint:"), point)
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPathForItemAtPoint:"), point)
+	return foundation.NSIndexPathFromID(rv)
 }
 
 // Returns the item associated with the specified index path.
@@ -2201,8 +2201,8 @@ func (c NSCollectionView) SetItemPrototype(value INSCollectionViewItem) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/selectionIndexes
 func (c NSCollectionView) SelectionIndexes() foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](c.ID, objc.Sel("selectionIndexes"))
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("selectionIndexes"))
+	return foundation.NSIndexSetFromID(objc.ID(rv))
 }
 func (c NSCollectionView) SetSelectionIndexes(value foundation.NSIndexSet) {
 	objc.Send[struct{}](c.ID, objc.Sel("setSelectionIndexes:"), value)

@@ -684,8 +684,8 @@ func (p NSPasteboard) IndexOfPasteboardItem(pasteboardItem INSPasteboardItem) ui
 //
 // [pasteboard:provideDataForType:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/pasteboard:provideDataForType:
 func (p NSPasteboard) DataForType(dataType NSPasteboardType) foundation.NSData {
-	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("dataForType:"), objc.String(string(dataType)))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("dataForType:"), objc.String(string(dataType)))
+	return foundation.NSDataFromID(rv)
 }
 
 // Returns the property list for the specified type from the first item in the
@@ -1014,8 +1014,8 @@ func (p NSPasteboard) ReadFileContentsTypeToFile(type_ NSPasteboardType, filenam
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/readFileWrapper()
 func (p NSPasteboard) ReadFileWrapper() foundation.FileWrapper {
-	rv := objc.Send[foundation.NSFileWrapper](p.ID, objc.Sel("readFileWrapper"))
-	return foundation.FileWrapper(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("readFileWrapper"))
+	return foundation.NSFileWrapperFromID(rv)
 }
 
 // Creates and returns a new pasteboard with a name that is guaranteed to be
@@ -1203,8 +1203,8 @@ func (p NSPasteboard) SetLinks(value []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/appkit/nspasteboard/detectedmetadata/metadatatypes
 func (p NSPasteboard) MetadataTypes() foundation.NSSet {
-	rv := objc.Send[foundation.NSSet](p.ID, objc.Sel("metadataTypes"))
-	return foundation.NSSet(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("metadataTypes"))
+	return foundation.NSSetFromID(objc.ID(rv))
 }
 func (p NSPasteboard) SetMetadataTypes(value foundation.NSSet) {
 	objc.Send[struct{}](p.ID, objc.Sel("setMetadataTypes:"), value)
@@ -1240,8 +1240,8 @@ func (p NSPasteboard) SetNumber(value float64) {
 //
 // See: https://developer.apple.com/documentation/appkit/nspasteboard/detectedvalues/patterns
 func (p NSPasteboard) Patterns() foundation.NSSet {
-	rv := objc.Send[foundation.NSSet](p.ID, objc.Sel("patterns"))
-	return foundation.NSSet(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("patterns"))
+	return foundation.NSSetFromID(objc.ID(rv))
 }
 func (p NSPasteboard) SetPatterns(value foundation.NSSet) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPatterns:"), value)

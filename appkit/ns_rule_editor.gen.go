@@ -533,8 +533,8 @@ func (r NSRuleEditor) RowTypeForRow(rowIndex int) NSRuleEditorRowType {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/subrowIndexes(forRow:)
 func (r NSRuleEditor) SubrowIndexesForRow(rowIndex int) foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](r.ID, objc.Sel("subrowIndexesForRow:"), rowIndex)
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](r.ID, objc.Sel("subrowIndexesForRow:"), rowIndex)
+	return foundation.NSIndexSetFromID(rv)
 }
 
 // Sets in the receiver the indexes of rows that are selected.
@@ -635,8 +635,8 @@ func (r NSRuleEditor) ReloadPredicate() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/predicate(forRow:)
 func (r NSRuleEditor) PredicateForRow(row int) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](r.ID, objc.Sel("predicateForRow:"), row)
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](r.ID, objc.Sel("predicateForRow:"), row)
+	return foundation.NSPredicateFromID(rv)
 }
 
 // The rule editor’s delegate.
@@ -755,8 +755,8 @@ func (r NSRuleEditor) NumberOfRows() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/selectedRowIndexes
 func (r NSRuleEditor) SelectedRowIndexes() foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](r.ID, objc.Sel("selectedRowIndexes"))
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](r.ID, objc.Sel("selectedRowIndexes"))
+	return foundation.NSIndexSetFromID(objc.ID(rv))
 }
 
 // The rule editor’s predicate.
@@ -770,8 +770,8 @@ func (r NSRuleEditor) SelectedRowIndexes() foundation.NSIndexSet {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/predicate
 func (r NSRuleEditor) Predicate() foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](r.ID, objc.Sel("predicate"))
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](r.ID, objc.Sel("predicate"))
+	return foundation.NSPredicateFromID(objc.ID(rv))
 }
 
 // The class used to create a new row in the “rows” binding.

@@ -173,8 +173,8 @@ func (p NSPDFInfo) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPDFInfo/url
 func (p NSPDFInfo) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](p.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (p NSPDFInfo) SetURL(value foundation.NSURL) {
 	objc.Send[struct{}](p.ID, objc.Sel("setURL:"), value)

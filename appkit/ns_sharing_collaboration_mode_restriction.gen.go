@@ -306,8 +306,8 @@ func (s NSSharingCollaborationModeRestriction) AlertMessage() string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingServicePicker/CollaborationModeRestriction/alertRecoverySuggestionButtonLaunchURL
 func (s NSSharingCollaborationModeRestriction) AlertRecoverySuggestionButtonLaunchURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("alertRecoverySuggestionButtonLaunchURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("alertRecoverySuggestionButtonLaunchURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // The label on the recovery suggestion button if it is provided

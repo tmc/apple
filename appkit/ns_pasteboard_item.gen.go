@@ -334,8 +334,8 @@ func (p NSPasteboardItem) SetPropertyListForType(propertyList objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboardItem/data(forType:)
 func (p NSPasteboardItem) DataForType(type_ NSPasteboardType) foundation.NSData {
-	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("dataForType:"), objc.String(string(type_)))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("dataForType:"), objc.String(string(type_)))
+	return foundation.NSDataFromID(rv)
 }
 
 // Returns the value for the specified type as a string.

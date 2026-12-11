@@ -117,8 +117,8 @@ var NewPathControlItem = NewNSPathControlItem
 
 // See: https://developer.apple.com/documentation/AppKit/NSPathControlItem/attributedTitle
 func (p NSPathControlItem) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](p.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (p NSPathControlItem) SetAttributedTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](p.ID, objc.Sel("setAttributedTitle:"), value)
@@ -144,6 +144,6 @@ func (p NSPathControlItem) SetTitle(value string) {
 
 // See: https://developer.apple.com/documentation/AppKit/NSPathControlItem/url
 func (p NSPathControlItem) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](p.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }

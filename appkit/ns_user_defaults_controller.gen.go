@@ -261,8 +261,8 @@ func (u NSUserDefaultsController) Save(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSUserDefaultsController/defaults
 func (u NSUserDefaultsController) Defaults() foundation.UserDefaults {
-	rv := objc.Send[foundation.NSUserDefaults](u.ID, objc.Sel("defaults"))
-	return foundation.UserDefaults(rv)
+	rv := objc.Send[objc.ID](u.ID, objc.Sel("defaults"))
+	return foundation.UserDefaultsFromID(objc.ID(rv))
 }
 
 // Returns a dictionary containing the receiver’s initial default values.

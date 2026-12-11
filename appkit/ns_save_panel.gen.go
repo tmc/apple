@@ -607,8 +607,8 @@ func (_NSSavePanelClass NSSavePanelClass) SavePanel() NSSavePanel {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/url
 func (s NSSavePanel) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // The text to display in the default button.
@@ -686,8 +686,8 @@ func (s NSSavePanel) SetNameFieldStringValue(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/directoryURL
 func (s NSSavePanel) DirectoryURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("directoryURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("directoryURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (s NSSavePanel) SetDirectoryURL(value foundation.NSURL) {
 	objc.Send[struct{}](s.ID, objc.Sel("setDirectoryURL:"), value)

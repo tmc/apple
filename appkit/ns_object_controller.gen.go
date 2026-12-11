@@ -705,8 +705,8 @@ func (o NSObjectController) SetUsesLazyFetching(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/fetchPredicate
 func (o NSObjectController) FetchPredicate() foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](o.ID, objc.Sel("fetchPredicate"))
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("fetchPredicate"))
+	return foundation.NSPredicateFromID(objc.ID(rv))
 }
 func (o NSObjectController) SetFetchPredicate(value foundation.NSPredicate) {
 	objc.Send[struct{}](o.ID, objc.Sel("setFetchPredicate:"), value)

@@ -253,7 +253,7 @@ type INSTextStorage interface {
 	// A mask that describes the kinds of edits pending for the text storage object.
 	EditedMask() NSTextStorageEditActions
 	// The range of text that contains changes.
-	EditedRange() foundation.NSRange
+	EditedRange() foundation.Range
 	// The difference between the current length of the edited range and its length before editing.
 	ChangeInLength() int
 
@@ -718,9 +718,9 @@ func (t NSTextStorage) EditedMask() NSTextStorageEditActions {
 // notification methods.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorage/editedRange
-func (t NSTextStorage) EditedRange() foundation.NSRange {
+func (t NSTextStorage) EditedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("editedRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The difference between the current length of the edited range and its

@@ -822,8 +822,8 @@ func (t NSTextLayoutManager) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/layoutQueue
 func (t NSTextLayoutManager) LayoutQueue() foundation.OperationQueue {
-	rv := objc.Send[foundation.NSOperationQueue](t.ID, objc.Sel("layoutQueue"))
-	return foundation.OperationQueue(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("layoutQueue"))
+	return foundation.OperationQueueFromID(objc.ID(rv))
 }
 func (t NSTextLayoutManager) SetLayoutQueue(value foundation.OperationQueue) {
 	objc.Send[struct{}](t.ID, objc.Sel("setLayoutQueue:"), value)

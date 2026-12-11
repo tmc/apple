@@ -211,8 +211,8 @@ type INSAnimation interface {
 	AnimationCurve() NSAnimationCurve
 	SetAnimationCurve(value NSAnimationCurve)
 	// The duration of the animation, in seconds.
-	Duration() foundation.NSTimeInterval
-	SetDuration(value foundation.NSTimeInterval)
+	Duration() foundation.TimeInterval
+	SetDuration(value foundation.TimeInterval)
 	// The number of frame updates per second to generate for the animation.
 	FrameRate() float32
 	SetFrameRate(value float32)
@@ -573,11 +573,11 @@ func (a NSAnimation) SetAnimationCurve(value NSAnimationCurve) {
 // an in-progress animation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/duration
-func (a NSAnimation) Duration() foundation.NSTimeInterval {
+func (a NSAnimation) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a NSAnimation) SetDuration(value foundation.NSTimeInterval) {
+func (a NSAnimation) SetDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDuration:"), value)
 }
 

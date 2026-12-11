@@ -298,8 +298,8 @@ type INSDocumentController interface {
 	// Topic: Autosaving
 
 	// The time interval (in seconds) for periodic autosaving.
-	AutosavingDelay() foundation.NSTimeInterval
-	SetAutosavingDelay(value foundation.NSTimeInterval)
+	AutosavingDelay() foundation.TimeInterval
+	SetAutosavingDelay(value foundation.TimeInterval)
 
 	// Topic: Closing Documents
 
@@ -1284,8 +1284,8 @@ func (d NSDocumentController) PresentErrorModalForWindowDelegateDidPresentSelect
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/willPresentError(_:)
 func (d NSDocumentController) WillPresentError(error_ foundation.NSError) foundation.NSError {
-	rv := objc.Send[foundation.NSError](d.ID, objc.Sel("willPresentError:"), error_)
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("willPresentError:"), error_)
+	return foundation.NSErrorFromID(rv)
 }
 
 // Implemented to override the default action of enabling or disabling a
@@ -1457,11 +1457,11 @@ func (d NSDocumentController) DefaultType() string {
 // message. The default value is `0`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/autosavingDelay
-func (d NSDocumentController) AutosavingDelay() foundation.NSTimeInterval {
+func (d NSDocumentController) AutosavingDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("autosavingDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (d NSDocumentController) SetAutosavingDelay(value foundation.NSTimeInterval) {
+func (d NSDocumentController) SetAutosavingDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setAutosavingDelay:"), value)
 }
 

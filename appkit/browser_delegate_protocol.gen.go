@@ -260,8 +260,8 @@ func (o NSBrowserDelegateObject) BrowserSelectRowInColumn(sender INSBrowser, row
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserDelegate/browser(_:selectionIndexesForProposedSelection:inColumn:)
 func (o NSBrowserDelegateObject) BrowserSelectionIndexesForProposedSelectionInColumn(browser INSBrowser, proposedSelectionIndexes foundation.NSIndexSet, column int) foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](o.ID, objc.Sel("browser:selectionIndexesForProposedSelection:inColumn:"), browser, proposedSelectionIndexes, column)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("browser:selectionIndexesForProposedSelection:inColumn:"), browser, proposedSelectionIndexes, column)
+	return foundation.NSIndexSetFromID(rv)
 }
 
 // Asks the delegate to return the child of the specified item at the

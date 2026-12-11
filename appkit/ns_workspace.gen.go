@@ -605,8 +605,8 @@ func (w NSWorkspace) SelectFileInFileViewerRootedAtPath(fullPath string, rootFul
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/urlForApplication(toOpen:)-7qkzf
 func (w NSWorkspace) URLForApplicationToOpenURL(url foundation.NSURL) foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("URLForApplicationToOpenURL:"), url)
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("URLForApplicationToOpenURL:"), url)
+	return foundation.NSURLFromID(rv)
 }
 
 // Returns the URL to the default app to open the specified content type.
@@ -620,8 +620,8 @@ func (w NSWorkspace) URLForApplicationToOpenURL(url foundation.NSURL) foundation
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/urlForApplication(toOpen:)-95cvp
 func (w NSWorkspace) URLForApplicationToOpenContentType(contentType uniformtypeidentifiers.UTType) foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("URLForApplicationToOpenContentType:"), contentType)
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("URLForApplicationToOpenContentType:"), contentType)
+	return foundation.NSURLFromID(rv)
 }
 
 // Returns the URL to the default app with the specified bundle identifier.
@@ -641,8 +641,8 @@ func (w NSWorkspace) URLForApplicationToOpenContentType(contentType uniformtypei
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/urlForApplication(withBundleIdentifier:)
 func (w NSWorkspace) URLForApplicationWithBundleIdentifier(bundleIdentifier string) foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("URLForApplicationWithBundleIdentifier:"), objc.String(bundleIdentifier))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("URLForApplicationWithBundleIdentifier:"), objc.String(bundleIdentifier))
+	return foundation.NSURLFromID(rv)
 }
 
 // Returns an array of URLs to all available applications that can open the
@@ -1028,8 +1028,8 @@ func (w NSWorkspace) UnmountAndEjectDeviceAtURLError(url foundation.NSURL) (bool
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/desktopImageURL(for:)
 func (w NSWorkspace) DesktopImageURLForScreen(screen INSScreen) foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("desktopImageURLForScreen:"), screen)
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("desktopImageURLForScreen:"), screen)
+	return foundation.NSURLFromID(rv)
 }
 
 // Sets the desktop image for the given screen to the image at the specified
@@ -1186,8 +1186,8 @@ func (w NSWorkspace) RequestAuthorizationOfTypeCompletionHandler(type_ NSWorkspa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/notificationCenter
 func (w NSWorkspace) NotificationCenter() foundation.NotificationCenter {
-	rv := objc.Send[foundation.NSNotificationCenter](w.ID, objc.Sel("notificationCenter"))
-	return foundation.NotificationCenter(rv)
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("notificationCenter"))
+	return foundation.NotificationCenterFromID(objc.ID(rv))
 }
 
 // Returns the frontmost app, which is the app that receives key events.

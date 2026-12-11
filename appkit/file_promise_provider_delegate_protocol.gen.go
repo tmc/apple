@@ -102,8 +102,8 @@ func (o NSFilePromiseProviderDelegateObject) FilePromiseProviderWritePromiseToUR
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseProviderDelegate/operationQueue(for:)
 func (o NSFilePromiseProviderDelegateObject) OperationQueueForFilePromiseProvider(filePromiseProvider INSFilePromiseProvider) foundation.OperationQueue {
-	rv := objc.Send[foundation.NSOperationQueue](o.ID, objc.Sel("operationQueueForFilePromiseProvider:"), filePromiseProvider)
-	return foundation.OperationQueue(rv)
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("operationQueueForFilePromiseProvider:"), filePromiseProvider)
+	return foundation.NSOperationQueueFromID(rv)
 }
 
 // NSFilePromiseProviderDelegateConfig holds optional typed callbacks for [NSFilePromiseProviderDelegate] methods.

@@ -443,8 +443,8 @@ func (s NSSharingService) MessageBody() string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingService/permanentLink
 func (s NSSharingService) PermanentLink() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("permanentLink"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("permanentLink"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // InitWithTitleImageAlternateImageHandlerSync is a synchronous wrapper around [NSSharingService.InitWithTitleImageAlternateImageHandler].

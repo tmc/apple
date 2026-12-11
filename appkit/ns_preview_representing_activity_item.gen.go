@@ -252,16 +252,16 @@ func (p NSPreviewRepresentingActivityItem) InitWithItemTitleImageProviderIconPro
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPreviewRepresentableActivityItem/iconProvider
 func (p NSPreviewRepresentingActivityItem) IconProvider() foundation.NSItemProvider {
-	rv := objc.Send[foundation.NSItemProvider](p.ID, objc.Sel("iconProvider"))
-	return foundation.NSItemProvider(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("iconProvider"))
+	return foundation.NSItemProviderFromID(rv)
 }
 
 // An object that provides a visual representation of the item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPreviewRepresentableActivityItem/imageProvider
 func (p NSPreviewRepresentingActivityItem) ImageProvider() foundation.NSItemProvider {
-	rv := objc.Send[foundation.NSItemProvider](p.ID, objc.Sel("imageProvider"))
-	return foundation.NSItemProvider(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("imageProvider"))
+	return foundation.NSItemProviderFromID(rv)
 }
 
 // The app-specific item you want to share.

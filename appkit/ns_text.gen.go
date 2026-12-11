@@ -369,8 +369,8 @@ type INSText interface {
 	// Topic: Changing the selection
 
 	// The receiver’s characters within `aRange`.
-	SelectedRange() foundation.NSRange
-	SetSelectedRange(value foundation.NSRange)
+	SelectedRange() foundation.Range
+	SetSelectedRange(value foundation.Range)
 
 	// Topic: Replacing text
 
@@ -884,8 +884,8 @@ func (t NSText) WriteRTFDToFileAtomically(path string, flag bool) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/rtfd(from:)
 func (t NSText) RTFDFromRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[foundation.NSData](t.ID, objc.Sel("RTFDFromRange:"), range_)
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("RTFDFromRange:"), range_)
+	return foundation.NSDataFromID(rv)
 }
 
 // Returns an NSData object that contains an RTF stream corresponding to the
@@ -903,8 +903,8 @@ func (t NSText) RTFDFromRange(range_ foundation.NSRange) foundation.NSData {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/rtf(from:)
 func (t NSText) RTFFromRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[foundation.NSData](t.ID, objc.Sel("RTFFromRange:"), range_)
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("RTFFromRange:"), range_)
+	return foundation.NSDataFromID(rv)
 }
 
 // This action method searches for a misspelled word in the receiver’s text.
@@ -1143,11 +1143,11 @@ func (t NSText) IsRulerVisible() bool {
 // The receiver’s characters within `aRange`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/selectedRange
-func (t NSText) SelectedRange() foundation.NSRange {
+func (t NSText) SelectedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("selectedRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (t NSText) SetSelectedRange(value foundation.NSRange) {
+func (t NSText) SetSelectedRange(value foundation.Range) {
 	objc.Send[struct{}](t.ID, objc.Sel("setSelectedRange:"), value)
 }
 

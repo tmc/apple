@@ -657,8 +657,8 @@ func (t NSTreeController) ArrangedObjects() INSTreeNode {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/selectionIndexPath
 func (t NSTreeController) SelectionIndexPath() foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](t.ID, objc.Sel("selectionIndexPath"))
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("selectionIndexPath"))
+	return foundation.NSIndexPathFromID(objc.ID(rv))
 }
 
 // An array containing the index paths of the currently selected objects.

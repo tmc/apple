@@ -572,8 +572,8 @@ func (p NSPredicateEditorRowTemplate) DisplayableSubpredicatesOfPredicate(predic
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPredicateEditorRowTemplate/predicate(withSubpredicates:)
 func (p NSPredicateEditorRowTemplate) PredicateWithSubpredicates(subpredicates []foundation.NSPredicate) foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](p.ID, objc.Sel("predicateWithSubpredicates:"), objectivec.IObjectSliceToNSArray(subpredicates))
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("predicateWithSubpredicates:"), objectivec.IObjectSliceToNSArray(subpredicates))
+	return foundation.NSPredicateFromID(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSPredicateEditorRowTemplate/init(coder:)

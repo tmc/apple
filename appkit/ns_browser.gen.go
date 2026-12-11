@@ -726,8 +726,8 @@ func (b NSBrowser) Tile() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/selectedRowIndexes(inColumn:)
 func (b NSBrowser) SelectedRowIndexesInColumn(column int) foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](b.ID, objc.Sel("selectedRowIndexesInColumn:"), column)
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("selectedRowIndexesInColumn:"), column)
+	return foundation.NSIndexSetFromID(rv)
 }
 
 // Specifies the selected rows in a given column of the browser.
@@ -861,8 +861,8 @@ func (b NSBrowser) ItemAtRowInColumn(row int, column int) objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/indexPath(forColumn:)
 func (b NSBrowser) IndexPathForColumn(column int) foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](b.ID, objc.Sel("indexPathForColumn:"), column)
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("indexPathForColumn:"), column)
+	return foundation.NSIndexPathFromID(rv)
 }
 
 // Returns whether the specified item is a leaf item.
@@ -1613,8 +1613,8 @@ func (b NSBrowser) SelectedCells() []NSCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/selectionIndexPath
 func (b NSBrowser) SelectionIndexPath() foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](b.ID, objc.Sel("selectionIndexPath"))
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("selectionIndexPath"))
+	return foundation.NSIndexPathFromID(objc.ID(rv))
 }
 func (b NSBrowser) SetSelectionIndexPath(value foundation.NSIndexPath) {
 	objc.Send[struct{}](b.ID, objc.Sel("setSelectionIndexPath:"), value)

@@ -468,8 +468,8 @@ func (s NSStatusItem) SetTitle(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStatusItem/attributedTitle
 func (s NSStatusItem) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](s.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (s NSStatusItem) SetAttributedTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](s.ID, objc.Sel("setAttributedTitle:"), value)

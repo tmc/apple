@@ -1255,8 +1255,8 @@ func (v NSViewController) SetRepresentedObject(value objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/nibBundle
 func (v NSViewController) NibBundle() foundation.Bundle {
-	rv := objc.Send[foundation.NSBundle](v.ID, objc.Sel("nibBundle"))
-	return foundation.Bundle(rv)
+	rv := objc.Send[objc.ID](v.ID, objc.Sel("nibBundle"))
+	return foundation.BundleFromID(objc.ID(rv))
 }
 
 // The name of the nib file to be loaded to instantiate the receiver’s

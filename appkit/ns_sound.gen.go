@@ -188,8 +188,8 @@ type INSSound interface {
 	Volume() float32
 	SetVolume(value float32)
 	// The sound’s playback progress, in seconds.
-	CurrentTime() foundation.NSTimeInterval
-	SetCurrentTime(value foundation.NSTimeInterval)
+	CurrentTime() foundation.TimeInterval
+	SetCurrentTime(value foundation.TimeInterval)
 	// A Boolean that indicates whether the sound restarts playback when it reaches the end of its content.
 	Loops() bool
 	SetLoops(value bool)
@@ -200,7 +200,7 @@ type INSSound interface {
 	// Topic: Getting Sound Information
 
 	// The duration of the sound, in seconds.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
 
 	// Topic: Playing Sounds
 
@@ -784,11 +784,11 @@ func (s NSSound) SetVolume(value float32) {
 // This property is not archived, copied, or stored on the pasteboard.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/currentTime
-func (s NSSound) CurrentTime() foundation.NSTimeInterval {
+func (s NSSound) CurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("currentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (s NSSound) SetCurrentTime(value foundation.NSTimeInterval) {
+func (s NSSound) SetCurrentTime(value foundation.TimeInterval) {
 	objc.Send[struct{}](s.ID, objc.Sel("setCurrentTime:"), value)
 }
 
@@ -825,9 +825,9 @@ func (s NSSound) SetPlaybackDeviceIdentifier(value NSSoundPlaybackDeviceIdentifi
 // The duration of the sound, in seconds.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/duration
-func (s NSSound) Duration() foundation.NSTimeInterval {
+func (s NSSound) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean that indicates whether the sound is playing its audio data.

@@ -559,8 +559,8 @@ func (f NSFontDescriptor) FontAttributes() foundation.INSDictionary {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontDescriptor/matrix
 func (f NSFontDescriptor) Matrix() foundation.NSAffineTransform {
-	rv := objc.Send[foundation.NSAffineTransform](f.ID, objc.Sel("matrix"))
-	return foundation.NSAffineTransform(rv)
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("matrix"))
+	return foundation.NSAffineTransformFromID(objc.ID(rv))
 }
 
 // The point size of the receiver.

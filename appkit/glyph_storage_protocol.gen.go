@@ -61,8 +61,8 @@ func NSGlyphStorageObjectFromID(id objc.ID) NSGlyphStorageObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGlyphStorage/attributedString()
 func (o NSGlyphStorageObject) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("attributedString"))
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // Returns the current layout options.

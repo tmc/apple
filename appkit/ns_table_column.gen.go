@@ -591,8 +591,8 @@ func (t NSTableColumn) SetEditable(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableColumn/sortDescriptorPrototype
 func (t NSTableColumn) SortDescriptorPrototype() foundation.NSSortDescriptor {
-	rv := objc.Send[foundation.NSSortDescriptor](t.ID, objc.Sel("sortDescriptorPrototype"))
-	return foundation.NSSortDescriptor(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("sortDescriptorPrototype"))
+	return foundation.NSSortDescriptorFromID(objc.ID(rv))
 }
 func (t NSTableColumn) SetSortDescriptorPrototype(value foundation.NSSortDescriptor) {
 	objc.Send[struct{}](t.ID, objc.Sel("setSortDescriptorPrototype:"), value)

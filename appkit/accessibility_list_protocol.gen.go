@@ -146,11 +146,9 @@ func (o NSAccessibilityListObject) AccessibilityLabel() string {
 // [NSWindow.AccessibilityRows] property.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityTable/accessibilityRows()
-func (o NSAccessibilityListObject) AccessibilityRows() []objectivec.IObject {
-	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("accessibilityRows"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
+func (o NSAccessibilityListObject) AccessibilityRows() foundation.INSArray {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityRows"))
+	return foundation.NSArrayFromID(rv)
 }
 
 // Returns the column header accessibility elements for the table.
@@ -262,11 +260,9 @@ func (o NSAccessibilityListObject) AccessibilitySelectedColumns() foundation.INS
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityTable/accessibilitySelectedRows()
 //
 // [selectedRowsChanged]: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Notification/selectedRowsChanged
-func (o NSAccessibilityListObject) AccessibilitySelectedRows() []objectivec.IObject {
-	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("accessibilitySelectedRows"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
+func (o NSAccessibilityListObject) AccessibilitySelectedRows() foundation.INSArray {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilitySelectedRows"))
+	return foundation.NSArrayFromID(rv)
 }
 
 // Returns the visible cells for the table.
@@ -315,11 +311,9 @@ func (o NSAccessibilityListObject) AccessibilityVisibleColumns() foundation.INSA
 // [NSWindow.AccessibilityVisibleRows] property.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityTable/accessibilityVisibleRows()
-func (o NSAccessibilityListObject) AccessibilityVisibleRows() []objectivec.IObject {
-	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("accessibilityVisibleRows"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
+func (o NSAccessibilityListObject) AccessibilityVisibleRows() foundation.INSArray {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityVisibleRows"))
+	return foundation.NSArrayFromID(rv)
 }
 
 // Sets the table’s currently selected rows.
@@ -337,8 +331,8 @@ func (o NSAccessibilityListObject) AccessibilityVisibleRows() []objectivec.IObje
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityTable/setAccessibilitySelectedRows(_:)
 //
 // [selectedRowsChanged]: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Notification/selectedRowsChanged
-func (o NSAccessibilityListObject) SetAccessibilitySelectedRows(selectedRows []objectivec.IObject) {
-	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilitySelectedRows:"), objectivec.IObjectSliceToNSArray(selectedRows))
+func (o NSAccessibilityListObject) SetAccessibilitySelectedRows(selectedRows foundation.INSArray) {
+	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilitySelectedRows:"), selectedRows)
 }
 
 // Returns the header group for the table.

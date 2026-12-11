@@ -691,8 +691,8 @@ func (p NSPathCell) SetPathStyle(value NSPathStyle) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathCell/placeholderAttributedString
 func (p NSPathCell) PlaceholderAttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](p.ID, objc.Sel("placeholderAttributedString"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("placeholderAttributedString"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (p NSPathCell) SetPlaceholderAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPlaceholderAttributedString:"), value)
@@ -773,8 +773,8 @@ func (p NSPathCell) SetDoubleAction(value objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathCell/url
 func (p NSPathCell) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](p.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (p NSPathCell) SetURL(value foundation.NSURL) {
 	objc.Send[struct{}](p.ID, objc.Sel("setURL:"), value)

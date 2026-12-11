@@ -1586,12 +1586,12 @@ func (d NSDocument) WriteSafelyToURLOfTypeForSaveOperationError(url foundation.N
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/fileWrapper(ofType:)
 func (d NSDocument) FileWrapperOfTypeError(typeName string) (foundation.FileWrapper, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[foundation.NSFileWrapper](d.ID, objc.Sel("fileWrapperOfType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("fileWrapperOfType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(foundation.NSFileWrapper), foundation.NSErrorFrom(errorPtr)
 	}
-	return rv, nil
+	return foundation.NSFileWrapperFromID(rv), nil
 
 }
 
@@ -1620,12 +1620,12 @@ func (d NSDocument) FileWrapperOfTypeError(typeName string) (foundation.FileWrap
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/data(ofType:)
 func (d NSDocument) DataOfTypeError(typeName string) (foundation.NSData, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[foundation.NSData](d.ID, objc.Sel("dataOfType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("dataOfType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return rv, nil
+	return foundation.NSDataFromID(rv), nil
 
 }
 
@@ -3794,8 +3794,8 @@ func (d NSDocument) PresentError(error_ foundation.NSError) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/willPresentError(_:)
 func (d NSDocument) WillPresentError(error_ foundation.NSError) foundation.NSError {
-	rv := objc.Send[foundation.NSError](d.ID, objc.Sel("willPresentError:"), error_)
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("willPresentError:"), error_)
+	return foundation.NSErrorFromID(rv)
 }
 
 // Confirms that the error object is not to be presented to the user and the
@@ -4039,8 +4039,8 @@ func (_NSDocumentClass NSDocumentClass) AllowedClassesForRestorableStateKeyPath(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/fileURL
 func (d NSDocument) FileURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](d.ID, objc.Sel("fileURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("fileURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (d NSDocument) SetFileURL(value foundation.NSURL) {
 	objc.Send[struct{}](d.ID, objc.Sel("setFileURL:"), value)
@@ -4079,8 +4079,8 @@ func (d NSDocument) IsEntireFileLoaded() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/fileModificationDate
 func (d NSDocument) FileModificationDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](d.ID, objc.Sel("fileModificationDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("fileModificationDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (d NSDocument) SetFileModificationDate(value foundation.NSDate) {
 	objc.Send[struct{}](d.ID, objc.Sel("setFileModificationDate:"), value)
@@ -4260,8 +4260,8 @@ func (d NSDocument) SetDisplayName(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/autosavedContentsFileURL
 func (d NSDocument) AutosavedContentsFileURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](d.ID, objc.Sel("autosavedContentsFileURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("autosavedContentsFileURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (d NSDocument) SetAutosavedContentsFileURL(value foundation.NSURL) {
 	objc.Send[struct{}](d.ID, objc.Sel("setAutosavedContentsFileURL:"), value)
@@ -4407,8 +4407,8 @@ func (d NSDocument) HasUnautosavedChanges() bool {
 // [replaceItem(at:withItemAt:backupItemName:options:resultingItemURL:)]: https://developer.apple.com/documentation/Foundation/FileManager/replaceItem(at:withItemAt:backupItemName:options:resultingItemURL:)
 // [withoutDeletingBackupItem]: https://developer.apple.com/documentation/Foundation/FileManager/ItemReplacementOptions/withoutDeletingBackupItem
 func (d NSDocument) BackupFileURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](d.ID, objc.Sel("backupFileURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("backupFileURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // A Boolean value that indicates whether the document is currently displaying
@@ -4444,8 +4444,8 @@ func (d NSDocument) IsBrowsingVersions() bool {
 //
 // [UndoManager]: https://developer.apple.com/documentation/Foundation/UndoManager
 func (d NSDocument) UndoManager() foundation.UndoManager {
-	rv := objc.Send[foundation.NSUndoManager](d.ID, objc.Sel("undoManager"))
-	return foundation.UndoManager(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("undoManager"))
+	return foundation.UndoManagerFromID(objc.ID(rv))
 }
 func (d NSDocument) SetUndoManager(value foundation.UndoManager) {
 	objc.Send[struct{}](d.ID, objc.Sel("setUndoManager:"), value)
@@ -4557,8 +4557,8 @@ func (d NSDocument) FileNameExtensionWasHiddenInLastRunSavePanel() bool {
 // [becomeCurrent()]: https://developer.apple.com/documentation/Foundation/NSUserActivity/becomeCurrent()
 // [userInfo]: https://developer.apple.com/documentation/Foundation/NSUserActivity/userInfo
 func (d NSDocument) UserActivity() foundation.NSUserActivity {
-	rv := objc.Send[foundation.NSUserActivity](d.ID, objc.Sel("userActivity"))
-	return foundation.NSUserActivity(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("userActivity"))
+	return foundation.NSUserActivityFromID(objc.ID(rv))
 }
 func (d NSDocument) SetUserActivity(value foundation.NSUserActivity) {
 	objc.Send[struct{}](d.ID, objc.Sel("setUserActivity:"), value)
@@ -4656,8 +4656,8 @@ func (d NSDocument) AllowsDocumentSharing() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/objectSpecifier
 func (d NSDocument) ObjectSpecifier() foundation.NSScriptObjectSpecifier {
-	rv := objc.Send[foundation.NSScriptObjectSpecifier](d.ID, objc.Sel("objectSpecifier"))
-	return foundation.NSScriptObjectSpecifier(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("objectSpecifier"))
+	return foundation.NSScriptObjectSpecifierFromID(objc.ID(rv))
 }
 
 // The name of the document seen by the user in AppleScript.
@@ -4684,8 +4684,8 @@ func (d NSDocument) ObservedPresentedItemUbiquityAttributes() foundation.INSSet 
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/presentedItemURL
 func (d NSDocument) PresentedItemURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](d.ID, objc.Sel("presentedItemURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("presentedItemURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/previewRepresentableActivityItems

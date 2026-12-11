@@ -230,6 +230,6 @@ func (p NSPICTImageRep) BoundingBox() corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPICTImageRep/pictRepresentation
 func (p NSPICTImageRep) PICTRepresentation() foundation.NSData {
-	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("PICTRepresentation"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("PICTRepresentation"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }

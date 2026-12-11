@@ -714,8 +714,8 @@ func (b NSButton) SetAlternateTitle(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/attributedTitle
 func (b NSButton) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](b.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (b NSButton) SetAttributedTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](b.ID, objc.Sel("setAttributedTitle:"), value)
@@ -733,8 +733,8 @@ func (b NSButton) SetAttributedTitle(value foundation.NSAttributedString) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/attributedAlternateTitle
 func (b NSButton) AttributedAlternateTitle() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](b.ID, objc.Sel("attributedAlternateTitle"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("attributedAlternateTitle"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (b NSButton) SetAttributedAlternateTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](b.ID, objc.Sel("setAttributedAlternateTitle:"), value)

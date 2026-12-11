@@ -86,8 +86,8 @@ func (o NSPreviewRepresentableActivityItemObject) Title() string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPreviewRepresentableActivityItem/imageProvider
 func (o NSPreviewRepresentableActivityItemObject) ImageProvider() foundation.NSItemProvider {
-	rv := objc.Send[foundation.NSItemProvider](o.ID, objc.Sel("imageProvider"))
-	return foundation.NSItemProvider(rv)
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("imageProvider"))
+	return foundation.NSItemProviderFromID(rv)
 }
 
 // An object that provides an icon that represents the item’s source.
@@ -100,6 +100,6 @@ func (o NSPreviewRepresentableActivityItemObject) ImageProvider() foundation.NSI
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPreviewRepresentableActivityItem/iconProvider
 func (o NSPreviewRepresentableActivityItemObject) IconProvider() foundation.NSItemProvider {
-	rv := objc.Send[foundation.NSItemProvider](o.ID, objc.Sel("iconProvider"))
-	return foundation.NSItemProvider(rv)
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("iconProvider"))
+	return foundation.NSItemProviderFromID(rv)
 }

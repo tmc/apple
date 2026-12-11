@@ -4,7 +4,6 @@ package appkit
 
 import (
 	"fmt"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -441,8 +440,8 @@ func (o NSApplicationDelegateObject) ApplicationShouldAutomaticallyLocalizeKeyEq
 //
 // See: https://developer.apple.com/documentation/AppKit/NSApplicationDelegate/application(_:willPresentError:)
 func (o NSApplicationDelegateObject) ApplicationWillPresentError(application INSApplication, error_ foundation.NSError) foundation.NSError {
-	rv := objc.Send[foundation.NSError](o.ID, objc.Sel("application:willPresentError:"), application, error_)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("application:willPresentError:"), application, error_)
+	return foundation.NSErrorFromID(rv)
 }
 
 // Tells the delegate about changes to the configuration of any attached
@@ -725,7 +724,7 @@ func (o NSApplicationDelegateObject) ApplicationDidReceiveRemoteNotification(app
 // [CKShare]: https://developer.apple.com/documentation/CloudKit/CKShare
 // [containerIdentifier]: https://developer.apple.com/documentation/CloudKit/CKShare/Metadata/containerIdentifier
 // [CloudKit]: https://developer.apple.com/documentation/CloudKit
-func (o NSApplicationDelegateObject) ApplicationUserDidAcceptCloudKitShareWithMetadata(application INSApplication, metadata unsafe.Pointer) {
+func (o NSApplicationDelegateObject) ApplicationUserDidAcceptCloudKitShareWithMetadata(application INSApplication, metadata objectivec.IObject) {
 	objc.Send[struct{}](o.ID, objc.Sel("application:userDidAcceptCloudKitShareWithMetadata:"), application, metadata)
 }
 

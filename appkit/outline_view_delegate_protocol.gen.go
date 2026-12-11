@@ -273,8 +273,8 @@ func (o NSOutlineViewDelegateObject) OutlineViewShouldSelectItem(outlineView INS
 //
 // [NSIndexSet]: https://developer.apple.com/documentation/Foundation/NSIndexSet
 func (o NSOutlineViewDelegateObject) OutlineViewSelectionIndexesForProposedSelection(outlineView INSOutlineView, proposedSelectionIndexes foundation.NSIndexSet) foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](o.ID, objc.Sel("outlineView:selectionIndexesForProposedSelection:"), outlineView, proposedSelectionIndexes)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("outlineView:selectionIndexesForProposedSelection:"), outlineView, proposedSelectionIndexes)
+	return foundation.NSIndexSetFromID(rv)
 }
 
 // Returns a Boolean value that indicates whether the outline view should

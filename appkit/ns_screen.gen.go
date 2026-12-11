@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -229,13 +230,13 @@ type INSScreen interface {
 	// The maximum number of frames per second that the screen supports.
 	MaximumFramesPerSecond() int
 	// The shortest refresh interval that the screen supports.
-	MinimumRefreshInterval() foundation.NSTimeInterval
+	MinimumRefreshInterval() foundation.TimeInterval
 	// The largest refresh interval that the screen supports.
-	MaximumRefreshInterval() foundation.NSTimeInterval
+	MaximumRefreshInterval() foundation.TimeInterval
 	// The number of seconds between the screen’s supported update rates, for screens that support fixed update rates.
-	DisplayUpdateGranularity() foundation.NSTimeInterval
+	DisplayUpdateGranularity() foundation.TimeInterval
 	// The time of the last framebuffer update, expressed as the number of seconds since system startup.
-	LastDisplayUpdateTimestamp() foundation.NSTimeInterval
+	LastDisplayUpdateTimestamp() foundation.TimeInterval
 
 	// Topic: Synchronizing with the display’s refresh rate
 
@@ -245,7 +246,7 @@ type INSScreen interface {
 	// Topic: Instance Properties
 
 	// The CGDirectDisplayID for this screen. This will return kCGNullDirectDisplay if there isn’t one.
-	CGDirectDisplayID() uint32
+	CGDirectDisplayID() coregraphics.CGDirectDisplayID
 }
 
 // Init initializes the instance.
@@ -593,9 +594,9 @@ func (s NSScreen) MaximumFramesPerSecond() int {
 // the display.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/minimumRefreshInterval
-func (s NSScreen) MinimumRefreshInterval() foundation.NSTimeInterval {
+func (s NSScreen) MinimumRefreshInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("minimumRefreshInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The largest refresh interval that the screen supports.
@@ -607,9 +608,9 @@ func (s NSScreen) MinimumRefreshInterval() foundation.NSTimeInterval {
 // the display.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/maximumRefreshInterval
-func (s NSScreen) MaximumRefreshInterval() foundation.NSTimeInterval {
+func (s NSScreen) MaximumRefreshInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("maximumRefreshInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The number of seconds between the screen’s supported update rates, for
@@ -629,9 +630,9 @@ func (s NSScreen) MaximumRefreshInterval() foundation.NSTimeInterval {
 // between the minimum and maximum refresh intervals.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/displayUpdateGranularity
-func (s NSScreen) DisplayUpdateGranularity() foundation.NSTimeInterval {
+func (s NSScreen) DisplayUpdateGranularity() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("displayUpdateGranularity"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The time of the last framebuffer update, expressed as the number of seconds
@@ -643,18 +644,18 @@ func (s NSScreen) DisplayUpdateGranularity() foundation.NSTimeInterval {
 // update.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/lastDisplayUpdateTimestamp
-func (s NSScreen) LastDisplayUpdateTimestamp() foundation.NSTimeInterval {
+func (s NSScreen) LastDisplayUpdateTimestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("lastDisplayUpdateTimestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The CGDirectDisplayID for this screen. This will return
 // kCGNullDirectDisplay if there isn’t one.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/CGDirectDisplayID-7uvhw
-func (s NSScreen) CGDirectDisplayID() uint32 {
-	rv := objc.Send[uint32](s.ID, objc.Sel("CGDirectDisplayID"))
-	return rv
+func (s NSScreen) CGDirectDisplayID() coregraphics.CGDirectDisplayID {
+	rv := objc.Send[coregraphics.CGDirectDisplayID](s.ID, objc.Sel("CGDirectDisplayID"))
+	return coregraphics.CGDirectDisplayID(rv)
 }
 
 // Returns the screen object containing the window with the keyboard focus.

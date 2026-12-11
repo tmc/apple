@@ -891,17 +891,17 @@ type INSTextView interface {
 	// Updates the acceptable drag types of all text views associated with the receiver’s layout manager.
 	UpdateDragTypeRegistration()
 	// Returns an adjusted selected range based on the selection granularity.
-	SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.NSRange
+	SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.Range
 	// The range of characters affected by an action method that changes character (not paragraph) attributes.
-	RangeForUserCharacterAttributeChange() foundation.NSRange
+	RangeForUserCharacterAttributeChange() foundation.Range
 	// An array containing the ranges of characters affected by an action method that changes character (not paragraph) attributes.
 	RangesForUserCharacterAttributeChange() []foundation.NSValue
 	// The range of characters affected by an action method that changes paragraph (not character) attributes.
-	RangeForUserParagraphAttributeChange() foundation.NSRange
+	RangeForUserParagraphAttributeChange() foundation.Range
 	// An array containing the ranges of characters affected by a method that changes paragraph (not character) attributes.
 	RangesForUserParagraphAttributeChange() []foundation.NSValue
 	// The range of characters affected by a method that changes characters (as opposed to attributes).
-	RangeForUserTextChange() foundation.NSRange
+	RangeForUserTextChange() foundation.Range
 	// An array containing the ranges of characters affected by a method that changes characters (as opposed to attributes).
 	RangesForUserTextChange() []foundation.NSValue
 	// Initiates a series of delegate messages (and general notifications) to determine whether modifications can be made to the characters and attributes of the receiver’s text.
@@ -914,7 +914,7 @@ type INSTextView interface {
 	SmartInsertDeleteEnabled() bool
 	SetSmartInsertDeleteEnabled(value bool)
 	// Returns an extended range that includes adjacent whitespace that should be deleted along with the proposed range in order to preserve proper spacing and punctuation.
-	SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.NSRange
+	SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.Range
 	// Returns any whitespace that needs to be added after the string to preserve proper spacing and punctuation when the string replaces the characters in the specified range.
 	SmartInsertAfterStringForStringReplacingRange(pasteString string, charRangeToReplace foundation.NSRange) string
 	// Returns any whitespace that needs to be added before the string to preserve proper spacing and punctuation when the string replaces the characters in the specified range.
@@ -990,7 +990,7 @@ type INSTextView interface {
 	// Inserts the selected completion into the text at the appropriate location.
 	InsertCompletionForPartialWordRangeMovementIsFinal(word string, charRange foundation.NSRange, movement int, flag bool)
 	// The partial range from the most recent beginning of a word up to the insertion point.
-	RangeForUserCompletion() foundation.NSRange
+	RangeForUserCompletion() foundation.Range
 
 	// Topic: Checking and substituting text
 
@@ -999,12 +999,12 @@ type INSTextView interface {
 	// Performs the default text checking on the current selection.
 	CheckTextInSelection(sender objectivec.IObject)
 	// Check and replace the text in the range using the specified checking types and options.
-	CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary)
+	CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary)
 	// Handles the text checking results returned by the text view
-	HandleTextCheckingResultsForRangeTypesOptionsOrthographyWordCount(results []foundation.NSTextCheckingResult, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, orthography foundation.NSOrthography, wordCount int)
+	HandleTextCheckingResultsForRangeTypesOptionsOrthographyWordCount(results []foundation.NSTextCheckingResult, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, orthography foundation.NSOrthography, wordCount int)
 	// The default text checking types.
-	EnabledTextCheckingTypes() uint64
-	SetEnabledTextCheckingTypes(value uint64)
+	EnabledTextCheckingTypes() foundation.NSTextCheckingTypes
+	SetEnabledTextCheckingTypes(value foundation.NSTextCheckingTypes)
 	// A Boolean value that indicates whether automatic dash substitution is enabled.
 	IsAutomaticDashSubstitutionEnabled() bool
 	SetAutomaticDashSubstitutionEnabled(value bool)
@@ -2060,9 +2060,9 @@ func (t NSTextView) UpdateDragTypeRegistration() {
 // of the selection. Override this method to specialize selection behavior.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/selectionRange(forProposedRange:granularity:)
-func (t NSTextView) SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.NSRange {
+func (t NSTextView) SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("selectionRangeForProposedRange:granularity:"), proposedCharRange, granularity)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Initiates a series of delegate messages (and general notifications) to
@@ -2195,9 +2195,9 @@ func (t NSTextView) DidChangeText() {
 // characters from the proposed range onto the pasteboard.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/smartDeleteRange(forProposedRange:)
-func (t NSTextView) SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.NSRange {
+func (t NSTextView) SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("smartDeleteRangeForProposedRange:"), proposedCharRange)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns any whitespace that needs to be added after the string to preserve
@@ -2644,7 +2644,7 @@ func (t NSTextView) CheckTextInSelection(sender objectivec.IObject) {
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/checkText(in:types:options:)
 //
 // [NSTextCheckingTypes]: https://developer.apple.com/documentation/Foundation/NSTextCheckingTypes
-func (t NSTextView) CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary) {
+func (t NSTextView) CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary) {
 	objc.Send[struct{}](t.ID, objc.Sel("checkTextInRange:types:options:"), range_, checkingTypes, options)
 }
 
@@ -2679,7 +2679,7 @@ func (t NSTextView) CheckTextInRangeTypesOptions(range_ foundation.NSRange, chec
 //
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
 // [NSTextCheckingTypes]: https://developer.apple.com/documentation/Foundation/NSTextCheckingTypes
-func (t NSTextView) HandleTextCheckingResultsForRangeTypesOptionsOrthographyWordCount(results []foundation.NSTextCheckingResult, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, orthography foundation.NSOrthography, wordCount int) {
+func (t NSTextView) HandleTextCheckingResultsForRangeTypesOptionsOrthographyWordCount(results []foundation.NSTextCheckingResult, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, orthography foundation.NSOrthography, wordCount int) {
 	objc.Send[struct{}](t.ID, objc.Sel("handleTextCheckingResults:forRange:types:options:orthography:wordCount:"), objectivec.IObjectSliceToNSArray(results), range_, checkingTypes, options, orthography, wordCount)
 }
 
@@ -2877,8 +2877,8 @@ func (t NSTextView) Highlight(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/attributedString()
 func (t NSTextView) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedString"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // Returns an attributed string derived from the given range in the
@@ -2905,8 +2905,8 @@ func (t NSTextView) AttributedString() foundation.NSAttributedString {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/attributedSubstring(forProposedRange:actualRange:)
 func (t NSTextView) AttributedSubstringForProposedRangeActualRange(range_ foundation.NSRange, actualRange foundation.NSRangePointer) foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedSubstringForProposedRange:actualRange:"), range_, actualRange)
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedSubstringForProposedRange:actualRange:"), range_, actualRange)
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // Returns the baseline position of a given character relative to the origin
@@ -3880,9 +3880,9 @@ func (t NSTextView) AcceptableDragTypes() []string {
 // the range has a location of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserCharacterAttributeChange
-func (t NSTextView) RangeForUserCharacterAttributeChange() foundation.NSRange {
+func (t NSTextView) RangeForUserCharacterAttributeChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserCharacterAttributeChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by an action method
@@ -3918,9 +3918,9 @@ func (t NSTextView) RangesForUserCharacterAttributeChange() []foundation.NSValue
 // of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserParagraphAttributeChange
-func (t NSTextView) RangeForUserParagraphAttributeChange() foundation.NSRange {
+func (t NSTextView) RangeForUserParagraphAttributeChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserParagraphAttributeChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by a method that
@@ -3948,9 +3948,9 @@ func (t NSTextView) RangesForUserParagraphAttributeChange() []foundation.NSValue
 // If the receiver isn’t editable the range has a location of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserTextChange
-func (t NSTextView) RangeForUserTextChange() foundation.NSRange {
+func (t NSTextView) RangeForUserTextChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserTextChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by a method that
@@ -4074,19 +4074,19 @@ func (t NSTextView) SetUsesFindPanel(value bool) {
 // [NSTextView.CompletionsForPartialWordRangeIndexOfSelectedItem].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserCompletion
-func (t NSTextView) RangeForUserCompletion() foundation.NSRange {
+func (t NSTextView) RangeForUserCompletion() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserCompletion"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The default text checking types.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/enabledTextCheckingTypes
-func (t NSTextView) EnabledTextCheckingTypes() uint64 {
-	rv := objc.Send[uint64](t.ID, objc.Sel("enabledTextCheckingTypes"))
-	return rv
+func (t NSTextView) EnabledTextCheckingTypes() foundation.NSTextCheckingTypes {
+	rv := objc.Send[foundation.NSTextCheckingTypes](t.ID, objc.Sel("enabledTextCheckingTypes"))
+	return foundation.NSTextCheckingTypes(rv)
 }
-func (t NSTextView) SetEnabledTextCheckingTypes(value uint64) {
+func (t NSTextView) SetEnabledTextCheckingTypes(value foundation.NSTextCheckingTypes) {
 	objc.Send[struct{}](t.ID, objc.Sel("setEnabledTextCheckingTypes:"), value)
 }
 

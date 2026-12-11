@@ -124,8 +124,8 @@ type INSAnimationContext interface {
 	// Topic: Modifying the Animation Duration
 
 	// The duration used by animations created as a result of setting new values for an animatable property.
-	Duration() foundation.NSTimeInterval
-	SetDuration(value foundation.NSTimeInterval)
+	Duration() foundation.TimeInterval
+	SetDuration(value foundation.TimeInterval)
 	// The timing function used for all animations within this animation proxy group.
 	TimingFunction() quartzcore.CAMediaTimingFunction
 	SetTimingFunction(value quartzcore.CAMediaTimingFunction)
@@ -257,11 +257,11 @@ func (a NSAnimationContext) SetCompletionHandler(value VoidHandler) {
 // properties in the current context will run for this duration.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationContext/duration
-func (a NSAnimationContext) Duration() foundation.NSTimeInterval {
+func (a NSAnimationContext) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a NSAnimationContext) SetDuration(value foundation.NSTimeInterval) {
+func (a NSAnimationContext) SetDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDuration:"), value)
 }
 

@@ -156,6 +156,6 @@ func (e NSEPSImageRep) BoundingBox() corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEPSImageRep/epsRepresentation
 func (e NSEPSImageRep) EPSRepresentation() foundation.NSData {
-	rv := objc.Send[foundation.NSData](e.ID, objc.Sel("EPSRepresentation"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](e.ID, objc.Sel("EPSRepresentation"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }

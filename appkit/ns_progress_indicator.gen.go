@@ -415,8 +415,8 @@ func (p NSProgressIndicator) SetMaxValue(value float64) {
 //
 // [Progress]: https://developer.apple.com/documentation/Foundation/Progress
 func (p NSProgressIndicator) ObservedProgress() foundation.Progress {
-	rv := objc.Send[foundation.NSProgress](p.ID, objc.Sel("observedProgress"))
-	return foundation.Progress(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("observedProgress"))
+	return foundation.ProgressFromID(objc.ID(rv))
 }
 func (p NSProgressIndicator) SetObservedProgress(value foundation.Progress) {
 	objc.Send[struct{}](p.ID, objc.Sel("setObservedProgress:"), value)

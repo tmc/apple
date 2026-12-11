@@ -1683,8 +1683,8 @@ func (i NSImage) Recache() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/tiffRepresentation(using:factor:)
 func (i NSImage) TIFFRepresentationUsingCompressionFactor(comp NSTIFFCompression, factor float32) foundation.NSData {
-	rv := objc.Send[foundation.NSData](i.ID, objc.Sel("TIFFRepresentationUsingCompression:factor:"), comp, factor)
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](i.ID, objc.Sel("TIFFRepresentationUsingCompression:factor:"), comp, factor)
+	return foundation.NSDataFromID(rv)
 }
 
 // Returns a Core Graphics image based on the contents of the current image
@@ -2383,8 +2383,8 @@ func (i NSImage) SetCacheMode(value NSImageCacheMode) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/tiffRepresentation
 func (i NSImage) TIFFRepresentation() foundation.NSData {
-	rv := objc.Send[foundation.NSData](i.ID, objc.Sel("TIFFRepresentation"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](i.ID, objc.Sel("TIFFRepresentation"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // The image’s accessibility description.
@@ -2433,8 +2433,8 @@ func (i NSImage) SetMatchesOnlyOnBestFittingAxis(value bool) {
 
 // See: https://developer.apple.com/documentation/AppKit/NSImage/locale
 func (i NSImage) Locale() foundation.NSLocale {
-	rv := objc.Send[foundation.NSLocale](i.ID, objc.Sel("locale"))
-	return foundation.NSLocale(rv)
+	rv := objc.Send[objc.ID](i.ID, objc.Sel("locale"))
+	return foundation.NSLocaleFromID(objc.ID(rv))
 }
 
 // Returns an array of UTI strings identifying the image types supported by

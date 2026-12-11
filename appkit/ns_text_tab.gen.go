@@ -303,8 +303,8 @@ func (t NSTextTab) EncodeWithCoder(coder foundation.INSCoder) {
 // [current]: https://developer.apple.com/documentation/Foundation/NSLocale/current
 // [columnTerminators]: https://developer.apple.com/documentation/AppKit/NSTextTab/OptionKey/columnTerminators
 func (_NSTextTabClass NSTextTabClass) ColumnTerminatorsForLocale(aLocale foundation.NSLocale) foundation.NSCharacterSet {
-	rv := objc.Send[foundation.NSCharacterSet](objc.ID(_NSTextTabClass.class), objc.Sel("columnTerminatorsForLocale:"), aLocale)
-	return foundation.NSCharacterSet(rv)
+	rv := objc.Send[objc.ID](objc.ID(_NSTextTabClass.class), objc.Sel("columnTerminatorsForLocale:"), aLocale)
+	return foundation.NSCharacterSetFromID(rv)
 }
 
 // The text tab’s ruler location relative to the back margin.

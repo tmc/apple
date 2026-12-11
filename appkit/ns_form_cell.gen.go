@@ -236,8 +236,8 @@ var NewFormCellWithCoder = NewNSFormCellWithCoder
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFormCell/attributedTitle
 func (f NSFormCell) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](f.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (f NSFormCell) SetAttributedTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](f.ID, objc.Sel("setAttributedTitle:"), value)
@@ -296,8 +296,8 @@ func (f NSFormCell) SetTitleFont(value INSFont) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFormCell/placeholderAttributedString
 func (f NSFormCell) PlaceholderAttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](f.ID, objc.Sel("placeholderAttributedString"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("placeholderAttributedString"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (f NSFormCell) SetPlaceholderAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](f.ID, objc.Sel("setPlaceholderAttributedString:"), value)

@@ -365,8 +365,8 @@ func (c NSCollectionViewLayoutAttributes) RepresentedElementCategory() NSCollect
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayoutAttributes/indexPath
 func (c NSCollectionViewLayoutAttributes) IndexPath() foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPath"))
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPath"))
+	return foundation.NSIndexPathFromID(objc.ID(rv))
 }
 func (c NSCollectionViewLayoutAttributes) SetIndexPath(value foundation.NSIndexPath) {
 	objc.Send[struct{}](c.ID, objc.Sel("setIndexPath:"), value)

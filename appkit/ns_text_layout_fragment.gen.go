@@ -499,8 +499,8 @@ func (t NSTextLayoutFragment) TextAttachmentViewProviders() []NSTextAttachmentVi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutFragment/layoutQueue
 func (t NSTextLayoutFragment) LayoutQueue() foundation.OperationQueue {
-	rv := objc.Send[foundation.NSOperationQueue](t.ID, objc.Sel("layoutQueue"))
-	return foundation.OperationQueue(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("layoutQueue"))
+	return foundation.OperationQueueFromID(objc.ID(rv))
 }
 func (t NSTextLayoutFragment) SetLayoutQueue(value foundation.OperationQueue) {
 	objc.Send[struct{}](t.ID, objc.Sel("setLayoutQueue:"), value)

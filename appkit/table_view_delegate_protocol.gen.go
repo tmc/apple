@@ -456,8 +456,8 @@ func (o NSTableViewDelegateObject) TableViewShouldSelectRow(tableView INSTableVi
 //
 // [NSIndexSet]: https://developer.apple.com/documentation/Foundation/NSIndexSet
 func (o NSTableViewDelegateObject) TableViewSelectionIndexesForProposedSelection(tableView INSTableView, proposedSelectionIndexes foundation.NSIndexSet) foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](o.ID, objc.Sel("tableView:selectionIndexesForProposedSelection:"), tableView, proposedSelectionIndexes)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("tableView:selectionIndexesForProposedSelection:"), tableView, proposedSelectionIndexes)
+	return foundation.NSIndexSetFromID(rv)
 }
 
 // Asks the delegate whether the specified table column can be selected.

@@ -898,8 +898,8 @@ func (o NSWindowDelegateObject) WindowShouldDragDocumentWithEventFromWithPastebo
 //
 // [UndoManager]: https://developer.apple.com/documentation/Foundation/UndoManager
 func (o NSWindowDelegateObject) WindowWillReturnUndoManager(window INSWindow) foundation.UndoManager {
-	rv := objc.Send[foundation.NSUndoManager](o.ID, objc.Sel("windowWillReturnUndoManager:"), window)
-	return foundation.UndoManager(rv)
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("windowWillReturnUndoManager:"), window)
+	return foundation.NSUndoManagerFromID(rv)
 }
 
 // Asks the delegate whether the window displays the title pop-up menu in

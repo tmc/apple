@@ -411,8 +411,8 @@ func (c NSColorSpace) ColorSyncProfile() coregraphics.ColorSyncProfileRef {
 //
 // [International Color Consortium website]: http://www.color.org/icc_specs2.html
 func (c NSColorSpace) ICCProfileData() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("ICCProfileData"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("ICCProfileData"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // The localized name of the color space.

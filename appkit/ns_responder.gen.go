@@ -1361,8 +1361,8 @@ func (r NSResponder) PresentErrorModalForWindowDelegateDidPresentSelectorContext
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (r NSResponder) WillPresentError(error_ foundation.NSError) foundation.NSError {
-	rv := objc.Send[foundation.NSError](r.ID, objc.Sel("willPresentError:"), error_)
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](r.ID, objc.Sel("willPresentError:"), error_)
+	return foundation.NSErrorFromID(rv)
 }
 
 // Attempts to perform the method indicated by an action with a specified
@@ -2528,8 +2528,8 @@ func (r NSResponder) SetNextResponder(value INSResponder) {
 // [NSUserActivity]: https://developer.apple.com/documentation/Foundation/NSUserActivity
 // [becomeCurrent()]: https://developer.apple.com/documentation/Foundation/NSUserActivity/becomeCurrent()
 func (r NSResponder) UserActivity() foundation.NSUserActivity {
-	rv := objc.Send[foundation.NSUserActivity](r.ID, objc.Sel("userActivity"))
-	return foundation.NSUserActivity(rv)
+	rv := objc.Send[objc.ID](r.ID, objc.Sel("userActivity"))
+	return foundation.NSUserActivityFromID(objc.ID(rv))
 }
 func (r NSResponder) SetUserActivity(value foundation.NSUserActivity) {
 	objc.Send[struct{}](r.ID, objc.Sel("setUserActivity:"), value)
@@ -2560,8 +2560,8 @@ func (r NSResponder) SetMenu(value INSMenu) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/undoManager
 func (r NSResponder) UndoManager() foundation.UndoManager {
-	rv := objc.Send[foundation.NSUndoManager](r.ID, objc.Sel("undoManager"))
-	return foundation.UndoManager(rv)
+	rv := objc.Send[objc.ID](r.ID, objc.Sel("undoManager"))
+	return foundation.UndoManagerFromID(objc.ID(rv))
 }
 
 // The [NSTouchBar] object associated with the responder.

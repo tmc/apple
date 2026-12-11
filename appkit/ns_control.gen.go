@@ -1241,8 +1241,8 @@ func (c NSControl) SetStringValue(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/attributedStringValue
 func (c NSControl) AttributedStringValue() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](c.ID, objc.Sel("attributedStringValue"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("attributedStringValue"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (c NSControl) SetAttributedStringValue(value foundation.NSAttributedString) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAttributedStringValue:"), value)
@@ -1321,8 +1321,8 @@ func (c NSControl) SetUsesSingleLineMode(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/formatter
 func (c NSControl) Formatter() foundation.Formatter {
-	rv := objc.Send[foundation.NSFormatter](c.ID, objc.Sel("formatter"))
-	return foundation.Formatter(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("formatter"))
+	return foundation.FormatterFromID(objc.ID(rv))
 }
 func (c NSControl) SetFormatter(value foundation.Formatter) {
 	objc.Send[struct{}](c.ID, objc.Sel("setFormatter:"), value)

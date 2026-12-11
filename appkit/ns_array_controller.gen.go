@@ -791,8 +791,8 @@ func (a NSArrayController) SetSelectsInsertedObjects(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/selectionIndexes
 func (a NSArrayController) SelectionIndexes() foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](a.ID, objc.Sel("selectionIndexes"))
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("selectionIndexes"))
+	return foundation.NSIndexSetFromID(objc.ID(rv))
 }
 
 // A Boolean value indicating whether the next object, relative to the current
@@ -869,8 +869,8 @@ func (a NSArrayController) SetClearsFilterPredicateOnInsertion(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/filterPredicate
 func (a NSArrayController) FilterPredicate() foundation.NSPredicate {
-	rv := objc.Send[foundation.NSPredicate](a.ID, objc.Sel("filterPredicate"))
-	return foundation.NSPredicate(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("filterPredicate"))
+	return foundation.NSPredicateFromID(objc.ID(rv))
 }
 func (a NSArrayController) SetFilterPredicate(value foundation.NSPredicate) {
 	objc.Send[struct{}](a.ID, objc.Sel("setFilterPredicate:"), value)

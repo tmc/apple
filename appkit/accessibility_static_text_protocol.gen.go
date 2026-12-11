@@ -74,8 +74,8 @@ func (o NSAccessibilityStaticTextObject) AccessibilityValue() objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityStaticText/accessibilityAttributedString(for:)
 func (o NSAccessibilityStaticTextObject) AccessibilityAttributedStringForRange(range_ foundation.NSRange) foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // Returns the range of visible characters in the document.
@@ -92,9 +92,9 @@ func (o NSAccessibilityStaticTextObject) AccessibilityAttributedStringForRange(r
 // [NSWindow.AccessibilityVisibleCharacterRange] property.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityStaticText/accessibilityVisibleCharacterRange()
-func (o NSAccessibilityStaticTextObject) AccessibilityVisibleCharacterRange() foundation.NSRange {
+func (o NSAccessibilityStaticTextObject) AccessibilityVisibleCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return rv
+	return foundation.Range(rv)
 }
 
 // Returns the accessibility element’s frame in screen coordinates.

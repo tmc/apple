@@ -258,12 +258,12 @@ func NSAccessibilityPostNotification(element objectivec.Object, notification NSA
 	}
 }
 
-var _nSAccessibilityPostNotificationWithUserInfo func(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo foundation.INSDictionary)
+var _nSAccessibilityPostNotificationWithUserInfo func(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo uintptr)
 var _nSAccessibilityPostNotificationWithUserInfoErr error
 
 // TryNSAccessibilityPostNotificationWithUserInfo is like [NSAccessibilityPostNotificationWithUserInfo] but returns an error
 // instead of panicking if NSAccessibilityPostNotificationWithUserInfo is unavailable at run time.
-func TryNSAccessibilityPostNotificationWithUserInfo(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo foundation.INSDictionary) error {
+func TryNSAccessibilityPostNotificationWithUserInfo(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo uintptr) error {
 	if _nSAccessibilityPostNotificationWithUserInfo == nil {
 		return symbolCallError("NSAccessibilityPostNotificationWithUserInfo", "10.7", _nSAccessibilityPostNotificationWithUserInfoErr)
 	}
@@ -279,7 +279,7 @@ func TryNSAccessibilityPostNotificationWithUserInfo(element objectivec.Object, n
 // Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/post(element:notification:userInfo:)
-func NSAccessibilityPostNotificationWithUserInfo(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo foundation.INSDictionary) {
+func NSAccessibilityPostNotificationWithUserInfo(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo uintptr) {
 	if callErr := TryNSAccessibilityPostNotificationWithUserInfo(element, notification, userInfo); callErr != nil {
 		panic(callErr)
 	}

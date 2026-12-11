@@ -4,6 +4,7 @@ package appkit
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
@@ -760,7 +761,7 @@ type INSTableView interface {
 	// Returns the rectangle containing the row at the specified index.
 	RectOfRow(row int) corefoundation.CGRect
 	// Returns a range of indexes for the rows that lie wholly or partially within the vertical boundaries of the specified rectangle.
-	RowsInRect(rect corefoundation.CGRect) foundation.NSRange
+	RowsInRect(rect corefoundation.CGRect) foundation.Range
 	// Returns the indexes of the table view’s columns that intersect the specified rectangle.
 	ColumnIndexesInRect(rect corefoundation.CGRect) foundation.NSIndexSet
 	// Returns the index of the column the specified point lies in.
@@ -883,7 +884,7 @@ type INSTableView interface {
 	// Sent when a text view’s typing attributes change.
 	TextViewDidChangeTypingAttributes(notification foundation.NSNotification)
 	// Invoked to allow the delegate to modify the text checking results after checking has occurred.
-	TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult
+	TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult
 	// Sent to allow the delegate to perform the command for the text view.
 	TextViewDoCommandBySelector(textView INSTextView, commandSelector objc.SEL) bool
 	// Sent when the user double-clicks a cell.
@@ -907,11 +908,11 @@ type INSTableView interface {
 	// Returns a URL representing the document contents for a text attachment.
 	TextViewURLForContentsOfTextAttachmentAtIndex(textView INSTextView, textAttachment INSTextAttachment, charIndex uint) foundation.NSURL
 	// Returns the actual range to select.
-	TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange
+	TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range
 	// Returns the actual character ranges to select.
 	TextViewWillChangeSelectionFromCharacterRangesToCharacterRanges(textView INSTextView, oldSelectedCharRanges []foundation.NSValue, newSelectedCharRanges []foundation.NSValue) []foundation.NSValue
 	// Invoked to allow the delegate to modify the text checking process before it occurs.
-	TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes uint64) foundation.INSDictionary
+	TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes *foundation.NSTextCheckingTypes) foundation.INSDictionary
 	// Returns the actual tooltip to display.
 	TextViewWillDisplayToolTipForCharacterAtIndex(textView INSTextView, tooltip string, characterIndex uint) string
 	// Returns a sharing service picker for the current selection.
@@ -1727,9 +1728,9 @@ func (t NSTableView) RectOfRow(row int) corefoundation.CGRect {
 // and the length is the number of rows that lie in the rectangle.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/rows(in:)
-func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.NSRange {
+func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rowsInRect:"), rect)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the indexes of the table view’s columns that intersect the
@@ -1752,8 +1753,8 @@ func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.NSRange {
 //
 // [NSIndexSet]: https://developer.apple.com/documentation/Foundation/NSIndexSet
 func (t NSTableView) ColumnIndexesInRect(rect corefoundation.CGRect) foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](t.ID, objc.Sel("columnIndexesInRect:"), rect)
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("columnIndexesInRect:"), rect)
+	return foundation.NSIndexSetFromID(rv)
 }
 
 // Returns the index of the column the specified point lies in.
@@ -2335,7 +2336,7 @@ func (t NSTableView) TextViewDidChangeTypingAttributes(notification foundation.N
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
 //
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
-func (t NSTableView) TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult {
+func (t NSTableView) TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult {
 	rv := objc.Send[[]objc.ID](t.ID, objc.Sel("textView:didCheckTextInRange:types:options:results:orthography:wordCount:"), view, range_, checkingTypes, options, objectivec.IObjectSliceToNSArray(results), orthography, wordCount)
 	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSTextCheckingResult {
 		return foundation.NSTextCheckingResultFromID(id)
@@ -2596,8 +2597,8 @@ func (t NSTableView) TextViewShouldUpdateTouchBarItemIdentifiers(textView INSTex
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:urlForContentsOf:at:)
 func (t NSTableView) TextViewURLForContentsOfTextAttachmentAtIndex(textView INSTextView, textAttachment INSTextAttachment, charIndex uint) foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](t.ID, objc.Sel("textView:URLForContentsOfTextAttachment:atIndex:"), textView, textAttachment, charIndex)
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("textView:URLForContentsOfTextAttachment:atIndex:"), textView, textAttachment, charIndex)
+	return foundation.NSURLFromID(rv)
 }
 
 // Returns the actual range to select.
@@ -2636,9 +2637,9 @@ func (t NSTableView) TextViewURLForContentsOfTextAttachmentAtIndex(textView INST
 // only a single selected range is set.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)
-func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange {
+func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("textView:willChangeSelectionFromCharacterRange:toCharacterRange:"), textView, oldSelectedCharRange, newSelectedCharRange)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the actual character ranges to select.
@@ -2718,8 +2719,8 @@ func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangesToCharacterRa
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willCheckTextIn:options:types:)
 //
 // [NSTextCheckingTypes]: https://developer.apple.com/documentation/Foundation/NSTextCheckingTypes
-func (t NSTableView) TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes uint64) foundation.INSDictionary {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("textView:willCheckTextInRange:options:types:"), view, range_, options, checkingTypes)
+func (t NSTableView) TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes *foundation.NSTextCheckingTypes) foundation.INSDictionary {
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("textView:willCheckTextInRange:options:types:"), view, range_, options, unsafe.Pointer(checkingTypes))
 	return foundation.NSDictionaryFromID(rv)
 }
 
@@ -2866,8 +2867,8 @@ func (t NSTableView) TextViewWritingToolsWillBegin(textView INSTextView) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/undoManager(for:)
 func (t NSTableView) UndoManagerForTextView(view INSTextView) foundation.UndoManager {
-	rv := objc.Send[foundation.NSUndoManager](t.ID, objc.Sel("undoManagerForTextView:"), view)
-	return foundation.UndoManager(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("undoManagerForTextView:"), view)
+	return foundation.NSUndoManagerFromID(rv)
 }
 
 // Returns a Boolean value that indicates whether the sender should be
@@ -3382,8 +3383,8 @@ func (t NSTableView) SelectedColumn() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/selectedColumnIndexes
 func (t NSTableView) SelectedColumnIndexes() foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](t.ID, objc.Sel("selectedColumnIndexes"))
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("selectedColumnIndexes"))
+	return foundation.NSIndexSetFromID(objc.ID(rv))
 }
 
 // The number of selected columns.
@@ -3413,8 +3414,8 @@ func (t NSTableView) SelectedRow() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/selectedRowIndexes
 func (t NSTableView) SelectedRowIndexes() foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](t.ID, objc.Sel("selectedRowIndexes"))
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("selectedRowIndexes"))
+	return foundation.NSIndexSetFromID(objc.ID(rv))
 }
 
 // The number of selected rows.
@@ -3790,8 +3791,8 @@ func (t NSTableView) SetRowActionsVisible(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/hiddenRowIndexes
 func (t NSTableView) HiddenRowIndexes() foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](t.ID, objc.Sel("hiddenRowIndexes"))
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("hiddenRowIndexes"))
+	return foundation.NSIndexSetFromID(objc.ID(rv))
 }
 
 // Protocol methods for NSAccessibilityTable

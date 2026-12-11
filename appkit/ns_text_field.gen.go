@@ -807,8 +807,8 @@ func (t NSTextField) SetPlaceholderString(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/placeholderAttributedString
 func (t NSTextField) PlaceholderAttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("placeholderAttributedString"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("placeholderAttributedString"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (t NSTextField) SetPlaceholderAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](t.ID, objc.Sel("setPlaceholderAttributedString:"), value)

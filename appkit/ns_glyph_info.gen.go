@@ -4,8 +4,8 @@ package appkit
 
 import (
 	"sync"
-	"unsafe"
 
+	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -171,7 +171,7 @@ var NewGlyphInfo = NewNSGlyphInfo
 // See: https://developer.apple.com/documentation/AppKit/NSGlyphInfo/init(cgGlyph:for:baseString:)
 //
 // [CGGlyph]: https://developer.apple.com/documentation/CoreGraphics/CGGlyph
-func NewNSGlyphInfoWithCGGlyphForFontBaseString(glyph unsafe.Pointer, font INSFont, string_ string) NSGlyphInfo {
+func NewNSGlyphInfoWithCGGlyphForFontBaseString(glyph coregraphics.CGGlyph, font INSFont, string_ string) NSGlyphInfo {
 	rv := objc.Send[objc.ID](objc.ID(getNSGlyphInfoClass().class), objc.Sel("glyphInfoWithCGGlyph:forFont:baseString:"), glyph, font, objc.String(string_))
 	return NSGlyphInfoFromID(rv)
 }

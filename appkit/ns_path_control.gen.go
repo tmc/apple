@@ -370,8 +370,8 @@ func (p NSPathControl) SetDoubleAction(value objc.SEL) {
 //
 // [isFileURL]: https://developer.apple.com/documentation/Foundation/NSURL/isFileURL
 func (p NSPathControl) URL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](p.ID, objc.Sel("URL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("URL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (p NSPathControl) SetURL(value foundation.NSURL) {
 	objc.Send[struct{}](p.ID, objc.Sel("setURL:"), value)
@@ -425,8 +425,8 @@ func (p NSPathControl) SetPathItems(value []NSPathControlItem) {
 
 // See: https://developer.apple.com/documentation/AppKit/NSPathControl/placeholderAttributedString
 func (p NSPathControl) PlaceholderAttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](p.ID, objc.Sel("placeholderAttributedString"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("placeholderAttributedString"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (p NSPathControl) SetPlaceholderAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPlaceholderAttributedString:"), value)

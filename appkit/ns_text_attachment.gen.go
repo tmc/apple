@@ -570,8 +570,8 @@ func (t NSTextAttachment) SetBounds(value corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachment/contents
 func (t NSTextAttachment) Contents() foundation.NSData {
-	rv := objc.Send[foundation.NSData](t.ID, objc.Sel("contents"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("contents"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (t NSTextAttachment) SetContents(value foundation.NSData) {
 	objc.Send[struct{}](t.ID, objc.Sel("setContents:"), value)
@@ -625,8 +625,8 @@ func (t NSTextAttachment) SetImage(value INSImage) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachment/fileWrapper
 func (t NSTextAttachment) FileWrapper() foundation.FileWrapper {
-	rv := objc.Send[foundation.NSFileWrapper](t.ID, objc.Sel("fileWrapper"))
-	return foundation.FileWrapper(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("fileWrapper"))
+	return foundation.FileWrapperFromID(objc.ID(rv))
 }
 func (t NSTextAttachment) SetFileWrapper(value foundation.FileWrapper) {
 	objc.Send[struct{}](t.ID, objc.Sel("setFileWrapper:"), value)

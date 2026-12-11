@@ -418,8 +418,8 @@ func (w NSWorkspaceOpenConfiguration) SetPromptsUserIfNeeded(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/OpenConfiguration/appleEvent
 func (w NSWorkspaceOpenConfiguration) AppleEvent() foundation.NSAppleEventDescriptor {
-	rv := objc.Send[foundation.NSAppleEventDescriptor](w.ID, objc.Sel("appleEvent"))
-	return foundation.NSAppleEventDescriptor(rv)
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("appleEvent"))
+	return foundation.NSAppleEventDescriptorFromID(objc.ID(rv))
 }
 func (w NSWorkspaceOpenConfiguration) SetAppleEvent(value foundation.NSAppleEventDescriptor) {
 	objc.Send[struct{}](w.ID, objc.Sel("setAppleEvent:"), value)

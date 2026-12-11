@@ -170,8 +170,8 @@ func (t NSTextParagraph) InitWithAttributedString(attributedString foundation.NS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextParagraph/attributedString
 func (t NSTextParagraph) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedString"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 
 // Returns the range of the paragraph in the containing text’s attributed

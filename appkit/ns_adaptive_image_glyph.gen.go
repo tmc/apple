@@ -241,8 +241,8 @@ func (a NSAdaptiveImageGlyph) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAdaptiveImageGlyph/imageContent
 func (a NSAdaptiveImageGlyph) ImageContent() foundation.NSData {
-	rv := objc.Send[foundation.NSData](a.ID, objc.Sel("imageContent"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("imageContent"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // A unique identifier for this image.

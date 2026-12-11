@@ -183,8 +183,8 @@ type INSDatePickerCell interface {
 	DateValue() foundation.NSDate
 	SetDateValue(value foundation.NSDate)
 	// The time interval that represents the date range.
-	TimeInterval() foundation.NSTimeInterval
-	SetTimeInterval(value foundation.NSTimeInterval)
+	TimeInterval() foundation.TimeInterval
+	SetTimeInterval(value foundation.TimeInterval)
 	// The calendar used by the date picker.
 	Calendar() foundation.NSCalendar
 	SetCalendar(value foundation.NSCalendar)
@@ -378,8 +378,8 @@ func (d NSDatePickerCell) SetDatePickerMode(value NSDatePickerMode) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/dateValue
 func (d NSDatePickerCell) DateValue() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](d.ID, objc.Sel("dateValue"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("dateValue"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (d NSDatePickerCell) SetDateValue(value foundation.NSDate) {
 	objc.Send[struct{}](d.ID, objc.Sel("setDateValue:"), value)
@@ -396,11 +396,11 @@ func (d NSDatePickerCell) SetDateValue(value foundation.NSDate) {
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/timeInterval
 //
 // [NSRangeDateMode]: https://developer.apple.com/documentation/AppKit/NSRangeDateMode
-func (d NSDatePickerCell) TimeInterval() foundation.NSTimeInterval {
+func (d NSDatePickerCell) TimeInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("timeInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (d NSDatePickerCell) SetTimeInterval(value foundation.NSTimeInterval) {
+func (d NSDatePickerCell) SetTimeInterval(value foundation.TimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setTimeInterval:"), value)
 }
 
@@ -408,8 +408,8 @@ func (d NSDatePickerCell) SetTimeInterval(value foundation.NSTimeInterval) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/calendar
 func (d NSDatePickerCell) Calendar() foundation.NSCalendar {
-	rv := objc.Send[foundation.NSCalendar](d.ID, objc.Sel("calendar"))
-	return foundation.NSCalendar(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("calendar"))
+	return foundation.NSCalendarFromID(objc.ID(rv))
 }
 func (d NSDatePickerCell) SetCalendar(value foundation.NSCalendar) {
 	objc.Send[struct{}](d.ID, objc.Sel("setCalendar:"), value)
@@ -419,8 +419,8 @@ func (d NSDatePickerCell) SetCalendar(value foundation.NSCalendar) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/locale
 func (d NSDatePickerCell) Locale() foundation.NSLocale {
-	rv := objc.Send[foundation.NSLocale](d.ID, objc.Sel("locale"))
-	return foundation.NSLocale(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("locale"))
+	return foundation.NSLocaleFromID(objc.ID(rv))
 }
 func (d NSDatePickerCell) SetLocale(value foundation.NSLocale) {
 	objc.Send[struct{}](d.ID, objc.Sel("setLocale:"), value)
@@ -430,8 +430,8 @@ func (d NSDatePickerCell) SetLocale(value foundation.NSLocale) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/timeZone
 func (d NSDatePickerCell) TimeZone() foundation.NSTimeZone {
-	rv := objc.Send[foundation.NSTimeZone](d.ID, objc.Sel("timeZone"))
-	return foundation.NSTimeZone(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("timeZone"))
+	return foundation.NSTimeZoneFromID(objc.ID(rv))
 }
 func (d NSDatePickerCell) SetTimeZone(value foundation.NSTimeZone) {
 	objc.Send[struct{}](d.ID, objc.Sel("setTimeZone:"), value)
@@ -446,8 +446,8 @@ func (d NSDatePickerCell) SetTimeZone(value foundation.NSTimeZone) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/minDate
 func (d NSDatePickerCell) MinDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](d.ID, objc.Sel("minDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("minDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (d NSDatePickerCell) SetMinDate(value foundation.NSDate) {
 	objc.Send[struct{}](d.ID, objc.Sel("setMinDate:"), value)
@@ -462,8 +462,8 @@ func (d NSDatePickerCell) SetMinDate(value foundation.NSDate) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/maxDate
 func (d NSDatePickerCell) MaxDate() foundation.NSDate {
-	rv := objc.Send[foundation.NSDate](d.ID, objc.Sel("maxDate"))
-	return foundation.NSDate(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("maxDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (d NSDatePickerCell) SetMaxDate(value foundation.NSDate) {
 	objc.Send[struct{}](d.ID, objc.Sel("setMaxDate:"), value)

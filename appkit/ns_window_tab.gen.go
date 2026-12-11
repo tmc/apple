@@ -190,8 +190,8 @@ func (w NSWindowTab) SetTitle(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowTab/attributedTitle
 func (w NSWindowTab) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](w.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }
 func (w NSWindowTab) SetAttributedTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](w.ID, objc.Sel("setAttributedTitle:"), value)

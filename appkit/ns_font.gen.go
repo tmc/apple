@@ -200,7 +200,7 @@ type INSFont interface {
 	// A Boolean value indicating whether all glyphs in the font have the same advancement.
 	IsFixedPitch() bool
 	// The string encoding that works best with the font.
-	MostCompatibleStringEncoding() uint
+	MostCompatibleStringEncoding() foundation.NSStringEncoding
 
 	// Topic: Getting Information About Glyphs
 
@@ -275,9 +275,9 @@ type INSFont interface {
 	// The x-height of the font.
 	XHeight() float64
 	// Returns the nominal spacing for the given glyph—the distance the current point moves after showing the glyph—accounting for the receiver’s size.
-	AdvancementForCGGlyph(glyph unsafe.Pointer) corefoundation.CGSize
+	AdvancementForCGGlyph(glyph coregraphics.CGGlyph) corefoundation.CGSize
 	// Returns the bounding rectangle for the specified glyph, scaled to the receiver’s size.
-	BoundingRectForCGGlyph(glyph unsafe.Pointer) corefoundation.CGRect
+	BoundingRectForCGGlyph(glyph coregraphics.CGGlyph) corefoundation.CGRect
 	// Returns an array of the advancements for the specified glyphs rendered by the receiver.
 	GetAdvancementsForCGGlyphsCount(advancements foundation.NSSizeArray, glyphs []coregraphics.CGGlyph, glyphCount uint)
 	// Returns an array of the bounding rectangles for the specified glyphs rendered by the receiver.
@@ -607,7 +607,7 @@ func (f NSFont) FontWithSize(fontSize float64) INSFont {
 // is either strictly horizontal or strictly vertical.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/advancement(forCGGlyph:)
-func (f NSFont) AdvancementForCGGlyph(glyph unsafe.Pointer) corefoundation.CGSize {
+func (f NSFont) AdvancementForCGGlyph(glyph coregraphics.CGGlyph) corefoundation.CGSize {
 	rv := objc.Send[corefoundation.CGSize](f.ID, objc.Sel("advancementForCGGlyph:"), glyph)
 	return corefoundation.CGSize(rv)
 }
@@ -623,7 +623,7 @@ func (f NSFont) AdvancementForCGGlyph(glyph unsafe.Pointer) corefoundation.CGSiz
 // font instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/boundingRect(forCGGlyph:)
-func (f NSFont) BoundingRectForCGGlyph(glyph unsafe.Pointer) corefoundation.CGRect {
+func (f NSFont) BoundingRectForCGGlyph(glyph coregraphics.CGGlyph) corefoundation.CGRect {
 	rv := objc.Send[corefoundation.CGRect](f.ID, objc.Sel("boundingRectForCGGlyph:"), glyph)
 	return corefoundation.CGRect(rv)
 }
@@ -1102,8 +1102,8 @@ func (f NSFont) PointSize() float64 {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/coveredCharacterSet
 func (f NSFont) CoveredCharacterSet() foundation.NSCharacterSet {
-	rv := objc.Send[foundation.NSCharacterSet](f.ID, objc.Sel("coveredCharacterSet"))
-	return foundation.NSCharacterSet(rv)
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("coveredCharacterSet"))
+	return foundation.NSCharacterSetFromID(objc.ID(rv))
 }
 
 // The font descriptor object for the font.
@@ -1159,9 +1159,9 @@ func (f NSFont) IsFixedPitch() bool {
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 // [data(using:)]: https://developer.apple.com/documentation/Foundation/NSString/data(using:)
 // [data(using:allowLossyConversion:)]: https://developer.apple.com/documentation/Foundation/NSString/data(using:allowLossyConversion:)
-func (f NSFont) MostCompatibleStringEncoding() uint {
-	rv := objc.Send[uint](f.ID, objc.Sel("mostCompatibleStringEncoding"))
-	return rv
+func (f NSFont) MostCompatibleStringEncoding() foundation.NSStringEncoding {
+	rv := objc.Send[foundation.NSStringEncoding](f.ID, objc.Sel("mostCompatibleStringEncoding"))
+	return foundation.NSStringEncoding(rv)
 }
 
 // The number of glyphs in the font.
@@ -1402,8 +1402,8 @@ func (f NSFont) MaximumAdvancement() corefoundation.CGSize {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/textTransform
 func (f NSFont) TextTransform() foundation.NSAffineTransform {
-	rv := objc.Send[foundation.NSAffineTransform](f.ID, objc.Sel("textTransform"))
-	return foundation.NSAffineTransform(rv)
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("textTransform"))
+	return foundation.NSAffineTransformFromID(objc.ID(rv))
 }
 
 // The baseline offset to use when drawing underlines with the font.

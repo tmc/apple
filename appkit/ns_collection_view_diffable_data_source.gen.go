@@ -264,8 +264,8 @@ func (c NSCollectionViewDiffableDataSource) ItemIdentifierForIndexPath(indexPath
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDiffableDataSourceReference/indexPath(forItemIdentifier:)
 func (c NSCollectionViewDiffableDataSource) IndexPathForItemIdentifier(identifier unsafe.Pointer) foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPathForItemIdentifier:"), identifier)
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPathForItemIdentifier:"), identifier)
+	return foundation.NSIndexPathFromID(rv)
 }
 
 // Returns a representation of the current state of the data in the collection

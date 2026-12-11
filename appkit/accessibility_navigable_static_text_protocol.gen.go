@@ -30,7 +30,7 @@ type NSAccessibilityNavigableStaticText interface {
 	// Returns the range of characters in the specified line.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityNavigableStaticText/accessibilityRange(forLine:)
-	AccessibilityRangeForLine(lineNumber int) foundation.NSRange
+	AccessibilityRangeForLine(lineNumber int) foundation.Range
 
 	// Returns the substring for the specified range.
 	//
@@ -99,9 +99,9 @@ func (o NSAccessibilityNavigableStaticTextObject) AccessibilityLineForIndex(inde
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityNavigableStaticText/accessibilityRange(forLine:)
-func (o NSAccessibilityNavigableStaticTextObject) AccessibilityRangeForLine(lineNumber int) foundation.NSRange {
+func (o NSAccessibilityNavigableStaticTextObject) AccessibilityRangeForLine(lineNumber int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityRangeForLine:"), lineNumber)
-	return rv
+	return foundation.Range(rv)
 }
 
 // Returns the substring for the specified range.
@@ -224,8 +224,8 @@ func (o NSAccessibilityNavigableStaticTextObject) AccessibilityValue() objective
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityStaticText/accessibilityAttributedString(for:)
 func (o NSAccessibilityNavigableStaticTextObject) AccessibilityAttributedStringForRange(range_ foundation.NSRange) foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // Returns the range of visible characters in the document.
@@ -242,7 +242,7 @@ func (o NSAccessibilityNavigableStaticTextObject) AccessibilityAttributedStringF
 // [NSWindow.AccessibilityVisibleCharacterRange] property.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityStaticText/accessibilityVisibleCharacterRange()
-func (o NSAccessibilityNavigableStaticTextObject) AccessibilityVisibleCharacterRange() foundation.NSRange {
+func (o NSAccessibilityNavigableStaticTextObject) AccessibilityVisibleCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return rv
+	return foundation.Range(rv)
 }

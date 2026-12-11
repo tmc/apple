@@ -296,8 +296,8 @@ func (d NSDataAsset) InitWithNameBundle(name NSDataAssetName, bundle foundation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDataAsset/data
 func (d NSDataAsset) Data() foundation.NSData {
-	rv := objc.Send[foundation.NSData](d.ID, objc.Sel("data"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("data"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // The name of the data set in the asset catalog.

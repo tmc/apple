@@ -4,6 +4,7 @@ package appkit
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
@@ -150,8 +151,8 @@ func (o NSTextViewDelegateObject) TextViewDraggedCellInRectEvent(view INSTextVie
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/undoManager(for:)
 func (o NSTextViewDelegateObject) UndoManagerForTextView(view INSTextView) foundation.UndoManager {
-	rv := objc.Send[foundation.NSUndoManager](o.ID, objc.Sel("undoManagerForTextView:"), view)
-	return foundation.UndoManager(rv)
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("undoManagerForTextView:"), view)
+	return foundation.NSUndoManagerFromID(rv)
 }
 
 // Returns the actual tooltip to display.
@@ -205,8 +206,8 @@ func (o NSTextViewDelegateObject) TextViewWillDisplayToolTipForCharacterAtIndex(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:urlForContentsOf:at:)
 func (o NSTextViewDelegateObject) TextViewURLForContentsOfTextAttachmentAtIndex(textView INSTextView, textAttachment INSTextAttachment, charIndex uint) foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](o.ID, objc.Sel("textView:URLForContentsOfTextAttachment:atIndex:"), textView, textAttachment, charIndex)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("textView:URLForContentsOfTextAttachment:atIndex:"), textView, textAttachment, charIndex)
+	return foundation.NSURLFromID(rv)
 }
 
 // Returns the actual range to select.
@@ -245,9 +246,9 @@ func (o NSTextViewDelegateObject) TextViewURLForContentsOfTextAttachmentAtIndex(
 // only a single selected range is set.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)
-func (o NSTextViewDelegateObject) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange {
+func (o NSTextViewDelegateObject) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("textView:willChangeSelectionFromCharacterRange:toCharacterRange:"), textView, oldSelectedCharRange, newSelectedCharRange)
-	return rv
+	return foundation.Range(rv)
 }
 
 // Returns the actual character ranges to select.
@@ -648,8 +649,8 @@ func (o NSTextViewDelegateObject) TextViewShouldSetSpellingStateRange(textView I
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willCheckTextIn:options:types:)
 //
 // [NSTextCheckingTypes]: https://developer.apple.com/documentation/Foundation/NSTextCheckingTypes
-func (o NSTextViewDelegateObject) TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes uint64) foundation.INSDictionary {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("textView:willCheckTextInRange:options:types:"), view, range_, options, checkingTypes)
+func (o NSTextViewDelegateObject) TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes *foundation.NSTextCheckingTypes) foundation.INSDictionary {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("textView:willCheckTextInRange:options:types:"), view, range_, options, unsafe.Pointer(checkingTypes))
 	return foundation.NSDictionaryFromID(rv)
 }
 
@@ -691,7 +692,7 @@ func (o NSTextViewDelegateObject) TextViewWillCheckTextInRangeOptionsTypes(view 
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
 //
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
-func (o NSTextViewDelegateObject) TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult {
+func (o NSTextViewDelegateObject) TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult {
 	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("textView:didCheckTextInRange:types:options:results:orthography:wordCount:"), view, range_, checkingTypes, options, objectivec.IObjectSliceToNSArray(results), orthography, wordCount)
 	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSTextCheckingResult {
 		return foundation.NSTextCheckingResultFromID(id)
@@ -952,7 +953,7 @@ type NSTextViewDelegateConfig struct {
 	// ShouldSelectCandidateAtIndex — Returns a Boolean value that indicates whether to select the text object at the index.
 	ShouldSelectCandidateAtIndex func(textView NSTextView, index uint) bool
 	// WillCheckTextInRangeOptionsTypes — Invoked to allow the delegate to modify the text checking process before it occurs.
-	WillCheckTextInRangeOptionsTypes func(view NSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes uint64) foundation.INSDictionary
+	WillCheckTextInRangeOptionsTypes func(view NSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes *foundation.NSTextCheckingTypes) foundation.INSDictionary
 	// WillShowSharingServicePickerForItems — Returns a sharing service picker for the current selection.
 	WillShowSharingServicePickerForItems func(textView NSTextView, servicePicker NSSharingServicePicker, items foundation.INSArray) NSSharingServicePicker
 	// MenuForEventAtIndex — Allows delegate to control the context menu returned by the text view.
@@ -1198,7 +1199,7 @@ func NewNSTextViewDelegate(config NSTextViewDelegateConfig) NSTextViewDelegateOb
 		fn := config.WillCheckTextInRangeOptionsTypes
 		methods = append(methods, objc.MethodDef{
 			Cmd: objc.RegisterName("textView:willCheckTextInRange:options:types:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, viewID objc.ID, range_ foundation.NSRange, optionsID objc.ID, checkingTypes uint64) objc.ID {
+			Fn: func(self objc.ID, _cmd objc.SEL, viewID objc.ID, range_ foundation.NSRange, optionsID objc.ID, checkingTypes *foundation.NSTextCheckingTypes) objc.ID {
 				// Names which delegate was running if a panic unwinds out of
 				// it. The frames between here and the Objective-C caller are
 				// runtime and purego dispatch, so without this the traceback

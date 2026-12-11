@@ -250,8 +250,8 @@ func (t NSTreeNode) RepresentedObject() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeNode/indexPath
 func (t NSTreeNode) IndexPath() foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](t.ID, objc.Sel("indexPath"))
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("indexPath"))
+	return foundation.NSIndexPathFromID(objc.ID(rv))
 }
 
 // A Boolean that indicates whether the receiver is a leaf node.

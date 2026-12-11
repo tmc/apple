@@ -82,8 +82,8 @@ func (o NSTextCheckingClientObject) AddAnnotationsRange(annotations foundation.I
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingClient/annotatedSubstring(forProposedRange:actualRange:)
 func (o NSTextCheckingClientObject) AnnotatedSubstringForProposedRangeActualRange(range_ foundation.NSRange, actualRange foundation.NSRangePointer) foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("annotatedSubstringForProposedRange:actualRange:"), range_, actualRange)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("annotatedSubstringForProposedRange:actualRange:"), range_, actualRange)
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingClient/candidateListTouchBarItem()
@@ -149,9 +149,9 @@ func (o NSTextCheckingClientObject) HasMarkedText() bool {
 // is 0 if and only if [HasMarkedText] returns false.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/markedRange()
-func (o NSTextCheckingClientObject) MarkedRange() foundation.NSRange {
+func (o NSTextCheckingClientObject) MarkedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("markedRange"))
-	return rv
+	return foundation.Range(rv)
 }
 
 // Returns the range of selected text.
@@ -166,9 +166,9 @@ func (o NSTextCheckingClientObject) MarkedRange() foundation.NSRange {
 // storage, that is, from 0 to the document length.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/selectedRange()
-func (o NSTextCheckingClientObject) SelectedRange() foundation.NSRange {
+func (o NSTextCheckingClientObject) SelectedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("selectedRange"))
-	return rv
+	return foundation.Range(rv)
 }
 
 // Replaces a specified range in the receiver’s text storage with the given
@@ -224,9 +224,9 @@ func (o NSTextCheckingClientObject) UnmarkText() {
 // string constants representing standard attributes.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/validAttributesForMarkedText()
-func (o NSTextCheckingClientObject) ValidAttributesForMarkedText() []string {
-	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("validAttributesForMarkedText"))
-	return objc.ConvertSliceToStrings(rv)
+func (o NSTextCheckingClientObject) ValidAttributesForMarkedText() foundation.INSArray {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("validAttributesForMarkedText"))
+	return foundation.NSArrayFromID(rv)
 }
 
 // Returns an attributed string derived from the given range in the
@@ -253,8 +253,8 @@ func (o NSTextCheckingClientObject) ValidAttributesForMarkedText() []string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/attributedSubstring(forProposedRange:actualRange:)
 func (o NSTextCheckingClientObject) AttributedSubstringForProposedRangeActualRange(range_ foundation.NSRange, actualRange foundation.NSRangePointer) foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("attributedSubstringForProposedRange:actualRange:"), range_, actualRange)
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("attributedSubstringForProposedRange:actualRange:"), range_, actualRange)
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // Inserts the given string into the receiver, replacing the specified
@@ -380,8 +380,8 @@ func (o NSTextCheckingClientObject) SupportsAdaptiveImageGlyph() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/attributedString()
 func (o NSTextCheckingClientObject) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("attributedString"))
-	return rv
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedStringFromID(rv)
 }
 
 // Returns the baseline position of a given character relative to the origin

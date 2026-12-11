@@ -61,8 +61,8 @@ func NSDatePickerCellDelegateObjectFromID(id objc.ID) NSDatePickerCellDelegateOb
 // that the new values are within the appropriate range.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCellDelegate/datePickerCell(_:validateProposedDateValue:timeInterval:)
-func (o NSDatePickerCellDelegateObject) DatePickerCellValidateProposedDateValueTimeInterval(datePickerCell INSDatePickerCell, proposedDateValue *foundation.NSDate, proposedTimeInterval foundation.NSTimeInterval) {
-	objc.Send[struct{}](o.ID, objc.Sel("datePickerCell:validateProposedDateValue:timeInterval:"), datePickerCell, unsafe.Pointer(proposedDateValue), proposedTimeInterval)
+func (o NSDatePickerCellDelegateObject) DatePickerCellValidateProposedDateValueTimeInterval(datePickerCell INSDatePickerCell, proposedDateValue *foundation.NSDate, proposedTimeInterval *foundation.NSTimeInterval) {
+	objc.Send[struct{}](o.ID, objc.Sel("datePickerCell:validateProposedDateValue:timeInterval:"), datePickerCell, unsafe.Pointer(proposedDateValue), unsafe.Pointer(proposedTimeInterval))
 }
 
 // NSDatePickerCellDelegateConfig holds optional typed callbacks for [NSDatePickerCellDelegate] methods.
@@ -77,7 +77,7 @@ type NSDatePickerCellDelegateConfig struct {
 
 	// Content Validation
 	// DatePickerCellValidateProposedDateValueTimeInterval — The delegate receives this message each time the user attempts to change the receiver’s value, allowing the delegate the opportunity to override the change.
-	DatePickerCellValidateProposedDateValueTimeInterval func(datePickerCell NSDatePickerCell, proposedDateValue *foundation.NSDate, proposedTimeInterval foundation.NSTimeInterval)
+	DatePickerCellValidateProposedDateValueTimeInterval func(datePickerCell NSDatePickerCell, proposedDateValue *foundation.NSDate, proposedTimeInterval *foundation.NSTimeInterval)
 }
 
 // NewNSDatePickerCellDelegate creates an Objective-C object implementing the [NSDatePickerCellDelegate] protocol.
@@ -102,7 +102,7 @@ func NewNSDatePickerCellDelegate(config NSDatePickerCellDelegateConfig) NSDatePi
 		fn := config.DatePickerCellValidateProposedDateValueTimeInterval
 		methods = append(methods, objc.MethodDef{
 			Cmd: objc.RegisterName("datePickerCell:validateProposedDateValue:timeInterval:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, datePickerCellID objc.ID, proposedDateValue *foundation.NSDate, proposedTimeInterval foundation.NSTimeInterval) {
+			Fn: func(self objc.ID, _cmd objc.SEL, datePickerCellID objc.ID, proposedDateValueID objc.ID, proposedTimeInterval *foundation.NSTimeInterval) {
 				// Names which delegate was running if a panic unwinds out of
 				// it. The frames between here and the Objective-C caller are
 				// runtime and purego dispatch, so without this the traceback
@@ -115,6 +115,8 @@ func NewNSDatePickerCellDelegate(config NSDatePickerCellDelegateConfig) NSDatePi
 					}
 				}()
 				datePickerCell := NSDatePickerCellFromID(datePickerCellID)
+				proposedDateValueValue := foundation.NSDateFromID(proposedDateValueID)
+				proposedDateValue := &proposedDateValueValue
 				fn(datePickerCell, proposedDateValue, proposedTimeInterval)
 				_delegateDone = true
 			},

@@ -134,7 +134,7 @@ type INSTextCheckingController interface {
 
 	ChangeSpelling(sender objectivec.IObject)
 	CheckSpelling(sender objectivec.IObject)
-	CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary)
+	CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary)
 	CheckTextInDocument(sender objectivec.IObject)
 	CheckTextInSelection(sender objectivec.IObject)
 	ConsiderTextCheckingForRange(range_ foundation.NSRange)
@@ -199,7 +199,7 @@ func (t NSTextCheckingController) CheckSpelling(sender objectivec.IObject) {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/checkText(in:types:options:)
-func (t NSTextCheckingController) CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary) {
+func (t NSTextCheckingController) CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary) {
 	objc.Send[struct{}](t.ID, objc.Sel("checkTextInRange:types:options:"), range_, checkingTypes, options)
 }
 

@@ -157,6 +157,6 @@ func (f NSFontAssetRequest) DownloadedFontDescriptors() []NSFontDescriptor {
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/progress
 func (f NSFontAssetRequest) Progress() foundation.Progress {
-	rv := objc.Send[foundation.NSProgress](f.ID, objc.Sel("progress"))
-	return foundation.Progress(rv)
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("progress"))
+	return foundation.ProgressFromID(objc.ID(rv))
 }

@@ -335,7 +335,7 @@ type INSEvent interface {
 	// The event location in the base coordinate system of the associated window.
 	LocationInWindow() corefoundation.CGPoint
 	// The time when the event occurred in seconds since system startup.
-	Timestamp() foundation.NSTimeInterval
+	Timestamp() foundation.TimeInterval
 	// The window object associated with the event.
 	Window() INSWindow
 	// The identifier for the window device associated with the event.
@@ -1198,9 +1198,9 @@ func (e NSEvent) LocationInWindow() corefoundation.CGPoint {
 // The time when the event occurred in seconds since system startup.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/timestamp
-func (e NSEvent) Timestamp() foundation.NSTimeInterval {
+func (e NSEvent) Timestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](e.ID, objc.Sel("timestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The window object associated with the event.
@@ -1262,7 +1262,7 @@ func (e NSEvent) EventRef() unsafe.Pointer {
 //
 // [CGEvent]: https://developer.apple.com/documentation/CoreGraphics/CGEvent
 func (e NSEvent) CGEvent() coregraphics.CGEvent {
-	rv := objc.Send[coregraphics.CGEvent](e.ID, objc.Sel("CGEvent"))
+	rv := objc.Send[coregraphics.CGEventRef](e.ID, objc.Sel("CGEvent"))
 	return coregraphics.CGEvent(rv)
 }
 

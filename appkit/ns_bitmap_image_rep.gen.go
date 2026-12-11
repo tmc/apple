@@ -1112,8 +1112,8 @@ func (b NSBitmapImageRep) GetBitmapDataPlanes(data *byte) {
 // [NSBadBitmapParametersException]: https://developer.apple.com/documentation/AppKit/NSBadBitmapParametersException
 // [NSTIFFException]: https://developer.apple.com/documentation/AppKit/NSTIFFException
 func (b NSBitmapImageRep) TIFFRepresentationUsingCompressionFactor(comp NSTIFFCompression, factor float32) foundation.NSData {
-	rv := objc.Send[foundation.NSData](b.ID, objc.Sel("TIFFRepresentationUsingCompression:factor:"), comp, factor)
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("TIFFRepresentationUsingCompression:factor:"), comp, factor)
+	return foundation.NSDataFromID(rv)
 }
 
 // Formats the bitmap representation’s image data using the specified
@@ -1141,8 +1141,8 @@ func (b NSBitmapImageRep) TIFFRepresentationUsingCompressionFactor(comp NSTIFFCo
 // [NSPNGFileType]: https://developer.apple.com/documentation/AppKit/NSPNGFileType
 // [NSTIFFFileType]: https://developer.apple.com/documentation/AppKit/NSTIFFFileType
 func (b NSBitmapImageRep) RepresentationUsingTypeProperties(storageType NSBitmapImageFileType, properties foundation.INSDictionary) foundation.NSData {
-	rv := objc.Send[foundation.NSData](b.ID, objc.Sel("representationUsingType:properties:"), storageType, properties)
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("representationUsingType:properties:"), storageType, properties)
+	return foundation.NSDataFromID(rv)
 }
 
 // Tests whether the bitmap image representation can be compressed by the
@@ -1499,8 +1499,8 @@ func (_NSBitmapImageRepClass NSBitmapImageRepClass) ImageRepsWithData(data found
 // [NSBadBitmapParametersException]: https://developer.apple.com/documentation/AppKit/NSBadBitmapParametersException
 // [NSTIFFException]: https://developer.apple.com/documentation/AppKit/NSTIFFException
 func (_NSBitmapImageRepClass NSBitmapImageRepClass) TIFFRepresentationOfImageRepsInArray(array []NSImageRep) foundation.NSData {
-	rv := objc.Send[foundation.NSData](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("TIFFRepresentationOfImageRepsInArray:"), objectivec.IObjectSliceToNSArray(array))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("TIFFRepresentationOfImageRepsInArray:"), objectivec.IObjectSliceToNSArray(array))
+	return foundation.NSDataFromID(rv)
 }
 
 // Returns a TIFF representation of the specified images using the specified
@@ -1534,8 +1534,8 @@ func (_NSBitmapImageRepClass NSBitmapImageRepClass) TIFFRepresentationOfImageRep
 // [NSBadBitmapParametersException]: https://developer.apple.com/documentation/AppKit/NSBadBitmapParametersException
 // [NSTIFFException]: https://developer.apple.com/documentation/AppKit/NSTIFFException
 func (_NSBitmapImageRepClass NSBitmapImageRepClass) TIFFRepresentationOfImageRepsInArrayUsingCompressionFactor(array []NSImageRep, comp NSTIFFCompression, factor float32) foundation.NSData {
-	rv := objc.Send[foundation.NSData](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("TIFFRepresentationOfImageRepsInArray:usingCompression:factor:"), objectivec.IObjectSliceToNSArray(array), comp, factor)
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("TIFFRepresentationOfImageRepsInArray:usingCompression:factor:"), objectivec.IObjectSliceToNSArray(array), comp, factor)
+	return foundation.NSDataFromID(rv)
 }
 
 // Formats the specified bitmap images using the specified storage type and
@@ -1560,8 +1560,8 @@ func (_NSBitmapImageRepClass NSBitmapImageRepClass) TIFFRepresentationOfImageRep
 //
 // [NSBitmapImageRep.FileType]: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/FileType
 func (_NSBitmapImageRepClass NSBitmapImageRepClass) RepresentationOfImageRepsInArrayUsingTypeProperties(imageReps []NSImageRep, storageType NSBitmapImageFileType, properties foundation.INSDictionary) foundation.NSData {
-	rv := objc.Send[foundation.NSData](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("representationOfImageRepsInArray:usingType:properties:"), objectivec.IObjectSliceToNSArray(imageReps), storageType, properties)
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("representationOfImageRepsInArray:usingType:properties:"), objectivec.IObjectSliceToNSArray(imageReps), storageType, properties)
+	return foundation.NSDataFromID(rv)
 }
 
 // Returns by indirection an array of all available compression types that can
@@ -1776,8 +1776,8 @@ func (b NSBitmapImageRep) BitmapData() string {
 // [NSBadBitmapParametersException]: https://developer.apple.com/documentation/AppKit/NSBadBitmapParametersException
 // [NSTIFFException]: https://developer.apple.com/documentation/AppKit/NSTIFFException
 func (b NSBitmapImageRep) TIFFRepresentation() foundation.NSData {
-	rv := objc.Send[foundation.NSData](b.ID, objc.Sel("TIFFRepresentation"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("TIFFRepresentation"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // A Core Graphics image object based on the bitmap image representation’s

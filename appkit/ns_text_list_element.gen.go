@@ -287,6 +287,6 @@ func (t NSTextListElement) MarkerAttributes() foundation.INSDictionary {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextListElement/contents
 func (t NSTextListElement) Contents() foundation.NSAttributedString {
-	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("contents"))
-	return foundation.NSAttributedString(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("contents"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
 }

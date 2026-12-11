@@ -233,6 +233,6 @@ func (p NSPDFImageRep) PageCount() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPDFImageRep/pdfRepresentation
 func (p NSPDFImageRep) PDFRepresentation() foundation.NSData {
-	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("PDFRepresentation"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("PDFRepresentation"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }

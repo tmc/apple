@@ -123,8 +123,8 @@ type INSTokenField interface {
 	// Topic: Configuring the Completion Delay
 
 	// The receiver’s completion delay.
-	CompletionDelay() foundation.NSTimeInterval
-	SetCompletionDelay(value foundation.NSTimeInterval)
+	CompletionDelay() foundation.TimeInterval
+	SetCompletionDelay(value foundation.TimeInterval)
 }
 
 // Init initializes the instance.
@@ -283,8 +283,8 @@ func (t NSTokenField) SetTokenStyle(value NSTokenStyle) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenField/tokenizingCharacterSet
 func (t NSTokenField) TokenizingCharacterSet() foundation.NSCharacterSet {
-	rv := objc.Send[foundation.NSCharacterSet](t.ID, objc.Sel("tokenizingCharacterSet"))
-	return foundation.NSCharacterSet(rv)
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("tokenizingCharacterSet"))
+	return foundation.NSCharacterSetFromID(objc.ID(rv))
 }
 func (t NSTokenField) SetTokenizingCharacterSet(value foundation.NSCharacterSet) {
 	objc.Send[struct{}](t.ID, objc.Sel("setTokenizingCharacterSet:"), value)
@@ -293,11 +293,11 @@ func (t NSTokenField) SetTokenizingCharacterSet(value foundation.NSCharacterSet)
 // The receiver’s completion delay.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenField/completionDelay
-func (t NSTokenField) CompletionDelay() foundation.NSTimeInterval {
+func (t NSTokenField) CompletionDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("completionDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (t NSTokenField) SetCompletionDelay(value foundation.NSTimeInterval) {
+func (t NSTokenField) SetCompletionDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](t.ID, objc.Sel("setCompletionDelay:"), value)
 }
 
@@ -309,8 +309,8 @@ func (t NSTokenField) SetCompletionDelay(value foundation.NSTimeInterval) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenField/defaultTokenizingCharacterSet
 func (_NSTokenFieldClass NSTokenFieldClass) DefaultTokenizingCharacterSet() foundation.NSCharacterSet {
-	rv := objc.Send[foundation.NSCharacterSet](objc.ID(_NSTokenFieldClass.class), objc.Sel("defaultTokenizingCharacterSet"))
-	return foundation.NSCharacterSet(rv)
+	rv := objc.Send[objc.ID](objc.ID(_NSTokenFieldClass.class), objc.Sel("defaultTokenizingCharacterSet"))
+	return foundation.NSCharacterSetFromID(objc.ID(rv))
 }
 
 // Returns the default completion delay.
