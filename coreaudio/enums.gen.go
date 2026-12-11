@@ -173,18 +173,18 @@ func (e CATapMuteBehavior) String() string {
 	}
 }
 
-type KAudioAggregateDeviceClassI uint32
+type KAudioAggregateDeviceClass uint32
 
 const (
-	KAudioAggregateDeviceClassID KAudioAggregateDeviceClassI = 'a'<<24 | 'a'<<16 | 'g'<<8 | 'g' // 'aagg'
+	KAudioAggregateDeviceClassID KAudioAggregateDeviceClass = 'a'<<24 | 'a'<<16 | 'g'<<8 | 'g' // 'aagg'
 )
 
-func (e KAudioAggregateDeviceClassI) String() string {
+func (e KAudioAggregateDeviceClass) String() string {
 	switch e {
 	case KAudioAggregateDeviceClassID:
 		return "KAudioAggregateDeviceClassID"
 	default:
-		return fmt.Sprintf("KAudioAggregateDeviceClassI(%d)", e)
+		return fmt.Sprintf("KAudioAggregateDeviceClass(%d)", e)
 	}
 }
 
@@ -264,25 +264,25 @@ func (e KAudioAggregateDriftCompensation) String() string {
 	}
 }
 
-type KAudioBooleanControlClassID uint32
+type KAudioBooleanControlClassIDConstants uint32
 
 const (
-	KAudioBooleanControlClassIDValue KAudioBooleanControlClassID = 't'<<24 | 'o'<<16 | 'g'<<8 | 'l' // 'togl'
-	KAudioClipLightControlClassID    KAudioBooleanControlClassID = 'c'<<24 | 'l'<<16 | 'i'<<8 | 'p' // 'clip'
-	KAudioJackControlClassID         KAudioBooleanControlClassID = 'j'<<24 | 'a'<<16 | 'c'<<8 | 'k' // 'jack'
-	KAudioLFEMuteControlClassID      KAudioBooleanControlClassID = 's'<<24 | 'u'<<16 | 'b'<<8 | 'm' // 'subm'
-	KAudioListenbackControlClassID   KAudioBooleanControlClassID = 'l'<<24 | 's'<<16 | 'n'<<8 | 'b' // 'lsnb'
-	KAudioMuteControlClassID         KAudioBooleanControlClassID = 'm'<<24 | 'u'<<16 | 't'<<8 | 'e' // 'mute'
-	KAudioPhantomPowerControlClassID KAudioBooleanControlClassID = 'p'<<24 | 'h'<<16 | 'a'<<8 | 'n' // 'phan'
-	KAudioPhaseInvertControlClassID  KAudioBooleanControlClassID = 'p'<<24 | 'h'<<16 | 's'<<8 | 'i' // 'phsi'
-	KAudioSoloControlClassID         KAudioBooleanControlClassID = 's'<<24 | 'o'<<16 | 'l'<<8 | 'o' // 'solo'
-	KAudioTalkbackControlClassID     KAudioBooleanControlClassID = 't'<<24 | 'a'<<16 | 'l'<<8 | 'b' // 'talb'
+	KAudioBooleanControlClassID      KAudioBooleanControlClassIDConstants = 't'<<24 | 'o'<<16 | 'g'<<8 | 'l' // 'togl'
+	KAudioClipLightControlClassID    KAudioBooleanControlClassIDConstants = 'c'<<24 | 'l'<<16 | 'i'<<8 | 'p' // 'clip'
+	KAudioJackControlClassID         KAudioBooleanControlClassIDConstants = 'j'<<24 | 'a'<<16 | 'c'<<8 | 'k' // 'jack'
+	KAudioLFEMuteControlClassID      KAudioBooleanControlClassIDConstants = 's'<<24 | 'u'<<16 | 'b'<<8 | 'm' // 'subm'
+	KAudioListenbackControlClassID   KAudioBooleanControlClassIDConstants = 'l'<<24 | 's'<<16 | 'n'<<8 | 'b' // 'lsnb'
+	KAudioMuteControlClassID         KAudioBooleanControlClassIDConstants = 'm'<<24 | 'u'<<16 | 't'<<8 | 'e' // 'mute'
+	KAudioPhantomPowerControlClassID KAudioBooleanControlClassIDConstants = 'p'<<24 | 'h'<<16 | 'a'<<8 | 'n' // 'phan'
+	KAudioPhaseInvertControlClassID  KAudioBooleanControlClassIDConstants = 'p'<<24 | 'h'<<16 | 's'<<8 | 'i' // 'phsi'
+	KAudioSoloControlClassID         KAudioBooleanControlClassIDConstants = 's'<<24 | 'o'<<16 | 'l'<<8 | 'o' // 'solo'
+	KAudioTalkbackControlClassID     KAudioBooleanControlClassIDConstants = 't'<<24 | 'a'<<16 | 'l'<<8 | 'b' // 'talb'
 )
 
-func (e KAudioBooleanControlClassID) String() string {
+func (e KAudioBooleanControlClassIDConstants) String() string {
 	switch e {
-	case KAudioBooleanControlClassIDValue:
-		return "KAudioBooleanControlClassIDValue"
+	case KAudioBooleanControlClassID:
+		return "KAudioBooleanControlClassID"
 	case KAudioClipLightControlClassID:
 		return "KAudioClipLightControlClassID"
 	case KAudioJackControlClassID:
@@ -302,7 +302,7 @@ func (e KAudioBooleanControlClassID) String() string {
 	case KAudioTalkbackControlClassID:
 		return "KAudioTalkbackControlClassID"
 	default:
-		return fmt.Sprintf("KAudioBooleanControlClassID(%d)", e)
+		return fmt.Sprintf("KAudioBooleanControlClassIDConstants(%d)", e)
 	}
 }
 
@@ -321,33 +321,33 @@ func (e KAudioBooleanControlProperty) String() string {
 	}
 }
 
-type KAudioBootChimeVolumeControlClassI uint32
+type KAudioBootChimeVolumeControlClass uint32
 
 const (
-	KAudioBootChimeVolumeControlClassID KAudioBootChimeVolumeControlClassI = 'p'<<24 | 'r'<<16 | 'a'<<8 | 'm' // 'pram'
+	KAudioBootChimeVolumeControlClassID KAudioBootChimeVolumeControlClass = 'p'<<24 | 'r'<<16 | 'a'<<8 | 'm' // 'pram'
 )
 
-func (e KAudioBootChimeVolumeControlClassI) String() string {
+func (e KAudioBootChimeVolumeControlClass) String() string {
 	switch e {
 	case KAudioBootChimeVolumeControlClassID:
 		return "KAudioBootChimeVolumeControlClassID"
 	default:
-		return fmt.Sprintf("KAudioBootChimeVolumeControlClassI(%d)", e)
+		return fmt.Sprintf("KAudioBootChimeVolumeControlClass(%d)", e)
 	}
 }
 
-type KAudioBoxClassI uint32
+type KAudioBoxClass uint32
 
 const (
-	KAudioBoxClassID KAudioBoxClassI = 'a'<<24 | 'b'<<16 | 'o'<<8 | 'x' // 'abox'
+	KAudioBoxClassID KAudioBoxClass = 'a'<<24 | 'b'<<16 | 'o'<<8 | 'x' // 'abox'
 )
 
-func (e KAudioBoxClassI) String() string {
+func (e KAudioBoxClass) String() string {
 	switch e {
 	case KAudioBoxClassID:
 		return "KAudioBoxClassID"
 	default:
-		return fmt.Sprintf("KAudioBoxClassI(%d)", e)
+		return fmt.Sprintf("KAudioBoxClass(%d)", e)
 	}
 }
 
@@ -393,18 +393,18 @@ func (e KAudioBoxProperty) String() string {
 	}
 }
 
-type KAudioClockDeviceClassI uint32
+type KAudioClockDeviceClass uint32
 
 const (
-	KAudioClockDeviceClassID KAudioClockDeviceClassI = 'a'<<24 | 'c'<<16 | 'l'<<8 | 'k' // 'aclk'
+	KAudioClockDeviceClassID KAudioClockDeviceClass = 'a'<<24 | 'c'<<16 | 'l'<<8 | 'k' // 'aclk'
 )
 
-func (e KAudioClockDeviceClassI) String() string {
+func (e KAudioClockDeviceClass) String() string {
 	switch e {
 	case KAudioClockDeviceClassID:
 		return "KAudioClockDeviceClassID"
 	default:
-		return fmt.Sprintf("KAudioClockDeviceClassI(%d)", e)
+		return fmt.Sprintf("KAudioClockDeviceClass(%d)", e)
 	}
 }
 
@@ -477,89 +477,102 @@ func (e KAudioClockSourceItemKind) String() string {
 	}
 }
 
-type KAudioControlClassI uint32
+type KAudioControlClass uint32
 
 const (
-	KAudioControlClassID KAudioControlClassI = 'a'<<24 | 'c'<<16 | 't'<<8 | 'l' // 'actl'
+	KAudioControlClassID KAudioControlClass = 'a'<<24 | 'c'<<16 | 't'<<8 | 'l' // 'actl'
 )
 
-func (e KAudioControlClassI) String() string {
+func (e KAudioControlClass) String() string {
 	switch e {
 	case KAudioControlClassID:
 		return "KAudioControlClassID"
 	default:
-		return fmt.Sprintf("KAudioControlClassI(%d)", e)
+		return fmt.Sprintf("KAudioControlClass(%d)", e)
 	}
 }
 
-type KAudioControlPropertyScope uint32
+type KAudioControlPropertyScopeConstants uint32
 
 const (
-	KAudioControlPropertyElement    KAudioControlPropertyScope = 'c'<<24 | 'e'<<16 | 'l'<<8 | 'm' // 'celm'
-	KAudioControlPropertyScopeValue KAudioControlPropertyScope = 'c'<<24 | 's'<<16 | 'c'<<8 | 'p' // 'cscp'
+	KAudioControlPropertyElement KAudioControlPropertyScopeConstants = 'c'<<24 | 'e'<<16 | 'l'<<8 | 'm' // 'celm'
+	KAudioControlPropertyScope   KAudioControlPropertyScopeConstants = 'c'<<24 | 's'<<16 | 'c'<<8 | 'p' // 'cscp'
 )
 
-func (e KAudioControlPropertyScope) String() string {
+func (e KAudioControlPropertyScopeConstants) String() string {
 	switch e {
 	case KAudioControlPropertyElement:
 		return "KAudioControlPropertyElement"
-	case KAudioControlPropertyScopeValue:
-		return "KAudioControlPropertyScopeValue"
+	case KAudioControlPropertyScope:
+		return "KAudioControlPropertyScope"
 	default:
-		return fmt.Sprintf("KAudioControlPropertyScope(%d)", e)
+		return fmt.Sprintf("KAudioControlPropertyScopeConstants(%d)", e)
 	}
 }
 
-const KAudioControlPropertyVariant uint32 = 'c'<<24 | 'v'<<16 | 'a'<<8 | 'r' // 'cvar'
-
-type KAudioDeviceClassI uint32
+type KAudioControlPropertyVariantConstants uint32
 
 const (
-	KAudioDeviceClassID KAudioDeviceClassI = 'a'<<24 | 'd'<<16 | 'e'<<8 | 'v' // 'adev'
+	KAudioControlPropertyVariant KAudioControlPropertyVariantConstants = 'c'<<24 | 'v'<<16 | 'a'<<8 | 'r' // 'cvar'
 )
 
-func (e KAudioDeviceClassI) String() string {
+func (e KAudioControlPropertyVariantConstants) String() string {
+	switch e {
+	case KAudioControlPropertyVariant:
+		return "KAudioControlPropertyVariant"
+	default:
+		return fmt.Sprintf("KAudioControlPropertyVariantConstants(%d)", e)
+	}
+}
+
+type KAudioDeviceClass uint32
+
+const (
+	KAudioDeviceClassID KAudioDeviceClass = 'a'<<24 | 'd'<<16 | 'e'<<8 | 'v' // 'adev'
+)
+
+func (e KAudioDeviceClass) String() string {
 	switch e {
 	case KAudioDeviceClassID:
 		return "KAudioDeviceClassID"
 	default:
-		return fmt.Sprintf("KAudioDeviceClassI(%d)", e)
+		return fmt.Sprintf("KAudioDeviceClass(%d)", e)
 	}
 }
 
-type KAudioDevicePropertyConfigurationApplication uint32
+type KAudioDevicePropertyConfigurationApplicationConstants uint32
 
 const (
-	KAudioDevicePropertyAvailableNominalSampleRates    KAudioDevicePropertyConfigurationApplication = 'n'<<24 | 's'<<16 | 'r'<<8 | '#' // 'nsr#'
-	KAudioDevicePropertyClockDomain                    KAudioDevicePropertyConfigurationApplication = 'c'<<24 | 'l'<<16 | 'k'<<8 | 'd' // 'clkd'
-	KAudioDevicePropertyConfigurationApplicationValue  KAudioDevicePropertyConfigurationApplication = 'c'<<24 | 'a'<<16 | 'p'<<8 | 'p' // 'capp'
-	KAudioDevicePropertyDeviceCanBeDefaultDevice       KAudioDevicePropertyConfigurationApplication = 'd'<<24 | 'f'<<16 | 'l'<<8 | 't' // 'dflt'
-	KAudioDevicePropertyDeviceCanBeDefaultSystemDevice KAudioDevicePropertyConfigurationApplication = 's'<<24 | 'f'<<16 | 'l'<<8 | 't' // 'sflt'
-	KAudioDevicePropertyDeviceIsAlive                  KAudioDevicePropertyConfigurationApplication = 'l'<<24 | 'i'<<16 | 'v'<<8 | 'n' // 'livn'
-	KAudioDevicePropertyDeviceIsRunning                KAudioDevicePropertyConfigurationApplication = 'g'<<24 | 'o'<<16 | 'i'<<8 | 'n' // 'goin'
-	KAudioDevicePropertyDeviceUID                      KAudioDevicePropertyConfigurationApplication = 'u'<<24 | 'i'<<16 | 'd'<<8 | ' ' // 'uid '
-	KAudioDevicePropertyIcon                           KAudioDevicePropertyConfigurationApplication = 'i'<<24 | 'c'<<16 | 'o'<<8 | 'n' // 'icon'
-	KAudioDevicePropertyIsHidden                       KAudioDevicePropertyConfigurationApplication = 'h'<<24 | 'i'<<16 | 'd'<<8 | 'n' // 'hidn'
-	KAudioDevicePropertyLatency                        KAudioDevicePropertyConfigurationApplication = 'l'<<24 | 't'<<16 | 'n'<<8 | 'c' // 'ltnc'
-	KAudioDevicePropertyModelUID                       KAudioDevicePropertyConfigurationApplication = 'm'<<24 | 'u'<<16 | 'i'<<8 | 'd' // 'muid'
-	KAudioDevicePropertyNominalSampleRate              KAudioDevicePropertyConfigurationApplication = 'n'<<24 | 's'<<16 | 'r'<<8 | 't' // 'nsrt'
-	KAudioDevicePropertyPreferredChannelLayout         KAudioDevicePropertyConfigurationApplication = 's'<<24 | 'r'<<16 | 'n'<<8 | 'd' // 'srnd'
-	KAudioDevicePropertyPreferredChannelsForStereo     KAudioDevicePropertyConfigurationApplication = 'd'<<24 | 'c'<<16 | 'h'<<8 | '2' // 'dch2'
-	KAudioDevicePropertyRelatedDevices                 KAudioDevicePropertyConfigurationApplication = 'a'<<24 | 'k'<<16 | 'i'<<8 | 'n' // 'akin'
-	KAudioDevicePropertySafetyOffset                   KAudioDevicePropertyConfigurationApplication = 's'<<24 | 'a'<<16 | 'f'<<8 | 't' // 'saft'
-	KAudioDevicePropertyStreams                        KAudioDevicePropertyConfigurationApplication = 's'<<24 | 't'<<16 | 'm'<<8 | '#' // 'stm#'
-	KAudioDevicePropertyTransportType                  KAudioDevicePropertyConfigurationApplication = 't'<<24 | 'r'<<16 | 'a'<<8 | 'n' // 'tran'
-	KAudioObjectPropertyControlList                    KAudioDevicePropertyConfigurationApplication = 'c'<<24 | 't'<<16 | 'r'<<8 | 'l' // 'ctrl'
+	KAudioDevicePropertyAvailableNominalSampleRates    KAudioDevicePropertyConfigurationApplicationConstants = 'n'<<24 | 's'<<16 | 'r'<<8 | '#' // 'nsr#'
+	KAudioDevicePropertyClockDomain                    KAudioDevicePropertyConfigurationApplicationConstants = 'c'<<24 | 'l'<<16 | 'k'<<8 | 'd' // 'clkd'
+	KAudioDevicePropertyConfigurationApplication       KAudioDevicePropertyConfigurationApplicationConstants = 'c'<<24 | 'a'<<16 | 'p'<<8 | 'p' // 'capp'
+	KAudioDevicePropertyDeviceCanBeDefaultDevice       KAudioDevicePropertyConfigurationApplicationConstants = 'd'<<24 | 'f'<<16 | 'l'<<8 | 't' // 'dflt'
+	KAudioDevicePropertyDeviceCanBeDefaultSystemDevice KAudioDevicePropertyConfigurationApplicationConstants = 's'<<24 | 'f'<<16 | 'l'<<8 | 't' // 'sflt'
+	KAudioDevicePropertyDeviceIsAlive                  KAudioDevicePropertyConfigurationApplicationConstants = 'l'<<24 | 'i'<<16 | 'v'<<8 | 'n' // 'livn'
+	KAudioDevicePropertyDeviceIsRunning                KAudioDevicePropertyConfigurationApplicationConstants = 'g'<<24 | 'o'<<16 | 'i'<<8 | 'n' // 'goin'
+	KAudioDevicePropertyDeviceUID                      KAudioDevicePropertyConfigurationApplicationConstants = 'u'<<24 | 'i'<<16 | 'd'<<8 | ' ' // 'uid '
+	KAudioDevicePropertyIcon                           KAudioDevicePropertyConfigurationApplicationConstants = 'i'<<24 | 'c'<<16 | 'o'<<8 | 'n' // 'icon'
+	KAudioDevicePropertyIsHidden                       KAudioDevicePropertyConfigurationApplicationConstants = 'h'<<24 | 'i'<<16 | 'd'<<8 | 'n' // 'hidn'
+	KAudioDevicePropertyLatency                        KAudioDevicePropertyConfigurationApplicationConstants = 'l'<<24 | 't'<<16 | 'n'<<8 | 'c' // 'ltnc'
+	KAudioDevicePropertyModelUID                       KAudioDevicePropertyConfigurationApplicationConstants = 'm'<<24 | 'u'<<16 | 'i'<<8 | 'd' // 'muid'
+	KAudioDevicePropertyNominalSampleRate              KAudioDevicePropertyConfigurationApplicationConstants = 'n'<<24 | 's'<<16 | 'r'<<8 | 't' // 'nsrt'
+	KAudioDevicePropertyPreferredChannelLayout         KAudioDevicePropertyConfigurationApplicationConstants = 's'<<24 | 'r'<<16 | 'n'<<8 | 'd' // 'srnd'
+	KAudioDevicePropertyPreferredChannelsForStereo     KAudioDevicePropertyConfigurationApplicationConstants = 'd'<<24 | 'c'<<16 | 'h'<<8 | '2' // 'dch2'
+	KAudioDevicePropertyRelatedDevices                 KAudioDevicePropertyConfigurationApplicationConstants = 'a'<<24 | 'k'<<16 | 'i'<<8 | 'n' // 'akin'
+	KAudioDevicePropertySafetyOffset                   KAudioDevicePropertyConfigurationApplicationConstants = 's'<<24 | 'a'<<16 | 'f'<<8 | 't' // 'saft'
+	KAudioDevicePropertyStreams                        KAudioDevicePropertyConfigurationApplicationConstants = 's'<<24 | 't'<<16 | 'm'<<8 | '#' // 'stm#'
+	KAudioDevicePropertyTransportType                  KAudioDevicePropertyConfigurationApplicationConstants = 't'<<24 | 'r'<<16 | 'a'<<8 | 'n' // 'tran'
+	KAudioObjectPropertyControlList                    KAudioDevicePropertyConfigurationApplicationConstants = 'c'<<24 | 't'<<16 | 'r'<<8 | 'l' // 'ctrl'
 )
 
-func (e KAudioDevicePropertyConfigurationApplication) String() string {
+func (e KAudioDevicePropertyConfigurationApplicationConstants) String() string {
 	switch e {
 	case KAudioDevicePropertyAvailableNominalSampleRates:
 		return "KAudioDevicePropertyAvailableNominalSampleRates"
 	case KAudioDevicePropertyClockDomain:
 		return "KAudioDevicePropertyClockDomain"
-	case KAudioDevicePropertyConfigurationApplicationValue:
-		return "KAudioDevicePropertyConfigurationApplicationValue"
+	case KAudioDevicePropertyConfigurationApplication:
+		return "KAudioDevicePropertyConfigurationApplication"
 	case KAudioDevicePropertyDeviceCanBeDefaultDevice:
 		return "KAudioDevicePropertyDeviceCanBeDefaultDevice"
 	case KAudioDevicePropertyDeviceCanBeDefaultSystemDevice:
@@ -595,39 +608,39 @@ func (e KAudioDevicePropertyConfigurationApplication) String() string {
 	case KAudioObjectPropertyControlList:
 		return "KAudioObjectPropertyControlList"
 	default:
-		return fmt.Sprintf("KAudioDevicePropertyConfigurationApplication(%d)", e)
+		return fmt.Sprintf("KAudioDevicePropertyConfigurationApplicationConstants(%d)", e)
 	}
 }
 
-type KAudioDevicePropertyDeviceName uint32
+type KAudioDevicePropertyDeviceNameConstants uint32
 
 const (
-	KAudioDevicePropertyBufferSize                       KAudioDevicePropertyDeviceName = 'b'<<24 | 's'<<16 | 'i'<<8 | 'z' // 'bsiz'
-	KAudioDevicePropertyBufferSizeRange                  KAudioDevicePropertyDeviceName = 'b'<<24 | 's'<<16 | 'z'<<8 | '#' // 'bsz#'
-	KAudioDevicePropertyChannelCategoryName              KAudioDevicePropertyDeviceName = 'c'<<24 | 'c'<<16 | 'n'<<8 | 'm' // 'ccnm'
-	KAudioDevicePropertyChannelCategoryNameCFString      KAudioDevicePropertyDeviceName = 'l'<<24 | 'c'<<16 | 'c'<<8 | 'n' // 'lccn'
-	KAudioDevicePropertyChannelName                      KAudioDevicePropertyDeviceName = 'c'<<24 | 'h'<<16 | 'n'<<8 | 'm' // 'chnm'
-	KAudioDevicePropertyChannelNameCFString              KAudioDevicePropertyDeviceName = 'l'<<24 | 'c'<<16 | 'h'<<8 | 'n' // 'lchn'
-	KAudioDevicePropertyChannelNominalLineLevelNameForID KAudioDevicePropertyDeviceName = 'c'<<24 | 'n'<<16 | 'l'<<8 | 'v' // 'cnlv'
-	KAudioDevicePropertyChannelNumberName                KAudioDevicePropertyDeviceName = 'c'<<24 | 'n'<<16 | 'n'<<8 | 'm' // 'cnnm'
-	KAudioDevicePropertyChannelNumberNameCFString        KAudioDevicePropertyDeviceName = 'l'<<24 | 'c'<<16 | 'n'<<8 | 'n' // 'lcnn'
-	KAudioDevicePropertyClockSourceNameForID             KAudioDevicePropertyDeviceName = 'c'<<24 | 's'<<16 | 'c'<<8 | 'n' // 'cscn'
-	KAudioDevicePropertyDataSourceNameForID              KAudioDevicePropertyDeviceName = 's'<<24 | 's'<<16 | 'c'<<8 | 'n' // 'sscn'
-	KAudioDevicePropertyDeviceManufacturer               KAudioDevicePropertyDeviceName = 'm'<<24 | 'a'<<16 | 'k'<<8 | 'r' // 'makr'
-	KAudioDevicePropertyDeviceManufacturerCFString       KAudioDevicePropertyDeviceName = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
-	KAudioDevicePropertyDeviceNameValue                  KAudioDevicePropertyDeviceName = 'n'<<24 | 'a'<<16 | 'm'<<8 | 'e' // 'name'
-	KAudioDevicePropertyDeviceNameCFString               KAudioDevicePropertyDeviceName = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
-	KAudioDevicePropertyHighPassFilterSettingNameForID   KAudioDevicePropertyDeviceName = 'c'<<24 | 'h'<<16 | 'i'<<8 | 'p' // 'chip'
-	KAudioDevicePropertyPlayThruDestinationNameForID     KAudioDevicePropertyDeviceName = 'm'<<24 | 'd'<<16 | 'd'<<8 | 'n' // 'mddn'
-	KAudioDevicePropertyRegisterBufferList               KAudioDevicePropertyDeviceName = 'r'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'rbuf'
-	KAudioDevicePropertyStreamFormat                     KAudioDevicePropertyDeviceName = 's'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'sfmt'
-	KAudioDevicePropertyStreamFormatMatch                KAudioDevicePropertyDeviceName = 's'<<24 | 'f'<<16 | 'm'<<8 | 'm' // 'sfmm'
-	KAudioDevicePropertyStreamFormatSupported            KAudioDevicePropertyDeviceName = 's'<<24 | 'f'<<16 | 'm'<<8 | '?' // 'sfm?'
-	KAudioDevicePropertyStreamFormats                    KAudioDevicePropertyDeviceName = 's'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'sfm#'
-	KAudioDevicePropertySupportsMixing                   KAudioDevicePropertyDeviceName = 'm'<<24 | 'i'<<16 | 'x'<<8 | '?' // 'mix?'
+	KAudioDevicePropertyBufferSize                       KAudioDevicePropertyDeviceNameConstants = 'b'<<24 | 's'<<16 | 'i'<<8 | 'z' // 'bsiz'
+	KAudioDevicePropertyBufferSizeRange                  KAudioDevicePropertyDeviceNameConstants = 'b'<<24 | 's'<<16 | 'z'<<8 | '#' // 'bsz#'
+	KAudioDevicePropertyChannelCategoryName              KAudioDevicePropertyDeviceNameConstants = 'c'<<24 | 'c'<<16 | 'n'<<8 | 'm' // 'ccnm'
+	KAudioDevicePropertyChannelCategoryNameCFString      KAudioDevicePropertyDeviceNameConstants = 'l'<<24 | 'c'<<16 | 'c'<<8 | 'n' // 'lccn'
+	KAudioDevicePropertyChannelName                      KAudioDevicePropertyDeviceNameConstants = 'c'<<24 | 'h'<<16 | 'n'<<8 | 'm' // 'chnm'
+	KAudioDevicePropertyChannelNameCFString              KAudioDevicePropertyDeviceNameConstants = 'l'<<24 | 'c'<<16 | 'h'<<8 | 'n' // 'lchn'
+	KAudioDevicePropertyChannelNominalLineLevelNameForID KAudioDevicePropertyDeviceNameConstants = 'c'<<24 | 'n'<<16 | 'l'<<8 | 'v' // 'cnlv'
+	KAudioDevicePropertyChannelNumberName                KAudioDevicePropertyDeviceNameConstants = 'c'<<24 | 'n'<<16 | 'n'<<8 | 'm' // 'cnnm'
+	KAudioDevicePropertyChannelNumberNameCFString        KAudioDevicePropertyDeviceNameConstants = 'l'<<24 | 'c'<<16 | 'n'<<8 | 'n' // 'lcnn'
+	KAudioDevicePropertyClockSourceNameForID             KAudioDevicePropertyDeviceNameConstants = 'c'<<24 | 's'<<16 | 'c'<<8 | 'n' // 'cscn'
+	KAudioDevicePropertyDataSourceNameForID              KAudioDevicePropertyDeviceNameConstants = 's'<<24 | 's'<<16 | 'c'<<8 | 'n' // 'sscn'
+	KAudioDevicePropertyDeviceManufacturer               KAudioDevicePropertyDeviceNameConstants = 'm'<<24 | 'a'<<16 | 'k'<<8 | 'r' // 'makr'
+	KAudioDevicePropertyDeviceManufacturerCFString       KAudioDevicePropertyDeviceNameConstants = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
+	KAudioDevicePropertyDeviceName                       KAudioDevicePropertyDeviceNameConstants = 'n'<<24 | 'a'<<16 | 'm'<<8 | 'e' // 'name'
+	KAudioDevicePropertyDeviceNameCFString               KAudioDevicePropertyDeviceNameConstants = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
+	KAudioDevicePropertyHighPassFilterSettingNameForID   KAudioDevicePropertyDeviceNameConstants = 'c'<<24 | 'h'<<16 | 'i'<<8 | 'p' // 'chip'
+	KAudioDevicePropertyPlayThruDestinationNameForID     KAudioDevicePropertyDeviceNameConstants = 'm'<<24 | 'd'<<16 | 'd'<<8 | 'n' // 'mddn'
+	KAudioDevicePropertyRegisterBufferList               KAudioDevicePropertyDeviceNameConstants = 'r'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'rbuf'
+	KAudioDevicePropertyStreamFormat                     KAudioDevicePropertyDeviceNameConstants = 's'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'sfmt'
+	KAudioDevicePropertyStreamFormatMatch                KAudioDevicePropertyDeviceNameConstants = 's'<<24 | 'f'<<16 | 'm'<<8 | 'm' // 'sfmm'
+	KAudioDevicePropertyStreamFormatSupported            KAudioDevicePropertyDeviceNameConstants = 's'<<24 | 'f'<<16 | 'm'<<8 | '?' // 'sfm?'
+	KAudioDevicePropertyStreamFormats                    KAudioDevicePropertyDeviceNameConstants = 's'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'sfm#'
+	KAudioDevicePropertySupportsMixing                   KAudioDevicePropertyDeviceNameConstants = 'm'<<24 | 'i'<<16 | 'x'<<8 | '?' // 'mix?'
 )
 
-func (e KAudioDevicePropertyDeviceName) String() string {
+func (e KAudioDevicePropertyDeviceNameConstants) String() string {
 	switch e {
 	case KAudioDevicePropertyBufferSize:
 		return "KAudioDevicePropertyBufferSize"
@@ -655,8 +668,8 @@ func (e KAudioDevicePropertyDeviceName) String() string {
 		return "KAudioDevicePropertyDeviceManufacturer"
 	case KAudioDevicePropertyDeviceManufacturerCFString:
 		return "KAudioDevicePropertyDeviceManufacturerCFString"
-	case KAudioDevicePropertyDeviceNameValue:
-		return "KAudioDevicePropertyDeviceNameValue"
+	case KAudioDevicePropertyDeviceName:
+		return "KAudioDevicePropertyDeviceName"
 	case KAudioDevicePropertyDeviceNameCFString:
 		return "KAudioDevicePropertyDeviceNameCFString"
 	case KAudioDevicePropertyHighPassFilterSettingNameForID:
@@ -676,67 +689,67 @@ func (e KAudioDevicePropertyDeviceName) String() string {
 	case KAudioDevicePropertySupportsMixing:
 		return "KAudioDevicePropertySupportsMixing"
 	default:
-		return fmt.Sprintf("KAudioDevicePropertyDeviceName(%d)", e)
+		return fmt.Sprintf("KAudioDevicePropertyDeviceNameConstants(%d)", e)
 	}
 }
 
-type KAudioDevicePropertyJackIsConnected uint32
+type KAudioDevicePropertyJackIsConnectedConstants uint32
 
 const (
-	KAudioDevicePropertyChannelNominalLineLevel                  KAudioDevicePropertyJackIsConnected = 'n'<<24 | 'l'<<16 | 'v'<<8 | 'l' // 'nlvl'
-	KAudioDevicePropertyChannelNominalLineLevelNameForIDCFString KAudioDevicePropertyJackIsConnected = 'l'<<24 | 'c'<<16 | 'n'<<8 | 'l' // 'lcnl'
-	KAudioDevicePropertyChannelNominalLineLevels                 KAudioDevicePropertyJackIsConnected = 'n'<<24 | 'l'<<16 | 'v'<<8 | '#' // 'nlv#'
-	KAudioDevicePropertyClipLight                                KAudioDevicePropertyJackIsConnected = 'c'<<24 | 'l'<<16 | 'i'<<8 | 'p' // 'clip'
-	KAudioDevicePropertyClockSource                              KAudioDevicePropertyJackIsConnected = 'c'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'csrc'
-	KAudioDevicePropertyClockSourceKindForID                     KAudioDevicePropertyJackIsConnected = 'c'<<24 | 's'<<16 | 'c'<<8 | 'k' // 'csck'
-	KAudioDevicePropertyClockSourceNameForIDCFString             KAudioDevicePropertyJackIsConnected = 'l'<<24 | 'c'<<16 | 's'<<8 | 'n' // 'lcsn'
-	KAudioDevicePropertyClockSources                             KAudioDevicePropertyJackIsConnected = 'c'<<24 | 's'<<16 | 'c'<<8 | '#' // 'csc#'
-	KAudioDevicePropertyDataSource                               KAudioDevicePropertyJackIsConnected = 's'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'ssrc'
-	KAudioDevicePropertyDataSourceKindForID                      KAudioDevicePropertyJackIsConnected = 's'<<24 | 's'<<16 | 'c'<<8 | 'k' // 'ssck'
-	KAudioDevicePropertyDataSourceNameForIDCFString              KAudioDevicePropertyJackIsConnected = 'l'<<24 | 's'<<16 | 'c'<<8 | 'n' // 'lscn'
-	KAudioDevicePropertyDataSources                              KAudioDevicePropertyJackIsConnected = 's'<<24 | 's'<<16 | 'c'<<8 | '#' // 'ssc#'
-	KAudioDevicePropertyHighPassFilterSetting                    KAudioDevicePropertyJackIsConnected = 'h'<<24 | 'i'<<16 | 'p'<<8 | 'f' // 'hipf'
-	KAudioDevicePropertyHighPassFilterSettingNameForIDCFString   KAudioDevicePropertyJackIsConnected = 'h'<<24 | 'i'<<16 | 'p'<<8 | 'l' // 'hipl'
-	KAudioDevicePropertyHighPassFilterSettings                   KAudioDevicePropertyJackIsConnected = 'h'<<24 | 'i'<<16 | 'p'<<8 | '#' // 'hip#'
-	KAudioDevicePropertyJackIsConnectedValue                     KAudioDevicePropertyJackIsConnected = 'j'<<24 | 'a'<<16 | 'c'<<8 | 'k' // 'jack'
-	KAudioDevicePropertyListenback                               KAudioDevicePropertyJackIsConnected = 'l'<<24 | 's'<<16 | 'n'<<8 | 'b' // 'lsnb'
-	KAudioDevicePropertyMute                                     KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'u'<<16 | 't'<<8 | 'e' // 'mute'
-	KAudioDevicePropertyPhantomPower                             KAudioDevicePropertyJackIsConnected = 'p'<<24 | 'h'<<16 | 'a'<<8 | 'n' // 'phan'
-	KAudioDevicePropertyPhaseInvert                              KAudioDevicePropertyJackIsConnected = 'p'<<24 | 'h'<<16 | 's'<<8 | 'i' // 'phsi'
-	KAudioDevicePropertyPlayThru                                 KAudioDevicePropertyJackIsConnected = 't'<<24 | 'h'<<16 | 'r'<<8 | 'u' // 'thru'
-	KAudioDevicePropertyPlayThruDestination                      KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'd'<<16 | 'd'<<8 | 's' // 'mdds'
-	KAudioDevicePropertyPlayThruDestinationNameForIDCFString     KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'd'<<16 | 'd'<<8 | 'c' // 'mddc'
-	KAudioDevicePropertyPlayThruDestinations                     KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'd'<<16 | 'd'<<8 | '#' // 'mdd#'
-	KAudioDevicePropertyPlayThruSolo                             KAudioDevicePropertyJackIsConnected = 't'<<24 | 'h'<<16 | 'r'<<8 | 's' // 'thrs'
-	KAudioDevicePropertyPlayThruStereoPan                        KAudioDevicePropertyJackIsConnected = 'm'<<24 | 's'<<16 | 'p'<<8 | 'n' // 'mspn'
-	KAudioDevicePropertyPlayThruStereoPanChannels                KAudioDevicePropertyJackIsConnected = 'm'<<24 | 's'<<16 | 'p'<<8 | '#' // 'msp#'
-	KAudioDevicePropertyPlayThruVolumeDecibels                   KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'v'<<16 | 'd'<<8 | 'b' // 'mvdb'
-	KAudioDevicePropertyPlayThruVolumeDecibelsToScalar           KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'v'<<16 | '2'<<8 | 's' // 'mv2s'
-	KAudioDevicePropertyPlayThruVolumeRangeDecibels              KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'v'<<16 | 'd'<<8 | '#' // 'mvd#'
-	KAudioDevicePropertyPlayThruVolumeScalar                     KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'v'<<16 | 's'<<8 | 'c' // 'mvsc'
-	KAudioDevicePropertyPlayThruVolumeScalarToDecibels           KAudioDevicePropertyJackIsConnected = 'm'<<24 | 'v'<<16 | '2'<<8 | 'd' // 'mv2d'
-	KAudioDevicePropertySolo                                     KAudioDevicePropertyJackIsConnected = 's'<<24 | 'o'<<16 | 'l'<<8 | 'o' // 'solo'
-	KAudioDevicePropertyStereoPan                                KAudioDevicePropertyJackIsConnected = 's'<<24 | 'p'<<16 | 'a'<<8 | 'n' // 'span'
-	KAudioDevicePropertyStereoPanChannels                        KAudioDevicePropertyJackIsConnected = 's'<<24 | 'p'<<16 | 'n'<<8 | '#' // 'spn#'
-	KAudioDevicePropertySubMute                                  KAudioDevicePropertyJackIsConnected = 's'<<24 | 'm'<<16 | 'u'<<8 | 't' // 'smut'
-	KAudioDevicePropertySubVolumeDecibels                        KAudioDevicePropertyJackIsConnected = 's'<<24 | 'v'<<16 | 'l'<<8 | 'd' // 'svld'
-	KAudioDevicePropertySubVolumeDecibelsToScalar                KAudioDevicePropertyJackIsConnected = 's'<<24 | 'd'<<16 | '2'<<8 | 'v' // 'sd2v'
-	KAudioDevicePropertySubVolumeRangeDecibels                   KAudioDevicePropertyJackIsConnected = 's'<<24 | 'v'<<16 | 'd'<<8 | '#' // 'svd#'
-	KAudioDevicePropertySubVolumeScalar                          KAudioDevicePropertyJackIsConnected = 's'<<24 | 'v'<<16 | 'l'<<8 | 'm' // 'svlm'
-	KAudioDevicePropertySubVolumeScalarToDecibels                KAudioDevicePropertyJackIsConnected = 's'<<24 | 'v'<<16 | '2'<<8 | 'd' // 'sv2d'
-	KAudioDevicePropertyTalkback                                 KAudioDevicePropertyJackIsConnected = 't'<<24 | 'a'<<16 | 'l'<<8 | 'b' // 'talb'
-	KAudioDevicePropertyVoiceActivityDetectionEnable             KAudioDevicePropertyJackIsConnected = 'v'<<24 | 'A'<<16 | 'd'<<8 | '+' // 'vAd+'
-	KAudioDevicePropertyVoiceActivityDetectionState              KAudioDevicePropertyJackIsConnected = 'v'<<24 | 'A'<<16 | 'd'<<8 | 'S' // 'vAdS'
-	KAudioDevicePropertyVolumeDecibels                           KAudioDevicePropertyJackIsConnected = 'v'<<24 | 'o'<<16 | 'l'<<8 | 'd' // 'vold'
-	KAudioDevicePropertyVolumeDecibelsToScalar                   KAudioDevicePropertyJackIsConnected = 'd'<<24 | 'b'<<16 | '2'<<8 | 'v' // 'db2v'
-	KAudioDevicePropertyVolumeRangeDecibels                      KAudioDevicePropertyJackIsConnected = 'v'<<24 | 'd'<<16 | 'b'<<8 | '#' // 'vdb#'
-	KAudioDevicePropertyVolumeScalar                             KAudioDevicePropertyJackIsConnected = 'v'<<24 | 'o'<<16 | 'l'<<8 | 'm' // 'volm'
-	KAudioDevicePropertyVolumeScalarToDecibels                   KAudioDevicePropertyJackIsConnected = 'v'<<24 | '2'<<16 | 'd'<<8 | 'b' // 'v2db'
-	KAudioDevicePropertyWantsControlsRestored                    KAudioDevicePropertyJackIsConnected = 'r'<<24 | 'e'<<16 | 's'<<8 | 'c' // 'resc'
-	KAudioDevicePropertyWantsStreamFormatsRestored               KAudioDevicePropertyJackIsConnected = 'r'<<24 | 'e'<<16 | 's'<<8 | 'f' // 'resf'
+	KAudioDevicePropertyChannelNominalLineLevel                  KAudioDevicePropertyJackIsConnectedConstants = 'n'<<24 | 'l'<<16 | 'v'<<8 | 'l' // 'nlvl'
+	KAudioDevicePropertyChannelNominalLineLevelNameForIDCFString KAudioDevicePropertyJackIsConnectedConstants = 'l'<<24 | 'c'<<16 | 'n'<<8 | 'l' // 'lcnl'
+	KAudioDevicePropertyChannelNominalLineLevels                 KAudioDevicePropertyJackIsConnectedConstants = 'n'<<24 | 'l'<<16 | 'v'<<8 | '#' // 'nlv#'
+	KAudioDevicePropertyClipLight                                KAudioDevicePropertyJackIsConnectedConstants = 'c'<<24 | 'l'<<16 | 'i'<<8 | 'p' // 'clip'
+	KAudioDevicePropertyClockSource                              KAudioDevicePropertyJackIsConnectedConstants = 'c'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'csrc'
+	KAudioDevicePropertyClockSourceKindForID                     KAudioDevicePropertyJackIsConnectedConstants = 'c'<<24 | 's'<<16 | 'c'<<8 | 'k' // 'csck'
+	KAudioDevicePropertyClockSourceNameForIDCFString             KAudioDevicePropertyJackIsConnectedConstants = 'l'<<24 | 'c'<<16 | 's'<<8 | 'n' // 'lcsn'
+	KAudioDevicePropertyClockSources                             KAudioDevicePropertyJackIsConnectedConstants = 'c'<<24 | 's'<<16 | 'c'<<8 | '#' // 'csc#'
+	KAudioDevicePropertyDataSource                               KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'ssrc'
+	KAudioDevicePropertyDataSourceKindForID                      KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 's'<<16 | 'c'<<8 | 'k' // 'ssck'
+	KAudioDevicePropertyDataSourceNameForIDCFString              KAudioDevicePropertyJackIsConnectedConstants = 'l'<<24 | 's'<<16 | 'c'<<8 | 'n' // 'lscn'
+	KAudioDevicePropertyDataSources                              KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 's'<<16 | 'c'<<8 | '#' // 'ssc#'
+	KAudioDevicePropertyHighPassFilterSetting                    KAudioDevicePropertyJackIsConnectedConstants = 'h'<<24 | 'i'<<16 | 'p'<<8 | 'f' // 'hipf'
+	KAudioDevicePropertyHighPassFilterSettingNameForIDCFString   KAudioDevicePropertyJackIsConnectedConstants = 'h'<<24 | 'i'<<16 | 'p'<<8 | 'l' // 'hipl'
+	KAudioDevicePropertyHighPassFilterSettings                   KAudioDevicePropertyJackIsConnectedConstants = 'h'<<24 | 'i'<<16 | 'p'<<8 | '#' // 'hip#'
+	KAudioDevicePropertyJackIsConnected                          KAudioDevicePropertyJackIsConnectedConstants = 'j'<<24 | 'a'<<16 | 'c'<<8 | 'k' // 'jack'
+	KAudioDevicePropertyListenback                               KAudioDevicePropertyJackIsConnectedConstants = 'l'<<24 | 's'<<16 | 'n'<<8 | 'b' // 'lsnb'
+	KAudioDevicePropertyMute                                     KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'u'<<16 | 't'<<8 | 'e' // 'mute'
+	KAudioDevicePropertyPhantomPower                             KAudioDevicePropertyJackIsConnectedConstants = 'p'<<24 | 'h'<<16 | 'a'<<8 | 'n' // 'phan'
+	KAudioDevicePropertyPhaseInvert                              KAudioDevicePropertyJackIsConnectedConstants = 'p'<<24 | 'h'<<16 | 's'<<8 | 'i' // 'phsi'
+	KAudioDevicePropertyPlayThru                                 KAudioDevicePropertyJackIsConnectedConstants = 't'<<24 | 'h'<<16 | 'r'<<8 | 'u' // 'thru'
+	KAudioDevicePropertyPlayThruDestination                      KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'd'<<16 | 'd'<<8 | 's' // 'mdds'
+	KAudioDevicePropertyPlayThruDestinationNameForIDCFString     KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'd'<<16 | 'd'<<8 | 'c' // 'mddc'
+	KAudioDevicePropertyPlayThruDestinations                     KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'd'<<16 | 'd'<<8 | '#' // 'mdd#'
+	KAudioDevicePropertyPlayThruSolo                             KAudioDevicePropertyJackIsConnectedConstants = 't'<<24 | 'h'<<16 | 'r'<<8 | 's' // 'thrs'
+	KAudioDevicePropertyPlayThruStereoPan                        KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 's'<<16 | 'p'<<8 | 'n' // 'mspn'
+	KAudioDevicePropertyPlayThruStereoPanChannels                KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 's'<<16 | 'p'<<8 | '#' // 'msp#'
+	KAudioDevicePropertyPlayThruVolumeDecibels                   KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'v'<<16 | 'd'<<8 | 'b' // 'mvdb'
+	KAudioDevicePropertyPlayThruVolumeDecibelsToScalar           KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'v'<<16 | '2'<<8 | 's' // 'mv2s'
+	KAudioDevicePropertyPlayThruVolumeRangeDecibels              KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'v'<<16 | 'd'<<8 | '#' // 'mvd#'
+	KAudioDevicePropertyPlayThruVolumeScalar                     KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'v'<<16 | 's'<<8 | 'c' // 'mvsc'
+	KAudioDevicePropertyPlayThruVolumeScalarToDecibels           KAudioDevicePropertyJackIsConnectedConstants = 'm'<<24 | 'v'<<16 | '2'<<8 | 'd' // 'mv2d'
+	KAudioDevicePropertySolo                                     KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'o'<<16 | 'l'<<8 | 'o' // 'solo'
+	KAudioDevicePropertyStereoPan                                KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'p'<<16 | 'a'<<8 | 'n' // 'span'
+	KAudioDevicePropertyStereoPanChannels                        KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'p'<<16 | 'n'<<8 | '#' // 'spn#'
+	KAudioDevicePropertySubMute                                  KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'm'<<16 | 'u'<<8 | 't' // 'smut'
+	KAudioDevicePropertySubVolumeDecibels                        KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'v'<<16 | 'l'<<8 | 'd' // 'svld'
+	KAudioDevicePropertySubVolumeDecibelsToScalar                KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'd'<<16 | '2'<<8 | 'v' // 'sd2v'
+	KAudioDevicePropertySubVolumeRangeDecibels                   KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'v'<<16 | 'd'<<8 | '#' // 'svd#'
+	KAudioDevicePropertySubVolumeScalar                          KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'v'<<16 | 'l'<<8 | 'm' // 'svlm'
+	KAudioDevicePropertySubVolumeScalarToDecibels                KAudioDevicePropertyJackIsConnectedConstants = 's'<<24 | 'v'<<16 | '2'<<8 | 'd' // 'sv2d'
+	KAudioDevicePropertyTalkback                                 KAudioDevicePropertyJackIsConnectedConstants = 't'<<24 | 'a'<<16 | 'l'<<8 | 'b' // 'talb'
+	KAudioDevicePropertyVoiceActivityDetectionEnable             KAudioDevicePropertyJackIsConnectedConstants = 'v'<<24 | 'A'<<16 | 'd'<<8 | '+' // 'vAd+'
+	KAudioDevicePropertyVoiceActivityDetectionState              KAudioDevicePropertyJackIsConnectedConstants = 'v'<<24 | 'A'<<16 | 'd'<<8 | 'S' // 'vAdS'
+	KAudioDevicePropertyVolumeDecibels                           KAudioDevicePropertyJackIsConnectedConstants = 'v'<<24 | 'o'<<16 | 'l'<<8 | 'd' // 'vold'
+	KAudioDevicePropertyVolumeDecibelsToScalar                   KAudioDevicePropertyJackIsConnectedConstants = 'd'<<24 | 'b'<<16 | '2'<<8 | 'v' // 'db2v'
+	KAudioDevicePropertyVolumeRangeDecibels                      KAudioDevicePropertyJackIsConnectedConstants = 'v'<<24 | 'd'<<16 | 'b'<<8 | '#' // 'vdb#'
+	KAudioDevicePropertyVolumeScalar                             KAudioDevicePropertyJackIsConnectedConstants = 'v'<<24 | 'o'<<16 | 'l'<<8 | 'm' // 'volm'
+	KAudioDevicePropertyVolumeScalarToDecibels                   KAudioDevicePropertyJackIsConnectedConstants = 'v'<<24 | '2'<<16 | 'd'<<8 | 'b' // 'v2db'
+	KAudioDevicePropertyWantsControlsRestored                    KAudioDevicePropertyJackIsConnectedConstants = 'r'<<24 | 'e'<<16 | 's'<<8 | 'c' // 'resc'
+	KAudioDevicePropertyWantsStreamFormatsRestored               KAudioDevicePropertyJackIsConnectedConstants = 'r'<<24 | 'e'<<16 | 's'<<8 | 'f' // 'resf'
 )
 
-func (e KAudioDevicePropertyJackIsConnected) String() string {
+func (e KAudioDevicePropertyJackIsConnectedConstants) String() string {
 	switch e {
 	case KAudioDevicePropertyChannelNominalLineLevel:
 		return "KAudioDevicePropertyChannelNominalLineLevel"
@@ -768,8 +781,8 @@ func (e KAudioDevicePropertyJackIsConnected) String() string {
 		return "KAudioDevicePropertyHighPassFilterSettingNameForIDCFString"
 	case KAudioDevicePropertyHighPassFilterSettings:
 		return "KAudioDevicePropertyHighPassFilterSettings"
-	case KAudioDevicePropertyJackIsConnectedValue:
-		return "KAudioDevicePropertyJackIsConnectedValue"
+	case KAudioDevicePropertyJackIsConnected:
+		return "KAudioDevicePropertyJackIsConnected"
 	case KAudioDevicePropertyListenback:
 		return "KAudioDevicePropertyListenback"
 	case KAudioDevicePropertyMute:
@@ -841,34 +854,34 @@ func (e KAudioDevicePropertyJackIsConnected) String() string {
 	case KAudioDevicePropertyWantsStreamFormatsRestored:
 		return "KAudioDevicePropertyWantsStreamFormatsRestored"
 	default:
-		return fmt.Sprintf("KAudioDevicePropertyJackIsConnected(%d)", e)
+		return fmt.Sprintf("KAudioDevicePropertyJackIsConnectedConstants(%d)", e)
 	}
 }
 
-type KAudioDevicePropertyPlugIn uint32
+type KAudioDevicePropertyPlugInConstants uint32
 
 const (
-	KAudioDeviceProcessorOverload                KAudioDevicePropertyPlugIn = 'o'<<24 | 'v'<<16 | 'e'<<8 | 'r' // 'over'
-	KAudioDevicePropertyActualSampleRate         KAudioDevicePropertyPlugIn = 'a'<<24 | 's'<<16 | 'r'<<8 | 't' // 'asrt'
-	KAudioDevicePropertyBufferFrameSize          KAudioDevicePropertyPlugIn = 'f'<<24 | 's'<<16 | 'i'<<8 | 'z' // 'fsiz'
-	KAudioDevicePropertyBufferFrameSizeRange     KAudioDevicePropertyPlugIn = 'f'<<24 | 's'<<16 | 'z'<<8 | '#' // 'fsz#'
-	KAudioDevicePropertyClockDevice              KAudioDevicePropertyPlugIn = 'a'<<24 | 'p'<<16 | 'c'<<8 | 'd' // 'apcd'
-	KAudioDevicePropertyDeviceHasChanged         KAudioDevicePropertyPlugIn = 'd'<<24 | 'i'<<16 | 'f'<<8 | 'f' // 'diff'
-	KAudioDevicePropertyDeviceIsRunningSomewhere KAudioDevicePropertyPlugIn = 'g'<<24 | 'o'<<16 | 'n'<<8 | 'e' // 'gone'
-	KAudioDevicePropertyHogMode                  KAudioDevicePropertyPlugIn = 'o'<<24 | 'i'<<16 | 'n'<<8 | 'k' // 'oink'
-	KAudioDevicePropertyIOCycleUsage             KAudioDevicePropertyPlugIn = 'n'<<24 | 'c'<<16 | 'y'<<8 | 'c' // 'ncyc'
-	KAudioDevicePropertyIOProcStreamUsage        KAudioDevicePropertyPlugIn = 's'<<24 | 'u'<<16 | 's'<<8 | 'e' // 'suse'
-	KAudioDevicePropertyIOStoppedAbnormally      KAudioDevicePropertyPlugIn = 's'<<24 | 't'<<16 | 'p'<<8 | 'd' // 'stpd'
+	KAudioDeviceProcessorOverload                KAudioDevicePropertyPlugInConstants = 'o'<<24 | 'v'<<16 | 'e'<<8 | 'r' // 'over'
+	KAudioDevicePropertyActualSampleRate         KAudioDevicePropertyPlugInConstants = 'a'<<24 | 's'<<16 | 'r'<<8 | 't' // 'asrt'
+	KAudioDevicePropertyBufferFrameSize          KAudioDevicePropertyPlugInConstants = 'f'<<24 | 's'<<16 | 'i'<<8 | 'z' // 'fsiz'
+	KAudioDevicePropertyBufferFrameSizeRange     KAudioDevicePropertyPlugInConstants = 'f'<<24 | 's'<<16 | 'z'<<8 | '#' // 'fsz#'
+	KAudioDevicePropertyClockDevice              KAudioDevicePropertyPlugInConstants = 'a'<<24 | 'p'<<16 | 'c'<<8 | 'd' // 'apcd'
+	KAudioDevicePropertyDeviceHasChanged         KAudioDevicePropertyPlugInConstants = 'd'<<24 | 'i'<<16 | 'f'<<8 | 'f' // 'diff'
+	KAudioDevicePropertyDeviceIsRunningSomewhere KAudioDevicePropertyPlugInConstants = 'g'<<24 | 'o'<<16 | 'n'<<8 | 'e' // 'gone'
+	KAudioDevicePropertyHogMode                  KAudioDevicePropertyPlugInConstants = 'o'<<24 | 'i'<<16 | 'n'<<8 | 'k' // 'oink'
+	KAudioDevicePropertyIOCycleUsage             KAudioDevicePropertyPlugInConstants = 'n'<<24 | 'c'<<16 | 'y'<<8 | 'c' // 'ncyc'
+	KAudioDevicePropertyIOProcStreamUsage        KAudioDevicePropertyPlugInConstants = 's'<<24 | 'u'<<16 | 's'<<8 | 'e' // 'suse'
+	KAudioDevicePropertyIOStoppedAbnormally      KAudioDevicePropertyPlugInConstants = 's'<<24 | 't'<<16 | 'p'<<8 | 'd' // 'stpd'
 	// KAudioDevicePropertyIOThreadOSWorkgroup: The device’s workgroup object, which you use to coordinate your threads with the threads of the device.
-	KAudioDevicePropertyIOThreadOSWorkgroup          KAudioDevicePropertyPlugIn = 'o'<<24 | 's'<<16 | 'w'<<8 | 'g' // 'oswg'
-	KAudioDevicePropertyPlugInValue                  KAudioDevicePropertyPlugIn = 'p'<<24 | 'l'<<16 | 'u'<<8 | 'g' // 'plug'
-	KAudioDevicePropertyProcessMute                  KAudioDevicePropertyPlugIn = 'a'<<24 | 'p'<<16 | 'p'<<8 | 'm' // 'appm'
-	KAudioDevicePropertyStreamConfiguration          KAudioDevicePropertyPlugIn = 's'<<24 | 'l'<<16 | 'a'<<8 | 'y' // 'slay'
-	KAudioDevicePropertySuggestedReferenceDevice     KAudioDevicePropertyPlugIn = 'e'<<24 | 'o'<<16 | 'r'<<8 | 'd' // 'eord'
-	KAudioDevicePropertyUsesVariableBufferFrameSizes KAudioDevicePropertyPlugIn = 'v'<<24 | 'f'<<16 | 's'<<8 | 'z' // 'vfsz'
+	KAudioDevicePropertyIOThreadOSWorkgroup          KAudioDevicePropertyPlugInConstants = 'o'<<24 | 's'<<16 | 'w'<<8 | 'g' // 'oswg'
+	KAudioDevicePropertyPlugIn                       KAudioDevicePropertyPlugInConstants = 'p'<<24 | 'l'<<16 | 'u'<<8 | 'g' // 'plug'
+	KAudioDevicePropertyProcessMute                  KAudioDevicePropertyPlugInConstants = 'a'<<24 | 'p'<<16 | 'p'<<8 | 'm' // 'appm'
+	KAudioDevicePropertyStreamConfiguration          KAudioDevicePropertyPlugInConstants = 's'<<24 | 'l'<<16 | 'a'<<8 | 'y' // 'slay'
+	KAudioDevicePropertySuggestedReferenceDevice     KAudioDevicePropertyPlugInConstants = 'e'<<24 | 'o'<<16 | 'r'<<8 | 'd' // 'eord'
+	KAudioDevicePropertyUsesVariableBufferFrameSizes KAudioDevicePropertyPlugInConstants = 'v'<<24 | 'f'<<16 | 's'<<8 | 'z' // 'vfsz'
 )
 
-func (e KAudioDevicePropertyPlugIn) String() string {
+func (e KAudioDevicePropertyPlugInConstants) String() string {
 	switch e {
 	case KAudioDeviceProcessorOverload:
 		return "KAudioDeviceProcessorOverload"
@@ -894,8 +907,8 @@ func (e KAudioDevicePropertyPlugIn) String() string {
 		return "KAudioDevicePropertyIOStoppedAbnormally"
 	case KAudioDevicePropertyIOThreadOSWorkgroup:
 		return "KAudioDevicePropertyIOThreadOSWorkgroup"
-	case KAudioDevicePropertyPlugInValue:
-		return "KAudioDevicePropertyPlugInValue"
+	case KAudioDevicePropertyPlugIn:
+		return "KAudioDevicePropertyPlugIn"
 	case KAudioDevicePropertyProcessMute:
 		return "KAudioDevicePropertyProcessMute"
 	case KAudioDevicePropertyStreamConfiguration:
@@ -905,7 +918,7 @@ func (e KAudioDevicePropertyPlugIn) String() string {
 	case KAudioDevicePropertyUsesVariableBufferFrameSizes:
 		return "KAudioDevicePropertyUsesVariableBufferFrameSizes"
 	default:
-		return fmt.Sprintf("KAudioDevicePropertyPlugIn(%d)", e)
+		return fmt.Sprintf("KAudioDevicePropertyPlugInConstants(%d)", e)
 	}
 }
 
@@ -930,16 +943,16 @@ func (e KAudioDevicePropertyScope) String() string {
 	}
 }
 
-type KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction uint32
+type KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionConstants uint32
 
 const (
-	KAudioDevicePropertyDriverShouldOwniSub                            KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction = 'i'<<24 | 's'<<16 | 'u'<<8 | 'b' // 'isub'
-	KAudioDevicePropertyPlayThruVolumeDecibelsToScalarTransferFunction KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction = 'm'<<24 | 'v'<<16 | 't'<<8 | 'f' // 'mvtf'
-	KAudioDevicePropertySubVolumeDecibelsToScalarTransferFunction      KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction = 's'<<24 | 'v'<<16 | 't'<<8 | 'f' // 'svtf'
-	KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionValue    KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction = 'v'<<24 | 'c'<<16 | 't'<<8 | 'f' // 'vctf'
+	KAudioDevicePropertyDriverShouldOwniSub                            KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionConstants = 'i'<<24 | 's'<<16 | 'u'<<8 | 'b' // 'isub'
+	KAudioDevicePropertyPlayThruVolumeDecibelsToScalarTransferFunction KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionConstants = 'm'<<24 | 'v'<<16 | 't'<<8 | 'f' // 'mvtf'
+	KAudioDevicePropertySubVolumeDecibelsToScalarTransferFunction      KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionConstants = 's'<<24 | 'v'<<16 | 't'<<8 | 'f' // 'svtf'
+	KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction         KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionConstants = 'v'<<24 | 'c'<<16 | 't'<<8 | 'f' // 'vctf'
 )
 
-func (e KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction) String() string {
+func (e KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionConstants) String() string {
 	switch e {
 	case KAudioDevicePropertyDriverShouldOwniSub:
 		return "KAudioDevicePropertyDriverShouldOwniSub"
@@ -947,31 +960,31 @@ func (e KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction) String() str
 		return "KAudioDevicePropertyPlayThruVolumeDecibelsToScalarTransferFunction"
 	case KAudioDevicePropertySubVolumeDecibelsToScalarTransferFunction:
 		return "KAudioDevicePropertySubVolumeDecibelsToScalarTransferFunction"
-	case KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionValue:
-		return "KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionValue"
+	case KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction:
+		return "KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction"
 	default:
-		return fmt.Sprintf("KAudioDevicePropertyVolumeDecibelsToScalarTransferFunction(%d)", e)
+		return fmt.Sprintf("KAudioDevicePropertyVolumeDecibelsToScalarTransferFunctionConstants(%d)", e)
 	}
 }
 
-type KAudioDevicePropertyZeroTimeStampPeriod uint32
+type KAudioDevicePropertyZeroTimeStampPeriodConstants uint32
 
 const (
-	KAudioDevicePropertyClockAlgorithm           KAudioDevicePropertyZeroTimeStampPeriod = 'c'<<24 | 'l'<<16 | 'o'<<8 | 'k' // 'clok'
-	KAudioDevicePropertyClockIsStable            KAudioDevicePropertyZeroTimeStampPeriod = 'c'<<24 | 's'<<16 | 't'<<8 | 'b' // 'cstb'
-	KAudioDevicePropertyZeroTimeStampPeriodValue KAudioDevicePropertyZeroTimeStampPeriod = 'r'<<24 | 'i'<<16 | 'n'<<8 | 'g' // 'ring'
+	KAudioDevicePropertyClockAlgorithm      KAudioDevicePropertyZeroTimeStampPeriodConstants = 'c'<<24 | 'l'<<16 | 'o'<<8 | 'k' // 'clok'
+	KAudioDevicePropertyClockIsStable       KAudioDevicePropertyZeroTimeStampPeriodConstants = 'c'<<24 | 's'<<16 | 't'<<8 | 'b' // 'cstb'
+	KAudioDevicePropertyZeroTimeStampPeriod KAudioDevicePropertyZeroTimeStampPeriodConstants = 'r'<<24 | 'i'<<16 | 'n'<<8 | 'g' // 'ring'
 )
 
-func (e KAudioDevicePropertyZeroTimeStampPeriod) String() string {
+func (e KAudioDevicePropertyZeroTimeStampPeriodConstants) String() string {
 	switch e {
 	case KAudioDevicePropertyClockAlgorithm:
 		return "KAudioDevicePropertyClockAlgorithm"
 	case KAudioDevicePropertyClockIsStable:
 		return "KAudioDevicePropertyClockIsStable"
-	case KAudioDevicePropertyZeroTimeStampPeriodValue:
-		return "KAudioDevicePropertyZeroTimeStampPeriodValue"
+	case KAudioDevicePropertyZeroTimeStampPeriod:
+		return "KAudioDevicePropertyZeroTimeStampPeriod"
 	default:
-		return fmt.Sprintf("KAudioDevicePropertyZeroTimeStampPeriod(%d)", e)
+		return fmt.Sprintf("KAudioDevicePropertyZeroTimeStampPeriodConstants(%d)", e)
 	}
 }
 
@@ -1075,35 +1088,48 @@ func (e KAudioDeviceTransportTypeAuto) String() string {
 	}
 }
 
-const KAudioDeviceUnknown uint32 = 0
-
-type KAudioEndPointClassI uint32
+type KAudioDeviceUnknownConstants uint32
 
 const (
-	KAudioEndPointClassID KAudioEndPointClassI = 'e'<<24 | 'n'<<16 | 'd'<<8 | 'p' // 'endp'
+	KAudioDeviceUnknown KAudioDeviceUnknownConstants = 0
 )
 
-func (e KAudioEndPointClassI) String() string {
+func (e KAudioDeviceUnknownConstants) String() string {
+	switch e {
+	case KAudioDeviceUnknown:
+		return "KAudioDeviceUnknown"
+	default:
+		return fmt.Sprintf("KAudioDeviceUnknownConstants(%d)", e)
+	}
+}
+
+type KAudioEndPointClass uint32
+
+const (
+	KAudioEndPointClassID KAudioEndPointClass = 'e'<<24 | 'n'<<16 | 'd'<<8 | 'p' // 'endp'
+)
+
+func (e KAudioEndPointClass) String() string {
 	switch e {
 	case KAudioEndPointClassID:
 		return "KAudioEndPointClassID"
 	default:
-		return fmt.Sprintf("KAudioEndPointClassI(%d)", e)
+		return fmt.Sprintf("KAudioEndPointClass(%d)", e)
 	}
 }
 
-type KAudioEndPointDeviceClassI uint32
+type KAudioEndPointDeviceClass uint32
 
 const (
-	KAudioEndPointDeviceClassID KAudioEndPointDeviceClassI = 'e'<<24 | 'd'<<16 | 'e'<<8 | 'v' // 'edev'
+	KAudioEndPointDeviceClassID KAudioEndPointDeviceClass = 'e'<<24 | 'd'<<16 | 'e'<<8 | 'v' // 'edev'
 )
 
-func (e KAudioEndPointDeviceClassI) String() string {
+func (e KAudioEndPointDeviceClass) String() string {
 	switch e {
 	case KAudioEndPointDeviceClassID:
 		return "KAudioEndPointDeviceClassID"
 	default:
-		return fmt.Sprintf("KAudioEndPointDeviceClassI(%d)", e)
+		return fmt.Sprintf("KAudioEndPointDeviceClass(%d)", e)
 	}
 }
 
@@ -1128,25 +1154,25 @@ func (e KAudioEndPointDeviceProperty) String() string {
 	}
 }
 
-type KAudioHardwareNoError int32
+type KAudioHardwareNoErrorConstants int32
 
 const (
-	KAudioDevicePermissionsError            KAudioHardwareNoError = '!'<<24 | 'h'<<16 | 'o'<<8 | 'g' // '!hog'
-	KAudioDeviceUnsupportedFormatError      KAudioHardwareNoError = '!'<<24 | 'd'<<16 | 'a'<<8 | 't' // '!dat'
-	KAudioHardwareBadDeviceError            KAudioHardwareNoError = '!'<<24 | 'd'<<16 | 'e'<<8 | 'v' // '!dev'
-	KAudioHardwareBadObjectError            KAudioHardwareNoError = '!'<<24 | 'o'<<16 | 'b'<<8 | 'j' // '!obj'
-	KAudioHardwareBadPropertySizeError      KAudioHardwareNoError = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
-	KAudioHardwareBadStreamError            KAudioHardwareNoError = '!'<<24 | 's'<<16 | 't'<<8 | 'r' // '!str'
-	KAudioHardwareIllegalOperationError     KAudioHardwareNoError = 'n'<<24 | 'o'<<16 | 'p'<<8 | 'e' // 'nope'
-	KAudioHardwareNoErrorValue              KAudioHardwareNoError = 0
-	KAudioHardwareNotReadyError             KAudioHardwareNoError = 'n'<<24 | 'r'<<16 | 'd'<<8 | 'y' // 'nrdy'
-	KAudioHardwareNotRunningError           KAudioHardwareNoError = 's'<<24 | 't'<<16 | 'o'<<8 | 'p' // 'stop'
-	KAudioHardwareUnknownPropertyError      KAudioHardwareNoError = 'w'<<24 | 'h'<<16 | 'o'<<8 | '?' // 'who?'
-	KAudioHardwareUnspecifiedError          KAudioHardwareNoError = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
-	KAudioHardwareUnsupportedOperationError KAudioHardwareNoError = 'u'<<24 | 'n'<<16 | 'o'<<8 | 'p' // 'unop'
+	KAudioDevicePermissionsError            KAudioHardwareNoErrorConstants = '!'<<24 | 'h'<<16 | 'o'<<8 | 'g' // '!hog'
+	KAudioDeviceUnsupportedFormatError      KAudioHardwareNoErrorConstants = '!'<<24 | 'd'<<16 | 'a'<<8 | 't' // '!dat'
+	KAudioHardwareBadDeviceError            KAudioHardwareNoErrorConstants = '!'<<24 | 'd'<<16 | 'e'<<8 | 'v' // '!dev'
+	KAudioHardwareBadObjectError            KAudioHardwareNoErrorConstants = '!'<<24 | 'o'<<16 | 'b'<<8 | 'j' // '!obj'
+	KAudioHardwareBadPropertySizeError      KAudioHardwareNoErrorConstants = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
+	KAudioHardwareBadStreamError            KAudioHardwareNoErrorConstants = '!'<<24 | 's'<<16 | 't'<<8 | 'r' // '!str'
+	KAudioHardwareIllegalOperationError     KAudioHardwareNoErrorConstants = 'n'<<24 | 'o'<<16 | 'p'<<8 | 'e' // 'nope'
+	KAudioHardwareNoError                   KAudioHardwareNoErrorConstants = 0
+	KAudioHardwareNotReadyError             KAudioHardwareNoErrorConstants = 'n'<<24 | 'r'<<16 | 'd'<<8 | 'y' // 'nrdy'
+	KAudioHardwareNotRunningError           KAudioHardwareNoErrorConstants = 's'<<24 | 't'<<16 | 'o'<<8 | 'p' // 'stop'
+	KAudioHardwareUnknownPropertyError      KAudioHardwareNoErrorConstants = 'w'<<24 | 'h'<<16 | 'o'<<8 | '?' // 'who?'
+	KAudioHardwareUnspecifiedError          KAudioHardwareNoErrorConstants = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
+	KAudioHardwareUnsupportedOperationError KAudioHardwareNoErrorConstants = 'u'<<24 | 'n'<<16 | 'o'<<8 | 'p' // 'unop'
 )
 
-func (e KAudioHardwareNoError) String() string {
+func (e KAudioHardwareNoErrorConstants) String() string {
 	switch e {
 	case KAudioDevicePermissionsError:
 		return "KAudioDevicePermissionsError"
@@ -1162,8 +1188,8 @@ func (e KAudioHardwareNoError) String() string {
 		return "KAudioHardwareBadStreamError"
 	case KAudioHardwareIllegalOperationError:
 		return "KAudioHardwareIllegalOperationError"
-	case KAudioHardwareNoErrorValue:
-		return "KAudioHardwareNoErrorValue"
+	case KAudioHardwareNoError:
+		return "KAudioHardwareNoError"
 	case KAudioHardwareNotReadyError:
 		return "KAudioHardwareNotReadyError"
 	case KAudioHardwareNotRunningError:
@@ -1175,7 +1201,7 @@ func (e KAudioHardwareNoError) String() string {
 	case KAudioHardwareUnsupportedOperationError:
 		return "KAudioHardwareUnsupportedOperationError"
 	default:
-		return fmt.Sprintf("KAudioHardwareNoError(%d)", e)
+		return fmt.Sprintf("KAudioHardwareNoErrorConstants(%d)", e)
 	}
 }
 
@@ -1209,41 +1235,41 @@ func (e KAudioHardwarePropertyBootChimeVolume) String() string {
 	}
 }
 
-type KAudioHardwarePropertyDevices uint32
+type KAudioHardwarePropertyDevicesConstants uint32
 
 const (
-	KAudioHardwarePropertyBoxList                             KAudioHardwarePropertyDevices = 'b'<<24 | 'o'<<16 | 'x'<<8 | '#' // 'box#'
-	KAudioHardwarePropertyClockDeviceList                     KAudioHardwarePropertyDevices = 'c'<<24 | 'l'<<16 | 'k'<<8 | '#' // 'clk#'
-	KAudioHardwarePropertyDefaultInputDevice                  KAudioHardwarePropertyDevices = 'd'<<24 | 'I'<<16 | 'n'<<8 | ' ' // 'dIn '
-	KAudioHardwarePropertyDefaultOutputDevice                 KAudioHardwarePropertyDevices = 'd'<<24 | 'O'<<16 | 'u'<<8 | 't' // 'dOut'
-	KAudioHardwarePropertyDefaultSystemOutputDevice           KAudioHardwarePropertyDevices = 's'<<24 | 'O'<<16 | 'u'<<8 | 't' // 'sOut'
-	KAudioHardwarePropertyDevicesValue                        KAudioHardwarePropertyDevices = 'd'<<24 | 'e'<<16 | 'v'<<8 | '#' // 'dev#'
-	KAudioHardwarePropertyHogModeIsAllowed                    KAudioHardwarePropertyDevices = 'h'<<24 | 'o'<<16 | 'g'<<8 | 'r' // 'hogr'
-	KAudioHardwarePropertyIsInitingOrExiting                  KAudioHardwarePropertyDevices = 'i'<<24 | 'n'<<16 | 'o'<<8 | 't' // 'inot'
-	KAudioHardwarePropertyMixStereoToMono                     KAudioHardwarePropertyDevices = 's'<<24 | 't'<<16 | 'm'<<8 | 'o' // 'stmo'
-	KAudioHardwarePropertyPlugInList                          KAudioHardwarePropertyDevices = 'p'<<24 | 'l'<<16 | 'g'<<8 | '#' // 'plg#'
-	KAudioHardwarePropertyPowerHint                           KAudioHardwarePropertyDevices = 'p'<<24 | 'o'<<16 | 'w'<<8 | 'h' // 'powh'
-	KAudioHardwarePropertyProcessInputMute                    KAudioHardwarePropertyDevices = 'p'<<24 | 'm'<<16 | 'i'<<8 | 'n' // 'pmin'
-	KAudioHardwarePropertyProcessIsAudible                    KAudioHardwarePropertyDevices = 'p'<<24 | 'm'<<16 | 'u'<<8 | 't' // 'pmut'
-	KAudioHardwarePropertyProcessIsMain                       KAudioHardwarePropertyDevices = 'm'<<24 | 'a'<<16 | 'i'<<8 | 'n' // 'main'
-	KAudioHardwarePropertyProcessObjectList                   KAudioHardwarePropertyDevices = 'p'<<24 | 'r'<<16 | 's'<<8 | '#' // 'prs#'
-	KAudioHardwarePropertyServiceRestarted                    KAudioHardwarePropertyDevices = 's'<<24 | 'r'<<16 | 's'<<8 | 't' // 'srst'
-	KAudioHardwarePropertySleepingIsAllowed                   KAudioHardwarePropertyDevices = 's'<<24 | 'l'<<16 | 'e'<<8 | 'p' // 'slep'
-	KAudioHardwarePropertyTapList                             KAudioHardwarePropertyDevices = 't'<<24 | 'p'<<16 | 's'<<8 | '#' // 'tps#'
-	KAudioHardwarePropertyTranslateBundleIDToPlugIn           KAudioHardwarePropertyDevices = 'b'<<24 | 'i'<<16 | 'd'<<8 | 'p' // 'bidp'
-	KAudioHardwarePropertyTranslateBundleIDToTransportManager KAudioHardwarePropertyDevices = 't'<<24 | 'm'<<16 | 'b'<<8 | 'i' // 'tmbi'
-	KAudioHardwarePropertyTranslatePIDToProcessObject         KAudioHardwarePropertyDevices = 'i'<<24 | 'd'<<16 | '2'<<8 | 'p' // 'id2p'
-	KAudioHardwarePropertyTranslateUIDToBox                   KAudioHardwarePropertyDevices = 'u'<<24 | 'i'<<16 | 'd'<<8 | 'b' // 'uidb'
-	KAudioHardwarePropertyTranslateUIDToClockDevice           KAudioHardwarePropertyDevices = 'u'<<24 | 'i'<<16 | 'd'<<8 | 'c' // 'uidc'
-	KAudioHardwarePropertyTranslateUIDToDevice                KAudioHardwarePropertyDevices = 'u'<<24 | 'i'<<16 | 'd'<<8 | 'd' // 'uidd'
-	KAudioHardwarePropertyTranslateUIDToTap                   KAudioHardwarePropertyDevices = 'u'<<24 | 'i'<<16 | 'd'<<8 | 't' // 'uidt'
-	KAudioHardwarePropertyTransportManagerList                KAudioHardwarePropertyDevices = 't'<<24 | 'm'<<16 | 'g'<<8 | '#' // 'tmg#'
-	KAudioHardwarePropertyUnloadingIsAllowed                  KAudioHardwarePropertyDevices = 'u'<<24 | 'n'<<16 | 'l'<<8 | 'd' // 'unld'
-	KAudioHardwarePropertyUserIDChanged                       KAudioHardwarePropertyDevices = 'e'<<24 | 'u'<<16 | 'i'<<8 | 'd' // 'euid'
-	KAudioHardwarePropertyUserSessionIsActiveOrHeadless       KAudioHardwarePropertyDevices = 'u'<<24 | 's'<<16 | 'e'<<8 | 'r' // 'user'
+	KAudioHardwarePropertyBoxList                             KAudioHardwarePropertyDevicesConstants = 'b'<<24 | 'o'<<16 | 'x'<<8 | '#' // 'box#'
+	KAudioHardwarePropertyClockDeviceList                     KAudioHardwarePropertyDevicesConstants = 'c'<<24 | 'l'<<16 | 'k'<<8 | '#' // 'clk#'
+	KAudioHardwarePropertyDefaultInputDevice                  KAudioHardwarePropertyDevicesConstants = 'd'<<24 | 'I'<<16 | 'n'<<8 | ' ' // 'dIn '
+	KAudioHardwarePropertyDefaultOutputDevice                 KAudioHardwarePropertyDevicesConstants = 'd'<<24 | 'O'<<16 | 'u'<<8 | 't' // 'dOut'
+	KAudioHardwarePropertyDefaultSystemOutputDevice           KAudioHardwarePropertyDevicesConstants = 's'<<24 | 'O'<<16 | 'u'<<8 | 't' // 'sOut'
+	KAudioHardwarePropertyDevices                             KAudioHardwarePropertyDevicesConstants = 'd'<<24 | 'e'<<16 | 'v'<<8 | '#' // 'dev#'
+	KAudioHardwarePropertyHogModeIsAllowed                    KAudioHardwarePropertyDevicesConstants = 'h'<<24 | 'o'<<16 | 'g'<<8 | 'r' // 'hogr'
+	KAudioHardwarePropertyIsInitingOrExiting                  KAudioHardwarePropertyDevicesConstants = 'i'<<24 | 'n'<<16 | 'o'<<8 | 't' // 'inot'
+	KAudioHardwarePropertyMixStereoToMono                     KAudioHardwarePropertyDevicesConstants = 's'<<24 | 't'<<16 | 'm'<<8 | 'o' // 'stmo'
+	KAudioHardwarePropertyPlugInList                          KAudioHardwarePropertyDevicesConstants = 'p'<<24 | 'l'<<16 | 'g'<<8 | '#' // 'plg#'
+	KAudioHardwarePropertyPowerHint                           KAudioHardwarePropertyDevicesConstants = 'p'<<24 | 'o'<<16 | 'w'<<8 | 'h' // 'powh'
+	KAudioHardwarePropertyProcessInputMute                    KAudioHardwarePropertyDevicesConstants = 'p'<<24 | 'm'<<16 | 'i'<<8 | 'n' // 'pmin'
+	KAudioHardwarePropertyProcessIsAudible                    KAudioHardwarePropertyDevicesConstants = 'p'<<24 | 'm'<<16 | 'u'<<8 | 't' // 'pmut'
+	KAudioHardwarePropertyProcessIsMain                       KAudioHardwarePropertyDevicesConstants = 'm'<<24 | 'a'<<16 | 'i'<<8 | 'n' // 'main'
+	KAudioHardwarePropertyProcessObjectList                   KAudioHardwarePropertyDevicesConstants = 'p'<<24 | 'r'<<16 | 's'<<8 | '#' // 'prs#'
+	KAudioHardwarePropertyServiceRestarted                    KAudioHardwarePropertyDevicesConstants = 's'<<24 | 'r'<<16 | 's'<<8 | 't' // 'srst'
+	KAudioHardwarePropertySleepingIsAllowed                   KAudioHardwarePropertyDevicesConstants = 's'<<24 | 'l'<<16 | 'e'<<8 | 'p' // 'slep'
+	KAudioHardwarePropertyTapList                             KAudioHardwarePropertyDevicesConstants = 't'<<24 | 'p'<<16 | 's'<<8 | '#' // 'tps#'
+	KAudioHardwarePropertyTranslateBundleIDToPlugIn           KAudioHardwarePropertyDevicesConstants = 'b'<<24 | 'i'<<16 | 'd'<<8 | 'p' // 'bidp'
+	KAudioHardwarePropertyTranslateBundleIDToTransportManager KAudioHardwarePropertyDevicesConstants = 't'<<24 | 'm'<<16 | 'b'<<8 | 'i' // 'tmbi'
+	KAudioHardwarePropertyTranslatePIDToProcessObject         KAudioHardwarePropertyDevicesConstants = 'i'<<24 | 'd'<<16 | '2'<<8 | 'p' // 'id2p'
+	KAudioHardwarePropertyTranslateUIDToBox                   KAudioHardwarePropertyDevicesConstants = 'u'<<24 | 'i'<<16 | 'd'<<8 | 'b' // 'uidb'
+	KAudioHardwarePropertyTranslateUIDToClockDevice           KAudioHardwarePropertyDevicesConstants = 'u'<<24 | 'i'<<16 | 'd'<<8 | 'c' // 'uidc'
+	KAudioHardwarePropertyTranslateUIDToDevice                KAudioHardwarePropertyDevicesConstants = 'u'<<24 | 'i'<<16 | 'd'<<8 | 'd' // 'uidd'
+	KAudioHardwarePropertyTranslateUIDToTap                   KAudioHardwarePropertyDevicesConstants = 'u'<<24 | 'i'<<16 | 'd'<<8 | 't' // 'uidt'
+	KAudioHardwarePropertyTransportManagerList                KAudioHardwarePropertyDevicesConstants = 't'<<24 | 'm'<<16 | 'g'<<8 | '#' // 'tmg#'
+	KAudioHardwarePropertyUnloadingIsAllowed                  KAudioHardwarePropertyDevicesConstants = 'u'<<24 | 'n'<<16 | 'l'<<8 | 'd' // 'unld'
+	KAudioHardwarePropertyUserIDChanged                       KAudioHardwarePropertyDevicesConstants = 'e'<<24 | 'u'<<16 | 'i'<<8 | 'd' // 'euid'
+	KAudioHardwarePropertyUserSessionIsActiveOrHeadless       KAudioHardwarePropertyDevicesConstants = 'u'<<24 | 's'<<16 | 'e'<<8 | 'r' // 'user'
 )
 
-func (e KAudioHardwarePropertyDevices) String() string {
+func (e KAudioHardwarePropertyDevicesConstants) String() string {
 	switch e {
 	case KAudioHardwarePropertyBoxList:
 		return "KAudioHardwarePropertyBoxList"
@@ -1255,8 +1281,8 @@ func (e KAudioHardwarePropertyDevices) String() string {
 		return "KAudioHardwarePropertyDefaultOutputDevice"
 	case KAudioHardwarePropertyDefaultSystemOutputDevice:
 		return "KAudioHardwarePropertyDefaultSystemOutputDevice"
-	case KAudioHardwarePropertyDevicesValue:
-		return "KAudioHardwarePropertyDevicesValue"
+	case KAudioHardwarePropertyDevices:
+		return "KAudioHardwarePropertyDevices"
 	case KAudioHardwarePropertyHogModeIsAllowed:
 		return "KAudioHardwarePropertyHogModeIsAllowed"
 	case KAudioHardwarePropertyIsInitingOrExiting:
@@ -1304,68 +1330,68 @@ func (e KAudioHardwarePropertyDevices) String() string {
 	case KAudioHardwarePropertyUserSessionIsActiveOrHeadless:
 		return "KAudioHardwarePropertyUserSessionIsActiveOrHeadless"
 	default:
-		return fmt.Sprintf("KAudioHardwarePropertyDevices(%d)", e)
+		return fmt.Sprintf("KAudioHardwarePropertyDevicesConstants(%d)", e)
 	}
 }
 
-type KAudioHardwarePropertyRunLoop uint32
+type KAudioHardwarePropertyRunLoopConstants uint32
 
 const (
-	KAudioHardwarePropertyDeviceForUID      KAudioHardwarePropertyRunLoop = 'd'<<24 | 'u'<<16 | 'i'<<8 | 'd' // 'duid'
-	KAudioHardwarePropertyPlugInForBundleID KAudioHardwarePropertyRunLoop = 'p'<<24 | 'i'<<16 | 'b'<<8 | 'i' // 'pibi'
-	KAudioHardwarePropertyRunLoopValue      KAudioHardwarePropertyRunLoop = 'r'<<24 | 'n'<<16 | 'l'<<8 | 'p' // 'rnlp'
+	KAudioHardwarePropertyDeviceForUID      KAudioHardwarePropertyRunLoopConstants = 'd'<<24 | 'u'<<16 | 'i'<<8 | 'd' // 'duid'
+	KAudioHardwarePropertyPlugInForBundleID KAudioHardwarePropertyRunLoopConstants = 'p'<<24 | 'i'<<16 | 'b'<<8 | 'i' // 'pibi'
+	KAudioHardwarePropertyRunLoop           KAudioHardwarePropertyRunLoopConstants = 'r'<<24 | 'n'<<16 | 'l'<<8 | 'p' // 'rnlp'
 	// Deprecated: use kAudioHardwarePropertyProcessIsMain.
-	KAudioHardwarePropertyProcessIsMaster KAudioHardwarePropertyRunLoop = 'm'<<24 | 'a'<<16 | 's'<<8 | 't' // 'mast'
+	KAudioHardwarePropertyProcessIsMaster KAudioHardwarePropertyRunLoopConstants = 'm'<<24 | 'a'<<16 | 's'<<8 | 't' // 'mast'
 )
 
-func (e KAudioHardwarePropertyRunLoop) String() string {
+func (e KAudioHardwarePropertyRunLoopConstants) String() string {
 	switch e {
 	case KAudioHardwarePropertyDeviceForUID:
 		return "KAudioHardwarePropertyDeviceForUID"
 	case KAudioHardwarePropertyPlugInForBundleID:
 		return "KAudioHardwarePropertyPlugInForBundleID"
-	case KAudioHardwarePropertyRunLoopValue:
-		return "KAudioHardwarePropertyRunLoopValue"
+	case KAudioHardwarePropertyRunLoop:
+		return "KAudioHardwarePropertyRunLoop"
 	case KAudioHardwarePropertyProcessIsMaster:
 		return "KAudioHardwarePropertyProcessIsMaster"
 	default:
-		return fmt.Sprintf("KAudioHardwarePropertyRunLoop(%d)", e)
+		return fmt.Sprintf("KAudioHardwarePropertyRunLoopConstants(%d)", e)
 	}
 }
 
-type KAudioISubOwnerControlClassI uint32
+type KAudioISubOwnerControlClass uint32
 
 const (
-	KAudioISubOwnerControlClassID KAudioISubOwnerControlClassI = 'a'<<24 | 't'<<16 | 'c'<<8 | 'h' // 'atch'
+	KAudioISubOwnerControlClassID KAudioISubOwnerControlClass = 'a'<<24 | 't'<<16 | 'c'<<8 | 'h' // 'atch'
 )
 
-func (e KAudioISubOwnerControlClassI) String() string {
+func (e KAudioISubOwnerControlClass) String() string {
 	switch e {
 	case KAudioISubOwnerControlClassID:
 		return "KAudioISubOwnerControlClassID"
 	default:
-		return fmt.Sprintf("KAudioISubOwnerControlClassI(%d)", e)
+		return fmt.Sprintf("KAudioISubOwnerControlClass(%d)", e)
 	}
 }
 
-type KAudioLevelControlClassID uint32
+type KAudioLevelControlClassIDConstants uint32
 
 const (
-	KAudioLFEVolumeControlClassID  KAudioLevelControlClassID = 's'<<24 | 'u'<<16 | 'b'<<8 | 'v' // 'subv'
-	KAudioLevelControlClassIDValue KAudioLevelControlClassID = 'l'<<24 | 'e'<<16 | 'v'<<8 | 'l' // 'levl'
-	KAudioVolumeControlClassID     KAudioLevelControlClassID = 'v'<<24 | 'l'<<16 | 'm'<<8 | 'e' // 'vlme'
+	KAudioLFEVolumeControlClassID KAudioLevelControlClassIDConstants = 's'<<24 | 'u'<<16 | 'b'<<8 | 'v' // 'subv'
+	KAudioLevelControlClassID     KAudioLevelControlClassIDConstants = 'l'<<24 | 'e'<<16 | 'v'<<8 | 'l' // 'levl'
+	KAudioVolumeControlClassID    KAudioLevelControlClassIDConstants = 'v'<<24 | 'l'<<16 | 'm'<<8 | 'e' // 'vlme'
 )
 
-func (e KAudioLevelControlClassID) String() string {
+func (e KAudioLevelControlClassIDConstants) String() string {
 	switch e {
 	case KAudioLFEVolumeControlClassID:
 		return "KAudioLFEVolumeControlClassID"
-	case KAudioLevelControlClassIDValue:
-		return "KAudioLevelControlClassIDValue"
+	case KAudioLevelControlClassID:
+		return "KAudioLevelControlClassID"
 	case KAudioVolumeControlClassID:
 		return "KAudioVolumeControlClassID"
 	default:
-		return fmt.Sprintf("KAudioLevelControlClassID(%d)", e)
+		return fmt.Sprintf("KAudioLevelControlClassIDConstants(%d)", e)
 	}
 }
 
@@ -1426,33 +1452,33 @@ func (e KAudioObject) String() string {
 	}
 }
 
-type KAudioObjectClassI uint32
+type KAudioObjectClass uint32
 
 const (
-	KAudioObjectClassIDValue KAudioObjectClassI = 'a'<<24 | 'o'<<16 | 'b'<<8 | 'j' // 'aobj'
+	KAudioObjectClassID KAudioObjectClass = 'a'<<24 | 'o'<<16 | 'b'<<8 | 'j' // 'aobj'
 )
 
-func (e KAudioObjectClassI) String() string {
+func (e KAudioObjectClass) String() string {
 	switch e {
-	case KAudioObjectClassIDValue:
-		return "KAudioObjectClassIDValue"
+	case KAudioObjectClassID:
+		return "KAudioObjectClassID"
 	default:
-		return fmt.Sprintf("KAudioObjectClassI(%d)", e)
+		return fmt.Sprintf("KAudioObjectClass(%d)", e)
 	}
 }
 
-type KAudioObjectClassID uint32
+type KAudioObjectClassIDConstants uint32
 
 const (
-	KAudioObjectClassIDWildcard KAudioObjectClassID = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
+	KAudioObjectClassIDWildcard KAudioObjectClassIDConstants = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
 )
 
-func (e KAudioObjectClassID) String() string {
+func (e KAudioObjectClassIDConstants) String() string {
 	switch e {
 	case KAudioObjectClassIDWildcard:
 		return "KAudioObjectClassIDWildcard"
 	default:
-		return fmt.Sprintf("KAudioObjectClassID(%d)", e)
+		return fmt.Sprintf("KAudioObjectClassIDConstants(%d)", e)
 	}
 }
 
@@ -1471,28 +1497,28 @@ func (e KAudioObjectPlugIn) String() string {
 	}
 }
 
-type KAudioObjectPropertyBaseClass uint32
+type KAudioObjectPropertyBaseClassConstants uint32
 
 const (
-	KAudioObjectPropertyBaseClassValue      KAudioObjectPropertyBaseClass = 'b'<<24 | 'c'<<16 | 'l'<<8 | 's' // 'bcls'
-	KAudioObjectPropertyClass               KAudioObjectPropertyBaseClass = 'c'<<24 | 'l'<<16 | 'a'<<8 | 's' // 'clas'
-	KAudioObjectPropertyElementCategoryName KAudioObjectPropertyBaseClass = 'l'<<24 | 'c'<<16 | 'c'<<8 | 'n' // 'lccn'
-	KAudioObjectPropertyElementName         KAudioObjectPropertyBaseClass = 'l'<<24 | 'c'<<16 | 'h'<<8 | 'n' // 'lchn'
-	KAudioObjectPropertyElementNumberName   KAudioObjectPropertyBaseClass = 'l'<<24 | 'c'<<16 | 'n'<<8 | 'n' // 'lcnn'
-	KAudioObjectPropertyFirmwareVersion     KAudioObjectPropertyBaseClass = 'f'<<24 | 'w'<<16 | 'v'<<8 | 'n' // 'fwvn'
-	KAudioObjectPropertyIdentify            KAudioObjectPropertyBaseClass = 'i'<<24 | 'd'<<16 | 'e'<<8 | 'n' // 'iden'
-	KAudioObjectPropertyManufacturer        KAudioObjectPropertyBaseClass = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
-	KAudioObjectPropertyModelName           KAudioObjectPropertyBaseClass = 'l'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'lmod'
-	KAudioObjectPropertyName                KAudioObjectPropertyBaseClass = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
-	KAudioObjectPropertyOwnedObjects        KAudioObjectPropertyBaseClass = 'o'<<24 | 'w'<<16 | 'n'<<8 | 'd' // 'ownd'
-	KAudioObjectPropertyOwner               KAudioObjectPropertyBaseClass = 's'<<24 | 't'<<16 | 'd'<<8 | 'v' // 'stdv'
-	KAudioObjectPropertySerialNumber        KAudioObjectPropertyBaseClass = 's'<<24 | 'n'<<16 | 'u'<<8 | 'm' // 'snum'
+	KAudioObjectPropertyBaseClass           KAudioObjectPropertyBaseClassConstants = 'b'<<24 | 'c'<<16 | 'l'<<8 | 's' // 'bcls'
+	KAudioObjectPropertyClass               KAudioObjectPropertyBaseClassConstants = 'c'<<24 | 'l'<<16 | 'a'<<8 | 's' // 'clas'
+	KAudioObjectPropertyElementCategoryName KAudioObjectPropertyBaseClassConstants = 'l'<<24 | 'c'<<16 | 'c'<<8 | 'n' // 'lccn'
+	KAudioObjectPropertyElementName         KAudioObjectPropertyBaseClassConstants = 'l'<<24 | 'c'<<16 | 'h'<<8 | 'n' // 'lchn'
+	KAudioObjectPropertyElementNumberName   KAudioObjectPropertyBaseClassConstants = 'l'<<24 | 'c'<<16 | 'n'<<8 | 'n' // 'lcnn'
+	KAudioObjectPropertyFirmwareVersion     KAudioObjectPropertyBaseClassConstants = 'f'<<24 | 'w'<<16 | 'v'<<8 | 'n' // 'fwvn'
+	KAudioObjectPropertyIdentify            KAudioObjectPropertyBaseClassConstants = 'i'<<24 | 'd'<<16 | 'e'<<8 | 'n' // 'iden'
+	KAudioObjectPropertyManufacturer        KAudioObjectPropertyBaseClassConstants = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
+	KAudioObjectPropertyModelName           KAudioObjectPropertyBaseClassConstants = 'l'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'lmod'
+	KAudioObjectPropertyName                KAudioObjectPropertyBaseClassConstants = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
+	KAudioObjectPropertyOwnedObjects        KAudioObjectPropertyBaseClassConstants = 'o'<<24 | 'w'<<16 | 'n'<<8 | 'd' // 'ownd'
+	KAudioObjectPropertyOwner               KAudioObjectPropertyBaseClassConstants = 's'<<24 | 't'<<16 | 'd'<<8 | 'v' // 'stdv'
+	KAudioObjectPropertySerialNumber        KAudioObjectPropertyBaseClassConstants = 's'<<24 | 'n'<<16 | 'u'<<8 | 'm' // 'snum'
 )
 
-func (e KAudioObjectPropertyBaseClass) String() string {
+func (e KAudioObjectPropertyBaseClassConstants) String() string {
 	switch e {
-	case KAudioObjectPropertyBaseClassValue:
-		return "KAudioObjectPropertyBaseClassValue"
+	case KAudioObjectPropertyBaseClass:
+		return "KAudioObjectPropertyBaseClass"
 	case KAudioObjectPropertyClass:
 		return "KAudioObjectPropertyClass"
 	case KAudioObjectPropertyElementCategoryName:
@@ -1518,28 +1544,28 @@ func (e KAudioObjectPropertyBaseClass) String() string {
 	case KAudioObjectPropertySerialNumber:
 		return "KAudioObjectPropertySerialNumber"
 	default:
-		return fmt.Sprintf("KAudioObjectPropertyBaseClass(%d)", e)
+		return fmt.Sprintf("KAudioObjectPropertyBaseClassConstants(%d)", e)
 	}
 }
 
-type KAudioObjectPropertyCreator uint32
+type KAudioObjectPropertyCreatorConstants uint32
 
 const (
-	KAudioObjectPropertyCreatorValue    KAudioObjectPropertyCreator = 'o'<<24 | 'p'<<16 | 'l'<<8 | 'g' // 'oplg'
-	KAudioObjectPropertyListenerAdded   KAudioObjectPropertyCreator = 'l'<<24 | 'i'<<16 | 's'<<8 | 'a' // 'lisa'
-	KAudioObjectPropertyListenerRemoved KAudioObjectPropertyCreator = 'l'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'lisr'
+	KAudioObjectPropertyCreator         KAudioObjectPropertyCreatorConstants = 'o'<<24 | 'p'<<16 | 'l'<<8 | 'g' // 'oplg'
+	KAudioObjectPropertyListenerAdded   KAudioObjectPropertyCreatorConstants = 'l'<<24 | 'i'<<16 | 's'<<8 | 'a' // 'lisa'
+	KAudioObjectPropertyListenerRemoved KAudioObjectPropertyCreatorConstants = 'l'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'lisr'
 )
 
-func (e KAudioObjectPropertyCreator) String() string {
+func (e KAudioObjectPropertyCreatorConstants) String() string {
 	switch e {
-	case KAudioObjectPropertyCreatorValue:
-		return "KAudioObjectPropertyCreatorValue"
+	case KAudioObjectPropertyCreator:
+		return "KAudioObjectPropertyCreator"
 	case KAudioObjectPropertyListenerAdded:
 		return "KAudioObjectPropertyListenerAdded"
 	case KAudioObjectPropertyListenerRemoved:
 		return "KAudioObjectPropertyListenerRemoved"
 	default:
-		return fmt.Sprintf("KAudioObjectPropertyCreator(%d)", e)
+		return fmt.Sprintf("KAudioObjectPropertyCreatorConstants(%d)", e)
 	}
 }
 
@@ -1588,24 +1614,24 @@ func (e KAudioObjectPropertyScope) String() string {
 	}
 }
 
-type KAudioObjectPropertyScopeGlobal uint32
+type KAudioObjectPropertyScopeGlobalConstants uint32
 
 const (
-	KAudioObjectPropertyElementMain      KAudioObjectPropertyScopeGlobal = 0
-	KAudioObjectPropertyScopeGlobalValue KAudioObjectPropertyScopeGlobal = 'g'<<24 | 'l'<<16 | 'o'<<8 | 'b' // 'glob'
-	KAudioObjectPropertyScopeInput       KAudioObjectPropertyScopeGlobal = 'i'<<24 | 'n'<<16 | 'p'<<8 | 't' // 'inpt'
-	KAudioObjectPropertyScopeOutput      KAudioObjectPropertyScopeGlobal = 'o'<<24 | 'u'<<16 | 't'<<8 | 'p' // 'outp'
-	KAudioObjectPropertyScopePlayThrough KAudioObjectPropertyScopeGlobal = 'p'<<24 | 't'<<16 | 'r'<<8 | 'u' // 'ptru'
+	KAudioObjectPropertyElementMain      KAudioObjectPropertyScopeGlobalConstants = 0
+	KAudioObjectPropertyScopeGlobal      KAudioObjectPropertyScopeGlobalConstants = 'g'<<24 | 'l'<<16 | 'o'<<8 | 'b' // 'glob'
+	KAudioObjectPropertyScopeInput       KAudioObjectPropertyScopeGlobalConstants = 'i'<<24 | 'n'<<16 | 'p'<<8 | 't' // 'inpt'
+	KAudioObjectPropertyScopeOutput      KAudioObjectPropertyScopeGlobalConstants = 'o'<<24 | 'u'<<16 | 't'<<8 | 'p' // 'outp'
+	KAudioObjectPropertyScopePlayThrough KAudioObjectPropertyScopeGlobalConstants = 'p'<<24 | 't'<<16 | 'r'<<8 | 'u' // 'ptru'
 	// Deprecated: use KAudioObjectPropertyElementMain.
-	KAudioObjectPropertyElementMaster KAudioObjectPropertyScopeGlobal = 0
+	KAudioObjectPropertyElementMaster KAudioObjectPropertyScopeGlobalConstants = 0
 )
 
-func (e KAudioObjectPropertyScopeGlobal) String() string {
+func (e KAudioObjectPropertyScopeGlobalConstants) String() string {
 	switch e {
 	case KAudioObjectPropertyElementMain:
 		return "KAudioObjectPropertyElementMain"
-	case KAudioObjectPropertyScopeGlobalValue:
-		return "KAudioObjectPropertyScopeGlobalValue"
+	case KAudioObjectPropertyScopeGlobal:
+		return "KAudioObjectPropertyScopeGlobal"
 	case KAudioObjectPropertyScopeInput:
 		return "KAudioObjectPropertyScopeInput"
 	case KAudioObjectPropertyScopeOutput:
@@ -1613,7 +1639,7 @@ func (e KAudioObjectPropertyScopeGlobal) String() string {
 	case KAudioObjectPropertyScopePlayThrough:
 		return "KAudioObjectPropertyScopePlayThrough"
 	default:
-		return fmt.Sprintf("KAudioObjectPropertyScopeGlobal(%d)", e)
+		return fmt.Sprintf("KAudioObjectPropertyScopeGlobalConstants(%d)", e)
 	}
 }
 
@@ -1665,18 +1691,18 @@ func (e KAudioPlugIn) String() string {
 	}
 }
 
-type KAudioPlugInClassI uint32
+type KAudioPlugInClass uint32
 
 const (
-	KAudioPlugInClassID KAudioPlugInClassI = 'a'<<24 | 'p'<<16 | 'l'<<8 | 'g' // 'aplg'
+	KAudioPlugInClassID KAudioPlugInClass = 'a'<<24 | 'p'<<16 | 'l'<<8 | 'g' // 'aplg'
 )
 
-func (e KAudioPlugInClassI) String() string {
+func (e KAudioPlugInClass) String() string {
 	switch e {
 	case KAudioPlugInClassID:
 		return "KAudioPlugInClassID"
 	default:
-		return fmt.Sprintf("KAudioPlugInClassI(%d)", e)
+		return fmt.Sprintf("KAudioPlugInClass(%d)", e)
 	}
 }
 
@@ -1728,18 +1754,18 @@ func (e KAudioPlugInPropertyResource) String() string {
 	}
 }
 
-type KAudioProcessClassI uint32
+type KAudioProcessClass uint32
 
 const (
-	KAudioProcessClassID KAudioProcessClassI = 'c'<<24 | 'l'<<16 | 'n'<<8 | 't' // 'clnt'
+	KAudioProcessClassID KAudioProcessClass = 'c'<<24 | 'l'<<16 | 'n'<<8 | 't' // 'clnt'
 )
 
-func (e KAudioProcessClassI) String() string {
+func (e KAudioProcessClass) String() string {
 	switch e {
 	case KAudioProcessClassID:
 		return "KAudioProcessClassID"
 	default:
-		return fmt.Sprintf("KAudioProcessClassI(%d)", e)
+		return fmt.Sprintf("KAudioProcessClass(%d)", e)
 	}
 }
 
@@ -1773,37 +1799,63 @@ func (e KAudioProcessProperty) String() string {
 	}
 }
 
-const KAudioPropertyWildcardChannel uint32 = 4294967295
-
-type KAudioPropertyWildcardPropertyI uint32
+type KAudioPropertyWildcardChannelConstants uint32
 
 const (
-	KAudioPropertyWildcardPropertyID KAudioPropertyWildcardPropertyI = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
+	KAudioPropertyWildcardChannel KAudioPropertyWildcardChannelConstants = 4294967295
 )
 
-func (e KAudioPropertyWildcardPropertyI) String() string {
+func (e KAudioPropertyWildcardChannelConstants) String() string {
+	switch e {
+	case KAudioPropertyWildcardChannel:
+		return "KAudioPropertyWildcardChannel"
+	default:
+		return fmt.Sprintf("KAudioPropertyWildcardChannelConstants(%d)", e)
+	}
+}
+
+type KAudioPropertyWildcardProperty uint32
+
+const (
+	KAudioPropertyWildcardPropertyID KAudioPropertyWildcardProperty = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
+)
+
+func (e KAudioPropertyWildcardProperty) String() string {
 	switch e {
 	case KAudioPropertyWildcardPropertyID:
 		return "KAudioPropertyWildcardPropertyID"
 	default:
-		return fmt.Sprintf("KAudioPropertyWildcardPropertyI(%d)", e)
+		return fmt.Sprintf("KAudioPropertyWildcardProperty(%d)", e)
 	}
 }
 
-const KAudioPropertyWildcardSection uint8 = 0xff
-
-type KAudioSelectorControlClassID uint32
+type KAudioPropertyWildcardSectionConstants uint8
 
 const (
-	KAudioClockSourceControlClassID     KAudioSelectorControlClassID = 'c'<<24 | 'l'<<16 | 'c'<<8 | 'k' // 'clck'
-	KAudioDataDestinationControlClassID KAudioSelectorControlClassID = 'd'<<24 | 'e'<<16 | 's'<<8 | 't' // 'dest'
-	KAudioDataSourceControlClassID      KAudioSelectorControlClassID = 'd'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'dsrc'
-	KAudioHighPassFilterControlClassID  KAudioSelectorControlClassID = 'h'<<24 | 'i'<<16 | 'p'<<8 | 'f' // 'hipf'
-	KAudioLineLevelControlClassID       KAudioSelectorControlClassID = 'n'<<24 | 'l'<<16 | 'v'<<8 | 'l' // 'nlvl'
-	KAudioSelectorControlClassIDValue   KAudioSelectorControlClassID = 's'<<24 | 'l'<<16 | 'c'<<8 | 't' // 'slct'
+	KAudioPropertyWildcardSection KAudioPropertyWildcardSectionConstants = 0xff
 )
 
-func (e KAudioSelectorControlClassID) String() string {
+func (e KAudioPropertyWildcardSectionConstants) String() string {
+	switch e {
+	case KAudioPropertyWildcardSection:
+		return "KAudioPropertyWildcardSection"
+	default:
+		return fmt.Sprintf("KAudioPropertyWildcardSectionConstants(%d)", e)
+	}
+}
+
+type KAudioSelectorControlClassIDConstants uint32
+
+const (
+	KAudioClockSourceControlClassID     KAudioSelectorControlClassIDConstants = 'c'<<24 | 'l'<<16 | 'c'<<8 | 'k' // 'clck'
+	KAudioDataDestinationControlClassID KAudioSelectorControlClassIDConstants = 'd'<<24 | 'e'<<16 | 's'<<8 | 't' // 'dest'
+	KAudioDataSourceControlClassID      KAudioSelectorControlClassIDConstants = 'd'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'dsrc'
+	KAudioHighPassFilterControlClassID  KAudioSelectorControlClassIDConstants = 'h'<<24 | 'i'<<16 | 'p'<<8 | 'f' // 'hipf'
+	KAudioLineLevelControlClassID       KAudioSelectorControlClassIDConstants = 'n'<<24 | 'l'<<16 | 'v'<<8 | 'l' // 'nlvl'
+	KAudioSelectorControlClassID        KAudioSelectorControlClassIDConstants = 's'<<24 | 'l'<<16 | 'c'<<8 | 't' // 'slct'
+)
+
+func (e KAudioSelectorControlClassIDConstants) String() string {
 	switch e {
 	case KAudioClockSourceControlClassID:
 		return "KAudioClockSourceControlClassID"
@@ -1815,10 +1867,10 @@ func (e KAudioSelectorControlClassID) String() string {
 		return "KAudioHighPassFilterControlClassID"
 	case KAudioLineLevelControlClassID:
 		return "KAudioLineLevelControlClassID"
-	case KAudioSelectorControlClassIDValue:
-		return "KAudioSelectorControlClassIDValue"
+	case KAudioSelectorControlClassID:
+		return "KAudioSelectorControlClassID"
 	default:
-		return fmt.Sprintf("KAudioSelectorControlClassID(%d)", e)
+		return fmt.Sprintf("KAudioSelectorControlClassIDConstants(%d)", e)
 	}
 }
 
@@ -1882,33 +1934,33 @@ func (e KAudioServerPlugInCustomPropertyDataType) String() string {
 	}
 }
 
-type KAudioServerPlugInHostClientI uint32
+type KAudioServerPlugInHostClient uint32
 
 const (
-	KAudioServerPlugInHostClientID KAudioServerPlugInHostClientI = 0
+	KAudioServerPlugInHostClientID KAudioServerPlugInHostClient = 0
 )
 
-func (e KAudioServerPlugInHostClientI) String() string {
+func (e KAudioServerPlugInHostClient) String() string {
 	switch e {
 	case KAudioServerPlugInHostClientID:
 		return "KAudioServerPlugInHostClientID"
 	default:
-		return fmt.Sprintf("KAudioServerPlugInHostClientI(%d)", e)
+		return fmt.Sprintf("KAudioServerPlugInHostClient(%d)", e)
 	}
 }
 
-type KAudioSliderControlClassI uint32
+type KAudioSliderControlClass uint32
 
 const (
-	KAudioSliderControlClassID KAudioSliderControlClassI = 's'<<24 | 'l'<<16 | 'd'<<8 | 'r' // 'sldr'
+	KAudioSliderControlClassID KAudioSliderControlClass = 's'<<24 | 'l'<<16 | 'd'<<8 | 'r' // 'sldr'
 )
 
-func (e KAudioSliderControlClassI) String() string {
+func (e KAudioSliderControlClass) String() string {
 	switch e {
 	case KAudioSliderControlClassID:
 		return "KAudioSliderControlClassID"
 	default:
-		return fmt.Sprintf("KAudioSliderControlClassI(%d)", e)
+		return fmt.Sprintf("KAudioSliderControlClass(%d)", e)
 	}
 }
 
@@ -1930,18 +1982,18 @@ func (e KAudioSliderControlProperty) String() string {
 	}
 }
 
-type KAudioStereoPanControlClassI uint32
+type KAudioStereoPanControlClass uint32
 
 const (
-	KAudioStereoPanControlClassID KAudioStereoPanControlClassI = 's'<<24 | 'p'<<16 | 'a'<<8 | 'n' // 'span'
+	KAudioStereoPanControlClassID KAudioStereoPanControlClass = 's'<<24 | 'p'<<16 | 'a'<<8 | 'n' // 'span'
 )
 
-func (e KAudioStereoPanControlClassI) String() string {
+func (e KAudioStereoPanControlClass) String() string {
 	switch e {
 	case KAudioStereoPanControlClassID:
 		return "KAudioStereoPanControlClassID"
 	default:
-		return fmt.Sprintf("KAudioStereoPanControlClassI(%d)", e)
+		return fmt.Sprintf("KAudioStereoPanControlClass(%d)", e)
 	}
 }
 
@@ -1978,36 +2030,36 @@ func (e KAudioStream) String() string {
 	}
 }
 
-type KAudioStreamClassI uint32
+type KAudioStreamClass uint32
 
 const (
-	KAudioStreamClassID KAudioStreamClassI = 'a'<<24 | 's'<<16 | 't'<<8 | 'r' // 'astr'
+	KAudioStreamClassID KAudioStreamClass = 'a'<<24 | 's'<<16 | 't'<<8 | 'r' // 'astr'
 )
 
-func (e KAudioStreamClassI) String() string {
+func (e KAudioStreamClass) String() string {
 	switch e {
 	case KAudioStreamClassID:
 		return "KAudioStreamClassID"
 	default:
-		return fmt.Sprintf("KAudioStreamClassI(%d)", e)
+		return fmt.Sprintf("KAudioStreamClass(%d)", e)
 	}
 }
 
-type KAudioStreamPropertyIsActive uint32
+type KAudioStreamPropertyIsActiveConstants uint32
 
 const (
-	KAudioStreamPropertyAvailablePhysicalFormats KAudioStreamPropertyIsActive = 'p'<<24 | 'f'<<16 | 't'<<8 | 'a' // 'pfta'
-	KAudioStreamPropertyAvailableVirtualFormats  KAudioStreamPropertyIsActive = 's'<<24 | 'f'<<16 | 'm'<<8 | 'a' // 'sfma'
-	KAudioStreamPropertyDirection                KAudioStreamPropertyIsActive = 's'<<24 | 'd'<<16 | 'i'<<8 | 'r' // 'sdir'
-	KAudioStreamPropertyIsActiveValue            KAudioStreamPropertyIsActive = 's'<<24 | 'a'<<16 | 'c'<<8 | 't' // 'sact'
-	KAudioStreamPropertyLatency                  KAudioStreamPropertyIsActive = 'l'<<24 | 't'<<16 | 'n'<<8 | 'c' // 'ltnc'
-	KAudioStreamPropertyPhysicalFormat           KAudioStreamPropertyIsActive = 'p'<<24 | 'f'<<16 | 't'<<8 | ' ' // 'pft '
-	KAudioStreamPropertyStartingChannel          KAudioStreamPropertyIsActive = 's'<<24 | 'c'<<16 | 'h'<<8 | 'n' // 'schn'
-	KAudioStreamPropertyTerminalType             KAudioStreamPropertyIsActive = 't'<<24 | 'e'<<16 | 'r'<<8 | 'm' // 'term'
-	KAudioStreamPropertyVirtualFormat            KAudioStreamPropertyIsActive = 's'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'sfmt'
+	KAudioStreamPropertyAvailablePhysicalFormats KAudioStreamPropertyIsActiveConstants = 'p'<<24 | 'f'<<16 | 't'<<8 | 'a' // 'pfta'
+	KAudioStreamPropertyAvailableVirtualFormats  KAudioStreamPropertyIsActiveConstants = 's'<<24 | 'f'<<16 | 'm'<<8 | 'a' // 'sfma'
+	KAudioStreamPropertyDirection                KAudioStreamPropertyIsActiveConstants = 's'<<24 | 'd'<<16 | 'i'<<8 | 'r' // 'sdir'
+	KAudioStreamPropertyIsActive                 KAudioStreamPropertyIsActiveConstants = 's'<<24 | 'a'<<16 | 'c'<<8 | 't' // 'sact'
+	KAudioStreamPropertyLatency                  KAudioStreamPropertyIsActiveConstants = 'l'<<24 | 't'<<16 | 'n'<<8 | 'c' // 'ltnc'
+	KAudioStreamPropertyPhysicalFormat           KAudioStreamPropertyIsActiveConstants = 'p'<<24 | 'f'<<16 | 't'<<8 | ' ' // 'pft '
+	KAudioStreamPropertyStartingChannel          KAudioStreamPropertyIsActiveConstants = 's'<<24 | 'c'<<16 | 'h'<<8 | 'n' // 'schn'
+	KAudioStreamPropertyTerminalType             KAudioStreamPropertyIsActiveConstants = 't'<<24 | 'e'<<16 | 'r'<<8 | 'm' // 'term'
+	KAudioStreamPropertyVirtualFormat            KAudioStreamPropertyIsActiveConstants = 's'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'sfmt'
 )
 
-func (e KAudioStreamPropertyIsActive) String() string {
+func (e KAudioStreamPropertyIsActiveConstants) String() string {
 	switch e {
 	case KAudioStreamPropertyAvailablePhysicalFormats:
 		return "KAudioStreamPropertyAvailablePhysicalFormats"
@@ -2015,8 +2067,8 @@ func (e KAudioStreamPropertyIsActive) String() string {
 		return "KAudioStreamPropertyAvailableVirtualFormats"
 	case KAudioStreamPropertyDirection:
 		return "KAudioStreamPropertyDirection"
-	case KAudioStreamPropertyIsActiveValue:
-		return "KAudioStreamPropertyIsActiveValue"
+	case KAudioStreamPropertyIsActive:
+		return "KAudioStreamPropertyIsActive"
 	case KAudioStreamPropertyLatency:
 		return "KAudioStreamPropertyLatency"
 	case KAudioStreamPropertyPhysicalFormat:
@@ -2028,23 +2080,23 @@ func (e KAudioStreamPropertyIsActive) String() string {
 	case KAudioStreamPropertyVirtualFormat:
 		return "KAudioStreamPropertyVirtualFormat"
 	default:
-		return fmt.Sprintf("KAudioStreamPropertyIsActive(%d)", e)
+		return fmt.Sprintf("KAudioStreamPropertyIsActiveConstants(%d)", e)
 	}
 }
 
-type KAudioStreamPropertyOwningDevice uint32
+type KAudioStreamPropertyOwningDeviceConstants uint32
 
 const (
-	KAudioStreamPropertyOwningDeviceValue       KAudioStreamPropertyOwningDevice = 's'<<24 | 't'<<16 | 'd'<<8 | 'v' // 'stdv'
-	KAudioStreamPropertyPhysicalFormatMatch     KAudioStreamPropertyOwningDevice = 'p'<<24 | 'f'<<16 | 't'<<8 | 'm' // 'pftm'
-	KAudioStreamPropertyPhysicalFormatSupported KAudioStreamPropertyOwningDevice = 'p'<<24 | 'f'<<16 | 't'<<8 | '?' // 'pft?'
-	KAudioStreamPropertyPhysicalFormats         KAudioStreamPropertyOwningDevice = 'p'<<24 | 'f'<<16 | 't'<<8 | '#' // 'pft#'
+	KAudioStreamPropertyOwningDevice            KAudioStreamPropertyOwningDeviceConstants = 's'<<24 | 't'<<16 | 'd'<<8 | 'v' // 'stdv'
+	KAudioStreamPropertyPhysicalFormatMatch     KAudioStreamPropertyOwningDeviceConstants = 'p'<<24 | 'f'<<16 | 't'<<8 | 'm' // 'pftm'
+	KAudioStreamPropertyPhysicalFormatSupported KAudioStreamPropertyOwningDeviceConstants = 'p'<<24 | 'f'<<16 | 't'<<8 | '?' // 'pft?'
+	KAudioStreamPropertyPhysicalFormats         KAudioStreamPropertyOwningDeviceConstants = 'p'<<24 | 'f'<<16 | 't'<<8 | '#' // 'pft#'
 )
 
-func (e KAudioStreamPropertyOwningDevice) String() string {
+func (e KAudioStreamPropertyOwningDeviceConstants) String() string {
 	switch e {
-	case KAudioStreamPropertyOwningDeviceValue:
-		return "KAudioStreamPropertyOwningDeviceValue"
+	case KAudioStreamPropertyOwningDevice:
+		return "KAudioStreamPropertyOwningDevice"
 	case KAudioStreamPropertyPhysicalFormatMatch:
 		return "KAudioStreamPropertyPhysicalFormatMatch"
 	case KAudioStreamPropertyPhysicalFormatSupported:
@@ -2052,7 +2104,7 @@ func (e KAudioStreamPropertyOwningDevice) String() string {
 	case KAudioStreamPropertyPhysicalFormats:
 		return "KAudioStreamPropertyPhysicalFormats"
 	default:
-		return fmt.Sprintf("KAudioStreamPropertyOwningDevice(%d)", e)
+		return fmt.Sprintf("KAudioStreamPropertyOwningDeviceConstants(%d)", e)
 	}
 }
 
@@ -2107,18 +2159,18 @@ func (e KAudioStreamTerminalType) String() string {
 	}
 }
 
-type KAudioSubDeviceClassI uint32
+type KAudioSubDeviceClass uint32
 
 const (
-	KAudioSubDeviceClassID KAudioSubDeviceClassI = 'a'<<24 | 's'<<16 | 'u'<<8 | 'b' // 'asub'
+	KAudioSubDeviceClassID KAudioSubDeviceClass = 'a'<<24 | 's'<<16 | 'u'<<8 | 'b' // 'asub'
 )
 
-func (e KAudioSubDeviceClassI) String() string {
+func (e KAudioSubDeviceClass) String() string {
 	switch e {
 	case KAudioSubDeviceClassID:
 		return "KAudioSubDeviceClassID"
 	default:
-		return fmt.Sprintf("KAudioSubDeviceClassI(%d)", e)
+		return fmt.Sprintf("KAudioSubDeviceClass(%d)", e)
 	}
 }
 
@@ -2175,18 +2227,18 @@ func (e KAudioSubDeviceProperty) String() string {
 	}
 }
 
-type KAudioSubTapClassI uint32
+type KAudioSubTapClass uint32
 
 const (
-	KAudioSubTapClassID KAudioSubTapClassI = 's'<<24 | 't'<<16 | 'a'<<8 | 'p' // 'stap'
+	KAudioSubTapClassID KAudioSubTapClass = 's'<<24 | 't'<<16 | 'a'<<8 | 'p' // 'stap'
 )
 
-func (e KAudioSubTapClassI) String() string {
+func (e KAudioSubTapClass) String() string {
 	switch e {
 	case KAudioSubTapClassID:
 		return "KAudioSubTapClassID"
 	default:
-		return fmt.Sprintf("KAudioSubTapClassI(%d)", e)
+		return fmt.Sprintf("KAudioSubTapClass(%d)", e)
 	}
 }
 
@@ -2211,33 +2263,33 @@ func (e KAudioSubTapProperty) String() string {
 	}
 }
 
-type KAudioSystemObjectClassI uint32
+type KAudioSystemObjectClass uint32
 
 const (
-	KAudioSystemObjectClassID KAudioSystemObjectClassI = 'a'<<24 | 's'<<16 | 'y'<<8 | 's' // 'asys'
+	KAudioSystemObjectClassID KAudioSystemObjectClass = 'a'<<24 | 's'<<16 | 'y'<<8 | 's' // 'asys'
 )
 
-func (e KAudioSystemObjectClassI) String() string {
+func (e KAudioSystemObjectClass) String() string {
 	switch e {
 	case KAudioSystemObjectClassID:
 		return "KAudioSystemObjectClassID"
 	default:
-		return fmt.Sprintf("KAudioSystemObjectClassI(%d)", e)
+		return fmt.Sprintf("KAudioSystemObjectClass(%d)", e)
 	}
 }
 
-type KAudioTapClassI uint32
+type KAudioTapClass uint32
 
 const (
-	KAudioTapClassID KAudioTapClassI = 't'<<24 | 'c'<<16 | 'l'<<8 | 's' // 'tcls'
+	KAudioTapClassID KAudioTapClass = 't'<<24 | 'c'<<16 | 'l'<<8 | 's' // 'tcls'
 )
 
-func (e KAudioTapClassI) String() string {
+func (e KAudioTapClass) String() string {
 	switch e {
 	case KAudioTapClassID:
 		return "KAudioTapClassID"
 	default:
-		return fmt.Sprintf("KAudioTapClassI(%d)", e)
+		return fmt.Sprintf("KAudioTapClass(%d)", e)
 	}
 }
 
@@ -2280,18 +2332,18 @@ func (e KAudioTransportManager) String() string {
 	}
 }
 
-type KAudioTransportManagerClassI uint32
+type KAudioTransportManagerClass uint32
 
 const (
-	KAudioTransportManagerClassID KAudioTransportManagerClassI = 't'<<24 | 'r'<<16 | 'p'<<8 | 'm' // 'trpm'
+	KAudioTransportManagerClassID KAudioTransportManagerClass = 't'<<24 | 'r'<<16 | 'p'<<8 | 'm' // 'trpm'
 )
 
-func (e KAudioTransportManagerClassI) String() string {
+func (e KAudioTransportManagerClass) String() string {
 	switch e {
 	case KAudioTransportManagerClassID:
 		return "KAudioTransportManagerClassID"
 	default:
-		return fmt.Sprintf("KAudioTransportManagerClassI(%d)", e)
+		return fmt.Sprintf("KAudioTransportManagerClass(%d)", e)
 	}
 }
 
