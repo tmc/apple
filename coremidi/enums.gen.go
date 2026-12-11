@@ -82,7 +82,21 @@ func (e KMIDI) String() string {
 	}
 }
 
-const KMIDIInvalidUniqueID int32 = 0
+type KMIDIInvalidUniqueIDConstants int32
+
+const (
+	// KMIDIInvalidUniqueID: An invalid identifier.
+	KMIDIInvalidUniqueID KMIDIInvalidUniqueIDConstants = 0
+)
+
+func (e KMIDIInvalidUniqueIDConstants) String() string {
+	switch e {
+	case KMIDIInvalidUniqueID:
+		return "KMIDIInvalidUniqueID"
+	default:
+		return fmt.Sprintf("KMIDIInvalidUniqueIDConstants(%d)", e)
+	}
+}
 
 type KmidithruconnectionMaxendpoints uint32
 

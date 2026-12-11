@@ -3,6 +3,7 @@
 package coremidi
 
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
@@ -145,10 +146,49 @@ type MIDIEventList struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreMIDI/MIDIEventPacket
 type MIDIEventPacket struct {
-	TimeStamp MIDITimeStamp // The event packet timestamp.
-	WordCount uint32        // The number of valid MIDI 32-bit words in this event packet.
-	Words     [64]uint32    // A variable-length stream of native-endian 32-bit Universal MIDI Packets (UMP).
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
 
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [268]byte
+}
+
+// TimeStamp returns the TimeStamp field from the record's packed storage.
+func (s *MIDIEventPacket) TimeStamp() MIDITimeStamp {
+	return MIDITimeStamp(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTimeStamp updates the TimeStamp field in the record's packed storage.
+func (s *MIDIEventPacket) SetTimeStamp(v MIDITimeStamp) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// WordCount returns the WordCount field from the record's packed storage.
+func (s *MIDIEventPacket) WordCount() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetWordCount updates the WordCount field in the record's packed storage.
+func (s *MIDIEventPacket) SetWordCount(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Words returns the Words field from the record's packed storage.
+func (s *MIDIEventPacket) Words() [64]uint32 {
+	return *(*[64]uint32)(unsafe.Pointer(&s.storage[12]))
+}
+
+// SetWords updates the Words field in the record's packed storage.
+func (s *MIDIEventPacket) SetWords(v [64]uint32) {
+	*(*[64]uint32)(unsafe.Pointer(&s.storage[12])) = v
 }
 
 // MIDIIOErrorNotification - A general I/O error notification.
@@ -235,10 +275,49 @@ type MIDIObjectPropertyChangeNotification struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreMIDI/MIDIPacket
 type MIDIPacket struct {
-	TimeStamp MIDITimeStamp // The MIDI packet timestamp.
-	Length    uint16        // The number of valid MIDI data bytes in this packet.
-	Data      [256]uint8    // A variable-length stream of MIDI messages.
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
 
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [268]byte
+}
+
+// TimeStamp returns the TimeStamp field from the record's packed storage.
+func (s *MIDIPacket) TimeStamp() MIDITimeStamp {
+	return MIDITimeStamp(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTimeStamp updates the TimeStamp field in the record's packed storage.
+func (s *MIDIPacket) SetTimeStamp(v MIDITimeStamp) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Length returns the Length field from the record's packed storage.
+func (s *MIDIPacket) Length() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[8:10]))
+}
+
+// SetLength updates the Length field in the record's packed storage.
+func (s *MIDIPacket) SetLength(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[8:10], uint16(v))
+}
+
+// Data returns the Data field from the record's packed storage.
+func (s *MIDIPacket) Data() [256]uint8 {
+	return *(*[256]uint8)(unsafe.Pointer(&s.storage[10]))
+}
+
+// SetData updates the Data field in the record's packed storage.
+func (s *MIDIPacket) SetData(v [256]uint8) {
+	*(*[256]uint8)(unsafe.Pointer(&s.storage[10])) = v
 }
 
 // MIDIPacketList - A list of MIDI events the system sends to or receives from an endpoint.

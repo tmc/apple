@@ -42,10 +42,16 @@ func (mc MIDI2DeviceInfoClass) Alloc() MIDI2DeviceInfo {
 	return rv
 }
 
+// # Initializers
+//
+//   - [MIDI2DeviceInfo.InitWithManufacturerIDFamilyModelNumberRevisionLevel]
+//
 // # Instance Properties
 //
 //   - [MIDI2DeviceInfo.Family]
+//   - [MIDI2DeviceInfo.ManufacturerID]
 //   - [MIDI2DeviceInfo.ModelNumber]
+//   - [MIDI2DeviceInfo.RevisionLevel]
 //
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDI2DeviceInfo
 type MIDI2DeviceInfo struct {
@@ -62,19 +68,31 @@ func MIDI2DeviceInfoFromID(id objc.ID) MIDI2DeviceInfo {
 
 // An interface definition for the [MIDI2DeviceInfo] class.
 //
+// # Initializers
+//
+//   - [IMIDI2DeviceInfo.InitWithManufacturerIDFamilyModelNumberRevisionLevel]
+//
 // # Instance Properties
 //
 //   - [IMIDI2DeviceInfo.Family]
+//   - [IMIDI2DeviceInfo.ManufacturerID]
 //   - [IMIDI2DeviceInfo.ModelNumber]
+//   - [IMIDI2DeviceInfo.RevisionLevel]
 //
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDI2DeviceInfo
 type IMIDI2DeviceInfo interface {
 	objectivec.IObject
 
+	// Topic: Initializers
+
+	InitWithManufacturerIDFamilyModelNumberRevisionLevel(manufacturerID MIDI2DeviceManufacturer, family MIDIUInteger14, modelNumber MIDIUInteger14, revisionLevel MIDI2DeviceRevisionLevel) MIDI2DeviceInfo
+
 	// Topic: Instance Properties
 
 	Family() MIDIUInteger14
+	ManufacturerID() MIDI2DeviceManufacturer
 	ModelNumber() MIDIUInteger14
+	RevisionLevel() MIDI2DeviceRevisionLevel
 }
 
 // Init initializes the instance.
@@ -96,14 +114,39 @@ func NewMIDI2DeviceInfo() MIDI2DeviceInfo {
 	return rv
 }
 
+// See: https://developer.apple.com/documentation/CoreMIDI/MIDI2DeviceInfo/init(manufacturerID:family:modelNumber:revisionLevel:)
+func NewMIDI2DeviceInfoWithManufacturerIDFamilyModelNumberRevisionLevel(manufacturerID MIDI2DeviceManufacturer, family MIDIUInteger14, modelNumber MIDIUInteger14, revisionLevel MIDI2DeviceRevisionLevel) MIDI2DeviceInfo {
+	instance := getMIDI2DeviceInfoClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithManufacturerID:family:modelNumber:revisionLevel:"), manufacturerID, family, modelNumber, revisionLevel)
+	return MIDI2DeviceInfoFromID(rv)
+}
+
+// See: https://developer.apple.com/documentation/CoreMIDI/MIDI2DeviceInfo/init(manufacturerID:family:modelNumber:revisionLevel:)
+func (m MIDI2DeviceInfo) InitWithManufacturerIDFamilyModelNumberRevisionLevel(manufacturerID MIDI2DeviceManufacturer, family MIDIUInteger14, modelNumber MIDIUInteger14, revisionLevel MIDI2DeviceRevisionLevel) MIDI2DeviceInfo {
+	rv := objc.Send[MIDI2DeviceInfo](m.ID, objc.Sel("initWithManufacturerID:family:modelNumber:revisionLevel:"), manufacturerID, family, modelNumber, revisionLevel)
+	return rv
+}
+
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDI2DeviceInfo/family
 func (m MIDI2DeviceInfo) Family() MIDIUInteger14 {
 	rv := objc.Send[MIDIUInteger14](m.ID, objc.Sel("family"))
 	return MIDIUInteger14(rv)
 }
 
+// See: https://developer.apple.com/documentation/CoreMIDI/MIDI2DeviceInfo/manufacturerID
+func (m MIDI2DeviceInfo) ManufacturerID() MIDI2DeviceManufacturer {
+	rv := objc.Send[MIDI2DeviceManufacturer](m.ID, objc.Sel("manufacturerID"))
+	return MIDI2DeviceManufacturer(rv)
+}
+
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDI2DeviceInfo/modelNumber
 func (m MIDI2DeviceInfo) ModelNumber() MIDIUInteger14 {
 	rv := objc.Send[MIDIUInteger14](m.ID, objc.Sel("modelNumber"))
 	return MIDIUInteger14(rv)
+}
+
+// See: https://developer.apple.com/documentation/CoreMIDI/MIDI2DeviceInfo/revisionLevel
+func (m MIDI2DeviceInfo) RevisionLevel() MIDI2DeviceRevisionLevel {
+	rv := objc.Send[MIDI2DeviceRevisionLevel](m.ID, objc.Sel("revisionLevel"))
+	return MIDI2DeviceRevisionLevel(rv)
 }

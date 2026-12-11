@@ -52,6 +52,7 @@ func (mc MIDIUMPCIProfileClass) Alloc() MIDIUMPCIProfile {
 //   - [MIDIUMPCIProfile.GroupOffset]
 //   - [MIDIUMPCIProfile.IsEnabled]
 //   - [MIDIUMPCIProfile.Name]
+//   - [MIDIUMPCIProfile.ProfileID]
 //   - [MIDIUMPCIProfile.ProfileType]
 //   - [MIDIUMPCIProfile.TotalChannelCount]
 //
@@ -81,6 +82,7 @@ func MIDIUMPCIProfileFromID(id objc.ID) MIDIUMPCIProfile {
 //   - [IMIDIUMPCIProfile.GroupOffset]
 //   - [IMIDIUMPCIProfile.IsEnabled]
 //   - [IMIDIUMPCIProfile.Name]
+//   - [IMIDIUMPCIProfile.ProfileID]
 //   - [IMIDIUMPCIProfile.ProfileType]
 //   - [IMIDIUMPCIProfile.TotalChannelCount]
 //
@@ -99,6 +101,7 @@ type IMIDIUMPCIProfile interface {
 	GroupOffset() MIDIUMPGroupNumber
 	IsEnabled() bool
 	Name() string
+	ProfileID() MIDICIProfileID
 	ProfileType() MIDICIProfileType
 	TotalChannelCount() MIDIUInteger14
 
@@ -169,6 +172,12 @@ func (m MIDIUMPCIProfile) IsEnabled() bool {
 func (m MIDIUMPCIProfile) Name() string {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPCIProfile/profileID
+func (m MIDIUMPCIProfile) ProfileID() MIDICIProfileID {
+	rv := objc.Send[MIDICIProfileID](m.ID, objc.Sel("profileID"))
+	return MIDICIProfileID(rv)
 }
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPCIProfile/profileType
