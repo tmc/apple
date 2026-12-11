@@ -11100,16 +11100,20 @@ func Sparse_commit(A unsafe.Pointer) Sparse_status {
 	return result
 }
 
-var _sparse_elementwise_norm_double func(A Sparse_matrix_double, norm Sparse_norm) float64
+var _sparse_elementwise_norm_doubleSymbol uintptr
 var _sparse_elementwise_norm_doubleErr error
 
 // TrySparse_elementwise_norm_double is like [Sparse_elementwise_norm_double] but returns an error
 // instead of panicking if sparse_elementwise_norm_double is unavailable at run time.
 func TrySparse_elementwise_norm_double(A Sparse_matrix_double, norm Sparse_norm) (float64, error) {
-	if _sparse_elementwise_norm_double == nil {
+	if _sparse_elementwise_norm_doubleSymbol == 0 {
 		return 0.0, symbolCallError("sparse_elementwise_norm_double", "10.11", _sparse_elementwise_norm_doubleErr)
 	}
-	return _sparse_elementwise_norm_double(A, norm), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(A)
+	_args[1] = uintptr(norm)
+	_, _rf1 := appleffi.CallFloat(_sparse_elementwise_norm_doubleSymbol, 2, &_args, 0)
+	return math.Float64frombits(uint64(_rf1)), nil
 }
 
 // Sparse_elementwise_norm_double computes the specified element-wise norm of the double-precision sparse matrix A.
@@ -11128,16 +11132,20 @@ func Sparse_elementwise_norm_double(A Sparse_matrix_double, norm Sparse_norm) fl
 	return result
 }
 
-var _sparse_elementwise_norm_double_complex func(A Sparse_matrix_double_complex, norm Sparse_norm) float64
+var _sparse_elementwise_norm_double_complexSymbol uintptr
 var _sparse_elementwise_norm_double_complexErr error
 
 // TrySparse_elementwise_norm_double_complex is like [Sparse_elementwise_norm_double_complex] but returns an error
 // instead of panicking if sparse_elementwise_norm_double_complex is unavailable at run time.
 func TrySparse_elementwise_norm_double_complex(A Sparse_matrix_double_complex, norm Sparse_norm) (float64, error) {
-	if _sparse_elementwise_norm_double_complex == nil {
+	if _sparse_elementwise_norm_double_complexSymbol == 0 {
 		return 0.0, symbolCallError("sparse_elementwise_norm_double_complex", "15.5", _sparse_elementwise_norm_double_complexErr)
 	}
-	return _sparse_elementwise_norm_double_complex(A, norm), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(A)
+	_args[1] = uintptr(norm)
+	_, _rf1 := appleffi.CallFloat(_sparse_elementwise_norm_double_complexSymbol, 2, &_args, 0)
+	return math.Float64frombits(uint64(_rf1)), nil
 }
 
 // Sparse_elementwise_norm_double_complex.
@@ -11156,16 +11164,20 @@ func Sparse_elementwise_norm_double_complex(A Sparse_matrix_double_complex, norm
 	return result
 }
 
-var _sparse_elementwise_norm_float func(A Sparse_matrix_float, norm Sparse_norm) float32
+var _sparse_elementwise_norm_floatSymbol uintptr
 var _sparse_elementwise_norm_floatErr error
 
 // TrySparse_elementwise_norm_float is like [Sparse_elementwise_norm_float] but returns an error
 // instead of panicking if sparse_elementwise_norm_float is unavailable at run time.
 func TrySparse_elementwise_norm_float(A Sparse_matrix_float, norm Sparse_norm) (float32, error) {
-	if _sparse_elementwise_norm_float == nil {
+	if _sparse_elementwise_norm_floatSymbol == 0 {
 		return 0.0, symbolCallError("sparse_elementwise_norm_float", "10.11", _sparse_elementwise_norm_floatErr)
 	}
-	return _sparse_elementwise_norm_float(A, norm), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(A)
+	_args[1] = uintptr(norm)
+	_, _rf1 := appleffi.CallFloat(_sparse_elementwise_norm_floatSymbol, 2, &_args, 0)
+	return math.Float32frombits(uint32(_rf1)), nil
 }
 
 // Sparse_elementwise_norm_float computes the specified element-wise norm of the single-precision sparse matrix A.
@@ -11184,16 +11196,20 @@ func Sparse_elementwise_norm_float(A Sparse_matrix_float, norm Sparse_norm) floa
 	return result
 }
 
-var _sparse_elementwise_norm_float_complex func(A Sparse_matrix_float_complex, norm Sparse_norm) float32
+var _sparse_elementwise_norm_float_complexSymbol uintptr
 var _sparse_elementwise_norm_float_complexErr error
 
 // TrySparse_elementwise_norm_float_complex is like [Sparse_elementwise_norm_float_complex] but returns an error
 // instead of panicking if sparse_elementwise_norm_float_complex is unavailable at run time.
 func TrySparse_elementwise_norm_float_complex(A Sparse_matrix_float_complex, norm Sparse_norm) (float32, error) {
-	if _sparse_elementwise_norm_float_complex == nil {
+	if _sparse_elementwise_norm_float_complexSymbol == 0 {
 		return 0.0, symbolCallError("sparse_elementwise_norm_float_complex", "15.5", _sparse_elementwise_norm_float_complexErr)
 	}
-	return _sparse_elementwise_norm_float_complex(A, norm), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(A)
+	_args[1] = uintptr(norm)
+	_, _rf1 := appleffi.CallFloat(_sparse_elementwise_norm_float_complexSymbol, 2, &_args, 0)
+	return math.Float32frombits(uint32(_rf1)), nil
 }
 
 // Sparse_elementwise_norm_float_complex.
@@ -11212,16 +11228,17 @@ func Sparse_elementwise_norm_float_complex(A Sparse_matrix_float_complex, norm S
 	return result
 }
 
-var _sparse_extract_block_double func(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float64) Sparse_status
+var _sparse_extract_block_doubleSymbol uintptr
 var _sparse_extract_block_doubleErr error
 
 // TrySparse_extract_block_double is like [Sparse_extract_block_double] but returns an error
 // instead of panicking if sparse_extract_block_double is unavailable at run time.
 func TrySparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float64) (Sparse_status, error) {
-	if _sparse_extract_block_double == nil {
+	if _sparse_extract_block_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_double", "10.11", _sparse_extract_block_doubleErr)
 	}
-	return _sparse_extract_block_double(A, bi, bj, row_stride, col_stride, val), nil
+	_r1 := appleffi.Call6(_sparse_extract_block_doubleSymbol, uintptr(A), uintptr(bi), uintptr(bj), uintptr(row_stride), uintptr(col_stride), uintptr(unsafe.Pointer(val)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_block_double extracts values from a specified block of a double-precision matrix.
@@ -11240,16 +11257,17 @@ func Sparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Spa
 	return result
 }
 
-var _sparse_extract_block_double_complex func(A Sparse_matrix_double_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **complex128) Sparse_status
+var _sparse_extract_block_double_complexSymbol uintptr
 var _sparse_extract_block_double_complexErr error
 
 // TrySparse_extract_block_double_complex is like [Sparse_extract_block_double_complex] but returns an error
 // instead of panicking if sparse_extract_block_double_complex is unavailable at run time.
 func TrySparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **complex128) (Sparse_status, error) {
-	if _sparse_extract_block_double_complex == nil {
+	if _sparse_extract_block_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_double_complex", "15.5", _sparse_extract_block_double_complexErr)
 	}
-	return _sparse_extract_block_double_complex(A, bi, bj, row_stride, col_stride, val), nil
+	_r1 := appleffi.Call6(_sparse_extract_block_double_complexSymbol, uintptr(A), uintptr(bi), uintptr(bj), uintptr(row_stride), uintptr(col_stride), uintptr(unsafe.Pointer(val)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_block_double_complex.
@@ -11268,16 +11286,17 @@ func Sparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi Spar
 	return result
 }
 
-var _sparse_extract_block_float func(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float32) Sparse_status
+var _sparse_extract_block_floatSymbol uintptr
 var _sparse_extract_block_floatErr error
 
 // TrySparse_extract_block_float is like [Sparse_extract_block_float] but returns an error
 // instead of panicking if sparse_extract_block_float is unavailable at run time.
 func TrySparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float32) (Sparse_status, error) {
-	if _sparse_extract_block_float == nil {
+	if _sparse_extract_block_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_float", "10.11", _sparse_extract_block_floatErr)
 	}
-	return _sparse_extract_block_float(A, bi, bj, row_stride, col_stride, val), nil
+	_r1 := appleffi.Call6(_sparse_extract_block_floatSymbol, uintptr(A), uintptr(bi), uintptr(bj), uintptr(row_stride), uintptr(col_stride), uintptr(unsafe.Pointer(val)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_block_float extracts values from a specified block of a single-precision matrix.
@@ -11296,16 +11315,17 @@ func Sparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Spars
 	return result
 }
 
-var _sparse_extract_block_float_complex func(A Sparse_matrix_float_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **complex64) Sparse_status
+var _sparse_extract_block_float_complexSymbol uintptr
 var _sparse_extract_block_float_complexErr error
 
 // TrySparse_extract_block_float_complex is like [Sparse_extract_block_float_complex] but returns an error
 // instead of panicking if sparse_extract_block_float_complex is unavailable at run time.
 func TrySparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **complex64) (Sparse_status, error) {
-	if _sparse_extract_block_float_complex == nil {
+	if _sparse_extract_block_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_float_complex", "15.5", _sparse_extract_block_float_complexErr)
 	}
-	return _sparse_extract_block_float_complex(A, bi, bj, row_stride, col_stride, val), nil
+	_r1 := appleffi.Call6(_sparse_extract_block_float_complexSymbol, uintptr(A), uintptr(bi), uintptr(bj), uintptr(row_stride), uintptr(col_stride), uintptr(unsafe.Pointer(val)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_block_float_complex.
@@ -11324,16 +11344,17 @@ func Sparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Sparse
 	return result
 }
 
-var _sparse_extract_sparse_column_double func(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_column_doubleSymbol uintptr
 var _sparse_extract_sparse_column_doubleErr error
 
 // TrySparse_extract_sparse_column_double is like [Sparse_extract_sparse_column_double] but returns an error
 // instead of panicking if sparse_extract_sparse_column_double is unavailable at run time.
 func TrySparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_column_double == nil {
+	if _sparse_extract_sparse_column_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_double", "10.11", _sparse_extract_sparse_column_doubleErr)
 	}
-	return _sparse_extract_sparse_column_double(A, column, row_start, row_end, nz, val, indx), nil
+	_r1 := appleffi.Call7(_sparse_extract_sparse_column_doubleSymbol, uintptr(A), uintptr(column), uintptr(row_start), uintptr(unsafe.Pointer(row_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_sparse_column_double extracts values from a specified column of a double-precision sparse matrix.
@@ -11352,16 +11373,17 @@ func Sparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_i
 	return result
 }
 
-var _sparse_extract_sparse_column_double_complex func(A Sparse_matrix_double_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **complex128, indx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_column_double_complexSymbol uintptr
 var _sparse_extract_sparse_column_double_complexErr error
 
 // TrySparse_extract_sparse_column_double_complex is like [Sparse_extract_sparse_column_double_complex] but returns an error
 // instead of panicking if sparse_extract_sparse_column_double_complex is unavailable at run time.
 func TrySparse_extract_sparse_column_double_complex(A Sparse_matrix_double_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **complex128, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_column_double_complex == nil {
+	if _sparse_extract_sparse_column_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_double_complex", "15.5", _sparse_extract_sparse_column_double_complexErr)
 	}
-	return _sparse_extract_sparse_column_double_complex(A, column, row_start, row_end, nz, val, indx), nil
+	_r1 := appleffi.Call7(_sparse_extract_sparse_column_double_complexSymbol, uintptr(A), uintptr(column), uintptr(row_start), uintptr(unsafe.Pointer(row_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_sparse_column_double_complex.
@@ -11380,16 +11402,17 @@ func Sparse_extract_sparse_column_double_complex(A Sparse_matrix_double_complex,
 	return result
 }
 
-var _sparse_extract_sparse_column_float func(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_column_floatSymbol uintptr
 var _sparse_extract_sparse_column_floatErr error
 
 // TrySparse_extract_sparse_column_float is like [Sparse_extract_sparse_column_float] but returns an error
 // instead of panicking if sparse_extract_sparse_column_float is unavailable at run time.
 func TrySparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_column_float == nil {
+	if _sparse_extract_sparse_column_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_float", "10.11", _sparse_extract_sparse_column_floatErr)
 	}
-	return _sparse_extract_sparse_column_float(A, column, row_start, row_end, nz, val, indx), nil
+	_r1 := appleffi.Call7(_sparse_extract_sparse_column_floatSymbol, uintptr(A), uintptr(column), uintptr(row_start), uintptr(unsafe.Pointer(row_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_sparse_column_float extracts values from a specified column of a single-precision sparse matrix.
@@ -11408,16 +11431,17 @@ func Sparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_ind
 	return result
 }
 
-var _sparse_extract_sparse_column_float_complex func(A Sparse_matrix_float_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **complex64, indx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_column_float_complexSymbol uintptr
 var _sparse_extract_sparse_column_float_complexErr error
 
 // TrySparse_extract_sparse_column_float_complex is like [Sparse_extract_sparse_column_float_complex] but returns an error
 // instead of panicking if sparse_extract_sparse_column_float_complex is unavailable at run time.
 func TrySparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **complex64, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_column_float_complex == nil {
+	if _sparse_extract_sparse_column_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_float_complex", "15.5", _sparse_extract_sparse_column_float_complexErr)
 	}
-	return _sparse_extract_sparse_column_float_complex(A, column, row_start, row_end, nz, val, indx), nil
+	_r1 := appleffi.Call7(_sparse_extract_sparse_column_float_complexSymbol, uintptr(A), uintptr(column), uintptr(row_start), uintptr(unsafe.Pointer(row_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_sparse_column_float_complex.
@@ -11436,16 +11460,17 @@ func Sparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex, c
 	return result
 }
 
-var _sparse_extract_sparse_row_double func(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_row_doubleSymbol uintptr
 var _sparse_extract_sparse_row_doubleErr error
 
 // TrySparse_extract_sparse_row_double is like [Sparse_extract_sparse_row_double] but returns an error
 // instead of panicking if sparse_extract_sparse_row_double is unavailable at run time.
 func TrySparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_row_double == nil {
+	if _sparse_extract_sparse_row_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_double", "10.11", _sparse_extract_sparse_row_doubleErr)
 	}
-	return _sparse_extract_sparse_row_double(A, row, column_start, column_end, nz, val, jndx), nil
+	_r1 := appleffi.Call7(_sparse_extract_sparse_row_doubleSymbol, uintptr(A), uintptr(row), uintptr(column_start), uintptr(unsafe.Pointer(column_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_sparse_row_double extracts values from a specified row of a double-precision sparse matrix.
@@ -11464,16 +11489,17 @@ func Sparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, 
 	return result
 }
 
-var _sparse_extract_sparse_row_double_complex func(A Sparse_matrix_double_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **complex128, jndx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_row_double_complexSymbol uintptr
 var _sparse_extract_sparse_row_double_complexErr error
 
 // TrySparse_extract_sparse_row_double_complex is like [Sparse_extract_sparse_row_double_complex] but returns an error
 // instead of panicking if sparse_extract_sparse_row_double_complex is unavailable at run time.
 func TrySparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **complex128, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_row_double_complex == nil {
+	if _sparse_extract_sparse_row_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_double_complex", "15.5", _sparse_extract_sparse_row_double_complexErr)
 	}
-	return _sparse_extract_sparse_row_double_complex(A, row, column_start, column_end, nz, val, jndx), nil
+	_r1 := appleffi.Call7(_sparse_extract_sparse_row_double_complexSymbol, uintptr(A), uintptr(row), uintptr(column_start), uintptr(unsafe.Pointer(column_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_sparse_row_double_complex.
@@ -11492,16 +11518,17 @@ func Sparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex, ro
 	return result
 }
 
-var _sparse_extract_sparse_row_float func(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_row_floatSymbol uintptr
 var _sparse_extract_sparse_row_floatErr error
 
 // TrySparse_extract_sparse_row_float is like [Sparse_extract_sparse_row_float] but returns an error
 // instead of panicking if sparse_extract_sparse_row_float is unavailable at run time.
 func TrySparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_row_float == nil {
+	if _sparse_extract_sparse_row_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_float", "10.11", _sparse_extract_sparse_row_floatErr)
 	}
-	return _sparse_extract_sparse_row_float(A, row, column_start, column_end, nz, val, jndx), nil
+	_r1 := appleffi.Call7(_sparse_extract_sparse_row_floatSymbol, uintptr(A), uintptr(row), uintptr(column_start), uintptr(unsafe.Pointer(column_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_sparse_row_float extracts values from a specified row of a single-precision sparse matrix.
@@ -11520,16 +11547,17 @@ func Sparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, co
 	return result
 }
 
-var _sparse_extract_sparse_row_float_complex func(A Sparse_matrix_float_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **complex64, jndx *Sparse_index) Sparse_status
+var _sparse_extract_sparse_row_float_complexSymbol uintptr
 var _sparse_extract_sparse_row_float_complexErr error
 
 // TrySparse_extract_sparse_row_float_complex is like [Sparse_extract_sparse_row_float_complex] but returns an error
 // instead of panicking if sparse_extract_sparse_row_float_complex is unavailable at run time.
 func TrySparse_extract_sparse_row_float_complex(A Sparse_matrix_float_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **complex64, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_row_float_complex == nil {
+	if _sparse_extract_sparse_row_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_float_complex", "15.5", _sparse_extract_sparse_row_float_complexErr)
 	}
-	return _sparse_extract_sparse_row_float_complex(A, row, column_start, column_end, nz, val, jndx), nil
+	_r1 := appleffi.Call7(_sparse_extract_sparse_row_float_complexSymbol, uintptr(A), uintptr(row), uintptr(column_start), uintptr(unsafe.Pointer(column_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_extract_sparse_row_float_complex.
@@ -12208,16 +12236,17 @@ func Sparse_inner_product_sparse_float_complex(nzx Sparse_dimension, nzy Sparse_
 	return result
 }
 
-var _sparse_insert_block_double func(A Sparse_matrix_double, val **float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
+var _sparse_insert_block_doubleSymbol uintptr
 var _sparse_insert_block_doubleErr error
 
 // TrySparse_insert_block_double is like [Sparse_insert_block_double] but returns an error
 // instead of panicking if sparse_insert_block_double is unavailable at run time.
 func TrySparse_insert_block_double(A Sparse_matrix_double, val **float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_block_double == nil {
+	if _sparse_insert_block_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_double", "10.11", _sparse_insert_block_doubleErr)
 	}
-	return _sparse_insert_block_double(A, val, row_stride, col_stride, bi, bj), nil
+	_r1 := appleffi.Call6(_sparse_insert_block_doubleSymbol, uintptr(A), uintptr(unsafe.Pointer(val)), uintptr(row_stride), uintptr(col_stride), uintptr(bi), uintptr(bj))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_block_double inserts a dense block of entries into a double-precision matrix.
@@ -12236,16 +12265,17 @@ func Sparse_insert_block_double(A Sparse_matrix_double, val **float64, row_strid
 	return result
 }
 
-var _sparse_insert_block_double_complex func(A Sparse_matrix_double_complex, val **complex128, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
+var _sparse_insert_block_double_complexSymbol uintptr
 var _sparse_insert_block_double_complexErr error
 
 // TrySparse_insert_block_double_complex is like [Sparse_insert_block_double_complex] but returns an error
 // instead of panicking if sparse_insert_block_double_complex is unavailable at run time.
 func TrySparse_insert_block_double_complex(A Sparse_matrix_double_complex, val **complex128, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_block_double_complex == nil {
+	if _sparse_insert_block_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_double_complex", "15.5", _sparse_insert_block_double_complexErr)
 	}
-	return _sparse_insert_block_double_complex(A, val, row_stride, col_stride, bi, bj), nil
+	_r1 := appleffi.Call6(_sparse_insert_block_double_complexSymbol, uintptr(A), uintptr(unsafe.Pointer(val)), uintptr(row_stride), uintptr(col_stride), uintptr(bi), uintptr(bj))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_block_double_complex.
@@ -12264,16 +12294,17 @@ func Sparse_insert_block_double_complex(A Sparse_matrix_double_complex, val **co
 	return result
 }
 
-var _sparse_insert_block_float func(A Sparse_matrix_float, val **float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
+var _sparse_insert_block_floatSymbol uintptr
 var _sparse_insert_block_floatErr error
 
 // TrySparse_insert_block_float is like [Sparse_insert_block_float] but returns an error
 // instead of panicking if sparse_insert_block_float is unavailable at run time.
 func TrySparse_insert_block_float(A Sparse_matrix_float, val **float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_block_float == nil {
+	if _sparse_insert_block_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_float", "10.11", _sparse_insert_block_floatErr)
 	}
-	return _sparse_insert_block_float(A, val, row_stride, col_stride, bi, bj), nil
+	_r1 := appleffi.Call6(_sparse_insert_block_floatSymbol, uintptr(A), uintptr(unsafe.Pointer(val)), uintptr(row_stride), uintptr(col_stride), uintptr(bi), uintptr(bj))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_block_float inserts a dense block of entries into a single-precision matrix.
@@ -12292,16 +12323,17 @@ func Sparse_insert_block_float(A Sparse_matrix_float, val **float32, row_stride 
 	return result
 }
 
-var _sparse_insert_block_float_complex func(A Sparse_matrix_float_complex, val **complex64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
+var _sparse_insert_block_float_complexSymbol uintptr
 var _sparse_insert_block_float_complexErr error
 
 // TrySparse_insert_block_float_complex is like [Sparse_insert_block_float_complex] but returns an error
 // instead of panicking if sparse_insert_block_float_complex is unavailable at run time.
 func TrySparse_insert_block_float_complex(A Sparse_matrix_float_complex, val **complex64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_block_float_complex == nil {
+	if _sparse_insert_block_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_float_complex", "15.5", _sparse_insert_block_float_complexErr)
 	}
-	return _sparse_insert_block_float_complex(A, val, row_stride, col_stride, bi, bj), nil
+	_r1 := appleffi.Call6(_sparse_insert_block_float_complexSymbol, uintptr(A), uintptr(unsafe.Pointer(val)), uintptr(row_stride), uintptr(col_stride), uintptr(bi), uintptr(bj))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_block_float_complex.
@@ -12320,16 +12352,17 @@ func Sparse_insert_block_float_complex(A Sparse_matrix_float_complex, val **comp
 	return result
 }
 
-var _sparse_insert_col_double func(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) Sparse_status
+var _sparse_insert_col_doubleSymbol uintptr
 var _sparse_insert_col_doubleErr error
 
 // TrySparse_insert_col_double is like [Sparse_insert_col_double] but returns an error
 // instead of panicking if sparse_insert_col_double is unavailable at run time.
 func TrySparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_col_double == nil {
+	if _sparse_insert_col_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_double", "10.11", _sparse_insert_col_doubleErr)
 	}
-	return _sparse_insert_col_double(A, j, nz, val, indx), nil
+	_r1 := appleffi.Call5(_sparse_insert_col_doubleSymbol, uintptr(A), uintptr(j), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_col_double inserts a list of scalar entries into a single column of a double-precision sparse matrix.
@@ -12348,16 +12381,17 @@ func Sparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_
 	return result
 }
 
-var _sparse_insert_col_double_complex func(A Sparse_matrix_double_complex, j Sparse_index, nz Sparse_dimension, val **complex128, indx *Sparse_index) Sparse_status
+var _sparse_insert_col_double_complexSymbol uintptr
 var _sparse_insert_col_double_complexErr error
 
 // TrySparse_insert_col_double_complex is like [Sparse_insert_col_double_complex] but returns an error
 // instead of panicking if sparse_insert_col_double_complex is unavailable at run time.
 func TrySparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Sparse_index, nz Sparse_dimension, val **complex128, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_col_double_complex == nil {
+	if _sparse_insert_col_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_double_complex", "15.5", _sparse_insert_col_double_complexErr)
 	}
-	return _sparse_insert_col_double_complex(A, j, nz, val, indx), nil
+	_r1 := appleffi.Call5(_sparse_insert_col_double_complexSymbol, uintptr(A), uintptr(j), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_col_double_complex.
@@ -12376,16 +12410,17 @@ func Sparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Sparse_i
 	return result
 }
 
-var _sparse_insert_col_float func(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) Sparse_status
+var _sparse_insert_col_floatSymbol uintptr
 var _sparse_insert_col_floatErr error
 
 // TrySparse_insert_col_float is like [Sparse_insert_col_float] but returns an error
 // instead of panicking if sparse_insert_col_float is unavailable at run time.
 func TrySparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_col_float == nil {
+	if _sparse_insert_col_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_float", "10.11", _sparse_insert_col_floatErr)
 	}
-	return _sparse_insert_col_float(A, j, nz, val, indx), nil
+	_r1 := appleffi.Call5(_sparse_insert_col_floatSymbol, uintptr(A), uintptr(j), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_col_float inserts a list of scalar entries into a single column of a single-precision sparse matrix.
@@ -12404,16 +12439,17 @@ func Sparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_di
 	return result
 }
 
-var _sparse_insert_col_float_complex func(A Sparse_matrix_float_complex, j Sparse_index, nz Sparse_dimension, val **complex64, indx *Sparse_index) Sparse_status
+var _sparse_insert_col_float_complexSymbol uintptr
 var _sparse_insert_col_float_complexErr error
 
 // TrySparse_insert_col_float_complex is like [Sparse_insert_col_float_complex] but returns an error
 // instead of panicking if sparse_insert_col_float_complex is unavailable at run time.
 func TrySparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_index, nz Sparse_dimension, val **complex64, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_col_float_complex == nil {
+	if _sparse_insert_col_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_float_complex", "15.5", _sparse_insert_col_float_complexErr)
 	}
-	return _sparse_insert_col_float_complex(A, j, nz, val, indx), nil
+	_r1 := appleffi.Call5(_sparse_insert_col_float_complexSymbol, uintptr(A), uintptr(j), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_col_float_complex.
@@ -12432,16 +12468,17 @@ func Sparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_ind
 	return result
 }
 
-var _sparse_insert_entries_double func(A Sparse_matrix_double, N Sparse_dimension, val **float64, indx *Sparse_index, jndx *Sparse_index) Sparse_status
+var _sparse_insert_entries_doubleSymbol uintptr
 var _sparse_insert_entries_doubleErr error
 
 // TrySparse_insert_entries_double is like [Sparse_insert_entries_double] but returns an error
 // instead of panicking if sparse_insert_entries_double is unavailable at run time.
 func TrySparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val **float64, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entries_double == nil {
+	if _sparse_insert_entries_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_double", "10.11", _sparse_insert_entries_doubleErr)
 	}
-	return _sparse_insert_entries_double(A, N, val, indx, jndx), nil
+	_r1 := appleffi.Call5(_sparse_insert_entries_doubleSymbol, uintptr(A), uintptr(N), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_entries_double inserts a list of scalar entries into a double-precision sparse matrix.
@@ -12460,16 +12497,17 @@ func Sparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, va
 	return result
 }
 
-var _sparse_insert_entries_double_complex func(A Sparse_matrix_double_complex, N Sparse_dimension, val **complex128, indx *Sparse_index, jndx *Sparse_index) Sparse_status
+var _sparse_insert_entries_double_complexSymbol uintptr
 var _sparse_insert_entries_double_complexErr error
 
 // TrySparse_insert_entries_double_complex is like [Sparse_insert_entries_double_complex] but returns an error
 // instead of panicking if sparse_insert_entries_double_complex is unavailable at run time.
 func TrySparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N Sparse_dimension, val **complex128, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entries_double_complex == nil {
+	if _sparse_insert_entries_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_double_complex", "15.5", _sparse_insert_entries_double_complexErr)
 	}
-	return _sparse_insert_entries_double_complex(A, N, val, indx, jndx), nil
+	_r1 := appleffi.Call5(_sparse_insert_entries_double_complexSymbol, uintptr(A), uintptr(N), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_entries_double_complex.
@@ -12488,16 +12526,17 @@ func Sparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N Spar
 	return result
 }
 
-var _sparse_insert_entries_float func(A Sparse_matrix_float, N Sparse_dimension, val **float32, indx *Sparse_index, jndx *Sparse_index) Sparse_status
+var _sparse_insert_entries_floatSymbol uintptr
 var _sparse_insert_entries_floatErr error
 
 // TrySparse_insert_entries_float is like [Sparse_insert_entries_float] but returns an error
 // instead of panicking if sparse_insert_entries_float is unavailable at run time.
 func TrySparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val **float32, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entries_float == nil {
+	if _sparse_insert_entries_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_float", "10.11", _sparse_insert_entries_floatErr)
 	}
-	return _sparse_insert_entries_float(A, N, val, indx, jndx), nil
+	_r1 := appleffi.Call5(_sparse_insert_entries_floatSymbol, uintptr(A), uintptr(N), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_entries_float inserts a list of scalar entries into a single-precision sparse matrix.
@@ -12516,16 +12555,17 @@ func Sparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val 
 	return result
 }
 
-var _sparse_insert_entries_float_complex func(A Sparse_matrix_float_complex, N Sparse_dimension, val **complex64, indx *Sparse_index, jndx *Sparse_index) Sparse_status
+var _sparse_insert_entries_float_complexSymbol uintptr
 var _sparse_insert_entries_float_complexErr error
 
 // TrySparse_insert_entries_float_complex is like [Sparse_insert_entries_float_complex] but returns an error
 // instead of panicking if sparse_insert_entries_float_complex is unavailable at run time.
 func TrySparse_insert_entries_float_complex(A Sparse_matrix_float_complex, N Sparse_dimension, val **complex64, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entries_float_complex == nil {
+	if _sparse_insert_entries_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_float_complex", "15.5", _sparse_insert_entries_float_complexErr)
 	}
-	return _sparse_insert_entries_float_complex(A, N, val, indx, jndx), nil
+	_r1 := appleffi.Call5(_sparse_insert_entries_float_complexSymbol, uintptr(A), uintptr(N), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_entries_float_complex.
@@ -12544,16 +12584,22 @@ func Sparse_insert_entries_float_complex(A Sparse_matrix_float_complex, N Sparse
 	return result
 }
 
-var _sparse_insert_entry_double func(A Sparse_matrix_double, val float64, i Sparse_index, j Sparse_index) Sparse_status
+var _sparse_insert_entry_doubleSymbol uintptr
 var _sparse_insert_entry_doubleErr error
 
 // TrySparse_insert_entry_double is like [Sparse_insert_entry_double] but returns an error
 // instead of panicking if sparse_insert_entry_double is unavailable at run time.
 func TrySparse_insert_entry_double(A Sparse_matrix_double, val float64, i Sparse_index, j Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entry_double == nil {
+	if _sparse_insert_entry_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entry_double", "10.11", _sparse_insert_entry_doubleErr)
 	}
-	return _sparse_insert_entry_double(A, val, i, j), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(A)
+	_args[1] = uintptr(math.Float64bits(val))
+	_args[2] = uintptr(i)
+	_args[3] = uintptr(j)
+	_r1, _, _ := appleffi.Call(_sparse_insert_entry_doubleSymbol, 4, &_args, 0x2)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_entry_double inserts a single scalar entry into a double-precision sparse matrix.
@@ -12600,16 +12646,22 @@ func Sparse_insert_entry_double_complex(A Sparse_matrix_double_complex, val comp
 	return result
 }
 
-var _sparse_insert_entry_float func(A Sparse_matrix_float, val float32, i Sparse_index, j Sparse_index) Sparse_status
+var _sparse_insert_entry_floatSymbol uintptr
 var _sparse_insert_entry_floatErr error
 
 // TrySparse_insert_entry_float is like [Sparse_insert_entry_float] but returns an error
 // instead of panicking if sparse_insert_entry_float is unavailable at run time.
 func TrySparse_insert_entry_float(A Sparse_matrix_float, val float32, i Sparse_index, j Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entry_float == nil {
+	if _sparse_insert_entry_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entry_float", "10.11", _sparse_insert_entry_floatErr)
 	}
-	return _sparse_insert_entry_float(A, val, i, j), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(A)
+	_args[1] = uintptr(math.Float32bits(val))
+	_args[2] = uintptr(i)
+	_args[3] = uintptr(j)
+	_r1, _, _ := appleffi.Call(_sparse_insert_entry_floatSymbol, 4, &_args, 0x2)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_entry_float inserts a single scalar entry into a single-precision sparse matrix.
@@ -12656,16 +12708,17 @@ func Sparse_insert_entry_float_complex(A Sparse_matrix_float_complex, val comple
 	return result
 }
 
-var _sparse_insert_row_double func(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) Sparse_status
+var _sparse_insert_row_doubleSymbol uintptr
 var _sparse_insert_row_doubleErr error
 
 // TrySparse_insert_row_double is like [Sparse_insert_row_double] but returns an error
 // instead of panicking if sparse_insert_row_double is unavailable at run time.
 func TrySparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_row_double == nil {
+	if _sparse_insert_row_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_double", "10.11", _sparse_insert_row_doubleErr)
 	}
-	return _sparse_insert_row_double(A, i, nz, val, jndx), nil
+	_r1 := appleffi.Call5(_sparse_insert_row_doubleSymbol, uintptr(A), uintptr(i), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_row_double inserts a list of scalar entries into a single row of a double-precision sparse matrix.
@@ -12684,16 +12737,17 @@ func Sparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_
 	return result
 }
 
-var _sparse_insert_row_double_complex func(A Sparse_matrix_double_complex, i Sparse_index, nz Sparse_dimension, val **complex128, jndx *Sparse_index) Sparse_status
+var _sparse_insert_row_double_complexSymbol uintptr
 var _sparse_insert_row_double_complexErr error
 
 // TrySparse_insert_row_double_complex is like [Sparse_insert_row_double_complex] but returns an error
 // instead of panicking if sparse_insert_row_double_complex is unavailable at run time.
 func TrySparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Sparse_index, nz Sparse_dimension, val **complex128, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_row_double_complex == nil {
+	if _sparse_insert_row_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_double_complex", "15.5", _sparse_insert_row_double_complexErr)
 	}
-	return _sparse_insert_row_double_complex(A, i, nz, val, jndx), nil
+	_r1 := appleffi.Call5(_sparse_insert_row_double_complexSymbol, uintptr(A), uintptr(i), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_row_double_complex.
@@ -12712,16 +12766,17 @@ func Sparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Sparse_i
 	return result
 }
 
-var _sparse_insert_row_float func(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) Sparse_status
+var _sparse_insert_row_floatSymbol uintptr
 var _sparse_insert_row_floatErr error
 
 // TrySparse_insert_row_float is like [Sparse_insert_row_float] but returns an error
 // instead of panicking if sparse_insert_row_float is unavailable at run time.
 func TrySparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_row_float == nil {
+	if _sparse_insert_row_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_float", "10.11", _sparse_insert_row_floatErr)
 	}
-	return _sparse_insert_row_float(A, i, nz, val, jndx), nil
+	_r1 := appleffi.Call5(_sparse_insert_row_floatSymbol, uintptr(A), uintptr(i), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_row_float inserts a list of scalar entries into a single row of a single-precision sparse matrix.
@@ -12740,16 +12795,17 @@ func Sparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_di
 	return result
 }
 
-var _sparse_insert_row_float_complex func(A Sparse_matrix_float_complex, i Sparse_index, nz Sparse_dimension, val **complex64, jndx *Sparse_index) Sparse_status
+var _sparse_insert_row_float_complexSymbol uintptr
 var _sparse_insert_row_float_complexErr error
 
 // TrySparse_insert_row_float_complex is like [Sparse_insert_row_float_complex] but returns an error
 // instead of panicking if sparse_insert_row_float_complex is unavailable at run time.
 func TrySparse_insert_row_float_complex(A Sparse_matrix_float_complex, i Sparse_index, nz Sparse_dimension, val **complex64, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_row_float_complex == nil {
+	if _sparse_insert_row_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_float_complex", "15.5", _sparse_insert_row_float_complexErr)
 	}
-	return _sparse_insert_row_float_complex(A, i, nz, val, jndx), nil
+	_r1 := appleffi.Call5(_sparse_insert_row_float_complexSymbol, uintptr(A), uintptr(i), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_insert_row_float_complex.
@@ -12768,16 +12824,17 @@ func Sparse_insert_row_float_complex(A Sparse_matrix_float_complex, i Sparse_ind
 	return result
 }
 
-var _sparse_matrix_block_create_double func(Mb Sparse_dimension, Nb Sparse_dimension, k Sparse_dimension, l Sparse_dimension) Sparse_matrix_double
+var _sparse_matrix_block_create_doubleSymbol uintptr
 var _sparse_matrix_block_create_doubleErr error
 
 // TrySparse_matrix_block_create_double is like [Sparse_matrix_block_create_double] but returns an error
 // instead of panicking if sparse_matrix_block_create_double is unavailable at run time.
 func TrySparse_matrix_block_create_double(Mb Sparse_dimension, Nb Sparse_dimension, k Sparse_dimension, l Sparse_dimension) (Sparse_matrix_double, error) {
-	if _sparse_matrix_block_create_double == nil {
+	if _sparse_matrix_block_create_doubleSymbol == 0 {
 		return *new(Sparse_matrix_double), symbolCallError("sparse_matrix_block_create_double", "10.11", _sparse_matrix_block_create_doubleErr)
 	}
-	return _sparse_matrix_block_create_double(Mb, Nb, k, l), nil
+	_r1 := appleffi.Call4(_sparse_matrix_block_create_doubleSymbol, uintptr(Mb), uintptr(Nb), uintptr(k), uintptr(l))
+	return Sparse_matrix_double(_r1), nil
 }
 
 // Sparse_matrix_block_create_double returns a double-precision sparse matrix object that is stored in block-entry format with a fixed block size.
@@ -12796,16 +12853,17 @@ func Sparse_matrix_block_create_double(Mb Sparse_dimension, Nb Sparse_dimension,
 	return result
 }
 
-var _sparse_matrix_block_create_double_complex func(Mb Sparse_dimension, Nb Sparse_dimension, k Sparse_dimension, l Sparse_dimension) Sparse_matrix_double_complex
+var _sparse_matrix_block_create_double_complexSymbol uintptr
 var _sparse_matrix_block_create_double_complexErr error
 
 // TrySparse_matrix_block_create_double_complex is like [Sparse_matrix_block_create_double_complex] but returns an error
 // instead of panicking if sparse_matrix_block_create_double_complex is unavailable at run time.
 func TrySparse_matrix_block_create_double_complex(Mb Sparse_dimension, Nb Sparse_dimension, k Sparse_dimension, l Sparse_dimension) (Sparse_matrix_double_complex, error) {
-	if _sparse_matrix_block_create_double_complex == nil {
+	if _sparse_matrix_block_create_double_complexSymbol == 0 {
 		return *new(Sparse_matrix_double_complex), symbolCallError("sparse_matrix_block_create_double_complex", "15.5", _sparse_matrix_block_create_double_complexErr)
 	}
-	return _sparse_matrix_block_create_double_complex(Mb, Nb, k, l), nil
+	_r1 := appleffi.Call4(_sparse_matrix_block_create_double_complexSymbol, uintptr(Mb), uintptr(Nb), uintptr(k), uintptr(l))
+	return Sparse_matrix_double_complex(_r1), nil
 }
 
 // Sparse_matrix_block_create_double_complex.
@@ -12824,16 +12882,17 @@ func Sparse_matrix_block_create_double_complex(Mb Sparse_dimension, Nb Sparse_di
 	return result
 }
 
-var _sparse_matrix_block_create_float func(Mb Sparse_dimension, Nb Sparse_dimension, k Sparse_dimension, l Sparse_dimension) Sparse_matrix_float
+var _sparse_matrix_block_create_floatSymbol uintptr
 var _sparse_matrix_block_create_floatErr error
 
 // TrySparse_matrix_block_create_float is like [Sparse_matrix_block_create_float] but returns an error
 // instead of panicking if sparse_matrix_block_create_float is unavailable at run time.
 func TrySparse_matrix_block_create_float(Mb Sparse_dimension, Nb Sparse_dimension, k Sparse_dimension, l Sparse_dimension) (Sparse_matrix_float, error) {
-	if _sparse_matrix_block_create_float == nil {
+	if _sparse_matrix_block_create_floatSymbol == 0 {
 		return *new(Sparse_matrix_float), symbolCallError("sparse_matrix_block_create_float", "10.11", _sparse_matrix_block_create_floatErr)
 	}
-	return _sparse_matrix_block_create_float(Mb, Nb, k, l), nil
+	_r1 := appleffi.Call4(_sparse_matrix_block_create_floatSymbol, uintptr(Mb), uintptr(Nb), uintptr(k), uintptr(l))
+	return Sparse_matrix_float(_r1), nil
 }
 
 // Sparse_matrix_block_create_float returns a single-precision sparse matrix object that is stored in block-entry format with a fixed block size.
@@ -12852,16 +12911,17 @@ func Sparse_matrix_block_create_float(Mb Sparse_dimension, Nb Sparse_dimension, 
 	return result
 }
 
-var _sparse_matrix_block_create_float_complex func(Mb Sparse_dimension, Nb Sparse_dimension, k Sparse_dimension, l Sparse_dimension) Sparse_matrix_float_complex
+var _sparse_matrix_block_create_float_complexSymbol uintptr
 var _sparse_matrix_block_create_float_complexErr error
 
 // TrySparse_matrix_block_create_float_complex is like [Sparse_matrix_block_create_float_complex] but returns an error
 // instead of panicking if sparse_matrix_block_create_float_complex is unavailable at run time.
 func TrySparse_matrix_block_create_float_complex(Mb Sparse_dimension, Nb Sparse_dimension, k Sparse_dimension, l Sparse_dimension) (Sparse_matrix_float_complex, error) {
-	if _sparse_matrix_block_create_float_complex == nil {
+	if _sparse_matrix_block_create_float_complexSymbol == 0 {
 		return *new(Sparse_matrix_float_complex), symbolCallError("sparse_matrix_block_create_float_complex", "15.5", _sparse_matrix_block_create_float_complexErr)
 	}
-	return _sparse_matrix_block_create_float_complex(Mb, Nb, k, l), nil
+	_r1 := appleffi.Call4(_sparse_matrix_block_create_float_complexSymbol, uintptr(Mb), uintptr(Nb), uintptr(k), uintptr(l))
+	return Sparse_matrix_float_complex(_r1), nil
 }
 
 // Sparse_matrix_block_create_float_complex.
@@ -12880,16 +12940,17 @@ func Sparse_matrix_block_create_float_complex(Mb Sparse_dimension, Nb Sparse_dim
 	return result
 }
 
-var _sparse_matrix_create_double func(M Sparse_dimension, N Sparse_dimension) Sparse_matrix_double
+var _sparse_matrix_create_doubleSymbol uintptr
 var _sparse_matrix_create_doubleErr error
 
 // TrySparse_matrix_create_double is like [Sparse_matrix_create_double] but returns an error
 // instead of panicking if sparse_matrix_create_double is unavailable at run time.
 func TrySparse_matrix_create_double(M Sparse_dimension, N Sparse_dimension) (Sparse_matrix_double, error) {
-	if _sparse_matrix_create_double == nil {
+	if _sparse_matrix_create_doubleSymbol == 0 {
 		return *new(Sparse_matrix_double), symbolCallError("sparse_matrix_create_double", "10.11", _sparse_matrix_create_doubleErr)
 	}
-	return _sparse_matrix_create_double(M, N), nil
+	_r1 := appleffi.Call2(_sparse_matrix_create_doubleSymbol, uintptr(M), uintptr(N))
+	return Sparse_matrix_double(_r1), nil
 }
 
 // Sparse_matrix_create_double returns a double-precision sparse matrix object.
@@ -12908,16 +12969,17 @@ func Sparse_matrix_create_double(M Sparse_dimension, N Sparse_dimension) Sparse_
 	return result
 }
 
-var _sparse_matrix_create_double_complex func(M Sparse_dimension, N Sparse_dimension) Sparse_matrix_double_complex
+var _sparse_matrix_create_double_complexSymbol uintptr
 var _sparse_matrix_create_double_complexErr error
 
 // TrySparse_matrix_create_double_complex is like [Sparse_matrix_create_double_complex] but returns an error
 // instead of panicking if sparse_matrix_create_double_complex is unavailable at run time.
 func TrySparse_matrix_create_double_complex(M Sparse_dimension, N Sparse_dimension) (Sparse_matrix_double_complex, error) {
-	if _sparse_matrix_create_double_complex == nil {
+	if _sparse_matrix_create_double_complexSymbol == 0 {
 		return *new(Sparse_matrix_double_complex), symbolCallError("sparse_matrix_create_double_complex", "15.5", _sparse_matrix_create_double_complexErr)
 	}
-	return _sparse_matrix_create_double_complex(M, N), nil
+	_r1 := appleffi.Call2(_sparse_matrix_create_double_complexSymbol, uintptr(M), uintptr(N))
+	return Sparse_matrix_double_complex(_r1), nil
 }
 
 // Sparse_matrix_create_double_complex.
@@ -12936,16 +12998,17 @@ func Sparse_matrix_create_double_complex(M Sparse_dimension, N Sparse_dimension)
 	return result
 }
 
-var _sparse_matrix_create_float func(M Sparse_dimension, N Sparse_dimension) Sparse_matrix_float
+var _sparse_matrix_create_floatSymbol uintptr
 var _sparse_matrix_create_floatErr error
 
 // TrySparse_matrix_create_float is like [Sparse_matrix_create_float] but returns an error
 // instead of panicking if sparse_matrix_create_float is unavailable at run time.
 func TrySparse_matrix_create_float(M Sparse_dimension, N Sparse_dimension) (Sparse_matrix_float, error) {
-	if _sparse_matrix_create_float == nil {
+	if _sparse_matrix_create_floatSymbol == 0 {
 		return *new(Sparse_matrix_float), symbolCallError("sparse_matrix_create_float", "10.11", _sparse_matrix_create_floatErr)
 	}
-	return _sparse_matrix_create_float(M, N), nil
+	_r1 := appleffi.Call2(_sparse_matrix_create_floatSymbol, uintptr(M), uintptr(N))
+	return Sparse_matrix_float(_r1), nil
 }
 
 // Sparse_matrix_create_float returns a single-precision sparse matrix object.
@@ -12964,16 +13027,17 @@ func Sparse_matrix_create_float(M Sparse_dimension, N Sparse_dimension) Sparse_m
 	return result
 }
 
-var _sparse_matrix_create_float_complex func(M Sparse_dimension, N Sparse_dimension) Sparse_matrix_float_complex
+var _sparse_matrix_create_float_complexSymbol uintptr
 var _sparse_matrix_create_float_complexErr error
 
 // TrySparse_matrix_create_float_complex is like [Sparse_matrix_create_float_complex] but returns an error
 // instead of panicking if sparse_matrix_create_float_complex is unavailable at run time.
 func TrySparse_matrix_create_float_complex(M Sparse_dimension, N Sparse_dimension) (Sparse_matrix_float_complex, error) {
-	if _sparse_matrix_create_float_complex == nil {
+	if _sparse_matrix_create_float_complexSymbol == 0 {
 		return *new(Sparse_matrix_float_complex), symbolCallError("sparse_matrix_create_float_complex", "15.5", _sparse_matrix_create_float_complexErr)
 	}
-	return _sparse_matrix_create_float_complex(M, N), nil
+	_r1 := appleffi.Call2(_sparse_matrix_create_float_complexSymbol, uintptr(M), uintptr(N))
+	return Sparse_matrix_float_complex(_r1), nil
 }
 
 // Sparse_matrix_create_float_complex.
@@ -13021,16 +13085,35 @@ func Sparse_matrix_destroy(A unsafe.Pointer) Sparse_status {
 	return result
 }
 
-var _sparse_matrix_product_dense_double func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B **float64, ldb Sparse_dimension, C **float64, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_dense_doubleSymbol uintptr
 var _sparse_matrix_product_dense_doubleErr error
 
 // TrySparse_matrix_product_dense_double is like [Sparse_matrix_product_dense_double] but returns an error
 // instead of panicking if sparse_matrix_product_dense_double is unavailable at run time.
 func TrySparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B **float64, ldb Sparse_dimension, C **float64, ldc Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_product_dense_double == nil {
+	if _sparse_matrix_product_dense_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_dense_double", "10.11", _sparse_matrix_product_dense_doubleErr)
 	}
-	return _sparse_matrix_product_dense_double(order, transa, n, alpha, A, B, ldb, C, ldc), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if B != nil {
+		_pinner.Pin(B)
+	}
+	if C != nil {
+		_pinner.Pin(C)
+	}
+	_args[0] = uintptr(order)
+	_args[1] = uintptr(transa)
+	_args[2] = uintptr(n)
+	_args[3] = uintptr(math.Float64bits(alpha))
+	_args[4] = uintptr(A)
+	_args[5] = uintptr(unsafe.Pointer(B))
+	_args[6] = uintptr(ldb)
+	_args[7] = uintptr(unsafe.Pointer(C))
+	_args[8] = uintptr(ldc)
+	_r1, _, _ := appleffi.Call(_sparse_matrix_product_dense_doubleSymbol, 9, &_args, 0x8)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_matrix_product_dense_double multiplies the dense matrix B by the sparse matrix A and adds the result to the dense matrix C, all with double-precision values.
@@ -13077,16 +13160,35 @@ func Sparse_matrix_product_dense_double_complex(order CBLAS_ORDER, transa CBLAS_
 	return result
 }
 
-var _sparse_matrix_product_dense_float func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B **float32, ldb Sparse_dimension, C **float32, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_dense_floatSymbol uintptr
 var _sparse_matrix_product_dense_floatErr error
 
 // TrySparse_matrix_product_dense_float is like [Sparse_matrix_product_dense_float] but returns an error
 // instead of panicking if sparse_matrix_product_dense_float is unavailable at run time.
 func TrySparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B **float32, ldb Sparse_dimension, C **float32, ldc Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_product_dense_float == nil {
+	if _sparse_matrix_product_dense_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_dense_float", "10.11", _sparse_matrix_product_dense_floatErr)
 	}
-	return _sparse_matrix_product_dense_float(order, transa, n, alpha, A, B, ldb, C, ldc), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if B != nil {
+		_pinner.Pin(B)
+	}
+	if C != nil {
+		_pinner.Pin(C)
+	}
+	_args[0] = uintptr(order)
+	_args[1] = uintptr(transa)
+	_args[2] = uintptr(n)
+	_args[3] = uintptr(math.Float32bits(alpha))
+	_args[4] = uintptr(A)
+	_args[5] = uintptr(unsafe.Pointer(B))
+	_args[6] = uintptr(ldb)
+	_args[7] = uintptr(unsafe.Pointer(C))
+	_args[8] = uintptr(ldc)
+	_r1, _, _ := appleffi.Call(_sparse_matrix_product_dense_floatSymbol, 9, &_args, 0x8)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_matrix_product_dense_float multiplies the dense matrix B by the sparse matrix A and adds the result to the dense matrix C, all with single-precision values.
@@ -13133,16 +13235,30 @@ func Sparse_matrix_product_dense_float_complex(order CBLAS_ORDER, transa CBLAS_T
 	return result
 }
 
-var _sparse_matrix_product_sparse_double func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C **float64, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_sparse_doubleSymbol uintptr
 var _sparse_matrix_product_sparse_doubleErr error
 
 // TrySparse_matrix_product_sparse_double is like [Sparse_matrix_product_sparse_double] but returns an error
 // instead of panicking if sparse_matrix_product_sparse_double is unavailable at run time.
 func TrySparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C **float64, ldc Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_product_sparse_double == nil {
+	if _sparse_matrix_product_sparse_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_sparse_double", "10.11", _sparse_matrix_product_sparse_doubleErr)
 	}
-	return _sparse_matrix_product_sparse_double(order, transa, alpha, A, B, C, ldc), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if C != nil {
+		_pinner.Pin(C)
+	}
+	_args[0] = uintptr(order)
+	_args[1] = uintptr(transa)
+	_args[2] = uintptr(math.Float64bits(alpha))
+	_args[3] = uintptr(A)
+	_args[4] = uintptr(B)
+	_args[5] = uintptr(unsafe.Pointer(C))
+	_args[6] = uintptr(ldc)
+	_r1, _, _ := appleffi.Call(_sparse_matrix_product_sparse_doubleSymbol, 7, &_args, 0x4)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_matrix_product_sparse_double multiplies the sparse matrix B by the sparse matrix A and adds the result to the dense matrix C, all with double-precision values.
@@ -13189,16 +13305,30 @@ func Sparse_matrix_product_sparse_double_complex(order CBLAS_ORDER, transa CBLAS
 	return result
 }
 
-var _sparse_matrix_product_sparse_float func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C **float32, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_sparse_floatSymbol uintptr
 var _sparse_matrix_product_sparse_floatErr error
 
 // TrySparse_matrix_product_sparse_float is like [Sparse_matrix_product_sparse_float] but returns an error
 // instead of panicking if sparse_matrix_product_sparse_float is unavailable at run time.
 func TrySparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C **float32, ldc Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_product_sparse_float == nil {
+	if _sparse_matrix_product_sparse_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_sparse_float", "10.11", _sparse_matrix_product_sparse_floatErr)
 	}
-	return _sparse_matrix_product_sparse_float(order, transa, alpha, A, B, C, ldc), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if C != nil {
+		_pinner.Pin(C)
+	}
+	_args[0] = uintptr(order)
+	_args[1] = uintptr(transa)
+	_args[2] = uintptr(math.Float32bits(alpha))
+	_args[3] = uintptr(A)
+	_args[4] = uintptr(B)
+	_args[5] = uintptr(unsafe.Pointer(C))
+	_args[6] = uintptr(ldc)
+	_r1, _, _ := appleffi.Call(_sparse_matrix_product_sparse_floatSymbol, 7, &_args, 0x4)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_matrix_product_sparse_float multiplies the sparse matrix B by the sparse matrix A and adds the result to the dense matrix C, all with single-precision values.
@@ -13245,16 +13375,20 @@ func Sparse_matrix_product_sparse_float_complex(order CBLAS_ORDER, transa CBLAS_
 	return result
 }
 
-var _sparse_matrix_trace_double func(A Sparse_matrix_double, offset Sparse_index) float64
+var _sparse_matrix_trace_doubleSymbol uintptr
 var _sparse_matrix_trace_doubleErr error
 
 // TrySparse_matrix_trace_double is like [Sparse_matrix_trace_double] but returns an error
 // instead of panicking if sparse_matrix_trace_double is unavailable at run time.
 func TrySparse_matrix_trace_double(A Sparse_matrix_double, offset Sparse_index) (float64, error) {
-	if _sparse_matrix_trace_double == nil {
+	if _sparse_matrix_trace_doubleSymbol == 0 {
 		return 0.0, symbolCallError("sparse_matrix_trace_double", "10.11", _sparse_matrix_trace_doubleErr)
 	}
-	return _sparse_matrix_trace_double(A, offset), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(A)
+	_args[1] = uintptr(offset)
+	_, _rf1 := appleffi.CallFloat(_sparse_matrix_trace_doubleSymbol, 2, &_args, 0)
+	return math.Float64frombits(uint64(_rf1)), nil
 }
 
 // Sparse_matrix_trace_double computes the sum along the specified diagonal of the double-precision sparse matrix A.
@@ -13303,16 +13437,20 @@ func Sparse_matrix_trace_double_complex(A Sparse_matrix_double_complex, offset S
 	return result
 }
 
-var _sparse_matrix_trace_float func(A Sparse_matrix_float, offset Sparse_index) float32
+var _sparse_matrix_trace_floatSymbol uintptr
 var _sparse_matrix_trace_floatErr error
 
 // TrySparse_matrix_trace_float is like [Sparse_matrix_trace_float] but returns an error
 // instead of panicking if sparse_matrix_trace_float is unavailable at run time.
 func TrySparse_matrix_trace_float(A Sparse_matrix_float, offset Sparse_index) (float32, error) {
-	if _sparse_matrix_trace_float == nil {
+	if _sparse_matrix_trace_floatSymbol == 0 {
 		return 0.0, symbolCallError("sparse_matrix_trace_float", "10.11", _sparse_matrix_trace_floatErr)
 	}
-	return _sparse_matrix_trace_float(A, offset), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(A)
+	_args[1] = uintptr(offset)
+	_, _rf1 := appleffi.CallFloat(_sparse_matrix_trace_floatSymbol, 2, &_args, 0)
+	return math.Float32frombits(uint32(_rf1)), nil
 }
 
 // Sparse_matrix_trace_float computes the sum along the specified diagonal of the single-precision sparse matrix A.
@@ -13361,16 +13499,30 @@ func Sparse_matrix_trace_float_complex(A Sparse_matrix_float_complex, offset Spa
 	return result
 }
 
-var _sparse_matrix_triangular_solve_dense_double func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B **float64, ldb Sparse_dimension) Sparse_status
+var _sparse_matrix_triangular_solve_dense_doubleSymbol uintptr
 var _sparse_matrix_triangular_solve_dense_doubleErr error
 
 // TrySparse_matrix_triangular_solve_dense_double is like [Sparse_matrix_triangular_solve_dense_double] but returns an error
 // instead of panicking if sparse_matrix_triangular_solve_dense_double is unavailable at run time.
 func TrySparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B **float64, ldb Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_triangular_solve_dense_double == nil {
+	if _sparse_matrix_triangular_solve_dense_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_triangular_solve_dense_double", "10.11", _sparse_matrix_triangular_solve_dense_doubleErr)
 	}
-	return _sparse_matrix_triangular_solve_dense_double(order, transt, nrhs, alpha, T, B, ldb), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if B != nil {
+		_pinner.Pin(B)
+	}
+	_args[0] = uintptr(order)
+	_args[1] = uintptr(transt)
+	_args[2] = uintptr(nrhs)
+	_args[3] = uintptr(math.Float64bits(alpha))
+	_args[4] = uintptr(T)
+	_args[5] = uintptr(unsafe.Pointer(B))
+	_args[6] = uintptr(ldb)
+	_r1, _, _ := appleffi.Call(_sparse_matrix_triangular_solve_dense_doubleSymbol, 7, &_args, 0x8)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_matrix_triangular_solve_dense_double solves the system of equations B = alpha * T⁻¹ * B for B where B is a dense matrix and T is a triangular sparse matrix, both with double-precision values.
@@ -13417,16 +13569,30 @@ func Sparse_matrix_triangular_solve_dense_double_complex(order CBLAS_ORDER, tran
 	return result
 }
 
-var _sparse_matrix_triangular_solve_dense_float func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B **float32, ldb Sparse_dimension) Sparse_status
+var _sparse_matrix_triangular_solve_dense_floatSymbol uintptr
 var _sparse_matrix_triangular_solve_dense_floatErr error
 
 // TrySparse_matrix_triangular_solve_dense_float is like [Sparse_matrix_triangular_solve_dense_float] but returns an error
 // instead of panicking if sparse_matrix_triangular_solve_dense_float is unavailable at run time.
 func TrySparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B **float32, ldb Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_triangular_solve_dense_float == nil {
+	if _sparse_matrix_triangular_solve_dense_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_triangular_solve_dense_float", "10.11", _sparse_matrix_triangular_solve_dense_floatErr)
 	}
-	return _sparse_matrix_triangular_solve_dense_float(order, transt, nrhs, alpha, T, B, ldb), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if B != nil {
+		_pinner.Pin(B)
+	}
+	_args[0] = uintptr(order)
+	_args[1] = uintptr(transt)
+	_args[2] = uintptr(nrhs)
+	_args[3] = uintptr(math.Float32bits(alpha))
+	_args[4] = uintptr(T)
+	_args[5] = uintptr(unsafe.Pointer(B))
+	_args[6] = uintptr(ldb)
+	_r1, _, _ := appleffi.Call(_sparse_matrix_triangular_solve_dense_floatSymbol, 7, &_args, 0x8)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_matrix_triangular_solve_dense_float solves the system of equations B = alpha * T⁻¹ * B for B where B is a dense matrix and T is a triangular sparse matrix, both with double-precision values.
@@ -13473,16 +13639,17 @@ func Sparse_matrix_triangular_solve_dense_float_complex(order CBLAS_ORDER, trans
 	return result
 }
 
-var _sparse_matrix_variable_block_create_double func(Mb Sparse_dimension, Nb Sparse_dimension, K *Sparse_dimension, L *Sparse_dimension) Sparse_matrix_double
+var _sparse_matrix_variable_block_create_doubleSymbol uintptr
 var _sparse_matrix_variable_block_create_doubleErr error
 
 // TrySparse_matrix_variable_block_create_double is like [Sparse_matrix_variable_block_create_double] but returns an error
 // instead of panicking if sparse_matrix_variable_block_create_double is unavailable at run time.
 func TrySparse_matrix_variable_block_create_double(Mb Sparse_dimension, Nb Sparse_dimension, K *Sparse_dimension, L *Sparse_dimension) (Sparse_matrix_double, error) {
-	if _sparse_matrix_variable_block_create_double == nil {
+	if _sparse_matrix_variable_block_create_doubleSymbol == 0 {
 		return *new(Sparse_matrix_double), symbolCallError("sparse_matrix_variable_block_create_double", "10.11", _sparse_matrix_variable_block_create_doubleErr)
 	}
-	return _sparse_matrix_variable_block_create_double(Mb, Nb, K, L), nil
+	_r1 := appleffi.Call4(_sparse_matrix_variable_block_create_doubleSymbol, uintptr(Mb), uintptr(Nb), uintptr(unsafe.Pointer(K)), uintptr(unsafe.Pointer(L)))
+	return Sparse_matrix_double(_r1), nil
 }
 
 // Sparse_matrix_variable_block_create_double returns a double-precision sparse matrix object that is stored in block-entry format with a variable block size.
@@ -13501,16 +13668,17 @@ func Sparse_matrix_variable_block_create_double(Mb Sparse_dimension, Nb Sparse_d
 	return result
 }
 
-var _sparse_matrix_variable_block_create_double_complex func(Mb Sparse_dimension, Nb Sparse_dimension, K *Sparse_dimension, L *Sparse_dimension) Sparse_matrix_double_complex
+var _sparse_matrix_variable_block_create_double_complexSymbol uintptr
 var _sparse_matrix_variable_block_create_double_complexErr error
 
 // TrySparse_matrix_variable_block_create_double_complex is like [Sparse_matrix_variable_block_create_double_complex] but returns an error
 // instead of panicking if sparse_matrix_variable_block_create_double_complex is unavailable at run time.
 func TrySparse_matrix_variable_block_create_double_complex(Mb Sparse_dimension, Nb Sparse_dimension, K *Sparse_dimension, L *Sparse_dimension) (Sparse_matrix_double_complex, error) {
-	if _sparse_matrix_variable_block_create_double_complex == nil {
+	if _sparse_matrix_variable_block_create_double_complexSymbol == 0 {
 		return *new(Sparse_matrix_double_complex), symbolCallError("sparse_matrix_variable_block_create_double_complex", "15.5", _sparse_matrix_variable_block_create_double_complexErr)
 	}
-	return _sparse_matrix_variable_block_create_double_complex(Mb, Nb, K, L), nil
+	_r1 := appleffi.Call4(_sparse_matrix_variable_block_create_double_complexSymbol, uintptr(Mb), uintptr(Nb), uintptr(unsafe.Pointer(K)), uintptr(unsafe.Pointer(L)))
+	return Sparse_matrix_double_complex(_r1), nil
 }
 
 // Sparse_matrix_variable_block_create_double_complex.
@@ -13529,16 +13697,17 @@ func Sparse_matrix_variable_block_create_double_complex(Mb Sparse_dimension, Nb 
 	return result
 }
 
-var _sparse_matrix_variable_block_create_float func(Mb Sparse_dimension, Nb Sparse_dimension, K *Sparse_dimension, L *Sparse_dimension) Sparse_matrix_float
+var _sparse_matrix_variable_block_create_floatSymbol uintptr
 var _sparse_matrix_variable_block_create_floatErr error
 
 // TrySparse_matrix_variable_block_create_float is like [Sparse_matrix_variable_block_create_float] but returns an error
 // instead of panicking if sparse_matrix_variable_block_create_float is unavailable at run time.
 func TrySparse_matrix_variable_block_create_float(Mb Sparse_dimension, Nb Sparse_dimension, K *Sparse_dimension, L *Sparse_dimension) (Sparse_matrix_float, error) {
-	if _sparse_matrix_variable_block_create_float == nil {
+	if _sparse_matrix_variable_block_create_floatSymbol == 0 {
 		return *new(Sparse_matrix_float), symbolCallError("sparse_matrix_variable_block_create_float", "10.11", _sparse_matrix_variable_block_create_floatErr)
 	}
-	return _sparse_matrix_variable_block_create_float(Mb, Nb, K, L), nil
+	_r1 := appleffi.Call4(_sparse_matrix_variable_block_create_floatSymbol, uintptr(Mb), uintptr(Nb), uintptr(unsafe.Pointer(K)), uintptr(unsafe.Pointer(L)))
+	return Sparse_matrix_float(_r1), nil
 }
 
 // Sparse_matrix_variable_block_create_float returns a single-precision sparse matrix object that is stored in block-entry format with a variable block size.
@@ -13557,16 +13726,17 @@ func Sparse_matrix_variable_block_create_float(Mb Sparse_dimension, Nb Sparse_di
 	return result
 }
 
-var _sparse_matrix_variable_block_create_float_complex func(Mb Sparse_dimension, Nb Sparse_dimension, K *Sparse_dimension, L *Sparse_dimension) Sparse_matrix_float_complex
+var _sparse_matrix_variable_block_create_float_complexSymbol uintptr
 var _sparse_matrix_variable_block_create_float_complexErr error
 
 // TrySparse_matrix_variable_block_create_float_complex is like [Sparse_matrix_variable_block_create_float_complex] but returns an error
 // instead of panicking if sparse_matrix_variable_block_create_float_complex is unavailable at run time.
 func TrySparse_matrix_variable_block_create_float_complex(Mb Sparse_dimension, Nb Sparse_dimension, K *Sparse_dimension, L *Sparse_dimension) (Sparse_matrix_float_complex, error) {
-	if _sparse_matrix_variable_block_create_float_complex == nil {
+	if _sparse_matrix_variable_block_create_float_complexSymbol == 0 {
 		return *new(Sparse_matrix_float_complex), symbolCallError("sparse_matrix_variable_block_create_float_complex", "15.5", _sparse_matrix_variable_block_create_float_complexErr)
 	}
-	return _sparse_matrix_variable_block_create_float_complex(Mb, Nb, K, L), nil
+	_r1 := appleffi.Call4(_sparse_matrix_variable_block_create_float_complexSymbol, uintptr(Mb), uintptr(Nb), uintptr(unsafe.Pointer(K)), uintptr(unsafe.Pointer(L)))
+	return Sparse_matrix_float_complex(_r1), nil
 }
 
 // Sparse_matrix_variable_block_create_float_complex.
@@ -13585,16 +13755,33 @@ func Sparse_matrix_variable_block_create_float_complex(Mb Sparse_dimension, Nb S
 	return result
 }
 
-var _sparse_matrix_vector_product_dense_double func(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x **float64, incx Sparse_stride, y **float64, incy Sparse_stride) Sparse_status
+var _sparse_matrix_vector_product_dense_doubleSymbol uintptr
 var _sparse_matrix_vector_product_dense_doubleErr error
 
 // TrySparse_matrix_vector_product_dense_double is like [Sparse_matrix_vector_product_dense_double] but returns an error
 // instead of panicking if sparse_matrix_vector_product_dense_double is unavailable at run time.
 func TrySparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x **float64, incx Sparse_stride, y **float64, incy Sparse_stride) (Sparse_status, error) {
-	if _sparse_matrix_vector_product_dense_double == nil {
+	if _sparse_matrix_vector_product_dense_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_vector_product_dense_double", "10.11", _sparse_matrix_vector_product_dense_doubleErr)
 	}
-	return _sparse_matrix_vector_product_dense_double(transa, alpha, A, x, incx, y, incy), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if x != nil {
+		_pinner.Pin(x)
+	}
+	if y != nil {
+		_pinner.Pin(y)
+	}
+	_args[0] = uintptr(transa)
+	_args[1] = uintptr(math.Float64bits(alpha))
+	_args[2] = uintptr(A)
+	_args[3] = uintptr(unsafe.Pointer(x))
+	_args[4] = uintptr(incx)
+	_args[5] = uintptr(unsafe.Pointer(y))
+	_args[6] = uintptr(incy)
+	_r1, _, _ := appleffi.Call(_sparse_matrix_vector_product_dense_doubleSymbol, 7, &_args, 0x2)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_matrix_vector_product_dense_double multiplies the dense vector x by the sparse matrix A and adds the result to the dense vector y, with all operands containing double-precision values.
@@ -13641,16 +13828,33 @@ func Sparse_matrix_vector_product_dense_double_complex(transa CBLAS_TRANSPOSE, a
 	return result
 }
 
-var _sparse_matrix_vector_product_dense_float func(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x **float32, incx Sparse_stride, y **float32, incy Sparse_stride) Sparse_status
+var _sparse_matrix_vector_product_dense_floatSymbol uintptr
 var _sparse_matrix_vector_product_dense_floatErr error
 
 // TrySparse_matrix_vector_product_dense_float is like [Sparse_matrix_vector_product_dense_float] but returns an error
 // instead of panicking if sparse_matrix_vector_product_dense_float is unavailable at run time.
 func TrySparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x **float32, incx Sparse_stride, y **float32, incy Sparse_stride) (Sparse_status, error) {
-	if _sparse_matrix_vector_product_dense_float == nil {
+	if _sparse_matrix_vector_product_dense_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_vector_product_dense_float", "10.11", _sparse_matrix_vector_product_dense_floatErr)
 	}
-	return _sparse_matrix_vector_product_dense_float(transa, alpha, A, x, incx, y, incy), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if x != nil {
+		_pinner.Pin(x)
+	}
+	if y != nil {
+		_pinner.Pin(y)
+	}
+	_args[0] = uintptr(transa)
+	_args[1] = uintptr(math.Float32bits(alpha))
+	_args[2] = uintptr(A)
+	_args[3] = uintptr(unsafe.Pointer(x))
+	_args[4] = uintptr(incx)
+	_args[5] = uintptr(unsafe.Pointer(y))
+	_args[6] = uintptr(incy)
+	_r1, _, _ := appleffi.Call(_sparse_matrix_vector_product_dense_floatSymbol, 7, &_args, 0x2)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_matrix_vector_product_dense_float multiplies the dense vector x by the sparse matrix A and adds the result to the dense vector y, with all operands containing single-precision values.
@@ -13975,16 +14179,17 @@ func Sparse_pack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, x
 	return result
 }
 
-var _sparse_permute_cols_double func(A Sparse_matrix_double, perm *Sparse_index) Sparse_status
+var _sparse_permute_cols_doubleSymbol uintptr
 var _sparse_permute_cols_doubleErr error
 
 // TrySparse_permute_cols_double is like [Sparse_permute_cols_double] but returns an error
 // instead of panicking if sparse_permute_cols_double is unavailable at run time.
 func TrySparse_permute_cols_double(A Sparse_matrix_double, perm *Sparse_index) (Sparse_status, error) {
-	if _sparse_permute_cols_double == nil {
+	if _sparse_permute_cols_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_permute_cols_double", "10.11", _sparse_permute_cols_doubleErr)
 	}
-	return _sparse_permute_cols_double(A, perm), nil
+	_r1 := appleffi.Call2(_sparse_permute_cols_doubleSymbol, uintptr(A), uintptr(unsafe.Pointer(perm)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_permute_cols_double permutes the columns of the double-precision sparse matrix A based on the provided permutation array.
@@ -14003,16 +14208,17 @@ func Sparse_permute_cols_double(A Sparse_matrix_double, perm *Sparse_index) Spar
 	return result
 }
 
-var _sparse_permute_cols_double_complex func(A Sparse_matrix_double_complex, perm *Sparse_index) Sparse_status
+var _sparse_permute_cols_double_complexSymbol uintptr
 var _sparse_permute_cols_double_complexErr error
 
 // TrySparse_permute_cols_double_complex is like [Sparse_permute_cols_double_complex] but returns an error
 // instead of panicking if sparse_permute_cols_double_complex is unavailable at run time.
 func TrySparse_permute_cols_double_complex(A Sparse_matrix_double_complex, perm *Sparse_index) (Sparse_status, error) {
-	if _sparse_permute_cols_double_complex == nil {
+	if _sparse_permute_cols_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_permute_cols_double_complex", "15.5", _sparse_permute_cols_double_complexErr)
 	}
-	return _sparse_permute_cols_double_complex(A, perm), nil
+	_r1 := appleffi.Call2(_sparse_permute_cols_double_complexSymbol, uintptr(A), uintptr(unsafe.Pointer(perm)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_permute_cols_double_complex.
@@ -14031,16 +14237,17 @@ func Sparse_permute_cols_double_complex(A Sparse_matrix_double_complex, perm *Sp
 	return result
 }
 
-var _sparse_permute_cols_float func(A Sparse_matrix_float, perm *Sparse_index) Sparse_status
+var _sparse_permute_cols_floatSymbol uintptr
 var _sparse_permute_cols_floatErr error
 
 // TrySparse_permute_cols_float is like [Sparse_permute_cols_float] but returns an error
 // instead of panicking if sparse_permute_cols_float is unavailable at run time.
 func TrySparse_permute_cols_float(A Sparse_matrix_float, perm *Sparse_index) (Sparse_status, error) {
-	if _sparse_permute_cols_float == nil {
+	if _sparse_permute_cols_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_permute_cols_float", "10.11", _sparse_permute_cols_floatErr)
 	}
-	return _sparse_permute_cols_float(A, perm), nil
+	_r1 := appleffi.Call2(_sparse_permute_cols_floatSymbol, uintptr(A), uintptr(unsafe.Pointer(perm)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_permute_cols_float permutes the columns of the single-precision sparse matrix A based on the provided permutation array.
@@ -14059,16 +14266,17 @@ func Sparse_permute_cols_float(A Sparse_matrix_float, perm *Sparse_index) Sparse
 	return result
 }
 
-var _sparse_permute_cols_float_complex func(A Sparse_matrix_float_complex, perm *Sparse_index) Sparse_status
+var _sparse_permute_cols_float_complexSymbol uintptr
 var _sparse_permute_cols_float_complexErr error
 
 // TrySparse_permute_cols_float_complex is like [Sparse_permute_cols_float_complex] but returns an error
 // instead of panicking if sparse_permute_cols_float_complex is unavailable at run time.
 func TrySparse_permute_cols_float_complex(A Sparse_matrix_float_complex, perm *Sparse_index) (Sparse_status, error) {
-	if _sparse_permute_cols_float_complex == nil {
+	if _sparse_permute_cols_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_permute_cols_float_complex", "15.5", _sparse_permute_cols_float_complexErr)
 	}
-	return _sparse_permute_cols_float_complex(A, perm), nil
+	_r1 := appleffi.Call2(_sparse_permute_cols_float_complexSymbol, uintptr(A), uintptr(unsafe.Pointer(perm)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_permute_cols_float_complex.
@@ -14087,16 +14295,17 @@ func Sparse_permute_cols_float_complex(A Sparse_matrix_float_complex, perm *Spar
 	return result
 }
 
-var _sparse_permute_rows_double func(A Sparse_matrix_double, perm *Sparse_index) Sparse_status
+var _sparse_permute_rows_doubleSymbol uintptr
 var _sparse_permute_rows_doubleErr error
 
 // TrySparse_permute_rows_double is like [Sparse_permute_rows_double] but returns an error
 // instead of panicking if sparse_permute_rows_double is unavailable at run time.
 func TrySparse_permute_rows_double(A Sparse_matrix_double, perm *Sparse_index) (Sparse_status, error) {
-	if _sparse_permute_rows_double == nil {
+	if _sparse_permute_rows_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_permute_rows_double", "10.11", _sparse_permute_rows_doubleErr)
 	}
-	return _sparse_permute_rows_double(A, perm), nil
+	_r1 := appleffi.Call2(_sparse_permute_rows_doubleSymbol, uintptr(A), uintptr(unsafe.Pointer(perm)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_permute_rows_double permutes the rows of the double-precision sparse matrix A based on the provided permutation array.
@@ -14115,16 +14324,17 @@ func Sparse_permute_rows_double(A Sparse_matrix_double, perm *Sparse_index) Spar
 	return result
 }
 
-var _sparse_permute_rows_double_complex func(A Sparse_matrix_double_complex, perm *Sparse_index) Sparse_status
+var _sparse_permute_rows_double_complexSymbol uintptr
 var _sparse_permute_rows_double_complexErr error
 
 // TrySparse_permute_rows_double_complex is like [Sparse_permute_rows_double_complex] but returns an error
 // instead of panicking if sparse_permute_rows_double_complex is unavailable at run time.
 func TrySparse_permute_rows_double_complex(A Sparse_matrix_double_complex, perm *Sparse_index) (Sparse_status, error) {
-	if _sparse_permute_rows_double_complex == nil {
+	if _sparse_permute_rows_double_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_permute_rows_double_complex", "15.5", _sparse_permute_rows_double_complexErr)
 	}
-	return _sparse_permute_rows_double_complex(A, perm), nil
+	_r1 := appleffi.Call2(_sparse_permute_rows_double_complexSymbol, uintptr(A), uintptr(unsafe.Pointer(perm)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_permute_rows_double_complex.
@@ -14143,16 +14353,17 @@ func Sparse_permute_rows_double_complex(A Sparse_matrix_double_complex, perm *Sp
 	return result
 }
 
-var _sparse_permute_rows_float func(A Sparse_matrix_float, perm *Sparse_index) Sparse_status
+var _sparse_permute_rows_floatSymbol uintptr
 var _sparse_permute_rows_floatErr error
 
 // TrySparse_permute_rows_float is like [Sparse_permute_rows_float] but returns an error
 // instead of panicking if sparse_permute_rows_float is unavailable at run time.
 func TrySparse_permute_rows_float(A Sparse_matrix_float, perm *Sparse_index) (Sparse_status, error) {
-	if _sparse_permute_rows_float == nil {
+	if _sparse_permute_rows_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_permute_rows_float", "10.11", _sparse_permute_rows_floatErr)
 	}
-	return _sparse_permute_rows_float(A, perm), nil
+	_r1 := appleffi.Call2(_sparse_permute_rows_floatSymbol, uintptr(A), uintptr(unsafe.Pointer(perm)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_permute_rows_float permutes the rows of the single-precision sparse matrix A based on the provided permutation array.
@@ -14171,16 +14382,17 @@ func Sparse_permute_rows_float(A Sparse_matrix_float, perm *Sparse_index) Sparse
 	return result
 }
 
-var _sparse_permute_rows_float_complex func(A Sparse_matrix_float_complex, perm *Sparse_index) Sparse_status
+var _sparse_permute_rows_float_complexSymbol uintptr
 var _sparse_permute_rows_float_complexErr error
 
 // TrySparse_permute_rows_float_complex is like [Sparse_permute_rows_float_complex] but returns an error
 // instead of panicking if sparse_permute_rows_float_complex is unavailable at run time.
 func TrySparse_permute_rows_float_complex(A Sparse_matrix_float_complex, perm *Sparse_index) (Sparse_status, error) {
-	if _sparse_permute_rows_float_complex == nil {
+	if _sparse_permute_rows_float_complexSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_permute_rows_float_complex", "15.5", _sparse_permute_rows_float_complexErr)
 	}
-	return _sparse_permute_rows_float_complex(A, perm), nil
+	_r1 := appleffi.Call2(_sparse_permute_rows_float_complexSymbol, uintptr(A), uintptr(unsafe.Pointer(perm)))
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_permute_rows_float_complex.
@@ -14648,16 +14860,28 @@ func Sparse_vector_norm_float_complex(nz Sparse_dimension, x **complex64, indx *
 	return result
 }
 
-var _sparse_vector_triangular_solve_dense_double func(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x **float64, incx Sparse_stride) Sparse_status
+var _sparse_vector_triangular_solve_dense_doubleSymbol uintptr
 var _sparse_vector_triangular_solve_dense_doubleErr error
 
 // TrySparse_vector_triangular_solve_dense_double is like [Sparse_vector_triangular_solve_dense_double] but returns an error
 // instead of panicking if sparse_vector_triangular_solve_dense_double is unavailable at run time.
 func TrySparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x **float64, incx Sparse_stride) (Sparse_status, error) {
-	if _sparse_vector_triangular_solve_dense_double == nil {
+	if _sparse_vector_triangular_solve_dense_doubleSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_vector_triangular_solve_dense_double", "10.11", _sparse_vector_triangular_solve_dense_doubleErr)
 	}
-	return _sparse_vector_triangular_solve_dense_double(transt, alpha, T, x, incx), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if x != nil {
+		_pinner.Pin(x)
+	}
+	_args[0] = uintptr(transt)
+	_args[1] = uintptr(math.Float64bits(alpha))
+	_args[2] = uintptr(T)
+	_args[3] = uintptr(unsafe.Pointer(x))
+	_args[4] = uintptr(incx)
+	_r1, _, _ := appleffi.Call(_sparse_vector_triangular_solve_dense_doubleSymbol, 5, &_args, 0x2)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_vector_triangular_solve_dense_double solves the system of equations x = alpha * T⁻¹ * x for x where x is a dense vector and T is a triangular sparse matrix, with all operands containing double-precision values.
@@ -14704,16 +14928,28 @@ func Sparse_vector_triangular_solve_dense_double_complex(transt CBLAS_TRANSPOSE,
 	return result
 }
 
-var _sparse_vector_triangular_solve_dense_float func(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x **float32, incx Sparse_stride) Sparse_status
+var _sparse_vector_triangular_solve_dense_floatSymbol uintptr
 var _sparse_vector_triangular_solve_dense_floatErr error
 
 // TrySparse_vector_triangular_solve_dense_float is like [Sparse_vector_triangular_solve_dense_float] but returns an error
 // instead of panicking if sparse_vector_triangular_solve_dense_float is unavailable at run time.
 func TrySparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x **float32, incx Sparse_stride) (Sparse_status, error) {
-	if _sparse_vector_triangular_solve_dense_float == nil {
+	if _sparse_vector_triangular_solve_dense_floatSymbol == 0 {
 		return *new(Sparse_status), symbolCallError("sparse_vector_triangular_solve_dense_float", "10.11", _sparse_vector_triangular_solve_dense_floatErr)
 	}
-	return _sparse_vector_triangular_solve_dense_float(transt, alpha, T, x, incx), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if x != nil {
+		_pinner.Pin(x)
+	}
+	_args[0] = uintptr(transt)
+	_args[1] = uintptr(math.Float32bits(alpha))
+	_args[2] = uintptr(T)
+	_args[3] = uintptr(unsafe.Pointer(x))
+	_args[4] = uintptr(incx)
+	_r1, _, _ := appleffi.Call(_sparse_vector_triangular_solve_dense_floatSymbol, 5, &_args, 0x2)
+	return Sparse_status(_r1), nil
 }
 
 // Sparse_vector_triangular_solve_dense_float solves the system of equations x = alpha * T⁻¹ * x for x where x is a dense vector and T is a triangular sparse matrix, with all operands containing single-precision values.
@@ -14841,16 +15077,17 @@ func VA512Shift(a *VS512, shiftAmount uint32, result *VS512) {
 	}
 }
 
-var _vDSP_DCT_CreateSetup func(__Previous VDSP_DFT_Setup, __Length VDSP_Length, __Type VDSP_DCT_Type) VDSP_DFT_Setup
+var _vDSP_DCT_CreateSetupSymbol uintptr
 var _vDSP_DCT_CreateSetupErr error
 
 // TryVDSP_DCT_CreateSetup is like [VDSP_DCT_CreateSetup] but returns an error
 // instead of panicking if vDSP_DCT_CreateSetup is unavailable at run time.
 func TryVDSP_DCT_CreateSetup(__Previous VDSP_DFT_Setup, __Length VDSP_Length, __Type VDSP_DCT_Type) (VDSP_DFT_Setup, error) {
-	if _vDSP_DCT_CreateSetup == nil {
+	if _vDSP_DCT_CreateSetupSymbol == 0 {
 		return *new(VDSP_DFT_Setup), symbolCallError("vDSP_DCT_CreateSetup", "10.9", _vDSP_DCT_CreateSetupErr)
 	}
-	return _vDSP_DCT_CreateSetup(__Previous, __Length, __Type), nil
+	_r1 := appleffi.Call3(_vDSP_DCT_CreateSetupSymbol, uintptr(__Previous), uintptr(__Length), uintptr(__Type))
+	return VDSP_DFT_Setup(_r1), nil
 }
 
 // VDSP_DCT_CreateSetup builds a data structure that contains precalculated data to perform a discrete cosine transform.
@@ -14896,16 +15133,17 @@ func VDSP_DCT_Execute(__Setup unsafe.Pointer, __Input []float32, __Output []floa
 	}
 }
 
-var _vDSP_DFT_CreateSetup func(__Previous VDSP_DFT_Setup, __Length VDSP_Length) VDSP_DFT_Setup
+var _vDSP_DFT_CreateSetupSymbol uintptr
 var _vDSP_DFT_CreateSetupErr error
 
 // TryVDSP_DFT_CreateSetup is like [VDSP_DFT_CreateSetup] but returns an error
 // instead of panicking if vDSP_DFT_CreateSetup is unavailable at run time.
 func TryVDSP_DFT_CreateSetup(__Previous VDSP_DFT_Setup, __Length VDSP_Length) (VDSP_DFT_Setup, error) {
-	if _vDSP_DFT_CreateSetup == nil {
+	if _vDSP_DFT_CreateSetupSymbol == 0 {
 		return *new(VDSP_DFT_Setup), symbolCallError("vDSP_DFT_CreateSetup", "10.6", _vDSP_DFT_CreateSetupErr)
 	}
-	return _vDSP_DFT_CreateSetup(__Previous, __Length), nil
+	_r1 := appleffi.Call2(_vDSP_DFT_CreateSetupSymbol, uintptr(__Previous), uintptr(__Length))
+	return VDSP_DFT_Setup(_r1), nil
 }
 
 // VDSP_DFT_CreateSetup.
@@ -14924,16 +15162,16 @@ func VDSP_DFT_CreateSetup(__Previous VDSP_DFT_Setup, __Length VDSP_Length) VDSP_
 	return result
 }
 
-var _vDSP_DFT_DestroySetup func(__Setup VDSP_DFT_Setup)
+var _vDSP_DFT_DestroySetupSymbol uintptr
 var _vDSP_DFT_DestroySetupErr error
 
 // TryVDSP_DFT_DestroySetup is like [VDSP_DFT_DestroySetup] but returns an error
 // instead of panicking if vDSP_DFT_DestroySetup is unavailable at run time.
 func TryVDSP_DFT_DestroySetup(__Setup VDSP_DFT_Setup) error {
-	if _vDSP_DFT_DestroySetup == nil {
+	if _vDSP_DFT_DestroySetupSymbol == 0 {
 		return symbolCallError("vDSP_DFT_DestroySetup", "10.6", _vDSP_DFT_DestroySetupErr)
 	}
-	_vDSP_DFT_DestroySetup(__Setup)
+	appleffi.Call1(_vDSP_DFT_DestroySetupSymbol, uintptr(__Setup))
 	return nil
 }
 
@@ -14951,16 +15189,16 @@ func VDSP_DFT_DestroySetup(__Setup VDSP_DFT_Setup) {
 	}
 }
 
-var _vDSP_DFT_DestroySetupD func(__Setup VDSP_DFT_SetupD)
+var _vDSP_DFT_DestroySetupDSymbol uintptr
 var _vDSP_DFT_DestroySetupDErr error
 
 // TryVDSP_DFT_DestroySetupD is like [VDSP_DFT_DestroySetupD] but returns an error
 // instead of panicking if vDSP_DFT_DestroySetupD is unavailable at run time.
 func TryVDSP_DFT_DestroySetupD(__Setup VDSP_DFT_SetupD) error {
-	if _vDSP_DFT_DestroySetupD == nil {
+	if _vDSP_DFT_DestroySetupDSymbol == 0 {
 		return symbolCallError("vDSP_DFT_DestroySetupD", "10.9", _vDSP_DFT_DestroySetupDErr)
 	}
-	_vDSP_DFT_DestroySetupD(__Setup)
+	appleffi.Call1(_vDSP_DFT_DestroySetupDSymbol, uintptr(__Setup))
 	return nil
 }
 
@@ -15032,16 +15270,17 @@ func VDSP_DFT_ExecuteD(__Setup unsafe.Pointer, __Ir []float64, __Ii []float64, _
 	}
 }
 
-var _vDSP_DFT_Interleaved_CreateSetup func(Previous VDSP_DFT_Interleaved_Setup, Length VDSP_Length, Direction VDSP_DFT_Direction, RealtoComplex VDSP_DFT_RealtoComplex) VDSP_DFT_Interleaved_Setup
+var _vDSP_DFT_Interleaved_CreateSetupSymbol uintptr
 var _vDSP_DFT_Interleaved_CreateSetupErr error
 
 // TryVDSP_DFT_Interleaved_CreateSetup is like [VDSP_DFT_Interleaved_CreateSetup] but returns an error
 // instead of panicking if vDSP_DFT_Interleaved_CreateSetup is unavailable at run time.
 func TryVDSP_DFT_Interleaved_CreateSetup(Previous VDSP_DFT_Interleaved_Setup, Length VDSP_Length, Direction VDSP_DFT_Direction, RealtoComplex VDSP_DFT_RealtoComplex) (VDSP_DFT_Interleaved_Setup, error) {
-	if _vDSP_DFT_Interleaved_CreateSetup == nil {
+	if _vDSP_DFT_Interleaved_CreateSetupSymbol == 0 {
 		return *new(VDSP_DFT_Interleaved_Setup), symbolCallError("vDSP_DFT_Interleaved_CreateSetup", "12.0", _vDSP_DFT_Interleaved_CreateSetupErr)
 	}
-	return _vDSP_DFT_Interleaved_CreateSetup(Previous, Length, Direction, RealtoComplex), nil
+	_r1 := appleffi.Call4(_vDSP_DFT_Interleaved_CreateSetupSymbol, uintptr(Previous), uintptr(Length), uintptr(Direction), ffiBoolToUintptr(RealtoComplex != 0))
+	return VDSP_DFT_Interleaved_Setup(_r1), nil
 }
 
 // VDSP_DFT_Interleaved_CreateSetup returns a setup structure that contains precalculated data for forward and inverse, single-precision interleaved discrete Fourier transform (DFT) functions.
@@ -15060,16 +15299,17 @@ func VDSP_DFT_Interleaved_CreateSetup(Previous VDSP_DFT_Interleaved_Setup, Lengt
 	return result
 }
 
-var _vDSP_DFT_Interleaved_CreateSetupD func(Previous VDSP_DFT_Interleaved_SetupD, Length VDSP_Length, Direction VDSP_DFT_Direction, RealtoComplex VDSP_DFT_RealtoComplex) VDSP_DFT_Interleaved_SetupD
+var _vDSP_DFT_Interleaved_CreateSetupDSymbol uintptr
 var _vDSP_DFT_Interleaved_CreateSetupDErr error
 
 // TryVDSP_DFT_Interleaved_CreateSetupD is like [VDSP_DFT_Interleaved_CreateSetupD] but returns an error
 // instead of panicking if vDSP_DFT_Interleaved_CreateSetupD is unavailable at run time.
 func TryVDSP_DFT_Interleaved_CreateSetupD(Previous VDSP_DFT_Interleaved_SetupD, Length VDSP_Length, Direction VDSP_DFT_Direction, RealtoComplex VDSP_DFT_RealtoComplex) (VDSP_DFT_Interleaved_SetupD, error) {
-	if _vDSP_DFT_Interleaved_CreateSetupD == nil {
+	if _vDSP_DFT_Interleaved_CreateSetupDSymbol == 0 {
 		return *new(VDSP_DFT_Interleaved_SetupD), symbolCallError("vDSP_DFT_Interleaved_CreateSetupD", "12.0", _vDSP_DFT_Interleaved_CreateSetupDErr)
 	}
-	return _vDSP_DFT_Interleaved_CreateSetupD(Previous, Length, Direction, RealtoComplex), nil
+	_r1 := appleffi.Call4(_vDSP_DFT_Interleaved_CreateSetupDSymbol, uintptr(Previous), uintptr(Length), uintptr(Direction), ffiBoolToUintptr(RealtoComplex != 0))
+	return VDSP_DFT_Interleaved_SetupD(_r1), nil
 }
 
 // VDSP_DFT_Interleaved_CreateSetupD returns a setup structure that contains precalculated data for forward and inverse, double-precision interleaved discrete Fourier transform (DFT) functions.
@@ -15088,16 +15328,16 @@ func VDSP_DFT_Interleaved_CreateSetupD(Previous VDSP_DFT_Interleaved_SetupD, Len
 	return result
 }
 
-var _vDSP_DFT_Interleaved_DestroySetup func(Setup VDSP_DFT_Interleaved_Setup)
+var _vDSP_DFT_Interleaved_DestroySetupSymbol uintptr
 var _vDSP_DFT_Interleaved_DestroySetupErr error
 
 // TryVDSP_DFT_Interleaved_DestroySetup is like [VDSP_DFT_Interleaved_DestroySetup] but returns an error
 // instead of panicking if vDSP_DFT_Interleaved_DestroySetup is unavailable at run time.
 func TryVDSP_DFT_Interleaved_DestroySetup(Setup VDSP_DFT_Interleaved_Setup) error {
-	if _vDSP_DFT_Interleaved_DestroySetup == nil {
+	if _vDSP_DFT_Interleaved_DestroySetupSymbol == 0 {
 		return symbolCallError("vDSP_DFT_Interleaved_DestroySetup", "12.0", _vDSP_DFT_Interleaved_DestroySetupErr)
 	}
-	_vDSP_DFT_Interleaved_DestroySetup(Setup)
+	appleffi.Call1(_vDSP_DFT_Interleaved_DestroySetupSymbol, uintptr(Setup))
 	return nil
 }
 
@@ -15115,16 +15355,16 @@ func VDSP_DFT_Interleaved_DestroySetup(Setup VDSP_DFT_Interleaved_Setup) {
 	}
 }
 
-var _vDSP_DFT_Interleaved_DestroySetupD func(Setup VDSP_DFT_Interleaved_SetupD)
+var _vDSP_DFT_Interleaved_DestroySetupDSymbol uintptr
 var _vDSP_DFT_Interleaved_DestroySetupDErr error
 
 // TryVDSP_DFT_Interleaved_DestroySetupD is like [VDSP_DFT_Interleaved_DestroySetupD] but returns an error
 // instead of panicking if vDSP_DFT_Interleaved_DestroySetupD is unavailable at run time.
 func TryVDSP_DFT_Interleaved_DestroySetupD(Setup VDSP_DFT_Interleaved_SetupD) error {
-	if _vDSP_DFT_Interleaved_DestroySetupD == nil {
+	if _vDSP_DFT_Interleaved_DestroySetupDSymbol == 0 {
 		return symbolCallError("vDSP_DFT_Interleaved_DestroySetupD", "12.0", _vDSP_DFT_Interleaved_DestroySetupDErr)
 	}
-	_vDSP_DFT_Interleaved_DestroySetupD(Setup)
+	appleffi.Call1(_vDSP_DFT_Interleaved_DestroySetupDSymbol, uintptr(Setup))
 	return nil
 }
 
@@ -15142,16 +15382,16 @@ func VDSP_DFT_Interleaved_DestroySetupD(Setup VDSP_DFT_Interleaved_SetupD) {
 	}
 }
 
-var _vDSP_DFT_Interleaved_Execute func(Setup VDSP_DFT_Interleaved_Setup, Iri *DSPComplex, Ori *DSPComplex)
+var _vDSP_DFT_Interleaved_ExecuteSymbol uintptr
 var _vDSP_DFT_Interleaved_ExecuteErr error
 
 // TryVDSP_DFT_Interleaved_Execute is like [VDSP_DFT_Interleaved_Execute] but returns an error
 // instead of panicking if vDSP_DFT_Interleaved_Execute is unavailable at run time.
 func TryVDSP_DFT_Interleaved_Execute(Setup VDSP_DFT_Interleaved_Setup, Iri *DSPComplex, Ori *DSPComplex) error {
-	if _vDSP_DFT_Interleaved_Execute == nil {
+	if _vDSP_DFT_Interleaved_ExecuteSymbol == 0 {
 		return symbolCallError("vDSP_DFT_Interleaved_Execute", "12.0", _vDSP_DFT_Interleaved_ExecuteErr)
 	}
-	_vDSP_DFT_Interleaved_Execute(Setup, Iri, Ori)
+	appleffi.Call3(_vDSP_DFT_Interleaved_ExecuteSymbol, uintptr(Setup), uintptr(unsafe.Pointer(Iri)), uintptr(unsafe.Pointer(Ori)))
 	return nil
 }
 
@@ -15169,16 +15409,16 @@ func VDSP_DFT_Interleaved_Execute(Setup VDSP_DFT_Interleaved_Setup, Iri *DSPComp
 	}
 }
 
-var _vDSP_DFT_Interleaved_ExecuteD func(Setup VDSP_DFT_Interleaved_SetupD, Iri *DSPDoubleComplex, Ori *DSPDoubleComplex)
+var _vDSP_DFT_Interleaved_ExecuteDSymbol uintptr
 var _vDSP_DFT_Interleaved_ExecuteDErr error
 
 // TryVDSP_DFT_Interleaved_ExecuteD is like [VDSP_DFT_Interleaved_ExecuteD] but returns an error
 // instead of panicking if vDSP_DFT_Interleaved_ExecuteD is unavailable at run time.
 func TryVDSP_DFT_Interleaved_ExecuteD(Setup VDSP_DFT_Interleaved_SetupD, Iri *DSPDoubleComplex, Ori *DSPDoubleComplex) error {
-	if _vDSP_DFT_Interleaved_ExecuteD == nil {
+	if _vDSP_DFT_Interleaved_ExecuteDSymbol == 0 {
 		return symbolCallError("vDSP_DFT_Interleaved_ExecuteD", "12.0", _vDSP_DFT_Interleaved_ExecuteDErr)
 	}
-	_vDSP_DFT_Interleaved_ExecuteD(Setup, Iri, Ori)
+	appleffi.Call3(_vDSP_DFT_Interleaved_ExecuteDSymbol, uintptr(Setup), uintptr(unsafe.Pointer(Iri)), uintptr(unsafe.Pointer(Ori)))
 	return nil
 }
 
@@ -15223,16 +15463,17 @@ func VDSP_DFT_zop(__Setup unsafe.Pointer, __Ir []float32, __Ii []float32, __Is V
 	}
 }
 
-var _vDSP_DFT_zop_CreateSetup func(__Previous VDSP_DFT_Setup, __Length VDSP_Length, __Direction VDSP_DFT_Direction) VDSP_DFT_Setup
+var _vDSP_DFT_zop_CreateSetupSymbol uintptr
 var _vDSP_DFT_zop_CreateSetupErr error
 
 // TryVDSP_DFT_zop_CreateSetup is like [VDSP_DFT_zop_CreateSetup] but returns an error
 // instead of panicking if vDSP_DFT_zop_CreateSetup is unavailable at run time.
 func TryVDSP_DFT_zop_CreateSetup(__Previous VDSP_DFT_Setup, __Length VDSP_Length, __Direction VDSP_DFT_Direction) (VDSP_DFT_Setup, error) {
-	if _vDSP_DFT_zop_CreateSetup == nil {
+	if _vDSP_DFT_zop_CreateSetupSymbol == 0 {
 		return *new(VDSP_DFT_Setup), symbolCallError("vDSP_DFT_zop_CreateSetup", "10.7", _vDSP_DFT_zop_CreateSetupErr)
 	}
-	return _vDSP_DFT_zop_CreateSetup(__Previous, __Length, __Direction), nil
+	_r1 := appleffi.Call3(_vDSP_DFT_zop_CreateSetupSymbol, uintptr(__Previous), uintptr(__Length), uintptr(__Direction))
+	return VDSP_DFT_Setup(_r1), nil
 }
 
 // VDSP_DFT_zop_CreateSetup returns a setup structure that contains precalculated data for forward and inverse, complex, single-precision DFT functions.
@@ -15251,16 +15492,17 @@ func VDSP_DFT_zop_CreateSetup(__Previous VDSP_DFT_Setup, __Length VDSP_Length, _
 	return result
 }
 
-var _vDSP_DFT_zop_CreateSetupD func(__Previous VDSP_DFT_SetupD, __Length VDSP_Length, __Direction VDSP_DFT_Direction) VDSP_DFT_SetupD
+var _vDSP_DFT_zop_CreateSetupDSymbol uintptr
 var _vDSP_DFT_zop_CreateSetupDErr error
 
 // TryVDSP_DFT_zop_CreateSetupD is like [VDSP_DFT_zop_CreateSetupD] but returns an error
 // instead of panicking if vDSP_DFT_zop_CreateSetupD is unavailable at run time.
 func TryVDSP_DFT_zop_CreateSetupD(__Previous VDSP_DFT_SetupD, __Length VDSP_Length, __Direction VDSP_DFT_Direction) (VDSP_DFT_SetupD, error) {
-	if _vDSP_DFT_zop_CreateSetupD == nil {
+	if _vDSP_DFT_zop_CreateSetupDSymbol == 0 {
 		return *new(VDSP_DFT_SetupD), symbolCallError("vDSP_DFT_zop_CreateSetupD", "10.9", _vDSP_DFT_zop_CreateSetupDErr)
 	}
-	return _vDSP_DFT_zop_CreateSetupD(__Previous, __Length, __Direction), nil
+	_r1 := appleffi.Call3(_vDSP_DFT_zop_CreateSetupDSymbol, uintptr(__Previous), uintptr(__Length), uintptr(__Direction))
+	return VDSP_DFT_SetupD(_r1), nil
 }
 
 // VDSP_DFT_zop_CreateSetupD returns a setup structure that contains precalculated data for forward and inverse, complex, double-precision DFT functions.
@@ -15279,16 +15521,17 @@ func VDSP_DFT_zop_CreateSetupD(__Previous VDSP_DFT_SetupD, __Length VDSP_Length,
 	return result
 }
 
-var _vDSP_DFT_zrop_CreateSetup func(__Previous VDSP_DFT_Setup, __Length VDSP_Length, __Direction VDSP_DFT_Direction) VDSP_DFT_Setup
+var _vDSP_DFT_zrop_CreateSetupSymbol uintptr
 var _vDSP_DFT_zrop_CreateSetupErr error
 
 // TryVDSP_DFT_zrop_CreateSetup is like [VDSP_DFT_zrop_CreateSetup] but returns an error
 // instead of panicking if vDSP_DFT_zrop_CreateSetup is unavailable at run time.
 func TryVDSP_DFT_zrop_CreateSetup(__Previous VDSP_DFT_Setup, __Length VDSP_Length, __Direction VDSP_DFT_Direction) (VDSP_DFT_Setup, error) {
-	if _vDSP_DFT_zrop_CreateSetup == nil {
+	if _vDSP_DFT_zrop_CreateSetupSymbol == 0 {
 		return *new(VDSP_DFT_Setup), symbolCallError("vDSP_DFT_zrop_CreateSetup", "10.7", _vDSP_DFT_zrop_CreateSetupErr)
 	}
-	return _vDSP_DFT_zrop_CreateSetup(__Previous, __Length, __Direction), nil
+	_r1 := appleffi.Call3(_vDSP_DFT_zrop_CreateSetupSymbol, uintptr(__Previous), uintptr(__Length), uintptr(__Direction))
+	return VDSP_DFT_Setup(_r1), nil
 }
 
 // VDSP_DFT_zrop_CreateSetup returns a setup structure that contains precalculated data for forward and inverse, real, single-precision DFT functions.
@@ -15307,16 +15550,17 @@ func VDSP_DFT_zrop_CreateSetup(__Previous VDSP_DFT_Setup, __Length VDSP_Length, 
 	return result
 }
 
-var _vDSP_DFT_zrop_CreateSetupD func(__Previous VDSP_DFT_SetupD, __Length VDSP_Length, __Direction VDSP_DFT_Direction) VDSP_DFT_SetupD
+var _vDSP_DFT_zrop_CreateSetupDSymbol uintptr
 var _vDSP_DFT_zrop_CreateSetupDErr error
 
 // TryVDSP_DFT_zrop_CreateSetupD is like [VDSP_DFT_zrop_CreateSetupD] but returns an error
 // instead of panicking if vDSP_DFT_zrop_CreateSetupD is unavailable at run time.
 func TryVDSP_DFT_zrop_CreateSetupD(__Previous VDSP_DFT_SetupD, __Length VDSP_Length, __Direction VDSP_DFT_Direction) (VDSP_DFT_SetupD, error) {
-	if _vDSP_DFT_zrop_CreateSetupD == nil {
+	if _vDSP_DFT_zrop_CreateSetupDSymbol == 0 {
 		return *new(VDSP_DFT_SetupD), symbolCallError("vDSP_DFT_zrop_CreateSetupD", "10.9", _vDSP_DFT_zrop_CreateSetupDErr)
 	}
-	return _vDSP_DFT_zrop_CreateSetupD(__Previous, __Length, __Direction), nil
+	_r1 := appleffi.Call3(_vDSP_DFT_zrop_CreateSetupDSymbol, uintptr(__Previous), uintptr(__Length), uintptr(__Direction))
+	return VDSP_DFT_SetupD(_r1), nil
 }
 
 // VDSP_DFT_zrop_CreateSetupD returns a setup structure that contains precalculated data for forward and inverse, real, double-precision DFT functions.
@@ -15553,16 +15797,16 @@ func VDSP_biquad_CreateSetupD(__Coefficients []float64, __M VDSP_Length) VDSP_bi
 	return result
 }
 
-var _vDSP_biquad_DestroySetup func(__setup VDSP_biquad_Setup)
+var _vDSP_biquad_DestroySetupSymbol uintptr
 var _vDSP_biquad_DestroySetupErr error
 
 // TryVDSP_biquad_DestroySetup is like [VDSP_biquad_DestroySetup] but returns an error
 // instead of panicking if vDSP_biquad_DestroySetup is unavailable at run time.
 func TryVDSP_biquad_DestroySetup(__setup VDSP_biquad_Setup) error {
-	if _vDSP_biquad_DestroySetup == nil {
+	if _vDSP_biquad_DestroySetupSymbol == 0 {
 		return symbolCallError("vDSP_biquad_DestroySetup", "10.9", _vDSP_biquad_DestroySetupErr)
 	}
-	_vDSP_biquad_DestroySetup(__setup)
+	appleffi.Call1(_vDSP_biquad_DestroySetupSymbol, uintptr(__setup))
 	return nil
 }
 
@@ -15580,16 +15824,16 @@ func VDSP_biquad_DestroySetup(__setup VDSP_biquad_Setup) {
 	}
 }
 
-var _vDSP_biquad_DestroySetupD func(__setup VDSP_biquad_SetupD)
+var _vDSP_biquad_DestroySetupDSymbol uintptr
 var _vDSP_biquad_DestroySetupDErr error
 
 // TryVDSP_biquad_DestroySetupD is like [VDSP_biquad_DestroySetupD] but returns an error
 // instead of panicking if vDSP_biquad_DestroySetupD is unavailable at run time.
 func TryVDSP_biquad_DestroySetupD(__setup VDSP_biquad_SetupD) error {
-	if _vDSP_biquad_DestroySetupD == nil {
+	if _vDSP_biquad_DestroySetupDSymbol == 0 {
 		return symbolCallError("vDSP_biquad_DestroySetupD", "10.9", _vDSP_biquad_DestroySetupDErr)
 	}
-	_vDSP_biquad_DestroySetupD(__setup)
+	appleffi.Call1(_vDSP_biquad_DestroySetupDSymbol, uintptr(__setup))
 	return nil
 }
 
@@ -15661,16 +15905,16 @@ func VDSP_biquad_SetCoefficientsSingle(__setup VDSP_biquad_Setup, __coeffs []flo
 	}
 }
 
-var _vDSP_biquadm func(__Setup VDSP_biquadm_Setup, __X **float32, __IX VDSP_Stride, __Y **float32, __IY VDSP_Stride, __N VDSP_Length)
+var _vDSP_biquadmSymbol uintptr
 var _vDSP_biquadmErr error
 
 // TryVDSP_biquadm is like [VDSP_biquadm] but returns an error
 // instead of panicking if vDSP_biquadm is unavailable at run time.
 func TryVDSP_biquadm(__Setup VDSP_biquadm_Setup, __X **float32, __IX VDSP_Stride, __Y **float32, __IY VDSP_Stride, __N VDSP_Length) error {
-	if _vDSP_biquadm == nil {
+	if _vDSP_biquadmSymbol == 0 {
 		return symbolCallError("vDSP_biquadm", "10.9", _vDSP_biquadmErr)
 	}
-	_vDSP_biquadm(__Setup, __X, __IX, __Y, __IY, __N)
+	appleffi.Call6(_vDSP_biquadmSymbol, uintptr(__Setup), uintptr(unsafe.Pointer(__X)), uintptr(__IX), uintptr(unsafe.Pointer(__Y)), uintptr(__IY), uintptr(__N))
 	return nil
 }
 
@@ -15688,16 +15932,16 @@ func VDSP_biquadm(__Setup VDSP_biquadm_Setup, __X **float32, __IX VDSP_Stride, _
 	}
 }
 
-var _vDSP_biquadmD func(__Setup VDSP_biquadm_SetupD, __X **float64, __IX VDSP_Stride, __Y **float64, __IY VDSP_Stride, __N VDSP_Length)
+var _vDSP_biquadmDSymbol uintptr
 var _vDSP_biquadmDErr error
 
 // TryVDSP_biquadmD is like [VDSP_biquadmD] but returns an error
 // instead of panicking if vDSP_biquadmD is unavailable at run time.
 func TryVDSP_biquadmD(__Setup VDSP_biquadm_SetupD, __X **float64, __IX VDSP_Stride, __Y **float64, __IY VDSP_Stride, __N VDSP_Length) error {
-	if _vDSP_biquadmD == nil {
+	if _vDSP_biquadmDSymbol == 0 {
 		return symbolCallError("vDSP_biquadmD", "10.10", _vDSP_biquadmDErr)
 	}
-	_vDSP_biquadmD(__Setup, __X, __IX, __Y, __IY, __N)
+	appleffi.Call6(_vDSP_biquadmDSymbol, uintptr(__Setup), uintptr(unsafe.Pointer(__X)), uintptr(__IX), uintptr(unsafe.Pointer(__Y)), uintptr(__IY), uintptr(__N))
 	return nil
 }
 
@@ -15715,16 +15959,16 @@ func VDSP_biquadmD(__Setup VDSP_biquadm_SetupD, __X **float64, __IX VDSP_Stride,
 	}
 }
 
-var _vDSP_biquadm_CopyState func(__dest VDSP_biquadm_Setup, __src unsafe.Pointer)
+var _vDSP_biquadm_CopyStateSymbol uintptr
 var _vDSP_biquadm_CopyStateErr error
 
 // TryVDSP_biquadm_CopyState is like [VDSP_biquadm_CopyState] but returns an error
 // instead of panicking if vDSP_biquadm_CopyState is unavailable at run time.
 func TryVDSP_biquadm_CopyState(__dest VDSP_biquadm_Setup, __src unsafe.Pointer) error {
-	if _vDSP_biquadm_CopyState == nil {
+	if _vDSP_biquadm_CopyStateSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_CopyState", "10.9", _vDSP_biquadm_CopyStateErr)
 	}
-	_vDSP_biquadm_CopyState(__dest, __src)
+	appleffi.Call2(_vDSP_biquadm_CopyStateSymbol, uintptr(__dest), uintptr(__src))
 	return nil
 }
 
@@ -15742,16 +15986,16 @@ func VDSP_biquadm_CopyState(__dest VDSP_biquadm_Setup, __src unsafe.Pointer) {
 	}
 }
 
-var _vDSP_biquadm_CopyStateD func(__dest VDSP_biquadm_SetupD, __src unsafe.Pointer)
+var _vDSP_biquadm_CopyStateDSymbol uintptr
 var _vDSP_biquadm_CopyStateDErr error
 
 // TryVDSP_biquadm_CopyStateD is like [VDSP_biquadm_CopyStateD] but returns an error
 // instead of panicking if vDSP_biquadm_CopyStateD is unavailable at run time.
 func TryVDSP_biquadm_CopyStateD(__dest VDSP_biquadm_SetupD, __src unsafe.Pointer) error {
-	if _vDSP_biquadm_CopyStateD == nil {
+	if _vDSP_biquadm_CopyStateDSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_CopyStateD", "10.10", _vDSP_biquadm_CopyStateDErr)
 	}
-	_vDSP_biquadm_CopyStateD(__dest, __src)
+	appleffi.Call2(_vDSP_biquadm_CopyStateDSymbol, uintptr(__dest), uintptr(__src))
 	return nil
 }
 
@@ -15825,16 +16069,16 @@ func VDSP_biquadm_CreateSetupD(__coeffs []float64, __M VDSP_Length, __N VDSP_Len
 	return result
 }
 
-var _vDSP_biquadm_DestroySetup func(__setup VDSP_biquadm_Setup)
+var _vDSP_biquadm_DestroySetupSymbol uintptr
 var _vDSP_biquadm_DestroySetupErr error
 
 // TryVDSP_biquadm_DestroySetup is like [VDSP_biquadm_DestroySetup] but returns an error
 // instead of panicking if vDSP_biquadm_DestroySetup is unavailable at run time.
 func TryVDSP_biquadm_DestroySetup(__setup VDSP_biquadm_Setup) error {
-	if _vDSP_biquadm_DestroySetup == nil {
+	if _vDSP_biquadm_DestroySetupSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_DestroySetup", "10.9", _vDSP_biquadm_DestroySetupErr)
 	}
-	_vDSP_biquadm_DestroySetup(__setup)
+	appleffi.Call1(_vDSP_biquadm_DestroySetupSymbol, uintptr(__setup))
 	return nil
 }
 
@@ -15852,16 +16096,16 @@ func VDSP_biquadm_DestroySetup(__setup VDSP_biquadm_Setup) {
 	}
 }
 
-var _vDSP_biquadm_DestroySetupD func(__setup VDSP_biquadm_SetupD)
+var _vDSP_biquadm_DestroySetupDSymbol uintptr
 var _vDSP_biquadm_DestroySetupDErr error
 
 // TryVDSP_biquadm_DestroySetupD is like [VDSP_biquadm_DestroySetupD] but returns an error
 // instead of panicking if vDSP_biquadm_DestroySetupD is unavailable at run time.
 func TryVDSP_biquadm_DestroySetupD(__setup VDSP_biquadm_SetupD) error {
-	if _vDSP_biquadm_DestroySetupD == nil {
+	if _vDSP_biquadm_DestroySetupDSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_DestroySetupD", "10.10", _vDSP_biquadm_DestroySetupDErr)
 	}
-	_vDSP_biquadm_DestroySetupD(__setup)
+	appleffi.Call1(_vDSP_biquadm_DestroySetupDSymbol, uintptr(__setup))
 	return nil
 }
 
@@ -15879,16 +16123,16 @@ func VDSP_biquadm_DestroySetupD(__setup VDSP_biquadm_SetupD) {
 	}
 }
 
-var _vDSP_biquadm_ResetState func(__setup VDSP_biquadm_Setup)
+var _vDSP_biquadm_ResetStateSymbol uintptr
 var _vDSP_biquadm_ResetStateErr error
 
 // TryVDSP_biquadm_ResetState is like [VDSP_biquadm_ResetState] but returns an error
 // instead of panicking if vDSP_biquadm_ResetState is unavailable at run time.
 func TryVDSP_biquadm_ResetState(__setup VDSP_biquadm_Setup) error {
-	if _vDSP_biquadm_ResetState == nil {
+	if _vDSP_biquadm_ResetStateSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_ResetState", "10.9", _vDSP_biquadm_ResetStateErr)
 	}
-	_vDSP_biquadm_ResetState(__setup)
+	appleffi.Call1(_vDSP_biquadm_ResetStateSymbol, uintptr(__setup))
 	return nil
 }
 
@@ -15906,16 +16150,16 @@ func VDSP_biquadm_ResetState(__setup VDSP_biquadm_Setup) {
 	}
 }
 
-var _vDSP_biquadm_ResetStateD func(__setup VDSP_biquadm_SetupD)
+var _vDSP_biquadm_ResetStateDSymbol uintptr
 var _vDSP_biquadm_ResetStateDErr error
 
 // TryVDSP_biquadm_ResetStateD is like [VDSP_biquadm_ResetStateD] but returns an error
 // instead of panicking if vDSP_biquadm_ResetStateD is unavailable at run time.
 func TryVDSP_biquadm_ResetStateD(__setup VDSP_biquadm_SetupD) error {
-	if _vDSP_biquadm_ResetStateD == nil {
+	if _vDSP_biquadm_ResetStateDSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_ResetStateD", "10.10", _vDSP_biquadm_ResetStateDErr)
 	}
-	_vDSP_biquadm_ResetStateD(__setup)
+	appleffi.Call1(_vDSP_biquadm_ResetStateDSymbol, uintptr(__setup))
 	return nil
 }
 
@@ -15933,16 +16177,16 @@ func VDSP_biquadm_ResetStateD(__setup VDSP_biquadm_SetupD) {
 	}
 }
 
-var _vDSP_biquadm_SetActiveFilters func(__setup VDSP_biquadm_Setup, __filter_states bool)
+var _vDSP_biquadm_SetActiveFiltersSymbol uintptr
 var _vDSP_biquadm_SetActiveFiltersErr error
 
 // TryVDSP_biquadm_SetActiveFilters is like [VDSP_biquadm_SetActiveFilters] but returns an error
 // instead of panicking if vDSP_biquadm_SetActiveFilters is unavailable at run time.
 func TryVDSP_biquadm_SetActiveFilters(__setup VDSP_biquadm_Setup, __filter_states bool) error {
-	if _vDSP_biquadm_SetActiveFilters == nil {
+	if _vDSP_biquadm_SetActiveFiltersSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_SetActiveFilters", "10.11", _vDSP_biquadm_SetActiveFiltersErr)
 	}
-	_vDSP_biquadm_SetActiveFilters(__setup, __filter_states)
+	appleffi.Call2(_vDSP_biquadm_SetActiveFiltersSymbol, uintptr(__setup), ffiBoolToUintptr(__filter_states))
 	return nil
 }
 
@@ -15960,16 +16204,16 @@ func VDSP_biquadm_SetActiveFilters(__setup VDSP_biquadm_Setup, __filter_states b
 	}
 }
 
-var _vDSP_biquadm_SetActiveFiltersD func(__setup VDSP_biquadm_SetupD, __filter_states bool)
+var _vDSP_biquadm_SetActiveFiltersDSymbol uintptr
 var _vDSP_biquadm_SetActiveFiltersDErr error
 
 // TryVDSP_biquadm_SetActiveFiltersD is like [VDSP_biquadm_SetActiveFiltersD] but returns an error
 // instead of panicking if vDSP_biquadm_SetActiveFiltersD is unavailable at run time.
 func TryVDSP_biquadm_SetActiveFiltersD(__setup VDSP_biquadm_SetupD, __filter_states bool) error {
-	if _vDSP_biquadm_SetActiveFiltersD == nil {
+	if _vDSP_biquadm_SetActiveFiltersDSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_SetActiveFiltersD", "13.0", _vDSP_biquadm_SetActiveFiltersDErr)
 	}
-	_vDSP_biquadm_SetActiveFiltersD(__setup, __filter_states)
+	appleffi.Call2(_vDSP_biquadm_SetActiveFiltersDSymbol, uintptr(__setup), ffiBoolToUintptr(__filter_states))
 	return nil
 }
 
@@ -16529,16 +16773,16 @@ func VDSP_desampD(__A []float64, __DF VDSP_Stride, __F []float64, __C []float64,
 	}
 }
 
-var _vDSP_destroy_fftsetup func(__setup FFTSetup)
+var _vDSP_destroy_fftsetupSymbol uintptr
 var _vDSP_destroy_fftsetupErr error
 
 // TryVDSP_destroy_fftsetup is like [VDSP_destroy_fftsetup] but returns an error
 // instead of panicking if vDSP_destroy_fftsetup is unavailable at run time.
 func TryVDSP_destroy_fftsetup(__setup FFTSetup) error {
-	if _vDSP_destroy_fftsetup == nil {
+	if _vDSP_destroy_fftsetupSymbol == 0 {
 		return symbolCallError("vDSP_destroy_fftsetup", "10.0", _vDSP_destroy_fftsetupErr)
 	}
-	_vDSP_destroy_fftsetup(__setup)
+	appleffi.Call1(_vDSP_destroy_fftsetupSymbol, uintptr(__setup))
 	return nil
 }
 
@@ -16556,16 +16800,16 @@ func VDSP_destroy_fftsetup(__setup FFTSetup) {
 	}
 }
 
-var _vDSP_destroy_fftsetupD func(__setup FFTSetupD)
+var _vDSP_destroy_fftsetupDSymbol uintptr
 var _vDSP_destroy_fftsetupDErr error
 
 // TryVDSP_destroy_fftsetupD is like [VDSP_destroy_fftsetupD] but returns an error
 // instead of panicking if vDSP_destroy_fftsetupD is unavailable at run time.
 func TryVDSP_destroy_fftsetupD(__setup FFTSetupD) error {
-	if _vDSP_destroy_fftsetupD == nil {
+	if _vDSP_destroy_fftsetupDSymbol == 0 {
 		return symbolCallError("vDSP_destroy_fftsetupD", "10.2", _vDSP_destroy_fftsetupDErr)
 	}
-	_vDSP_destroy_fftsetupD(__setup)
+	appleffi.Call1(_vDSP_destroy_fftsetupDSymbol, uintptr(__setup))
 	return nil
 }
 
@@ -29339,16 +29583,17 @@ func VImageBufferFill_CbCr8(dest *VImage_Buffer, color Pixel_88, flags VImage_Fl
 	return result
 }
 
-var _vImageBuffer_CopyToCVPixelBuffer func(buffer *VImage_Buffer, bufferFormat *VImage_CGImageFormat, cvPixelBuffer corevideo.CVPixelBufferRef, cvImageFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags) VImage_Error
+var _vImageBuffer_CopyToCVPixelBufferSymbol uintptr
 var _vImageBuffer_CopyToCVPixelBufferErr error
 
 // TryVImageBuffer_CopyToCVPixelBuffer is like [VImageBuffer_CopyToCVPixelBuffer] but returns an error
 // instead of panicking if vImageBuffer_CopyToCVPixelBuffer is unavailable at run time.
 func TryVImageBuffer_CopyToCVPixelBuffer(buffer *VImage_Buffer, bufferFormat *VImage_CGImageFormat, cvPixelBuffer corevideo.CVPixelBufferRef, cvImageFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageBuffer_CopyToCVPixelBuffer == nil {
+	if _vImageBuffer_CopyToCVPixelBufferSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageBuffer_CopyToCVPixelBuffer", "10.10", _vImageBuffer_CopyToCVPixelBufferErr)
 	}
-	return _vImageBuffer_CopyToCVPixelBuffer(buffer, bufferFormat, cvPixelBuffer, cvImageFormat, backgroundColor, flags), nil
+	_r1 := appleffi.Call6(_vImageBuffer_CopyToCVPixelBufferSymbol, uintptr(unsafe.Pointer(buffer)), uintptr(unsafe.Pointer(bufferFormat)), uintptr(cvPixelBuffer), uintptr(cvImageFormat), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags))
+	return VImage_Error(_r1), nil
 }
 
 // VImageBuffer_CopyToCVPixelBuffer copies the contents of a vImage buffer to a Core Video pixel buffer.
@@ -29424,16 +29669,17 @@ func VImageBuffer_Init(buf *VImage_Buffer, height VImagePixelCount, width VImage
 	return result
 }
 
-var _vImageBuffer_InitForCopyFromCVPixelBuffer func(buffers *VImage_Buffer, converter VImageConverterRef, pixelBuffer corevideo.CVPixelBufferRef, flags VImage_Flags) VImage_Error
+var _vImageBuffer_InitForCopyFromCVPixelBufferSymbol uintptr
 var _vImageBuffer_InitForCopyFromCVPixelBufferErr error
 
 // TryVImageBuffer_InitForCopyFromCVPixelBuffer is like [VImageBuffer_InitForCopyFromCVPixelBuffer] but returns an error
 // instead of panicking if vImageBuffer_InitForCopyFromCVPixelBuffer is unavailable at run time.
 func TryVImageBuffer_InitForCopyFromCVPixelBuffer(buffers *VImage_Buffer, converter VImageConverterRef, pixelBuffer corevideo.CVPixelBufferRef, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageBuffer_InitForCopyFromCVPixelBuffer == nil {
+	if _vImageBuffer_InitForCopyFromCVPixelBufferSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageBuffer_InitForCopyFromCVPixelBuffer", "10.10", _vImageBuffer_InitForCopyFromCVPixelBufferErr)
 	}
-	return _vImageBuffer_InitForCopyFromCVPixelBuffer(buffers, converter, pixelBuffer, flags), nil
+	_r1 := appleffi.Call4(_vImageBuffer_InitForCopyFromCVPixelBufferSymbol, uintptr(unsafe.Pointer(buffers)), uintptr(converter), uintptr(pixelBuffer), uintptr(flags))
+	return VImage_Error(_r1), nil
 }
 
 // VImageBuffer_InitForCopyFromCVPixelBuffer initializes an array of vImage buffers in the order necessary to copy from a Core Video pixel buffer.
@@ -29452,16 +29698,17 @@ func VImageBuffer_InitForCopyFromCVPixelBuffer(buffers *VImage_Buffer, converter
 	return result
 }
 
-var _vImageBuffer_InitForCopyToCVPixelBuffer func(buffers *VImage_Buffer, converter VImageConverterRef, pixelBuffer corevideo.CVPixelBufferRef, flags VImage_Flags) VImage_Error
+var _vImageBuffer_InitForCopyToCVPixelBufferSymbol uintptr
 var _vImageBuffer_InitForCopyToCVPixelBufferErr error
 
 // TryVImageBuffer_InitForCopyToCVPixelBuffer is like [VImageBuffer_InitForCopyToCVPixelBuffer] but returns an error
 // instead of panicking if vImageBuffer_InitForCopyToCVPixelBuffer is unavailable at run time.
 func TryVImageBuffer_InitForCopyToCVPixelBuffer(buffers *VImage_Buffer, converter VImageConverterRef, pixelBuffer corevideo.CVPixelBufferRef, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageBuffer_InitForCopyToCVPixelBuffer == nil {
+	if _vImageBuffer_InitForCopyToCVPixelBufferSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageBuffer_InitForCopyToCVPixelBuffer", "10.10", _vImageBuffer_InitForCopyToCVPixelBufferErr)
 	}
-	return _vImageBuffer_InitForCopyToCVPixelBuffer(buffers, converter, pixelBuffer, flags), nil
+	_r1 := appleffi.Call4(_vImageBuffer_InitForCopyToCVPixelBufferSymbol, uintptr(unsafe.Pointer(buffers)), uintptr(converter), uintptr(pixelBuffer), uintptr(flags))
+	return VImage_Error(_r1), nil
 }
 
 // VImageBuffer_InitForCopyToCVPixelBuffer initializes an array of vImage buffers in the order necessary to copy to a Core Video pixel buffer.
@@ -29509,16 +29756,17 @@ func VImageBuffer_InitWithCGImage(buf *VImage_Buffer, format *VImage_CGImageForm
 	return result
 }
 
-var _vImageBuffer_InitWithCVPixelBuffer func(buffer *VImage_Buffer, desiredFormat *VImage_CGImageFormat, cvPixelBuffer corevideo.CVPixelBufferRef, cvImageFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags) VImage_Error
+var _vImageBuffer_InitWithCVPixelBufferSymbol uintptr
 var _vImageBuffer_InitWithCVPixelBufferErr error
 
 // TryVImageBuffer_InitWithCVPixelBuffer is like [VImageBuffer_InitWithCVPixelBuffer] but returns an error
 // instead of panicking if vImageBuffer_InitWithCVPixelBuffer is unavailable at run time.
 func TryVImageBuffer_InitWithCVPixelBuffer(buffer *VImage_Buffer, desiredFormat *VImage_CGImageFormat, cvPixelBuffer corevideo.CVPixelBufferRef, cvImageFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageBuffer_InitWithCVPixelBuffer == nil {
+	if _vImageBuffer_InitWithCVPixelBufferSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageBuffer_InitWithCVPixelBuffer", "10.10", _vImageBuffer_InitWithCVPixelBufferErr)
 	}
-	return _vImageBuffer_InitWithCVPixelBuffer(buffer, desiredFormat, cvPixelBuffer, cvImageFormat, backgroundColor, flags), nil
+	_r1 := appleffi.Call6(_vImageBuffer_InitWithCVPixelBufferSymbol, uintptr(unsafe.Pointer(buffer)), uintptr(unsafe.Pointer(desiredFormat)), uintptr(cvPixelBuffer), uintptr(cvImageFormat), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags))
+	return VImage_Error(_r1), nil
 }
 
 // VImageBuffer_InitWithCVPixelBuffer initializes a vImage buffer with a copy of the contents of a Core Video pixel buffer.
@@ -29624,16 +29872,17 @@ func VImageCGImageFormat_IsEqual(f1 *VImage_CGImageFormat, f2 *VImage_CGImageFor
 	return result
 }
 
-var _vImageCVImageFormat_Copy func(format VImageConstCVImageFormatRef) VImageCVImageFormatRef
+var _vImageCVImageFormat_CopySymbol uintptr
 var _vImageCVImageFormat_CopyErr error
 
 // TryVImageCVImageFormat_Copy is like [VImageCVImageFormat_Copy] but returns an error
 // instead of panicking if vImageCVImageFormat_Copy is unavailable at run time.
 func TryVImageCVImageFormat_Copy(format VImageConstCVImageFormatRef) (VImageCVImageFormatRef, error) {
-	if _vImageCVImageFormat_Copy == nil {
+	if _vImageCVImageFormat_CopySymbol == 0 {
 		return *new(VImageCVImageFormatRef), symbolCallError("vImageCVImageFormat_Copy", "10.10", _vImageCVImageFormat_CopyErr)
 	}
-	return _vImageCVImageFormat_Copy(format), nil
+	_r1 := appleffi.Call1(_vImageCVImageFormat_CopySymbol, uintptr(format))
+	return VImageCVImageFormatRef(_r1), nil
 }
 
 // VImageCVImageFormat_Copy returns a mutable copy of an immutable Core Video image format.
@@ -29652,16 +29901,17 @@ func VImageCVImageFormat_Copy(format VImageConstCVImageFormatRef) VImageCVImageF
 	return result
 }
 
-var _vImageCVImageFormat_CopyChannelDescription func(format VImageCVImageFormatRef, desc *VImageChannelDescription, type_ VImageBufferTypeCode) VImage_Error
+var _vImageCVImageFormat_CopyChannelDescriptionSymbol uintptr
 var _vImageCVImageFormat_CopyChannelDescriptionErr error
 
 // TryVImageCVImageFormat_CopyChannelDescription is like [VImageCVImageFormat_CopyChannelDescription] but returns an error
 // instead of panicking if vImageCVImageFormat_CopyChannelDescription is unavailable at run time.
 func TryVImageCVImageFormat_CopyChannelDescription(format VImageCVImageFormatRef, desc *VImageChannelDescription, type_ VImageBufferTypeCode) (VImage_Error, error) {
-	if _vImageCVImageFormat_CopyChannelDescription == nil {
+	if _vImageCVImageFormat_CopyChannelDescriptionSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageCVImageFormat_CopyChannelDescription", "10.10", _vImageCVImageFormat_CopyChannelDescriptionErr)
 	}
-	return _vImageCVImageFormat_CopyChannelDescription(format, desc, type_), nil
+	_r1 := appleffi.Call3(_vImageCVImageFormat_CopyChannelDescriptionSymbol, uintptr(format), uintptr(unsafe.Pointer(desc)), uintptr(type_))
+	return VImage_Error(_r1), nil
 }
 
 // VImageCVImageFormat_CopyChannelDescription copies the channel description for a particular channel type to an image format.
@@ -29680,16 +29930,17 @@ func VImageCVImageFormat_CopyChannelDescription(format VImageCVImageFormatRef, d
 	return result
 }
 
-var _vImageCVImageFormat_CopyConversionMatrix func(format VImageCVImageFormatRef, matrix unsafe.Pointer, inType VImageMatrixType) VImage_Error
+var _vImageCVImageFormat_CopyConversionMatrixSymbol uintptr
 var _vImageCVImageFormat_CopyConversionMatrixErr error
 
 // TryVImageCVImageFormat_CopyConversionMatrix is like [VImageCVImageFormat_CopyConversionMatrix] but returns an error
 // instead of panicking if vImageCVImageFormat_CopyConversionMatrix is unavailable at run time.
 func TryVImageCVImageFormat_CopyConversionMatrix(format VImageCVImageFormatRef, matrix unsafe.Pointer, inType VImageMatrixType) (VImage_Error, error) {
-	if _vImageCVImageFormat_CopyConversionMatrix == nil {
+	if _vImageCVImageFormat_CopyConversionMatrixSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageCVImageFormat_CopyConversionMatrix", "10.10", _vImageCVImageFormat_CopyConversionMatrixErr)
 	}
-	return _vImageCVImageFormat_CopyConversionMatrix(format, matrix, inType), nil
+	_r1 := appleffi.Call3(_vImageCVImageFormat_CopyConversionMatrixSymbol, uintptr(format), uintptr(matrix), uintptr(inType))
+	return VImage_Error(_r1), nil
 }
 
 // VImageCVImageFormat_CopyConversionMatrix copies an RGB-to-YpCbCr conversion matrix to an image format’s internal matrix.
@@ -29708,16 +29959,17 @@ func VImageCVImageFormat_CopyConversionMatrix(format VImageCVImageFormatRef, mat
 	return result
 }
 
-var _vImageCVImageFormat_Create func(imageFormatType uint32, matrix *VImage_ARGBToYpCbCrMatrix, cvImageBufferChromaLocation corefoundation.CFStringRef, baseColorspace coregraphics.CGColorSpaceRef, alphaIsOneHint int32) VImageCVImageFormatRef
+var _vImageCVImageFormat_CreateSymbol uintptr
 var _vImageCVImageFormat_CreateErr error
 
 // TryVImageCVImageFormat_Create is like [VImageCVImageFormat_Create] but returns an error
 // instead of panicking if vImageCVImageFormat_Create is unavailable at run time.
 func TryVImageCVImageFormat_Create(imageFormatType uint32, matrix *VImage_ARGBToYpCbCrMatrix, cvImageBufferChromaLocation corefoundation.CFStringRef, baseColorspace coregraphics.CGColorSpaceRef, alphaIsOneHint int32) (VImageCVImageFormatRef, error) {
-	if _vImageCVImageFormat_Create == nil {
+	if _vImageCVImageFormat_CreateSymbol == 0 {
 		return *new(VImageCVImageFormatRef), symbolCallError("vImageCVImageFormat_Create", "10.10", _vImageCVImageFormat_CreateErr)
 	}
-	return _vImageCVImageFormat_Create(imageFormatType, matrix, cvImageBufferChromaLocation, baseColorspace, alphaIsOneHint), nil
+	_r1 := appleffi.Call5(_vImageCVImageFormat_CreateSymbol, uintptr(imageFormatType), uintptr(unsafe.Pointer(matrix)), uintptr(cvImageBufferChromaLocation), uintptr(baseColorspace), uintptr(alphaIsOneHint))
+	return VImageCVImageFormatRef(_r1), nil
 }
 
 // VImageCVImageFormat_Create creates the description of image encoding in a Core Video pixel buffer from the specified properties.
@@ -29736,16 +29988,17 @@ func VImageCVImageFormat_Create(imageFormatType uint32, matrix *VImage_ARGBToYpC
 	return result
 }
 
-var _vImageCVImageFormat_CreateWithCVPixelBuffer func(buffer corevideo.CVPixelBufferRef) VImageCVImageFormatRef
+var _vImageCVImageFormat_CreateWithCVPixelBufferSymbol uintptr
 var _vImageCVImageFormat_CreateWithCVPixelBufferErr error
 
 // TryVImageCVImageFormat_CreateWithCVPixelBuffer is like [VImageCVImageFormat_CreateWithCVPixelBuffer] but returns an error
 // instead of panicking if vImageCVImageFormat_CreateWithCVPixelBuffer is unavailable at run time.
 func TryVImageCVImageFormat_CreateWithCVPixelBuffer(buffer corevideo.CVPixelBufferRef) (VImageCVImageFormatRef, error) {
-	if _vImageCVImageFormat_CreateWithCVPixelBuffer == nil {
+	if _vImageCVImageFormat_CreateWithCVPixelBufferSymbol == 0 {
 		return *new(VImageCVImageFormatRef), symbolCallError("vImageCVImageFormat_CreateWithCVPixelBuffer", "10.10", _vImageCVImageFormat_CreateWithCVPixelBufferErr)
 	}
-	return _vImageCVImageFormat_CreateWithCVPixelBuffer(buffer), nil
+	_r1 := appleffi.Call1(_vImageCVImageFormat_CreateWithCVPixelBufferSymbol, uintptr(buffer))
+	return VImageCVImageFormatRef(_r1), nil
 }
 
 // VImageCVImageFormat_CreateWithCVPixelBuffer creates the description of the image encoding in an existing Core Video pixel buffer.
@@ -30025,16 +30278,16 @@ func VImageCVImageFormat_GetUserData(format VImageConstCVImageFormatRef) unsafe.
 	return result
 }
 
-var _vImageCVImageFormat_Release func(fmt VImageCVImageFormatRef)
+var _vImageCVImageFormat_ReleaseSymbol uintptr
 var _vImageCVImageFormat_ReleaseErr error
 
 // TryVImageCVImageFormat_Release is like [VImageCVImageFormat_Release] but returns an error
 // instead of panicking if vImageCVImageFormat_Release is unavailable at run time.
 func TryVImageCVImageFormat_Release(fmt VImageCVImageFormatRef) error {
-	if _vImageCVImageFormat_Release == nil {
+	if _vImageCVImageFormat_ReleaseSymbol == 0 {
 		return symbolCallError("vImageCVImageFormat_Release", "10.10", _vImageCVImageFormat_ReleaseErr)
 	}
-	_vImageCVImageFormat_Release(fmt)
+	appleffi.Call1(_vImageCVImageFormat_ReleaseSymbol, uintptr(fmt))
 	return nil
 }
 
@@ -30052,16 +30305,16 @@ func VImageCVImageFormat_Release(fmt VImageCVImageFormatRef) {
 	}
 }
 
-var _vImageCVImageFormat_Retain func(fmt VImageCVImageFormatRef)
+var _vImageCVImageFormat_RetainSymbol uintptr
 var _vImageCVImageFormat_RetainErr error
 
 // TryVImageCVImageFormat_Retain is like [VImageCVImageFormat_Retain] but returns an error
 // instead of panicking if vImageCVImageFormat_Retain is unavailable at run time.
 func TryVImageCVImageFormat_Retain(fmt VImageCVImageFormatRef) error {
-	if _vImageCVImageFormat_Retain == nil {
+	if _vImageCVImageFormat_RetainSymbol == 0 {
 		return symbolCallError("vImageCVImageFormat_Retain", "10.10", _vImageCVImageFormat_RetainErr)
 	}
-	_vImageCVImageFormat_Retain(fmt)
+	appleffi.Call1(_vImageCVImageFormat_RetainSymbol, uintptr(fmt))
 	return nil
 }
 
@@ -30079,16 +30332,17 @@ func VImageCVImageFormat_Retain(fmt VImageCVImageFormatRef) {
 	}
 }
 
-var _vImageCVImageFormat_SetAlphaHint func(format VImageCVImageFormatRef, alphaIsOne int32) VImage_Error
+var _vImageCVImageFormat_SetAlphaHintSymbol uintptr
 var _vImageCVImageFormat_SetAlphaHintErr error
 
 // TryVImageCVImageFormat_SetAlphaHint is like [VImageCVImageFormat_SetAlphaHint] but returns an error
 // instead of panicking if vImageCVImageFormat_SetAlphaHint is unavailable at run time.
 func TryVImageCVImageFormat_SetAlphaHint(format VImageCVImageFormatRef, alphaIsOne int32) (VImage_Error, error) {
-	if _vImageCVImageFormat_SetAlphaHint == nil {
+	if _vImageCVImageFormat_SetAlphaHintSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageCVImageFormat_SetAlphaHint", "10.10", _vImageCVImageFormat_SetAlphaHintErr)
 	}
-	return _vImageCVImageFormat_SetAlphaHint(format, alphaIsOne), nil
+	_r1 := appleffi.Call2(_vImageCVImageFormat_SetAlphaHintSymbol, uintptr(format), uintptr(alphaIsOne))
+	return VImage_Error(_r1), nil
 }
 
 // VImageCVImageFormat_SetAlphaHint sets the alpha hint of a Core Video image format.
@@ -30107,16 +30361,17 @@ func VImageCVImageFormat_SetAlphaHint(format VImageCVImageFormatRef, alphaIsOne 
 	return result
 }
 
-var _vImageCVImageFormat_SetChromaSiting func(format VImageCVImageFormatRef, siting corefoundation.CFStringRef) VImage_Error
+var _vImageCVImageFormat_SetChromaSitingSymbol uintptr
 var _vImageCVImageFormat_SetChromaSitingErr error
 
 // TryVImageCVImageFormat_SetChromaSiting is like [VImageCVImageFormat_SetChromaSiting] but returns an error
 // instead of panicking if vImageCVImageFormat_SetChromaSiting is unavailable at run time.
 func TryVImageCVImageFormat_SetChromaSiting(format VImageCVImageFormatRef, siting corefoundation.CFStringRef) (VImage_Error, error) {
-	if _vImageCVImageFormat_SetChromaSiting == nil {
+	if _vImageCVImageFormat_SetChromaSitingSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageCVImageFormat_SetChromaSiting", "10.10", _vImageCVImageFormat_SetChromaSitingErr)
 	}
-	return _vImageCVImageFormat_SetChromaSiting(format, siting), nil
+	_r1 := appleffi.Call2(_vImageCVImageFormat_SetChromaSitingSymbol, uintptr(format), uintptr(siting))
+	return VImage_Error(_r1), nil
 }
 
 // VImageCVImageFormat_SetChromaSiting sets the chrominance siting of a Core Video image format.
@@ -30135,16 +30390,17 @@ func VImageCVImageFormat_SetChromaSiting(format VImageCVImageFormatRef, siting c
 	return result
 }
 
-var _vImageCVImageFormat_SetColorSpace func(format VImageCVImageFormatRef, colorspace coregraphics.CGColorSpaceRef) VImage_Error
+var _vImageCVImageFormat_SetColorSpaceSymbol uintptr
 var _vImageCVImageFormat_SetColorSpaceErr error
 
 // TryVImageCVImageFormat_SetColorSpace is like [VImageCVImageFormat_SetColorSpace] but returns an error
 // instead of panicking if vImageCVImageFormat_SetColorSpace is unavailable at run time.
 func TryVImageCVImageFormat_SetColorSpace(format VImageCVImageFormatRef, colorspace coregraphics.CGColorSpaceRef) (VImage_Error, error) {
-	if _vImageCVImageFormat_SetColorSpace == nil {
+	if _vImageCVImageFormat_SetColorSpaceSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageCVImageFormat_SetColorSpace", "10.10", _vImageCVImageFormat_SetColorSpaceErr)
 	}
-	return _vImageCVImageFormat_SetColorSpace(format, colorspace), nil
+	_r1 := appleffi.Call2(_vImageCVImageFormat_SetColorSpaceSymbol, uintptr(format), uintptr(colorspace))
+	return VImage_Error(_r1), nil
 }
 
 // VImageCVImageFormat_SetColorSpace sets the color space of a Core Video image format.
@@ -32971,16 +33227,17 @@ func VImageConvert_ARGBToYpCbCr_GenerateConversion(matrix *VImage_ARGBToYpCbCrMa
 	return result
 }
 
-var _vImageConvert_AnyToAny func(converter VImageConverterRef, srcs *VImage_Buffer, dests *VImage_Buffer, tempBuffer unsafe.Pointer, flags VImage_Flags) VImage_Error
+var _vImageConvert_AnyToAnySymbol uintptr
 var _vImageConvert_AnyToAnyErr error
 
 // TryVImageConvert_AnyToAny is like [VImageConvert_AnyToAny] but returns an error
 // instead of panicking if vImageConvert_AnyToAny is unavailable at run time.
 func TryVImageConvert_AnyToAny(converter VImageConverterRef, srcs *VImage_Buffer, dests *VImage_Buffer, tempBuffer unsafe.Pointer, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvert_AnyToAny == nil {
+	if _vImageConvert_AnyToAnySymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_AnyToAny", "10.9", _vImageConvert_AnyToAnyErr)
 	}
-	return _vImageConvert_AnyToAny(converter, srcs, dests, tempBuffer, flags), nil
+	_r1 := appleffi.Call5(_vImageConvert_AnyToAnySymbol, uintptr(converter), uintptr(unsafe.Pointer(srcs)), uintptr(unsafe.Pointer(dests)), uintptr(tempBuffer), uintptr(flags))
+	return VImage_Error(_r1), nil
 }
 
 // VImageConvert_AnyToAny converts the pixels in a vImage buffer to another format, using the specified converter.
@@ -36080,16 +36337,17 @@ func VImageConvert_YpCbCrToARGB_GenerateConversion(matrix *VImage_YpCbCrToARGBMa
 	return result
 }
 
-var _vImageConverter_CreateForCGToCVImageFormat func(srcFormat *VImage_CGImageFormat, destFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) VImageConverterRef
+var _vImageConverter_CreateForCGToCVImageFormatSymbol uintptr
 var _vImageConverter_CreateForCGToCVImageFormatErr error
 
 // TryVImageConverter_CreateForCGToCVImageFormat is like [VImageConverter_CreateForCGToCVImageFormat] but returns an error
 // instead of panicking if vImageConverter_CreateForCGToCVImageFormat is unavailable at run time.
 func TryVImageConverter_CreateForCGToCVImageFormat(srcFormat *VImage_CGImageFormat, destFormat VImageCVImageFormatRef, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) (VImageConverterRef, error) {
-	if _vImageConverter_CreateForCGToCVImageFormat == nil {
+	if _vImageConverter_CreateForCGToCVImageFormatSymbol == 0 {
 		return *new(VImageConverterRef), symbolCallError("vImageConverter_CreateForCGToCVImageFormat", "10.10", _vImageConverter_CreateForCGToCVImageFormatErr)
 	}
-	return _vImageConverter_CreateForCGToCVImageFormat(srcFormat, destFormat, backgroundColor, flags, err), nil
+	_r1 := appleffi.Call5(_vImageConverter_CreateForCGToCVImageFormatSymbol, uintptr(unsafe.Pointer(srcFormat)), uintptr(destFormat), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags), uintptr(unsafe.Pointer(err)))
+	return VImageConverterRef(_r1), nil
 }
 
 // VImageConverter_CreateForCGToCVImageFormat creates a vImage converter that converts a Core Graphics-formatted image to a Core Video-formatted image.
@@ -36108,16 +36366,17 @@ func VImageConverter_CreateForCGToCVImageFormat(srcFormat *VImage_CGImageFormat,
 	return result
 }
 
-var _vImageConverter_CreateForCVToCGImageFormat func(srcFormat VImageCVImageFormatRef, destFormat *VImage_CGImageFormat, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) VImageConverterRef
+var _vImageConverter_CreateForCVToCGImageFormatSymbol uintptr
 var _vImageConverter_CreateForCVToCGImageFormatErr error
 
 // TryVImageConverter_CreateForCVToCGImageFormat is like [VImageConverter_CreateForCVToCGImageFormat] but returns an error
 // instead of panicking if vImageConverter_CreateForCVToCGImageFormat is unavailable at run time.
 func TryVImageConverter_CreateForCVToCGImageFormat(srcFormat VImageCVImageFormatRef, destFormat *VImage_CGImageFormat, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) (VImageConverterRef, error) {
-	if _vImageConverter_CreateForCVToCGImageFormat == nil {
+	if _vImageConverter_CreateForCVToCGImageFormatSymbol == 0 {
 		return *new(VImageConverterRef), symbolCallError("vImageConverter_CreateForCVToCGImageFormat", "10.10", _vImageConverter_CreateForCVToCGImageFormatErr)
 	}
-	return _vImageConverter_CreateForCVToCGImageFormat(srcFormat, destFormat, backgroundColor, flags, err), nil
+	_r1 := appleffi.Call5(_vImageConverter_CreateForCVToCGImageFormatSymbol, uintptr(srcFormat), uintptr(unsafe.Pointer(destFormat)), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags), uintptr(unsafe.Pointer(err)))
+	return VImageConverterRef(_r1), nil
 }
 
 // VImageConverter_CreateForCVToCGImageFormat creates a vImage converter that converts a Core Video-formatted image to a Core Graphics-formatted image.
@@ -36136,16 +36395,17 @@ func VImageConverter_CreateForCVToCGImageFormat(srcFormat VImageCVImageFormatRef
 	return result
 }
 
-var _vImageConverter_CreateWithCGColorConversionInfo func(colorConversionInfoRef coregraphics.CGColorConversionInfoRef, sFormat *VImage_CGImageFormat, dFormat *VImage_CGImageFormat, bg *float64, flags VImage_Flags, err *VImage_Error) VImageConverterRef
+var _vImageConverter_CreateWithCGColorConversionInfoSymbol uintptr
 var _vImageConverter_CreateWithCGColorConversionInfoErr error
 
 // TryVImageConverter_CreateWithCGColorConversionInfo is like [VImageConverter_CreateWithCGColorConversionInfo] but returns an error
 // instead of panicking if vImageConverter_CreateWithCGColorConversionInfo is unavailable at run time.
 func TryVImageConverter_CreateWithCGColorConversionInfo(colorConversionInfoRef coregraphics.CGColorConversionInfoRef, sFormat *VImage_CGImageFormat, dFormat *VImage_CGImageFormat, bg *float64, flags VImage_Flags, err *VImage_Error) (VImageConverterRef, error) {
-	if _vImageConverter_CreateWithCGColorConversionInfo == nil {
+	if _vImageConverter_CreateWithCGColorConversionInfoSymbol == 0 {
 		return *new(VImageConverterRef), symbolCallError("vImageConverter_CreateWithCGColorConversionInfo", "11.0", _vImageConverter_CreateWithCGColorConversionInfoErr)
 	}
-	return _vImageConverter_CreateWithCGColorConversionInfo(colorConversionInfoRef, sFormat, dFormat, bg, flags, err), nil
+	_r1 := appleffi.Call6(_vImageConverter_CreateWithCGColorConversionInfoSymbol, uintptr(colorConversionInfoRef), uintptr(unsafe.Pointer(sFormat)), uintptr(unsafe.Pointer(dFormat)), uintptr(unsafe.Pointer(bg)), uintptr(flags), uintptr(unsafe.Pointer(err)))
+	return VImageConverterRef(_r1), nil
 }
 
 // VImageConverter_CreateWithCGColorConversionInfo creates an any-to-any converter that uses a color conversion information object to convert from one image format to another.
@@ -36164,16 +36424,17 @@ func VImageConverter_CreateWithCGColorConversionInfo(colorConversionInfoRef core
 	return result
 }
 
-var _vImageConverter_CreateWithCGImageFormat func(srcFormat *VImage_CGImageFormat, destFormat *VImage_CGImageFormat, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) VImageConverterRef
+var _vImageConverter_CreateWithCGImageFormatSymbol uintptr
 var _vImageConverter_CreateWithCGImageFormatErr error
 
 // TryVImageConverter_CreateWithCGImageFormat is like [VImageConverter_CreateWithCGImageFormat] but returns an error
 // instead of panicking if vImageConverter_CreateWithCGImageFormat is unavailable at run time.
 func TryVImageConverter_CreateWithCGImageFormat(srcFormat *VImage_CGImageFormat, destFormat *VImage_CGImageFormat, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) (VImageConverterRef, error) {
-	if _vImageConverter_CreateWithCGImageFormat == nil {
+	if _vImageConverter_CreateWithCGImageFormatSymbol == 0 {
 		return *new(VImageConverterRef), symbolCallError("vImageConverter_CreateWithCGImageFormat", "10.9", _vImageConverter_CreateWithCGImageFormatErr)
 	}
-	return _vImageConverter_CreateWithCGImageFormat(srcFormat, destFormat, backgroundColor, flags, err), nil
+	_r1 := appleffi.Call5(_vImageConverter_CreateWithCGImageFormatSymbol, uintptr(unsafe.Pointer(srcFormat)), uintptr(unsafe.Pointer(destFormat)), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags), uintptr(unsafe.Pointer(err)))
+	return VImageConverterRef(_r1), nil
 }
 
 // VImageConverter_CreateWithCGImageFormat creates a vImage converter that converts from one vImage Core Graphics image format to another.
@@ -36192,16 +36453,17 @@ func VImageConverter_CreateWithCGImageFormat(srcFormat *VImage_CGImageFormat, de
 	return result
 }
 
-var _vImageConverter_CreateWithColorSyncCodeFragment func(codeFragment corefoundation.CFTypeRef, srcFormat *VImage_CGImageFormat, destFormat *VImage_CGImageFormat, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) VImageConverterRef
+var _vImageConverter_CreateWithColorSyncCodeFragmentSymbol uintptr
 var _vImageConverter_CreateWithColorSyncCodeFragmentErr error
 
 // TryVImageConverter_CreateWithColorSyncCodeFragment is like [VImageConverter_CreateWithColorSyncCodeFragment] but returns an error
 // instead of panicking if vImageConverter_CreateWithColorSyncCodeFragment is unavailable at run time.
 func TryVImageConverter_CreateWithColorSyncCodeFragment(codeFragment corefoundation.CFTypeRef, srcFormat *VImage_CGImageFormat, destFormat *VImage_CGImageFormat, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) (VImageConverterRef, error) {
-	if _vImageConverter_CreateWithColorSyncCodeFragment == nil {
+	if _vImageConverter_CreateWithColorSyncCodeFragmentSymbol == 0 {
 		return *new(VImageConverterRef), symbolCallError("vImageConverter_CreateWithColorSyncCodeFragment", "10.9", _vImageConverter_CreateWithColorSyncCodeFragmentErr)
 	}
-	return _vImageConverter_CreateWithColorSyncCodeFragment(codeFragment, srcFormat, destFormat, backgroundColor, flags, err), nil
+	_r1 := appleffi.Call6(_vImageConverter_CreateWithColorSyncCodeFragmentSymbol, uintptr(codeFragment), uintptr(unsafe.Pointer(srcFormat)), uintptr(unsafe.Pointer(destFormat)), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags), uintptr(unsafe.Pointer(err)))
+	return VImageConverterRef(_r1), nil
 }
 
 // VImageConverter_CreateWithColorSyncCodeFragment creates a vImage converter to convert from one vImage Core Graphics image format to another, using custom ColorSync transform.
@@ -36220,16 +36482,17 @@ func VImageConverter_CreateWithColorSyncCodeFragment(codeFragment corefoundation
 	return result
 }
 
-var _vImageConverter_GetDestinationBufferOrder func(converter VImageConverterRef) *VImageBufferTypeCode
+var _vImageConverter_GetDestinationBufferOrderSymbol uintptr
 var _vImageConverter_GetDestinationBufferOrderErr error
 
 // TryVImageConverter_GetDestinationBufferOrder is like [VImageConverter_GetDestinationBufferOrder] but returns an error
 // instead of panicking if vImageConverter_GetDestinationBufferOrder is unavailable at run time.
 func TryVImageConverter_GetDestinationBufferOrder(converter VImageConverterRef) (*VImageBufferTypeCode, error) {
-	if _vImageConverter_GetDestinationBufferOrder == nil {
+	if _vImageConverter_GetDestinationBufferOrderSymbol == 0 {
 		return nil, symbolCallError("vImageConverter_GetDestinationBufferOrder", "10.10", _vImageConverter_GetDestinationBufferOrderErr)
 	}
-	return _vImageConverter_GetDestinationBufferOrder(converter), nil
+	_r1 := appleffi.Call1(_vImageConverter_GetDestinationBufferOrderSymbol, uintptr(converter))
+	return *(*(*VImageBufferTypeCode))(unsafe.Pointer(&_r1)), nil
 }
 
 // VImageConverter_GetDestinationBufferOrder returns a list of vImage destination buffer channel names, specifying the order of planes.
@@ -36248,16 +36511,17 @@ func VImageConverter_GetDestinationBufferOrder(converter VImageConverterRef) *VI
 	return result
 }
 
-var _vImageConverter_GetNumberOfDestinationBuffers func(converter VImageConverterRef) uint
+var _vImageConverter_GetNumberOfDestinationBuffersSymbol uintptr
 var _vImageConverter_GetNumberOfDestinationBuffersErr error
 
 // TryVImageConverter_GetNumberOfDestinationBuffers is like [VImageConverter_GetNumberOfDestinationBuffers] but returns an error
 // instead of panicking if vImageConverter_GetNumberOfDestinationBuffers is unavailable at run time.
 func TryVImageConverter_GetNumberOfDestinationBuffers(converter VImageConverterRef) (uint, error) {
-	if _vImageConverter_GetNumberOfDestinationBuffers == nil {
+	if _vImageConverter_GetNumberOfDestinationBuffersSymbol == 0 {
 		return 0, symbolCallError("vImageConverter_GetNumberOfDestinationBuffers", "10.10", _vImageConverter_GetNumberOfDestinationBuffersErr)
 	}
-	return _vImageConverter_GetNumberOfDestinationBuffers(converter), nil
+	_r1 := appleffi.Call1(_vImageConverter_GetNumberOfDestinationBuffersSymbol, uintptr(converter))
+	return uint(_r1), nil
 }
 
 // VImageConverter_GetNumberOfDestinationBuffers returns the number of destination buffers written to by the converter.
@@ -36276,16 +36540,17 @@ func VImageConverter_GetNumberOfDestinationBuffers(converter VImageConverterRef)
 	return result
 }
 
-var _vImageConverter_GetNumberOfSourceBuffers func(converter VImageConverterRef) uint
+var _vImageConverter_GetNumberOfSourceBuffersSymbol uintptr
 var _vImageConverter_GetNumberOfSourceBuffersErr error
 
 // TryVImageConverter_GetNumberOfSourceBuffers is like [VImageConverter_GetNumberOfSourceBuffers] but returns an error
 // instead of panicking if vImageConverter_GetNumberOfSourceBuffers is unavailable at run time.
 func TryVImageConverter_GetNumberOfSourceBuffers(converter VImageConverterRef) (uint, error) {
-	if _vImageConverter_GetNumberOfSourceBuffers == nil {
+	if _vImageConverter_GetNumberOfSourceBuffersSymbol == 0 {
 		return 0, symbolCallError("vImageConverter_GetNumberOfSourceBuffers", "10.10", _vImageConverter_GetNumberOfSourceBuffersErr)
 	}
-	return _vImageConverter_GetNumberOfSourceBuffers(converter), nil
+	_r1 := appleffi.Call1(_vImageConverter_GetNumberOfSourceBuffersSymbol, uintptr(converter))
+	return uint(_r1), nil
 }
 
 // VImageConverter_GetNumberOfSourceBuffers returns the number of source buffers consumed by the converter.
@@ -36304,16 +36569,17 @@ func VImageConverter_GetNumberOfSourceBuffers(converter VImageConverterRef) uint
 	return result
 }
 
-var _vImageConverter_GetSourceBufferOrder func(converter VImageConverterRef) *VImageBufferTypeCode
+var _vImageConverter_GetSourceBufferOrderSymbol uintptr
 var _vImageConverter_GetSourceBufferOrderErr error
 
 // TryVImageConverter_GetSourceBufferOrder is like [VImageConverter_GetSourceBufferOrder] but returns an error
 // instead of panicking if vImageConverter_GetSourceBufferOrder is unavailable at run time.
 func TryVImageConverter_GetSourceBufferOrder(converter VImageConverterRef) (*VImageBufferTypeCode, error) {
-	if _vImageConverter_GetSourceBufferOrder == nil {
+	if _vImageConverter_GetSourceBufferOrderSymbol == 0 {
 		return nil, symbolCallError("vImageConverter_GetSourceBufferOrder", "10.10", _vImageConverter_GetSourceBufferOrderErr)
 	}
-	return _vImageConverter_GetSourceBufferOrder(converter), nil
+	_r1 := appleffi.Call1(_vImageConverter_GetSourceBufferOrderSymbol, uintptr(converter))
+	return *(*(*VImageBufferTypeCode))(unsafe.Pointer(&_r1)), nil
 }
 
 // VImageConverter_GetSourceBufferOrder returns a list of vImage source buffer channel names, specifying the order of planes.
@@ -36332,16 +36598,17 @@ func VImageConverter_GetSourceBufferOrder(converter VImageConverterRef) *VImageB
 	return result
 }
 
-var _vImageConverter_MustOperateOutOfPlace func(converter VImageConverterRef, srcs *VImage_Buffer, dests *VImage_Buffer, flags VImage_Flags) VImage_Error
+var _vImageConverter_MustOperateOutOfPlaceSymbol uintptr
 var _vImageConverter_MustOperateOutOfPlaceErr error
 
 // TryVImageConverter_MustOperateOutOfPlace is like [VImageConverter_MustOperateOutOfPlace] but returns an error
 // instead of panicking if vImageConverter_MustOperateOutOfPlace is unavailable at run time.
 func TryVImageConverter_MustOperateOutOfPlace(converter VImageConverterRef, srcs *VImage_Buffer, dests *VImage_Buffer, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConverter_MustOperateOutOfPlace == nil {
+	if _vImageConverter_MustOperateOutOfPlaceSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConverter_MustOperateOutOfPlace", "10.9", _vImageConverter_MustOperateOutOfPlaceErr)
 	}
-	return _vImageConverter_MustOperateOutOfPlace(converter, srcs, dests, flags), nil
+	_r1 := appleffi.Call4(_vImageConverter_MustOperateOutOfPlaceSymbol, uintptr(converter), uintptr(unsafe.Pointer(srcs)), uintptr(unsafe.Pointer(dests)), uintptr(flags))
+	return VImage_Error(_r1), nil
 }
 
 // VImageConverter_MustOperateOutOfPlace determines whether a converter is capable of operating in place.
@@ -36360,16 +36627,16 @@ func VImageConverter_MustOperateOutOfPlace(converter VImageConverterRef, srcs *V
 	return result
 }
 
-var _vImageConverter_Release func(converter VImageConverterRef)
+var _vImageConverter_ReleaseSymbol uintptr
 var _vImageConverter_ReleaseErr error
 
 // TryVImageConverter_Release is like [VImageConverter_Release] but returns an error
 // instead of panicking if vImageConverter_Release is unavailable at run time.
 func TryVImageConverter_Release(converter VImageConverterRef) error {
-	if _vImageConverter_Release == nil {
+	if _vImageConverter_ReleaseSymbol == 0 {
 		return symbolCallError("vImageConverter_Release", "10.9", _vImageConverter_ReleaseErr)
 	}
-	_vImageConverter_Release(converter)
+	appleffi.Call1(_vImageConverter_ReleaseSymbol, uintptr(converter))
 	return nil
 }
 
@@ -36387,16 +36654,16 @@ func VImageConverter_Release(converter VImageConverterRef) {
 	}
 }
 
-var _vImageConverter_Retain func(converter VImageConverterRef)
+var _vImageConverter_RetainSymbol uintptr
 var _vImageConverter_RetainErr error
 
 // TryVImageConverter_Retain is like [VImageConverter_Retain] but returns an error
 // instead of panicking if vImageConverter_Retain is unavailable at run time.
 func TryVImageConverter_Retain(converter VImageConverterRef) error {
-	if _vImageConverter_Retain == nil {
+	if _vImageConverter_RetainSymbol == 0 {
 		return symbolCallError("vImageConverter_Retain", "10.9", _vImageConverter_RetainErr)
 	}
-	_vImageConverter_Retain(converter)
+	appleffi.Call1(_vImageConverter_RetainSymbol, uintptr(converter))
 	return nil
 }
 
@@ -40511,16 +40778,17 @@ func VImageMin_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsaf
 	return result
 }
 
-var _vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12 func(srcs *VImage_Buffer, dests *VImage_Buffer, tempBuffer unsafe.Pointer, table VImage_MultidimensionalTable, method VImage_InterpolationMethod, flags VImage_Flags) VImage_Error
+var _vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12Symbol uintptr
 var _vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12Err error
 
 // TryVImageMultiDimensionalInterpolatedLookupTable_Planar16Q12 is like [VImageMultiDimensionalInterpolatedLookupTable_Planar16Q12] but returns an error
 // instead of panicking if vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12 is unavailable at run time.
 func TryVImageMultiDimensionalInterpolatedLookupTable_Planar16Q12(srcs *VImage_Buffer, dests *VImage_Buffer, tempBuffer unsafe.Pointer, table VImage_MultidimensionalTable, method VImage_InterpolationMethod, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12 == nil {
+	if _vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12", "10.9", _vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12Err)
 	}
-	return _vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12(srcs, dests, tempBuffer, table, method, flags), nil
+	_r1 := appleffi.Call6(_vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12Symbol, uintptr(unsafe.Pointer(srcs)), uintptr(unsafe.Pointer(dests)), uintptr(tempBuffer), uintptr(table), uintptr(method), uintptr(flags))
+	return VImage_Error(_r1), nil
 }
 
 // VImageMultiDimensionalInterpolatedLookupTable_Planar16Q12 uses a multidimensional lookup table to transform a 16Q12 planar image.
@@ -40539,16 +40807,17 @@ func VImageMultiDimensionalInterpolatedLookupTable_Planar16Q12(srcs *VImage_Buff
 	return result
 }
 
-var _vImageMultiDimensionalInterpolatedLookupTable_PlanarF func(srcs *VImage_Buffer, dests *VImage_Buffer, tempBuffer unsafe.Pointer, table VImage_MultidimensionalTable, method VImage_InterpolationMethod, flags VImage_Flags) VImage_Error
+var _vImageMultiDimensionalInterpolatedLookupTable_PlanarFSymbol uintptr
 var _vImageMultiDimensionalInterpolatedLookupTable_PlanarFErr error
 
 // TryVImageMultiDimensionalInterpolatedLookupTable_PlanarF is like [VImageMultiDimensionalInterpolatedLookupTable_PlanarF] but returns an error
 // instead of panicking if vImageMultiDimensionalInterpolatedLookupTable_PlanarF is unavailable at run time.
 func TryVImageMultiDimensionalInterpolatedLookupTable_PlanarF(srcs *VImage_Buffer, dests *VImage_Buffer, tempBuffer unsafe.Pointer, table VImage_MultidimensionalTable, method VImage_InterpolationMethod, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageMultiDimensionalInterpolatedLookupTable_PlanarF == nil {
+	if _vImageMultiDimensionalInterpolatedLookupTable_PlanarFSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageMultiDimensionalInterpolatedLookupTable_PlanarF", "10.9", _vImageMultiDimensionalInterpolatedLookupTable_PlanarFErr)
 	}
-	return _vImageMultiDimensionalInterpolatedLookupTable_PlanarF(srcs, dests, tempBuffer, table, method, flags), nil
+	_r1 := appleffi.Call6(_vImageMultiDimensionalInterpolatedLookupTable_PlanarFSymbol, uintptr(unsafe.Pointer(srcs)), uintptr(unsafe.Pointer(dests)), uintptr(tempBuffer), uintptr(table), uintptr(method), uintptr(flags))
+	return VImage_Error(_r1), nil
 }
 
 // VImageMultiDimensionalInterpolatedLookupTable_PlanarF uses a multidimensional lookup table to transform a 32-bit planar image.
@@ -40595,16 +40864,17 @@ func VImageMultidimensionalTable_Create(tableData *uint16, numSrcChannels uint32
 	return result
 }
 
-var _vImageMultidimensionalTable_Release func(table VImage_MultidimensionalTable) VImage_Error
+var _vImageMultidimensionalTable_ReleaseSymbol uintptr
 var _vImageMultidimensionalTable_ReleaseErr error
 
 // TryVImageMultidimensionalTable_Release is like [VImageMultidimensionalTable_Release] but returns an error
 // instead of panicking if vImageMultidimensionalTable_Release is unavailable at run time.
 func TryVImageMultidimensionalTable_Release(table VImage_MultidimensionalTable) (VImage_Error, error) {
-	if _vImageMultidimensionalTable_Release == nil {
+	if _vImageMultidimensionalTable_ReleaseSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageMultidimensionalTable_Release", "10.9", _vImageMultidimensionalTable_ReleaseErr)
 	}
-	return _vImageMultidimensionalTable_Release(table), nil
+	_r1 := appleffi.Call1(_vImageMultidimensionalTable_ReleaseSymbol, uintptr(table))
+	return VImage_Error(_r1), nil
 }
 
 // VImageMultidimensionalTable_Release releases a multidimensional table.
@@ -40623,16 +40893,17 @@ func VImageMultidimensionalTable_Release(table VImage_MultidimensionalTable) VIm
 	return result
 }
 
-var _vImageMultidimensionalTable_Retain func(table VImage_MultidimensionalTable) VImage_Error
+var _vImageMultidimensionalTable_RetainSymbol uintptr
 var _vImageMultidimensionalTable_RetainErr error
 
 // TryVImageMultidimensionalTable_Retain is like [VImageMultidimensionalTable_Retain] but returns an error
 // instead of panicking if vImageMultidimensionalTable_Retain is unavailable at run time.
 func TryVImageMultidimensionalTable_Retain(table VImage_MultidimensionalTable) (VImage_Error, error) {
-	if _vImageMultidimensionalTable_Retain == nil {
+	if _vImageMultidimensionalTable_RetainSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageMultidimensionalTable_Retain", "10.9", _vImageMultidimensionalTable_RetainErr)
 	}
-	return _vImageMultidimensionalTable_Retain(table), nil
+	_r1 := appleffi.Call1(_vImageMultidimensionalTable_RetainSymbol, uintptr(table))
+	return VImage_Error(_r1), nil
 }
 
 // VImageMultidimensionalTable_Retain retains a multidimensional table.
@@ -50977,22 +51248,22 @@ func init() {
 	registerFunc(&_la_vector_to_float_buffer, &_la_vector_to_float_bufferErr, frameworkHandle, "la_vector_to_float_buffer", "10.10")
 	registerFunc(&_quadrature_integrate, &_quadrature_integrateErr, frameworkHandle, "quadrature_integrate", "10.12")
 	registerSymbol(&_sparse_commitSymbol, &_sparse_commitErr, frameworkHandle, "sparse_commit", "10.11")
-	registerFunc(&_sparse_elementwise_norm_double, &_sparse_elementwise_norm_doubleErr, frameworkHandle, "sparse_elementwise_norm_double", "10.11")
-	registerFunc(&_sparse_elementwise_norm_double_complex, &_sparse_elementwise_norm_double_complexErr, frameworkHandle, "sparse_elementwise_norm_double_complex", "15.5")
-	registerFunc(&_sparse_elementwise_norm_float, &_sparse_elementwise_norm_floatErr, frameworkHandle, "sparse_elementwise_norm_float", "10.11")
-	registerFunc(&_sparse_elementwise_norm_float_complex, &_sparse_elementwise_norm_float_complexErr, frameworkHandle, "sparse_elementwise_norm_float_complex", "15.5")
-	registerFunc(&_sparse_extract_block_double, &_sparse_extract_block_doubleErr, frameworkHandle, "sparse_extract_block_double", "10.11")
-	registerFunc(&_sparse_extract_block_double_complex, &_sparse_extract_block_double_complexErr, frameworkHandle, "sparse_extract_block_double_complex", "15.5")
-	registerFunc(&_sparse_extract_block_float, &_sparse_extract_block_floatErr, frameworkHandle, "sparse_extract_block_float", "10.11")
-	registerFunc(&_sparse_extract_block_float_complex, &_sparse_extract_block_float_complexErr, frameworkHandle, "sparse_extract_block_float_complex", "15.5")
-	registerFunc(&_sparse_extract_sparse_column_double, &_sparse_extract_sparse_column_doubleErr, frameworkHandle, "sparse_extract_sparse_column_double", "10.11")
-	registerFunc(&_sparse_extract_sparse_column_double_complex, &_sparse_extract_sparse_column_double_complexErr, frameworkHandle, "sparse_extract_sparse_column_double_complex", "15.5")
-	registerFunc(&_sparse_extract_sparse_column_float, &_sparse_extract_sparse_column_floatErr, frameworkHandle, "sparse_extract_sparse_column_float", "10.11")
-	registerFunc(&_sparse_extract_sparse_column_float_complex, &_sparse_extract_sparse_column_float_complexErr, frameworkHandle, "sparse_extract_sparse_column_float_complex", "15.5")
-	registerFunc(&_sparse_extract_sparse_row_double, &_sparse_extract_sparse_row_doubleErr, frameworkHandle, "sparse_extract_sparse_row_double", "10.11")
-	registerFunc(&_sparse_extract_sparse_row_double_complex, &_sparse_extract_sparse_row_double_complexErr, frameworkHandle, "sparse_extract_sparse_row_double_complex", "15.5")
-	registerFunc(&_sparse_extract_sparse_row_float, &_sparse_extract_sparse_row_floatErr, frameworkHandle, "sparse_extract_sparse_row_float", "10.11")
-	registerFunc(&_sparse_extract_sparse_row_float_complex, &_sparse_extract_sparse_row_float_complexErr, frameworkHandle, "sparse_extract_sparse_row_float_complex", "15.5")
+	registerSymbol(&_sparse_elementwise_norm_doubleSymbol, &_sparse_elementwise_norm_doubleErr, frameworkHandle, "sparse_elementwise_norm_double", "10.11")
+	registerSymbol(&_sparse_elementwise_norm_double_complexSymbol, &_sparse_elementwise_norm_double_complexErr, frameworkHandle, "sparse_elementwise_norm_double_complex", "15.5")
+	registerSymbol(&_sparse_elementwise_norm_floatSymbol, &_sparse_elementwise_norm_floatErr, frameworkHandle, "sparse_elementwise_norm_float", "10.11")
+	registerSymbol(&_sparse_elementwise_norm_float_complexSymbol, &_sparse_elementwise_norm_float_complexErr, frameworkHandle, "sparse_elementwise_norm_float_complex", "15.5")
+	registerSymbol(&_sparse_extract_block_doubleSymbol, &_sparse_extract_block_doubleErr, frameworkHandle, "sparse_extract_block_double", "10.11")
+	registerSymbol(&_sparse_extract_block_double_complexSymbol, &_sparse_extract_block_double_complexErr, frameworkHandle, "sparse_extract_block_double_complex", "15.5")
+	registerSymbol(&_sparse_extract_block_floatSymbol, &_sparse_extract_block_floatErr, frameworkHandle, "sparse_extract_block_float", "10.11")
+	registerSymbol(&_sparse_extract_block_float_complexSymbol, &_sparse_extract_block_float_complexErr, frameworkHandle, "sparse_extract_block_float_complex", "15.5")
+	registerSymbol(&_sparse_extract_sparse_column_doubleSymbol, &_sparse_extract_sparse_column_doubleErr, frameworkHandle, "sparse_extract_sparse_column_double", "10.11")
+	registerSymbol(&_sparse_extract_sparse_column_double_complexSymbol, &_sparse_extract_sparse_column_double_complexErr, frameworkHandle, "sparse_extract_sparse_column_double_complex", "15.5")
+	registerSymbol(&_sparse_extract_sparse_column_floatSymbol, &_sparse_extract_sparse_column_floatErr, frameworkHandle, "sparse_extract_sparse_column_float", "10.11")
+	registerSymbol(&_sparse_extract_sparse_column_float_complexSymbol, &_sparse_extract_sparse_column_float_complexErr, frameworkHandle, "sparse_extract_sparse_column_float_complex", "15.5")
+	registerSymbol(&_sparse_extract_sparse_row_doubleSymbol, &_sparse_extract_sparse_row_doubleErr, frameworkHandle, "sparse_extract_sparse_row_double", "10.11")
+	registerSymbol(&_sparse_extract_sparse_row_double_complexSymbol, &_sparse_extract_sparse_row_double_complexErr, frameworkHandle, "sparse_extract_sparse_row_double_complex", "15.5")
+	registerSymbol(&_sparse_extract_sparse_row_floatSymbol, &_sparse_extract_sparse_row_floatErr, frameworkHandle, "sparse_extract_sparse_row_float", "10.11")
+	registerSymbol(&_sparse_extract_sparse_row_float_complexSymbol, &_sparse_extract_sparse_row_float_complexErr, frameworkHandle, "sparse_extract_sparse_row_float_complex", "15.5")
 	registerSymbol(&_sparse_get_block_dimension_for_colSymbol, &_sparse_get_block_dimension_for_colErr, frameworkHandle, "sparse_get_block_dimension_for_col", "10.11")
 	registerSymbol(&_sparse_get_block_dimension_for_rowSymbol, &_sparse_get_block_dimension_for_rowErr, frameworkHandle, "sparse_get_block_dimension_for_row", "10.11")
 	registerSymbol(&_sparse_get_matrix_nonzero_countSymbol, &_sparse_get_matrix_nonzero_countErr, frameworkHandle, "sparse_get_matrix_nonzero_count", "10.11")
@@ -51013,58 +51284,58 @@ func init() {
 	registerFunc(&_sparse_inner_product_sparse_double_complex, &_sparse_inner_product_sparse_double_complexErr, frameworkHandle, "sparse_inner_product_sparse_double_complex", "15.5")
 	registerSymbol(&_sparse_inner_product_sparse_floatSymbol, &_sparse_inner_product_sparse_floatErr, frameworkHandle, "sparse_inner_product_sparse_float", "10.11")
 	registerFunc(&_sparse_inner_product_sparse_float_complex, &_sparse_inner_product_sparse_float_complexErr, frameworkHandle, "sparse_inner_product_sparse_float_complex", "15.5")
-	registerFunc(&_sparse_insert_block_double, &_sparse_insert_block_doubleErr, frameworkHandle, "sparse_insert_block_double", "10.11")
-	registerFunc(&_sparse_insert_block_double_complex, &_sparse_insert_block_double_complexErr, frameworkHandle, "sparse_insert_block_double_complex", "15.5")
-	registerFunc(&_sparse_insert_block_float, &_sparse_insert_block_floatErr, frameworkHandle, "sparse_insert_block_float", "10.11")
-	registerFunc(&_sparse_insert_block_float_complex, &_sparse_insert_block_float_complexErr, frameworkHandle, "sparse_insert_block_float_complex", "15.5")
-	registerFunc(&_sparse_insert_col_double, &_sparse_insert_col_doubleErr, frameworkHandle, "sparse_insert_col_double", "10.11")
-	registerFunc(&_sparse_insert_col_double_complex, &_sparse_insert_col_double_complexErr, frameworkHandle, "sparse_insert_col_double_complex", "15.5")
-	registerFunc(&_sparse_insert_col_float, &_sparse_insert_col_floatErr, frameworkHandle, "sparse_insert_col_float", "10.11")
-	registerFunc(&_sparse_insert_col_float_complex, &_sparse_insert_col_float_complexErr, frameworkHandle, "sparse_insert_col_float_complex", "15.5")
-	registerFunc(&_sparse_insert_entries_double, &_sparse_insert_entries_doubleErr, frameworkHandle, "sparse_insert_entries_double", "10.11")
-	registerFunc(&_sparse_insert_entries_double_complex, &_sparse_insert_entries_double_complexErr, frameworkHandle, "sparse_insert_entries_double_complex", "15.5")
-	registerFunc(&_sparse_insert_entries_float, &_sparse_insert_entries_floatErr, frameworkHandle, "sparse_insert_entries_float", "10.11")
-	registerFunc(&_sparse_insert_entries_float_complex, &_sparse_insert_entries_float_complexErr, frameworkHandle, "sparse_insert_entries_float_complex", "15.5")
-	registerFunc(&_sparse_insert_entry_double, &_sparse_insert_entry_doubleErr, frameworkHandle, "sparse_insert_entry_double", "10.11")
+	registerSymbol(&_sparse_insert_block_doubleSymbol, &_sparse_insert_block_doubleErr, frameworkHandle, "sparse_insert_block_double", "10.11")
+	registerSymbol(&_sparse_insert_block_double_complexSymbol, &_sparse_insert_block_double_complexErr, frameworkHandle, "sparse_insert_block_double_complex", "15.5")
+	registerSymbol(&_sparse_insert_block_floatSymbol, &_sparse_insert_block_floatErr, frameworkHandle, "sparse_insert_block_float", "10.11")
+	registerSymbol(&_sparse_insert_block_float_complexSymbol, &_sparse_insert_block_float_complexErr, frameworkHandle, "sparse_insert_block_float_complex", "15.5")
+	registerSymbol(&_sparse_insert_col_doubleSymbol, &_sparse_insert_col_doubleErr, frameworkHandle, "sparse_insert_col_double", "10.11")
+	registerSymbol(&_sparse_insert_col_double_complexSymbol, &_sparse_insert_col_double_complexErr, frameworkHandle, "sparse_insert_col_double_complex", "15.5")
+	registerSymbol(&_sparse_insert_col_floatSymbol, &_sparse_insert_col_floatErr, frameworkHandle, "sparse_insert_col_float", "10.11")
+	registerSymbol(&_sparse_insert_col_float_complexSymbol, &_sparse_insert_col_float_complexErr, frameworkHandle, "sparse_insert_col_float_complex", "15.5")
+	registerSymbol(&_sparse_insert_entries_doubleSymbol, &_sparse_insert_entries_doubleErr, frameworkHandle, "sparse_insert_entries_double", "10.11")
+	registerSymbol(&_sparse_insert_entries_double_complexSymbol, &_sparse_insert_entries_double_complexErr, frameworkHandle, "sparse_insert_entries_double_complex", "15.5")
+	registerSymbol(&_sparse_insert_entries_floatSymbol, &_sparse_insert_entries_floatErr, frameworkHandle, "sparse_insert_entries_float", "10.11")
+	registerSymbol(&_sparse_insert_entries_float_complexSymbol, &_sparse_insert_entries_float_complexErr, frameworkHandle, "sparse_insert_entries_float_complex", "15.5")
+	registerSymbol(&_sparse_insert_entry_doubleSymbol, &_sparse_insert_entry_doubleErr, frameworkHandle, "sparse_insert_entry_double", "10.11")
 	registerFunc(&_sparse_insert_entry_double_complex, &_sparse_insert_entry_double_complexErr, frameworkHandle, "sparse_insert_entry_double_complex", "15.5")
-	registerFunc(&_sparse_insert_entry_float, &_sparse_insert_entry_floatErr, frameworkHandle, "sparse_insert_entry_float", "10.11")
+	registerSymbol(&_sparse_insert_entry_floatSymbol, &_sparse_insert_entry_floatErr, frameworkHandle, "sparse_insert_entry_float", "10.11")
 	registerFunc(&_sparse_insert_entry_float_complex, &_sparse_insert_entry_float_complexErr, frameworkHandle, "sparse_insert_entry_float_complex", "15.5")
-	registerFunc(&_sparse_insert_row_double, &_sparse_insert_row_doubleErr, frameworkHandle, "sparse_insert_row_double", "10.11")
-	registerFunc(&_sparse_insert_row_double_complex, &_sparse_insert_row_double_complexErr, frameworkHandle, "sparse_insert_row_double_complex", "15.5")
-	registerFunc(&_sparse_insert_row_float, &_sparse_insert_row_floatErr, frameworkHandle, "sparse_insert_row_float", "10.11")
-	registerFunc(&_sparse_insert_row_float_complex, &_sparse_insert_row_float_complexErr, frameworkHandle, "sparse_insert_row_float_complex", "15.5")
-	registerFunc(&_sparse_matrix_block_create_double, &_sparse_matrix_block_create_doubleErr, frameworkHandle, "sparse_matrix_block_create_double", "10.11")
-	registerFunc(&_sparse_matrix_block_create_double_complex, &_sparse_matrix_block_create_double_complexErr, frameworkHandle, "sparse_matrix_block_create_double_complex", "15.5")
-	registerFunc(&_sparse_matrix_block_create_float, &_sparse_matrix_block_create_floatErr, frameworkHandle, "sparse_matrix_block_create_float", "10.11")
-	registerFunc(&_sparse_matrix_block_create_float_complex, &_sparse_matrix_block_create_float_complexErr, frameworkHandle, "sparse_matrix_block_create_float_complex", "15.5")
-	registerFunc(&_sparse_matrix_create_double, &_sparse_matrix_create_doubleErr, frameworkHandle, "sparse_matrix_create_double", "10.11")
-	registerFunc(&_sparse_matrix_create_double_complex, &_sparse_matrix_create_double_complexErr, frameworkHandle, "sparse_matrix_create_double_complex", "15.5")
-	registerFunc(&_sparse_matrix_create_float, &_sparse_matrix_create_floatErr, frameworkHandle, "sparse_matrix_create_float", "10.11")
-	registerFunc(&_sparse_matrix_create_float_complex, &_sparse_matrix_create_float_complexErr, frameworkHandle, "sparse_matrix_create_float_complex", "15.5")
+	registerSymbol(&_sparse_insert_row_doubleSymbol, &_sparse_insert_row_doubleErr, frameworkHandle, "sparse_insert_row_double", "10.11")
+	registerSymbol(&_sparse_insert_row_double_complexSymbol, &_sparse_insert_row_double_complexErr, frameworkHandle, "sparse_insert_row_double_complex", "15.5")
+	registerSymbol(&_sparse_insert_row_floatSymbol, &_sparse_insert_row_floatErr, frameworkHandle, "sparse_insert_row_float", "10.11")
+	registerSymbol(&_sparse_insert_row_float_complexSymbol, &_sparse_insert_row_float_complexErr, frameworkHandle, "sparse_insert_row_float_complex", "15.5")
+	registerSymbol(&_sparse_matrix_block_create_doubleSymbol, &_sparse_matrix_block_create_doubleErr, frameworkHandle, "sparse_matrix_block_create_double", "10.11")
+	registerSymbol(&_sparse_matrix_block_create_double_complexSymbol, &_sparse_matrix_block_create_double_complexErr, frameworkHandle, "sparse_matrix_block_create_double_complex", "15.5")
+	registerSymbol(&_sparse_matrix_block_create_floatSymbol, &_sparse_matrix_block_create_floatErr, frameworkHandle, "sparse_matrix_block_create_float", "10.11")
+	registerSymbol(&_sparse_matrix_block_create_float_complexSymbol, &_sparse_matrix_block_create_float_complexErr, frameworkHandle, "sparse_matrix_block_create_float_complex", "15.5")
+	registerSymbol(&_sparse_matrix_create_doubleSymbol, &_sparse_matrix_create_doubleErr, frameworkHandle, "sparse_matrix_create_double", "10.11")
+	registerSymbol(&_sparse_matrix_create_double_complexSymbol, &_sparse_matrix_create_double_complexErr, frameworkHandle, "sparse_matrix_create_double_complex", "15.5")
+	registerSymbol(&_sparse_matrix_create_floatSymbol, &_sparse_matrix_create_floatErr, frameworkHandle, "sparse_matrix_create_float", "10.11")
+	registerSymbol(&_sparse_matrix_create_float_complexSymbol, &_sparse_matrix_create_float_complexErr, frameworkHandle, "sparse_matrix_create_float_complex", "15.5")
 	registerSymbol(&_sparse_matrix_destroySymbol, &_sparse_matrix_destroyErr, frameworkHandle, "sparse_matrix_destroy", "10.11")
-	registerFunc(&_sparse_matrix_product_dense_double, &_sparse_matrix_product_dense_doubleErr, frameworkHandle, "sparse_matrix_product_dense_double", "10.11")
+	registerSymbol(&_sparse_matrix_product_dense_doubleSymbol, &_sparse_matrix_product_dense_doubleErr, frameworkHandle, "sparse_matrix_product_dense_double", "10.11")
 	registerFunc(&_sparse_matrix_product_dense_double_complex, &_sparse_matrix_product_dense_double_complexErr, frameworkHandle, "sparse_matrix_product_dense_double_complex", "15.5")
-	registerFunc(&_sparse_matrix_product_dense_float, &_sparse_matrix_product_dense_floatErr, frameworkHandle, "sparse_matrix_product_dense_float", "10.11")
+	registerSymbol(&_sparse_matrix_product_dense_floatSymbol, &_sparse_matrix_product_dense_floatErr, frameworkHandle, "sparse_matrix_product_dense_float", "10.11")
 	registerFunc(&_sparse_matrix_product_dense_float_complex, &_sparse_matrix_product_dense_float_complexErr, frameworkHandle, "sparse_matrix_product_dense_float_complex", "15.5")
-	registerFunc(&_sparse_matrix_product_sparse_double, &_sparse_matrix_product_sparse_doubleErr, frameworkHandle, "sparse_matrix_product_sparse_double", "10.11")
+	registerSymbol(&_sparse_matrix_product_sparse_doubleSymbol, &_sparse_matrix_product_sparse_doubleErr, frameworkHandle, "sparse_matrix_product_sparse_double", "10.11")
 	registerFunc(&_sparse_matrix_product_sparse_double_complex, &_sparse_matrix_product_sparse_double_complexErr, frameworkHandle, "sparse_matrix_product_sparse_double_complex", "15.5")
-	registerFunc(&_sparse_matrix_product_sparse_float, &_sparse_matrix_product_sparse_floatErr, frameworkHandle, "sparse_matrix_product_sparse_float", "10.11")
+	registerSymbol(&_sparse_matrix_product_sparse_floatSymbol, &_sparse_matrix_product_sparse_floatErr, frameworkHandle, "sparse_matrix_product_sparse_float", "10.11")
 	registerFunc(&_sparse_matrix_product_sparse_float_complex, &_sparse_matrix_product_sparse_float_complexErr, frameworkHandle, "sparse_matrix_product_sparse_float_complex", "15.5")
-	registerFunc(&_sparse_matrix_trace_double, &_sparse_matrix_trace_doubleErr, frameworkHandle, "sparse_matrix_trace_double", "10.11")
+	registerSymbol(&_sparse_matrix_trace_doubleSymbol, &_sparse_matrix_trace_doubleErr, frameworkHandle, "sparse_matrix_trace_double", "10.11")
 	registerFunc(&_sparse_matrix_trace_double_complex, &_sparse_matrix_trace_double_complexErr, frameworkHandle, "sparse_matrix_trace_double_complex", "15.5")
-	registerFunc(&_sparse_matrix_trace_float, &_sparse_matrix_trace_floatErr, frameworkHandle, "sparse_matrix_trace_float", "10.11")
+	registerSymbol(&_sparse_matrix_trace_floatSymbol, &_sparse_matrix_trace_floatErr, frameworkHandle, "sparse_matrix_trace_float", "10.11")
 	registerFunc(&_sparse_matrix_trace_float_complex, &_sparse_matrix_trace_float_complexErr, frameworkHandle, "sparse_matrix_trace_float_complex", "15.5")
-	registerFunc(&_sparse_matrix_triangular_solve_dense_double, &_sparse_matrix_triangular_solve_dense_doubleErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_double", "10.11")
+	registerSymbol(&_sparse_matrix_triangular_solve_dense_doubleSymbol, &_sparse_matrix_triangular_solve_dense_doubleErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_double", "10.11")
 	registerFunc(&_sparse_matrix_triangular_solve_dense_double_complex, &_sparse_matrix_triangular_solve_dense_double_complexErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_double_complex", "15.5")
-	registerFunc(&_sparse_matrix_triangular_solve_dense_float, &_sparse_matrix_triangular_solve_dense_floatErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_float", "10.11")
+	registerSymbol(&_sparse_matrix_triangular_solve_dense_floatSymbol, &_sparse_matrix_triangular_solve_dense_floatErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_float", "10.11")
 	registerFunc(&_sparse_matrix_triangular_solve_dense_float_complex, &_sparse_matrix_triangular_solve_dense_float_complexErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_float_complex", "15.5")
-	registerFunc(&_sparse_matrix_variable_block_create_double, &_sparse_matrix_variable_block_create_doubleErr, frameworkHandle, "sparse_matrix_variable_block_create_double", "10.11")
-	registerFunc(&_sparse_matrix_variable_block_create_double_complex, &_sparse_matrix_variable_block_create_double_complexErr, frameworkHandle, "sparse_matrix_variable_block_create_double_complex", "15.5")
-	registerFunc(&_sparse_matrix_variable_block_create_float, &_sparse_matrix_variable_block_create_floatErr, frameworkHandle, "sparse_matrix_variable_block_create_float", "10.11")
-	registerFunc(&_sparse_matrix_variable_block_create_float_complex, &_sparse_matrix_variable_block_create_float_complexErr, frameworkHandle, "sparse_matrix_variable_block_create_float_complex", "15.5")
-	registerFunc(&_sparse_matrix_vector_product_dense_double, &_sparse_matrix_vector_product_dense_doubleErr, frameworkHandle, "sparse_matrix_vector_product_dense_double", "10.11")
+	registerSymbol(&_sparse_matrix_variable_block_create_doubleSymbol, &_sparse_matrix_variable_block_create_doubleErr, frameworkHandle, "sparse_matrix_variable_block_create_double", "10.11")
+	registerSymbol(&_sparse_matrix_variable_block_create_double_complexSymbol, &_sparse_matrix_variable_block_create_double_complexErr, frameworkHandle, "sparse_matrix_variable_block_create_double_complex", "15.5")
+	registerSymbol(&_sparse_matrix_variable_block_create_floatSymbol, &_sparse_matrix_variable_block_create_floatErr, frameworkHandle, "sparse_matrix_variable_block_create_float", "10.11")
+	registerSymbol(&_sparse_matrix_variable_block_create_float_complexSymbol, &_sparse_matrix_variable_block_create_float_complexErr, frameworkHandle, "sparse_matrix_variable_block_create_float_complex", "15.5")
+	registerSymbol(&_sparse_matrix_vector_product_dense_doubleSymbol, &_sparse_matrix_vector_product_dense_doubleErr, frameworkHandle, "sparse_matrix_vector_product_dense_double", "10.11")
 	registerFunc(&_sparse_matrix_vector_product_dense_double_complex, &_sparse_matrix_vector_product_dense_double_complexErr, frameworkHandle, "sparse_matrix_vector_product_dense_double_complex", "15.5")
-	registerFunc(&_sparse_matrix_vector_product_dense_float, &_sparse_matrix_vector_product_dense_floatErr, frameworkHandle, "sparse_matrix_vector_product_dense_float", "10.11")
+	registerSymbol(&_sparse_matrix_vector_product_dense_floatSymbol, &_sparse_matrix_vector_product_dense_floatErr, frameworkHandle, "sparse_matrix_vector_product_dense_float", "10.11")
 	registerFunc(&_sparse_matrix_vector_product_dense_float_complex, &_sparse_matrix_vector_product_dense_float_complexErr, frameworkHandle, "sparse_matrix_vector_product_dense_float_complex", "15.5")
 	registerSymbol(&_sparse_outer_product_dense_doubleSymbol, &_sparse_outer_product_dense_doubleErr, frameworkHandle, "sparse_outer_product_dense_double", "10.11")
 	registerFunc(&_sparse_outer_product_dense_double_complex, &_sparse_outer_product_dense_double_complexErr, frameworkHandle, "sparse_outer_product_dense_double_complex", "15.5")
@@ -51074,14 +51345,14 @@ func init() {
 	registerSymbol(&_sparse_pack_vector_double_complexSymbol, &_sparse_pack_vector_double_complexErr, frameworkHandle, "sparse_pack_vector_double_complex", "15.5")
 	registerSymbol(&_sparse_pack_vector_floatSymbol, &_sparse_pack_vector_floatErr, frameworkHandle, "sparse_pack_vector_float", "10.11")
 	registerSymbol(&_sparse_pack_vector_float_complexSymbol, &_sparse_pack_vector_float_complexErr, frameworkHandle, "sparse_pack_vector_float_complex", "15.5")
-	registerFunc(&_sparse_permute_cols_double, &_sparse_permute_cols_doubleErr, frameworkHandle, "sparse_permute_cols_double", "10.11")
-	registerFunc(&_sparse_permute_cols_double_complex, &_sparse_permute_cols_double_complexErr, frameworkHandle, "sparse_permute_cols_double_complex", "15.5")
-	registerFunc(&_sparse_permute_cols_float, &_sparse_permute_cols_floatErr, frameworkHandle, "sparse_permute_cols_float", "10.11")
-	registerFunc(&_sparse_permute_cols_float_complex, &_sparse_permute_cols_float_complexErr, frameworkHandle, "sparse_permute_cols_float_complex", "15.5")
-	registerFunc(&_sparse_permute_rows_double, &_sparse_permute_rows_doubleErr, frameworkHandle, "sparse_permute_rows_double", "10.11")
-	registerFunc(&_sparse_permute_rows_double_complex, &_sparse_permute_rows_double_complexErr, frameworkHandle, "sparse_permute_rows_double_complex", "15.5")
-	registerFunc(&_sparse_permute_rows_float, &_sparse_permute_rows_floatErr, frameworkHandle, "sparse_permute_rows_float", "10.11")
-	registerFunc(&_sparse_permute_rows_float_complex, &_sparse_permute_rows_float_complexErr, frameworkHandle, "sparse_permute_rows_float_complex", "15.5")
+	registerSymbol(&_sparse_permute_cols_doubleSymbol, &_sparse_permute_cols_doubleErr, frameworkHandle, "sparse_permute_cols_double", "10.11")
+	registerSymbol(&_sparse_permute_cols_double_complexSymbol, &_sparse_permute_cols_double_complexErr, frameworkHandle, "sparse_permute_cols_double_complex", "15.5")
+	registerSymbol(&_sparse_permute_cols_floatSymbol, &_sparse_permute_cols_floatErr, frameworkHandle, "sparse_permute_cols_float", "10.11")
+	registerSymbol(&_sparse_permute_cols_float_complexSymbol, &_sparse_permute_cols_float_complexErr, frameworkHandle, "sparse_permute_cols_float_complex", "15.5")
+	registerSymbol(&_sparse_permute_rows_doubleSymbol, &_sparse_permute_rows_doubleErr, frameworkHandle, "sparse_permute_rows_double", "10.11")
+	registerSymbol(&_sparse_permute_rows_double_complexSymbol, &_sparse_permute_rows_double_complexErr, frameworkHandle, "sparse_permute_rows_double_complex", "15.5")
+	registerSymbol(&_sparse_permute_rows_floatSymbol, &_sparse_permute_rows_floatErr, frameworkHandle, "sparse_permute_rows_float", "10.11")
+	registerSymbol(&_sparse_permute_rows_float_complexSymbol, &_sparse_permute_rows_float_complexErr, frameworkHandle, "sparse_permute_rows_float_complex", "15.5")
 	registerSymbol(&_sparse_set_matrix_propertySymbol, &_sparse_set_matrix_propertyErr, frameworkHandle, "sparse_set_matrix_property", "10.11")
 	registerSymbol(&_sparse_unpack_vector_doubleSymbol, &_sparse_unpack_vector_doubleErr, frameworkHandle, "sparse_unpack_vector_double", "10.11")
 	registerSymbol(&_sparse_unpack_vector_double_complexSymbol, &_sparse_unpack_vector_double_complexErr, frameworkHandle, "sparse_unpack_vector_double_complex", "15.5")
@@ -51095,31 +51366,31 @@ func init() {
 	registerSymbol(&_sparse_vector_norm_double_complexSymbol, &_sparse_vector_norm_double_complexErr, frameworkHandle, "sparse_vector_norm_double_complex", "15.5")
 	registerSymbol(&_sparse_vector_norm_floatSymbol, &_sparse_vector_norm_floatErr, frameworkHandle, "sparse_vector_norm_float", "10.11")
 	registerSymbol(&_sparse_vector_norm_float_complexSymbol, &_sparse_vector_norm_float_complexErr, frameworkHandle, "sparse_vector_norm_float_complex", "15.5")
-	registerFunc(&_sparse_vector_triangular_solve_dense_double, &_sparse_vector_triangular_solve_dense_doubleErr, frameworkHandle, "sparse_vector_triangular_solve_dense_double", "10.11")
+	registerSymbol(&_sparse_vector_triangular_solve_dense_doubleSymbol, &_sparse_vector_triangular_solve_dense_doubleErr, frameworkHandle, "sparse_vector_triangular_solve_dense_double", "10.11")
 	registerFunc(&_sparse_vector_triangular_solve_dense_double_complex, &_sparse_vector_triangular_solve_dense_double_complexErr, frameworkHandle, "sparse_vector_triangular_solve_dense_double_complex", "15.5")
-	registerFunc(&_sparse_vector_triangular_solve_dense_float, &_sparse_vector_triangular_solve_dense_floatErr, frameworkHandle, "sparse_vector_triangular_solve_dense_float", "10.11")
+	registerSymbol(&_sparse_vector_triangular_solve_dense_floatSymbol, &_sparse_vector_triangular_solve_dense_floatErr, frameworkHandle, "sparse_vector_triangular_solve_dense_float", "10.11")
 	registerFunc(&_sparse_vector_triangular_solve_dense_float_complex, &_sparse_vector_triangular_solve_dense_float_complexErr, frameworkHandle, "sparse_vector_triangular_solve_dense_float_complex", "15.5")
 	registerSymbol(&_vA1024ShiftSymbol, &_vA1024ShiftErr, frameworkHandle, "vA1024Shift", "10.0")
 	registerSymbol(&_vA256ShiftSymbol, &_vA256ShiftErr, frameworkHandle, "vA256Shift", "10.0")
 	registerSymbol(&_vA512ShiftSymbol, &_vA512ShiftErr, frameworkHandle, "vA512Shift", "10.0")
-	registerFunc(&_vDSP_DCT_CreateSetup, &_vDSP_DCT_CreateSetupErr, frameworkHandle, "vDSP_DCT_CreateSetup", "10.9")
+	registerSymbol(&_vDSP_DCT_CreateSetupSymbol, &_vDSP_DCT_CreateSetupErr, frameworkHandle, "vDSP_DCT_CreateSetup", "10.9")
 	registerFunc(&_vDSP_DCT_Execute, &_vDSP_DCT_ExecuteErr, frameworkHandle, "vDSP_DCT_Execute", "10.9")
-	registerFunc(&_vDSP_DFT_CreateSetup, &_vDSP_DFT_CreateSetupErr, frameworkHandle, "vDSP_DFT_CreateSetup", "10.6")
-	registerFunc(&_vDSP_DFT_DestroySetup, &_vDSP_DFT_DestroySetupErr, frameworkHandle, "vDSP_DFT_DestroySetup", "10.6")
-	registerFunc(&_vDSP_DFT_DestroySetupD, &_vDSP_DFT_DestroySetupDErr, frameworkHandle, "vDSP_DFT_DestroySetupD", "10.9")
+	registerSymbol(&_vDSP_DFT_CreateSetupSymbol, &_vDSP_DFT_CreateSetupErr, frameworkHandle, "vDSP_DFT_CreateSetup", "10.6")
+	registerSymbol(&_vDSP_DFT_DestroySetupSymbol, &_vDSP_DFT_DestroySetupErr, frameworkHandle, "vDSP_DFT_DestroySetup", "10.6")
+	registerSymbol(&_vDSP_DFT_DestroySetupDSymbol, &_vDSP_DFT_DestroySetupDErr, frameworkHandle, "vDSP_DFT_DestroySetupD", "10.9")
 	registerFunc(&_vDSP_DFT_Execute, &_vDSP_DFT_ExecuteErr, frameworkHandle, "vDSP_DFT_Execute", "10.7")
 	registerFunc(&_vDSP_DFT_ExecuteD, &_vDSP_DFT_ExecuteDErr, frameworkHandle, "vDSP_DFT_ExecuteD", "10.9")
-	registerFunc(&_vDSP_DFT_Interleaved_CreateSetup, &_vDSP_DFT_Interleaved_CreateSetupErr, frameworkHandle, "vDSP_DFT_Interleaved_CreateSetup", "12.0")
-	registerFunc(&_vDSP_DFT_Interleaved_CreateSetupD, &_vDSP_DFT_Interleaved_CreateSetupDErr, frameworkHandle, "vDSP_DFT_Interleaved_CreateSetupD", "12.0")
-	registerFunc(&_vDSP_DFT_Interleaved_DestroySetup, &_vDSP_DFT_Interleaved_DestroySetupErr, frameworkHandle, "vDSP_DFT_Interleaved_DestroySetup", "12.0")
-	registerFunc(&_vDSP_DFT_Interleaved_DestroySetupD, &_vDSP_DFT_Interleaved_DestroySetupDErr, frameworkHandle, "vDSP_DFT_Interleaved_DestroySetupD", "12.0")
-	registerFunc(&_vDSP_DFT_Interleaved_Execute, &_vDSP_DFT_Interleaved_ExecuteErr, frameworkHandle, "vDSP_DFT_Interleaved_Execute", "12.0")
-	registerFunc(&_vDSP_DFT_Interleaved_ExecuteD, &_vDSP_DFT_Interleaved_ExecuteDErr, frameworkHandle, "vDSP_DFT_Interleaved_ExecuteD", "12.0")
+	registerSymbol(&_vDSP_DFT_Interleaved_CreateSetupSymbol, &_vDSP_DFT_Interleaved_CreateSetupErr, frameworkHandle, "vDSP_DFT_Interleaved_CreateSetup", "12.0")
+	registerSymbol(&_vDSP_DFT_Interleaved_CreateSetupDSymbol, &_vDSP_DFT_Interleaved_CreateSetupDErr, frameworkHandle, "vDSP_DFT_Interleaved_CreateSetupD", "12.0")
+	registerSymbol(&_vDSP_DFT_Interleaved_DestroySetupSymbol, &_vDSP_DFT_Interleaved_DestroySetupErr, frameworkHandle, "vDSP_DFT_Interleaved_DestroySetup", "12.0")
+	registerSymbol(&_vDSP_DFT_Interleaved_DestroySetupDSymbol, &_vDSP_DFT_Interleaved_DestroySetupDErr, frameworkHandle, "vDSP_DFT_Interleaved_DestroySetupD", "12.0")
+	registerSymbol(&_vDSP_DFT_Interleaved_ExecuteSymbol, &_vDSP_DFT_Interleaved_ExecuteErr, frameworkHandle, "vDSP_DFT_Interleaved_Execute", "12.0")
+	registerSymbol(&_vDSP_DFT_Interleaved_ExecuteDSymbol, &_vDSP_DFT_Interleaved_ExecuteDErr, frameworkHandle, "vDSP_DFT_Interleaved_ExecuteD", "12.0")
 	registerFunc(&_vDSP_DFT_zop, &_vDSP_DFT_zopErr, frameworkHandle, "vDSP_DFT_zop", "10.6")
-	registerFunc(&_vDSP_DFT_zop_CreateSetup, &_vDSP_DFT_zop_CreateSetupErr, frameworkHandle, "vDSP_DFT_zop_CreateSetup", "10.7")
-	registerFunc(&_vDSP_DFT_zop_CreateSetupD, &_vDSP_DFT_zop_CreateSetupDErr, frameworkHandle, "vDSP_DFT_zop_CreateSetupD", "10.9")
-	registerFunc(&_vDSP_DFT_zrop_CreateSetup, &_vDSP_DFT_zrop_CreateSetupErr, frameworkHandle, "vDSP_DFT_zrop_CreateSetup", "10.7")
-	registerFunc(&_vDSP_DFT_zrop_CreateSetupD, &_vDSP_DFT_zrop_CreateSetupDErr, frameworkHandle, "vDSP_DFT_zrop_CreateSetupD", "10.9")
+	registerSymbol(&_vDSP_DFT_zop_CreateSetupSymbol, &_vDSP_DFT_zop_CreateSetupErr, frameworkHandle, "vDSP_DFT_zop_CreateSetup", "10.7")
+	registerSymbol(&_vDSP_DFT_zop_CreateSetupDSymbol, &_vDSP_DFT_zop_CreateSetupDErr, frameworkHandle, "vDSP_DFT_zop_CreateSetupD", "10.9")
+	registerSymbol(&_vDSP_DFT_zrop_CreateSetupSymbol, &_vDSP_DFT_zrop_CreateSetupErr, frameworkHandle, "vDSP_DFT_zrop_CreateSetup", "10.7")
+	registerSymbol(&_vDSP_DFT_zrop_CreateSetupDSymbol, &_vDSP_DFT_zrop_CreateSetupDErr, frameworkHandle, "vDSP_DFT_zrop_CreateSetupD", "10.9")
 	registerFunc(&_vDSP_FFT16_copv, &_vDSP_FFT16_copvErr, frameworkHandle, "vDSP_FFT16_copv", "10.6")
 	registerFunc(&_vDSP_FFT16_zopv, &_vDSP_FFT16_zopvErr, frameworkHandle, "vDSP_FFT16_zopv", "10.6")
 	registerFunc(&_vDSP_FFT32_copv, &_vDSP_FFT32_copvErr, frameworkHandle, "vDSP_FFT32_copv", "10.6")
@@ -51128,22 +51399,22 @@ func init() {
 	registerFunc(&_vDSP_biquadD, &_vDSP_biquadDErr, frameworkHandle, "vDSP_biquadD", "10.9")
 	registerFunc(&_vDSP_biquad_CreateSetup, &_vDSP_biquad_CreateSetupErr, frameworkHandle, "vDSP_biquad_CreateSetup", "10.9")
 	registerFunc(&_vDSP_biquad_CreateSetupD, &_vDSP_biquad_CreateSetupDErr, frameworkHandle, "vDSP_biquad_CreateSetupD", "10.9")
-	registerFunc(&_vDSP_biquad_DestroySetup, &_vDSP_biquad_DestroySetupErr, frameworkHandle, "vDSP_biquad_DestroySetup", "10.9")
-	registerFunc(&_vDSP_biquad_DestroySetupD, &_vDSP_biquad_DestroySetupDErr, frameworkHandle, "vDSP_biquad_DestroySetupD", "10.9")
+	registerSymbol(&_vDSP_biquad_DestroySetupSymbol, &_vDSP_biquad_DestroySetupErr, frameworkHandle, "vDSP_biquad_DestroySetup", "10.9")
+	registerSymbol(&_vDSP_biquad_DestroySetupDSymbol, &_vDSP_biquad_DestroySetupDErr, frameworkHandle, "vDSP_biquad_DestroySetupD", "10.9")
 	registerFunc(&_vDSP_biquad_SetCoefficientsDouble, &_vDSP_biquad_SetCoefficientsDoubleErr, frameworkHandle, "vDSP_biquad_SetCoefficientsDouble", "12.0")
 	registerFunc(&_vDSP_biquad_SetCoefficientsSingle, &_vDSP_biquad_SetCoefficientsSingleErr, frameworkHandle, "vDSP_biquad_SetCoefficientsSingle", "12.0")
-	registerFunc(&_vDSP_biquadm, &_vDSP_biquadmErr, frameworkHandle, "vDSP_biquadm", "10.9")
-	registerFunc(&_vDSP_biquadmD, &_vDSP_biquadmDErr, frameworkHandle, "vDSP_biquadmD", "10.10")
-	registerFunc(&_vDSP_biquadm_CopyState, &_vDSP_biquadm_CopyStateErr, frameworkHandle, "vDSP_biquadm_CopyState", "10.9")
-	registerFunc(&_vDSP_biquadm_CopyStateD, &_vDSP_biquadm_CopyStateDErr, frameworkHandle, "vDSP_biquadm_CopyStateD", "10.10")
+	registerSymbol(&_vDSP_biquadmSymbol, &_vDSP_biquadmErr, frameworkHandle, "vDSP_biquadm", "10.9")
+	registerSymbol(&_vDSP_biquadmDSymbol, &_vDSP_biquadmDErr, frameworkHandle, "vDSP_biquadmD", "10.10")
+	registerSymbol(&_vDSP_biquadm_CopyStateSymbol, &_vDSP_biquadm_CopyStateErr, frameworkHandle, "vDSP_biquadm_CopyState", "10.9")
+	registerSymbol(&_vDSP_biquadm_CopyStateDSymbol, &_vDSP_biquadm_CopyStateDErr, frameworkHandle, "vDSP_biquadm_CopyStateD", "10.10")
 	registerFunc(&_vDSP_biquadm_CreateSetup, &_vDSP_biquadm_CreateSetupErr, frameworkHandle, "vDSP_biquadm_CreateSetup", "10.9")
 	registerFunc(&_vDSP_biquadm_CreateSetupD, &_vDSP_biquadm_CreateSetupDErr, frameworkHandle, "vDSP_biquadm_CreateSetupD", "10.10")
-	registerFunc(&_vDSP_biquadm_DestroySetup, &_vDSP_biquadm_DestroySetupErr, frameworkHandle, "vDSP_biquadm_DestroySetup", "10.9")
-	registerFunc(&_vDSP_biquadm_DestroySetupD, &_vDSP_biquadm_DestroySetupDErr, frameworkHandle, "vDSP_biquadm_DestroySetupD", "10.10")
-	registerFunc(&_vDSP_biquadm_ResetState, &_vDSP_biquadm_ResetStateErr, frameworkHandle, "vDSP_biquadm_ResetState", "10.9")
-	registerFunc(&_vDSP_biquadm_ResetStateD, &_vDSP_biquadm_ResetStateDErr, frameworkHandle, "vDSP_biquadm_ResetStateD", "10.10")
-	registerFunc(&_vDSP_biquadm_SetActiveFilters, &_vDSP_biquadm_SetActiveFiltersErr, frameworkHandle, "vDSP_biquadm_SetActiveFilters", "10.11")
-	registerFunc(&_vDSP_biquadm_SetActiveFiltersD, &_vDSP_biquadm_SetActiveFiltersDErr, frameworkHandle, "vDSP_biquadm_SetActiveFiltersD", "13.0")
+	registerSymbol(&_vDSP_biquadm_DestroySetupSymbol, &_vDSP_biquadm_DestroySetupErr, frameworkHandle, "vDSP_biquadm_DestroySetup", "10.9")
+	registerSymbol(&_vDSP_biquadm_DestroySetupDSymbol, &_vDSP_biquadm_DestroySetupDErr, frameworkHandle, "vDSP_biquadm_DestroySetupD", "10.10")
+	registerSymbol(&_vDSP_biquadm_ResetStateSymbol, &_vDSP_biquadm_ResetStateErr, frameworkHandle, "vDSP_biquadm_ResetState", "10.9")
+	registerSymbol(&_vDSP_biquadm_ResetStateDSymbol, &_vDSP_biquadm_ResetStateDErr, frameworkHandle, "vDSP_biquadm_ResetStateD", "10.10")
+	registerSymbol(&_vDSP_biquadm_SetActiveFiltersSymbol, &_vDSP_biquadm_SetActiveFiltersErr, frameworkHandle, "vDSP_biquadm_SetActiveFilters", "10.11")
+	registerSymbol(&_vDSP_biquadm_SetActiveFiltersDSymbol, &_vDSP_biquadm_SetActiveFiltersDErr, frameworkHandle, "vDSP_biquadm_SetActiveFiltersD", "13.0")
 	registerFunc(&_vDSP_biquadm_SetCoefficientsDouble, &_vDSP_biquadm_SetCoefficientsDoubleErr, frameworkHandle, "vDSP_biquadm_SetCoefficientsDouble", "10.11")
 	registerFunc(&_vDSP_biquadm_SetCoefficientsDoubleD, &_vDSP_biquadm_SetCoefficientsDoubleDErr, frameworkHandle, "vDSP_biquadm_SetCoefficientsDoubleD", "13.0")
 	registerFunc(&_vDSP_biquadm_SetCoefficientsSingle, &_vDSP_biquadm_SetCoefficientsSingleErr, frameworkHandle, "vDSP_biquadm_SetCoefficientsSingle", "10.11")
@@ -51164,8 +51435,8 @@ func init() {
 	registerFunc(&_vDSP_deq22D, &_vDSP_deq22DErr, frameworkHandle, "vDSP_deq22D", "10.4")
 	registerFunc(&_vDSP_desamp, &_vDSP_desampErr, frameworkHandle, "vDSP_desamp", "10.4")
 	registerFunc(&_vDSP_desampD, &_vDSP_desampDErr, frameworkHandle, "vDSP_desampD", "10.4")
-	registerFunc(&_vDSP_destroy_fftsetup, &_vDSP_destroy_fftsetupErr, frameworkHandle, "vDSP_destroy_fftsetup", "10.0")
-	registerFunc(&_vDSP_destroy_fftsetupD, &_vDSP_destroy_fftsetupDErr, frameworkHandle, "vDSP_destroy_fftsetupD", "10.2")
+	registerSymbol(&_vDSP_destroy_fftsetupSymbol, &_vDSP_destroy_fftsetupErr, frameworkHandle, "vDSP_destroy_fftsetup", "10.0")
+	registerSymbol(&_vDSP_destroy_fftsetupDSymbol, &_vDSP_destroy_fftsetupDErr, frameworkHandle, "vDSP_destroy_fftsetupD", "10.2")
 	registerFunc(&_vDSP_distancesq, &_vDSP_distancesqErr, frameworkHandle, "vDSP_distancesq", "10.8")
 	registerFunc(&_vDSP_distancesqD, &_vDSP_distancesqDErr, frameworkHandle, "vDSP_distancesqD", "10.10")
 	registerFunc(&_vDSP_dotpr, &_vDSP_dotprErr, frameworkHandle, "vDSP_dotpr", "10.0")
@@ -51613,21 +51884,21 @@ func init() {
 	registerFunc(&_vImageBufferFill_CbCr16S, &_vImageBufferFill_CbCr16SErr, frameworkHandle, "vImageBufferFill_CbCr16S", "12.0")
 	registerFunc(&_vImageBufferFill_CbCr16U, &_vImageBufferFill_CbCr16UErr, frameworkHandle, "vImageBufferFill_CbCr16U", "10.12")
 	registerFunc(&_vImageBufferFill_CbCr8, &_vImageBufferFill_CbCr8Err, frameworkHandle, "vImageBufferFill_CbCr8", "10.12")
-	registerFunc(&_vImageBuffer_CopyToCVPixelBuffer, &_vImageBuffer_CopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_CopyToCVPixelBuffer", "10.10")
+	registerSymbol(&_vImageBuffer_CopyToCVPixelBufferSymbol, &_vImageBuffer_CopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_CopyToCVPixelBuffer", "10.10")
 	registerFunc(&_vImageBuffer_GetSize, &_vImageBuffer_GetSizeErr, frameworkHandle, "vImageBuffer_GetSize", "10.9")
 	registerSymbol(&_vImageBuffer_InitSymbol, &_vImageBuffer_InitErr, frameworkHandle, "vImageBuffer_Init", "10.9")
-	registerFunc(&_vImageBuffer_InitForCopyFromCVPixelBuffer, &_vImageBuffer_InitForCopyFromCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyFromCVPixelBuffer", "10.10")
-	registerFunc(&_vImageBuffer_InitForCopyToCVPixelBuffer, &_vImageBuffer_InitForCopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyToCVPixelBuffer", "10.10")
+	registerSymbol(&_vImageBuffer_InitForCopyFromCVPixelBufferSymbol, &_vImageBuffer_InitForCopyFromCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyFromCVPixelBuffer", "10.10")
+	registerSymbol(&_vImageBuffer_InitForCopyToCVPixelBufferSymbol, &_vImageBuffer_InitForCopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyToCVPixelBuffer", "10.10")
 	registerSymbol(&_vImageBuffer_InitWithCGImageSymbol, &_vImageBuffer_InitWithCGImageErr, frameworkHandle, "vImageBuffer_InitWithCGImage", "10.9")
-	registerFunc(&_vImageBuffer_InitWithCVPixelBuffer, &_vImageBuffer_InitWithCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitWithCVPixelBuffer", "10.10")
+	registerSymbol(&_vImageBuffer_InitWithCVPixelBufferSymbol, &_vImageBuffer_InitWithCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitWithCVPixelBuffer", "10.10")
 	registerSymbol(&_vImageByteSwap_Planar16USymbol, &_vImageByteSwap_Planar16UErr, frameworkHandle, "vImageByteSwap_Planar16U", "10.9")
 	registerSymbol(&_vImageCGImageFormat_GetComponentCountSymbol, &_vImageCGImageFormat_GetComponentCountErr, frameworkHandle, "vImageCGImageFormat_GetComponentCount", "10.9")
 	registerSymbol(&_vImageCGImageFormat_IsEqualSymbol, &_vImageCGImageFormat_IsEqualErr, frameworkHandle, "vImageCGImageFormat_IsEqual", "10.9")
-	registerFunc(&_vImageCVImageFormat_Copy, &_vImageCVImageFormat_CopyErr, frameworkHandle, "vImageCVImageFormat_Copy", "10.10")
-	registerFunc(&_vImageCVImageFormat_CopyChannelDescription, &_vImageCVImageFormat_CopyChannelDescriptionErr, frameworkHandle, "vImageCVImageFormat_CopyChannelDescription", "10.10")
-	registerFunc(&_vImageCVImageFormat_CopyConversionMatrix, &_vImageCVImageFormat_CopyConversionMatrixErr, frameworkHandle, "vImageCVImageFormat_CopyConversionMatrix", "10.10")
-	registerFunc(&_vImageCVImageFormat_Create, &_vImageCVImageFormat_CreateErr, frameworkHandle, "vImageCVImageFormat_Create", "10.10")
-	registerFunc(&_vImageCVImageFormat_CreateWithCVPixelBuffer, &_vImageCVImageFormat_CreateWithCVPixelBufferErr, frameworkHandle, "vImageCVImageFormat_CreateWithCVPixelBuffer", "10.10")
+	registerSymbol(&_vImageCVImageFormat_CopySymbol, &_vImageCVImageFormat_CopyErr, frameworkHandle, "vImageCVImageFormat_Copy", "10.10")
+	registerSymbol(&_vImageCVImageFormat_CopyChannelDescriptionSymbol, &_vImageCVImageFormat_CopyChannelDescriptionErr, frameworkHandle, "vImageCVImageFormat_CopyChannelDescription", "10.10")
+	registerSymbol(&_vImageCVImageFormat_CopyConversionMatrixSymbol, &_vImageCVImageFormat_CopyConversionMatrixErr, frameworkHandle, "vImageCVImageFormat_CopyConversionMatrix", "10.10")
+	registerSymbol(&_vImageCVImageFormat_CreateSymbol, &_vImageCVImageFormat_CreateErr, frameworkHandle, "vImageCVImageFormat_Create", "10.10")
+	registerSymbol(&_vImageCVImageFormat_CreateWithCVPixelBufferSymbol, &_vImageCVImageFormat_CreateWithCVPixelBufferErr, frameworkHandle, "vImageCVImageFormat_CreateWithCVPixelBuffer", "10.10")
 	registerSymbol(&_vImageCVImageFormat_GetAlphaHintSymbol, &_vImageCVImageFormat_GetAlphaHintErr, frameworkHandle, "vImageCVImageFormat_GetAlphaHint", "10.10")
 	registerSymbol(&_vImageCVImageFormat_GetChannelCountSymbol, &_vImageCVImageFormat_GetChannelCountErr, frameworkHandle, "vImageCVImageFormat_GetChannelCount", "10.10")
 	registerSymbol(&_vImageCVImageFormat_GetChannelDescriptionSymbol, &_vImageCVImageFormat_GetChannelDescriptionErr, frameworkHandle, "vImageCVImageFormat_GetChannelDescription", "10.10")
@@ -51637,11 +51908,11 @@ func init() {
 	registerSymbol(&_vImageCVImageFormat_GetConversionMatrixSymbol, &_vImageCVImageFormat_GetConversionMatrixErr, frameworkHandle, "vImageCVImageFormat_GetConversionMatrix", "10.10")
 	registerSymbol(&_vImageCVImageFormat_GetFormatCodeSymbol, &_vImageCVImageFormat_GetFormatCodeErr, frameworkHandle, "vImageCVImageFormat_GetFormatCode", "10.10")
 	registerSymbol(&_vImageCVImageFormat_GetUserDataSymbol, &_vImageCVImageFormat_GetUserDataErr, frameworkHandle, "vImageCVImageFormat_GetUserData", "10.10")
-	registerFunc(&_vImageCVImageFormat_Release, &_vImageCVImageFormat_ReleaseErr, frameworkHandle, "vImageCVImageFormat_Release", "10.10")
-	registerFunc(&_vImageCVImageFormat_Retain, &_vImageCVImageFormat_RetainErr, frameworkHandle, "vImageCVImageFormat_Retain", "10.10")
-	registerFunc(&_vImageCVImageFormat_SetAlphaHint, &_vImageCVImageFormat_SetAlphaHintErr, frameworkHandle, "vImageCVImageFormat_SetAlphaHint", "10.10")
-	registerFunc(&_vImageCVImageFormat_SetChromaSiting, &_vImageCVImageFormat_SetChromaSitingErr, frameworkHandle, "vImageCVImageFormat_SetChromaSiting", "10.10")
-	registerFunc(&_vImageCVImageFormat_SetColorSpace, &_vImageCVImageFormat_SetColorSpaceErr, frameworkHandle, "vImageCVImageFormat_SetColorSpace", "10.10")
+	registerSymbol(&_vImageCVImageFormat_ReleaseSymbol, &_vImageCVImageFormat_ReleaseErr, frameworkHandle, "vImageCVImageFormat_Release", "10.10")
+	registerSymbol(&_vImageCVImageFormat_RetainSymbol, &_vImageCVImageFormat_RetainErr, frameworkHandle, "vImageCVImageFormat_Retain", "10.10")
+	registerSymbol(&_vImageCVImageFormat_SetAlphaHintSymbol, &_vImageCVImageFormat_SetAlphaHintErr, frameworkHandle, "vImageCVImageFormat_SetAlphaHint", "10.10")
+	registerSymbol(&_vImageCVImageFormat_SetChromaSitingSymbol, &_vImageCVImageFormat_SetChromaSitingErr, frameworkHandle, "vImageCVImageFormat_SetChromaSiting", "10.10")
+	registerSymbol(&_vImageCVImageFormat_SetColorSpaceSymbol, &_vImageCVImageFormat_SetColorSpaceErr, frameworkHandle, "vImageCVImageFormat_SetColorSpace", "10.10")
 	registerFunc(&_vImageCVImageFormat_SetUserData, &_vImageCVImageFormat_SetUserDataErr, frameworkHandle, "vImageCVImageFormat_SetUserData", "10.10")
 	registerSymbol(&_vImageClipToAlpha_ARGB8888Symbol, &_vImageClipToAlpha_ARGB8888Err, frameworkHandle, "vImageClipToAlpha_ARGB8888", "10.4")
 	registerSymbol(&_vImageClipToAlpha_ARGBFFFFSymbol, &_vImageClipToAlpha_ARGBFFFFErr, frameworkHandle, "vImageClipToAlpha_ARGBFFFF", "10.4")
@@ -51738,7 +52009,7 @@ func init() {
 	registerSymbol(&_vImageConvert_ARGBFFFFtoPlanarFSymbol, &_vImageConvert_ARGBFFFFtoPlanarFErr, frameworkHandle, "vImageConvert_ARGBFFFFtoPlanarF", "10.3")
 	registerSymbol(&_vImageConvert_ARGBFFFFtoRGBFFFSymbol, &_vImageConvert_ARGBFFFFtoRGBFFFErr, frameworkHandle, "vImageConvert_ARGBFFFFtoRGBFFF", "10.9")
 	registerSymbol(&_vImageConvert_ARGBToYpCbCr_GenerateConversionSymbol, &_vImageConvert_ARGBToYpCbCr_GenerateConversionErr, frameworkHandle, "vImageConvert_ARGBToYpCbCr_GenerateConversion", "10.10")
-	registerFunc(&_vImageConvert_AnyToAny, &_vImageConvert_AnyToAnyErr, frameworkHandle, "vImageConvert_AnyToAny", "10.9")
+	registerSymbol(&_vImageConvert_AnyToAnySymbol, &_vImageConvert_AnyToAnyErr, frameworkHandle, "vImageConvert_AnyToAny", "10.9")
 	registerSymbol(&_vImageConvert_BGRA16UtoRGB16USymbol, &_vImageConvert_BGRA16UtoRGB16UErr, frameworkHandle, "vImageConvert_BGRA16UtoRGB16U", "10.9")
 	registerSymbol(&_vImageConvert_BGRA8888toRGB565Symbol, &_vImageConvert_BGRA8888toRGB565Err, frameworkHandle, "vImageConvert_BGRA8888toRGB565", "10.9")
 	registerSymbol(&_vImageConvert_BGRA8888toRGB565_ditheredSymbol, &_vImageConvert_BGRA8888toRGB565_ditheredErr, frameworkHandle, "vImageConvert_BGRA8888toRGB565_dithered", "10.9")
@@ -51840,18 +52111,18 @@ func init() {
 	registerSymbol(&_vImageConvert_XRGB8888ToPlanar8Symbol, &_vImageConvert_XRGB8888ToPlanar8Err, frameworkHandle, "vImageConvert_XRGB8888ToPlanar8", "10.9")
 	registerSymbol(&_vImageConvert_XRGBFFFFToPlanarFSymbol, &_vImageConvert_XRGBFFFFToPlanarFErr, frameworkHandle, "vImageConvert_XRGBFFFFToPlanarF", "10.9")
 	registerSymbol(&_vImageConvert_YpCbCrToARGB_GenerateConversionSymbol, &_vImageConvert_YpCbCrToARGB_GenerateConversionErr, frameworkHandle, "vImageConvert_YpCbCrToARGB_GenerateConversion", "10.10")
-	registerFunc(&_vImageConverter_CreateForCGToCVImageFormat, &_vImageConverter_CreateForCGToCVImageFormatErr, frameworkHandle, "vImageConverter_CreateForCGToCVImageFormat", "10.10")
-	registerFunc(&_vImageConverter_CreateForCVToCGImageFormat, &_vImageConverter_CreateForCVToCGImageFormatErr, frameworkHandle, "vImageConverter_CreateForCVToCGImageFormat", "10.10")
-	registerFunc(&_vImageConverter_CreateWithCGColorConversionInfo, &_vImageConverter_CreateWithCGColorConversionInfoErr, frameworkHandle, "vImageConverter_CreateWithCGColorConversionInfo", "11.0")
-	registerFunc(&_vImageConverter_CreateWithCGImageFormat, &_vImageConverter_CreateWithCGImageFormatErr, frameworkHandle, "vImageConverter_CreateWithCGImageFormat", "10.9")
-	registerFunc(&_vImageConverter_CreateWithColorSyncCodeFragment, &_vImageConverter_CreateWithColorSyncCodeFragmentErr, frameworkHandle, "vImageConverter_CreateWithColorSyncCodeFragment", "10.9")
-	registerFunc(&_vImageConverter_GetDestinationBufferOrder, &_vImageConverter_GetDestinationBufferOrderErr, frameworkHandle, "vImageConverter_GetDestinationBufferOrder", "10.10")
-	registerFunc(&_vImageConverter_GetNumberOfDestinationBuffers, &_vImageConverter_GetNumberOfDestinationBuffersErr, frameworkHandle, "vImageConverter_GetNumberOfDestinationBuffers", "10.10")
-	registerFunc(&_vImageConverter_GetNumberOfSourceBuffers, &_vImageConverter_GetNumberOfSourceBuffersErr, frameworkHandle, "vImageConverter_GetNumberOfSourceBuffers", "10.10")
-	registerFunc(&_vImageConverter_GetSourceBufferOrder, &_vImageConverter_GetSourceBufferOrderErr, frameworkHandle, "vImageConverter_GetSourceBufferOrder", "10.10")
-	registerFunc(&_vImageConverter_MustOperateOutOfPlace, &_vImageConverter_MustOperateOutOfPlaceErr, frameworkHandle, "vImageConverter_MustOperateOutOfPlace", "10.9")
-	registerFunc(&_vImageConverter_Release, &_vImageConverter_ReleaseErr, frameworkHandle, "vImageConverter_Release", "10.9")
-	registerFunc(&_vImageConverter_Retain, &_vImageConverter_RetainErr, frameworkHandle, "vImageConverter_Retain", "10.9")
+	registerSymbol(&_vImageConverter_CreateForCGToCVImageFormatSymbol, &_vImageConverter_CreateForCGToCVImageFormatErr, frameworkHandle, "vImageConverter_CreateForCGToCVImageFormat", "10.10")
+	registerSymbol(&_vImageConverter_CreateForCVToCGImageFormatSymbol, &_vImageConverter_CreateForCVToCGImageFormatErr, frameworkHandle, "vImageConverter_CreateForCVToCGImageFormat", "10.10")
+	registerSymbol(&_vImageConverter_CreateWithCGColorConversionInfoSymbol, &_vImageConverter_CreateWithCGColorConversionInfoErr, frameworkHandle, "vImageConverter_CreateWithCGColorConversionInfo", "11.0")
+	registerSymbol(&_vImageConverter_CreateWithCGImageFormatSymbol, &_vImageConverter_CreateWithCGImageFormatErr, frameworkHandle, "vImageConverter_CreateWithCGImageFormat", "10.9")
+	registerSymbol(&_vImageConverter_CreateWithColorSyncCodeFragmentSymbol, &_vImageConverter_CreateWithColorSyncCodeFragmentErr, frameworkHandle, "vImageConverter_CreateWithColorSyncCodeFragment", "10.9")
+	registerSymbol(&_vImageConverter_GetDestinationBufferOrderSymbol, &_vImageConverter_GetDestinationBufferOrderErr, frameworkHandle, "vImageConverter_GetDestinationBufferOrder", "10.10")
+	registerSymbol(&_vImageConverter_GetNumberOfDestinationBuffersSymbol, &_vImageConverter_GetNumberOfDestinationBuffersErr, frameworkHandle, "vImageConverter_GetNumberOfDestinationBuffers", "10.10")
+	registerSymbol(&_vImageConverter_GetNumberOfSourceBuffersSymbol, &_vImageConverter_GetNumberOfSourceBuffersErr, frameworkHandle, "vImageConverter_GetNumberOfSourceBuffers", "10.10")
+	registerSymbol(&_vImageConverter_GetSourceBufferOrderSymbol, &_vImageConverter_GetSourceBufferOrderErr, frameworkHandle, "vImageConverter_GetSourceBufferOrder", "10.10")
+	registerSymbol(&_vImageConverter_MustOperateOutOfPlaceSymbol, &_vImageConverter_MustOperateOutOfPlaceErr, frameworkHandle, "vImageConverter_MustOperateOutOfPlace", "10.9")
+	registerSymbol(&_vImageConverter_ReleaseSymbol, &_vImageConverter_ReleaseErr, frameworkHandle, "vImageConverter_Release", "10.9")
+	registerSymbol(&_vImageConverter_RetainSymbol, &_vImageConverter_RetainErr, frameworkHandle, "vImageConverter_Retain", "10.9")
 	registerFunc(&_vImageConvolveFloatKernel_ARGB8888, &_vImageConvolveFloatKernel_ARGB8888Err, frameworkHandle, "vImageConvolveFloatKernel_ARGB8888", "14.0")
 	registerFunc(&_vImageConvolveMultiKernel_ARGB8888, &_vImageConvolveMultiKernel_ARGB8888Err, frameworkHandle, "vImageConvolveMultiKernel_ARGB8888", "10.4")
 	registerFunc(&_vImageConvolveMultiKernel_ARGBFFFF, &_vImageConvolveMultiKernel_ARGBFFFFErr, frameworkHandle, "vImageConvolveMultiKernel_ARGBFFFF", "10.4")
@@ -51986,11 +52257,11 @@ func init() {
 	registerSymbol(&_vImageMin_ARGBFFFFSymbol, &_vImageMin_ARGBFFFFErr, frameworkHandle, "vImageMin_ARGBFFFF", "10.3")
 	registerSymbol(&_vImageMin_Planar8Symbol, &_vImageMin_Planar8Err, frameworkHandle, "vImageMin_Planar8", "10.3")
 	registerSymbol(&_vImageMin_PlanarFSymbol, &_vImageMin_PlanarFErr, frameworkHandle, "vImageMin_PlanarF", "10.3")
-	registerFunc(&_vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12, &_vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12Err, frameworkHandle, "vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12", "10.9")
-	registerFunc(&_vImageMultiDimensionalInterpolatedLookupTable_PlanarF, &_vImageMultiDimensionalInterpolatedLookupTable_PlanarFErr, frameworkHandle, "vImageMultiDimensionalInterpolatedLookupTable_PlanarF", "10.9")
+	registerSymbol(&_vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12Symbol, &_vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12Err, frameworkHandle, "vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12", "10.9")
+	registerSymbol(&_vImageMultiDimensionalInterpolatedLookupTable_PlanarFSymbol, &_vImageMultiDimensionalInterpolatedLookupTable_PlanarFErr, frameworkHandle, "vImageMultiDimensionalInterpolatedLookupTable_PlanarF", "10.9")
 	registerFunc(&_vImageMultidimensionalTable_Create, &_vImageMultidimensionalTable_CreateErr, frameworkHandle, "vImageMultidimensionalTable_Create", "10.9")
-	registerFunc(&_vImageMultidimensionalTable_Release, &_vImageMultidimensionalTable_ReleaseErr, frameworkHandle, "vImageMultidimensionalTable_Release", "10.9")
-	registerFunc(&_vImageMultidimensionalTable_Retain, &_vImageMultidimensionalTable_RetainErr, frameworkHandle, "vImageMultidimensionalTable_Retain", "10.9")
+	registerSymbol(&_vImageMultidimensionalTable_ReleaseSymbol, &_vImageMultidimensionalTable_ReleaseErr, frameworkHandle, "vImageMultidimensionalTable_Release", "10.9")
+	registerSymbol(&_vImageMultidimensionalTable_RetainSymbol, &_vImageMultidimensionalTable_RetainErr, frameworkHandle, "vImageMultidimensionalTable_Retain", "10.9")
 	registerFunc(&_vImageNewResamplingFilter, &_vImageNewResamplingFilterErr, frameworkHandle, "vImageNewResamplingFilter", "10.3")
 	registerFunc(&_vImageNewResamplingFilterForFunctionUsingBuffer, &_vImageNewResamplingFilterForFunctionUsingBufferErr, frameworkHandle, "vImageNewResamplingFilterForFunctionUsingBuffer", "10.3")
 	registerFunc(&_vImageOverwriteChannelsWithPixel_ARGB16U, &_vImageOverwriteChannelsWithPixel_ARGB16UErr, frameworkHandle, "vImageOverwriteChannelsWithPixel_ARGB16U", "10.9")
