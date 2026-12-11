@@ -17,6 +17,15 @@
 //
 //   - [OSBlock]: A block that takes no arguments and returns no value.
 //   - [OSFunction]: A pointer to a function.
+//   - [OSRelease]
+//   - [OSRetain]
+//
+// # Functions
+//
+//   - [OSLockdownModeEnabled]
+//   - [OSSecurityConfigGet]
+//   - [OSSecurityConfigGetForProc]
+//   - [OSSecurityConfigGetForTask]
 //
 // # Enumerations
 //
@@ -46,7 +55,7 @@ import (
 // dylib fallback, which covers C-API frameworks that are not in the dyld
 // shared cache as bundles.
 var frameworkPaths = []string{
-	"/usr/lib/system/libsystem_trace.dylib",
+	"/usr/lib/libSystem.B.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.
