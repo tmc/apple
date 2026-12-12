@@ -22,6 +22,7 @@ type Writer struct {
 	alg    Algorithm
 	stream cStream
 	outBuf []byte
+	err    error
 	closed bool
 }
 
@@ -58,10 +59,22 @@ func (w *Writer) Write(p []byte) (int, error) {
 	if w == nil || w.closed {
 		return 0, ErrClosed
 	}
+	if w.err != nil {
+		return 0, w.err
+	}
+	n, err := w.write(p)
+	w.err = err
+	return n, err
+}
+
+func (w *Writer) write(p []byte) (int, error) {
 	if len(p) == 0 {
 		return 0, nil
 	}
 
+	var pin runtime.Pinner
+	pin.Pin(&p[0])
+	defer pin.Unpin()
 	offset := 0
 	for offset < len(p) {
 		rem := len(p) - offset
@@ -79,7 +92,7 @@ func (w *Writer) Write(p []byte) (int, error) {
 		offset += consumed
 
 		if produced > 0 {
-			if _, err := w.w.Write(w.outBuf[:produced]); err != nil {
+			if err := w.writeOutput(produced); err != nil {
 				return offset, fmt.Errorf("compression: write %s output: %w", w.alg, err)
 			}
 		}
@@ -93,6 +106,14 @@ func (w *Writer) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
+func (w *Writer) writeOutput(size int) error {
+	n, err := w.w.Write(w.outBuf[:size])
+	if err == nil && n != size {
+		return io.ErrShortWrite
+	}
+	return err
+}
+
 // Close flushes any buffered compressed data, writes the end-of-stream marker,
 // and frees native stream resources. It does not close the underlying writer.
 // Close is idempotent.
@@ -102,6 +123,9 @@ func (w *Writer) Close() error {
 	}
 	w.closed = true
 	defer fnStreamDestroy(&w.stream)
+	if w.err != nil {
+		return w.err
+	}
 
 	for {
 		w.stream.srcPtr = 0
@@ -114,7 +138,7 @@ func (w *Writer) Close() error {
 
 		produced := len(w.outBuf) - int(w.stream.dstSize)
 		if produced > 0 {
-			if _, err := w.w.Write(w.outBuf[:produced]); err != nil {
+			if err := w.writeOutput(produced); err != nil {
 				return fmt.Errorf("compression: flush %s output: %w", w.alg, err)
 			}
 		}
@@ -145,7 +169,7 @@ type Reader struct {
 	inBuf  []byte
 	inPos  int
 	inLen  int
-	srcEOF bool
+	srcErr error
 	eof    bool
 	closed bool
 }
@@ -190,16 +214,26 @@ func (r *Reader) Read(p []byte) (int, error) {
 		return 0, nil
 	}
 
+	var pin runtime.Pinner
+	pin.Pin(&p[0])
+	defer pin.Unpin()
 	for {
-		if r.inPos == r.inLen && !r.srcEOF {
+		if r.inPos == r.inLen && r.srcErr == nil {
 			n, err := r.r.Read(r.inBuf)
+			if n == 0 && err == nil {
+				return 0, nil
+			}
 			r.inPos = 0
 			r.inLen = n
-			if err == io.EOF {
-				r.srcEOF = true
-			} else if err != nil {
-				return 0, fmt.Errorf("compression: read %s input: %w", r.alg, err)
+			// A reader may return data and an error together. Drain the
+			// decoder before reporting the error.
+			if err != nil && err != io.EOF {
+				err = fmt.Errorf("compression: read %s input: %w", r.alg, err)
+				if n == 0 {
+					return 0, err
+				}
 			}
+			r.srcErr = err
 		}
 
 		avail := r.inLen - r.inPos
@@ -214,7 +248,7 @@ func (r *Reader) Read(p []byte) (int, error) {
 		r.stream.dstSize = uintptr(len(p))
 
 		var flags int32
-		if r.srcEOF {
+		if r.srcErr != nil {
 			flags = streamFinalize
 		}
 
@@ -226,6 +260,10 @@ func (r *Reader) Read(p []byte) (int, error) {
 		consumed := avail - int(r.stream.srcSize)
 		r.inPos += consumed
 
+		if r.srcErr != nil && r.srcErr != io.EOF && (st != statusOK || produced == 0 && consumed == 0) {
+			r.eof = true
+			return produced, r.srcErr
+		}
 		switch st {
 		case statusEnd:
 			r.eof = true
@@ -239,7 +277,7 @@ func (r *Reader) Read(p []byte) (int, error) {
 			if produced > 0 {
 				return produced, nil
 			}
-			if consumed == 0 && r.srcEOF && r.inPos == r.inLen {
+			if consumed == 0 && r.srcErr != nil {
 				return 0, fmt.Errorf("compression: decode %s stream: %w", r.alg, io.ErrUnexpectedEOF)
 			}
 		default:

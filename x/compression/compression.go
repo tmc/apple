@@ -106,7 +106,8 @@ const (
 // cStream mirrors C's compression_stream struct layout on 64-bit Darwin.
 // Pointer fields are stored as uintptr so Go's GC never scans C-mutated
 // end-of-slice pointers or C-allocated opaque state pointers; callers keep
-// backing Go slices alive with runtime.KeepAlive across C calls.
+// internal buffers alive across C calls. Pin caller buffers before converting
+// their addresses to uintptr: KeepAlive alone cannot prevent stack moves.
 type cStream struct {
 	dstPtr  uintptr
 	dstSize uintptr
@@ -232,6 +233,9 @@ func Decode(alg Algorithm, src []byte) ([]byte, error) {
 }
 
 func decodeStream(alg Algorithm, src []byte) ([]byte, error) {
+	var pin runtime.Pinner
+	pin.Pin(&src[0])
+	defer pin.Unpin()
 	var s cStream
 	if fnStreamInit(&s, streamOpDecode, uint32(alg)) != statusOK {
 		return nil, fmt.Errorf("compression: init %s decoder: %w", alg, ErrFailed)
