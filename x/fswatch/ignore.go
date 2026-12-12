@@ -141,30 +141,9 @@ func (r ignoreRule) matches(rel string) bool {
 		return false
 	}
 
-	// Unanchored rule: matches any path component (or descendant for dirOnly/prefix).
-	if strings.Contains(r.pattern, "**") {
-		if matchGlob(r.pattern, rel) {
-			return true
-		}
-		if r.dirOnly {
-			return matchAncestor(r.pattern, rel)
-		}
-		return false
-	}
-
-	parts := strings.Split(rel, "/")
-	if r.dirOnly {
-		for _, part := range parts {
-			if matched, _ := path.Match(r.pattern, part); matched {
-				return true
-			}
-		}
-		return false
-	}
-
-	// Non-dirOnly unanchored rule matches basename or any ancestor directory name
-	// so e.g. "node_modules" ignores "node_modules/pkg/index.js".
-	for _, part := range parts {
+	// Unanchored patterns match any component. Repeated stars in a
+	// basename like "**.tmp" have the same meaning as a single star.
+	for _, part := range strings.Split(rel, "/") {
 		if matched, _ := path.Match(r.pattern, part); matched {
 			return true
 		}
