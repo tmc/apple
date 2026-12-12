@@ -171,26 +171,52 @@ func SanitizeProgram(m *Model) {
 	}
 	prog := m.MLProgram
 
-	fnNames := newNameSanitizer()
-	renamedFuncs := make(map[string]*Function, len(prog.Functions))
-	var mainVars map[string]string
-	for _, fname := range sortedKeys(prog.Functions) {
-		fn := prog.Functions[fname]
+	// Reserve valid names first. For example, converting "a/b" must not
+	// take "a_b" away from a later function or variable.
+	names := sortedKeys(prog.Functions)
+	fnNames := sanitizedNames(names)
+	descriptions := make(map[string]*FunctionDescription, len(m.Description.Functions))
+	for i := range m.Description.Functions {
+		desc := &m.Description.Functions[i]
+		descriptions[desc.Name] = desc
+	}
+	renamed := make(map[string]*Function, len(names))
+	for _, name := range names {
+		fn := prog.Functions[name]
+		renamed[fnNames[name]] = fn
 		vars := sanitizeFunctionVars(fn)
-		if fname == "main" {
-			mainVars = vars
+		if name == "main" {
+			renameFeatures(m.Description.Inputs, vars)
+			renameFeatures(m.Description.Outputs, vars)
+			renameFeatures(m.Description.States, vars)
 		}
-		renamedFuncs[fnNames.sanitize(fname)] = fn
+		if desc := descriptions[name]; desc != nil {
+			desc.Name = fnNames[name]
+			renameFeatures(desc.Inputs, vars)
+			renameFeatures(desc.Outputs, vars)
+			renameFeatures(desc.States, vars)
+		}
 	}
-	prog.Functions = renamedFuncs
+	if name, ok := fnNames[m.Description.DefaultFunctionName]; ok && m.Description.DefaultFunctionName != "" {
+		m.Description.DefaultFunctionName = name
+	}
+	prog.Functions = renamed
+}
 
-	// The description names the main function's boundary vars; rename them
-	// the same way or the compiled model loses its inputs and outputs.
-	if mainVars != nil {
-		renameFeatures(m.Description.Inputs, mainVars)
-		renameFeatures(m.Description.Outputs, mainVars)
-		renameFeatures(m.Description.States, mainVars)
+func sanitizedNames(names []string) map[string]string {
+	s := newNameSanitizer()
+	for _, name := range names {
+		if validMILName(name) {
+			s.seen[name] = true
+		}
 	}
+	renames := make(map[string]string, len(names))
+	for _, name := range names {
+		if _, ok := renames[name]; !ok {
+			renames[name] = s.sanitize(name)
+		}
+	}
+	return renames
 }
 
 func renameFeatures(feats []FeatureDescription, renames map[string]string) {
@@ -207,43 +233,42 @@ func sanitizeFunctionVars(fn *Function) map[string]string {
 	if fn == nil {
 		return nil
 	}
-	s := newNameSanitizer()
-	renames := make(map[string]string)
-	for i := range fn.Inputs {
-		old := fn.Inputs[i].Name
-		fn.Inputs[i].Name = s.sanitize(old)
-		renames[old] = fn.Inputs[i].Name
+	var defs []*NamedValueType
+	add := func(values []NamedValueType) {
+		for i := range values {
+			defs = append(defs, &values[i])
+		}
 	}
-	for _, bname := range sortedKeys(fn.BlockSpecializations) {
-		blk := fn.BlockSpecializations[bname]
-		sanitizeBlockDefs(blk, s, renames)
-		// References are resolved only after every definition is renamed so
-		// that a forward reference inside a nested block still resolves.
+	add(fn.Inputs)
+	for _, name := range sortedKeys(fn.BlockSpecializations) {
+		walkBlockDefs(fn.BlockSpecializations[name], add)
+	}
+	names := make([]string, len(defs))
+	for i, def := range defs {
+		names[i] = def.Name
+	}
+	renames := sanitizedNames(names)
+	for i, def := range defs {
+		def.Name = renames[names[i]]
+	}
+	for _, blk := range fn.BlockSpecializations {
 		rewriteBlockRefs(blk, renames)
 	}
 	return renames
 }
 
-func sanitizeBlockDefs(blk *Block, s *nameSanitizer, renames map[string]string) {
+func walkBlockDefs(blk *Block, add func([]NamedValueType)) {
 	if blk == nil {
 		return
 	}
-	for i := range blk.Inputs {
-		old := blk.Inputs[i].Name
-		blk.Inputs[i].Name = s.sanitize(old)
-		renames[old] = blk.Inputs[i].Name
-	}
+	add(blk.Inputs)
 	for _, op := range blk.Operations {
 		if op == nil {
 			continue
 		}
-		for i := range op.Outputs {
-			old := op.Outputs[i].Name
-			op.Outputs[i].Name = s.sanitize(old)
-			renames[old] = op.Outputs[i].Name
-		}
+		add(op.Outputs)
 		for _, nested := range op.Blocks {
-			sanitizeBlockDefs(nested, s, renames)
+			walkBlockDefs(nested, add)
 		}
 	}
 }

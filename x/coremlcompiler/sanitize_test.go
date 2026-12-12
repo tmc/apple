@@ -91,3 +91,25 @@ func TestSanitizeProgramRewritesNamesAndDescription(t *testing.T) {
 		t.Errorf("op input reference not renamed:\n%s", text)
 	}
 }
+
+func TestSanitizeFunctionCollision(t *testing.T) {
+	m := badNameModel()
+	fn := m.MLProgram.Functions["main"]
+	other := badNameModel().MLProgram.Functions["main"]
+	m.MLProgram.Functions = map[string]*Function{"run/0": fn, "run_0": other}
+	m.Description = ModelDescription{
+		DefaultFunctionName: "run/0",
+		Functions: []FunctionDescription{
+			{Name: "run/0", Inputs: m.Description.Inputs, Outputs: m.Description.Outputs},
+			{Name: "run_0"},
+		},
+	}
+	SanitizeProgram(m)
+	if len(m.MLProgram.Functions) != 2 || m.MLProgram.Functions["run_0"] != other || m.MLProgram.Functions[m.Description.DefaultFunctionName] != fn {
+		t.Fatalf("lost function after renaming: %v, default %q", m.MLProgram.Functions, m.Description.DefaultFunctionName)
+	}
+	d := m.Description.Functions[0]
+	if d.Name != m.Description.DefaultFunctionName || d.Inputs[0].Name != fn.Inputs[0].Name || d.Outputs[0].Name != fn.BlockSpecializations[fn.OpSet].Outputs[0] {
+		t.Fatalf("description no longer matches function: %+v", d)
+	}
+}
