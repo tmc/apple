@@ -49,7 +49,7 @@ func TestLiveVMLifecycleAndZeroAllocs(t *testing.T) {
 	requireLiveVM(t)
 
 	pageSize := uintptr(os.Getpagesize())
-	uva, err := AllocateMemory(pageSize, uint64(hypervisor.HVAllocateDefault))
+	uva, err := AllocateMemory(pageSize, hypervisor.HVAllocateDefault)
 	if err != nil {
 		t.Fatalf("AllocateMemory() = %v", err)
 	}
@@ -64,7 +64,7 @@ func TestLiveVMLifecycleAndZeroAllocs(t *testing.T) {
 	binary.LittleEndian.PutUint32(mem[0:4], 0xd4000002)
 
 	const guestIPA uint64 = 0x10000
-	if err := MapMemory(uva, guestIPA, pageSize, uint64(hypervisor.HVMemoryRead|hypervisor.HVMemoryExec)); err != nil {
+	if err := MapMemory(uva, guestIPA, pageSize, hypervisor.HVMemoryRead|hypervisor.HVMemoryExec); err != nil {
 		t.Fatalf("MapMemory() = %v", err)
 	}
 	defer func() {
