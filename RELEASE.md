@@ -1,5 +1,66 @@
 # Release notes
 
+## v0.6.23
+
+### Kernel ABI, layout, and enum hardening (`kernel`)
+
+- **Array-typedef decay & full SDK layout audit:** Fixes `Uuid_parse`
+  (`Uuid_string_t` `[37]byte` parameter decay) and chained/macro-extent array
+  typedefs, verifies all 613/613 `kernel` struct layouts against the SDK
+  (`layout_gen_test.go`, 0 mismatches), recovers 77/83 all-zero enum blocks,
+  and adds `functions_audit_test.go` plus `FuzzUuidParseUnparse`.
+
+### Hypervisor ergonomics & entitlement self-signing (`x/hvfkit`, `x/appletest`)
+
+- **`x/hvfkit`:** Drops the private `purego` `osRelease` helper in favor of
+  `hypervisor.OSRelease`, removes hot-path closure allocations via direct
+  `checkReturn` (`%w` `HVReturn` wrapping), wires zero-alloc
+  `GetReg`/`GetSysReg`, adds batched `SaveGPRegs`/`LoadGPRegs`/`SaveFPRegs`/
+  `LoadFPRegs`, and adds an entitlement-gated live VM + `0 allocs/op` test.
+- **`x/appletest`:** Adds a stdlib + `x/codesign` `TestMain` helper
+  (`RunWithEntitlements`, `HasEntitlement`, `Plist`) that ad-hoc signs a
+  temporary copy of the test executable so `go test ./hypervisor ./x/hvfkit`
+  runs live entitled VM tests out of the box.
+
+### `x/*` bug fixes and lifecycle hardening
+
+- **`x/ondeviceasr`:** Serializes audio append/end/teardown against `Close`,
+  retains streaming `SFSpeechRecognitionTask` handles across cancellation,
+  honors PCM stride and WAV frame validation, and handles cancellation and
+  Unicode keyword boundaries.
+- **`x/plist`:** Propagates XML write errors, rejects numeric overflow and
+  unsupported conversions in `Marshal`/`Unmarshal`, widens binary date
+  encoding beyond `time.Duration` limits, and preserves signed zero, large
+  floats, and typed values across XML/JSON/binary round-trips.
+- **`x/duplexaudio`:** Aligns `AudioBufferList` storage for `-race`/`checkptr`
+  in `deviceChannels` and serializes engine shutdown and restart.
+- **`x/compression`:** Pins buffers across FFI calls and propagates stream
+  errors.
+- **`x/fswatch`:** Matches unanchored globs against each path component.
+- **`x/coremlcompiler`:** Reserves existing identifiers during MIL program
+  sanitization so renamed symbols never collide or leave `ModelDescription`
+  references stale.
+
+### Offline fuzzing coverage and examples
+
+- **Zero-dependency stdlib fuzzers:** Adds `testing.F` fuzz suites across
+  `kernel`, `x/coremlcompiler`, `x/coremlconfig`, `x/coremlruntime`, `x/ane`,
+  `x/ane/mil`, `x/vzkit/network`, `x/compression`, `x/duplexaudio`, `x/ossync`,
+  `x/ondeviceasr`, `x/audiocodec`, `x/metalcache`, and `x/xpctensor`.
+- **Examples:** Adds `examples/networkextension/networkrelay-tailnet-demo`
+  with dry-run `save`/`remove` defaults; propagates stream errors in
+  `examples/speech/live-dictation` and validates `-n` in
+  `examples/soundanalysis/listen`.
+
+### Notes for maintainers
+
+Verified with `GOWORK=off`: full non-worktree `go test -run='^$'`, plain
+auto-signed `go test ./x/appletest ./hypervisor ./x/hvfkit` (0 skips,
+0 allocs/op on all hot-path calls), `-race` tests across `kernel`,
+`x/ondeviceasr`, `x/plist`, `x/duplexaudio`, `x/compression`, `x/fswatch`,
+`x/coremlcompiler`, `x/ane/mil`, and `x/vzkit/network`, and fuzz passes on
+`FuzzUuidParseUnparse`, `FuzzParse`, and all 13 ANE/CoreML fuzz targets.
+
 ## v0.6.22
 
 ### Hypervisor, Kernel FFI, and `internal/appleffi`
