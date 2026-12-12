@@ -229,39 +229,29 @@ func DestroyVM() error {
 
 // MapMemory maps host memory into guest physical memory.
 func MapMemory(addr unsafe.Pointer, ipa uint64, size uintptr, flags uint64) error {
-	return call("hv_vm_map", func() hypervisor.HVReturn {
-		return hypervisor.HVVmMap(addr, ipa, size, hypervisor.HVMemoryFlags(flags))
-	})
+	return checkReturn("hv_vm_map", hypervisor.HVVmMap(addr, ipa, size, hypervisor.HVMemoryFlags(flags)))
 }
 
 // UnmapMemory removes a guest physical memory mapping.
 func UnmapMemory(ipa uint64, size uintptr) error {
-	return call("hv_vm_unmap", func() hypervisor.HVReturn {
-		return hypervisor.HVVmUnmap(ipa, size)
-	})
+	return checkReturn("hv_vm_unmap", hypervisor.HVVmUnmap(ipa, size))
 }
 
 // AllocateMemory allocates Hypervisor.framework-owned memory.
 func AllocateMemory(size uintptr, flags uint64) (unsafe.Pointer, error) {
 	var addr unsafe.Pointer
-	err := call("hv_vm_allocate", func() hypervisor.HVReturn {
-		return hypervisor.HVVmAllocate(unsafe.Pointer(&addr), size, hypervisor.HVAllocateFlags(flags))
-	})
+	err := checkReturn("hv_vm_allocate", hypervisor.HVVmAllocate(unsafe.Pointer(&addr), size, hypervisor.HVAllocateFlags(flags)))
 	return addr, err
 }
 
 // DeallocateMemory releases Hypervisor.framework-owned memory.
 func DeallocateMemory(addr unsafe.Pointer, size uintptr) error {
-	return call("hv_vm_deallocate", func() hypervisor.HVReturn {
-		return hypervisor.HVVmDeallocate(addr, size)
-	})
+	return checkReturn("hv_vm_deallocate", hypervisor.HVVmDeallocate(addr, size))
 }
 
 // ProtectMemory changes guest physical memory permissions.
 func ProtectMemory(ipa uint64, size uintptr, flags uint64) error {
-	return call("hv_vm_protect", func() hypervisor.HVReturn {
-		return hypervisor.HVVmProtect(ipa, size, hypervisor.HVMemoryFlags(flags))
-	})
+	return checkReturn("hv_vm_protect", hypervisor.HVVmProtect(ipa, size, hypervisor.HVMemoryFlags(flags)))
 }
 
 // NewVCPUConfig creates a Hypervisor.framework vCPU configuration.
@@ -317,131 +307,117 @@ func CreateVCPU(config *VCPUConfig) (*VCPU, error) {
 
 // DestroyVCPU destroys a vCPU.
 func DestroyVCPU(id hypervisor.HVVCPU) error {
-	return call("hv_vcpu_destroy", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUDestroy(id)
-	})
+	return checkReturn("hv_vcpu_destroy", hypervisor.HVVCPUDestroy(id))
 }
 
 // RunVCPU enters a vCPU until the next exit.
 func RunVCPU(id hypervisor.HVVCPU) error {
-	return call("hv_vcpu_run", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPURun(id)
-	})
+	return checkReturn("hv_vcpu_run", hypervisor.HVVCPURun(id))
 }
 
 // ExitVCPUs requests exits from the supplied vCPUs.
 func ExitVCPUs(ids []hypervisor.HVVCPU) error {
-	return call("hv_vcpus_exit", func() hypervisor.HVReturn {
-		if len(ids) == 0 {
-			return hypervisor.HVVcpusExit(nil, 0)
-		}
-		return hypervisor.HVVcpusExit(&ids[0], uint32(len(ids)))
-	})
+	if len(ids) == 0 {
+		return checkReturn("hv_vcpus_exit", hypervisor.HVVcpusExit(nil, 0))
+	}
+	return checkReturn("hv_vcpus_exit", hypervisor.HVVcpusExit(&ids[0], uint32(len(ids))))
 }
 
 // GetExecTime returns the time a vCPU has spent executing.
 func GetExecTime(vcpu hypervisor.HVVCPU) (uint64, error) {
 	var tm uint64
-	err := call("hv_vcpu_get_exec_time", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUGetExecTime(vcpu, &tm)
-	})
+	err := checkReturn("hv_vcpu_get_exec_time", hypervisor.HVVCPUGetExecTime(vcpu, &tm))
 	return tm, err
 }
 
 // GetPendingInterrupt reports whether an interrupt type is pending.
 func GetPendingInterrupt(vcpu hypervisor.HVVCPU, typ hypervisor.HVInterruptType) (bool, error) {
 	var pending bool
-	err := call("hv_vcpu_get_pending_interrupt", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUGetPendingInterrupt(vcpu, typ, &pending)
-	})
+	err := checkReturn("hv_vcpu_get_pending_interrupt", hypervisor.HVVCPUGetPendingInterrupt(vcpu, typ, &pending))
 	return pending, err
 }
 
 // SetPendingInterrupt changes whether an interrupt type is pending.
 func SetPendingInterrupt(vcpu hypervisor.HVVCPU, typ hypervisor.HVInterruptType, pending bool) error {
-	return call("hv_vcpu_set_pending_interrupt", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUSetPendingInterrupt(vcpu, typ, pending)
-	})
+	return checkReturn("hv_vcpu_set_pending_interrupt", hypervisor.HVVCPUSetPendingInterrupt(vcpu, typ, pending))
 }
 
-// GetReg reads a general-purpose vCPU register.
+// GetReg reads a general-purpose vCPU register without heap-allocating.
 func GetReg(vcpu hypervisor.HVVCPU, reg hypervisor.HVReg) (uint64, error) {
-	var value uint64
-	err := call("hv_vcpu_get_reg", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUGetReg(vcpu, reg, &value)
-	})
-	return value, err
+	value, ret := hypervisor.GetReg(vcpu, reg)
+	return value, checkReturn("hv_vcpu_get_reg", ret)
 }
 
 // SetReg writes a general-purpose vCPU register.
 func SetReg(vcpu hypervisor.HVVCPU, reg hypervisor.HVReg, value uint64) error {
-	return call("hv_vcpu_set_reg", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUSetReg(vcpu, reg, value)
-	})
+	return checkReturn("hv_vcpu_set_reg", hypervisor.HVVCPUSetReg(vcpu, reg, value))
 }
 
-// GetSysReg reads a vCPU system register.
+// GetSysReg reads a vCPU system register without heap-allocating.
 func GetSysReg(vcpu hypervisor.HVVCPU, reg hypervisor.HVSysReg) (uint64, error) {
-	var value uint64
-	err := call("hv_vcpu_get_sys_reg", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUGetSysReg(vcpu, reg, &value)
-	})
-	return value, err
+	value, ret := hypervisor.GetSysReg(vcpu, reg)
+	return value, checkReturn("hv_vcpu_get_sys_reg", ret)
 }
 
 // SetSysReg writes a vCPU system register.
 func SetSysReg(vcpu hypervisor.HVVCPU, reg hypervisor.HVSysReg, value uint64) error {
-	return call("hv_vcpu_set_sys_reg", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUSetSysReg(vcpu, reg, value)
-	})
+	return checkReturn("hv_vcpu_set_sys_reg", hypervisor.HVVCPUSetSysReg(vcpu, reg, value))
 }
 
 // GetSIMDFPReg reads a SIMD/FP register.
 func GetSIMDFPReg(vcpu hypervisor.HVVCPU, reg hypervisor.HVSIMDFPReg) ([16]byte, error) {
 	var value [16]byte
-	err := call("hv_vcpu_get_simd_fp_reg", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUGetSIMDFPReg(vcpu, reg, &value)
-	})
+	err := checkReturn("hv_vcpu_get_simd_fp_reg", hypervisor.HVVCPUGetSIMDFPReg(vcpu, reg, &value))
 	return value, err
 }
 
 // SetSIMDFPReg writes a SIMD/FP register.
 func SetSIMDFPReg(vcpu hypervisor.HVVCPU, reg hypervisor.HVSIMDFPReg, value [16]byte) error {
-	return call("hv_vcpu_set_simd_fp_reg", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUSetSIMDFPReg(vcpu, reg, value)
-	})
+	return checkReturn("hv_vcpu_set_simd_fp_reg", hypervisor.HVVCPUSetSIMDFPReg(vcpu, reg, value))
+}
+
+// SaveGPRegs reads general-purpose registers X0..X30 into regs in a single transition.
+func SaveGPRegs(vcpu hypervisor.HVVCPU, regs *[31]uint64) error {
+	return checkReturn("hv_vcpu_save_gp_regs", hypervisor.SaveGPRegs(vcpu, regs))
+}
+
+// LoadGPRegs writes general-purpose registers X0..X30 from regs in a single transition.
+func LoadGPRegs(vcpu hypervisor.HVVCPU, regs *[31]uint64) error {
+	return checkReturn("hv_vcpu_load_gp_regs", hypervisor.LoadGPRegs(vcpu, regs))
+}
+
+// SaveFPRegs reads FPSR, FPCR, and Q0..Q31 into state in a single transition.
+func SaveFPRegs(vcpu hypervisor.HVVCPU, state *hypervisor.FPState) error {
+	return checkReturn("hv_vcpu_save_fp_regs", hypervisor.SaveFPRegs(vcpu, state))
+}
+
+// LoadFPRegs writes FPSR, FPCR, and Q0..Q31 from state in a single transition.
+func LoadFPRegs(vcpu hypervisor.HVVCPU, state *hypervisor.FPState) error {
+	return checkReturn("hv_vcpu_load_fp_regs", hypervisor.LoadFPRegs(vcpu, state))
 }
 
 // GetVtimerMask reports whether the virtual timer is masked.
 func GetVtimerMask(vcpu hypervisor.HVVCPU) (bool, error) {
 	var masked bool
-	err := call("hv_vcpu_get_vtimer_mask", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUGetVtimerMask(vcpu, &masked)
-	})
+	err := checkReturn("hv_vcpu_get_vtimer_mask", hypervisor.HVVCPUGetVtimerMask(vcpu, &masked))
 	return masked, err
 }
 
 // GetVtimerOffset reads the virtual timer offset.
 func GetVtimerOffset(vcpu hypervisor.HVVCPU) (uint64, error) {
 	var offset uint64
-	err := call("hv_vcpu_get_vtimer_offset", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUGetVtimerOffset(vcpu, &offset)
-	})
+	err := checkReturn("hv_vcpu_get_vtimer_offset", hypervisor.HVVCPUGetVtimerOffset(vcpu, &offset))
 	return offset, err
 }
 
 // SetVtimerMask masks or unmasks the virtual timer.
 func SetVtimerMask(vcpu hypervisor.HVVCPU, masked bool) error {
-	return call("hv_vcpu_set_vtimer_mask", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUSetVtimerMask(vcpu, masked)
-	})
+	return checkReturn("hv_vcpu_set_vtimer_mask", hypervisor.HVVCPUSetVtimerMask(vcpu, masked))
 }
 
 // SetVtimerOffset writes the virtual timer offset.
 func SetVtimerOffset(vcpu hypervisor.HVVCPU, offset uint64) error {
-	return call("hv_vcpu_set_vtimer_offset", func() hypervisor.HVReturn {
-		return hypervisor.HVVCPUSetVtimerOffset(vcpu, offset)
-	})
+	return checkReturn("hv_vcpu_set_vtimer_offset", hypervisor.HVVCPUSetVtimerOffset(vcpu, offset))
 }
 
 // GetTrapDebugExceptions reports whether debug exceptions trap to the host.
@@ -793,6 +769,14 @@ func SetGICStateData(data []byte) error {
 	})
 }
 
+// checkReturn converts a Hypervisor.framework return code into a wrapped error.
+func checkReturn(name string, ret hypervisor.HVReturn) error {
+	if ret == hypervisor.HVSuccess {
+		return nil
+	}
+	return fmt.Errorf("%s failed: %w (%d)", name, ret, int32(ret))
+}
+
 // call wraps a Hypervisor.framework return-code function.
 func call(name string, fn func() hypervisor.HVReturn) (err error) {
 	defer func() {
@@ -800,11 +784,7 @@ func call(name string, fn func() hypervisor.HVReturn) (err error) {
 			err = recoveredError(name, r)
 		}
 	}()
-	ret := fn()
-	if ret != hypervisor.HVSuccess {
-		return fmt.Errorf("%s failed: %s (%d)", name, ret, int32(ret))
-	}
-	return nil
+	return checkReturn(name, fn())
 }
 
 // create wraps a Hypervisor.framework object factory.
