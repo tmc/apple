@@ -73,9 +73,10 @@ func CacheKey(dev metal.MTLDevice, mslSource string, opts KeyOptions) (Key, erro
 		return Key{}, errors.New("metalcache: nil Metal device")
 	}
 
-	gpuName := dev.Name()
-	osBuild := macOSBuildVersion()
+	return cacheKey(dev.Name(), macOSBuildVersion(), mslSource, opts), nil
+}
 
+func cacheKey(gpuName, osBuild, mslSource string, opts KeyOptions) Key {
 	srcSum := sha256.Sum256([]byte(mslSource))
 	srcHex := hex.EncodeToString(srcSum[:])
 
@@ -112,7 +113,7 @@ func CacheKey(dev metal.MTLDevice, mslSource string, opts KeyOptions) (Key, erro
 		GPUName:      gpuName,
 		OSBuild:      osBuild,
 		SourceSHA256: srcHex,
-	}, nil
+	}
 }
 
 func writeHashUint64(h interface{ Write([]byte) (int, error) }, v uint64) {
