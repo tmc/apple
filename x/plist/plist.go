@@ -1,6 +1,7 @@
 package plist
 
 import (
+	"bufio"
 	"bytes"
 	"encoding/base64"
 	"encoding/binary"
@@ -116,37 +117,51 @@ func ParseBytes(data []byte) (any, error) {
 
 // parseJSON parses JSON plist data.
 func parseJSON(data []byte) (any, error) {
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.UseNumber()
 	var v any
-	if err := json.Unmarshal(data, &v); err != nil {
+	if err := dec.Decode(&v); err != nil {
 		return nil, err
 	}
-	// Convert float64 to int64 where appropriate
-	return normalizeJSON(v), nil
+	if err := dec.Decode(new(any)); err != io.EOF {
+		return nil, fmt.Errorf("plist: trailing JSON data")
+	}
+	return normalizeJSON(v)
 }
 
-func normalizeJSON(v any) any {
+func normalizeJSON(v any) (any, error) {
 	switch val := v.(type) {
 	case map[string]any:
-		m := make(map[string]any)
-		for k, vv := range val {
-			m[k] = normalizeJSON(vv)
+		for k, x := range val {
+			n, err := normalizeJSON(x)
+			if err != nil {
+				return nil, err
+			}
+			val[k] = n
 		}
-		return m
 	case []any:
-		a := make([]any, len(val))
-		for i, vv := range val {
-			a[i] = normalizeJSON(vv)
+		for i, x := range val {
+			n, err := normalizeJSON(x)
+			if err != nil {
+				return nil, err
+			}
+			val[i] = n
 		}
-		return a
-	case float64:
-		// Convert to int64 if it's a whole number
-		if val == math.Trunc(val) && val >= math.MinInt64 && val <= math.MaxInt64 {
-			return int64(val)
+	case json.Number:
+		// Parse integers directly so a float64 round trip cannot change them.
+		if !strings.ContainsAny(string(val), ".eE") {
+			return val.Int64()
 		}
-		return val
-	default:
-		return v
+		f, err := val.Float64()
+		if err != nil {
+			return nil, err
+		}
+		if f == math.Trunc(f) && f >= -0x1p63 && f < 0x1p63 {
+			return int64(f), nil
+		}
+		return f, nil
 	}
+	return v, nil
 }
 
 // parseXML parses XML plist data.
@@ -486,15 +501,19 @@ func (bp *binaryParser) parseReal(offset, size int) (float64, error) {
 	return 0, fmt.Errorf("plist: invalid real size: %d", size)
 }
 
+const appleEpochUnix = 978307200 // 2001-01-01 00:00:00 UTC
+
 func (bp *binaryParser) parseDate(offset int) (time.Time, error) {
 	if offset+8 > len(bp.data) {
 		return time.Time{}, fmt.Errorf("plist: date out of bounds at offset %d", offset)
 	}
 	bits := binary.BigEndian.Uint64(bp.data[offset : offset+8])
 	secs := math.Float64frombits(bits)
-	// Apple epoch is 2001-01-01
-	appleEpoch := time.Date(2001, 1, 1, 0, 0, 0, 0, time.UTC)
-	return appleEpoch.Add(time.Duration(secs * float64(time.Second))), nil
+	if math.IsNaN(secs) || secs < -0x1p63 || secs >= 0x1p63 || int64(secs) > math.MaxInt64-appleEpochUnix {
+		return time.Time{}, fmt.Errorf("plist: date out of range")
+	}
+	whole, frac := math.Modf(secs)
+	return time.Unix(int64(whole)+appleEpochUnix, int64(math.Round(frac*1e9))).UTC(), nil
 }
 
 func (bp *binaryParser) parseUTF16(offset, length int) (string, error) {
@@ -581,7 +600,8 @@ func (bp *binaryParser) readRef(offset int) (int, error) {
 // Writing functions
 
 // WriteXML writes plist data as XML to a writer.
-func WriteXML(w io.Writer, v any) error {
+func WriteXML(dst io.Writer, v any) error {
+	w := bufio.NewWriter(dst)
 	fmt.Fprintln(w, `<?xml version="1.0" encoding="UTF-8"?>`)
 	fmt.Fprintln(w, `<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">`)
 	fmt.Fprintln(w, `<plist version="1.0">`)
@@ -590,7 +610,7 @@ func WriteXML(w io.Writer, v any) error {
 	}
 	fmt.Fprintln(w)
 	fmt.Fprintln(w, `</plist>`)
-	return nil
+	return w.Flush()
 }
 
 func writeXMLValue(w io.Writer, v any, indent int) error {

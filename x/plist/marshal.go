@@ -3,6 +3,7 @@ package plist
 import (
 	"bytes"
 	"fmt"
+	"math"
 	"reflect"
 	"strings"
 	"time"
@@ -88,6 +89,9 @@ func marshalValue(v reflect.Value) (any, error) {
 		return v.Int(), nil
 
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		if v.Uint() > math.MaxInt64 {
+			return nil, fmt.Errorf("integer %d overflows int64", v.Uint())
+		}
 		return int64(v.Uint()), nil
 
 	case reflect.Float32, reflect.Float64:
@@ -309,39 +313,52 @@ func unmarshalValue(src any, dst reflect.Value) error {
 		}
 
 	case reflect.Bool:
-		if b, ok := src.(bool); ok {
-			dst.SetBool(b)
+		b, ok := src.(bool)
+		if !ok {
+			return fmt.Errorf("expected bool, got %T", src)
 		}
+		dst.SetBool(b)
 
-	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		switch n := src.(type) {
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		var n int64
+		switch x := src.(type) {
 		case int64:
+			n = x
+		case float64:
+			if x != math.Trunc(x) || x < -0x1p63 || x >= 0x1p63 {
+				return fmt.Errorf("cannot convert %v to %s", x, dst.Type())
+			}
+			n = int64(x)
+		default:
+			return fmt.Errorf("expected integer, got %T", src)
+		}
+		if dst.CanInt() {
+			if dst.OverflowInt(n) {
+				return fmt.Errorf("%d overflows %s", n, dst.Type())
+			}
 			dst.SetInt(n)
-		case int:
-			dst.SetInt(int64(n))
-		case float64:
-			dst.SetInt(int64(n))
-		}
-
-	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		switch n := src.(type) {
-		case int64:
-			dst.SetUint(uint64(n))
-		case int:
-			dst.SetUint(uint64(n))
-		case float64:
+		} else {
+			if n < 0 || dst.OverflowUint(uint64(n)) {
+				return fmt.Errorf("%d overflows %s", n, dst.Type())
+			}
 			dst.SetUint(uint64(n))
 		}
 
 	case reflect.Float32, reflect.Float64:
+		var f float64
 		switch n := src.(type) {
 		case float64:
-			dst.SetFloat(n)
+			f = n
 		case int64:
-			dst.SetFloat(float64(n))
-		case int:
-			dst.SetFloat(float64(n))
+			f = float64(n)
+		default:
+			return fmt.Errorf("expected number, got %T", src)
 		}
+		if dst.OverflowFloat(f) {
+			return fmt.Errorf("%g overflows %s", f, dst.Type())
+		}
+		dst.SetFloat(f)
 
 	case reflect.Interface:
 		dst.Set(reflect.ValueOf(src))

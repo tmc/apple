@@ -170,8 +170,7 @@ func writeScalar(buf *bytes.Buffer, v any) error {
 		buf.Write(val)
 	case time.Time:
 		buf.WriteByte(0x33)
-		appleEpoch := time.Date(2001, 1, 1, 0, 0, 0, 0, time.UTC)
-		secs := val.Sub(appleEpoch).Seconds()
+		secs := float64(val.Unix()-appleEpochUnix) + float64(val.Nanosecond())/1e9
 		var b [8]byte
 		binary.BigEndian.PutUint64(b[:], math.Float64bits(secs))
 		buf.Write(b[:])
