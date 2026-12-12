@@ -115,7 +115,8 @@ func NewSpeechLanguageModel() SFSpeechLanguageModel {
 //
 // [export(to:)]: https://developer.apple.com/documentation/Speech/SFCustomLanguageModelData/export(to:)
 func (_SFSpeechLanguageModelClass SFSpeechLanguageModelClass) PrepareCustomLanguageModelForUrlConfigurationCompletion(asset foundation.NSURL, configuration ISFSpeechLanguageModelConfiguration, completion ErrorHandler) {
-	_block2, _ := NewErrorBlock(completion)
+	_block2, _cleanup2 := NewErrorBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_SFSpeechLanguageModelClass.class), objc.Sel("prepareCustomLanguageModelForUrl:configuration:completion:"), asset, configuration, _block2)
 }
 
@@ -136,7 +137,8 @@ func (_SFSpeechLanguageModelClass SFSpeechLanguageModelClass) PrepareCustomLangu
 //
 // [export(to:)]: https://developer.apple.com/documentation/Speech/SFCustomLanguageModelData/export(to:)
 func (_SFSpeechLanguageModelClass SFSpeechLanguageModelClass) PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletion(asset foundation.NSURL, configuration ISFSpeechLanguageModelConfiguration, ignoresCache bool, completion ErrorHandler) {
-	_block3, _ := NewErrorBlock(completion)
+	_block3, _cleanup3 := NewErrorBlock(completion)
+	defer _cleanup3()
 	objc.Send[struct{}](objc.ID(_SFSpeechLanguageModelClass.class), objc.Sel("prepareCustomLanguageModelForUrl:configuration:ignoresCache:completion:"), asset, configuration, ignoresCache, _block3)
 }
 

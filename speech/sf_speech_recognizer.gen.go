@@ -347,7 +347,8 @@ func (s SFSpeechRecognizer) InitWithLocale(locale foundation.NSLocale) SFSpeechR
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechRecognizer/recognitionTask(with:resultHandler:)
 func (s SFSpeechRecognizer) RecognitionTaskWithRequestResultHandler(request ISFSpeechRecognitionRequest, resultHandler SFSpeechRecognitionResultErrorHandler) ISFSpeechRecognitionTask {
-	_block1, _ := NewSFSpeechRecognitionResultErrorBlock(resultHandler)
+	_block1, _cleanup1 := NewSFSpeechRecognitionResultErrorBlock(resultHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("recognitionTaskWithRequest:resultHandler:"), request, _block1)
 	return SFSpeechRecognitionTaskFromID(rv)
 }
@@ -413,7 +414,8 @@ func (s SFSpeechRecognizer) RecognitionTaskWithRequestDelegate(request ISFSpeech
 // [Asking Permission to Use Speech Recognition]: https://developer.apple.com/documentation/Speech/asking-permission-to-use-speech-recognition
 // [SFSpeechRecognizerAuthorizationStatus.notDetermined]: https://developer.apple.com/documentation/Speech/SFSpeechRecognizerAuthorizationStatus/notDetermined
 func (_SFSpeechRecognizerClass SFSpeechRecognizerClass) RequestAuthorization(handler SFSpeechRecognizerAuthorizationStatusHandler) {
-	_block0, _ := NewSFSpeechRecognizerAuthorizationStatusBlock(handler)
+	_block0, _cleanup0 := NewSFSpeechRecognizerAuthorizationStatusBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_SFSpeechRecognizerClass.class), objc.Sel("requestAuthorization:"), _block0)
 }
 

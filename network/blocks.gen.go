@@ -16,12 +16,7 @@ func NewNWBrowseResultEnumerateInterfaceBlock(handler NWBrowseResultEnumerateInt
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) bool {
-		var primitiveVal NWInterface
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWInterfaceFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWInterface) bool {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -35,17 +30,7 @@ func NewNWBrowserBrowseResultsChangedHandlerBlock(handler NWBrowserBrowseResults
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1 bool) {
-		var primitive NWBrowseResult
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitive = NWBrowseResultFromID(primitiveID)
-		}
-		var extra0 NWBrowseResult
-		if extra0ID != 0 {
-			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
-			extra0 = NWBrowseResultFromID(extra0ID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitive NWBrowseResult, extra0 NWBrowseResult, extra1 bool) {
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -92,12 +77,7 @@ func NewNWConnectionGroupNewConnectionHandlerBlock(handler NWConnectionGroupNewC
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWConnection
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWConnectionFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWConnection) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -111,16 +91,11 @@ func NewNWConnectionGroupReceiveHandlerBlock(handler NWConnectionGroupReceiveHan
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1 bool) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 NWContentContext, extra1 bool) {
 		var primitive objectivec.Object
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = objectivec.ObjectFromID(primitiveID)
-		}
-		var extra0 NWContentContext
-		if extra0ID != 0 {
-			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
-			extra0 = NWContentContextFromID(extra0ID)
 		}
 		handler(primitive, extra0, extra1)
 	})
@@ -173,12 +148,7 @@ func NewNWConnectionPathEventHandlerBlock(handler NWConnectionPathEventHandler) 
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWPath
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWPathFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWPath) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -192,16 +162,11 @@ func NewNWConnectionReceiveCompletionBlock(handler NWConnectionReceiveCompletion
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1 bool, extra2ID objc.ID) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 NWContentContext, extra1 bool, extra2ID objc.ID) {
 		var primitive objectivec.Object
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = objectivec.ObjectFromID(primitiveID)
-		}
-		var extra0 NWContentContext
-		if extra0ID != 0 {
-			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
-			extra0 = NWContentContextFromID(extra0ID)
 		}
 		var extra2 NWError
 		if extra2ID != 0 {
@@ -259,12 +224,7 @@ func NewNWDataTransferReportCollectBlock(handler NWDataTransferReportCollectBloc
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWDataTransferReport
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWDataTransferReportFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWDataTransferReport) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -278,12 +238,7 @@ func NewNWEstablishmentReportAccessBlock(handler NWEstablishmentReportAccessBloc
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWEstablishmentReport
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWEstablishmentReportFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWEstablishmentReport) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -368,12 +323,7 @@ func NewNWFramerCleanupHandlerBlock(handler NWFramerCleanupHandler) (objc.ID, fu
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWFramer
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWFramerFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWFramer) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -387,12 +337,7 @@ func NewNWFramerInputHandlerBlock(handler NWFramerInputHandler) (objc.ID, func()
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) uint64 {
-		var primitiveVal NWFramer
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWFramerFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWFramer) uint64 {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -420,17 +365,7 @@ func NewNWFramerOutputHandlerBlock(handler NWFramerOutputHandler) (objc.ID, func
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1 uint64, extra2 bool) {
-		var primitive NWFramer
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitive = NWFramerFromID(primitiveID)
-		}
-		var extra0 NWProtocolMetadata
-		if extra0ID != 0 {
-			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
-			extra0 = NWProtocolMetadataFromID(extra0ID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitive NWFramer, extra0 NWProtocolMetadata, extra1 uint64, extra2 bool) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -444,12 +379,7 @@ func NewNWFramerStartHandlerBlock(handler NWFramerStartHandler) (objc.ID, func()
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) NWFramerStartResult {
-		var primitiveVal NWFramer
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWFramerFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWFramer) NWFramerStartResult {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -463,12 +393,7 @@ func NewNWFramerStopHandlerBlock(handler NWFramerStopHandler) (objc.ID, func()) 
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) bool {
-		var primitiveVal NWFramer
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWFramerFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWFramer) bool {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -482,12 +407,7 @@ func NewNWFramerWakeupHandlerBlock(handler NWFramerWakeupHandler) (objc.ID, func
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWFramer
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWFramerFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWFramer) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -501,12 +421,7 @@ func NewNWGroupDescriptorEnumerateEndpointsBlock(handler NWGroupDescriptorEnumer
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) bool {
-		var primitiveVal NWEndpoint
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWEndpointFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWEndpoint) bool {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -520,12 +435,7 @@ func NewNWListenerAdvertisedEndpointChangedHandlerBlock(handler NWListenerAdvert
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 bool) {
-		var primitive NWEndpoint
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitive = NWEndpointFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitive NWEndpoint, extra0 bool) {
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -539,12 +449,7 @@ func NewNWListenerNewConnectionGroupHandlerBlock(handler NWListenerNewConnection
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWConnectionGroup
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWConnectionGroupFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWConnectionGroup) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -558,12 +463,7 @@ func NewNWListenerNewConnectionHandlerBlock(handler NWListenerNewConnectionHandl
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWConnection
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWConnectionFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWConnection) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -596,12 +496,7 @@ func NewNWParametersConfigureProtocolBlock(handler NWParametersConfigureProtocol
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWProtocolOptions
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWProtocolOptionsFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWProtocolOptions) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -629,12 +524,7 @@ func NewNWParametersIterateInterfacesBlock(handler NWParametersIterateInterfaces
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) bool {
-		var primitiveVal NWInterface
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWInterfaceFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWInterface) bool {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -648,12 +538,7 @@ func NewNWPathEnumerateGatewaysBlock(handler NWPathEnumerateGatewaysBlock) (objc
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) bool {
-		var primitiveVal NWEndpoint
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWEndpointFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWEndpoint) bool {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -667,12 +552,7 @@ func NewNWPathEnumerateInterfacesBlock(handler NWPathEnumerateInterfacesBlock) (
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) bool {
-		var primitiveVal NWInterface
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWInterfaceFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWInterface) bool {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -700,12 +580,7 @@ func NewNWPathMonitorUpdateHandlerBlock(handler NWPathMonitorUpdateHandler) (obj
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWPath
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWPathFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWPath) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -719,12 +594,7 @@ func NewNWProtocolStackIterateProtocolsBlock(handler NWProtocolStackIterateProto
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
-		var primitiveVal NWProtocolOptions
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWProtocolOptionsFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWProtocolOptions) {
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -752,12 +622,7 @@ func NewNWReportResolutionReportEnumeratorBlock(handler NWReportResolutionReport
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) bool {
-		var primitiveVal NWResolutionReport
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWResolutionReportFromID(primitiveID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWResolutionReport) bool {
 		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -771,13 +636,8 @@ func NewNWWsClientRequestHandlerBlock(handler NWWsClientRequestHandler) (objc.ID
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) objc.ID {
-		var primitiveVal NWWsRequest
-		if primitiveID != 0 {
-			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
-			primitiveVal = NWWsRequestFromID(primitiveID)
-		}
-		return handler(primitiveVal).ID
+	block := objc.NewBlock(func(b objc.Block, primitiveVal NWWsRequest) NWWsResponse {
+		return handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
 }

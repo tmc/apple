@@ -915,11 +915,16 @@ func TryNWBrowserSetBrowseResultsChangedHandler(browser NWBrowser, handler NWBro
 	if _nWBrowserSetBrowseResultsChangedHandler == nil {
 		return symbolCallError("nw_browser_set_browse_results_changed_handler", "10.15", _nWBrowserSetBrowseResultsChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWBrowseResult, blockArg1 NWBrowseResult, blockArg2 bool) {
-		handler(blockArg0, blockArg1, blockArg2)
-	})
-	retainNetworkAsyncBlock(browser.ID, "nw_browser_set_browse_results_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWBrowseResult, blockArg1 NWBrowseResult, blockArg2 bool) {
+			handler(blockArg0, blockArg1, blockArg2)
+		})
+		retainNetworkAsyncBlock(browser.ID, "nw_browser_set_browse_results_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(browser.ID, "nw_browser_set_browse_results_changed_handler:0")
+	}
 	_nWBrowserSetBrowseResultsChangedHandler(browser, _block0)
 	return nil
 }
@@ -974,11 +979,16 @@ func TryNWBrowserSetStateChangedHandler(browser NWBrowser, state_changed_handler
 	if _nWBrowserSetStateChangedHandler == nil {
 		return symbolCallError("nw_browser_set_state_changed_handler", "10.15", _nWBrowserSetStateChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWBrowserState, blockArg1 objc.ID) {
-		state_changed_handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
-	})
-	retainNetworkAsyncBlock(browser.ID, "nw_browser_set_state_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if state_changed_handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWBrowserState, blockArg1 objc.ID) {
+			state_changed_handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
+		})
+		retainNetworkAsyncBlock(browser.ID, "nw_browser_set_state_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(browser.ID, "nw_browser_set_state_changed_handler:0")
+	}
 	_nWBrowserSetStateChangedHandler(browser, _block0)
 	return nil
 }
@@ -1787,9 +1797,14 @@ func TryNWConnectionGroupSetNewConnectionHandler(group NWConnectionGroup, new_co
 	if _nWConnectionGroupSetNewConnectionHandler == nil {
 		return symbolCallError("nw_connection_group_set_new_connection_handler", "12.0", _nWConnectionGroupSetNewConnectionHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnection) { new_connection_handler(blockArg0) })
-	retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_new_connection_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if new_connection_handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnection) { new_connection_handler(blockArg0) })
+		retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_new_connection_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(group.ID, "nw_connection_group_set_new_connection_handler:0")
+	}
 	_nWConnectionGroupSetNewConnectionHandler(group, _block0)
 	return nil
 }
@@ -1844,11 +1859,16 @@ func TryNWConnectionGroupSetReceiveHandler(group NWConnectionGroup, maximum_mess
 	if _nWConnectionGroupSetReceiveHandler == nil {
 		return symbolCallError("nw_connection_group_set_receive_handler", "11.0", _nWConnectionGroupSetReceiveHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 NWContentContext, blockArg2 bool) {
-		receive_handler(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2)
-	})
-	retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_receive_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if receive_handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 NWContentContext, blockArg2 bool) {
+			receive_handler(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2)
+		})
+		retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_receive_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(group.ID, "nw_connection_group_set_receive_handler:0")
+	}
 	_nWConnectionGroupSetReceiveHandler(group, maximum_message_size, reject_oversized_messages, _block0)
 	return nil
 }
@@ -1876,11 +1896,16 @@ func TryNWConnectionGroupSetStateChangedHandler(group NWConnectionGroup, state_c
 	if _nWConnectionGroupSetStateChangedHandler == nil {
 		return symbolCallError("nw_connection_group_set_state_changed_handler", "11.0", _nWConnectionGroupSetStateChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnectionGroupState, blockArg1 objc.ID) {
-		state_changed_handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
-	})
-	retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_state_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if state_changed_handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnectionGroupState, blockArg1 objc.ID) {
+			state_changed_handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
+		})
+		retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_state_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(group.ID, "nw_connection_group_set_state_changed_handler:0")
+	}
 	_nWConnectionGroupSetStateChangedHandler(group, _block0)
 	return nil
 }
@@ -2056,9 +2081,14 @@ func TryNWConnectionSetBetterPathAvailableHandler(connection NWConnection, handl
 	if _nWConnectionSetBetterPathAvailableHandler == nil {
 		return symbolCallError("nw_connection_set_better_path_available_handler", "10.14", _nWConnectionSetBetterPathAvailableHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 bool) { handler(blockArg0) })
-	retainNetworkAsyncBlock(connection.ID, "nw_connection_set_better_path_available_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 bool) { handler(blockArg0) })
+		retainNetworkAsyncBlock(connection.ID, "nw_connection_set_better_path_available_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(connection.ID, "nw_connection_set_better_path_available_handler:0")
+	}
 	_nWConnectionSetBetterPathAvailableHandler(connection, _block0)
 	return nil
 }
@@ -2086,9 +2116,14 @@ func TryNWConnectionSetPathChangedHandler(connection NWConnection, handler NWCon
 	if _nWConnectionSetPathChangedHandler == nil {
 		return symbolCallError("nw_connection_set_path_changed_handler", "10.14", _nWConnectionSetPathChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWPath) { handler(blockArg0) })
-	retainNetworkAsyncBlock(connection.ID, "nw_connection_set_path_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWPath) { handler(blockArg0) })
+		retainNetworkAsyncBlock(connection.ID, "nw_connection_set_path_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(connection.ID, "nw_connection_set_path_changed_handler:0")
+	}
 	_nWConnectionSetPathChangedHandler(connection, _block0)
 	return nil
 }
@@ -2143,11 +2178,16 @@ func TryNWConnectionSetStateChangedHandler(connection NWConnection, handler NWCo
 	if _nWConnectionSetStateChangedHandler == nil {
 		return symbolCallError("nw_connection_set_state_changed_handler", "10.14", _nWConnectionSetStateChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnectionState, blockArg1 objc.ID) {
-		handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
-	})
-	retainNetworkAsyncBlock(connection.ID, "nw_connection_set_state_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnectionState, blockArg1 objc.ID) {
+			handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
+		})
+		retainNetworkAsyncBlock(connection.ID, "nw_connection_set_state_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(connection.ID, "nw_connection_set_state_changed_handler:0")
+	}
 	_nWConnectionSetStateChangedHandler(connection, _block0)
 	return nil
 }
@@ -2175,9 +2215,14 @@ func TryNWConnectionSetViabilityChangedHandler(connection NWConnection, handler 
 	if _nWConnectionSetViabilityChangedHandler == nil {
 		return symbolCallError("nw_connection_set_viability_changed_handler", "10.14", _nWConnectionSetViabilityChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 bool) { handler(blockArg0) })
-	retainNetworkAsyncBlock(connection.ID, "nw_connection_set_viability_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 bool) { handler(blockArg0) })
+		retainNetworkAsyncBlock(connection.ID, "nw_connection_set_viability_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(connection.ID, "nw_connection_set_viability_changed_handler:0")
+	}
 	_nWConnectionSetViabilityChangedHandler(connection, _block0)
 	return nil
 }
@@ -2307,16 +2352,16 @@ func NWContentContextCreate(context_identifier string) NWContentContext {
 	return result
 }
 
-var _nWContentContextForeachProtocolMetadata func(context NWContentContext)
+var _nWContentContextForeachProtocolMetadata func(context NWContentContext, foreach_block objc.ID)
 var _nWContentContextForeachProtocolMetadataErr error
 
 // TryNWContentContextForeachProtocolMetadata is like [NWContentContextForeachProtocolMetadata] but returns an error
 // instead of panicking if nw_content_context_foreach_protocol_metadata is unavailable at run time.
-func TryNWContentContextForeachProtocolMetadata(context NWContentContext) error {
+func TryNWContentContextForeachProtocolMetadata(context NWContentContext, foreach_block objc.ID) error {
 	if _nWContentContextForeachProtocolMetadata == nil {
 		return symbolCallError("nw_content_context_foreach_protocol_metadata", "10.14", _nWContentContextForeachProtocolMetadataErr)
 	}
-	_nWContentContextForeachProtocolMetadata(context)
+	_nWContentContextForeachProtocolMetadata(context, foreach_block)
 	return nil
 }
 
@@ -2328,8 +2373,8 @@ func TryNWContentContextForeachProtocolMetadata(context NWContentContext) error 
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Network/nw_content_context_foreach_protocol_metadata(_:_:)
-func NWContentContextForeachProtocolMetadata(context NWContentContext) {
-	if callErr := TryNWContentContextForeachProtocolMetadata(context); callErr != nil {
+func NWContentContextForeachProtocolMetadata(context NWContentContext, foreach_block objc.ID) {
+	if callErr := TryNWContentContextForeachProtocolMetadata(context, foreach_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3992,7 +4037,7 @@ func NWEthernetChannelGetMaximumPayloadSize(ethernet_channel NWEthernetChannel) 
 	return result
 }
 
-var _nWEthernetChannelSend func(ethernet_channel NWEthernetChannel, content uintptr, vlan_tag uint16, remote_address NWEthernetAddress, completion unsafe.Pointer)
+var _nWEthernetChannelSend func(ethernet_channel NWEthernetChannel, content uintptr, vlan_tag uint16, remote_address *NWEthernetAddress, completion unsafe.Pointer)
 var _nWEthernetChannelSendErr error
 
 // TryNWEthernetChannelSend is like [NWEthernetChannelSend] but returns an error
@@ -4004,7 +4049,7 @@ func TryNWEthernetChannelSend(ethernet_channel NWEthernetChannel, content dispat
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { completion(NWError{Object: objectivec.ObjectFromID(blockArg0)}) })
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
-	_nWEthernetChannelSend(ethernet_channel, uintptr(content.Handle()), vlan_tag, remote_address, _block0)
+	_nWEthernetChannelSend(ethernet_channel, uintptr(content.Handle()), vlan_tag, &remote_address, _block0)
 	return nil
 }
 
@@ -4058,11 +4103,16 @@ func TryNWEthernetChannelSetReceiveHandler(ethernet_channel NWEthernetChannel, h
 	if _nWEthernetChannelSetReceiveHandler == nil {
 		return symbolCallError("nw_ethernet_channel_set_receive_handler", "10.15", _nWEthernetChannelSetReceiveHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 uint16, blockArg2 *uint8, blockArg3 *uint8) {
-		handler(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2, blockArg3)
-	})
-	retainNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_receive_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 uint16, blockArg2 *uint8, blockArg3 *uint8) {
+			handler(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2, blockArg3)
+		})
+		retainNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_receive_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_receive_handler:0")
+	}
 	_nWEthernetChannelSetReceiveHandler(ethernet_channel, _block0)
 	return nil
 }
@@ -4090,11 +4140,16 @@ func TryNWEthernetChannelSetStateChangedHandler(ethernet_channel NWEthernetChann
 	if _nWEthernetChannelSetStateChangedHandler == nil {
 		return symbolCallError("nw_ethernet_channel_set_state_changed_handler", "10.15", _nWEthernetChannelSetStateChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEthernetChannelState, blockArg1 objc.ID) {
-		handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
-	})
-	retainNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_state_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEthernetChannelState, blockArg1 objc.ID) {
+			handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
+		})
+		retainNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_state_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_state_changed_handler:0")
+	}
 	_nWEthernetChannelSetStateChangedHandler(ethernet_channel, _block0)
 	return nil
 }
@@ -4450,12 +4505,12 @@ func NWFramerMarkReady(framer NWFramer) {
 	}
 }
 
-var _nWFramerMessageAccessValue func(message NWFramerMessage, key string, access_value bool) bool
+var _nWFramerMessageAccessValue func(message NWFramerMessage, key string, access_value func(unsafe.Pointer) bool) bool
 var _nWFramerMessageAccessValueErr error
 
 // TryNWFramerMessageAccessValue is like [NWFramerMessageAccessValue] but returns an error
 // instead of panicking if nw_framer_message_access_value is unavailable at run time.
-func TryNWFramerMessageAccessValue(message NWFramerMessage, key string, access_value bool) (bool, error) {
+func TryNWFramerMessageAccessValue(message NWFramerMessage, key string, access_value func(unsafe.Pointer) bool) (bool, error) {
 	if _nWFramerMessageAccessValue == nil {
 		return false, symbolCallError("nw_framer_message_access_value", "10.15", _nWFramerMessageAccessValueErr)
 	}
@@ -4470,7 +4525,7 @@ func TryNWFramerMessageAccessValue(message NWFramerMessage, key string, access_v
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/Network/nw_framer_message_access_value(_:_:_:)
-func NWFramerMessageAccessValue(message NWFramerMessage, key string, access_value bool) bool {
+func NWFramerMessageAccessValue(message NWFramerMessage, key string, access_value func(unsafe.Pointer) bool) bool {
 	result, callErr := TryNWFramerMessageAccessValue(message, key, access_value)
 	if callErr != nil {
 		panic(callErr)
@@ -4570,9 +4625,14 @@ func TryNWFramerMessageSetValue(message NWFramerMessage, key string, value unsaf
 	if _nWFramerMessageSetValue == nil {
 		return symbolCallError("nw_framer_message_set_value", "10.15", _nWFramerMessageSetValueErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) { dispose_value(kernel.Pointer(uintptr(blockArg0))) })
-	retainNetworkAsyncBlock(message.ID, "nw_framer_message_set_value:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if dispose_value != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) { dispose_value(kernel.Pointer(uintptr(blockArg0))) })
+		retainNetworkAsyncBlock(message.ID, "nw_framer_message_set_value:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(message.ID, "nw_framer_message_set_value:0")
+	}
 	_nWFramerMessageSetValue(message, key, value, _block0)
 	return nil
 }
@@ -5867,9 +5927,14 @@ func TryNWListenerSetAdvertisedEndpointChangedHandler(listener NWListener, handl
 	if _nWListenerSetAdvertisedEndpointChangedHandler == nil {
 		return symbolCallError("nw_listener_set_advertised_endpoint_changed_handler", "10.14", _nWListenerSetAdvertisedEndpointChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint, blockArg1 bool) { handler(blockArg0, blockArg1) })
-	retainNetworkAsyncBlock(listener.ID, "nw_listener_set_advertised_endpoint_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint, blockArg1 bool) { handler(blockArg0, blockArg1) })
+		retainNetworkAsyncBlock(listener.ID, "nw_listener_set_advertised_endpoint_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(listener.ID, "nw_listener_set_advertised_endpoint_changed_handler:0")
+	}
 	_nWListenerSetAdvertisedEndpointChangedHandler(listener, _block0)
 	return nil
 }
@@ -5897,9 +5962,14 @@ func TryNWListenerSetNewConnectionGroupHandler(listener NWListener, handler NWLi
 	if _nWListenerSetNewConnectionGroupHandler == nil {
 		return symbolCallError("nw_listener_set_new_connection_group_handler", "12.0", _nWListenerSetNewConnectionGroupHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnectionGroup) { handler(blockArg0) })
-	retainNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_group_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnectionGroup) { handler(blockArg0) })
+		retainNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_group_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_group_handler:0")
+	}
 	_nWListenerSetNewConnectionGroupHandler(listener, _block0)
 	return nil
 }
@@ -5927,9 +5997,14 @@ func TryNWListenerSetNewConnectionHandler(listener NWListener, handler NWListene
 	if _nWListenerSetNewConnectionHandler == nil {
 		return symbolCallError("nw_listener_set_new_connection_handler", "10.14", _nWListenerSetNewConnectionHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnection) { handler(blockArg0) })
-	retainNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnection) { handler(blockArg0) })
+		retainNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_handler:0")
+	}
 	_nWListenerSetNewConnectionHandler(listener, _block0)
 	return nil
 }
@@ -6011,11 +6086,16 @@ func TryNWListenerSetStateChangedHandler(listener NWListener, handler NWListener
 	if _nWListenerSetStateChangedHandler == nil {
 		return symbolCallError("nw_listener_set_state_changed_handler", "10.14", _nWListenerSetStateChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWListenerState, blockArg1 objc.ID) {
-		handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
-	})
-	retainNetworkAsyncBlock(listener.ID, "nw_listener_set_state_changed_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWListenerState, blockArg1 objc.ID) {
+			handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
+		})
+		retainNetworkAsyncBlock(listener.ID, "nw_listener_set_state_changed_handler:0", _block0Value)
+		_block0 = unsafe.Pointer(_block0Value)
+	} else {
+		clearNetworkAsyncBlock(listener.ID, "nw_listener_set_state_changed_handler:0")
+	}
 	_nWListenerSetStateChangedHandler(listener, _block0)
 	return nil
 }
@@ -11409,6 +11489,32 @@ func NWTCPOptionsSetRetransmitFinDrop(options NWProtocolOptions, retransmit_fin_
 	}
 }
 
+var _nWTCPSetMaxPacingRate func(metadata NWProtocolMetadata, max_pacing_rate uint64) int32
+var _nWTCPSetMaxPacingRateErr error
+
+// TryNWTCPSetMaxPacingRate is like [NWTCPSetMaxPacingRate] but returns an error
+// instead of panicking if nw_tcp_set_max_pacing_rate is unavailable at run time.
+func TryNWTCPSetMaxPacingRate(metadata NWProtocolMetadata, max_pacing_rate uint64) (int32, error) {
+	if _nWTCPSetMaxPacingRate == nil {
+		return 0, symbolCallError("nw_tcp_set_max_pacing_rate", "27.0", _nWTCPSetMaxPacingRateErr)
+	}
+	return _nWTCPSetMaxPacingRate(metadata, max_pacing_rate), nil
+}
+
+// NWTCPSetMaxPacingRate.
+//
+// It panics if nw_tcp_set_max_pacing_rate is unavailable at run time;
+// use [TryNWTCPSetMaxPacingRate] to get an error instead.
+//
+// Introduced in macOS 27.0.
+func NWTCPSetMaxPacingRate(metadata NWProtocolMetadata, max_pacing_rate uint64) int32 {
+	result, callErr := TryNWTCPSetMaxPacingRate(metadata, max_pacing_rate)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _nWTLSCopySecProtocolMetadata func(metadata NWProtocolMetadata) security.Sec_protocol_metadata_t
 var _nWTLSCopySecProtocolMetadataErr error
 
@@ -12901,6 +13007,7 @@ func init() {
 	registerFunc(&_nWTCPOptionsSetPersistTimeout, &_nWTCPOptionsSetPersistTimeoutErr, frameworkHandle, "nw_tcp_options_set_persist_timeout", "10.14")
 	registerFunc(&_nWTCPOptionsSetRetransmitConnectionDropTime, &_nWTCPOptionsSetRetransmitConnectionDropTimeErr, frameworkHandle, "nw_tcp_options_set_retransmit_connection_drop_time", "10.14")
 	registerFunc(&_nWTCPOptionsSetRetransmitFinDrop, &_nWTCPOptionsSetRetransmitFinDropErr, frameworkHandle, "nw_tcp_options_set_retransmit_fin_drop", "10.14")
+	registerFunc(&_nWTCPSetMaxPacingRate, &_nWTCPSetMaxPacingRateErr, frameworkHandle, "nw_tcp_set_max_pacing_rate", "27.0")
 	registerFunc(&_nWTLSCopySecProtocolMetadata, &_nWTLSCopySecProtocolMetadataErr, frameworkHandle, "nw_tls_copy_sec_protocol_metadata", "10.14")
 	registerFunc(&_nWTLSCopySecProtocolOptions, &_nWTLSCopySecProtocolOptionsErr, frameworkHandle, "nw_tls_copy_sec_protocol_options", "10.14")
 	registerFunc(&_nWTLSCreateOptions, &_nWTLSCreateOptionsErr, frameworkHandle, "nw_tls_create_options", "10.14")
