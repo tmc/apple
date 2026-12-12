@@ -223,6 +223,17 @@ func (r *Recognizer) Capabilities() Capabilities {
 	return caps
 }
 
+// Keep the recognizer alive if Close races with task creation.
+func (r *Recognizer) retainRecognizer() (speech.SFSpeechRecognizer, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if err := r.checkReadyLocked(); err != nil {
+		return speech.SFSpeechRecognizer{}, err
+	}
+	r.rec.Retain()
+	return r.rec, nil
+}
+
 func (r *Recognizer) checkReadyLocked() error {
 	if r.closed || r.rec.ID == 0 {
 		return ErrClosed
@@ -270,13 +281,11 @@ func (r *Recognizer) TranscribeFile(ctx context.Context, audioPath string) (Tran
 		return TranscriptEvent{}, fmt.Errorf("ondeviceasr: stat audio file: %w", err)
 	}
 
-	r.mu.Lock()
-	if err := r.checkReadyLocked(); err != nil {
-		r.mu.Unlock()
+	rec, err := r.retainRecognizer()
+	if err != nil {
 		return TranscriptEvent{}, err
 	}
-	rec := r.rec
-	r.mu.Unlock()
+	defer rec.Release()
 
 	start := time.Now()
 	done := make(chan TranscriptEvent, 1)
@@ -346,6 +355,18 @@ func (r *Recognizer) TranscribeFile(ctx context.Context, audioPath string) (Tran
 	}
 }
 
+type audioRequest interface {
+	AppendAudioPCMBuffer(avfaudio.AVAudioPCMBuffer)
+	EndAudio()
+	Release()
+}
+
+type recognitionTask interface {
+	Retain()
+	Cancel()
+	Release()
+}
+
 // Session represents an active streaming speech recognition task backed by
 // [speech.SFSpeechAudioBufferRecognitionRequest].
 //
@@ -354,18 +375,19 @@ func (r *Recognizer) TranscribeFile(ctx context.Context, audioPath string) (Tran
 // input finishes, and always call [Session.Close] to release resources.
 type Session struct {
 	sampleRate float64
-	req        speech.SFSpeechAudioBufferRecognitionRequest
-	task       speech.ISFSpeechRecognitionTask
+	events     chan TranscriptEvent
+	cancel     context.CancelFunc
 
-	events chan TranscriptEvent
+	// input serializes native calls, which may trigger callbacks that take mu.
+	input      sync.Mutex
+	req        audioRequest
+	task       recognitionTask
+	audioEnded bool
+	closed     bool
 
 	mu           sync.Mutex
 	firstAudioAt time.Time
-	audioEnded   bool
-	closed       bool
 	eventsClosed bool
-
-	cancel context.CancelFunc
 }
 
 // StartStream begins a live streaming recognition [Session] expecting mono
@@ -381,13 +403,11 @@ func (r *Recognizer) StartStream(ctx context.Context, sampleRate float64) (*Sess
 		return nil, fmt.Errorf("ondeviceasr: invalid stream sample rate %g", sampleRate)
 	}
 
-	r.mu.Lock()
-	if err := r.checkReadyLocked(); err != nil {
-		r.mu.Unlock()
+	rec, err := r.retainRecognizer()
+	if err != nil {
 		return nil, err
 	}
-	rec := r.rec
-	r.mu.Unlock()
+	defer rec.Release()
 
 	req := speech.NewSFSpeechAudioBufferRecognitionRequest()
 	if req.ID == 0 {
@@ -414,7 +434,7 @@ func (r *Recognizer) StartStream(ctx context.Context, sampleRate float64) (*Sess
 		req.Release()
 		return nil, fmt.Errorf("ondeviceasr: failed to start streaming recognition task")
 	}
-	s.task = task
+	s.setTask(speech.SFSpeechRecognitionTaskFromID(task.GetID()))
 
 	go func() {
 		<-streamCtx.Done()
@@ -422,6 +442,12 @@ func (r *Recognizer) StartStream(ctx context.Context, sampleRate float64) (*Sess
 	}()
 
 	return s, nil
+}
+
+// setTask takes ownership of a borrowed task before publishing the session.
+func (s *Session) setTask(task recognitionTask) {
+	task.Retain()
+	s.task = task
 }
 
 func (s *Session) handleCallback(res *speech.SFSpeechRecognitionResult, err error) {
@@ -496,18 +522,18 @@ func (s *Session) WritePCMBuffer(buf avfaudio.AVAudioPCMBuffer) error {
 		return fmt.Errorf("ondeviceasr: nil AVAudioPCMBuffer")
 	}
 
-	s.mu.Lock()
+	s.input.Lock()
+	defer s.input.Unlock()
 	if s.closed || s.audioEnded {
-		s.mu.Unlock()
 		return ErrClosed
 	}
+	s.mu.Lock()
 	if s.firstAudioAt.IsZero() {
 		s.firstAudioAt = time.Now()
 	}
-	req := s.req
 	s.mu.Unlock()
 
-	req.AppendAudioPCMBuffer(buf)
+	s.req.AppendAudioPCMBuffer(buf)
 	return nil
 }
 
@@ -517,21 +543,14 @@ func (s *Session) EndAudio() error {
 	if s == nil {
 		return ErrClosed
 	}
-	s.mu.Lock()
-	if s.closed {
-		s.mu.Unlock()
-		return nil
-	}
-	if s.audioEnded {
-		s.mu.Unlock()
+	s.input.Lock()
+	defer s.input.Unlock()
+	if s.closed || s.audioEnded {
 		return nil
 	}
 	s.audioEnded = true
-	req := s.req
-	s.mu.Unlock()
-
-	if req.ID != 0 {
-		req.EndAudio()
+	if s.req != nil {
+		s.req.EndAudio()
 	}
 	return nil
 }
@@ -553,34 +572,31 @@ func (s *Session) Close() error {
 	if s == nil {
 		return nil
 	}
-	s.mu.Lock()
+	s.input.Lock()
+	defer s.input.Unlock()
 	if s.closed {
-		s.mu.Unlock()
 		return nil
 	}
 	s.closed = true
-	audioEnded := s.audioEnded
-	s.audioEnded = true
-	req := s.req
-	task := s.task
-	cancel := s.cancel
+	s.mu.Lock()
 	if !s.eventsClosed {
 		s.eventsClosed = true
 		close(s.events)
 	}
 	s.mu.Unlock()
 
-	if cancel != nil {
-		cancel()
+	if s.cancel != nil {
+		s.cancel()
 	}
-	if !audioEnded && req.ID != 0 {
-		req.EndAudio()
+	if !s.audioEnded && s.req != nil {
+		s.req.EndAudio()
 	}
-	if task != nil && task.GetID() != 0 {
-		task.Cancel()
+	if s.task != nil {
+		s.task.Cancel()
+		s.task.Release()
 	}
-	if req.ID != 0 {
-		req.Release()
+	if s.req != nil {
+		s.req.Release()
 	}
 	return nil
 }
