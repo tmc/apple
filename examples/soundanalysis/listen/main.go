@@ -38,6 +38,9 @@ func main() {
 }
 
 func run(path string, top int, timeout time.Duration) error {
+	if top <= 0 {
+		return fmt.Errorf("-n must be positive")
+	}
 	if _, err := os.Stat(path); err != nil {
 		return err
 	}
@@ -106,7 +109,7 @@ func newObserver(top int, failed chan<- error, results *int) soundanalysis.SNRes
 		},
 	}, {
 		Cmd: objc.RegisterName("requestDidComplete:"),
-		Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID) {},
+		Fn:  func(self objc.ID, _cmd objc.SEL, requestID objc.ID) {},
 	}}
 
 	var protocols []*objc.Protocol

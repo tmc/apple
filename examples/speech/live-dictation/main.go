@@ -182,27 +182,8 @@ func run(ctx context.Context, cfg config, w io.Writer) error {
 		}
 		defer sess.Close()
 
-		const chunkFrames = 1600 // 100 ms at 16 kHz
-		go func() {
-			for off := 0; off < len(samples); off += chunkFrames {
-				end := off + chunkFrames
-				if end > len(samples) {
-					end = len(samples)
-				}
-				if err := sess.WriteFloat32(samples[off:end]); err != nil {
-					return
-				}
-				time.Sleep(25 * time.Millisecond)
-			}
-			_ = sess.EndAudio()
-		}()
-
 		var bargeTriggered bool
-		for ev := range sess.Events() {
-			if ev.Err != nil {
-				fmt.Fprintf(w, "stream_asr : error (%v)\n", ev.Err)
-				break
-			}
+		err = streamAudio(ctx, sess, samples, func(ev ondeviceasr.TranscriptEvent) {
 			printEvent(w, ev)
 			if !bargeTriggered {
 				if bi, ok := ctrl.HandleTranscript(ev); ok {
@@ -211,6 +192,9 @@ func run(ctx context.Context, cfg config, w io.Writer) error {
 						bi.Reason, bi.Keyword, bi.FlushLatency, queued, eng.PlaybackRing().Available())
 				}
 			}
+		})
+		if err != nil {
+			return fmt.Errorf("stream audio: %w", err)
 		}
 	} else {
 		// Headless/unauthorized path: honestly report Speech TCC status while
@@ -273,6 +257,58 @@ func run(ctx context.Context, cfg config, w io.Writer) error {
 		stats.Mode, stats.WorkgroupActive, stats.RenderCallbacks, stats.BargeInCount,
 		stats.LastBargeInLatency, stats.MaxBargeInLatency)
 	return nil
+}
+
+type audioStream interface {
+	WriteFloat32([]float32) error
+	EndAudio() error
+	Events() <-chan ondeviceasr.TranscriptEvent
+}
+
+// Pace writes alongside callbacks so a terminal result stops input immediately.
+func streamAudio(ctx context.Context, s audioStream, samples []float32, handle func(ondeviceasr.TranscriptEvent)) error {
+	const chunkFrames = 1600 // 100 ms at 16 kHz
+	timer := time.NewTimer(0)
+	defer timer.Stop()
+	next := timer.C
+	events := s.Events()
+	for {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case ev, ok := <-events:
+			if !ok {
+				if err := ctx.Err(); err != nil {
+					return err
+				}
+				return errors.New("stream closed without a final transcript")
+			}
+			if ev.Err != nil {
+				return ev.Err
+			}
+			handle(ev)
+			if ev.Final {
+				return nil
+			}
+		case <-next:
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			if len(samples) == 0 {
+				if err := s.EndAudio(); err != nil {
+					return fmt.Errorf("end audio: %w", err)
+				}
+				next = nil
+				continue
+			}
+			n := min(len(samples), chunkFrames)
+			if err := s.WriteFloat32(samples[:n]); err != nil {
+				return fmt.Errorf("write audio: %w", err)
+			}
+			samples = samples[n:]
+			timer.Reset(25 * time.Millisecond)
+		}
+	}
 }
 
 func printEvent(w io.Writer, ev ondeviceasr.TranscriptEvent) {
