@@ -7182,6 +7182,13 @@ type Ifnet_ref_t = uintptr
 // See: https://developer.apple.com/documentation/kernel/ifnet_t
 type Ifnet_t = uintptr
 
+// See: https://developer.apple.com/documentation/kernel/in6_addr_t
+// In6_addr_t is opaque storage with the size and alignment C gives in6_addr_t:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type In6_addr_t [4]uint32
+
 // See: https://developer.apple.com/documentation/kernel/in6_clat46_evhdlr_code_t
 type In6_clat46_evhdlr_code_t = uint32
 
@@ -9175,7 +9182,7 @@ type Rpc_routine_descriptor_t unsafe.Pointer
 type Rpc_subsystem_t unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/kernel/rsize_t
-type Rsize_t = unsafe.Pointer
+type Rsize_t = uintptr
 
 // See: https://developer.apple.com/documentation/kernel/rsvd_fcn_t
 type Rsvd_fcn_t = unsafe.Pointer
@@ -12296,6 +12303,9 @@ type IfnetRefRef = Ifnet_ref_ref_t
 
 // IfnetRef is a Go-name alias for Ifnet_ref_t.
 type IfnetRef = Ifnet_ref_t
+
+// In6Addr is a Go-name alias for In6_addr_t.
+type In6Addr = In6_addr_t
 
 // In6Clat46EvhdlrCode is a Go-name alias for In6_clat46_evhdlr_code_t.
 type In6Clat46EvhdlrCode = In6_clat46_evhdlr_code_t

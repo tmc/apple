@@ -1527,7 +1527,7 @@ type Arcade_upcall_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [1]unsafe.Pointer
+	Routine  [1]Mig_routine_descriptor
 }
 
 // Arphdr
@@ -1585,7 +1585,7 @@ type Audit_triggers_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [2]unsafe.Pointer
+	Routine  [2]Mig_routine_descriptor
 }
 
 // Backtrace_control
@@ -1805,7 +1805,7 @@ type Catch_exc_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [3]unsafe.Pointer
+	Routine  [3]Mig_routine_descriptor
 }
 
 // Catch_mach_exc_subsystem
@@ -1818,7 +1818,7 @@ type Catch_mach_exc_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [6]unsafe.Pointer
+	Routine  [6]Mig_routine_descriptor
 }
 
 // Chain_len_stats
@@ -1843,7 +1843,7 @@ type Clock_reply_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [1]unsafe.Pointer
+	Routine  [1]Mig_routine_descriptor
 }
 
 // Clockinfo
@@ -1878,7 +1878,7 @@ type Coalition_notification_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [1]unsafe.Pointer
+	Routine  [1]Mig_routine_descriptor
 }
 
 // Codesigning_exit_reason_info
@@ -2335,7 +2335,7 @@ type Do_notify_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [9]unsafe.Pointer
+	Routine  [9]Mig_routine_descriptor
 }
 
 // Doubleagent_subsystem
@@ -2348,7 +2348,7 @@ type Doubleagent_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [4]unsafe.Pointer
+	Routine  [4]Mig_routine_descriptor
 }
 
 // Dyld_aot_cache_uuid_info
@@ -4654,7 +4654,7 @@ type Fairplay_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [1]unsafe.Pointer
+	Routine  [1]Mig_routine_descriptor
 }
 
 // Fat_arch - Describes the location within the binary of an object file targeted at a single architecture. Declared in `/usr/include/mach-o/fat.h`.
@@ -6663,7 +6663,7 @@ type If_packet_stats struct {
 	Ifi_tcp_dospacket      U_int64_t
 	Ifi_tcp_cleanup        U_int64_t
 	Ifi_tcp_synwindow      U_int64_t
-	Reserved               [4]U_int64_t
+	Reserved               [6]uint64
 	Ifi_udp_port_unreach   U_int64_t
 	Ifi_udp_faithprefix    U_int64_t
 	Ifi_udp_port0          U_int64_t
@@ -6672,6 +6672,7 @@ type If_packet_stats struct {
 	Ifi_udp_badmcast       U_int64_t
 	Ifi_udp_cleanup        U_int64_t
 	Ifi_udp_badipsec       U_int64_t
+	_                      [4]uint64
 }
 
 // If_protolistreq
@@ -7933,8 +7934,8 @@ func (s *Ifnet_interface_advisory_cell_context) Set__pad(v uint8) {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_interface_advisory_header
 type Ifnet_interface_advisory_header struct {
 	Version           uint8
-	Direction         IfInterfaceAdvisoryDirection
-	Interface_type    IfInterfaceAdvisoryInterfaceType
+	Direction         uint8
+	Interface_type    uint8
 	Notification_type [1]byte
 }
 
@@ -8862,9 +8863,9 @@ type In6_prflags struct {
 	bitfield0     uint8
 	Prf_reserved1 U_char
 	Prf_reserved2 U_short
+	Prf_rr        uint8
 	Prf_reserved3 U_char
 	Prf_reserved4 U_short
-	Prf_ra        [1]byte
 }
 
 // Onlink returns the Onlink bitfield.
@@ -9743,7 +9744,7 @@ type Iocompressionstats_notification_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [1]unsafe.Pointer
+	Routine  [1]Mig_routine_descriptor
 }
 
 // Iocs_store_buffer_entry
@@ -11124,7 +11125,7 @@ type Lockd_notify struct {
 	Ln_flags     int32
 	Ln_pad       int32
 	Ln_addrcount int32
-	Ln_addr      Pointer
+	Ln_addr      unsafe.Pointer
 }
 
 // Lockf
@@ -11137,10 +11138,11 @@ type Lockf struct {
 	Lf_start int64
 	Lf_end   int64
 	Lf_id    Caddr_t
-	Lf_head  *Lockf
+	Lf_head  **Lockf
 	Lf_vnode unsafe.Pointer
 	Lf_next  *Lockf
 	Lf_blkhd Locklist
+	Lf_block Locklist
 	Lf_owner unsafe.Pointer
 }
 
@@ -11848,7 +11850,7 @@ type Memory_error_notification_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [2]unsafe.Pointer
+	Routine  [3]Mig_routine_descriptor
 }
 
 // Micro_snapshot
@@ -12831,6 +12833,7 @@ type Net_event_data struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/netfs_status
 type Netfs_status struct {
+	_              [0]uint64
 	Ns_status      U_int32_t
 	Ns_mountopts   [512]int8
 	Ns_waittime    uint32
@@ -13250,8 +13253,6 @@ type Nfsclntstats struct {
 	Errs_common        [30]uint64
 	Errs_v4            [78]uint64
 	Errs_unknown       uint64
-	Nfs_errs           unsafe.Pointer
-	Nlmcnt             unsafe.Pointer
 }
 
 // Nfsd_args
@@ -13279,7 +13280,6 @@ type Nfsrvstats struct {
 	Srvvop_writes            uint64
 	Errs_common              [30]uint64
 	Errs_unknown             uint64
-	Nfs_errs                 unsafe.Pointer
 }
 
 // Ni_reply_fqdn
@@ -13649,7 +13649,7 @@ type Receive_sysdiagnose_notification_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [2]unsafe.Pointer
+	Routine  [2]Mig_routine_descriptor
 }
 
 // Receive_vfs_nspace_subsystem
@@ -13662,7 +13662,7 @@ type Receive_vfs_nspace_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [8]unsafe.Pointer
+	Routine  [8]Mig_routine_descriptor
 }
 
 // Reg_desc
@@ -13843,7 +13843,7 @@ type Rpath_command struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/rpc_signature
 type Rpc_signature struct {
 	Rd  [5]uint64
-	Rad [1]unsafe.Pointer
+	Rad [1][4]uint32
 }
 
 // Rr_pco_match
@@ -14106,7 +14106,7 @@ func (s *Rr_result) SetRrr_prefix(v [4]uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/rslvmulti_req
 type Rslvmulti_req struct {
-	Sa   Pointer
+	Sa   unsafe.Pointer
 	Llsa unsafe.Pointer
 }
 
@@ -14125,7 +14125,7 @@ type Rt_addrinfo struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/rt_addrinfo_ext
 type Rt_addrinfo_ext struct {
 	Rtix_info      Rt_addrinfo
-	Rtix_tiny_addr [8]unsafe.Pointer
+	Rtix_tiny_addr [8][16]byte
 	Rtix_next_tiny uint8
 }
 
@@ -14622,6 +14622,7 @@ type Sadb_sa struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/sadb_sastat
 type Sadb_sastat struct {
+	_                    [0]uint64
 	Sadb_sastat_len      U_int16_t
 	Sadb_sastat_exttype  U_int16_t
 	Sadb_sastat_dir      U_int32_t
@@ -14988,8 +14989,7 @@ type Sflt_filter struct {
 	Sf_ioctl        unsafe.Pointer // Your function for handling ioctls. May be null.
 	Sf_ext_len      uint32
 	Sf_ext_accept   unsafe.Pointer
-	Sf_ext_rsvd     unsafe.Pointer
-	Sf_ext          [7]uint64
+	Sf_ext_rsvd     [5]unsafe.Pointer
 }
 
 // Sgttyb
@@ -16481,7 +16481,7 @@ type Task_access_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [3]unsafe.Pointer
+	Routine  [3]Mig_routine_descriptor
 }
 
 // Task_delta_snapshot_v2
@@ -17187,6 +17187,7 @@ type Tchars struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/tcp_conn_status
 type Tcp_conn_status struct {
+	_         [0]uint32
 	bitfield0 uint8
 }
 
@@ -18892,7 +18893,7 @@ type Telemetry_notification_subsystem struct {
 	End      Mach_msg_id_t
 	Maxsize  uint32
 	Reserved Vm_address_t
-	Routine  [1]unsafe.Pointer
+	Routine  [1]Mig_routine_descriptor
 }
 
 // Termios

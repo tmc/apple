@@ -21,11 +21,11 @@ func (e AddPacket) String() string {
 	}
 }
 
-type AtaDeviceType uint
+type AtaDeviceType uint32
 
 const (
-	KATADeviceType        AtaDeviceType = 0
-	KATAPIDeviceType      AtaDeviceType = 0
+	KATADeviceType        AtaDeviceType = 1
+	KATAPIDeviceType      AtaDeviceType = 2
 	KUnknownATADeviceType AtaDeviceType = 0
 )
 
@@ -33,6 +33,10 @@ func (e AtaDeviceType) String() string {
 	switch e {
 	case KATADeviceType:
 		return "KATADeviceType"
+	case KATAPIDeviceType:
+		return "KATAPIDeviceType"
+	case KUnknownATADeviceType:
+		return "KUnknownATADeviceType"
 	default:
 		return fmt.Sprintf("AtaDeviceType(%d)", e)
 	}
@@ -77,23 +81,23 @@ func (e AtaEventCode) String() string {
 	}
 }
 
-type AtaFlags uint
+type AtaFlags uint32
 
 const (
-	MATAFlag48BitLBA       AtaFlags = 0x40000
-	MATAFlagByteSwap       AtaFlags = 0x4000
-	MATAFlagDMAQueued      AtaFlags = 0x20000
-	MATAFlagIORead         AtaFlags = 0x2000
-	MATAFlagIOWrite        AtaFlags = 0x1000
+	MATAFlag48BitLBA       AtaFlags = 262144
+	MATAFlagByteSwap       AtaFlags = 16384
+	MATAFlagDMAQueued      AtaFlags = 131072
+	MATAFlagIORead         AtaFlags = 8192
+	MATAFlagIOWrite        AtaFlags = 4096
 	MATAFlagImmediate      AtaFlags = 2
-	MATAFlagOverlapped     AtaFlags = 0x10000
+	MATAFlagOverlapped     AtaFlags = 65536
 	MATAFlagProtocolATAPI  AtaFlags = 32
-	MATAFlagQuiesce        AtaFlags = 0x100000
+	MATAFlagQuiesce        AtaFlags = 1048576
 	MATAFlagTFAccess       AtaFlags = 1
 	MATAFlagTFAccessResult AtaFlags = 256
-	MATAFlagUseConfigSpeed AtaFlags = 0x8000
+	MATAFlagUseConfigSpeed AtaFlags = 32768
 	MATAFlagUseDMA         AtaFlags = 128
-	MATAFlagUseNoIRQ       AtaFlags = 0x80000
+	MATAFlagUseNoIRQ       AtaFlags = 524288
 )
 
 func (e AtaFlags) String() string {
@@ -131,30 +135,40 @@ func (e AtaFlags) String() string {
 	}
 }
 
-type AtaOpcode uint
+type AtaOpcode uint32
 
 const (
-	KATAFnBusReset  AtaOpcode = 0
-	KATAFnExecIO    AtaOpcode = 0
-	KATAFnQFlush    AtaOpcode = 0
-	KATAFnRegAccess AtaOpcode = 0
+	KATAFnBusReset  AtaOpcode = 5
+	KATAFnExecIO    AtaOpcode = 1
+	KATAFnQFlush    AtaOpcode = 4
+	KATAFnRegAccess AtaOpcode = 3
 	KATANoOp        AtaOpcode = 0
-	KATAPIFnExecIO  AtaOpcode = 0
+	KATAPIFnExecIO  AtaOpcode = 2
 )
 
 func (e AtaOpcode) String() string {
 	switch e {
 	case KATAFnBusReset:
 		return "KATAFnBusReset"
+	case KATAFnExecIO:
+		return "KATAFnExecIO"
+	case KATAFnQFlush:
+		return "KATAFnQFlush"
+	case KATAFnRegAccess:
+		return "KATAFnRegAccess"
+	case KATANoOp:
+		return "KATANoOp"
+	case KATAPIFnExecIO:
+		return "KATAPIFnExecIO"
 	default:
 		return fmt.Sprintf("AtaOpcode(%d)", e)
 	}
 }
 
-type AtaRegMask uint
+type AtaRegMask uint32
 
 const (
-	MATAAltSDevCValid    AtaRegMask = 0x4000
+	MATAAltSDevCValid    AtaRegMask = 16384
 	MATACylinderHiValid  AtaRegMask = 32
 	MATACylinderLoValid  AtaRegMask = 16
 	MATADataValid        AtaRegMask = 1
@@ -190,16 +204,16 @@ func (e AtaRegMask) String() string {
 	}
 }
 
-type AtaSocketType uint
+type AtaSocketType uint32
 
 const (
-	KInternalATASocket AtaSocketType = 0
-	KInternalSATA      AtaSocketType = 0
-	KInternalSATA2     AtaSocketType = 0
-	KMediaBaySocket    AtaSocketType = 0
-	KPCCardSocket      AtaSocketType = 0
-	KSATA2Bay          AtaSocketType = 0
-	KSATABay           AtaSocketType = 0
+	KInternalATASocket AtaSocketType = 1
+	KInternalSATA      AtaSocketType = 4
+	KInternalSATA2     AtaSocketType = 6
+	KMediaBaySocket    AtaSocketType = 2
+	KPCCardSocket      AtaSocketType = 3
+	KSATA2Bay          AtaSocketType = 7
+	KSATABay           AtaSocketType = 5
 	KUnknownSocket     AtaSocketType = 0
 )
 
@@ -207,6 +221,20 @@ func (e AtaSocketType) String() string {
 	switch e {
 	case KInternalATASocket:
 		return "KInternalATASocket"
+	case KInternalSATA:
+		return "KInternalSATA"
+	case KInternalSATA2:
+		return "KInternalSATA2"
+	case KMediaBaySocket:
+		return "KMediaBaySocket"
+	case KPCCardSocket:
+		return "KPCCardSocket"
+	case KSATA2Bay:
+		return "KSATA2Bay"
+	case KSATABay:
+		return "KSATABay"
+	case KUnknownSocket:
+		return "KUnknownSocket"
 	default:
 		return fmt.Sprintf("AtaSocketType(%d)", e)
 	}
@@ -399,7 +427,7 @@ func (e BATADCROneConstants) String() string {
 	}
 }
 
-type BATAPIuseDMAConstants uint
+type BATAPIuseDMAConstants uint32
 
 const (
 	BATAPIuseDMA BATAPIuseDMAConstants = 0
@@ -475,28 +503,34 @@ func (e BpfMode) String() string {
 	}
 }
 
-type BpfTapMode uint
+type BpfTapMode uint32
 
 const (
 	BPF_TAP_DISABLE      BpfTapMode = 0
-	BPF_TAP_INPUT        BpfTapMode = 0
-	BPF_TAP_INPUT_OUTPUT BpfTapMode = 0
-	BPF_TAP_OUTPUT       BpfTapMode = 0
+	BPF_TAP_INPUT        BpfTapMode = 1
+	BPF_TAP_INPUT_OUTPUT BpfTapMode = 3
+	BPF_TAP_OUTPUT       BpfTapMode = 2
 )
 
 func (e BpfTapMode) String() string {
 	switch e {
 	case BPF_TAP_DISABLE:
 		return "BPF_TAP_DISABLE"
+	case BPF_TAP_INPUT:
+		return "BPF_TAP_INPUT"
+	case BPF_TAP_INPUT_OUTPUT:
+		return "BPF_TAP_INPUT_OUTPUT"
+	case BPF_TAP_OUTPUT:
+		return "BPF_TAP_OUTPUT"
 	default:
 		return fmt.Sprintf("BpfTapMode(%d)", e)
 	}
 }
 
-type Btf uint
+type Btf uint32
 
 const (
-	BTF_KERN_INTERRUPTED Btf = 0
+	BTF_KERN_INTERRUPTED Btf = 1
 	BTF_NONE             Btf = 0
 )
 
@@ -504,32 +538,38 @@ func (e Btf) String() string {
 	switch e {
 	case BTF_KERN_INTERRUPTED:
 		return "BTF_KERN_INTERRUPTED"
+	case BTF_NONE:
+		return "BTF_NONE"
 	default:
 		return fmt.Sprintf("Btf(%d)", e)
 	}
 }
 
-type Bti uint
+type Bti uint32
 
 const (
-	BTI_64_BIT    Bti = 0
+	BTI_64_BIT    Bti = 1
 	BTI_NONE      Bti = 0
-	BTI_TRUNCATED Bti = 0
+	BTI_TRUNCATED Bti = 2
 )
 
 func (e Bti) String() string {
 	switch e {
 	case BTI_64_BIT:
 		return "BTI_64_BIT"
+	case BTI_NONE:
+		return "BTI_NONE"
+	case BTI_TRUNCATED:
+		return "BTI_TRUNCATED"
 	default:
 		return fmt.Sprintf("Bti(%d)", e)
 	}
 }
 
-type Btp uint
+type Btp uint32
 
 const (
-	BTP_KERN_OFFSET_32 Btp = 0
+	BTP_KERN_OFFSET_32 Btp = 1
 	BTP_NONE           Btp = 0
 )
 
@@ -537,19 +577,21 @@ func (e Btp) String() string {
 	switch e {
 	case BTP_KERN_OFFSET_32:
 		return "BTP_KERN_OFFSET_32"
+	case BTP_NONE:
+		return "BTP_NONE"
 	default:
 		return fmt.Sprintf("Btp(%d)", e)
 	}
 }
 
-type CacheTypeT uint
+type CacheTypeT uint32
 
 const (
-	L1D        CacheTypeT = 0
-	L1I        CacheTypeT = 0
-	L2U        CacheTypeT = 0
-	L3U        CacheTypeT = 0
-	LCACHE_MAX CacheTypeT = 0
+	L1D        CacheTypeT = 2
+	L1I        CacheTypeT = 1
+	L2U        CacheTypeT = 3
+	L3U        CacheTypeT = 4
+	LCACHE_MAX CacheTypeT = 5
 	Lnone      CacheTypeT = 0
 )
 
@@ -557,15 +599,25 @@ func (e CacheTypeT) String() string {
 	switch e {
 	case L1D:
 		return "L1D"
+	case L1I:
+		return "L1I"
+	case L2U:
+		return "L2U"
+	case L3U:
+		return "L3U"
+	case LCACHE_MAX:
+		return "LCACHE_MAX"
+	case Lnone:
+		return "Lnone"
 	default:
 		return fmt.Sprintf("CacheTypeT(%d)", e)
 	}
 }
 
-type Cluster uint
+type Cluster uint32
 
 const (
-	CLUSTER_ACTIVE Cluster = 0
+	CLUSTER_ACTIVE Cluster = 3
 )
 
 func (e Cluster) String() string {
@@ -577,13 +629,13 @@ func (e Cluster) String() string {
 	}
 }
 
-type ClusterTypeT uint
+type ClusterTypeT int32
 
 const (
 	CLUSTER_TYPE_E   ClusterTypeT = 1
 	CLUSTER_TYPE_P   ClusterTypeT = 2
 	CLUSTER_TYPE_SMP ClusterTypeT = 0
-	MAX_CPU_TYPES    ClusterTypeT = 0
+	MAX_CPU_TYPES    ClusterTypeT = 5
 )
 
 func (e ClusterTypeT) String() string {
@@ -594,6 +646,8 @@ func (e ClusterTypeT) String() string {
 		return "CLUSTER_TYPE_P"
 	case CLUSTER_TYPE_SMP:
 		return "CLUSTER_TYPE_SMP"
+	case MAX_CPU_TYPES:
+		return "MAX_CPU_TYPES"
 	default:
 		return fmt.Sprintf("ClusterTypeT(%d)", e)
 	}
@@ -623,28 +677,34 @@ func (e ClutTypeConstants) String() string {
 	}
 }
 
-type CpuidRegisterT uint
+type CpuidRegisterT uint32
 
 const (
 	Eax CpuidRegisterT = 0
-	Ebx CpuidRegisterT = 0
-	Ecx CpuidRegisterT = 0
-	Edx CpuidRegisterT = 0
+	Ebx CpuidRegisterT = 1
+	Ecx CpuidRegisterT = 2
+	Edx CpuidRegisterT = 3
 )
 
 func (e CpuidRegisterT) String() string {
 	switch e {
 	case Eax:
 		return "Eax"
+	case Ebx:
+		return "Ebx"
+	case Ecx:
+		return "Ecx"
+	case Edx:
+		return "Edx"
 	default:
 		return fmt.Sprintf("CpuidRegisterT(%d)", e)
 	}
 }
 
-type Cpustate uint
+type Cpustate uint8
 
 const (
-	CPUSTATE_PANIC_SPIN       Cpustate = 0
+	CPUSTATE_PANIC_SPIN       Cpustate = 1
 	CPUSTATE_SPTM_INTERRUPTED Cpustate = 0
 )
 
@@ -652,25 +712,35 @@ func (e Cpustate) String() string {
 	switch e {
 	case CPUSTATE_PANIC_SPIN:
 		return "CPUSTATE_PANIC_SPIN"
+	case CPUSTATE_SPTM_INTERRUPTED:
+		return "CPUSTATE_SPTM_INTERRUPTED"
 	default:
 		return fmt.Sprintf("Cpustate(%d)", e)
 	}
 }
 
-type Cryptex uint
+type Cryptex uint32
 
 const (
-	CRYPTEX1_AUTH_ENV_GENERIC              Cryptex = 0
-	CRYPTEX1_AUTH_ENV_GENERIC_SUPPLEMENTAL Cryptex = 0
-	CRYPTEX_AUTH_MAX                       Cryptex = 0
-	CRYPTEX_AUTH_MOBILE_ASSET              Cryptex = 0
-	CRYPTEX_AUTH_PDI_NONCE                 Cryptex = 0
+	CRYPTEX1_AUTH_ENV_GENERIC              Cryptex = 4
+	CRYPTEX1_AUTH_ENV_GENERIC_SUPPLEMENTAL Cryptex = 5
+	CRYPTEX_AUTH_MAX                       Cryptex = 9
+	CRYPTEX_AUTH_MOBILE_ASSET              Cryptex = 8
+	CRYPTEX_AUTH_PDI_NONCE                 Cryptex = 6
 )
 
 func (e Cryptex) String() string {
 	switch e {
 	case CRYPTEX1_AUTH_ENV_GENERIC:
 		return "CRYPTEX1_AUTH_ENV_GENERIC"
+	case CRYPTEX1_AUTH_ENV_GENERIC_SUPPLEMENTAL:
+		return "CRYPTEX1_AUTH_ENV_GENERIC_SUPPLEMENTAL"
+	case CRYPTEX_AUTH_MAX:
+		return "CRYPTEX_AUTH_MAX"
+	case CRYPTEX_AUTH_MOBILE_ASSET:
+		return "CRYPTEX_AUTH_MOBILE_ASSET"
+	case CRYPTEX_AUTH_PDI_NONCE:
+		return "CRYPTEX_AUTH_PDI_NONCE"
 	default:
 		return fmt.Sprintf("Cryptex(%d)", e)
 	}
@@ -820,19 +890,25 @@ func (e Cs) String() string {
 	}
 }
 
-type CsLaunchType uint
+type CsLaunchType uint8
 
 const (
-	CS_LAUNCH_TYPE_APPLICATION    CsLaunchType = 0
+	CS_LAUNCH_TYPE_APPLICATION    CsLaunchType = 3
 	CS_LAUNCH_TYPE_NONE           CsLaunchType = 0
-	CS_LAUNCH_TYPE_SYSDIAGNOSE    CsLaunchType = 0
-	CS_LAUNCH_TYPE_SYSTEM_SERVICE CsLaunchType = 0
+	CS_LAUNCH_TYPE_SYSDIAGNOSE    CsLaunchType = 2
+	CS_LAUNCH_TYPE_SYSTEM_SERVICE CsLaunchType = 1
 )
 
 func (e CsLaunchType) String() string {
 	switch e {
 	case CS_LAUNCH_TYPE_APPLICATION:
 		return "CS_LAUNCH_TYPE_APPLICATION"
+	case CS_LAUNCH_TYPE_NONE:
+		return "CS_LAUNCH_TYPE_NONE"
+	case CS_LAUNCH_TYPE_SYSDIAGNOSE:
+		return "CS_LAUNCH_TYPE_SYSDIAGNOSE"
+	case CS_LAUNCH_TYPE_SYSTEM_SERVICE:
+		return "CS_LAUNCH_TYPE_SYSTEM_SERVICE"
 	default:
 		return fmt.Sprintf("CsLaunchType(%d)", e)
 	}
@@ -860,13 +936,13 @@ func (e CsLinkageApplicationInvalid) String() string {
 	}
 }
 
-type CsLinkageApplicationRosettaAot uint
+type CsLinkageApplicationRosettaAot uint32
 
 const (
 	CS_LINKAGE_APPLICATION_OOPJIT_INVALID    CsLinkageApplicationRosettaAot = 0
 	CS_LINKAGE_APPLICATION_OOPJIT_MLCOMPILER CsLinkageApplicationRosettaAot = 2
 	CS_LINKAGE_APPLICATION_OOPJIT_PREVIEWS   CsLinkageApplicationRosettaAot = 1
-	CS_LINKAGE_APPLICATION_OOPJIT_TOTAL      CsLinkageApplicationRosettaAot = 0
+	CS_LINKAGE_APPLICATION_OOPJIT_TOTAL      CsLinkageApplicationRosettaAot = 3
 	CS_LINKAGE_APPLICATION_ROSETTA_AOT       CsLinkageApplicationRosettaAot = 0
 	CS_LINKAGE_APPLICATION_XOJIT_PREVIEWS    CsLinkageApplicationRosettaAot = 1
 )
@@ -879,6 +955,8 @@ func (e CsLinkageApplicationRosettaAot) String() string {
 		return "CS_LINKAGE_APPLICATION_OOPJIT_MLCOMPILER"
 	case CS_LINKAGE_APPLICATION_OOPJIT_PREVIEWS:
 		return "CS_LINKAGE_APPLICATION_OOPJIT_PREVIEWS"
+	case CS_LINKAGE_APPLICATION_OOPJIT_TOTAL:
+		return "CS_LINKAGE_APPLICATION_OOPJIT_TOTAL"
 	default:
 		return fmt.Sprintf("CsLinkageApplicationRosettaAot(%d)", e)
 	}
@@ -1399,43 +1477,79 @@ func (e DyldChainedPtrStart) String() string {
 	}
 }
 
-type EIOAccelSurfaceMethods uint
+type EIOAccelSurfaceMethods uint32
 
 const (
-	KIOAccelNumSurfaceMethods               EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceControl                  EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceFlush                    EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceGetState                 EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceQueryLock                EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceRead                     EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceReadLock                 EIOAccelSurfaceMethods = 0
+	KIOAccelNumSurfaceMethods               EIOAccelSurfaceMethods = 18
+	KIOAccelSurfaceControl                  EIOAccelSurfaceMethods = 16
+	KIOAccelSurfaceFlush                    EIOAccelSurfaceMethods = 10
+	KIOAccelSurfaceGetState                 EIOAccelSurfaceMethods = 2
+	KIOAccelSurfaceQueryLock                EIOAccelSurfaceMethods = 11
+	KIOAccelSurfaceRead                     EIOAccelSurfaceMethods = 5
+	KIOAccelSurfaceReadLock                 EIOAccelSurfaceMethods = 12
 	KIOAccelSurfaceReadLockOptions          EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceReadUnlock               EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceReadUnlockOptions        EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceSetIDMode                EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceSetScale                 EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceSetShape                 EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceSetShapeBacking          EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceSetShapeBackingAndLength EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceWriteLock                EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceWriteLockOptions         EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceWriteUnlock              EIOAccelSurfaceMethods = 0
-	KIOAccelSurfaceWriteUnlockOptions       EIOAccelSurfaceMethods = 0
+	KIOAccelSurfaceReadUnlock               EIOAccelSurfaceMethods = 13
+	KIOAccelSurfaceReadUnlockOptions        EIOAccelSurfaceMethods = 1
+	KIOAccelSurfaceSetIDMode                EIOAccelSurfaceMethods = 7
+	KIOAccelSurfaceSetScale                 EIOAccelSurfaceMethods = 8
+	KIOAccelSurfaceSetShape                 EIOAccelSurfaceMethods = 9
+	KIOAccelSurfaceSetShapeBacking          EIOAccelSurfaceMethods = 6
+	KIOAccelSurfaceSetShapeBackingAndLength EIOAccelSurfaceMethods = 17
+	KIOAccelSurfaceWriteLock                EIOAccelSurfaceMethods = 14
+	KIOAccelSurfaceWriteLockOptions         EIOAccelSurfaceMethods = 3
+	KIOAccelSurfaceWriteUnlock              EIOAccelSurfaceMethods = 15
+	KIOAccelSurfaceWriteUnlockOptions       EIOAccelSurfaceMethods = 4
 )
 
 func (e EIOAccelSurfaceMethods) String() string {
 	switch e {
 	case KIOAccelNumSurfaceMethods:
 		return "KIOAccelNumSurfaceMethods"
+	case KIOAccelSurfaceControl:
+		return "KIOAccelSurfaceControl"
+	case KIOAccelSurfaceFlush:
+		return "KIOAccelSurfaceFlush"
+	case KIOAccelSurfaceGetState:
+		return "KIOAccelSurfaceGetState"
+	case KIOAccelSurfaceQueryLock:
+		return "KIOAccelSurfaceQueryLock"
+	case KIOAccelSurfaceRead:
+		return "KIOAccelSurfaceRead"
+	case KIOAccelSurfaceReadLock:
+		return "KIOAccelSurfaceReadLock"
+	case KIOAccelSurfaceReadLockOptions:
+		return "KIOAccelSurfaceReadLockOptions"
+	case KIOAccelSurfaceReadUnlock:
+		return "KIOAccelSurfaceReadUnlock"
+	case KIOAccelSurfaceReadUnlockOptions:
+		return "KIOAccelSurfaceReadUnlockOptions"
+	case KIOAccelSurfaceSetIDMode:
+		return "KIOAccelSurfaceSetIDMode"
+	case KIOAccelSurfaceSetScale:
+		return "KIOAccelSurfaceSetScale"
+	case KIOAccelSurfaceSetShape:
+		return "KIOAccelSurfaceSetShape"
+	case KIOAccelSurfaceSetShapeBacking:
+		return "KIOAccelSurfaceSetShapeBacking"
+	case KIOAccelSurfaceSetShapeBackingAndLength:
+		return "KIOAccelSurfaceSetShapeBackingAndLength"
+	case KIOAccelSurfaceWriteLock:
+		return "KIOAccelSurfaceWriteLock"
+	case KIOAccelSurfaceWriteLockOptions:
+		return "KIOAccelSurfaceWriteLockOptions"
+	case KIOAccelSurfaceWriteUnlock:
+		return "KIOAccelSurfaceWriteUnlock"
+	case KIOAccelSurfaceWriteUnlockOptions:
+		return "KIOAccelSurfaceWriteUnlockOptions"
 	default:
 		return fmt.Sprintf("EIOAccelSurfaceMethods(%d)", e)
 	}
 }
 
-type EIOAcceleratorClientTypes uint
+type EIOAcceleratorClientTypes uint32
 
 const (
-	KIOAccelNumClientTypes     EIOAcceleratorClientTypes = 0
+	KIOAccelNumClientTypes     EIOAcceleratorClientTypes = 1
 	KIOAccelSurface2ClientType EIOAcceleratorClientTypes = 0x20
 	KIOAccelSurfaceClientType  EIOAcceleratorClientTypes = 0
 )
@@ -1446,6 +1560,8 @@ func (e EIOAcceleratorClientTypes) String() string {
 		return "KIOAccelNumClientTypes"
 	case KIOAccelSurface2ClientType:
 		return "KIOAccelSurface2ClientType"
+	case KIOAccelSurfaceClientType:
+		return "KIOAccelSurfaceClientType"
 	default:
 		return fmt.Sprintf("EIOAcceleratorClientTypes(%d)", e)
 	}
@@ -1483,67 +1599,109 @@ func (e ENoteReap) String() string {
 	}
 }
 
-type EccFlags uint
+type EccFlags uint32
 
 const (
-	ECC_DB_CORRUPTED   EccFlags = 0
-	ECC_DB_ONLY        EccFlags = 0
-	ECC_IS_CORRECTABLE EccFlags = 0
-	ECC_IS_TEST_ERROR  EccFlags = 0
+	ECC_DB_CORRUPTED   EccFlags = 2
+	ECC_DB_ONLY        EccFlags = 8
+	ECC_IS_CORRECTABLE EccFlags = 1
+	ECC_IS_TEST_ERROR  EccFlags = 4
 	ECC_NONE           EccFlags = 0
-	ECC_REMOVE_ADDR    EccFlags = 0
+	ECC_REMOVE_ADDR    EccFlags = 16
 )
 
 func (e EccFlags) String() string {
 	switch e {
 	case ECC_DB_CORRUPTED:
 		return "ECC_DB_CORRUPTED"
+	case ECC_DB_ONLY:
+		return "ECC_DB_ONLY"
+	case ECC_IS_CORRECTABLE:
+		return "ECC_IS_CORRECTABLE"
+	case ECC_IS_TEST_ERROR:
+		return "ECC_IS_TEST_ERROR"
+	case ECC_NONE:
+		return "ECC_NONE"
+	case ECC_REMOVE_ADDR:
+		return "ECC_REMOVE_ADDR"
 	default:
 		return fmt.Sprintf("EccFlags(%d)", e)
 	}
 }
 
-type Efi uint
+type Efi uint32
 
 const (
-	EfiACPIMemoryNVS           Efi = 0
-	EfiACPIReclaimMemory       Efi = 0
-	EfiBootServicesCode        Efi = 0
-	EfiBootServicesData        Efi = 0
-	EfiConventionalMemory      Efi = 0
-	EfiLoaderCode              Efi = 0
-	EfiLoaderData              Efi = 0
-	EfiMaxMemoryType           Efi = 0
-	EfiMemoryMappedIO          Efi = 0
-	EfiMemoryMappedIOPortSpace Efi = 0
-	EfiPalCode                 Efi = 0
+	EfiACPIMemoryNVS           Efi = 10
+	EfiACPIReclaimMemory       Efi = 9
+	EfiBootServicesCode        Efi = 3
+	EfiBootServicesData        Efi = 4
+	EfiConventionalMemory      Efi = 7
+	EfiLoaderCode              Efi = 1
+	EfiLoaderData              Efi = 2
+	EfiMaxMemoryType           Efi = 14
+	EfiMemoryMappedIO          Efi = 11
+	EfiMemoryMappedIOPortSpace Efi = 12
+	EfiPalCode                 Efi = 13
 	EfiReservedMemoryType      Efi = 0
-	EfiRuntimeServicesCode     Efi = 0
-	EfiRuntimeServicesData     Efi = 0
-	EfiUnusableMemory          Efi = 0
+	EfiRuntimeServicesCode     Efi = 5
+	EfiRuntimeServicesData     Efi = 6
+	EfiUnusableMemory          Efi = 8
 )
 
 func (e Efi) String() string {
 	switch e {
 	case EfiACPIMemoryNVS:
 		return "EfiACPIMemoryNVS"
+	case EfiACPIReclaimMemory:
+		return "EfiACPIReclaimMemory"
+	case EfiBootServicesCode:
+		return "EfiBootServicesCode"
+	case EfiBootServicesData:
+		return "EfiBootServicesData"
+	case EfiConventionalMemory:
+		return "EfiConventionalMemory"
+	case EfiLoaderCode:
+		return "EfiLoaderCode"
+	case EfiLoaderData:
+		return "EfiLoaderData"
+	case EfiMaxMemoryType:
+		return "EfiMaxMemoryType"
+	case EfiMemoryMappedIO:
+		return "EfiMemoryMappedIO"
+	case EfiMemoryMappedIOPortSpace:
+		return "EfiMemoryMappedIOPortSpace"
+	case EfiPalCode:
+		return "EfiPalCode"
+	case EfiReservedMemoryType:
+		return "EfiReservedMemoryType"
+	case EfiRuntimeServicesCode:
+		return "EfiRuntimeServicesCode"
+	case EfiRuntimeServicesData:
+		return "EfiRuntimeServicesData"
+	case EfiUnusableMemory:
+		return "EfiUnusableMemory"
 	default:
 		return fmt.Sprintf("Efi(%d)", e)
 	}
 }
 
-type EfiReset uint
+type EfiReset uint32
 
 const (
 	EfiResetCold     EfiReset = 0
-	EfiResetShutdown EfiReset = 0
-	EfiResetWarm     EfiReset = 0
+	EfiResetShutdown EfiReset = 2
+	EfiResetWarm     EfiReset = 1
 )
 
 func (e EfiReset) String() string {
 	switch e {
 	case EfiResetCold:
 		return "EfiResetCold"
+	case EfiResetShutdown:
+		return "EfiResetShutdown"
+	case EfiResetWarm:
+		return "EfiResetWarm"
 	default:
 		return fmt.Sprintf("EfiReset(%d)", e)
 	}
@@ -1693,61 +1851,73 @@ func (e EmbeddedPanicHeaderFlag) String() string {
 	}
 }
 
-type Ev uint
+type Ev uint32
 
 const (
-	EVHIDE  Ev = 0
-	EVLEVEL Ev = 0
-	EVMOVE  Ev = 0
+	EVHIDE  Ev = 1
+	EVLEVEL Ev = 4
+	EVMOVE  Ev = 3
 	EVNOP   Ev = 0
-	EVSHOW  Ev = 0
+	EVSHOW  Ev = 2
 )
 
 func (e Ev) String() string {
 	switch e {
 	case EVHIDE:
 		return "EVHIDE"
+	case EVLEVEL:
+		return "EVLEVEL"
+	case EVMOVE:
+		return "EVMOVE"
+	case EVNOP:
+		return "EVNOP"
+	case EVSHOW:
+		return "EVSHOW"
 	default:
 		return fmt.Sprintf("Ev(%d)", e)
 	}
 }
 
-type Evsioccs uint
+type Evsioccs uint32
 
 const (
 	EVSIOCCS_X Evsioccs = 0
-	EVSIOCCS_Y Evsioccs = 0
+	EVSIOCCS_Y Evsioccs = 1
 )
 
 func (e Evsioccs) String() string {
 	switch e {
 	case EVSIOCCS_X:
 		return "EVSIOCCS_X"
+	case EVSIOCCS_Y:
+		return "EVSIOCCS_Y"
 	default:
 		return fmt.Sprintf("Evsioccs(%d)", e)
 	}
 }
 
-type Evsioscs uint
+type Evsioscs uint32
 
 const (
 	EVSIOSCS_X Evsioscs = 0
-	EVSIOSCS_Y Evsioscs = 0
+	EVSIOSCS_Y Evsioscs = 1
 )
 
 func (e Evsioscs) String() string {
 	switch e {
 	case EVSIOSCS_X:
 		return "EVSIOSCS_X"
+	case EVSIOSCS_Y:
+		return "EVSIOSCS_Y"
 	default:
 		return fmt.Sprintf("Evsioscs(%d)", e)
 	}
 }
 
-type ExcbAction uint
+type ExcbAction uint32
 
 const (
-	EXCB_ACTION_NONE  ExcbAction = 0
+	EXCB_ACTION_NONE  ExcbAction = 1
 	EXCB_ACTION_RERUN ExcbAction = 0
 )
 
@@ -1755,48 +1925,56 @@ func (e ExcbAction) String() string {
 	switch e {
 	case EXCB_ACTION_NONE:
 		return "EXCB_ACTION_NONE"
+	case EXCB_ACTION_RERUN:
+		return "EXCB_ACTION_RERUN"
 	default:
 		return fmt.Sprintf("ExcbAction(%d)", e)
 	}
 }
 
-type ExcbClass uint
+type ExcbClass uint32
 
 const (
 	EXCB_CLASS_ILLEGAL_INSTR_SET ExcbClass = 0
-	EXCB_CLASS_MAX               ExcbClass = 0
+	EXCB_CLASS_MAX               ExcbClass = 1
 )
 
 func (e ExcbClass) String() string {
 	switch e {
 	case EXCB_CLASS_ILLEGAL_INSTR_SET:
 		return "EXCB_CLASS_ILLEGAL_INSTR_SET"
+	case EXCB_CLASS_MAX:
+		return "EXCB_CLASS_MAX"
 	default:
 		return fmt.Sprintf("ExcbClass(%d)", e)
 	}
 }
 
-type ExtPaniclogCreateOptions uint
+type ExtPaniclogCreateOptions uint32
 
 const (
-	EXT_PANICLOG_OPTIONS_ADD_SEPARATE_KEY ExtPaniclogCreateOptions = 0
+	EXT_PANICLOG_OPTIONS_ADD_SEPARATE_KEY ExtPaniclogCreateOptions = 2
 	EXT_PANICLOG_OPTIONS_NONE             ExtPaniclogCreateOptions = 0
-	EXT_PANICLOG_OPTIONS_WITH_BUFFER      ExtPaniclogCreateOptions = 0
+	EXT_PANICLOG_OPTIONS_WITH_BUFFER      ExtPaniclogCreateOptions = 1
 )
 
 func (e ExtPaniclogCreateOptions) String() string {
 	switch e {
 	case EXT_PANICLOG_OPTIONS_ADD_SEPARATE_KEY:
 		return "EXT_PANICLOG_OPTIONS_ADD_SEPARATE_KEY"
+	case EXT_PANICLOG_OPTIONS_NONE:
+		return "EXT_PANICLOG_OPTIONS_NONE"
+	case EXT_PANICLOG_OPTIONS_WITH_BUFFER:
+		return "EXT_PANICLOG_OPTIONS_WITH_BUFFER"
 	default:
 		return fmt.Sprintf("ExtPaniclogCreateOptions(%d)", e)
 	}
 }
 
-type ExtPaniclogFlagsConstants uint
+type ExtPaniclogFlagsConstants uint32
 
 const (
-	EXT_PANICLOG_FLAGS_ADD_SEPARATE_KEY ExtPaniclogFlagsConstants = 0
+	EXT_PANICLOG_FLAGS_ADD_SEPARATE_KEY ExtPaniclogFlagsConstants = 1
 	EXT_PANICLOG_FLAGS_NONE             ExtPaniclogFlagsConstants = 0
 )
 
@@ -1804,6 +1982,8 @@ func (e ExtPaniclogFlagsConstants) String() string {
 	switch e {
 	case EXT_PANICLOG_FLAGS_ADD_SEPARATE_KEY:
 		return "EXT_PANICLOG_FLAGS_ADD_SEPARATE_KEY"
+	case EXT_PANICLOG_FLAGS_NONE:
+		return "EXT_PANICLOG_FLAGS_NONE"
 	default:
 		return fmt.Sprintf("ExtPaniclogFlagsConstants(%d)", e)
 	}
@@ -1893,13 +2073,13 @@ func (e FftRadix2) String() string {
 	}
 }
 
-type GenericReloc uint
+type GenericReloc uint32
 
 const (
-	GENERIC_RELOC_PAIR      GenericReloc = 0
-	GENERIC_RELOC_PB_LA_PTR GenericReloc = 0
-	GENERIC_RELOC_SECTDIFF  GenericReloc = 0
-	GENERIC_RELOC_TLV       GenericReloc = 0
+	GENERIC_RELOC_PAIR      GenericReloc = 1
+	GENERIC_RELOC_PB_LA_PTR GenericReloc = 3
+	GENERIC_RELOC_SECTDIFF  GenericReloc = 2
+	GENERIC_RELOC_TLV       GenericReloc = 5
 	GENERIC_RELOC_VANILLA   GenericReloc = 0
 )
 
@@ -1907,6 +2087,14 @@ func (e GenericReloc) String() string {
 	switch e {
 	case GENERIC_RELOC_PAIR:
 		return "GENERIC_RELOC_PAIR"
+	case GENERIC_RELOC_PB_LA_PTR:
+		return "GENERIC_RELOC_PB_LA_PTR"
+	case GENERIC_RELOC_SECTDIFF:
+		return "GENERIC_RELOC_SECTDIFF"
+	case GENERIC_RELOC_TLV:
+		return "GENERIC_RELOC_TLV"
+	case GENERIC_RELOC_VANILLA:
+		return "GENERIC_RELOC_VANILLA"
 	default:
 		return fmt.Sprintf("GenericReloc(%d)", e)
 	}
@@ -1930,75 +2118,115 @@ func (e GenericSnapshotFlags) String() string {
 	}
 }
 
-type GraftdmgCryptex uint
+type GraftdmgCryptex uint32
 
 const (
-	GRAFTDMG_CRYPTEX_BOOT         GraftdmgCryptex = 0
-	GRAFTDMG_CRYPTEX_DOWNLEVEL    GraftdmgCryptex = 0
-	GRAFTDMG_CRYPTEX_EFFECTIVE_AP GraftdmgCryptex = 0
-	GRAFTDMG_CRYPTEX_MAX          GraftdmgCryptex = 0
-	GRAFTDMG_CRYPTEX_MOBILE_ASSET GraftdmgCryptex = 0
-	GRAFTDMG_CRYPTEX_PDI_NONCE    GraftdmgCryptex = 0
-	GRAFTDMG_CRYPTEX_PREBOOT      GraftdmgCryptex = 0
+	GRAFTDMG_CRYPTEX_BOOT         GraftdmgCryptex = 1
+	GRAFTDMG_CRYPTEX_DOWNLEVEL    GraftdmgCryptex = 3
+	GRAFTDMG_CRYPTEX_EFFECTIVE_AP GraftdmgCryptex = 7
+	GRAFTDMG_CRYPTEX_MAX          GraftdmgCryptex = 9
+	GRAFTDMG_CRYPTEX_MOBILE_ASSET GraftdmgCryptex = 8
+	GRAFTDMG_CRYPTEX_PDI_NONCE    GraftdmgCryptex = 6
+	GRAFTDMG_CRYPTEX_PREBOOT      GraftdmgCryptex = 2
 )
 
 func (e GraftdmgCryptex) String() string {
 	switch e {
 	case GRAFTDMG_CRYPTEX_BOOT:
 		return "GRAFTDMG_CRYPTEX_BOOT"
+	case GRAFTDMG_CRYPTEX_DOWNLEVEL:
+		return "GRAFTDMG_CRYPTEX_DOWNLEVEL"
+	case GRAFTDMG_CRYPTEX_EFFECTIVE_AP:
+		return "GRAFTDMG_CRYPTEX_EFFECTIVE_AP"
+	case GRAFTDMG_CRYPTEX_MAX:
+		return "GRAFTDMG_CRYPTEX_MAX"
+	case GRAFTDMG_CRYPTEX_MOBILE_ASSET:
+		return "GRAFTDMG_CRYPTEX_MOBILE_ASSET"
+	case GRAFTDMG_CRYPTEX_PDI_NONCE:
+		return "GRAFTDMG_CRYPTEX_PDI_NONCE"
+	case GRAFTDMG_CRYPTEX_PREBOOT:
+		return "GRAFTDMG_CRYPTEX_PREBOOT"
 	default:
 		return fmt.Sprintf("GraftdmgCryptex(%d)", e)
 	}
 }
 
-type GssdMechtype int
+type GssdMechtype int32
 
 const (
-	GSSD_IAKERB_MECH GssdMechtype = 0
+	GSSD_IAKERB_MECH GssdMechtype = 3
 	GSSD_KRB5_MECH   GssdMechtype = 0
 	GSSD_NO_MECH     GssdMechtype = -1
-	GSSD_NTLM_MECH   GssdMechtype = 0
-	GSSD_SPNEGO_MECH GssdMechtype = 0
+	GSSD_NTLM_MECH   GssdMechtype = 2
+	GSSD_SPNEGO_MECH GssdMechtype = 1
 )
 
 func (e GssdMechtype) String() string {
 	switch e {
 	case GSSD_IAKERB_MECH:
 		return "GSSD_IAKERB_MECH"
+	case GSSD_KRB5_MECH:
+		return "GSSD_KRB5_MECH"
 	case GSSD_NO_MECH:
 		return "GSSD_NO_MECH"
+	case GSSD_NTLM_MECH:
+		return "GSSD_NTLM_MECH"
+	case GSSD_SPNEGO_MECH:
+		return "GSSD_SPNEGO_MECH"
 	default:
 		return fmt.Sprintf("GssdMechtype(%d)", e)
 	}
 }
 
-type GssdNametype uint
+type GssdNametype uint32
 
 const (
-	GSSD_ANONYMOUS      GssdNametype = 0
-	GSSD_EXPORT         GssdNametype = 0
-	GSSD_HOSTBASED      GssdNametype = 0
-	GSSD_KRB5_PRINCIPAL GssdNametype = 0
-	GSSD_KRB5_REFERRAL  GssdNametype = 0
-	GSSD_MACHINE_UID    GssdNametype = 0
-	GSSD_NTLM_BLOB      GssdNametype = 0
-	GSSD_NTLM_PRINCIPAL GssdNametype = 0
+	GSSD_ANONYMOUS      GssdNametype = 2
+	GSSD_EXPORT         GssdNametype = 1
+	GSSD_HOSTBASED      GssdNametype = 3
+	GSSD_KRB5_PRINCIPAL GssdNametype = 7
+	GSSD_KRB5_REFERRAL  GssdNametype = 8
+	GSSD_MACHINE_UID    GssdNametype = 5
+	GSSD_NTLM_BLOB      GssdNametype = 10
+	GSSD_NTLM_PRINCIPAL GssdNametype = 9
 	GSSD_STRING_NAME    GssdNametype = 0
-	GSSD_STRING_UID     GssdNametype = 0
-	GSSD_USER           GssdNametype = 0
-	GSSD_UUID           GssdNametype = 0
+	GSSD_STRING_UID     GssdNametype = 6
+	GSSD_USER           GssdNametype = 4
+	GSSD_UUID           GssdNametype = 11
 )
 
 func (e GssdNametype) String() string {
 	switch e {
 	case GSSD_ANONYMOUS:
 		return "GSSD_ANONYMOUS"
+	case GSSD_EXPORT:
+		return "GSSD_EXPORT"
+	case GSSD_HOSTBASED:
+		return "GSSD_HOSTBASED"
+	case GSSD_KRB5_PRINCIPAL:
+		return "GSSD_KRB5_PRINCIPAL"
+	case GSSD_KRB5_REFERRAL:
+		return "GSSD_KRB5_REFERRAL"
+	case GSSD_MACHINE_UID:
+		return "GSSD_MACHINE_UID"
+	case GSSD_NTLM_BLOB:
+		return "GSSD_NTLM_BLOB"
+	case GSSD_NTLM_PRINCIPAL:
+		return "GSSD_NTLM_PRINCIPAL"
+	case GSSD_STRING_NAME:
+		return "GSSD_STRING_NAME"
+	case GSSD_STRING_UID:
+		return "GSSD_STRING_UID"
+	case GSSD_USER:
+		return "GSSD_USER"
+	case GSSD_UUID:
+		return "GSSD_UUID"
 	default:
 		return fmt.Sprintf("GssdNametype(%d)", e)
 	}
 }
 
-type HvDebug uint
+type HvDebug uint32
 
 const (
 	HV_DEBUG_STATE HvDebug = 0
@@ -2031,31 +2259,43 @@ func (e HvT) String() string {
 	}
 }
 
-type HvgHcallCode uint
+type HvgHcallCode uint32
 
 const (
-	HVG_HCALL_COUNT               HvgHcallCode = 0
-	HVG_HCALL_GET_BOOTSESSIONUUID HvgHcallCode = 0
-	HVG_HCALL_GET_MABS_OFFSET     HvgHcallCode = 0
-	HVG_HCALL_SET_COREDUMP_DATA   HvgHcallCode = 0
-	HVG_HCALL_TRIGGER_DUMP        HvgHcallCode = 0
-	HVG_HCALL_VCPU_KICK           HvgHcallCode = 0
-	HVG_HCALL_VCPU_WFK            HvgHcallCode = 0
+	HVG_HCALL_COUNT               HvgHcallCode = 7
+	HVG_HCALL_GET_BOOTSESSIONUUID HvgHcallCode = 4
+	HVG_HCALL_GET_MABS_OFFSET     HvgHcallCode = 3
+	HVG_HCALL_SET_COREDUMP_DATA   HvgHcallCode = 2
+	HVG_HCALL_TRIGGER_DUMP        HvgHcallCode = 1
+	HVG_HCALL_VCPU_KICK           HvgHcallCode = 6
+	HVG_HCALL_VCPU_WFK            HvgHcallCode = 5
 )
 
 func (e HvgHcallCode) String() string {
 	switch e {
 	case HVG_HCALL_COUNT:
 		return "HVG_HCALL_COUNT"
+	case HVG_HCALL_GET_BOOTSESSIONUUID:
+		return "HVG_HCALL_GET_BOOTSESSIONUUID"
+	case HVG_HCALL_GET_MABS_OFFSET:
+		return "HVG_HCALL_GET_MABS_OFFSET"
+	case HVG_HCALL_SET_COREDUMP_DATA:
+		return "HVG_HCALL_SET_COREDUMP_DATA"
+	case HVG_HCALL_TRIGGER_DUMP:
+		return "HVG_HCALL_TRIGGER_DUMP"
+	case HVG_HCALL_VCPU_KICK:
+		return "HVG_HCALL_VCPU_KICK"
+	case HVG_HCALL_VCPU_WFK:
+		return "HVG_HCALL_VCPU_WFK"
 	default:
 		return fmt.Sprintf("HvgHcallCode(%d)", e)
 	}
 }
 
-type HvgHcallDumpOption uint
+type HvgHcallDumpOption uint32
 
 const (
-	HVG_HCALL_DUMP_OPTION_REGULAR HvgHcallDumpOption = 0
+	HVG_HCALL_DUMP_OPTION_REGULAR HvgHcallDumpOption = 1
 )
 
 func (e HvgHcallDumpOption) String() string {
@@ -2067,22 +2307,34 @@ func (e HvgHcallDumpOption) String() string {
 	}
 }
 
-type HvgHcallReturn uint
+type HvgHcallReturn uint32
 
 const (
-	HVG_HCALL_ACCESS_DENIED     HvgHcallReturn = 0
-	HVG_HCALL_FEAT_DISABLED     HvgHcallReturn = 0
-	HVG_HCALL_INVALID_CODE      HvgHcallReturn = 0
-	HVG_HCALL_INVALID_PARAMETER HvgHcallReturn = 0
-	HVG_HCALL_IO_FAILED         HvgHcallReturn = 0
+	HVG_HCALL_ACCESS_DENIED     HvgHcallReturn = 1
+	HVG_HCALL_FEAT_DISABLED     HvgHcallReturn = 5
+	HVG_HCALL_INVALID_CODE      HvgHcallReturn = 2
+	HVG_HCALL_INVALID_PARAMETER HvgHcallReturn = 3
+	HVG_HCALL_IO_FAILED         HvgHcallReturn = 4
 	HVG_HCALL_SUCCESS           HvgHcallReturn = 0
-	HVG_HCALL_UNSUPPORTED       HvgHcallReturn = 0
+	HVG_HCALL_UNSUPPORTED       HvgHcallReturn = 6
 )
 
 func (e HvgHcallReturn) String() string {
 	switch e {
 	case HVG_HCALL_ACCESS_DENIED:
 		return "HVG_HCALL_ACCESS_DENIED"
+	case HVG_HCALL_FEAT_DISABLED:
+		return "HVG_HCALL_FEAT_DISABLED"
+	case HVG_HCALL_INVALID_CODE:
+		return "HVG_HCALL_INVALID_CODE"
+	case HVG_HCALL_INVALID_PARAMETER:
+		return "HVG_HCALL_INVALID_PARAMETER"
+	case HVG_HCALL_IO_FAILED:
+		return "HVG_HCALL_IO_FAILED"
+	case HVG_HCALL_SUCCESS:
+		return "HVG_HCALL_SUCCESS"
+	case HVG_HCALL_UNSUPPORTED:
+		return "HVG_HCALL_UNSUPPORTED"
 	default:
 		return fmt.Sprintf("HvgHcallReturn(%d)", e)
 	}
@@ -2360,16 +2612,16 @@ func (e IOConfigKeyType) String() string {
 	}
 }
 
-type IOFWAVCPlug uint
+type IOFWAVCPlug uint32
 
 const (
-	IOFWAVCPlugAsynchInputType    IOFWAVCPlug = 0
-	IOFWAVCPlugAsynchOutputType   IOFWAVCPlug = 0
-	IOFWAVCPlugExternalInputType  IOFWAVCPlug = 0
-	IOFWAVCPlugExternalOutputType IOFWAVCPlug = 0
-	IOFWAVCPlugIsochInputType     IOFWAVCPlug = 0
-	IOFWAVCPlugIsochOutputType    IOFWAVCPlug = 0
-	IOFWAVCPlugSubunitDestType    IOFWAVCPlug = 0
+	IOFWAVCPlugAsynchInputType    IOFWAVCPlug = 4
+	IOFWAVCPlugAsynchOutputType   IOFWAVCPlug = 5
+	IOFWAVCPlugExternalInputType  IOFWAVCPlug = 6
+	IOFWAVCPlugExternalOutputType IOFWAVCPlug = 7
+	IOFWAVCPlugIsochInputType     IOFWAVCPlug = 2
+	IOFWAVCPlugIsochOutputType    IOFWAVCPlug = 3
+	IOFWAVCPlugSubunitDestType    IOFWAVCPlug = 1
 	IOFWAVCPlugSubunitSourceType  IOFWAVCPlug = 0
 )
 
@@ -2377,19 +2629,33 @@ func (e IOFWAVCPlug) String() string {
 	switch e {
 	case IOFWAVCPlugAsynchInputType:
 		return "IOFWAVCPlugAsynchInputType"
+	case IOFWAVCPlugAsynchOutputType:
+		return "IOFWAVCPlugAsynchOutputType"
+	case IOFWAVCPlugExternalInputType:
+		return "IOFWAVCPlugExternalInputType"
+	case IOFWAVCPlugExternalOutputType:
+		return "IOFWAVCPlugExternalOutputType"
+	case IOFWAVCPlugIsochInputType:
+		return "IOFWAVCPlugIsochInputType"
+	case IOFWAVCPlugIsochOutputType:
+		return "IOFWAVCPlugIsochOutputType"
+	case IOFWAVCPlugSubunitDestType:
+		return "IOFWAVCPlugSubunitDestType"
+	case IOFWAVCPlugSubunitSourceType:
+		return "IOFWAVCPlugSubunitSourceType"
 	default:
 		return fmt.Sprintf("IOFWAVCPlug(%d)", e)
 	}
 }
 
-type IOFWAVCProtocolUserClientAsyncCommandCodes uint
+type IOFWAVCProtocolUserClientAsyncCommandCodes uint32
 
 const (
-	KIOFWAVCProtocolUserClientAddSubunit               IOFWAVCProtocolUserClientAsyncCommandCodes = 0
-	KIOFWAVCProtocolUserClientAllocateInputPlug        IOFWAVCProtocolUserClientAsyncCommandCodes = 0
-	KIOFWAVCProtocolUserClientAllocateOutputPlug       IOFWAVCProtocolUserClientAsyncCommandCodes = 0
-	KIOFWAVCProtocolUserClientInstallAVCCommandHandler IOFWAVCProtocolUserClientAsyncCommandCodes = 0
-	KIOFWAVCProtocolUserClientNumAsyncCommands         IOFWAVCProtocolUserClientAsyncCommandCodes = 0
+	KIOFWAVCProtocolUserClientAddSubunit               IOFWAVCProtocolUserClientAsyncCommandCodes = 22
+	KIOFWAVCProtocolUserClientAllocateInputPlug        IOFWAVCProtocolUserClientAsyncCommandCodes = 19
+	KIOFWAVCProtocolUserClientAllocateOutputPlug       IOFWAVCProtocolUserClientAsyncCommandCodes = 20
+	KIOFWAVCProtocolUserClientInstallAVCCommandHandler IOFWAVCProtocolUserClientAsyncCommandCodes = 21
+	KIOFWAVCProtocolUserClientNumAsyncCommands         IOFWAVCProtocolUserClientAsyncCommandCodes = 23
 	KIOFWAVCProtocolUserClientSetAVCRequestCallback    IOFWAVCProtocolUserClientAsyncCommandCodes = 18
 )
 
@@ -2397,6 +2663,14 @@ func (e IOFWAVCProtocolUserClientAsyncCommandCodes) String() string {
 	switch e {
 	case KIOFWAVCProtocolUserClientAddSubunit:
 		return "KIOFWAVCProtocolUserClientAddSubunit"
+	case KIOFWAVCProtocolUserClientAllocateInputPlug:
+		return "KIOFWAVCProtocolUserClientAllocateInputPlug"
+	case KIOFWAVCProtocolUserClientAllocateOutputPlug:
+		return "KIOFWAVCProtocolUserClientAllocateOutputPlug"
+	case KIOFWAVCProtocolUserClientInstallAVCCommandHandler:
+		return "KIOFWAVCProtocolUserClientInstallAVCCommandHandler"
+	case KIOFWAVCProtocolUserClientNumAsyncCommands:
+		return "KIOFWAVCProtocolUserClientNumAsyncCommands"
 	case KIOFWAVCProtocolUserClientSetAVCRequestCallback:
 		return "KIOFWAVCProtocolUserClientSetAVCRequestCallback"
 	default:
@@ -2404,44 +2678,80 @@ func (e IOFWAVCProtocolUserClientAsyncCommandCodes) String() string {
 	}
 }
 
-type IOFWAVCProtocolUserClientCommandCodes uint
+type IOFWAVCProtocolUserClientCommandCodes uint32
 
 const (
-	KIOFWAVCProtocolUserClientAVCRequestNotHandled       IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientConnectTargetPlugs         IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientDisconnectTargetPlugs      IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientFreeInputPlug              IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientFreeOutputPlug             IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientGetSubunitPlugSignalFormat IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientGetTargetPlugConnection    IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientNumCommands                IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientPublishAVCUnitDirectory    IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientReadInputMasterPlug        IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientReadInputPlug              IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientReadOutputMasterPlug       IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientReadOutputPlug             IOFWAVCProtocolUserClientCommandCodes = 0
+	KIOFWAVCProtocolUserClientAVCRequestNotHandled       IOFWAVCProtocolUserClientCommandCodes = 17
+	KIOFWAVCProtocolUserClientConnectTargetPlugs         IOFWAVCProtocolUserClientCommandCodes = 14
+	KIOFWAVCProtocolUserClientDisconnectTargetPlugs      IOFWAVCProtocolUserClientCommandCodes = 15
+	KIOFWAVCProtocolUserClientFreeInputPlug              IOFWAVCProtocolUserClientCommandCodes = 1
+	KIOFWAVCProtocolUserClientFreeOutputPlug             IOFWAVCProtocolUserClientCommandCodes = 4
+	KIOFWAVCProtocolUserClientGetSubunitPlugSignalFormat IOFWAVCProtocolUserClientCommandCodes = 13
+	KIOFWAVCProtocolUserClientGetTargetPlugConnection    IOFWAVCProtocolUserClientCommandCodes = 16
+	KIOFWAVCProtocolUserClientNumCommands                IOFWAVCProtocolUserClientCommandCodes = 18
+	KIOFWAVCProtocolUserClientPublishAVCUnitDirectory    IOFWAVCProtocolUserClientCommandCodes = 11
+	KIOFWAVCProtocolUserClientReadInputMasterPlug        IOFWAVCProtocolUserClientCommandCodes = 9
+	KIOFWAVCProtocolUserClientReadInputPlug              IOFWAVCProtocolUserClientCommandCodes = 2
+	KIOFWAVCProtocolUserClientReadOutputMasterPlug       IOFWAVCProtocolUserClientCommandCodes = 7
+	KIOFWAVCProtocolUserClientReadOutputPlug             IOFWAVCProtocolUserClientCommandCodes = 5
 	KIOFWAVCProtocolUserClientSendAVCResponse            IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientSetSubunitPlugSignalFormat IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientUpdateInputMasterPlug      IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientUpdateInputPlug            IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientUpdateOutputMasterPlug     IOFWAVCProtocolUserClientCommandCodes = 0
-	KIOFWAVCProtocolUserClientUpdateOutputPlug           IOFWAVCProtocolUserClientCommandCodes = 0
+	KIOFWAVCProtocolUserClientSetSubunitPlugSignalFormat IOFWAVCProtocolUserClientCommandCodes = 12
+	KIOFWAVCProtocolUserClientUpdateInputMasterPlug      IOFWAVCProtocolUserClientCommandCodes = 10
+	KIOFWAVCProtocolUserClientUpdateInputPlug            IOFWAVCProtocolUserClientCommandCodes = 3
+	KIOFWAVCProtocolUserClientUpdateOutputMasterPlug     IOFWAVCProtocolUserClientCommandCodes = 8
+	KIOFWAVCProtocolUserClientUpdateOutputPlug           IOFWAVCProtocolUserClientCommandCodes = 6
 )
 
 func (e IOFWAVCProtocolUserClientCommandCodes) String() string {
 	switch e {
 	case KIOFWAVCProtocolUserClientAVCRequestNotHandled:
 		return "KIOFWAVCProtocolUserClientAVCRequestNotHandled"
+	case KIOFWAVCProtocolUserClientConnectTargetPlugs:
+		return "KIOFWAVCProtocolUserClientConnectTargetPlugs"
+	case KIOFWAVCProtocolUserClientDisconnectTargetPlugs:
+		return "KIOFWAVCProtocolUserClientDisconnectTargetPlugs"
+	case KIOFWAVCProtocolUserClientFreeInputPlug:
+		return "KIOFWAVCProtocolUserClientFreeInputPlug"
+	case KIOFWAVCProtocolUserClientFreeOutputPlug:
+		return "KIOFWAVCProtocolUserClientFreeOutputPlug"
+	case KIOFWAVCProtocolUserClientGetSubunitPlugSignalFormat:
+		return "KIOFWAVCProtocolUserClientGetSubunitPlugSignalFormat"
+	case KIOFWAVCProtocolUserClientGetTargetPlugConnection:
+		return "KIOFWAVCProtocolUserClientGetTargetPlugConnection"
+	case KIOFWAVCProtocolUserClientNumCommands:
+		return "KIOFWAVCProtocolUserClientNumCommands"
+	case KIOFWAVCProtocolUserClientPublishAVCUnitDirectory:
+		return "KIOFWAVCProtocolUserClientPublishAVCUnitDirectory"
+	case KIOFWAVCProtocolUserClientReadInputMasterPlug:
+		return "KIOFWAVCProtocolUserClientReadInputMasterPlug"
+	case KIOFWAVCProtocolUserClientReadInputPlug:
+		return "KIOFWAVCProtocolUserClientReadInputPlug"
+	case KIOFWAVCProtocolUserClientReadOutputMasterPlug:
+		return "KIOFWAVCProtocolUserClientReadOutputMasterPlug"
+	case KIOFWAVCProtocolUserClientReadOutputPlug:
+		return "KIOFWAVCProtocolUserClientReadOutputPlug"
+	case KIOFWAVCProtocolUserClientSendAVCResponse:
+		return "KIOFWAVCProtocolUserClientSendAVCResponse"
+	case KIOFWAVCProtocolUserClientSetSubunitPlugSignalFormat:
+		return "KIOFWAVCProtocolUserClientSetSubunitPlugSignalFormat"
+	case KIOFWAVCProtocolUserClientUpdateInputMasterPlug:
+		return "KIOFWAVCProtocolUserClientUpdateInputMasterPlug"
+	case KIOFWAVCProtocolUserClientUpdateInputPlug:
+		return "KIOFWAVCProtocolUserClientUpdateInputPlug"
+	case KIOFWAVCProtocolUserClientUpdateOutputMasterPlug:
+		return "KIOFWAVCProtocolUserClientUpdateOutputMasterPlug"
+	case KIOFWAVCProtocolUserClientUpdateOutputPlug:
+		return "KIOFWAVCProtocolUserClientUpdateOutputPlug"
 	default:
 		return fmt.Sprintf("IOFWAVCProtocolUserClientCommandCodes(%d)", e)
 	}
 }
 
-type IOFWAVCUserClientAsyncCommandCodes uint
+type IOFWAVCUserClientAsyncCommandCodes uint32
 
 const (
 	KIOFWAVCUserClientInstallAsyncAVCCommandCallback IOFWAVCUserClientAsyncCommandCodes = 16
-	KIOFWAVCUserClientNumAsyncCommands               IOFWAVCUserClientAsyncCommandCodes = 0
+	KIOFWAVCUserClientNumAsyncCommands               IOFWAVCUserClientAsyncCommandCodes = 17
 )
 
 func (e IOFWAVCUserClientAsyncCommandCodes) String() string {
@@ -2455,32 +2765,64 @@ func (e IOFWAVCUserClientAsyncCommandCodes) String() string {
 	}
 }
 
-type IOFWAVCUserClientCommandCodes uint
+type IOFWAVCUserClientCommandCodes uint32
 
 const (
-	KIOFWAVCUserClientAVCCommand               IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientAVCCommandInGen          IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientBreakP2PInputConnection  IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientBreakP2POutputConnection IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientCancelAsyncAVCCommand    IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientClose                    IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientCreateAsyncAVCCommand    IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientGetSessionRef            IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientMakeP2PInputConnection   IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientMakeP2POutputConnection  IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientNumCommands              IOFWAVCUserClientCommandCodes = 0
+	KIOFWAVCUserClientAVCCommand               IOFWAVCUserClientCommandCodes = 4
+	KIOFWAVCUserClientAVCCommandInGen          IOFWAVCUserClientCommandCodes = 5
+	KIOFWAVCUserClientBreakP2PInputConnection  IOFWAVCUserClientCommandCodes = 8
+	KIOFWAVCUserClientBreakP2POutputConnection IOFWAVCUserClientCommandCodes = 10
+	KIOFWAVCUserClientCancelAsyncAVCCommand    IOFWAVCUserClientCommandCodes = 13
+	KIOFWAVCUserClientClose                    IOFWAVCUserClientCommandCodes = 1
+	KIOFWAVCUserClientCreateAsyncAVCCommand    IOFWAVCUserClientCommandCodes = 11
+	KIOFWAVCUserClientGetSessionRef            IOFWAVCUserClientCommandCodes = 3
+	KIOFWAVCUserClientMakeP2PInputConnection   IOFWAVCUserClientCommandCodes = 7
+	KIOFWAVCUserClientMakeP2POutputConnection  IOFWAVCUserClientCommandCodes = 9
+	KIOFWAVCUserClientNumCommands              IOFWAVCUserClientCommandCodes = 16
 	KIOFWAVCUserClientOpen                     IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientOpenWithSessionRef       IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientReinitAsyncAVCCommand    IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientReleaseAsyncAVCCommand   IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientSubmitAsyncAVCCommand    IOFWAVCUserClientCommandCodes = 0
-	KIOFWAVCUserClientUpdateAVCCommandTimeout  IOFWAVCUserClientCommandCodes = 0
+	KIOFWAVCUserClientOpenWithSessionRef       IOFWAVCUserClientCommandCodes = 2
+	KIOFWAVCUserClientReinitAsyncAVCCommand    IOFWAVCUserClientCommandCodes = 15
+	KIOFWAVCUserClientReleaseAsyncAVCCommand   IOFWAVCUserClientCommandCodes = 14
+	KIOFWAVCUserClientSubmitAsyncAVCCommand    IOFWAVCUserClientCommandCodes = 12
+	KIOFWAVCUserClientUpdateAVCCommandTimeout  IOFWAVCUserClientCommandCodes = 6
 )
 
 func (e IOFWAVCUserClientCommandCodes) String() string {
 	switch e {
 	case KIOFWAVCUserClientAVCCommand:
 		return "KIOFWAVCUserClientAVCCommand"
+	case KIOFWAVCUserClientAVCCommandInGen:
+		return "KIOFWAVCUserClientAVCCommandInGen"
+	case KIOFWAVCUserClientBreakP2PInputConnection:
+		return "KIOFWAVCUserClientBreakP2PInputConnection"
+	case KIOFWAVCUserClientBreakP2POutputConnection:
+		return "KIOFWAVCUserClientBreakP2POutputConnection"
+	case KIOFWAVCUserClientCancelAsyncAVCCommand:
+		return "KIOFWAVCUserClientCancelAsyncAVCCommand"
+	case KIOFWAVCUserClientClose:
+		return "KIOFWAVCUserClientClose"
+	case KIOFWAVCUserClientCreateAsyncAVCCommand:
+		return "KIOFWAVCUserClientCreateAsyncAVCCommand"
+	case KIOFWAVCUserClientGetSessionRef:
+		return "KIOFWAVCUserClientGetSessionRef"
+	case KIOFWAVCUserClientMakeP2PInputConnection:
+		return "KIOFWAVCUserClientMakeP2PInputConnection"
+	case KIOFWAVCUserClientMakeP2POutputConnection:
+		return "KIOFWAVCUserClientMakeP2POutputConnection"
+	case KIOFWAVCUserClientNumCommands:
+		return "KIOFWAVCUserClientNumCommands"
+	case KIOFWAVCUserClientOpen:
+		return "KIOFWAVCUserClientOpen"
+	case KIOFWAVCUserClientOpenWithSessionRef:
+		return "KIOFWAVCUserClientOpenWithSessionRef"
+	case KIOFWAVCUserClientReinitAsyncAVCCommand:
+		return "KIOFWAVCUserClientReinitAsyncAVCCommand"
+	case KIOFWAVCUserClientReleaseAsyncAVCCommand:
+		return "KIOFWAVCUserClientReleaseAsyncAVCCommand"
+	case KIOFWAVCUserClientSubmitAsyncAVCCommand:
+		return "KIOFWAVCUserClientSubmitAsyncAVCCommand"
+	case KIOFWAVCUserClientUpdateAVCCommandTimeout:
+		return "KIOFWAVCUserClientUpdateAVCCommandTimeout"
 	default:
 		return fmt.Sprintf("IOFWAVCUserClientCommandCodes(%d)", e)
 	}
@@ -2650,7 +2992,7 @@ func (e IOHIDScrollEventOptions) String() string {
 	}
 }
 
-type IOPMNextHigherStateConstants uint
+type IOPMNextHigherStateConstants uint32
 
 const (
 	IOPMHighestState    IOPMNextHigherStateConstants = 2
@@ -2674,7 +3016,7 @@ func (e IOPMNextHigherStateConstants) String() string {
 	}
 }
 
-type IOPMNotAttainableConstants uint
+type IOPMNotAttainableConstants uint32
 
 const (
 	IOPMAuxPowerOn      IOPMNotAttainableConstants = 32
@@ -3804,22 +4146,34 @@ func (e IfInterfaceAdvisoryInterfaceType) String() string {
 	}
 }
 
-type IfInterfaceAdvisoryNotificationTypeCellular uint
+type IfInterfaceAdvisoryNotificationTypeCellular uint8
 
 const (
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_BANDWIDTH_LIMITATION_EVENT    IfInterfaceAdvisoryNotificationTypeCellular = 0
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_BANDWIDTH_LIMITATION_EVENT    IfInterfaceAdvisoryNotificationTypeCellular = 3
 	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DEFAULT                       IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DISCONTINUOUS_RECEPTION_EVENT IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_MEASUREMENT_UPDATE            IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_OUTAGE_EVENT                  IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_THERMAL_CRA_EVENT             IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_UPLINK_CRA                    IfInterfaceAdvisoryNotificationTypeCellular = 0
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DISCONTINUOUS_RECEPTION_EVENT IfInterfaceAdvisoryNotificationTypeCellular = 4
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_MEASUREMENT_UPDATE            IfInterfaceAdvisoryNotificationTypeCellular = 2
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_OUTAGE_EVENT                  IfInterfaceAdvisoryNotificationTypeCellular = 5
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_THERMAL_CRA_EVENT             IfInterfaceAdvisoryNotificationTypeCellular = 6
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_UPLINK_CRA                    IfInterfaceAdvisoryNotificationTypeCellular = 1
 )
 
 func (e IfInterfaceAdvisoryNotificationTypeCellular) String() string {
 	switch e {
 	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_BANDWIDTH_LIMITATION_EVENT:
 		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_BANDWIDTH_LIMITATION_EVENT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DEFAULT:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DEFAULT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DISCONTINUOUS_RECEPTION_EVENT:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DISCONTINUOUS_RECEPTION_EVENT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_MEASUREMENT_UPDATE:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_MEASUREMENT_UPDATE"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_OUTAGE_EVENT:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_OUTAGE_EVENT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_THERMAL_CRA_EVENT:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_THERMAL_CRA_EVENT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_UPLINK_CRA:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_UPLINK_CRA"
 	default:
 		return fmt.Sprintf("IfInterfaceAdvisoryNotificationTypeCellular(%d)", e)
 	}
@@ -3840,7 +4194,7 @@ func (e IfInterfaceAdvisoryNotificationTypeWifi) String() string {
 	}
 }
 
-type IfInterfaceAdvisoryRateSuggestionRamp int
+type IfInterfaceAdvisoryRateSuggestionRamp int32
 
 const (
 	IF_INTERFACE_ADVISORY_RATE_SUGGESTION_RAMP_DOWN    IfInterfaceAdvisoryRateSuggestionRamp = -2147483648
@@ -4163,17 +4517,19 @@ func (e IfnetWakeOnMagic) String() string {
 	}
 }
 
-type In6Clat46Event uint
+type In6Clat46Event uint32
 
 const (
 	IN6_CLAT46_EVENT_V4_FLOW          In6Clat46Event = 0
-	IN6_CLAT46_EVENT_V6_ADDR_CONFFAIL In6Clat46Event = 0
+	IN6_CLAT46_EVENT_V6_ADDR_CONFFAIL In6Clat46Event = 1
 )
 
 func (e In6Clat46Event) String() string {
 	switch e {
 	case IN6_CLAT46_EVENT_V4_FLOW:
 		return "IN6_CLAT46_EVENT_V4_FLOW"
+	case IN6_CLAT46_EVENT_V6_ADDR_CONFFAIL:
+		return "IN6_CLAT46_EVENT_V6_ADDR_CONFFAIL"
 	default:
 		return fmt.Sprintf("In6Clat46Event(%d)", e)
 	}
@@ -4254,11 +4610,11 @@ func (e InUseErrConstants) String() string {
 	}
 }
 
-type Indicator uint
+type Indicator uint32
 
 const (
 	INDICATOR_CAM                   Indicator = 0
-	INDICATOR_COUNT                 Indicator = 0
+	INDICATOR_COUNT                 Indicator = 5
 	INDICATOR_MIC                   Indicator = 1
 	INDICATOR_MIC_ALT_ACCESSIBILITY Indicator = 2
 )
@@ -4267,6 +4623,8 @@ func (e Indicator) String() string {
 	switch e {
 	case INDICATOR_CAM:
 		return "INDICATOR_CAM"
+	case INDICATOR_COUNT:
+		return "INDICATOR_COUNT"
 	case INDICATOR_MIC:
 		return "INDICATOR_MIC"
 	case INDICATOR_MIC_ALT_ACCESSIBILITY:
@@ -4411,30 +4769,46 @@ func (e KATAEnableWriteCacheConstants) String() string {
 	}
 }
 
-type KATAErrUnknownTypeConstants int
+type KATAErrUnknownTypeConstants int32
 
 const (
-	KATADMAErr           KATAErrUnknownTypeConstants = 0
-	KATADevIntNoCmd      KATAErrUnknownTypeConstants = 0
-	KATADeviceError      KATAErrUnknownTypeConstants = 0
-	KATAErrDevBusy       KATAErrUnknownTypeConstants = 0
+	KATADMAErr           KATAErrUnknownTypeConstants = 9
+	KATADevIntNoCmd      KATAErrUnknownTypeConstants = 7
+	KATADeviceError      KATAErrUnknownTypeConstants = 8
+	KATAErrDevBusy       KATAErrUnknownTypeConstants = 5
 	KATAErrUnknownType   KATAErrUnknownTypeConstants = -1
-	KATAInvalidDevID     KATAErrUnknownTypeConstants = 0
-	KATAModeNotSupported KATAErrUnknownTypeConstants = 0
+	KATAInvalidDevID     KATAErrUnknownTypeConstants = 4
+	KATAModeNotSupported KATAErrUnknownTypeConstants = 6
 	KATANoErr            KATAErrUnknownTypeConstants = 0
 	KATAQueueEmpty       KATAErrUnknownTypeConstants = 1
-	KATATimeoutErr       KATAErrUnknownTypeConstants = 0
-	KATAUnknownOpcode    KATAErrUnknownTypeConstants = 0
+	KATATimeoutErr       KATAErrUnknownTypeConstants = 3
+	KATAUnknownOpcode    KATAErrUnknownTypeConstants = 2
 )
 
 func (e KATAErrUnknownTypeConstants) String() string {
 	switch e {
 	case KATADMAErr:
 		return "KATADMAErr"
+	case KATADevIntNoCmd:
+		return "KATADevIntNoCmd"
+	case KATADeviceError:
+		return "KATADeviceError"
+	case KATAErrDevBusy:
+		return "KATAErrDevBusy"
 	case KATAErrUnknownType:
 		return "KATAErrUnknownType"
+	case KATAInvalidDevID:
+		return "KATAInvalidDevID"
+	case KATAModeNotSupported:
+		return "KATAModeNotSupported"
+	case KATANoErr:
+		return "KATANoErr"
 	case KATAQueueEmpty:
 		return "KATAQueueEmpty"
+	case KATATimeoutErr:
+		return "KATATimeoutErr"
+	case KATAUnknownOpcode:
+		return "KATAUnknownOpcode"
 	default:
 		return fmt.Sprintf("KATAErrUnknownTypeConstants(%d)", e)
 	}
@@ -4794,7 +5168,7 @@ func (e KATASupportsSMARTBitConstants) String() string {
 	}
 }
 
-type KATASupportsSMARTMaskConstants uint
+type KATASupportsSMARTMaskConstants uint32
 
 const (
 	KATASupportsPowerManagementMask KATASupportsSMARTMaskConstants = 8
@@ -5017,25 +5391,43 @@ func (e KATAcmd) String() string {
 	}
 }
 
-type KAVCAsyncCommandState uint
+type KAVCAsyncCommandState uint32
 
 const (
-	KAVCAsyncCommandStateBusReset                KAVCAsyncCommandState = 0
-	KAVCAsyncCommandStateCanceled                KAVCAsyncCommandState = 0
-	KAVCAsyncCommandStateOutOfMemory             KAVCAsyncCommandState = 0
+	KAVCAsyncCommandStateBusReset                KAVCAsyncCommandState = 7
+	KAVCAsyncCommandStateCanceled                KAVCAsyncCommandState = 9
+	KAVCAsyncCommandStateOutOfMemory             KAVCAsyncCommandState = 8
 	KAVCAsyncCommandStatePendingRequest          KAVCAsyncCommandState = 0
-	KAVCAsyncCommandStateReceivedFinalResponse   KAVCAsyncCommandState = 0
-	KAVCAsyncCommandStateReceivedInterimResponse KAVCAsyncCommandState = 0
-	KAVCAsyncCommandStateRequestFailed           KAVCAsyncCommandState = 0
-	KAVCAsyncCommandStateRequestSent             KAVCAsyncCommandState = 0
-	KAVCAsyncCommandStateTimeOutBeforeResponse   KAVCAsyncCommandState = 0
-	KAVCAsyncCommandStateWaitingForResponse      KAVCAsyncCommandState = 0
+	KAVCAsyncCommandStateReceivedFinalResponse   KAVCAsyncCommandState = 5
+	KAVCAsyncCommandStateReceivedInterimResponse KAVCAsyncCommandState = 4
+	KAVCAsyncCommandStateRequestFailed           KAVCAsyncCommandState = 2
+	KAVCAsyncCommandStateRequestSent             KAVCAsyncCommandState = 1
+	KAVCAsyncCommandStateTimeOutBeforeResponse   KAVCAsyncCommandState = 6
+	KAVCAsyncCommandStateWaitingForResponse      KAVCAsyncCommandState = 3
 )
 
 func (e KAVCAsyncCommandState) String() string {
 	switch e {
 	case KAVCAsyncCommandStateBusReset:
 		return "KAVCAsyncCommandStateBusReset"
+	case KAVCAsyncCommandStateCanceled:
+		return "KAVCAsyncCommandStateCanceled"
+	case KAVCAsyncCommandStateOutOfMemory:
+		return "KAVCAsyncCommandStateOutOfMemory"
+	case KAVCAsyncCommandStatePendingRequest:
+		return "KAVCAsyncCommandStatePendingRequest"
+	case KAVCAsyncCommandStateReceivedFinalResponse:
+		return "KAVCAsyncCommandStateReceivedFinalResponse"
+	case KAVCAsyncCommandStateReceivedInterimResponse:
+		return "KAVCAsyncCommandStateReceivedInterimResponse"
+	case KAVCAsyncCommandStateRequestFailed:
+		return "KAVCAsyncCommandStateRequestFailed"
+	case KAVCAsyncCommandStateRequestSent:
+		return "KAVCAsyncCommandStateRequestSent"
+	case KAVCAsyncCommandStateTimeOutBeforeResponse:
+		return "KAVCAsyncCommandStateTimeOutBeforeResponse"
+	case KAVCAsyncCommandStateWaitingForResponse:
+		return "KAVCAsyncCommandStateWaitingForResponse"
 	default:
 		return fmt.Sprintf("KAVCAsyncCommandState(%d)", e)
 	}
@@ -5170,19 +5562,25 @@ func (e KAnalogSignalLevel) String() string {
 	}
 }
 
-type KAppleBasebandBridgeUserRequest uint
+type KAppleBasebandBridgeUserRequest uint32
 
 const (
-	KAppleBasebandBridgeUserRequest_BasebandHostWake KAppleBasebandBridgeUserRequest = 0
-	KAppleBasebandBridgeUserRequest_BasebandInReset  KAppleBasebandBridgeUserRequest = 0
+	KAppleBasebandBridgeUserRequest_BasebandHostWake KAppleBasebandBridgeUserRequest = 2
+	KAppleBasebandBridgeUserRequest_BasebandInReset  KAppleBasebandBridgeUserRequest = 1
 	KAppleBasebandBridgeUserRequest_BridgeReady      KAppleBasebandBridgeUserRequest = 0
-	KAppleBasebandBridgeUserRequest_MAX              KAppleBasebandBridgeUserRequest = 0
+	KAppleBasebandBridgeUserRequest_MAX              KAppleBasebandBridgeUserRequest = 3
 )
 
 func (e KAppleBasebandBridgeUserRequest) String() string {
 	switch e {
 	case KAppleBasebandBridgeUserRequest_BasebandHostWake:
 		return "KAppleBasebandBridgeUserRequest_BasebandHostWake"
+	case KAppleBasebandBridgeUserRequest_BasebandInReset:
+		return "KAppleBasebandBridgeUserRequest_BasebandInReset"
+	case KAppleBasebandBridgeUserRequest_BridgeReady:
+		return "KAppleBasebandBridgeUserRequest_BridgeReady"
+	case KAppleBasebandBridgeUserRequest_MAX:
+		return "KAppleBasebandBridgeUserRequest_MAX"
 	default:
 		return fmt.Sprintf("KAppleBasebandBridgeUserRequest(%d)", e)
 	}
@@ -5221,7 +5619,7 @@ func (e KBDFeaturesReadBitConstants) String() string {
 	}
 }
 
-type KBDFeaturesReadMaskConstants uint
+type KBDFeaturesReadMaskConstants uint32
 
 const (
 	KBDFeaturesReadMask  KBDFeaturesReadMaskConstants = 1
@@ -8510,10 +8908,10 @@ func (e KBootDriverType) String() string {
 	}
 }
 
-type KBootROMType uint
+type KBootROMType uint32
 
 const (
-	KBootROMTypeNewWorld KBootROMType = 0
+	KBootROMTypeNewWorld KBootROMType = 1
 	KBootROMTypeOldWorld KBootROMType = 0
 )
 
@@ -8521,6 +8919,8 @@ func (e KBootROMType) String() string {
 	switch e {
 	case KBootROMTypeNewWorld:
 		return "KBootROMTypeNewWorld"
+	case KBootROMTypeOldWorld:
+		return "KBootROMTypeOldWorld"
 	default:
 		return fmt.Sprintf("KBootROMType(%d)", e)
 	}
@@ -8586,7 +8986,7 @@ func (e KCDFeaturesAnalogAudioBitConstants) String() string {
 	}
 }
 
-type KCDFeaturesAnalogAudioMaskConstants uint
+type KCDFeaturesAnalogAudioMaskConstants uint32
 
 const (
 	KCDFeaturesAnalogAudioMask        KCDFeaturesAnalogAudioMaskConstants = 1
@@ -9048,14 +9448,14 @@ func (e KCSRState) String() string {
 	}
 }
 
-type KChipSetType uint
+type KChipSetType uint32
 
 const (
-	KChipSetTypeCore2001     KChipSetType = 0
-	KChipSetTypeCore99       KChipSetType = 0
-	KChipSetTypeGossamer     KChipSetType = 0
-	KChipSetTypePowerExpress KChipSetType = 0
-	KChipSetTypePowerStar    KChipSetType = 0
+	KChipSetTypeCore2001     KChipSetType = 5
+	KChipSetTypeCore99       KChipSetType = 4
+	KChipSetTypeGossamer     KChipSetType = 2
+	KChipSetTypePowerExpress KChipSetType = 3
+	KChipSetTypePowerStar    KChipSetType = 1
 	KChipSetTypePowerSurge   KChipSetType = 0
 )
 
@@ -9063,12 +9463,22 @@ func (e KChipSetType) String() string {
 	switch e {
 	case KChipSetTypeCore2001:
 		return "KChipSetTypeCore2001"
+	case KChipSetTypeCore99:
+		return "KChipSetTypeCore99"
+	case KChipSetTypeGossamer:
+		return "KChipSetTypeGossamer"
+	case KChipSetTypePowerExpress:
+		return "KChipSetTypePowerExpress"
+	case KChipSetTypePowerStar:
+		return "KChipSetTypePowerStar"
+	case KChipSetTypePowerSurge:
+		return "KChipSetTypePowerSurge"
 	default:
 		return fmt.Sprintf("KChipSetType(%d)", e)
 	}
 }
 
-type KClamshell uint
+type KClamshell uint32
 
 const (
 	KClamshellSleepBit KClamshell = 2
@@ -9651,7 +10061,7 @@ func (e KDDCBlockType) String() string {
 	}
 }
 
-type KDDCForceRead uint
+type KDDCForceRead uint32
 
 const (
 	KDDCForceReadBit  KDDCForceRead = 0
@@ -9888,14 +10298,14 @@ func (e KDVDFeaturesCSSBitConstants) String() string {
 	}
 }
 
-type KDVDFeaturesCSSMaskConstants uint
+type KDVDFeaturesCSSMaskConstants uint32
 
 const (
 	KDVDFeaturesBUFWriteMask        KDVDFeaturesCSSMaskConstants = 64
 	KDVDFeaturesCSSMask             KDVDFeaturesCSSMaskConstants = 1
 	KDVDFeaturesHDRAMMask           KDVDFeaturesCSSMaskConstants = 2048
 	KDVDFeaturesHDRMask             KDVDFeaturesCSSMaskConstants = 1024
-	KDVDFeaturesHDRWMask            KDVDFeaturesCSSMaskConstants = 0x1000
+	KDVDFeaturesHDRWMask            KDVDFeaturesCSSMaskConstants = 4096
 	KDVDFeaturesHDReadMask          KDVDFeaturesCSSMaskConstants = 512
 	KDVDFeaturesPlusRMask           KDVDFeaturesCSSMaskConstants = 128
 	KDVDFeaturesPlusRWMask          KDVDFeaturesCSSMaskConstants = 256
@@ -10114,7 +10524,7 @@ func (e KDVDStructureFormat) String() string {
 	}
 }
 
-type KDVIPowerSwitch uint
+type KDVIPowerSwitch uint32
 
 const (
 	KDVIPowerSwitchActiveMask  KDVIPowerSwitch = 1
@@ -10155,11 +10565,11 @@ func (e KData) String() string {
 	}
 }
 
-type KDe uint
+type KDe uint32
 
 const (
-	KDeclROMtables        KDe = 0x6465636c
-	KDetailedTimingFormat KDe = 0x61726261
+	KDeclROMtables        KDe = 'd'<<24 | 'e'<<16 | 'c'<<8 | 'l' // 'decl'
+	KDetailedTimingFormat KDe = 'a'<<24 | 'r'<<16 | 'b'<<8 | 'a' // 'arba'
 )
 
 func (e KDe) String() string {
@@ -10194,7 +10604,7 @@ func (e KDebugType) String() string {
 	}
 }
 
-type KDepthDependentConstants uint
+type KDepthDependentConstants uint32
 
 const (
 	KDepthDependent     KDepthDependentConstants = 0
@@ -10387,16 +10797,16 @@ func (e KDisplay) String() string {
 	}
 }
 
-type KDisplayModeID uint
+type KDisplayModeID int32
 
 const (
-	KDisplayModeIDBootProgrammable      KDisplayModeID = 0xfffffffb
+	KDisplayModeIDBootProgrammable      KDisplayModeID = -5
 	KDisplayModeIDCurrent               KDisplayModeID = 0
-	KDisplayModeIDFindFirstProgrammable KDisplayModeID = 0xfffffffc
-	KDisplayModeIDFindFirstResolution   KDisplayModeID = 0xfffffffe
-	KDisplayModeIDInvalid               KDisplayModeID = 0xffffffff
-	KDisplayModeIDNoMoreResolutions     KDisplayModeID = 0xfffffffd
-	KDisplayModeIDReservedBase          KDisplayModeID = 0x80000000
+	KDisplayModeIDFindFirstProgrammable KDisplayModeID = -4
+	KDisplayModeIDFindFirstResolution   KDisplayModeID = -2
+	KDisplayModeIDInvalid               KDisplayModeID = -1
+	KDisplayModeIDNoMoreResolutions     KDisplayModeID = -3
+	KDisplayModeIDReservedBase          KDisplayModeID = -2147483648
 )
 
 func (e KDisplayModeID) String() string {
@@ -10729,7 +11139,7 @@ func (e KEndpointDirection) String() string {
 	}
 }
 
-type KEndpointSynchronizationType uint
+type KEndpointSynchronizationType uint32
 
 const (
 	KEndpointSynchronizationTypeAdaptive     KEndpointSynchronizationType = 2
@@ -10753,7 +11163,7 @@ func (e KEndpointSynchronizationType) String() string {
 	}
 }
 
-type KEndpointType uint
+type KEndpointType uint32
 
 const (
 	KEndpointTypeBulk        KEndpointType = 2
@@ -10777,7 +11187,7 @@ func (e KEndpointType) String() string {
 	}
 }
 
-type KEndpointUsageType uint
+type KEndpointUsageType uint32
 
 const (
 	KEndpointUsageTypeInterruptNotification KEndpointUsageType = 1
@@ -11622,7 +12032,7 @@ func (e KFWMax) String() string {
 	}
 }
 
-type KFWPacketT uint
+type KFWPacketT uint32
 
 const (
 	KFWPacketTCode      KFWPacketT = 240
@@ -11640,7 +12050,7 @@ func (e KFWPacketT) String() string {
 	}
 }
 
-type KFWPhyConfiguration uint
+type KFWPhyConfiguration uint32
 
 const (
 	KFWPhyConfigurationGapCnt      KFWPhyConfiguration = 4128768
@@ -11664,7 +12074,7 @@ func (e KFWPhyConfiguration) String() string {
 	}
 }
 
-type KFWPhyPacket uint
+type KFWPhyPacket uint32
 
 const (
 	KFWPhyPacketID         KFWPhyPacket = 3221225472
@@ -11721,7 +12131,7 @@ func (e KFWResponse) String() string {
 	}
 }
 
-type KFWSBP2Command uint
+type KFWSBP2Command uint32
 
 const (
 	KFWSBP2CommandCheckGeneration        KFWSBP2Command = 512
@@ -11778,7 +12188,7 @@ func (e KFWSBP2ConstraintForceDouble) String() string {
 	}
 }
 
-type KFWSBP2DontSynchronizeMgmtAgentConstants uint
+type KFWSBP2DontSynchronizeMgmtAgentConstants uint32
 
 const (
 	KFWSBP2DontSynchronizeMgmtAgent KFWSBP2DontSynchronizeMgmtAgentConstants = 1
@@ -12201,11 +12611,11 @@ func (e KFramebuffer) String() string {
 	}
 }
 
-type KGammaTableID uint
+type KGammaTableID uint32
 
 const (
-	KGammaTableIDFindFirst    KGammaTableID = 0xfffffffe
-	KGammaTableIDNoMoreTables KGammaTableID = 0xfffffffd
+	KGammaTableIDFindFirst    KGammaTableID = 4294967294
+	KGammaTableIDNoMoreTables KGammaTableID = 4294967293
 	KGammaTableIDSpecific     KGammaTableID = 0
 )
 
@@ -13044,22 +13454,6 @@ func (e KHubLocalPowerStatusConstants) String() string {
 
 type KHubPortIndicatorConstants uint
 
-const (
-	KHubPortIndicatorAmber     KHubPortIndicatorConstants = 0
-	KHubPortIndicatorAutomatic KHubPortIndicatorConstants = 0
-	KHubPortIndicatorGreen     KHubPortIndicatorConstants = 0
-	KHubPortIndicatorOff       KHubPortIndicatorConstants = 0
-)
-
-func (e KHubPortIndicatorConstants) String() string {
-	switch e {
-	case KHubPortIndicatorAmber:
-		return "KHubPortIndicatorAmber"
-	default:
-		return fmt.Sprintf("KHubPortIndicatorConstants(%d)", e)
-	}
-}
-
 type KHubSuperSpeedProtocolConstants uint32
 
 const (
@@ -13118,14 +13512,14 @@ func (e KHubSupportsGangPowerConstants) String() string {
 	}
 }
 
-type KIO16LE4444PixelFormatConstants uint
+type KIO16LE4444PixelFormatConstants uint32
 
 const (
-	KIO128RGBAFloatPixelFormat KIO16LE4444PixelFormatConstants = 0x42333246
-	KIO16BE4444PixelFormat     KIO16LE4444PixelFormatConstants = 0x42343434
-	KIO16LE4444PixelFormat     KIO16LE4444PixelFormatConstants = 0x4c343434
-	KIO64BGRAPixelFormat       KIO16LE4444PixelFormatConstants = 0x42313649
-	KIO64RGBAFloatPixelFormat  KIO16LE4444PixelFormatConstants = 0x42313646
+	KIO128RGBAFloatPixelFormat KIO16LE4444PixelFormatConstants = 'B'<<24 | '3'<<16 | '2'<<8 | 'F' // 'B32F'
+	KIO16BE4444PixelFormat     KIO16LE4444PixelFormatConstants = 'B'<<24 | '4'<<16 | '4'<<8 | '4' // 'B444'
+	KIO16LE4444PixelFormat     KIO16LE4444PixelFormatConstants = 'L'<<24 | '4'<<16 | '4'<<8 | '4' // 'L444'
+	KIO64BGRAPixelFormat       KIO16LE4444PixelFormatConstants = 'B'<<24 | '1'<<16 | '6'<<8 | 'I' // 'B16I'
+	KIO64RGBAFloatPixelFormat  KIO16LE4444PixelFormatConstants = 'B'<<24 | '1'<<16 | '6'<<8 | 'F' // 'B16F'
 )
 
 func (e KIO16LE4444PixelFormatConstants) String() string {
@@ -13145,25 +13539,25 @@ func (e KIO16LE4444PixelFormatConstants) String() string {
 	}
 }
 
-type KIO16LE555PixelFormatConstants uint
+type KIO16LE555PixelFormatConstants uint32
 
 const (
-	KIO16BE565PixelFormat  KIO16LE555PixelFormatConstants = 0x42353635
-	KIO16LE5551PixelFormat KIO16LE555PixelFormatConstants = 0x35353531
-	KIO16LE555PixelFormat  KIO16LE555PixelFormatConstants = 0x4c353535
-	KIO16LE565PixelFormat  KIO16LE555PixelFormatConstants = 0x4c353635
-	KIO24BGRPixelFormat    KIO16LE555PixelFormatConstants = 0x32344247
-	KIO2vuyPixelFormat     KIO16LE555PixelFormatConstants = 0x32767579
-	KIO32ABGRPixelFormat   KIO16LE555PixelFormatConstants = 0x41424752
-	KIO32BGRAPixelFormat   KIO16LE555PixelFormatConstants = 0x42475241
-	KIO32RGBAPixelFormat   KIO16LE555PixelFormatConstants = 0x52474241
-	KIOUYVY422PixelFormat  KIO16LE555PixelFormatConstants = 0x55595659
-	KIOYUV211PixelFormat   KIO16LE555PixelFormatConstants = 0x59323131
-	KIOYUV411PixelFormat   KIO16LE555PixelFormatConstants = 0x59343131
-	KIOYUVSPixelFormat     KIO16LE555PixelFormatConstants = 0x79757673
-	KIOYUVUPixelFormat     KIO16LE555PixelFormatConstants = 0x79757675
-	KIOYVU9PixelFormat     KIO16LE555PixelFormatConstants = 0x59565539
-	KIOYVYU422PixelFormat  KIO16LE555PixelFormatConstants = 0x59565955
+	KIO16BE565PixelFormat  KIO16LE555PixelFormatConstants = 'B'<<24 | '5'<<16 | '6'<<8 | '5' // 'B565'
+	KIO16LE5551PixelFormat KIO16LE555PixelFormatConstants = '5'<<24 | '5'<<16 | '5'<<8 | '1' // '5551'
+	KIO16LE555PixelFormat  KIO16LE555PixelFormatConstants = 'L'<<24 | '5'<<16 | '5'<<8 | '5' // 'L555'
+	KIO16LE565PixelFormat  KIO16LE555PixelFormatConstants = 'L'<<24 | '5'<<16 | '6'<<8 | '5' // 'L565'
+	KIO24BGRPixelFormat    KIO16LE555PixelFormatConstants = '2'<<24 | '4'<<16 | 'B'<<8 | 'G' // '24BG'
+	KIO2vuyPixelFormat     KIO16LE555PixelFormatConstants = '2'<<24 | 'v'<<16 | 'u'<<8 | 'y' // '2vuy'
+	KIO32ABGRPixelFormat   KIO16LE555PixelFormatConstants = 'A'<<24 | 'B'<<16 | 'G'<<8 | 'R' // 'ABGR'
+	KIO32BGRAPixelFormat   KIO16LE555PixelFormatConstants = 'B'<<24 | 'G'<<16 | 'R'<<8 | 'A' // 'BGRA'
+	KIO32RGBAPixelFormat   KIO16LE555PixelFormatConstants = 'R'<<24 | 'G'<<16 | 'B'<<8 | 'A' // 'RGBA'
+	KIOUYVY422PixelFormat  KIO16LE555PixelFormatConstants = 'U'<<24 | 'Y'<<16 | 'V'<<8 | 'Y' // 'UYVY'
+	KIOYUV211PixelFormat   KIO16LE555PixelFormatConstants = 'Y'<<24 | '2'<<16 | '1'<<8 | '1' // 'Y211'
+	KIOYUV411PixelFormat   KIO16LE555PixelFormatConstants = 'Y'<<24 | '4'<<16 | '1'<<8 | '1' // 'Y411'
+	KIOYUVSPixelFormat     KIO16LE555PixelFormatConstants = 'y'<<24 | 'u'<<16 | 'v'<<8 | 's' // 'yuvs'
+	KIOYUVUPixelFormat     KIO16LE555PixelFormatConstants = 'y'<<24 | 'u'<<16 | 'v'<<8 | 'u' // 'yuvu'
+	KIOYVU9PixelFormat     KIO16LE555PixelFormatConstants = 'Y'<<24 | 'V'<<16 | 'U'<<8 | '9' // 'YVU9'
+	KIOYVYU422PixelFormat  KIO16LE555PixelFormatConstants = 'Y'<<24 | 'V'<<16 | 'Y'<<8 | 'U' // 'YVYU'
 )
 
 func (e KIO16LE555PixelFormatConstants) String() string {
@@ -13565,11 +13959,11 @@ func (e KIOATAMaxPerformanceConstants) String() string {
 	}
 }
 
-type KIOATAMaximumBlockCount8BitConstants uint
+type KIOATAMaximumBlockCount8BitConstants uint32
 
 const (
 	KIOATAMaxBlocksPerXfer       KIOATAMaximumBlockCount8BitConstants = 256
-	KIOATAMaximumBlockCount16Bit KIOATAMaximumBlockCount8BitConstants = 0x10000
+	KIOATAMaximumBlockCount16Bit KIOATAMaximumBlockCount8BitConstants = 65536
 	KIOATAMaximumBlockCount8Bit  KIOATAMaximumBlockCount8BitConstants = 256
 )
 
@@ -13602,7 +13996,7 @@ func (e KIOATASector) String() string {
 	}
 }
 
-type KIOAccelNumSurfaceMemory uint
+type KIOAccelNumSurfaceMemory uint32
 
 const (
 	KIOAccelNumSurfaceMemoryTypes KIOAccelNumSurfaceMemory = 0
@@ -14781,7 +15175,7 @@ func (e KIOAudioTimeStampSampleHostTime) String() string {
 	}
 }
 
-type KIOBattery uint
+type KIOBattery uint32
 
 const (
 	KIOBatteryCharge         KIOBattery = 2
@@ -14985,36 +15379,36 @@ func (e KIOBlitSynchronize) String() string {
 	}
 }
 
-type KIOBlitTypeVerbMaskConstants uint
+type KIOBlitTypeVerbMaskConstants uint32
 
 const (
-	KIOBlitBlendOperation             KIOBlitTypeVerbMaskConstants = 0x30000
+	KIOBlitBlendOperation             KIOBlitTypeVerbMaskConstants = 196608
 	KIOBlitCopyOperation              KIOBlitTypeVerbMaskConstants = 0
-	KIOBlitHighlightOperation         KIOBlitTypeVerbMaskConstants = 0x40000
-	KIOBlitOrOperation                KIOBlitTypeVerbMaskConstants = 0x10000
+	KIOBlitHighlightOperation         KIOBlitTypeVerbMaskConstants = 262144
+	KIOBlitOrOperation                KIOBlitTypeVerbMaskConstants = 65536
 	KIOBlitTypeColorSpaceConvert      KIOBlitTypeVerbMaskConstants = 0x200
-	KIOBlitTypeCopyRects              KIOBlitTypeVerbMaskConstants = 0
-	KIOBlitTypeCopyRegion             KIOBlitTypeVerbMaskConstants = 0
+	KIOBlitTypeCopyRects              KIOBlitTypeVerbMaskConstants = 1
+	KIOBlitTypeCopyRegion             KIOBlitTypeVerbMaskConstants = 4
 	KIOBlitTypeDestKeyColorEqual      KIOBlitTypeVerbMaskConstants = 0x4000
 	KIOBlitTypeDestKeyColorModeMask   KIOBlitTypeVerbMaskConstants = 0xc000
 	KIOBlitTypeDestKeyColorNotEqual   KIOBlitTypeVerbMaskConstants = 0x8000
-	KIOBlitTypeHideCursor             KIOBlitTypeVerbMaskConstants = 0
-	KIOBlitTypeLines                  KIOBlitTypeVerbMaskConstants = 0
+	KIOBlitTypeHideCursor             KIOBlitTypeVerbMaskConstants = 7
+	KIOBlitTypeLines                  KIOBlitTypeVerbMaskConstants = 2
 	KIOBlitTypeMonoExpand             KIOBlitTypeVerbMaskConstants = 0x100
-	KIOBlitTypeMoveCursor             KIOBlitTypeVerbMaskConstants = 0
+	KIOBlitTypeMoveCursor             KIOBlitTypeVerbMaskConstants = 5
 	KIOBlitTypeOperationMask          KIOBlitTypeVerbMaskConstants = 0xfff0000
 	KIOBlitTypeOperationShift         KIOBlitTypeVerbMaskConstants = 16
 	KIOBlitTypeOperationType0         KIOBlitTypeVerbMaskConstants = 0
 	KIOBlitTypeOperationTypeMask      KIOBlitTypeVerbMaskConstants = 0xf000000
 	KIOBlitTypeRects                  KIOBlitTypeVerbMaskConstants = 0
 	KIOBlitTypeScale                  KIOBlitTypeVerbMaskConstants = 0x400
-	KIOBlitTypeScanlines              KIOBlitTypeVerbMaskConstants = 0
-	KIOBlitTypeShowCursor             KIOBlitTypeVerbMaskConstants = 0
+	KIOBlitTypeScanlines              KIOBlitTypeVerbMaskConstants = 3
+	KIOBlitTypeShowCursor             KIOBlitTypeVerbMaskConstants = 6
 	KIOBlitTypeSourceKeyColorEqual    KIOBlitTypeVerbMaskConstants = 0x1000
 	KIOBlitTypeSourceKeyColorModeMask KIOBlitTypeVerbMaskConstants = 0x3000
 	KIOBlitTypeSourceKeyColorNotEqual KIOBlitTypeVerbMaskConstants = 0x2000
 	KIOBlitTypeVerbMask               KIOBlitTypeVerbMaskConstants = 0xff
-	KIOBlitXorOperation               KIOBlitTypeVerbMaskConstants = 0x20000
+	KIOBlitXorOperation               KIOBlitTypeVerbMaskConstants = 131072
 )
 
 func (e KIOBlitTypeVerbMaskConstants) String() string {
@@ -15029,14 +15423,24 @@ func (e KIOBlitTypeVerbMaskConstants) String() string {
 		return "KIOBlitOrOperation"
 	case KIOBlitTypeColorSpaceConvert:
 		return "KIOBlitTypeColorSpaceConvert"
+	case KIOBlitTypeCopyRects:
+		return "KIOBlitTypeCopyRects"
+	case KIOBlitTypeCopyRegion:
+		return "KIOBlitTypeCopyRegion"
 	case KIOBlitTypeDestKeyColorEqual:
 		return "KIOBlitTypeDestKeyColorEqual"
 	case KIOBlitTypeDestKeyColorModeMask:
 		return "KIOBlitTypeDestKeyColorModeMask"
 	case KIOBlitTypeDestKeyColorNotEqual:
 		return "KIOBlitTypeDestKeyColorNotEqual"
+	case KIOBlitTypeHideCursor:
+		return "KIOBlitTypeHideCursor"
+	case KIOBlitTypeLines:
+		return "KIOBlitTypeLines"
 	case KIOBlitTypeMonoExpand:
 		return "KIOBlitTypeMonoExpand"
+	case KIOBlitTypeMoveCursor:
+		return "KIOBlitTypeMoveCursor"
 	case KIOBlitTypeOperationMask:
 		return "KIOBlitTypeOperationMask"
 	case KIOBlitTypeOperationShift:
@@ -15045,6 +15449,10 @@ func (e KIOBlitTypeVerbMaskConstants) String() string {
 		return "KIOBlitTypeOperationTypeMask"
 	case KIOBlitTypeScale:
 		return "KIOBlitTypeScale"
+	case KIOBlitTypeScanlines:
+		return "KIOBlitTypeScanlines"
+	case KIOBlitTypeShowCursor:
+		return "KIOBlitTypeShowCursor"
 	case KIOBlitTypeSourceKeyColorEqual:
 		return "KIOBlitTypeSourceKeyColorEqual"
 	case KIOBlitTypeSourceKeyColorModeMask:
@@ -15136,27 +15544,27 @@ func (e KIOCLUTPixelsConstants) String() string {
 	}
 }
 
-type KIOCatalogAddDriversConstants uint
+type KIOCatalogAddDriversConstants uint32
 
 const (
 	// KIOCatalogAddDrivers: # Discussion
 	KIOCatalogAddDrivers KIOCatalogAddDriversConstants = 1
 	// KIOCatalogAddDriversNoMatch: # Discussion
-	KIOCatalogAddDriversNoMatch KIOCatalogAddDriversConstants = 0
+	KIOCatalogAddDriversNoMatch KIOCatalogAddDriversConstants = 2
 	// KIOCatalogKextdActive: # Discussion
-	KIOCatalogKextdActive KIOCatalogAddDriversConstants = 0
+	KIOCatalogKextdActive KIOCatalogAddDriversConstants = 7
 	// KIOCatalogKextdFinishedLaunching: # Discussion
-	KIOCatalogKextdFinishedLaunching KIOCatalogAddDriversConstants = 0
+	KIOCatalogKextdFinishedLaunching KIOCatalogAddDriversConstants = 8
 	// KIOCatalogRemoveDrivers: # Discussion
-	KIOCatalogRemoveDrivers KIOCatalogAddDriversConstants = 0
+	KIOCatalogRemoveDrivers KIOCatalogAddDriversConstants = 3
 	// KIOCatalogRemoveDriversNoMatch: # Discussion
-	KIOCatalogRemoveDriversNoMatch        KIOCatalogAddDriversConstants = 0
-	KIOCatalogRemoveKernelLinker__Removed KIOCatalogAddDriversConstants = 0
+	KIOCatalogRemoveDriversNoMatch        KIOCatalogAddDriversConstants = 4
+	KIOCatalogRemoveKernelLinker__Removed KIOCatalogAddDriversConstants = 6
 	// KIOCatalogResetDrivers: # Discussion
-	KIOCatalogResetDrivers KIOCatalogAddDriversConstants = 0
+	KIOCatalogResetDrivers KIOCatalogAddDriversConstants = 9
 	// KIOCatalogResetDriversNoMatch: # Discussion
-	KIOCatalogResetDriversNoMatch    KIOCatalogAddDriversConstants = 0
-	KIOCatalogStartMatching__Removed KIOCatalogAddDriversConstants = 0
+	KIOCatalogResetDriversNoMatch    KIOCatalogAddDriversConstants = 10
+	KIOCatalogStartMatching__Removed KIOCatalogAddDriversConstants = 5
 )
 
 func (e KIOCatalogAddDriversConstants) String() string {
@@ -15165,6 +15573,22 @@ func (e KIOCatalogAddDriversConstants) String() string {
 		return "KIOCatalogAddDrivers"
 	case KIOCatalogAddDriversNoMatch:
 		return "KIOCatalogAddDriversNoMatch"
+	case KIOCatalogKextdActive:
+		return "KIOCatalogKextdActive"
+	case KIOCatalogKextdFinishedLaunching:
+		return "KIOCatalogKextdFinishedLaunching"
+	case KIOCatalogRemoveDrivers:
+		return "KIOCatalogRemoveDrivers"
+	case KIOCatalogRemoveDriversNoMatch:
+		return "KIOCatalogRemoveDriversNoMatch"
+	case KIOCatalogRemoveKernelLinker__Removed:
+		return "KIOCatalogRemoveKernelLinker__Removed"
+	case KIOCatalogResetDrivers:
+		return "KIOCatalogResetDrivers"
+	case KIOCatalogResetDriversNoMatch:
+		return "KIOCatalogResetDriversNoMatch"
+	case KIOCatalogStartMatching__Removed:
+		return "KIOCatalogStartMatching__Removed"
 	default:
 		return fmt.Sprintf("KIOCatalogAddDriversConstants(%d)", e)
 	}
@@ -15195,15 +15619,15 @@ func (e KIOCatalogGet) String() string {
 	}
 }
 
-type KIOCatalogModuleUnloadConstants uint
+type KIOCatalogModuleUnloadConstants uint32
 
 const (
 	// KIOCatalogModuleTerminate: # Discussion
-	KIOCatalogModuleTerminate KIOCatalogModuleUnloadConstants = 0
+	KIOCatalogModuleTerminate KIOCatalogModuleUnloadConstants = 2
 	// KIOCatalogModuleUnload: # Discussion
 	KIOCatalogModuleUnload KIOCatalogModuleUnloadConstants = 1
 	// KIOCatalogServiceTerminate: # Discussion
-	KIOCatalogServiceTerminate KIOCatalogModuleUnloadConstants = 0
+	KIOCatalogServiceTerminate KIOCatalogModuleUnloadConstants = 3
 )
 
 func (e KIOCatalogModuleUnloadConstants) String() string {
@@ -15212,6 +15636,8 @@ func (e KIOCatalogModuleUnloadConstants) String() string {
 		return "KIOCatalogModuleTerminate"
 	case KIOCatalogModuleUnload:
 		return "KIOCatalogModuleUnload"
+	case KIOCatalogServiceTerminate:
+		return "KIOCatalogServiceTerminate"
 	default:
 		return fmt.Sprintf("KIOCatalogModuleUnloadConstants(%d)", e)
 	}
@@ -15914,11 +16340,11 @@ func (e KIODisplayDither) String() string {
 	}
 }
 
-type KIODisplayModeID uint
+type KIODisplayModeID int32
 
 const (
-	KIODisplayModeIDBootProgrammable KIODisplayModeID = 0xfffffffb
-	KIODisplayModeIDReservedBase     KIODisplayModeID = 0x80000000
+	KIODisplayModeIDBootProgrammable KIODisplayModeID = -5
+	KIODisplayModeIDReservedBase     KIODisplayModeID = -2147483648
 )
 
 func (e KIODisplayModeID) String() string {
@@ -16113,59 +16539,9 @@ func (e KIOEnet) String() string {
 
 type KIOEthernetControllerAVBState uint
 
-const (
-	KIOEthernetControllerAVBStateAVBEnabled      KIOEthernetControllerAVBState = 0
-	KIOEthernetControllerAVBStateActivated       KIOEthernetControllerAVBState = 0
-	KIOEthernetControllerAVBStateDisabled        KIOEthernetControllerAVBState = 0
-	KIOEthernetControllerAVBStateTimeSyncEnabled KIOEthernetControllerAVBState = 0
-)
-
-func (e KIOEthernetControllerAVBState) String() string {
-	switch e {
-	case KIOEthernetControllerAVBStateAVBEnabled:
-		return "KIOEthernetControllerAVBStateAVBEnabled"
-	default:
-		return fmt.Sprintf("KIOEthernetControllerAVBState(%d)", e)
-	}
-}
-
 type KIOEthernetControllerAVBStateEvent uint
 
-const (
-	KIOEthernetControllerAVBStateEventDisable        KIOEthernetControllerAVBStateEvent = 0
-	KIOEthernetControllerAVBStateEventEnable         KIOEthernetControllerAVBStateEvent = 0
-	KIOEthernetControllerAVBStateEventStartStreaming KIOEthernetControllerAVBStateEvent = 0
-	KIOEthernetControllerAVBStateEventStartTimeSync  KIOEthernetControllerAVBStateEvent = 0
-	KIOEthernetControllerAVBStateEventStopStreaming  KIOEthernetControllerAVBStateEvent = 0
-	KIOEthernetControllerAVBStateEventStopTimeSync   KIOEthernetControllerAVBStateEvent = 0
-)
-
-func (e KIOEthernetControllerAVBStateEvent) String() string {
-	switch e {
-	case KIOEthernetControllerAVBStateEventDisable:
-		return "KIOEthernetControllerAVBStateEventDisable"
-	default:
-		return fmt.Sprintf("KIOEthernetControllerAVBStateEvent(%d)", e)
-	}
-}
-
 type KIOEthernetControllerAVBTimeSyncSupport uint
-
-const (
-	KIOEthernetControllerAVBTimeSyncSupportHardware  KIOEthernetControllerAVBTimeSyncSupport = 0
-	KIOEthernetControllerAVBTimeSyncSupportInterrupt KIOEthernetControllerAVBTimeSyncSupport = 0
-	KIOEthernetControllerAVBTimeSyncSupportNone      KIOEthernetControllerAVBTimeSyncSupport = 0
-	KIOEthernetControllerAVBTimeSyncSupportSoftware  KIOEthernetControllerAVBTimeSyncSupport = 0
-)
-
-func (e KIOEthernetControllerAVBTimeSyncSupport) String() string {
-	switch e {
-	case KIOEthernetControllerAVBTimeSyncSupportHardware:
-		return "KIOEthernetControllerAVBTimeSyncSupportHardware"
-	default:
-		return fmt.Sprintf("KIOEthernetControllerAVBTimeSyncSupport(%d)", e)
-	}
-}
 
 type KIOEthernetWakeOn uint
 
@@ -16334,7 +16710,7 @@ func (e KIOFBCursor) String() string {
 	}
 }
 
-type KIOFBDisplayStateConstants uint
+type KIOFBDisplayStateConstants uint32
 
 const (
 	KIOFBDisplayState_AlreadyActive   KIOFBDisplayStateConstants = 1
@@ -16358,7 +16734,7 @@ func (e KIOFBDisplayStateConstants) String() string {
 	}
 }
 
-type KIOFBHDCPLimit uint
+type KIOFBHDCPLimit uint32
 
 const (
 	KIOFBHDCPLimit_AllowAll      KIOFBHDCPLimit = 0
@@ -16654,7 +17030,7 @@ func (e KIOFBNotify) String() string {
 	}
 }
 
-type KIOFBNotifyEvent uint
+type KIOFBNotifyEvent uint32
 
 const (
 	KIOFBNotifyEvent_All                KIOFBNotifyEvent = 16383
@@ -16663,15 +17039,15 @@ const (
 	KIOFBNotifyEvent_ClamshellChange    KIOFBNotifyEvent = 16
 	KIOFBNotifyEvent_DisplayDimsChange  KIOFBNotifyEvent = 128
 	KIOFBNotifyEvent_DisplayModeChange  KIOFBNotifyEvent = 1
-	KIOFBNotifyEvent_HDACodecPowerOnOff KIOFBNotifyEvent = 0x2000
-	KIOFBNotifyEvent_Last               KIOFBNotifyEvent = 0x4000
+	KIOFBNotifyEvent_HDACodecPowerOnOff KIOFBNotifyEvent = 8192
+	KIOFBNotifyEvent_Last               KIOFBNotifyEvent = 16384
 	KIOFBNotifyEvent_None               KIOFBNotifyEvent = 0
 	KIOFBNotifyEvent_Notify             KIOFBNotifyEvent = 1024
 	KIOFBNotifyEvent_OnlineChange       KIOFBNotifyEvent = 64
 	KIOFBNotifyEvent_PowerOnOff         KIOFBNotifyEvent = 4
 	KIOFBNotifyEvent_Probed             KIOFBNotifyEvent = 256
 	KIOFBNotifyEvent_SleepWake          KIOFBNotifyEvent = 2
-	KIOFBNotifyEvent_Terminated         KIOFBNotifyEvent = 0x1000
+	KIOFBNotifyEvent_Terminated         KIOFBNotifyEvent = 4096
 	KIOFBNotifyEvent_VRAMReady          KIOFBNotifyEvent = 512
 	KIOFBNotifyEvent_WSAADefer          KIOFBNotifyEvent = 2048
 )
@@ -16973,19 +17349,25 @@ func (e KIOFW) String() string {
 	}
 }
 
-type KIOFWAVCSubunitPlugMsg uint
+type KIOFWAVCSubunitPlugMsg uint32
 
 const (
 	KIOFWAVCSubunitPlugMsgConnected             KIOFWAVCSubunitPlugMsg = 0
-	KIOFWAVCSubunitPlugMsgConnectedPlugModified KIOFWAVCSubunitPlugMsg = 0
-	KIOFWAVCSubunitPlugMsgDisconnected          KIOFWAVCSubunitPlugMsg = 0
-	KIOFWAVCSubunitPlugMsgSignalFormatModified  KIOFWAVCSubunitPlugMsg = 0
+	KIOFWAVCSubunitPlugMsgConnectedPlugModified KIOFWAVCSubunitPlugMsg = 2
+	KIOFWAVCSubunitPlugMsgDisconnected          KIOFWAVCSubunitPlugMsg = 1
+	KIOFWAVCSubunitPlugMsgSignalFormatModified  KIOFWAVCSubunitPlugMsg = 3
 )
 
 func (e KIOFWAVCSubunitPlugMsg) String() string {
 	switch e {
 	case KIOFWAVCSubunitPlugMsgConnected:
 		return "KIOFWAVCSubunitPlugMsgConnected"
+	case KIOFWAVCSubunitPlugMsgConnectedPlugModified:
+		return "KIOFWAVCSubunitPlugMsgConnectedPlugModified"
+	case KIOFWAVCSubunitPlugMsgDisconnected:
+		return "KIOFWAVCSubunitPlugMsgDisconnected"
+	case KIOFWAVCSubunitPlugMsgSignalFormatModified:
+		return "KIOFWAVCSubunitPlugMsgSignalFormatModified"
 	default:
 		return fmt.Sprintf("KIOFWAVCSubunitPlugMsg(%d)", e)
 	}
@@ -17051,7 +17433,7 @@ func (e KIOFWS) String() string {
 	}
 }
 
-type KIOFWSBP2 uint
+type KIOFWSBP2 uint32
 
 const (
 	KIOFWSBP2DontUsePTPacketLimit     KIOFWSBP2 = 4
@@ -17072,63 +17454,157 @@ func (e KIOFWSBP2) String() string {
 	}
 }
 
-type KIOFWSBP2UserClient uint
+type KIOFWSBP2UserClient uint32
 
 const (
-	KIOFWSBP2UserClientClose                                    KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientCreateLogin                              KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientCreateMgmtORB                            KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientCreateORB                                KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientEnableUnsolicitedStatus                  KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientGetLoginID                               KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientGetMaxCommandBlockSize                   KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientGetSessionRef                            KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientLSIWorkaroundSetCommandBuffersAsRanges   KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientMgmtORBLSIWorkaroundSyncBuffersForInput  KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientMgmtORBLSIWorkaroundSyncBuffersForOutput KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientMgmtORBSetCommandFunction                KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientMgmtORBSetManageeLogin                   KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientMgmtORBSetManageeORB                     KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientMgmtORBSetResponseBuffer                 KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientNumCommands                              KIOFWSBP2UserClient = 0
+	KIOFWSBP2UserClientClose                                    KIOFWSBP2UserClient = 1
+	KIOFWSBP2UserClientCreateLogin                              KIOFWSBP2UserClient = 2
+	KIOFWSBP2UserClientCreateMgmtORB                            KIOFWSBP2UserClient = 22
+	KIOFWSBP2UserClientCreateORB                                KIOFWSBP2UserClient = 11
+	KIOFWSBP2UserClientEnableUnsolicitedStatus                  KIOFWSBP2UserClient = 35
+	KIOFWSBP2UserClientGetLoginID                               KIOFWSBP2UserClient = 8
+	KIOFWSBP2UserClientGetMaxCommandBlockSize                   KIOFWSBP2UserClient = 7
+	KIOFWSBP2UserClientGetSessionRef                            KIOFWSBP2UserClient = 33
+	KIOFWSBP2UserClientLSIWorkaroundSetCommandBuffersAsRanges   KIOFWSBP2UserClient = 29
+	KIOFWSBP2UserClientMgmtORBLSIWorkaroundSyncBuffersForInput  KIOFWSBP2UserClient = 31
+	KIOFWSBP2UserClientMgmtORBLSIWorkaroundSyncBuffersForOutput KIOFWSBP2UserClient = 30
+	KIOFWSBP2UserClientMgmtORBSetCommandFunction                KIOFWSBP2UserClient = 25
+	KIOFWSBP2UserClientMgmtORBSetManageeLogin                   KIOFWSBP2UserClient = 27
+	KIOFWSBP2UserClientMgmtORBSetManageeORB                     KIOFWSBP2UserClient = 26
+	KIOFWSBP2UserClientMgmtORBSetResponseBuffer                 KIOFWSBP2UserClient = 28
+	KIOFWSBP2UserClientNumCommands                              KIOFWSBP2UserClient = 47
 	KIOFWSBP2UserClientOpen                                     KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientOpenWithSessionRef                       KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientReleaseCommandBuffers                    KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientReleaseLogin                             KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientReleaseMgmtORB                           KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientReleaseORB                               KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientRingDoorbell                             KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetBusyTimeoutRegisterValue              KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetCommandBlock                          KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetCommandBuffersAsRanges                KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetCommandFlags                          KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetCommandGeneration                     KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetCommandTimeout                        KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetFetchAgentWriteCompletion             KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetLoginCallback                         KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetLoginFlags                            KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetLogoutCallback                        KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetMaxORBPayloadSize                     KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetMaxPayloadSize                        KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetMessageCallback                       KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetMgmtORBCallback                       KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetORBRefCon                             KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetPassword                              KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetReconnectTime                         KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetStatusNotify                          KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetToDummy                               KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSetUnsolicitedStatusNotify               KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSubmitFetchAgentReset                    KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSubmitLogin                              KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSubmitLogout                             KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSubmitMgmtORB                            KIOFWSBP2UserClient = 0
-	KIOFWSBP2UserClientSubmitORB                                KIOFWSBP2UserClient = 0
+	KIOFWSBP2UserClientOpenWithSessionRef                       KIOFWSBP2UserClient = 32
+	KIOFWSBP2UserClientReleaseCommandBuffers                    KIOFWSBP2UserClient = 20
+	KIOFWSBP2UserClientReleaseLogin                             KIOFWSBP2UserClient = 3
+	KIOFWSBP2UserClientReleaseMgmtORB                           KIOFWSBP2UserClient = 23
+	KIOFWSBP2UserClientReleaseORB                               KIOFWSBP2UserClient = 12
+	KIOFWSBP2UserClientRingDoorbell                             KIOFWSBP2UserClient = 34
+	KIOFWSBP2UserClientSetBusyTimeoutRegisterValue              KIOFWSBP2UserClient = 36
+	KIOFWSBP2UserClientSetCommandBlock                          KIOFWSBP2UserClient = 21
+	KIOFWSBP2UserClientSetCommandBuffersAsRanges                KIOFWSBP2UserClient = 19
+	KIOFWSBP2UserClientSetCommandFlags                          KIOFWSBP2UserClient = 14
+	KIOFWSBP2UserClientSetCommandGeneration                     KIOFWSBP2UserClient = 17
+	KIOFWSBP2UserClientSetCommandTimeout                        KIOFWSBP2UserClient = 16
+	KIOFWSBP2UserClientSetFetchAgentWriteCompletion             KIOFWSBP2UserClient = 46
+	KIOFWSBP2UserClientSetLoginCallback                         KIOFWSBP2UserClient = 40
+	KIOFWSBP2UserClientSetLoginFlags                            KIOFWSBP2UserClient = 6
+	KIOFWSBP2UserClientSetLogoutCallback                        KIOFWSBP2UserClient = 41
+	KIOFWSBP2UserClientSetMaxORBPayloadSize                     KIOFWSBP2UserClient = 15
+	KIOFWSBP2UserClientSetMaxPayloadSize                        KIOFWSBP2UserClient = 10
+	KIOFWSBP2UserClientSetMessageCallback                       KIOFWSBP2UserClient = 39
+	KIOFWSBP2UserClientSetMgmtORBCallback                       KIOFWSBP2UserClient = 44
+	KIOFWSBP2UserClientSetORBRefCon                             KIOFWSBP2UserClient = 37
+	KIOFWSBP2UserClientSetPassword                              KIOFWSBP2UserClient = 38
+	KIOFWSBP2UserClientSetReconnectTime                         KIOFWSBP2UserClient = 9
+	KIOFWSBP2UserClientSetStatusNotify                          KIOFWSBP2UserClient = 43
+	KIOFWSBP2UserClientSetToDummy                               KIOFWSBP2UserClient = 18
+	KIOFWSBP2UserClientSetUnsolicitedStatusNotify               KIOFWSBP2UserClient = 42
+	KIOFWSBP2UserClientSubmitFetchAgentReset                    KIOFWSBP2UserClient = 45
+	KIOFWSBP2UserClientSubmitLogin                              KIOFWSBP2UserClient = 4
+	KIOFWSBP2UserClientSubmitLogout                             KIOFWSBP2UserClient = 5
+	KIOFWSBP2UserClientSubmitMgmtORB                            KIOFWSBP2UserClient = 24
+	KIOFWSBP2UserClientSubmitORB                                KIOFWSBP2UserClient = 13
 )
 
 func (e KIOFWSBP2UserClient) String() string {
 	switch e {
 	case KIOFWSBP2UserClientClose:
 		return "KIOFWSBP2UserClientClose"
+	case KIOFWSBP2UserClientCreateLogin:
+		return "KIOFWSBP2UserClientCreateLogin"
+	case KIOFWSBP2UserClientCreateMgmtORB:
+		return "KIOFWSBP2UserClientCreateMgmtORB"
+	case KIOFWSBP2UserClientCreateORB:
+		return "KIOFWSBP2UserClientCreateORB"
+	case KIOFWSBP2UserClientEnableUnsolicitedStatus:
+		return "KIOFWSBP2UserClientEnableUnsolicitedStatus"
+	case KIOFWSBP2UserClientGetLoginID:
+		return "KIOFWSBP2UserClientGetLoginID"
+	case KIOFWSBP2UserClientGetMaxCommandBlockSize:
+		return "KIOFWSBP2UserClientGetMaxCommandBlockSize"
+	case KIOFWSBP2UserClientGetSessionRef:
+		return "KIOFWSBP2UserClientGetSessionRef"
+	case KIOFWSBP2UserClientLSIWorkaroundSetCommandBuffersAsRanges:
+		return "KIOFWSBP2UserClientLSIWorkaroundSetCommandBuffersAsRanges"
+	case KIOFWSBP2UserClientMgmtORBLSIWorkaroundSyncBuffersForInput:
+		return "KIOFWSBP2UserClientMgmtORBLSIWorkaroundSyncBuffersForInput"
+	case KIOFWSBP2UserClientMgmtORBLSIWorkaroundSyncBuffersForOutput:
+		return "KIOFWSBP2UserClientMgmtORBLSIWorkaroundSyncBuffersForOutput"
+	case KIOFWSBP2UserClientMgmtORBSetCommandFunction:
+		return "KIOFWSBP2UserClientMgmtORBSetCommandFunction"
+	case KIOFWSBP2UserClientMgmtORBSetManageeLogin:
+		return "KIOFWSBP2UserClientMgmtORBSetManageeLogin"
+	case KIOFWSBP2UserClientMgmtORBSetManageeORB:
+		return "KIOFWSBP2UserClientMgmtORBSetManageeORB"
+	case KIOFWSBP2UserClientMgmtORBSetResponseBuffer:
+		return "KIOFWSBP2UserClientMgmtORBSetResponseBuffer"
+	case KIOFWSBP2UserClientNumCommands:
+		return "KIOFWSBP2UserClientNumCommands"
+	case KIOFWSBP2UserClientOpen:
+		return "KIOFWSBP2UserClientOpen"
+	case KIOFWSBP2UserClientOpenWithSessionRef:
+		return "KIOFWSBP2UserClientOpenWithSessionRef"
+	case KIOFWSBP2UserClientReleaseCommandBuffers:
+		return "KIOFWSBP2UserClientReleaseCommandBuffers"
+	case KIOFWSBP2UserClientReleaseLogin:
+		return "KIOFWSBP2UserClientReleaseLogin"
+	case KIOFWSBP2UserClientReleaseMgmtORB:
+		return "KIOFWSBP2UserClientReleaseMgmtORB"
+	case KIOFWSBP2UserClientReleaseORB:
+		return "KIOFWSBP2UserClientReleaseORB"
+	case KIOFWSBP2UserClientRingDoorbell:
+		return "KIOFWSBP2UserClientRingDoorbell"
+	case KIOFWSBP2UserClientSetBusyTimeoutRegisterValue:
+		return "KIOFWSBP2UserClientSetBusyTimeoutRegisterValue"
+	case KIOFWSBP2UserClientSetCommandBlock:
+		return "KIOFWSBP2UserClientSetCommandBlock"
+	case KIOFWSBP2UserClientSetCommandBuffersAsRanges:
+		return "KIOFWSBP2UserClientSetCommandBuffersAsRanges"
+	case KIOFWSBP2UserClientSetCommandFlags:
+		return "KIOFWSBP2UserClientSetCommandFlags"
+	case KIOFWSBP2UserClientSetCommandGeneration:
+		return "KIOFWSBP2UserClientSetCommandGeneration"
+	case KIOFWSBP2UserClientSetCommandTimeout:
+		return "KIOFWSBP2UserClientSetCommandTimeout"
+	case KIOFWSBP2UserClientSetFetchAgentWriteCompletion:
+		return "KIOFWSBP2UserClientSetFetchAgentWriteCompletion"
+	case KIOFWSBP2UserClientSetLoginCallback:
+		return "KIOFWSBP2UserClientSetLoginCallback"
+	case KIOFWSBP2UserClientSetLoginFlags:
+		return "KIOFWSBP2UserClientSetLoginFlags"
+	case KIOFWSBP2UserClientSetLogoutCallback:
+		return "KIOFWSBP2UserClientSetLogoutCallback"
+	case KIOFWSBP2UserClientSetMaxORBPayloadSize:
+		return "KIOFWSBP2UserClientSetMaxORBPayloadSize"
+	case KIOFWSBP2UserClientSetMaxPayloadSize:
+		return "KIOFWSBP2UserClientSetMaxPayloadSize"
+	case KIOFWSBP2UserClientSetMessageCallback:
+		return "KIOFWSBP2UserClientSetMessageCallback"
+	case KIOFWSBP2UserClientSetMgmtORBCallback:
+		return "KIOFWSBP2UserClientSetMgmtORBCallback"
+	case KIOFWSBP2UserClientSetORBRefCon:
+		return "KIOFWSBP2UserClientSetORBRefCon"
+	case KIOFWSBP2UserClientSetPassword:
+		return "KIOFWSBP2UserClientSetPassword"
+	case KIOFWSBP2UserClientSetReconnectTime:
+		return "KIOFWSBP2UserClientSetReconnectTime"
+	case KIOFWSBP2UserClientSetStatusNotify:
+		return "KIOFWSBP2UserClientSetStatusNotify"
+	case KIOFWSBP2UserClientSetToDummy:
+		return "KIOFWSBP2UserClientSetToDummy"
+	case KIOFWSBP2UserClientSetUnsolicitedStatusNotify:
+		return "KIOFWSBP2UserClientSetUnsolicitedStatusNotify"
+	case KIOFWSBP2UserClientSubmitFetchAgentReset:
+		return "KIOFWSBP2UserClientSubmitFetchAgentReset"
+	case KIOFWSBP2UserClientSubmitLogin:
+		return "KIOFWSBP2UserClientSubmitLogin"
+	case KIOFWSBP2UserClientSubmitLogout:
+		return "KIOFWSBP2UserClientSubmitLogout"
+	case KIOFWSBP2UserClientSubmitMgmtORB:
+		return "KIOFWSBP2UserClientSubmitMgmtORB"
+	case KIOFWSBP2UserClientSubmitORB:
+		return "KIOFWSBP2UserClientSubmitORB"
 	default:
 		return fmt.Sprintf("KIOFWSBP2UserClient(%d)", e)
 	}
@@ -17179,11 +17655,11 @@ func (e KIOFWWrite) String() string {
 	}
 }
 
-type KIOHIDAccelerationAlgorithmType uint
+type KIOHIDAccelerationAlgorithmType uint32
 
 const (
-	KIOHIDAccelerationAlgorithmTypeDefault    KIOHIDAccelerationAlgorithmType = 0
-	KIOHIDAccelerationAlgorithmTypeParametric KIOHIDAccelerationAlgorithmType = 0
+	KIOHIDAccelerationAlgorithmTypeDefault    KIOHIDAccelerationAlgorithmType = 2
+	KIOHIDAccelerationAlgorithmTypeParametric KIOHIDAccelerationAlgorithmType = 1
 	KIOHIDAccelerationAlgorithmTypeTable      KIOHIDAccelerationAlgorithmType = 0
 )
 
@@ -17191,6 +17667,10 @@ func (e KIOHIDAccelerationAlgorithmType) String() string {
 	switch e {
 	case KIOHIDAccelerationAlgorithmTypeDefault:
 		return "KIOHIDAccelerationAlgorithmTypeDefault"
+	case KIOHIDAccelerationAlgorithmTypeParametric:
+		return "KIOHIDAccelerationAlgorithmTypeParametric"
+	case KIOHIDAccelerationAlgorithmTypeTable:
+		return "KIOHIDAccelerationAlgorithmTypeTable"
 	default:
 		return fmt.Sprintf("KIOHIDAccelerationAlgorithmType(%d)", e)
 	}
@@ -17470,7 +17950,7 @@ func (e KIOHIDStandardType) String() string {
 	}
 }
 
-type KIOHIDValueOptions uint
+type KIOHIDValueOptions uint32
 
 const (
 	KIOHIDValueOptionsFlagPrevious        KIOHIDValueOptions = 2
@@ -17491,20 +17971,24 @@ func (e KIOHIDValueOptions) String() string {
 	}
 }
 
-type KIOHIDValueScaleType uint
+type KIOHIDValueScaleType uint32
 
 const (
 	// KIOHIDValueScaleTypeCalibrated: # Discussion
 	KIOHIDValueScaleTypeCalibrated KIOHIDValueScaleType = 0
-	KIOHIDValueScaleTypeExponent   KIOHIDValueScaleType = 0
+	KIOHIDValueScaleTypeExponent   KIOHIDValueScaleType = 2
 	// KIOHIDValueScaleTypePhysical: # Discussion
-	KIOHIDValueScaleTypePhysical KIOHIDValueScaleType = 0
+	KIOHIDValueScaleTypePhysical KIOHIDValueScaleType = 1
 )
 
 func (e KIOHIDValueScaleType) String() string {
 	switch e {
 	case KIOHIDValueScaleTypeCalibrated:
 		return "KIOHIDValueScaleTypeCalibrated"
+	case KIOHIDValueScaleTypeExponent:
+		return "KIOHIDValueScaleTypeExponent"
+	case KIOHIDValueScaleTypePhysical:
+		return "KIOHIDValueScaleTypePhysical"
 	default:
 		return fmt.Sprintf("KIOHIDValueScaleType(%d)", e)
 	}
@@ -18236,7 +18720,7 @@ func (e KIOMemoryLedgerFlagNo) String() string {
 	}
 }
 
-type KIOMemoryLedgerTagDefaultConstants uint
+type KIOMemoryLedgerTagDefaultConstants uint32
 
 const (
 	KIOMemoryLedgerTagDefault  KIOMemoryLedgerTagDefaultConstants = 1
@@ -18443,7 +18927,7 @@ func (e KIOMirrorIsPrimaryConstants) String() string {
 	}
 }
 
-type KIONDRVOpenCommandConstants uint
+type KIONDRVOpenCommandConstants uint32
 
 const (
 	KIONDRVCloseCommand      KIONDRVOpenCommandConstants = 129
@@ -18509,37 +18993,49 @@ func (e KIONDRVSynchronousIOCommandKindConstants) String() string {
 	}
 }
 
-type KIONVRAMOperation uint
+type KIONVRAMOperation uint32
 
 const (
-	KIONVRAMOperationDelete     KIONVRAMOperation = 0
+	KIONVRAMOperationDelete     KIONVRAMOperation = 3
 	KIONVRAMOperationInit       KIONVRAMOperation = 0
-	KIONVRAMOperationObliterate KIONVRAMOperation = 0
-	KIONVRAMOperationRead       KIONVRAMOperation = 0
-	KIONVRAMOperationReset      KIONVRAMOperation = 0
-	KIONVRAMOperationWrite      KIONVRAMOperation = 0
+	KIONVRAMOperationObliterate KIONVRAMOperation = 4
+	KIONVRAMOperationRead       KIONVRAMOperation = 1
+	KIONVRAMOperationReset      KIONVRAMOperation = 5
+	KIONVRAMOperationWrite      KIONVRAMOperation = 2
 )
 
 func (e KIONVRAMOperation) String() string {
 	switch e {
 	case KIONVRAMOperationDelete:
 		return "KIONVRAMOperationDelete"
+	case KIONVRAMOperationInit:
+		return "KIONVRAMOperationInit"
+	case KIONVRAMOperationObliterate:
+		return "KIONVRAMOperationObliterate"
+	case KIONVRAMOperationRead:
+		return "KIONVRAMOperationRead"
+	case KIONVRAMOperationReset:
+		return "KIONVRAMOperationReset"
+	case KIONVRAMOperationWrite:
+		return "KIONVRAMOperationWrite"
 	default:
 		return fmt.Sprintf("KIONVRAMOperation(%d)", e)
 	}
 }
 
-type KIONVRAMPartition uint
+type KIONVRAMPartition uint32
 
 const (
-	KIONVRAMPartitionCommon KIONVRAMPartition = 0
-	KIONVRAMPartitionSystem KIONVRAMPartition = 0
+	KIONVRAMPartitionCommon KIONVRAMPartition = 2
+	KIONVRAMPartitionSystem KIONVRAMPartition = 1
 )
 
 func (e KIONVRAMPartition) String() string {
 	switch e {
 	case KIONVRAMPartitionCommon:
 		return "KIONVRAMPartitionCommon"
+	case KIONVRAMPartitionSystem:
+		return "KIONVRAMPartitionSystem"
 	default:
 		return fmt.Sprintf("KIONVRAMPartition(%d)", e)
 	}
@@ -18576,21 +19072,25 @@ func (e KIONetworkDataAccessType) String() string {
 	}
 }
 
-type KIONetworkDataBufferType uint
+type KIONetworkDataBufferType uint32
 
 const (
 	// KIONetworkDataBufferTypeExternal: # Discussion
-	KIONetworkDataBufferTypeExternal KIONetworkDataBufferType = 0
+	KIONetworkDataBufferTypeExternal KIONetworkDataBufferType = 1
 	// KIONetworkDataBufferTypeInternal: # Discussion
 	KIONetworkDataBufferTypeInternal KIONetworkDataBufferType = 0
 	// KIONetworkDataBufferTypeNone: # Discussion
-	KIONetworkDataBufferTypeNone KIONetworkDataBufferType = 0
+	KIONetworkDataBufferTypeNone KIONetworkDataBufferType = 2
 )
 
 func (e KIONetworkDataBufferType) String() string {
 	switch e {
 	case KIONetworkDataBufferTypeExternal:
 		return "KIONetworkDataBufferTypeExternal"
+	case KIONetworkDataBufferTypeInternal:
+		return "KIONetworkDataBufferTypeInternal"
+	case KIONetworkDataBufferTypeNone:
+		return "KIONetworkDataBufferTypeNone"
 	default:
 		return fmt.Sprintf("KIONetworkDataBufferType(%d)", e)
 	}
@@ -19023,7 +19523,7 @@ func (e KIOPCICommand) String() string {
 	}
 }
 
-type KIOPCIConfig uint
+type KIOPCIConfig uint32
 
 const (
 	KIOPCIConfigBIST              KIOPCIConfig = 15
@@ -19344,7 +19844,7 @@ func (e KIOPCILinkSpeed) String() string {
 	}
 }
 
-type KIOPCIPowerManagementCapabilityConstants uint
+type KIOPCIPowerManagementCapabilityConstants uint32
 
 const (
 	KIOPCIAGP8Capability                             KIOPCIPowerManagementCapabilityConstants = 14
@@ -19450,20 +19950,6 @@ func (e KIOPCIProbeOption) String() string {
 }
 
 type KIOPCIReset uint
-
-const (
-	KIOPCIResetHot  KIOPCIReset = 0
-	KIOPCIResetNone KIOPCIReset = 0
-)
-
-func (e KIOPCIReset) String() string {
-	switch e {
-	case KIOPCIResetHot:
-		return "KIOPCIResetHot"
-	default:
-		return fmt.Sprintf("KIOPCIReset(%d)", e)
-	}
-}
 
 type KIOPCIStatus uint32
 
@@ -19581,7 +20067,7 @@ func (e KIOPCIUncorrectableErrorBit) String() string {
 	}
 }
 
-type KIOPMACInstalledConstants uint
+type KIOPMACInstalledConstants uint32
 
 const (
 	KIOPMACInstalled          KIOPMACInstalledConstants = 1
@@ -19626,11 +20112,11 @@ func (e KIOPMACInstalledConstants) String() string {
 	}
 }
 
-type KIOPMBroadcastAggressivenessConstants uint
+type KIOPMBroadcastAggressivenessConstants uint32
 
 const (
 	KIOPMBroadcastAggressiveness KIOPMBroadcastAggressivenessConstants = 1
-	KIOPMUnidleDevice            KIOPMBroadcastAggressivenessConstants = 0
+	KIOPMUnidleDevice            KIOPMBroadcastAggressivenessConstants = 2
 )
 
 func (e KIOPMBroadcastAggressivenessConstants) String() string {
@@ -19719,10 +20205,10 @@ func (e KIOPMDriverAssertion) String() string {
 	}
 }
 
-type KIOPMInternalPowerConstants uint
+type KIOPMInternalPowerConstants uint32
 
 const (
-	KIOPMExternalPower KIOPMInternalPowerConstants = 0
+	KIOPMExternalPower KIOPMInternalPowerConstants = 2
 	KIOPMInternalPower KIOPMInternalPowerConstants = 1
 )
 
@@ -19944,7 +20430,7 @@ func (e KIOPMPowerState) String() string {
 	}
 }
 
-type KIOPMSleepNowConstants uint
+type KIOPMSleepNowConstants uint32
 
 const (
 	KIOPMAllowSleep           KIOPMSleepNowConstants = 2
@@ -19955,11 +20441,11 @@ const (
 	KIOPMEnableClamshell      KIOPMSleepNowConstants = 128
 	KIOPMOverTemp             KIOPMSleepNowConstants = 512
 	KIOPMPowerButton          KIOPMSleepNowConstants = 8
-	KIOPMPowerButtonUp        KIOPMSleepNowConstants = 0x1000
+	KIOPMPowerButtonUp        KIOPMSleepNowConstants = 4096
 	KIOPMPowerEmergency       KIOPMSleepNowConstants = 32
 	KIOPMPreventSleep         KIOPMSleepNowConstants = 4
-	KIOPMProModeDisengaged    KIOPMSleepNowConstants = 0x4000
-	KIOPMProModeEngaged       KIOPMSleepNowConstants = 0x2000
+	KIOPMProModeDisengaged    KIOPMSleepNowConstants = 16384
+	KIOPMProModeEngaged       KIOPMSleepNowConstants = 8192
 	KIOPMProcessorSpeedChange KIOPMSleepNowConstants = 256
 	KIOPMSleepNow             KIOPMSleepNowConstants = 1
 )
@@ -20001,7 +20487,7 @@ func (e KIOPMSleepNowConstants) String() string {
 	}
 }
 
-type KIOPMSupportedOn uint
+type KIOPMSupportedOn uint32
 
 const (
 	KIOPMSupportedOnAC   KIOPMSupportedOn = 1
@@ -20135,7 +20621,7 @@ func (e KIOPMUnknownConstants) String() string {
 	}
 }
 
-type KIOPSAdapterErrorFlag uint
+type KIOPSAdapterErrorFlag uint32
 
 const (
 	KIOPSAdapterErrorFlagDeviceNeedsToBeRepositioned KIOPSAdapterErrorFlag = 8
@@ -20159,33 +20645,33 @@ func (e KIOPSAdapterErrorFlag) String() string {
 	}
 }
 
-type KIOPSFamilyCode uint
+type KIOPSFamilyCode int32
 
 const (
-	KIOPSFamilyCodeAC                        KIOPSFamilyCode = 0xe0024000
+	KIOPSFamilyCodeAC                        KIOPSFamilyCode = -536723456
 	KIOPSFamilyCodeDisconnected              KIOPSFamilyCode = 0
-	KIOPSFamilyCodeExternal                  KIOPSFamilyCode = 0xe0024001
-	KIOPSFamilyCodeExternal2                 KIOPSFamilyCode = 0xe0024002
-	KIOPSFamilyCodeExternal3                 KIOPSFamilyCode = 0xe0024003
-	KIOPSFamilyCodeExternal4                 KIOPSFamilyCode = 0xe0024004
-	KIOPSFamilyCodeExternal5                 KIOPSFamilyCode = 0xe0024005
-	KIOPSFamilyCodeExternal6                 KIOPSFamilyCode = 0xe0024006
-	KIOPSFamilyCodeExternal7                 KIOPSFamilyCode = 0xe0024007
-	KIOPSFamilyCodeExternal8                 KIOPSFamilyCode = 0xe0024008
-	KIOPSFamilyCodeFirewire                  KIOPSFamilyCode = 0xe0008000
-	KIOPSFamilyCodeUSBAdapter                KIOPSFamilyCode = 0xe0004003
-	KIOPSFamilyCodeUSBCBrick                 KIOPSFamilyCode = 0xe0004008
-	KIOPSFamilyCodeUSBCPD                    KIOPSFamilyCode = 0xe000400a
-	KIOPSFamilyCodeUSBCTypeC                 KIOPSFamilyCode = 0xe0004009
-	KIOPSFamilyCodeUSBChargingPort           KIOPSFamilyCode = 0xe0004006
-	KIOPSFamilyCodeUSBChargingPortDedicated  KIOPSFamilyCode = 0xe0004004
-	KIOPSFamilyCodeUSBChargingPortDownstream KIOPSFamilyCode = 0xe0004005
-	KIOPSFamilyCodeUSBDevice                 KIOPSFamilyCode = 0xe0004002
-	KIOPSFamilyCodeUSBHost                   KIOPSFamilyCode = 0xe0004000
-	KIOPSFamilyCodeUSBHostSuspended          KIOPSFamilyCode = 0xe0004001
-	KIOPSFamilyCodeUSBUnknown                KIOPSFamilyCode = 0xe0004007
-	KIOPSFamilyCodeUnsupported               KIOPSFamilyCode = 3758097095
-	KIOPSFamilyCodeUnsupportedRegion         KIOPSFamilyCode = 0xe0024009
+	KIOPSFamilyCodeExternal                  KIOPSFamilyCode = -536723455
+	KIOPSFamilyCodeExternal2                 KIOPSFamilyCode = -536723454
+	KIOPSFamilyCodeExternal3                 KIOPSFamilyCode = -536723453
+	KIOPSFamilyCodeExternal4                 KIOPSFamilyCode = -536723452
+	KIOPSFamilyCodeExternal5                 KIOPSFamilyCode = -536723451
+	KIOPSFamilyCodeExternal6                 KIOPSFamilyCode = -536723450
+	KIOPSFamilyCodeExternal7                 KIOPSFamilyCode = -536723449
+	KIOPSFamilyCodeExternal8                 KIOPSFamilyCode = -536723448
+	KIOPSFamilyCodeFirewire                  KIOPSFamilyCode = -536838144
+	KIOPSFamilyCodeUSBAdapter                KIOPSFamilyCode = -536854525
+	KIOPSFamilyCodeUSBCBrick                 KIOPSFamilyCode = -536854520
+	KIOPSFamilyCodeUSBCPD                    KIOPSFamilyCode = -536854518
+	KIOPSFamilyCodeUSBCTypeC                 KIOPSFamilyCode = -536854519
+	KIOPSFamilyCodeUSBChargingPort           KIOPSFamilyCode = -536854522
+	KIOPSFamilyCodeUSBChargingPortDedicated  KIOPSFamilyCode = -536854524
+	KIOPSFamilyCodeUSBChargingPortDownstream KIOPSFamilyCode = -536854523
+	KIOPSFamilyCodeUSBDevice                 KIOPSFamilyCode = -536854526
+	KIOPSFamilyCodeUSBHost                   KIOPSFamilyCode = -536854528
+	KIOPSFamilyCodeUSBHostSuspended          KIOPSFamilyCode = -536854527
+	KIOPSFamilyCodeUSBUnknown                KIOPSFamilyCode = -536854521
+	KIOPSFamilyCodeUnsupported               KIOPSFamilyCode = -536870201
+	KIOPSFamilyCodeUnsupportedRegion         KIOPSFamilyCode = -536723447
 )
 
 func (e KIOPSFamilyCode) String() string {
@@ -20441,11 +20927,11 @@ func (e KIOPreparationID) String() string {
 	}
 }
 
-type KIORPC uint
+type KIORPC uint32
 
 const (
-	KIORPCVersion190615      KIORPC = 0x4da2b68c
-	KIORPCVersion190615Reply KIORPC = 0x4da2b68d
+	KIORPCVersion190615      KIORPC = 1302509196
+	KIORPCVersion190615Reply KIORPC = 1302509197
 )
 
 func (e KIORPC) String() string {
@@ -20861,7 +21347,7 @@ func (e KIOReportQuantity) String() string {
 	}
 }
 
-type KIOReturnOutput uint
+type KIOReturnOutput uint32
 
 const (
 	// KIOReturnOutputDropped: # Discussion
@@ -21313,10 +21799,10 @@ func (e KIOStream) String() string {
 	}
 }
 
-type KIOStreamEnqueueInput uint
+type KIOStreamEnqueueInput uint32
 
 const (
-	KIOStreamEnqueueInputSyncTrap KIOStreamEnqueueInput = 0
+	KIOStreamEnqueueInputSyncTrap KIOStreamEnqueueInput = 1
 	KIOStreamEnqueueInputTrap     KIOStreamEnqueueInput = 0
 )
 
@@ -21324,45 +21810,65 @@ func (e KIOStreamEnqueueInput) String() string {
 	switch e {
 	case KIOStreamEnqueueInputSyncTrap:
 		return "KIOStreamEnqueueInputSyncTrap"
+	case KIOStreamEnqueueInputTrap:
+		return "KIOStreamEnqueueInputTrap"
 	default:
 		return fmt.Sprintf("KIOStreamEnqueueInput(%d)", e)
 	}
 }
 
-type KIOStreamMethod uint
+type KIOStreamMethod uint32
 
 const (
-	KIOStreamMethodClose          KIOStreamMethod = 0
-	KIOStreamMethodGetBufferCount KIOStreamMethod = 0
-	KIOStreamMethodGetMode        KIOStreamMethod = 0
+	KIOStreamMethodClose          KIOStreamMethod = 1
+	KIOStreamMethodGetBufferCount KIOStreamMethod = 7
+	KIOStreamMethodGetMode        KIOStreamMethod = 5
 	KIOStreamMethodOpen           KIOStreamMethod = 0
-	KIOStreamMethodSetMode        KIOStreamMethod = 0
-	KIOStreamMethodStart          KIOStreamMethod = 0
-	KIOStreamMethodStop           KIOStreamMethod = 0
-	KIOStreamMethodSuspend        KIOStreamMethod = 0
+	KIOStreamMethodSetMode        KIOStreamMethod = 6
+	KIOStreamMethodStart          KIOStreamMethod = 2
+	KIOStreamMethodStop           KIOStreamMethod = 3
+	KIOStreamMethodSuspend        KIOStreamMethod = 4
 )
 
 func (e KIOStreamMethod) String() string {
 	switch e {
 	case KIOStreamMethodClose:
 		return "KIOStreamMethodClose"
+	case KIOStreamMethodGetBufferCount:
+		return "KIOStreamMethodGetBufferCount"
+	case KIOStreamMethodGetMode:
+		return "KIOStreamMethodGetMode"
+	case KIOStreamMethodOpen:
+		return "KIOStreamMethodOpen"
+	case KIOStreamMethodSetMode:
+		return "KIOStreamMethodSetMode"
+	case KIOStreamMethodStart:
+		return "KIOStreamMethodStart"
+	case KIOStreamMethodStop:
+		return "KIOStreamMethodStop"
+	case KIOStreamMethodSuspend:
+		return "KIOStreamMethodSuspend"
 	default:
 		return fmt.Sprintf("KIOStreamMethod(%d)", e)
 	}
 }
 
-type KIOStreamMode uint
+type KIOStreamMode uint32
 
 const (
 	KIOStreamModeInput       KIOStreamMode = 0
-	KIOStreamModeInputOutput KIOStreamMode = 0
-	KIOStreamModeOutput      KIOStreamMode = 0
+	KIOStreamModeInputOutput KIOStreamMode = 2
+	KIOStreamModeOutput      KIOStreamMode = 1
 )
 
 func (e KIOStreamMode) String() string {
 	switch e {
 	case KIOStreamModeInput:
 		return "KIOStreamModeInput"
+	case KIOStreamModeInputOutput:
+		return "KIOStreamModeInputOutput"
+	case KIOStreamModeOutput:
+		return "KIOStreamModeOutput"
 	default:
 		return fmt.Sprintf("KIOStreamMode(%d)", e)
 	}
@@ -21386,10 +21892,10 @@ func (e KIOStreamOptionOpen) String() string {
 	}
 }
 
-type KIOStreamPortType uint
+type KIOStreamPortType uint32
 
 const (
-	KIOStreamPortTypeInput  KIOStreamPortType = 0
+	KIOStreamPortTypeInput  KIOStreamPortType = 1
 	KIOStreamPortTypeOutput KIOStreamPortType = 0
 )
 
@@ -21397,6 +21903,8 @@ func (e KIOStreamPortType) String() string {
 	switch e {
 	case KIOStreamPortTypeInput:
 		return "KIOStreamPortTypeInput"
+	case KIOStreamPortTypeOutput:
+		return "KIOStreamPortTypeOutput"
 	default:
 		return fmt.Sprintf("KIOStreamPortType(%d)", e)
 	}
@@ -22824,11 +23332,11 @@ func (e KIOUSBFindInterfaceDont) String() string {
 	}
 }
 
-type KIOUSBGetEndpointDescriptor uint
+type KIOUSBGetEndpointDescriptor uint32
 
 const (
 	// KIOUSBGetEndpointDescriptorCurrentPolicy: The descriptor controlling the current endpoint policy.
-	KIOUSBGetEndpointDescriptorCurrentPolicy KIOUSBGetEndpointDescriptor = 0
+	KIOUSBGetEndpointDescriptorCurrentPolicy KIOUSBGetEndpointDescriptor = 1
 	// KIOUSBGetEndpointDescriptorOriginal: The original descriptor that the system uses to create the pipe.
 	KIOUSBGetEndpointDescriptorOriginal KIOUSBGetEndpointDescriptor = 0
 )
@@ -22837,6 +23345,8 @@ func (e KIOUSBGetEndpointDescriptor) String() string {
 	switch e {
 	case KIOUSBGetEndpointDescriptorCurrentPolicy:
 		return "KIOUSBGetEndpointDescriptorCurrentPolicy"
+	case KIOUSBGetEndpointDescriptorOriginal:
+		return "KIOUSBGetEndpointDescriptorOriginal"
 	default:
 		return fmt.Sprintf("KIOUSBGetEndpointDescriptor(%d)", e)
 	}
@@ -23590,44 +24100,70 @@ func (e KIOVideoControlBaseClassID) String() string {
 	}
 }
 
-type KIOVideoDeviceMethod uint
+type KIOVideoDeviceMethod uint32
 
 const (
-	KIOVideoDeviceMethodClose           KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodCloseStream     KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodCount           KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodGetMode         KIOVideoDeviceMethod = 0
+	KIOVideoDeviceMethodClose           KIOVideoDeviceMethod = 1
+	KIOVideoDeviceMethodCloseStream     KIOVideoDeviceMethod = 6
+	KIOVideoDeviceMethodCount           KIOVideoDeviceMethod = 11
+	KIOVideoDeviceMethodGetMode         KIOVideoDeviceMethod = 2
 	KIOVideoDeviceMethodOpen            KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodOpenStream      KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodSetControlValue KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodSetMode         KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodSetStreamFormat KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodStartStream     KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodStopStream      KIOVideoDeviceMethod = 0
-	KIOVideoDeviceMethodSuspendStream   KIOVideoDeviceMethod = 0
+	KIOVideoDeviceMethodOpenStream      KIOVideoDeviceMethod = 5
+	KIOVideoDeviceMethodSetControlValue KIOVideoDeviceMethod = 4
+	KIOVideoDeviceMethodSetMode         KIOVideoDeviceMethod = 3
+	KIOVideoDeviceMethodSetStreamFormat KIOVideoDeviceMethod = 7
+	KIOVideoDeviceMethodStartStream     KIOVideoDeviceMethod = 8
+	KIOVideoDeviceMethodStopStream      KIOVideoDeviceMethod = 9
+	KIOVideoDeviceMethodSuspendStream   KIOVideoDeviceMethod = 10
 )
 
 func (e KIOVideoDeviceMethod) String() string {
 	switch e {
 	case KIOVideoDeviceMethodClose:
 		return "KIOVideoDeviceMethodClose"
+	case KIOVideoDeviceMethodCloseStream:
+		return "KIOVideoDeviceMethodCloseStream"
+	case KIOVideoDeviceMethodCount:
+		return "KIOVideoDeviceMethodCount"
+	case KIOVideoDeviceMethodGetMode:
+		return "KIOVideoDeviceMethodGetMode"
+	case KIOVideoDeviceMethodOpen:
+		return "KIOVideoDeviceMethodOpen"
+	case KIOVideoDeviceMethodOpenStream:
+		return "KIOVideoDeviceMethodOpenStream"
+	case KIOVideoDeviceMethodSetControlValue:
+		return "KIOVideoDeviceMethodSetControlValue"
+	case KIOVideoDeviceMethodSetMode:
+		return "KIOVideoDeviceMethodSetMode"
+	case KIOVideoDeviceMethodSetStreamFormat:
+		return "KIOVideoDeviceMethodSetStreamFormat"
+	case KIOVideoDeviceMethodStartStream:
+		return "KIOVideoDeviceMethodStartStream"
+	case KIOVideoDeviceMethodStopStream:
+		return "KIOVideoDeviceMethodStopStream"
+	case KIOVideoDeviceMethodSuspendStream:
+		return "KIOVideoDeviceMethodSuspendStream"
 	default:
 		return fmt.Sprintf("KIOVideoDeviceMethod(%d)", e)
 	}
 }
 
-type KIOVideoDevicePortType uint
+type KIOVideoDevicePortType uint32
 
 const (
-	KIOVideoDevicePortTypeInput        KIOVideoDevicePortType = 0
+	KIOVideoDevicePortTypeInput        KIOVideoDevicePortType = 2
 	KIOVideoDevicePortTypeNotification KIOVideoDevicePortType = 0
-	KIOVideoDevicePortTypeOutput       KIOVideoDevicePortType = 0
+	KIOVideoDevicePortTypeOutput       KIOVideoDevicePortType = 1
 )
 
 func (e KIOVideoDevicePortType) String() string {
 	switch e {
 	case KIOVideoDevicePortTypeInput:
 		return "KIOVideoDevicePortTypeInput"
+	case KIOVideoDevicePortTypeNotification:
+		return "KIOVideoDevicePortTypeNotification"
+	case KIOVideoDevicePortTypeOutput:
+		return "KIOVideoDevicePortTypeOutput"
 	default:
 		return fmt.Sprintf("KIOVideoDevicePortType(%d)", e)
 	}
@@ -23850,7 +24386,7 @@ func (e KInitialDriverDescriptorConstants) String() string {
 	}
 }
 
-type KIsochronousTransactionOptions uint
+type KIsochronousTransactionOptions uint32
 
 const (
 	KIsochronousTransactionOptionsNone KIsochronousTransactionOptions = 0
@@ -24425,7 +24961,7 @@ func (e KMessageTrayStateChangeRequest) String() string {
 	}
 }
 
-type KMirrorCanMirrorMaskConstants uint
+type KMirrorCanMirrorMaskConstants uint32
 
 const (
 	KMirrorAreMirroredMask          KMirrorCanMirrorMaskConstants = 2
@@ -24461,7 +24997,7 @@ func (e KMirrorCanMirrorMaskConstants) String() string {
 	}
 }
 
-type KMirrorSameDepthOnlyMirrorMaskConstants uint
+type KMirrorSameDepthOnlyMirrorMaskConstants uint32
 
 const (
 	KMirrorCommonGammaMask          KMirrorSameDepthOnlyMirrorMaskConstants = 8
@@ -24743,31 +25279,37 @@ func (e KNumPort) String() string {
 	}
 }
 
-type KOFVariablePerm uint
+type KOFVariablePerm uint32
 
 const (
-	KOFVariablePermKernelOnly KOFVariablePerm = 0
+	KOFVariablePermKernelOnly KOFVariablePerm = 3
 	KOFVariablePermRootOnly   KOFVariablePerm = 0
-	KOFVariablePermUserRead   KOFVariablePerm = 0
-	KOFVariablePermUserWrite  KOFVariablePerm = 0
+	KOFVariablePermUserRead   KOFVariablePerm = 1
+	KOFVariablePermUserWrite  KOFVariablePerm = 2
 )
 
 func (e KOFVariablePerm) String() string {
 	switch e {
 	case KOFVariablePermKernelOnly:
 		return "KOFVariablePermKernelOnly"
+	case KOFVariablePermRootOnly:
+		return "KOFVariablePermRootOnly"
+	case KOFVariablePermUserRead:
+		return "KOFVariablePermUserRead"
+	case KOFVariablePermUserWrite:
+		return "KOFVariablePermUserWrite"
 	default:
 		return fmt.Sprintf("KOFVariablePerm(%d)", e)
 	}
 }
 
-type KOFVariableType uint
+type KOFVariableType uint32
 
 const (
 	KOFVariableTypeBoolean KOFVariableType = 1
-	KOFVariableTypeData    KOFVariableType = 0
-	KOFVariableTypeNumber  KOFVariableType = 0
-	KOFVariableTypeString  KOFVariableType = 0
+	KOFVariableTypeData    KOFVariableType = 4
+	KOFVariableTypeNumber  KOFVariableType = 2
+	KOFVariableTypeString  KOFVariableType = 3
 )
 
 func (e KOFVariableType) String() string {
@@ -24776,6 +25318,10 @@ func (e KOFVariableType) String() string {
 		return "KOFVariableTypeBoolean"
 	case KOFVariableTypeData:
 		return "KOFVariableTypeData"
+	case KOFVariableTypeNumber:
+		return "KOFVariableTypeNumber"
+	case KOFVariableTypeString:
+		return "KOFVariableTypeString"
 	default:
 		return fmt.Sprintf("KOFVariableType(%d)", e)
 	}
@@ -25034,27 +25580,49 @@ func (e KPCIPMCS) String() string {
 	}
 }
 
-type KPEHaltCPUConstants uint
+type KPEHaltCPUConstants uint32
 
 const (
 	KPEHaltCPU                    KPEHaltCPUConstants = 0
-	KPEHangCPU                    KPEHaltCPUConstants = 0
-	KPEPagingOff                  KPEHaltCPUConstants = 0
-	KPEPanicBegin                 KPEHaltCPUConstants = 0
-	KPEPanicDiagnosticsDone       KPEHaltCPUConstants = 0
-	KPEPanicDiagnosticsInProgress KPEHaltCPUConstants = 0
-	KPEPanicEnd                   KPEHaltCPUConstants = 0
-	KPEPanicRestartCPU            KPEHaltCPUConstants = 0
-	KPEPanicRestartCPUNoCallouts  KPEHaltCPUConstants = 0
-	KPEPanicSync                  KPEHaltCPUConstants = 0
-	KPERestartCPU                 KPEHaltCPUConstants = 0
-	KPEUPSDelayHaltCPU            KPEHaltCPUConstants = 0
+	KPEHangCPU                    KPEHaltCPUConstants = 2
+	KPEPagingOff                  KPEHaltCPUConstants = 6
+	KPEPanicBegin                 KPEHaltCPUConstants = 7
+	KPEPanicDiagnosticsDone       KPEHaltCPUConstants = 10
+	KPEPanicDiagnosticsInProgress KPEHaltCPUConstants = 11
+	KPEPanicEnd                   KPEHaltCPUConstants = 8
+	KPEPanicRestartCPU            KPEHaltCPUConstants = 4
+	KPEPanicRestartCPUNoCallouts  KPEHaltCPUConstants = 9
+	KPEPanicSync                  KPEHaltCPUConstants = 5
+	KPERestartCPU                 KPEHaltCPUConstants = 1
+	KPEUPSDelayHaltCPU            KPEHaltCPUConstants = 3
 )
 
 func (e KPEHaltCPUConstants) String() string {
 	switch e {
 	case KPEHaltCPU:
 		return "KPEHaltCPU"
+	case KPEHangCPU:
+		return "KPEHangCPU"
+	case KPEPagingOff:
+		return "KPEPagingOff"
+	case KPEPanicBegin:
+		return "KPEPanicBegin"
+	case KPEPanicDiagnosticsDone:
+		return "KPEPanicDiagnosticsDone"
+	case KPEPanicDiagnosticsInProgress:
+		return "KPEPanicDiagnosticsInProgress"
+	case KPEPanicEnd:
+		return "KPEPanicEnd"
+	case KPEPanicRestartCPU:
+		return "KPEPanicRestartCPU"
+	case KPEPanicRestartCPUNoCallouts:
+		return "KPEPanicRestartCPUNoCallouts"
+	case KPEPanicSync:
+		return "KPEPanicSync"
+	case KPERestartCPU:
+		return "KPERestartCPU"
+	case KPEUPSDelayHaltCPU:
+		return "KPEUPSDelayHaltCPU"
 	default:
 		return fmt.Sprintf("KPEHaltCPUConstants(%d)", e)
 	}
@@ -25084,17 +25652,19 @@ func (e KPEOptionKeyConstants) String() string {
 	}
 }
 
-type KPEReadTODConstants uint
+type KPEReadTODConstants uint32
 
 const (
 	KPEReadTOD  KPEReadTODConstants = 0
-	KPEWriteTOD KPEReadTODConstants = 0
+	KPEWriteTOD KPEReadTODConstants = 1
 )
 
 func (e KPEReadTODConstants) String() string {
 	switch e {
 	case KPEReadTOD:
 		return "KPEReadTOD"
+	case KPEWriteTOD:
+		return "KPEWriteTOD"
 	default:
 		return fmt.Sprintf("KPEReadTODConstants(%d)", e)
 	}
@@ -25139,24 +25709,40 @@ func (e KPEWaitForInputConstants) String() string {
 	}
 }
 
-type KPM uint
+type KPM uint32
 
 const (
-	KPMEthernetWakeOnLANSettings KPM = 0
+	KPMEthernetWakeOnLANSettings KPM = 4
 	KPMGeneralAggressiveness     KPM = 0
-	KPMLastAggressivenessType    KPM = 0
-	KPMMinutesToDim              KPM = 0
-	KPMMinutesToSleep            KPM = 0
-	KPMMinutesToSpinDown         KPM = 0
-	KPMMotionSensor              KPM = 0
-	KPMPowerSource               KPM = 0
-	KPMSetProcessorSpeed         KPM = 0
+	KPMLastAggressivenessType    KPM = 8
+	KPMMinutesToDim              KPM = 1
+	KPMMinutesToSleep            KPM = 3
+	KPMMinutesToSpinDown         KPM = 2
+	KPMMotionSensor              KPM = 7
+	KPMPowerSource               KPM = 6
+	KPMSetProcessorSpeed         KPM = 5
 )
 
 func (e KPM) String() string {
 	switch e {
 	case KPMEthernetWakeOnLANSettings:
 		return "KPMEthernetWakeOnLANSettings"
+	case KPMGeneralAggressiveness:
+		return "KPMGeneralAggressiveness"
+	case KPMLastAggressivenessType:
+		return "KPMLastAggressivenessType"
+	case KPMMinutesToDim:
+		return "KPMMinutesToDim"
+	case KPMMinutesToSleep:
+		return "KPMMinutesToSleep"
+	case KPMMinutesToSpinDown:
+		return "KPMMinutesToSpinDown"
+	case KPMMotionSensor:
+		return "KPMMotionSensor"
+	case KPMPowerSource:
+		return "KPMPowerSource"
+	case KPMSetProcessorSpeed:
+		return "KPMSetProcessorSpeed"
 	default:
 		return fmt.Sprintf("KPM(%d)", e)
 	}
@@ -25618,11 +26204,11 @@ func (e KRegNoModifiersConstants) String() string {
 	}
 }
 
-type KRegPathNameSeparatorConstants uint
+type KRegPathNameSeparatorConstants uint32
 
 const (
 	KRegEntryNameTerminator KRegPathNameSeparatorConstants = 0
-	KRegPathNameSeparator   KRegPathNameSeparatorConstants = ':'
+	KRegPathNameSeparator   KRegPathNameSeparatorConstants = 58
 	KRegPathNameTerminator  KRegPathNameSeparatorConstants = 0
 )
 
@@ -25630,6 +26216,8 @@ func (e KRegPathNameSeparatorConstants) String() string {
 	switch e {
 	case KRegEntryNameTerminator:
 		return "KRegEntryNameTerminator"
+	case KRegPathNameSeparator:
+		return "KRegPathNameSeparator"
 	default:
 		return fmt.Sprintf("KRegPathNameSeparatorConstants(%d)", e)
 	}
@@ -25653,7 +26241,7 @@ func (e KRegPropertyValueIsSavedTo) String() string {
 	}
 }
 
-type KRequestDirection uint
+type KRequestDirection uint32
 
 const (
 	KRequestDirectionIn  KRequestDirection = 1
@@ -25671,7 +26259,7 @@ func (e KRequestDirection) String() string {
 	}
 }
 
-type KRequestRecipient uint
+type KRequestRecipient uint32
 
 const (
 	KRequestRecipientDevice    KRequestRecipient = 0
@@ -25695,7 +26283,7 @@ func (e KRequestRecipient) String() string {
 	}
 }
 
-type KRequestType uint
+type KRequestType uint32
 
 const (
 	KRequestTypeClass    KRequestType = 1
@@ -28166,7 +28754,7 @@ func (e KSSHubPortStatusConnectionBitConstants) String() string {
 	}
 }
 
-type KScaleStretchOnlyMaskConstants uint
+type KScaleStretchOnlyMaskConstants uint32
 
 const (
 	KScaleCanBorderInsetOnlyMask  KScaleStretchOnlyMaskConstants = 64
@@ -28514,7 +29102,7 @@ func (e KSymLink) String() string {
 	}
 }
 
-type KSync uint
+type KSync uint32
 
 const (
 	KSyncAnalogBipolarMask              KSync = 8
@@ -28553,7 +29141,7 @@ func (e KSync) String() string {
 	}
 }
 
-type KSyncPositivePolarity uint
+type KSyncPositivePolarity uint32
 
 const (
 	KSyncPositivePolarityBit  KSyncPositivePolarity = 0
@@ -28779,10 +29367,10 @@ func (e KTimingChangeRestrictedErrConstants) String() string {
 	}
 }
 
-type KTransparentEncodingConstants uint
+type KTransparentEncodingConstants uint32
 
 const (
-	KInvertingEncoding   KTransparentEncodingConstants = 0
+	KInvertingEncoding   KTransparentEncodingConstants = 1
 	KTransparentEncoding KTransparentEncodingConstants = 0
 )
 
@@ -28790,17 +29378,19 @@ func (e KTransparentEncodingConstants) String() string {
 	switch e {
 	case KInvertingEncoding:
 		return "KInvertingEncoding"
+	case KTransparentEncoding:
+		return "KTransparentEncoding"
 	default:
 		return fmt.Sprintf("KTransparentEncodingConstants(%d)", e)
 	}
 }
 
-type KTransparentEncodingShiftConstants uint
+type KTransparentEncodingShiftConstants uint32
 
 const (
-	KInvertingEncodedPixel    KTransparentEncodingShiftConstants = 0x4
+	KInvertingEncodedPixel    KTransparentEncodingShiftConstants = 4
 	KInvertingEncodingShift   KTransparentEncodingShiftConstants = 2
-	KTransparentEncodedPixel  KTransparentEncodingShiftConstants = 0x1
+	KTransparentEncodedPixel  KTransparentEncodingShiftConstants = 1
 	KTransparentEncodingShift KTransparentEncodingShiftConstants = 0
 )
 
@@ -29783,11 +30373,11 @@ func (e KUSBHostConnectorTypeEnum) String() string {
 	}
 }
 
-type KUSBHostOpenOption uint
+type KUSBHostOpenOption uint32
 
 const (
-	KUSBHostOpenOptionSelectAlternateSetting KUSBHostOpenOption = 0x10000
-	KUSBHostOpenOptionUserClientSession      KUSBHostOpenOption = 0x20000
+	KUSBHostOpenOptionSelectAlternateSetting KUSBHostOpenOption = 65536
+	KUSBHostOpenOptionUserClientSession      KUSBHostOpenOption = 131072
 )
 
 func (e KUSBHostOpenOption) String() string {
@@ -29819,7 +30409,7 @@ func (e KUSBHostPort) String() string {
 	}
 }
 
-type KUSBHostPortConnectionSpeed uint
+type KUSBHostPortConnectionSpeed uint32
 
 const (
 	// KUSBHostPortConnectionSpeedCount: The speed count.
@@ -29863,7 +30453,7 @@ func (e KUSBHostPortConnectionSpeed) String() string {
 	}
 }
 
-type KUSBHostPortStatus uint
+type KUSBHostPortStatus uint32
 
 const (
 	// KUSBHostPortStatusConnectedSpeedFull: The full connected speed.
@@ -29955,7 +30545,7 @@ func (e KUSBHostPortStatus) String() string {
 	}
 }
 
-type KUSBHostPortType uint
+type KUSBHostPortType uint32
 
 const (
 	// KUSBHostPortTypeAccessory: The accessory port type.
@@ -29989,11 +30579,11 @@ func (e KUSBHostPortType) String() string {
 	}
 }
 
-type KUSBHostPowerSourceType uint
+type KUSBHostPowerSourceType uint32
 
 const (
-	KUSBHostPowerSourceTypeHardware   KUSBHostPowerSourceType = 0
-	KUSBHostPowerSourceTypeSMC        KUSBHostPowerSourceType = 0
+	KUSBHostPowerSourceTypeHardware   KUSBHostPowerSourceType = 2
+	KUSBHostPowerSourceTypeSMC        KUSBHostPowerSourceType = 1
 	KUSBHostPowerSourceTypeStaticPool KUSBHostPowerSourceType = 0
 )
 
@@ -30001,6 +30591,10 @@ func (e KUSBHostPowerSourceType) String() string {
 	switch e {
 	case KUSBHostPowerSourceTypeHardware:
 		return "KUSBHostPowerSourceTypeHardware"
+	case KUSBHostPowerSourceTypeSMC:
+		return "KUSBHostPowerSourceTypeSMC"
+	case KUSBHostPowerSourceTypeStaticPool:
+		return "KUSBHostPowerSourceTypeStaticPool"
 	default:
 		return fmt.Sprintf("KUSBHostPowerSourceType(%d)", e)
 	}
@@ -31103,17 +31697,19 @@ func (e KcSt) String() string {
 	}
 }
 
-type Kcdct uint
+type Kcdct uint64
 
 const (
 	KCDCT_NONE Kcdct = 0
-	KCDCT_ZLIB Kcdct = 0
+	KCDCT_ZLIB Kcdct = 1
 )
 
 func (e Kcdct) String() string {
 	switch e {
 	case KCDCT_NONE:
 		return "KCDCT_NONE"
+	case KCDCT_ZLIB:
+		return "KCDCT_ZLIB"
 	default:
 		return fmt.Sprintf("Kcdct(%d)", e)
 	}
@@ -31221,18 +31817,22 @@ func (e KdebugLiveFlags) String() string {
 	}
 }
 
-type KdpEvent uint
+type KdpEvent uint32
 
 const (
 	KDP_EVENT_ENTER    KdpEvent = 0
-	KDP_EVENT_EXIT     KdpEvent = 0
-	KDP_EVENT_PANICLOG KdpEvent = 0
+	KDP_EVENT_EXIT     KdpEvent = 1
+	KDP_EVENT_PANICLOG KdpEvent = 2
 )
 
 func (e KdpEvent) String() string {
 	switch e {
 	case KDP_EVENT_ENTER:
 		return "KDP_EVENT_ENTER"
+	case KDP_EVENT_EXIT:
+		return "KDP_EVENT_EXIT"
+	case KDP_EVENT_PANICLOG:
+		return "KDP_EVENT_PANICLOG"
 	default:
 		return fmt.Sprintf("KdpEvent(%d)", e)
 	}
@@ -38347,7 +38947,7 @@ func (e KhidusageWd) String() string {
 	}
 }
 
-type KhvIon uint
+type KhvIon uint32
 
 const (
 	KHV_ION_ANY_SIZE  KhvIon = 4
@@ -39054,7 +39654,7 @@ func (e KmodepageformatP) String() string {
 	}
 }
 
-type Kmodesenseparameterheader10Longlba uint
+type Kmodesenseparameterheader10Longlba uint32
 
 const (
 	// KModeSenseParameterHeader10_LongLBABit: # Discussion
@@ -39075,22 +39675,6 @@ func (e Kmodesenseparameterheader10Longlba) String() string {
 }
 
 type Kpc uint
-
-const (
-	KPC_CAPTURED_PC     Kpc = 0
-	KPC_KERNEL_COUNTING Kpc = 0
-	KPC_KERNEL_PC       Kpc = 0
-	KPC_USER_COUNTING   Kpc = 0
-)
-
-func (e Kpc) String() string {
-	switch e {
-	case KPC_CAPTURED_PC:
-		return "KPC_CAPTURED_PC"
-	default:
-		return fmt.Sprintf("Kpc(%d)", e)
-	}
-}
 
 type KreadCapacityProt uint
 
@@ -39839,57 +40423,79 @@ func (e LatencyQosTier) String() string {
 	}
 }
 
-type LckSleep uint
+type LckSleep uint32
 
 const (
 	LCK_SLEEP_DEFAULT      LckSleep = 0
-	LCK_SLEEP_EXCLUSIVE    LckSleep = 0
-	LCK_SLEEP_PROMOTED_PRI LckSleep = 0
-	LCK_SLEEP_SHARED       LckSleep = 0
-	LCK_SLEEP_SPIN         LckSleep = 0
-	LCK_SLEEP_SPIN_ALWAYS  LckSleep = 0
-	LCK_SLEEP_UNLOCK       LckSleep = 0
+	LCK_SLEEP_EXCLUSIVE    LckSleep = 4
+	LCK_SLEEP_PROMOTED_PRI LckSleep = 16
+	LCK_SLEEP_SHARED       LckSleep = 2
+	LCK_SLEEP_SPIN         LckSleep = 8
+	LCK_SLEEP_SPIN_ALWAYS  LckSleep = 32
+	LCK_SLEEP_UNLOCK       LckSleep = 1
 )
 
 func (e LckSleep) String() string {
 	switch e {
 	case LCK_SLEEP_DEFAULT:
 		return "LCK_SLEEP_DEFAULT"
+	case LCK_SLEEP_EXCLUSIVE:
+		return "LCK_SLEEP_EXCLUSIVE"
+	case LCK_SLEEP_PROMOTED_PRI:
+		return "LCK_SLEEP_PROMOTED_PRI"
+	case LCK_SLEEP_SHARED:
+		return "LCK_SLEEP_SHARED"
+	case LCK_SLEEP_SPIN:
+		return "LCK_SLEEP_SPIN"
+	case LCK_SLEEP_SPIN_ALWAYS:
+		return "LCK_SLEEP_SPIN_ALWAYS"
+	case LCK_SLEEP_UNLOCK:
+		return "LCK_SLEEP_UNLOCK"
 	default:
 		return fmt.Sprintf("LckSleep(%d)", e)
 	}
 }
 
-type LckWakeD uint
+type LckWakeD uint32
 
 const (
 	LCK_WAKE_DEFAULT              LckWakeD = 0
-	LCK_WAKE_DO_NOT_TRANSFER_PUSH LckWakeD = 0
+	LCK_WAKE_DO_NOT_TRANSFER_PUSH LckWakeD = 1
 )
 
 func (e LckWakeD) String() string {
 	switch e {
 	case LCK_WAKE_DEFAULT:
 		return "LCK_WAKE_DEFAULT"
+	case LCK_WAKE_DO_NOT_TRANSFER_PUSH:
+		return "LCK_WAKE_DO_NOT_TRANSFER_PUSH"
 	default:
 		return fmt.Sprintf("LckWakeD(%d)", e)
 	}
 }
 
-type LibsptmError uint
+type LibsptmError uint8
 
 const (
-	LIBSPTM_FAILURE       LibsptmError = 0
-	LIBSPTM_INVALID_ARG   LibsptmError = 0
-	LIBSPTM_NOT_INITTED   LibsptmError = 0
+	LIBSPTM_FAILURE       LibsptmError = 4
+	LIBSPTM_INVALID_ARG   LibsptmError = 2
+	LIBSPTM_NOT_INITTED   LibsptmError = 1
 	LIBSPTM_SUCCESS       LibsptmError = 0
-	LIBSPTM_TYPE_MISMATCH LibsptmError = 0
+	LIBSPTM_TYPE_MISMATCH LibsptmError = 3
 )
 
 func (e LibsptmError) String() string {
 	switch e {
 	case LIBSPTM_FAILURE:
 		return "LIBSPTM_FAILURE"
+	case LIBSPTM_INVALID_ARG:
+		return "LIBSPTM_INVALID_ARG"
+	case LIBSPTM_NOT_INITTED:
+		return "LIBSPTM_NOT_INITTED"
+	case LIBSPTM_SUCCESS:
+		return "LIBSPTM_SUCCESS"
+	case LIBSPTM_TYPE_MISMATCH:
+		return "LIBSPTM_TYPE_MISMATCH"
 	default:
 		return fmt.Sprintf("LibsptmError(%d)", e)
 	}
@@ -39983,12 +40589,12 @@ func (e MBaseOffsetConstants) String() string {
 	}
 }
 
-type MachAssert uint
+type MachAssert uint8
 
 const (
-	MACH_ASSERT_3P      MachAssert = 0
-	MACH_ASSERT_3S      MachAssert = 0
-	MACH_ASSERT_3U      MachAssert = 0
+	MACH_ASSERT_3P      MachAssert = 1
+	MACH_ASSERT_3S      MachAssert = 2
+	MACH_ASSERT_3U      MachAssert = 3
 	MACH_ASSERT_DEFAULT MachAssert = 0
 )
 
@@ -39996,6 +40602,12 @@ func (e MachAssert) String() string {
 	switch e {
 	case MACH_ASSERT_3P:
 		return "MACH_ASSERT_3P"
+	case MACH_ASSERT_3S:
+		return "MACH_ASSERT_3S"
+	case MACH_ASSERT_3U:
+		return "MACH_ASSERT_3U"
+	case MACH_ASSERT_DEFAULT:
+		return "MACH_ASSERT_DEFAULT"
 	default:
 		return fmt.Sprintf("MachAssert(%d)", e)
 	}
@@ -40513,11 +41125,11 @@ func (e MbufWaitok) String() string {
 	}
 }
 
-type MccFlags uint
+type MccFlags uint32
 
 const (
-	MCC_IS_MULTI_BIT  MccFlags = 0
-	MCC_IS_SINGLE_BIT MccFlags = 0
+	MCC_IS_MULTI_BIT  MccFlags = 2
+	MCC_IS_SINGLE_BIT MccFlags = 1
 	MCC_NONE          MccFlags = 0
 )
 
@@ -40525,6 +41137,10 @@ func (e MccFlags) String() string {
 	switch e {
 	case MCC_IS_MULTI_BIT:
 		return "MCC_IS_MULTI_BIT"
+	case MCC_IS_SINGLE_BIT:
+		return "MCC_IS_SINGLE_BIT"
+	case MCC_NONE:
+		return "MCC_NONE"
 	default:
 		return fmt.Sprintf("MccFlags(%d)", e)
 	}
@@ -40594,25 +41210,25 @@ func (e MicrostackshotFlags) String() string {
 	}
 }
 
-type Mtf uint
+type Mtf uint32
 
 const (
 	MTF_ATABLE  Mtf = 128
-	MTF_CONTROL Mtf = 0x4000
+	MTF_CONTROL Mtf = 16384
 	MTF_DATA    Mtf = 2
 	MTF_FREE    Mtf = 1
 	MTF_FTABLE  Mtf = 2048
 	MTF_HEADER  Mtf = 4
 	MTF_HTABLE  Mtf = 64
-	MTF_IFADDR  Mtf = 0x2000
-	MTF_OOBDATA Mtf = 0x8000
+	MTF_IFADDR  Mtf = 8192
+	MTF_OOBDATA Mtf = 32768
 	MTF_PCB     Mtf = 16
-	MTF_RIGHTS  Mtf = 0x1000
+	MTF_RIGHTS  Mtf = 4096
 	MTF_RTABLE  Mtf = 32
 	MTF_SOCKET  Mtf = 8
 	MTF_SONAME  Mtf = 256
 	MTF_SOOPTS  Mtf = 1024
-	MTF_TAG     Mtf = 0x10000
+	MTF_TAG     Mtf = 65536
 )
 
 func (e Mtf) String() string {
@@ -40654,11 +41270,11 @@ func (e Mtf) String() string {
 	}
 }
 
-type NXByteOrder uint
+type NXByteOrder uint32
 
 const (
-	NX_BigEndian        NXByteOrder = 0
-	NX_LittleEndian     NXByteOrder = 0
+	NX_BigEndian        NXByteOrder = 2
+	NX_LittleEndian     NXByteOrder = 1
 	NX_UnknownByteOrder NXByteOrder = 0
 )
 
@@ -40666,23 +41282,31 @@ func (e NXByteOrder) String() string {
 	switch e {
 	case NX_BigEndian:
 		return "NX_BigEndian"
+	case NX_LittleEndian:
+		return "NX_LittleEndian"
+	case NX_UnknownByteOrder:
+		return "NX_UnknownByteOrder"
 	default:
 		return fmt.Sprintf("NXByteOrder(%d)", e)
 	}
 }
 
-type NXMouseButtonEnum uint
+type NXMouseButtonEnum uint32
 
 const (
-	NX_LeftButton  NXMouseButtonEnum = 0
+	NX_LeftButton  NXMouseButtonEnum = 1
 	NX_OneButton   NXMouseButtonEnum = 0
-	NX_RightButton NXMouseButtonEnum = 0
+	NX_RightButton NXMouseButtonEnum = 2
 )
 
 func (e NXMouseButtonEnum) String() string {
 	switch e {
 	case NX_LeftButton:
 		return "NX_LeftButton"
+	case NX_OneButton:
+		return "NX_OneButton"
+	case NX_RightButton:
+		return "NX_RightButton"
 	default:
 		return fmt.Sprintf("NXMouseButtonEnum(%d)", e)
 	}
@@ -40887,10 +41511,10 @@ func (e Os) String() string {
 	}
 }
 
-type OsLogCoprocRegister uint
+type OsLogCoprocRegister uint32
 
 const (
-	Os_log_coproc_register_harvest_fs_ftab OsLogCoprocRegister = 0
+	Os_log_coproc_register_harvest_fs_ftab OsLogCoprocRegister = 1
 	Os_log_coproc_register_memory          OsLogCoprocRegister = 0
 )
 
@@ -40898,6 +41522,8 @@ func (e OsLogCoprocRegister) String() string {
 	switch e {
 	case Os_log_coproc_register_harvest_fs_ftab:
 		return "Os_log_coproc_register_harvest_fs_ftab"
+	case Os_log_coproc_register_memory:
+		return "Os_log_coproc_register_memory"
 	default:
 		return fmt.Sprintf("OsLogCoprocRegister(%d)", e)
 	}
@@ -41085,17 +41711,19 @@ func (e ParamErrConstants) String() string {
 	}
 }
 
-type PriorityQueueEntry uint
+type PriorityQueueEntry uint8
 
 const (
 	PRIORITY_QUEUE_ENTRY_NONE      PriorityQueueEntry = 0
-	PRIORITY_QUEUE_ENTRY_PREEMPTED PriorityQueueEntry = 0
+	PRIORITY_QUEUE_ENTRY_PREEMPTED PriorityQueueEntry = 1
 )
 
 func (e PriorityQueueEntry) String() string {
 	switch e {
 	case PRIORITY_QUEUE_ENTRY_NONE:
 		return "PRIORITY_QUEUE_ENTRY_NONE"
+	case PRIORITY_QUEUE_ENTRY_PREEMPTED:
+		return "PRIORITY_QUEUE_ENTRY_PREEMPTED"
 	default:
 		return fmt.Sprintf("PriorityQueueEntry(%d)", e)
 	}
@@ -41185,13 +41813,13 @@ func (e SixteenBitModeConstants) String() string {
 	}
 }
 
-type SoTrackerAction uint
+type SoTrackerAction uint32
 
 const (
 	SO_TRACKER_ACTION_ADD         SoTrackerAction = 1
 	SO_TRACKER_ACTION_DUMP_ALL    SoTrackerAction = 3
 	SO_TRACKER_ACTION_DUMP_BY_APP SoTrackerAction = 2
-	SO_TRACKER_ACTION_DUMP_MAX    SoTrackerAction = 0
+	SO_TRACKER_ACTION_DUMP_MAX    SoTrackerAction = 4
 	SO_TRACKER_ACTION_INVALID     SoTrackerAction = 0
 )
 
@@ -41205,12 +41833,14 @@ func (e SoTrackerAction) String() string {
 		return "SO_TRACKER_ACTION_DUMP_BY_APP"
 	case SO_TRACKER_ACTION_DUMP_MAX:
 		return "SO_TRACKER_ACTION_DUMP_MAX"
+	case SO_TRACKER_ACTION_INVALID:
+		return "SO_TRACKER_ACTION_INVALID"
 	default:
 		return fmt.Sprintf("SoTrackerAction(%d)", e)
 	}
 }
 
-type SoTrackerAttribute uint
+type SoTrackerAttribute uint32
 
 const (
 	SO_TRACKER_ATTRIBUTE_ADDRESS        SoTrackerAttribute = 2
@@ -41221,7 +41851,7 @@ const (
 	SO_TRACKER_ATTRIBUTE_DUMP_ENTRY     SoTrackerAttribute = 7
 	SO_TRACKER_ATTRIBUTE_FLAGS          SoTrackerAttribute = 6
 	SO_TRACKER_ATTRIBUTE_INVALID        SoTrackerAttribute = 0
-	SO_TRACKER_ATTRIBUTE_MAX            SoTrackerAttribute = 0
+	SO_TRACKER_ATTRIBUTE_MAX            SoTrackerAttribute = 9
 	SO_TRACKER_ATTRIBUTE_MEMORY_USED    SoTrackerAttribute = 8
 )
 
@@ -41243,6 +41873,8 @@ func (e SoTrackerAttribute) String() string {
 		return "SO_TRACKER_ATTRIBUTE_FLAGS"
 	case SO_TRACKER_ATTRIBUTE_INVALID:
 		return "SO_TRACKER_ATTRIBUTE_INVALID"
+	case SO_TRACKER_ATTRIBUTE_MAX:
+		return "SO_TRACKER_ATTRIBUTE_MAX"
 	case SO_TRACKER_ATTRIBUTE_MEMORY_USED:
 		return "SO_TRACKER_ATTRIBUTE_MEMORY_USED"
 	default:
@@ -41338,26 +41970,34 @@ func (e Sockopt) String() string {
 	}
 }
 
-type Sptm uint
+type Sptm uint8
 
 const (
-	SPTM_N_VECTOR_TYPES Sptm = 0
-	SPTM_VECTOR_FIQ     Sptm = 0
+	SPTM_N_VECTOR_TYPES Sptm = 4
+	SPTM_VECTOR_FIQ     Sptm = 1
 	SPTM_VECTOR_IRQ     Sptm = 0
-	SPTM_VECTOR_SERROR  Sptm = 0
-	SPTM_VECTOR_SYNC    Sptm = 0
+	SPTM_VECTOR_SERROR  Sptm = 2
+	SPTM_VECTOR_SYNC    Sptm = 3
 )
 
 func (e Sptm) String() string {
 	switch e {
 	case SPTM_N_VECTOR_TYPES:
 		return "SPTM_N_VECTOR_TYPES"
+	case SPTM_VECTOR_FIQ:
+		return "SPTM_VECTOR_FIQ"
+	case SPTM_VECTOR_IRQ:
+		return "SPTM_VECTOR_IRQ"
+	case SPTM_VECTOR_SERROR:
+		return "SPTM_VECTOR_SERROR"
+	case SPTM_VECTOR_SYNC:
+		return "SPTM_VECTOR_SYNC"
 	default:
 		return fmt.Sprintf("Sptm(%d)", e)
 	}
 }
 
-type SptmN uint
+type SptmN uint32
 
 const (
 	SPTM_N_TRACES SptmN = 0
@@ -41372,19 +42012,25 @@ func (e SptmN) String() string {
 	}
 }
 
-type SptmRefcount uint
+type SptmRefcount uint8
 
 const (
-	SPTM_REFCOUNT_IOMMU SptmRefcount = 0
+	SPTM_REFCOUNT_IOMMU SptmRefcount = 3
 	SPTM_REFCOUNT_NONE  SptmRefcount = 0
-	SPTM_REFCOUNT_RO    SptmRefcount = 0
-	SPTM_REFCOUNT_WX    SptmRefcount = 0
+	SPTM_REFCOUNT_RO    SptmRefcount = 1
+	SPTM_REFCOUNT_WX    SptmRefcount = 2
 )
 
 func (e SptmRefcount) String() string {
 	switch e {
 	case SPTM_REFCOUNT_IOMMU:
 		return "SPTM_REFCOUNT_IOMMU"
+	case SPTM_REFCOUNT_NONE:
+		return "SPTM_REFCOUNT_NONE"
+	case SPTM_REFCOUNT_RO:
+		return "SPTM_REFCOUNT_RO"
+	case SPTM_REFCOUNT_WX:
+		return "SPTM_REFCOUNT_WX"
 	default:
 		return fmt.Sprintf("SptmRefcount(%d)", e)
 	}
@@ -41560,25 +42206,43 @@ func (e TIOUSBDeviceRequest) String() string {
 	}
 }
 
-type TUSBLPMExitLatency uint
+type TUSBLPMExitLatency uint32
 
 const (
-	KBestEffortServiceLatency            TUSBLPMExitLatency = 0
-	KBestEffortServiceLatencyDeep        TUSBLPMExitLatency = 0
-	KDefaultBestEffortServiceLatency     TUSBLPMExitLatency = 0
-	KDefaultBestEffortServiceLatencyDeep TUSBLPMExitLatency = 0
+	KBestEffortServiceLatency            TUSBLPMExitLatency = 4
+	KBestEffortServiceLatencyDeep        TUSBLPMExitLatency = 5
+	KDefaultBestEffortServiceLatency     TUSBLPMExitLatency = 6
+	KDefaultBestEffortServiceLatencyDeep TUSBLPMExitLatency = 7
 	KDescriptorExitLatency               TUSBLPMExitLatency = 0
-	KDeviceExitLatency                   TUSBLPMExitLatency = 0
-	KMaxExitLatency                      TUSBLPMExitLatency = 0
-	KMaxL1BaseExitLatency                TUSBLPMExitLatency = 0
-	KMaxL1DeepExitLatency                TUSBLPMExitLatency = 0
-	KSystemExitLatency                   TUSBLPMExitLatency = 0
+	KDeviceExitLatency                   TUSBLPMExitLatency = 1
+	KMaxExitLatency                      TUSBLPMExitLatency = 3
+	KMaxL1BaseExitLatency                TUSBLPMExitLatency = 8
+	KMaxL1DeepExitLatency                TUSBLPMExitLatency = 9
+	KSystemExitLatency                   TUSBLPMExitLatency = 2
 )
 
 func (e TUSBLPMExitLatency) String() string {
 	switch e {
 	case KBestEffortServiceLatency:
 		return "KBestEffortServiceLatency"
+	case KBestEffortServiceLatencyDeep:
+		return "KBestEffortServiceLatencyDeep"
+	case KDefaultBestEffortServiceLatency:
+		return "KDefaultBestEffortServiceLatency"
+	case KDefaultBestEffortServiceLatencyDeep:
+		return "KDefaultBestEffortServiceLatencyDeep"
+	case KDescriptorExitLatency:
+		return "KDescriptorExitLatency"
+	case KDeviceExitLatency:
+		return "KDeviceExitLatency"
+	case KMaxExitLatency:
+		return "KMaxExitLatency"
+	case KMaxL1BaseExitLatency:
+		return "KMaxL1BaseExitLatency"
+	case KMaxL1DeepExitLatency:
+		return "KMaxL1DeepExitLatency"
+	case KSystemExitLatency:
+		return "KSystemExitLatency"
 	default:
 		return fmt.Sprintf("TUSBLPMExitLatency(%d)", e)
 	}
@@ -41881,11 +42545,11 @@ func (e TelemetryNotice) String() string {
 	}
 }
 
-type TelemetryPmi uint
+type TelemetryPmi uint32
 
 const (
-	TELEMETRY_PMI_CYCLES TelemetryPmi = 0
-	TELEMETRY_PMI_INSTRS TelemetryPmi = 0
+	TELEMETRY_PMI_CYCLES TelemetryPmi = 2
+	TELEMETRY_PMI_INSTRS TelemetryPmi = 1
 	TELEMETRY_PMI_NONE   TelemetryPmi = 0
 )
 
@@ -41893,6 +42557,10 @@ func (e TelemetryPmi) String() string {
 	switch e {
 	case TELEMETRY_PMI_CYCLES:
 		return "TELEMETRY_PMI_CYCLES"
+	case TELEMETRY_PMI_INSTRS:
+		return "TELEMETRY_PMI_INSTRS"
+	case TELEMETRY_PMI_NONE:
+		return "TELEMETRY_PMI_NONE"
 	default:
 		return fmt.Sprintf("TelemetryPmi(%d)", e)
 	}
@@ -41922,18 +42590,22 @@ func (e Telephony) String() string {
 	}
 }
 
-type TerminationState uint
+type TerminationState uint32
 
 const (
-	KNeedsTermination TerminationState = 0
+	KNeedsTermination TerminationState = 1
 	KNotTerminated    TerminationState = 0
-	KTerminated       TerminationState = 0
+	KTerminated       TerminationState = 2
 )
 
 func (e TerminationState) String() string {
 	switch e {
 	case KNeedsTermination:
 		return "KNeedsTermination"
+	case KNotTerminated:
+		return "KNotTerminated"
+	case KTerminated:
+		return "KTerminated"
 	default:
 		return fmt.Sprintf("TerminationState(%d)", e)
 	}
@@ -42075,21 +42747,31 @@ func (e ThroughputQosTier) String() string {
 	}
 }
 
-type Thsc uint
+type Thsc uint32
 
 const (
-	THSC_CPI                            Thsc = 0
-	THSC_CPI_PER_PERF_LEVEL             Thsc = 0
-	THSC_TIME_CPI                       Thsc = 0
-	THSC_TIME_CPI_PER_PERF_LEVEL        Thsc = 0
-	THSC_TIME_ENERGY_CPI                Thsc = 0
-	THSC_TIME_ENERGY_CPI_PER_PERF_LEVEL Thsc = 0
+	THSC_CPI                            Thsc = 1
+	THSC_CPI_PER_PERF_LEVEL             Thsc = 2
+	THSC_TIME_CPI                       Thsc = 3
+	THSC_TIME_CPI_PER_PERF_LEVEL        Thsc = 4
+	THSC_TIME_ENERGY_CPI                Thsc = 5
+	THSC_TIME_ENERGY_CPI_PER_PERF_LEVEL Thsc = 6
 )
 
 func (e Thsc) String() string {
 	switch e {
 	case THSC_CPI:
 		return "THSC_CPI"
+	case THSC_CPI_PER_PERF_LEVEL:
+		return "THSC_CPI_PER_PERF_LEVEL"
+	case THSC_TIME_CPI:
+		return "THSC_TIME_CPI"
+	case THSC_TIME_CPI_PER_PERF_LEVEL:
+		return "THSC_TIME_CPI_PER_PERF_LEVEL"
+	case THSC_TIME_ENERGY_CPI:
+		return "THSC_TIME_ENERGY_CPI"
+	case THSC_TIME_ENERGY_CPI_PER_PERF_LEVEL:
+		return "THSC_TIME_ENERGY_CPI_PER_PERF_LEVEL"
 	default:
 		return fmt.Sprintf("Thsc(%d)", e)
 	}
@@ -42465,17 +43147,19 @@ func (e USBReEnumerateOptionsEnum) String() string {
 	}
 }
 
-type UioRw uint
+type UioRw uint32
 
 const (
 	UIO_READ  UioRw = 0
-	UIO_WRITE UioRw = 0
+	UIO_WRITE UioRw = 1
 )
 
 func (e UioRw) String() string {
 	switch e {
 	case UIO_READ:
 		return "UIO_READ"
+	case UIO_WRITE:
+		return "UIO_WRITE"
 	default:
 		return fmt.Sprintf("UioRw(%d)", e)
 	}
@@ -42508,7 +43192,7 @@ func (e UioSeg) String() string {
 	}
 }
 
-type Uiof uint
+type Uiof uint32
 
 const (
 	UIOF_SYSSPACE    Uiof = 4
@@ -42579,20 +43263,28 @@ func (e VdspIir) String() string {
 	}
 }
 
-type Vfs uint
+type Vfs uint32
 
 const (
-	VFS_DATA_ROLE     Vfs = 0
-	VFS_PREBOOT_ROLE  Vfs = 0
-	VFS_RECOVERY_ROLE Vfs = 0
-	VFS_SYSTEM_ROLE   Vfs = 0
-	VFS_VM_ROLE       Vfs = 0
+	VFS_DATA_ROLE     Vfs = 64
+	VFS_PREBOOT_ROLE  Vfs = 16
+	VFS_RECOVERY_ROLE Vfs = 4
+	VFS_SYSTEM_ROLE   Vfs = 1
+	VFS_VM_ROLE       Vfs = 8
 )
 
 func (e Vfs) String() string {
 	switch e {
 	case VFS_DATA_ROLE:
 		return "VFS_DATA_ROLE"
+	case VFS_PREBOOT_ROLE:
+		return "VFS_PREBOOT_ROLE"
+	case VFS_RECOVERY_ROLE:
+		return "VFS_RECOVERY_ROLE"
+	case VFS_SYSTEM_ROLE:
+		return "VFS_SYSTEM_ROLE"
+	case VFS_VM_ROLE:
+		return "VFS_VM_ROLE"
 	default:
 		return fmt.Sprintf("Vfs(%d)", e)
 	}
@@ -42628,21 +43320,25 @@ func (e VfsRenameFlags) String() string {
 	}
 }
 
-type ViolationInvalidIOPaddr uint
+type ViolationInvalidIOPaddr uint32
 
 const (
-	SPTM_N_PUBLIC_VIOLATIONS              ViolationInvalidIOPaddr = 0
-	VIOLATION_INVALID_DT_RANGE            ViolationInvalidIOPaddr = 0
+	SPTM_N_PUBLIC_VIOLATIONS              ViolationInvalidIOPaddr = 4278190083
+	VIOLATION_INVALID_DT_RANGE            ViolationInvalidIOPaddr = 4278190081
 	VIOLATION_INVALID_IO_PADDR            ViolationInvalidIOPaddr = 4278190080
-	VIOLATION_INVALID_RESTRICTED_IO_PADDR ViolationInvalidIOPaddr = 0
+	VIOLATION_INVALID_RESTRICTED_IO_PADDR ViolationInvalidIOPaddr = 4278190082
 )
 
 func (e ViolationInvalidIOPaddr) String() string {
 	switch e {
 	case SPTM_N_PUBLIC_VIOLATIONS:
 		return "SPTM_N_PUBLIC_VIOLATIONS"
+	case VIOLATION_INVALID_DT_RANGE:
+		return "VIOLATION_INVALID_DT_RANGE"
 	case VIOLATION_INVALID_IO_PADDR:
 		return "VIOLATION_INVALID_IO_PADDR"
+	case VIOLATION_INVALID_RESTRICTED_IO_PADDR:
+		return "VIOLATION_INVALID_RESTRICTED_IO_PADDR"
 	default:
 		return fmt.Sprintf("ViolationInvalidIOPaddr(%d)", e)
 	}
@@ -42729,19 +43425,25 @@ func (e VirtualMemoryGuardExceptionCode) String() string {
 	}
 }
 
-type VnodeVerifyFlags uint
+type VnodeVerifyFlags uint32
 
 const (
-	VNODE_VERIFY_CONTEXT_ALLOC VnodeVerifyFlags = 0
-	VNODE_VERIFY_CONTEXT_FREE  VnodeVerifyFlags = 0
+	VNODE_VERIFY_CONTEXT_ALLOC VnodeVerifyFlags = 1
+	VNODE_VERIFY_CONTEXT_FREE  VnodeVerifyFlags = 4
 	VNODE_VERIFY_DEFAULT       VnodeVerifyFlags = 0
-	VNODE_VERIFY_WITH_CONTEXT  VnodeVerifyFlags = 0
+	VNODE_VERIFY_WITH_CONTEXT  VnodeVerifyFlags = 2
 )
 
 func (e VnodeVerifyFlags) String() string {
 	switch e {
 	case VNODE_VERIFY_CONTEXT_ALLOC:
 		return "VNODE_VERIFY_CONTEXT_ALLOC"
+	case VNODE_VERIFY_CONTEXT_FREE:
+		return "VNODE_VERIFY_CONTEXT_FREE"
+	case VNODE_VERIFY_DEFAULT:
+		return "VNODE_VERIFY_DEFAULT"
+	case VNODE_VERIFY_WITH_CONTEXT:
+		return "VNODE_VERIFY_WITH_CONTEXT"
 	default:
 		return fmt.Sprintf("VnodeVerifyFlags(%d)", e)
 	}

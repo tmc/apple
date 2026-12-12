@@ -1179,7 +1179,7 @@ func Ceill(arg0 float64) float64 {
 	return result
 }
 
-var _clock_alarm func(clock_serv Clock_serv_t, alarm_type Alarm_type_t, alarm_time Mach_timespec_t, alarm_port Clock_reply_t) Kern_return_t
+var _clock_alarm func(clock_serv Clock_serv_t, alarm_type Alarm_type_t, alarm_time struct{ Value Mach_timespec_t }, alarm_port Clock_reply_t) Kern_return_t
 var _clock_alarmErr error
 
 // TryClock_alarm is like [Clock_alarm] but returns an error
@@ -1188,7 +1188,7 @@ func TryClock_alarm(clock_serv Clock_serv_t, alarm_type Alarm_type_t, alarm_time
 	if _clock_alarm == nil {
 		return *new(Kern_return_t), symbolCallError("clock_alarm", "10.0", _clock_alarmErr)
 	}
-	return _clock_alarm(clock_serv, alarm_type, alarm_time, alarm_port), nil
+	return _clock_alarm(clock_serv, alarm_type, struct{ Value Mach_timespec_t }{alarm_time}, alarm_port), nil
 }
 
 // Clock_alarm.
@@ -1207,7 +1207,7 @@ func Clock_alarm(clock_serv Clock_serv_t, alarm_type Alarm_type_t, alarm_time Ma
 	return result
 }
 
-var _clock_alarm_reply func(alarm_port Clock_reply_t, alarm_code Kern_return_t, alarm_type Alarm_type_t, alarm_time Mach_timespec_t) Kern_return_t
+var _clock_alarm_reply func(alarm_port Clock_reply_t, alarm_code Kern_return_t, alarm_type Alarm_type_t, alarm_time struct{ Value Mach_timespec_t }) Kern_return_t
 var _clock_alarm_replyErr error
 
 // TryClock_alarm_reply is like [Clock_alarm_reply] but returns an error
@@ -1216,7 +1216,7 @@ func TryClock_alarm_reply(alarm_port Clock_reply_t, alarm_code Kern_return_t, al
 	if _clock_alarm_reply == nil {
 		return *new(Kern_return_t), symbolCallError("clock_alarm_reply", "10.0", _clock_alarm_replyErr)
 	}
-	return _clock_alarm_reply(alarm_port, alarm_code, alarm_type, alarm_time), nil
+	return _clock_alarm_reply(alarm_port, alarm_code, alarm_type, struct{ Value Mach_timespec_t }{alarm_time}), nil
 }
 
 // Clock_alarm_reply.
@@ -1322,7 +1322,7 @@ func Clock_set_attributes(clock_ctrl Clock_ctrl_t, flavor Clock_flavor_t, clock_
 	return result
 }
 
-var _clock_set_time func(clock_ctrl Clock_ctrl_t, new_time Mach_timespec_t) Kern_return_t
+var _clock_set_time func(clock_ctrl Clock_ctrl_t, new_time struct{ Value Mach_timespec_t }) Kern_return_t
 var _clock_set_timeErr error
 
 // TryClock_set_time is like [Clock_set_time] but returns an error
@@ -1331,7 +1331,7 @@ func TryClock_set_time(clock_ctrl Clock_ctrl_t, new_time Mach_timespec_t) (Kern_
 	if _clock_set_time == nil {
 		return *new(Kern_return_t), symbolCallError("clock_set_time", "10.0", _clock_set_timeErr)
 	}
-	return _clock_set_time(clock_ctrl, new_time), nil
+	return _clock_set_time(clock_ctrl, struct{ Value Mach_timespec_t }{new_time}), nil
 }
 
 // Clock_set_time.
@@ -3798,7 +3798,7 @@ func Host_request_notification(host Host_t, notify_type Host_flavor_t, notify_po
 	return result
 }
 
-var _host_security_create_task_token func(host_security Host_security_t, parent_task Task_t, sec_token Security_token_t, audit_token struct{ Val [8]uint32 }, host Host_t, ledgers Ledger_array_t, ledgersCnt Mach_msg_type_number_t, inherit_memory Boolean_t, child_task *Task_t) Kern_return_t
+var _host_security_create_task_token func(host_security Host_security_t, parent_task Task_t, sec_token struct{ Value Security_token_t }, audit_token struct{ Val [8]uint32 }, host Host_t, ledgers Ledger_array_t, ledgersCnt Mach_msg_type_number_t, inherit_memory Boolean_t, child_task *Task_t) Kern_return_t
 var _host_security_create_task_tokenErr error
 
 // TryHost_security_create_task_token is like [Host_security_create_task_token] but returns an error
@@ -3807,7 +3807,7 @@ func TryHost_security_create_task_token(host_security Host_security_t, parent_ta
 	if _host_security_create_task_token == nil {
 		return *new(Kern_return_t), symbolCallError("host_security_create_task_token", "10.0", _host_security_create_task_tokenErr)
 	}
-	return _host_security_create_task_token(host_security, parent_task, sec_token, audit_token, host, ledgers, ledgersCnt, inherit_memory, child_task), nil
+	return _host_security_create_task_token(host_security, parent_task, struct{ Value Security_token_t }{sec_token}, audit_token, host, ledgers, ledgersCnt, inherit_memory, child_task), nil
 }
 
 // Host_security_create_task_token.
@@ -3826,7 +3826,7 @@ func Host_security_create_task_token(host_security Host_security_t, parent_task 
 	return result
 }
 
-var _host_security_set_task_token func(host_security Host_security_t, target_task Task_t, sec_token Security_token_t, audit_token struct{ Val [8]uint32 }, host Host_t) Kern_return_t
+var _host_security_set_task_token func(host_security Host_security_t, target_task Task_t, sec_token struct{ Value Security_token_t }, audit_token struct{ Val [8]uint32 }, host Host_t) Kern_return_t
 var _host_security_set_task_tokenErr error
 
 // TryHost_security_set_task_token is like [Host_security_set_task_token] but returns an error
@@ -3835,7 +3835,7 @@ func TryHost_security_set_task_token(host_security Host_security_t, target_task 
 	if _host_security_set_task_token == nil {
 		return *new(Kern_return_t), symbolCallError("host_security_set_task_token", "10.0", _host_security_set_task_tokenErr)
 	}
-	return _host_security_set_task_token(host_security, target_task, sec_token, audit_token, host), nil
+	return _host_security_set_task_token(host_security, target_task, struct{ Value Security_token_t }{sec_token}, audit_token, host), nil
 }
 
 // Host_security_set_task_token.
@@ -4389,16 +4389,17 @@ func Inet_aton(arg0 string, arg1 *In_addr) int32 {
 	return result
 }
 
-var _inet_ntop func(arg0 int32, arg1 unsafe.Pointer, arg2 string, arg3 uint32) *byte
+var _inet_ntopSymbol uintptr
 var _inet_ntopErr error
 
 // TryInet_ntop is like [Inet_ntop] but returns an error
 // instead of panicking if inet_ntop is unavailable at run time.
-func TryInet_ntop(arg0 int32, arg1 unsafe.Pointer, arg2 string, arg3 uint32) (*byte, error) {
-	if _inet_ntop == nil {
+func TryInet_ntop(arg0 int32, arg1 unsafe.Pointer, arg2 *byte, arg3 uint32) (*byte, error) {
+	if _inet_ntopSymbol == 0 {
 		return nil, symbolCallError("inet_ntop", "10.4", _inet_ntopErr)
 	}
-	return _inet_ntop(arg0, arg1, arg2, arg3), nil
+	_r1 := appleffi.Call4(_inet_ntopSymbol, uintptr(arg0), uintptr(arg1), uintptr(unsafe.Pointer(arg2)), uintptr(arg3))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // Inet_ntop.
@@ -4409,7 +4410,7 @@ func TryInet_ntop(arg0 int32, arg1 unsafe.Pointer, arg2 string, arg3 uint32) (*b
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1475706-inet_ntop
-func Inet_ntop(arg0 int32, arg1 unsafe.Pointer, arg2 string, arg3 uint32) *byte {
+func Inet_ntop(arg0 int32, arg1 unsafe.Pointer, arg2 *byte, arg3 uint32) *byte {
 	result, callErr := TryInet_ntop(arg0, arg1, arg2, arg3)
 	if callErr != nil {
 		panic(callErr)
@@ -8259,16 +8260,17 @@ func Mach_vm_read(target_task Vm_map_read_t, address Mach_vm_address_t, size Mac
 	return result
 }
 
-var _mach_vm_read_list func(target_task Vm_map_read_t, data_list Mach_vm_read_entry_t, count Natural_t) Kern_return_t
+var _mach_vm_read_listSymbol uintptr
 var _mach_vm_read_listErr error
 
 // TryMach_vm_read_list is like [Mach_vm_read_list] but returns an error
 // instead of panicking if mach_vm_read_list is unavailable at run time.
-func TryMach_vm_read_list(target_task Vm_map_read_t, data_list Mach_vm_read_entry_t, count Natural_t) (Kern_return_t, error) {
-	if _mach_vm_read_list == nil {
+func TryMach_vm_read_list(target_task Vm_map_read_t, data_list *Mach_vm_read_entry_t, count Natural_t) (Kern_return_t, error) {
+	if _mach_vm_read_listSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_vm_read_list", "10.4", _mach_vm_read_listErr)
 	}
-	return _mach_vm_read_list(target_task, data_list, count), nil
+	_r1 := appleffi.Call3(_mach_vm_read_listSymbol, uintptr(target_task), uintptr(unsafe.Pointer(data_list)), uintptr(count))
+	return Kern_return_t(_r1), nil
 }
 
 // Mach_vm_read_list.
@@ -8279,7 +8281,7 @@ func TryMach_vm_read_list(target_task Vm_map_read_t, data_list Mach_vm_read_entr
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1402084-mach_vm_read_list
-func Mach_vm_read_list(target_task Vm_map_read_t, data_list Mach_vm_read_entry_t, count Natural_t) Kern_return_t {
+func Mach_vm_read_list(target_task Vm_map_read_t, data_list *Mach_vm_read_entry_t, count Natural_t) Kern_return_t {
 	result, callErr := TryMach_vm_read_list(target_task, data_list, count)
 	if callErr != nil {
 		panic(callErr)
@@ -8783,7 +8785,7 @@ func Mach_zone_force_gc(host Host_t) Kern_return_t {
 	return result
 }
 
-var _mach_zone_get_btlog_records func(host Host_priv_t, name Mach_zone_name_t, recs *Zone_btrecord_array_t, recsCnt *Mach_msg_type_number_t) Kern_return_t
+var _mach_zone_get_btlog_records func(host Host_priv_t, name struct{ Value Mach_zone_name_t }, recs *Zone_btrecord_array_t, recsCnt *Mach_msg_type_number_t) Kern_return_t
 var _mach_zone_get_btlog_recordsErr error
 
 // TryMach_zone_get_btlog_records is like [Mach_zone_get_btlog_records] but returns an error
@@ -8792,7 +8794,7 @@ func TryMach_zone_get_btlog_records(host Host_priv_t, name Mach_zone_name_t, rec
 	if _mach_zone_get_btlog_records == nil {
 		return *new(Kern_return_t), symbolCallError("mach_zone_get_btlog_records", "10.14", _mach_zone_get_btlog_recordsErr)
 	}
-	return _mach_zone_get_btlog_records(host, name, recs, recsCnt), nil
+	return _mach_zone_get_btlog_records(host, struct{ Value Mach_zone_name_t }{name}, recs, recsCnt), nil
 }
 
 // Mach_zone_get_btlog_records.
@@ -8898,7 +8900,7 @@ func Mach_zone_info_for_largest_zone(host Host_priv_t, name *Mach_zone_name_t, i
 	return result
 }
 
-var _mach_zone_info_for_zone func(host Host_priv_t, name Mach_zone_name_t, info *Mach_zone_info_t) Kern_return_t
+var _mach_zone_info_for_zone func(host Host_priv_t, name struct{ Value Mach_zone_name_t }, info *Mach_zone_info_t) Kern_return_t
 var _mach_zone_info_for_zoneErr error
 
 // TryMach_zone_info_for_zone is like [Mach_zone_info_for_zone] but returns an error
@@ -8907,7 +8909,7 @@ func TryMach_zone_info_for_zone(host Host_priv_t, name Mach_zone_name_t, info *M
 	if _mach_zone_info_for_zone == nil {
 		return *new(Kern_return_t), symbolCallError("mach_zone_info_for_zone", "10.13.4", _mach_zone_info_for_zoneErr)
 	}
-	return _mach_zone_info_for_zone(host, name, info), nil
+	return _mach_zone_info_for_zone(host, struct{ Value Mach_zone_name_t }{name}, info), nil
 }
 
 // Mach_zone_info_for_zone.
@@ -9196,16 +9198,17 @@ func Memset(s unsafe.Pointer, c int32, n uintptr) unsafe.Pointer {
 	return result
 }
 
-var _memset_s func(s unsafe.Pointer, smax Rsize_t, c int32, n Rsize_t) Errno_t
+var _memset_sSymbol uintptr
 var _memset_sErr error
 
 // TryMemset_s is like [Memset_s] but returns an error
 // instead of panicking if memset_s is unavailable at run time.
-func TryMemset_s(s unsafe.Pointer, smax Rsize_t, c int32, n Rsize_t) (Errno_t, error) {
-	if _memset_s == nil {
+func TryMemset_s(s unsafe.Pointer, smax uintptr, c int32, n uintptr) (Errno_t, error) {
+	if _memset_sSymbol == 0 {
 		return *new(Errno_t), symbolCallError("memset_s", "10.13", _memset_sErr)
 	}
-	return _memset_s(s, smax, c, n), nil
+	_r1 := appleffi.Call4(_memset_sSymbol, uintptr(s), smax, uintptr(c), n)
+	return Errno_t(_r1), nil
 }
 
 // Memset_s.
@@ -9216,7 +9219,7 @@ func TryMemset_s(s unsafe.Pointer, smax Rsize_t, c int32, n Rsize_t) (Errno_t, e
 // Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/kernel/2876438-memset_s
-func Memset_s(s unsafe.Pointer, smax Rsize_t, c int32, n Rsize_t) Errno_t {
+func Memset_s(s unsafe.Pointer, smax uintptr, c int32, n uintptr) Errno_t {
 	result, callErr := TryMemset_s(s, smax, c, n)
 	if callErr != nil {
 		panic(callErr)
@@ -11953,12 +11956,12 @@ func Strcmp(s1 string, s2 string) int32 {
 	return result
 }
 
-var _strcpy func(arg0 string, arg1 string) *byte
+var _strcpy func(arg0 *byte, arg1 string) *byte
 var _strcpyErr error
 
 // TryStrcpy is like [Strcpy] but returns an error
 // instead of panicking if strcpy is unavailable at run time.
-func TryStrcpy(arg0 string, arg1 string) (*byte, error) {
+func TryStrcpy(arg0 *byte, arg1 string) (*byte, error) {
 	if _strcpy == nil {
 		return nil, symbolCallError("strcpy", "10.0", _strcpyErr)
 	}
@@ -11975,7 +11978,7 @@ func TryStrcpy(arg0 string, arg1 string) (*byte, error) {
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/kernel/1579337-strcpy
-func Strcpy(arg0 string, arg1 string) *byte {
+func Strcpy(arg0 *byte, arg1 string) *byte {
 	result, callErr := TryStrcpy(arg0, arg1)
 	if callErr != nil {
 		panic(callErr)
@@ -13559,7 +13562,7 @@ func Task_register_dyld_set_dyld_state(task Task_t, dyld_state uint8) Kern_retur
 	return result
 }
 
-var _task_register_dyld_shared_cache_image_info func(task Task_t, dyld_cache_image Dyld_kernel_image_info_t, no_cache Boolean_t, private_cache Boolean_t) Kern_return_t
+var _task_register_dyld_shared_cache_image_info func(task Task_t, dyld_cache_image struct{ Value Dyld_kernel_image_info_t }, no_cache Boolean_t, private_cache Boolean_t) Kern_return_t
 var _task_register_dyld_shared_cache_image_infoErr error
 
 // TryTask_register_dyld_shared_cache_image_info is like [Task_register_dyld_shared_cache_image_info] but returns an error
@@ -13568,7 +13571,7 @@ func TryTask_register_dyld_shared_cache_image_info(task Task_t, dyld_cache_image
 	if _task_register_dyld_shared_cache_image_info == nil {
 		return *new(Kern_return_t), symbolCallError("task_register_dyld_shared_cache_image_info", "10.12", _task_register_dyld_shared_cache_image_infoErr)
 	}
-	return _task_register_dyld_shared_cache_image_info(task, dyld_cache_image, no_cache, private_cache), nil
+	return _task_register_dyld_shared_cache_image_info(task, struct{ Value Dyld_kernel_image_info_t }{dyld_cache_image}, no_cache, private_cache), nil
 }
 
 // Task_register_dyld_shared_cache_image_info.
@@ -15864,7 +15867,7 @@ func Uuid_is_null(uu [16]byte) int32 {
 	return result
 }
 
-var _uuid_parse func(in Uuid_string_t, uu *[16]byte) int32
+var _uuid_parse func(in *Uuid_string_t, uu *[16]byte) int32
 var _uuid_parseErr error
 
 // TryUuid_parse is like [Uuid_parse] but returns an error
@@ -15873,7 +15876,7 @@ func TryUuid_parse(in Uuid_string_t, uu *[16]byte) (int32, error) {
 	if _uuid_parse == nil {
 		return 0, symbolCallError("uuid_parse", "10.4", _uuid_parseErr)
 	}
-	return _uuid_parse(in, uu), nil
+	return _uuid_parse(&in, uu), nil
 }
 
 // Uuid_parse.
@@ -16367,16 +16370,17 @@ func Vm_read(target_task Vm_map_read_t, address Vm_address_t, size Vm_size_t, da
 	return result
 }
 
-var _vm_read_list func(target_task Vm_map_read_t, data_list Vm_read_entry_t, count Natural_t) Kern_return_t
+var _vm_read_listSymbol uintptr
 var _vm_read_listErr error
 
 // TryVm_read_list is like [Vm_read_list] but returns an error
 // instead of panicking if vm_read_list is unavailable at run time.
-func TryVm_read_list(target_task Vm_map_read_t, data_list Vm_read_entry_t, count Natural_t) (Kern_return_t, error) {
-	if _vm_read_list == nil {
+func TryVm_read_list(target_task Vm_map_read_t, data_list *Vm_read_entry_t, count Natural_t) (Kern_return_t, error) {
+	if _vm_read_listSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("vm_read_list", "10.0", _vm_read_listErr)
 	}
-	return _vm_read_list(target_task, data_list, count), nil
+	_r1 := appleffi.Call3(_vm_read_listSymbol, uintptr(target_task), uintptr(unsafe.Pointer(data_list)), uintptr(count))
+	return Kern_return_t(_r1), nil
 }
 
 // Vm_read_list.
@@ -16387,7 +16391,7 @@ func TryVm_read_list(target_task Vm_map_read_t, data_list Vm_read_entry_t, count
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/kernel/1585516-vm_read_list
-func Vm_read_list(target_task Vm_map_read_t, data_list Vm_read_entry_t, count Natural_t) Kern_return_t {
+func Vm_read_list(target_task Vm_map_read_t, data_list *Vm_read_entry_t, count Natural_t) Kern_return_t {
 	result, callErr := TryVm_read_list(target_task, data_list, count)
 	if callErr != nil {
 		panic(callErr)
@@ -16672,12 +16676,12 @@ func Vprintf(arg0 string, arg1 uintptr) int32 {
 	return result
 }
 
-var _vsnprintf func(arg0 string, arg1 uintptr, arg2 string, arg3 uintptr) int32
+var _vsnprintf func(arg0 *byte, arg1 uintptr, arg2 string, arg3 uintptr) int32
 var _vsnprintfErr error
 
 // TryVsnprintf is like [Vsnprintf] but returns an error
 // instead of panicking if vsnprintf is unavailable at run time.
-func TryVsnprintf(arg0 string, arg1 uintptr, arg2 string, arg3 uintptr) (int32, error) {
+func TryVsnprintf(arg0 *byte, arg1 uintptr, arg2 string, arg3 uintptr) (int32, error) {
 	if _vsnprintf == nil {
 		return 0, symbolCallError("vsnprintf", "10.0", _vsnprintfErr)
 	}
@@ -16692,7 +16696,7 @@ func TryVsnprintf(arg0 string, arg1 uintptr, arg2 string, arg3 uintptr) (int32, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/kernel/1441056-vsnprintf
-func Vsnprintf(arg0 string, arg1 uintptr, arg2 string, arg3 uintptr) int32 {
+func Vsnprintf(arg0 *byte, arg1 uintptr, arg2 string, arg3 uintptr) int32 {
 	result, callErr := TryVsnprintf(arg0, arg1, arg2, arg3)
 	if callErr != nil {
 		panic(callErr)
@@ -16700,12 +16704,12 @@ func Vsnprintf(arg0 string, arg1 uintptr, arg2 string, arg3 uintptr) int32 {
 	return result
 }
 
-var _vsprintf func(bufp string, arg1 string, arg2 uintptr) int32
+var _vsprintf func(bufp *byte, arg1 string, arg2 uintptr) int32
 var _vsprintfErr error
 
 // TryVsprintf is like [Vsprintf] but returns an error
 // instead of panicking if vsprintf is unavailable at run time.
-func TryVsprintf(bufp string, arg1 string, arg2 uintptr) (int32, error) {
+func TryVsprintf(bufp *byte, arg1 string, arg2 uintptr) (int32, error) {
 	if _vsprintf == nil {
 		return 0, symbolCallError("vsprintf", "10.0", _vsprintfErr)
 	}
@@ -16722,7 +16726,7 @@ func TryVsprintf(bufp string, arg1 string, arg2 uintptr) (int32, error) {
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/kernel/1441062-vsprintf
-func Vsprintf(bufp string, arg1 string, arg2 uintptr) int32 {
+func Vsprintf(bufp *byte, arg1 string, arg2 uintptr) int32 {
 	result, callErr := TryVsprintf(bufp, arg1, arg2)
 	if callErr != nil {
 		panic(callErr)
@@ -16995,7 +16999,7 @@ func init() {
 	registerSymbol(&_ilogbfSymbol, &_ilogbfErr, frameworkHandle, "ilogbf", "10.10")
 	registerSymbol(&_ilogblSymbol, &_ilogblErr, frameworkHandle, "ilogbl", "10.10")
 	registerFunc(&_inet_aton, &_inet_atonErr, frameworkHandle, "inet_aton", "10.9")
-	registerFunc(&_inet_ntop, &_inet_ntopErr, frameworkHandle, "inet_ntop", "10.4")
+	registerSymbol(&_inet_ntopSymbol, &_inet_ntopErr, frameworkHandle, "inet_ntop", "10.4")
 	registerSymbol(&_insqueSymbol, &_insqueErr, frameworkHandle, "insque", "10.0")
 	registerSymbol(&_j0Symbol, &_j0Err, frameworkHandle, "j0", "10.0")
 	registerSymbol(&_j1Symbol, &_j1Err, frameworkHandle, "j1", "10.0")
@@ -17124,7 +17128,7 @@ func init() {
 	registerSymbol(&_mach_vm_purgable_controlSymbol, &_mach_vm_purgable_controlErr, frameworkHandle, "mach_vm_purgable_control", "10.5")
 	registerSymbol(&_mach_vm_range_createSymbol, &_mach_vm_range_createErr, frameworkHandle, "mach_vm_range_create", "14.0")
 	registerSymbol(&_mach_vm_readSymbol, &_mach_vm_readErr, frameworkHandle, "mach_vm_read", "10.4")
-	registerFunc(&_mach_vm_read_list, &_mach_vm_read_listErr, frameworkHandle, "mach_vm_read_list", "10.4")
+	registerSymbol(&_mach_vm_read_listSymbol, &_mach_vm_read_listErr, frameworkHandle, "mach_vm_read_list", "10.4")
 	registerSymbol(&_mach_vm_read_overwriteSymbol, &_mach_vm_read_overwriteErr, frameworkHandle, "mach_vm_read_overwrite", "10.4")
 	registerSymbol(&_mach_vm_reclaim_update_kernel_accounting_trapSymbol, &_mach_vm_reclaim_update_kernel_accounting_trapErr, frameworkHandle, "mach_vm_reclaim_update_kernel_accounting_trap", "")
 	registerSymbol(&_mach_vm_regionSymbol, &_mach_vm_regionErr, frameworkHandle, "mach_vm_region", "10.4")
@@ -17156,7 +17160,7 @@ func init() {
 	registerSymbol(&_memcpySymbol, &_memcpyErr, frameworkHandle, "memcpy", "10.0")
 	registerSymbol(&_memmoveSymbol, &_memmoveErr, frameworkHandle, "memmove", "10.0")
 	registerSymbol(&_memsetSymbol, &_memsetErr, frameworkHandle, "memset", "10.0")
-	registerFunc(&_memset_s, &_memset_sErr, frameworkHandle, "memset_s", "10.13")
+	registerSymbol(&_memset_sSymbol, &_memset_sErr, frameworkHandle, "memset_s", "10.13")
 	registerSymbol(&_mig_allocateSymbol, &_mig_allocateErr, frameworkHandle, "mig_allocate", "10.4")
 	registerSymbol(&_mig_dealloc_reply_portSymbol, &_mig_dealloc_reply_portErr, frameworkHandle, "mig_dealloc_reply_port", "10.0")
 	registerSymbol(&_mig_deallocateSymbol, &_mig_deallocateErr, frameworkHandle, "mig_deallocate", "10.4")
@@ -17399,7 +17403,7 @@ func init() {
 	registerSymbol(&_vm_protectSymbol, &_vm_protectErr, frameworkHandle, "vm_protect", "10.0")
 	registerSymbol(&_vm_purgable_controlSymbol, &_vm_purgable_controlErr, frameworkHandle, "vm_purgable_control", "10.4")
 	registerSymbol(&_vm_readSymbol, &_vm_readErr, frameworkHandle, "vm_read", "10.0")
-	registerFunc(&_vm_read_list, &_vm_read_listErr, frameworkHandle, "vm_read_list", "10.0")
+	registerSymbol(&_vm_read_listSymbol, &_vm_read_listErr, frameworkHandle, "vm_read_list", "10.0")
 	registerSymbol(&_vm_read_overwriteSymbol, &_vm_read_overwriteErr, frameworkHandle, "vm_read_overwrite", "10.0")
 	registerSymbol(&_vm_region_64Symbol, &_vm_region_64Err, frameworkHandle, "vm_region_64", "10.0")
 	registerSymbol(&_vm_region_recurse_64Symbol, &_vm_region_recurse_64Err, frameworkHandle, "vm_region_recurse_64", "10.0")
