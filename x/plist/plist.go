@@ -72,12 +72,12 @@ func DetectFormat(data []byte) Format {
 	if len(data) >= 6 && string(data[:6]) == "bplist" {
 		return FormatBinary
 	}
-	// Check for JSON (starts with { or [)
+	// JSON may contain a single scalar.
 	for _, b := range data {
 		if b == ' ' || b == '\t' || b == '\n' || b == '\r' {
 			continue
 		}
-		if b == '{' || b == '[' {
+		if strings.IndexByte(`{["-0123456789tfn`, b) >= 0 {
 			return FormatJSON
 		}
 		break
@@ -166,124 +166,131 @@ func normalizeJSON(v any) (any, error) {
 
 // parseXML parses XML plist data.
 func parseXML(data []byte) (any, error) {
-	decoder := xml.NewDecoder(strings.NewReader(string(data)))
-
-	// Find <plist> element
-	for {
-		tok, err := decoder.Token()
+	decoder := xml.NewDecoder(bytes.NewReader(bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))))
+	name, err := nextElement(decoder)
+	if err != nil {
+		return nil, err
+	}
+	if name != "plist" {
+		return nil, fmt.Errorf("plist: expected <plist>, got <%s>", name)
+	}
+	v, err := parseXMLValue(decoder)
+	if err != nil {
+		return nil, err
+	}
+	if v == nil {
+		return nil, fmt.Errorf("plist: missing value")
+	}
+	name, err = nextElement(decoder)
+	if err != nil {
+		return nil, err
+	}
+	if name != "" {
+		return nil, fmt.Errorf("plist: unexpected <%s> after value", name)
+	}
+	if _, err := nextElement(decoder); err != io.EOF {
 		if err != nil {
 			return nil, err
 		}
-		if se, ok := tok.(xml.StartElement); ok && se.Name.Local == "plist" {
-			break
+		return nil, fmt.Errorf("plist: multiple root elements")
+	}
+	return v, nil
+}
+
+// nextElement returns the next start tag, or "" at the matching end tag.
+// The XML decoder checks that start and end tags match.
+func nextElement(decoder *xml.Decoder) (string, error) {
+	for {
+		tok, err := decoder.Token()
+		if err != nil {
+			return "", err
+		}
+		switch t := tok.(type) {
+		case xml.StartElement:
+			return t.Name.Local, nil
+		case xml.EndElement:
+			return "", nil
+		case xml.CharData:
+			if len(bytes.TrimSpace(t)) != 0 {
+				return "", fmt.Errorf("plist: unexpected text outside value")
+			}
 		}
 	}
-
-	return parseXMLValue(decoder)
 }
 
 func parseXMLValue(decoder *xml.Decoder) (any, error) {
-	for {
-		tok, err := decoder.Token()
-		if err != nil {
-			return nil, err
-		}
-
-		switch t := tok.(type) {
-		case xml.StartElement:
-			switch t.Name.Local {
-			case "dict":
-				return parseXMLDict(decoder)
-			case "array":
-				return parseXMLArray(decoder)
-			case "string":
-				return parseXMLText(decoder, "string")
-			case "integer":
-				text, err := parseXMLText(decoder, "integer")
-				if err != nil {
-					return nil, err
-				}
-				return strconv.ParseInt(text, 10, 64)
-			case "real":
-				text, err := parseXMLText(decoder, "real")
-				if err != nil {
-					return nil, err
-				}
-				return strconv.ParseFloat(text, 64)
-			case "true":
-				skipXMLToEnd(decoder, "true")
-				return true, nil
-			case "false":
-				skipXMLToEnd(decoder, "false")
-				return false, nil
-			case "data":
-				text, err := parseXMLText(decoder, "data")
-				if err != nil {
-					return nil, err
-				}
-				// Strip ALL whitespace (Apple plists often have embedded newlines in base64)
-				text = strings.Map(func(r rune) rune {
-					if r == ' ' || r == '\t' || r == '\n' || r == '\r' {
-						return -1 // remove
-					}
-					return r
-				}, text)
-				return base64.StdEncoding.DecodeString(text)
-			case "date":
-				text, err := parseXMLText(decoder, "date")
-				if err != nil {
-					return nil, err
-				}
-				return time.Parse(time.RFC3339, text)
+	name, err := nextElement(decoder)
+	if err != nil {
+		return nil, err
+	}
+	switch name {
+	case "":
+		return nil, nil
+	case "dict":
+		return parseXMLDict(decoder)
+	case "array":
+		var result []any
+		for {
+			val, err := parseXMLValue(decoder)
+			if err != nil {
+				return nil, err
 			}
-		case xml.EndElement:
-			return nil, nil
+			if val == nil {
+				return result, nil
+			}
+			result = append(result, val)
 		}
+	}
+	text, err := parseXMLText(decoder, name)
+	if err != nil {
+		return nil, err
+	}
+	switch name {
+	case "string":
+		return text, nil
+	case "integer":
+		return strconv.ParseInt(text, 10, 64)
+	case "real":
+		return strconv.ParseFloat(text, 64)
+	case "true", "false":
+		if strings.TrimSpace(text) != "" {
+			return nil, fmt.Errorf("plist: unexpected text in <%s>", name)
+		}
+		return name == "true", nil
+	case "data":
+		return base64.StdEncoding.DecodeString(strings.Join(strings.Fields(text), ""))
+	case "date":
+		return time.Parse(time.RFC3339, text)
+	default:
+		return nil, fmt.Errorf("plist: unknown element <%s>", name)
 	}
 }
 
 func parseXMLDict(decoder *xml.Decoder) (map[string]any, error) {
 	result := make(map[string]any)
-
 	for {
-		tok, err := decoder.Token()
+		name, err := nextElement(decoder)
 		if err != nil {
 			return nil, err
 		}
-
-		switch t := tok.(type) {
-		case xml.EndElement:
-			if t.Name.Local == "dict" {
-				return result, nil
-			}
-		case xml.StartElement:
-			if t.Name.Local == "key" {
-				key, err := parseXMLText(decoder, "key")
-				if err != nil {
-					return nil, err
-				}
-				value, err := parseXMLValue(decoder)
-				if err != nil {
-					return nil, err
-				}
-				result[key] = value
-			}
-		}
-	}
-}
-
-func parseXMLArray(decoder *xml.Decoder) ([]any, error) {
-	var result []any
-
-	for {
-		val, err := parseXMLValue(decoder)
-		if err != nil {
-			return nil, err
-		}
-		if val == nil {
+		if name == "" {
 			return result, nil
 		}
-		result = append(result, val)
+		if name != "key" {
+			return nil, fmt.Errorf("plist: expected <key>, got <%s>", name)
+		}
+		key, err := parseXMLText(decoder, "key")
+		if err != nil {
+			return nil, err
+		}
+		value, err := parseXMLValue(decoder)
+		if err != nil {
+			return nil, err
+		}
+		if value == nil {
+			return nil, fmt.Errorf("plist: missing value for key %q", key)
+		}
+		result[key] = value
 	}
 }
 
@@ -297,24 +304,14 @@ func parseXMLText(decoder *xml.Decoder, endTag string) (string, error) {
 		}
 
 		switch t := tok.(type) {
+		case xml.StartElement:
+			return "", fmt.Errorf("plist: unexpected <%s> in <%s>", t.Name.Local, endTag)
 		case xml.CharData:
 			text.Write(t)
 		case xml.EndElement:
 			if t.Name.Local == endTag {
 				return text.String(), nil
 			}
-		}
-	}
-}
-
-func skipXMLToEnd(decoder *xml.Decoder, endTag string) {
-	for {
-		tok, err := decoder.Token()
-		if err != nil {
-			return
-		}
-		if ee, ok := tok.(xml.EndElement); ok && ee.Name.Local == endTag {
-			return
 		}
 	}
 }
@@ -687,6 +684,7 @@ func xmlEscape(s string) string {
 	s = strings.ReplaceAll(s, "&", "&amp;")
 	s = strings.ReplaceAll(s, "<", "&lt;")
 	s = strings.ReplaceAll(s, ">", "&gt;")
+	s = strings.ReplaceAll(s, "\r", "&#13;")
 	return s
 }
 
@@ -715,7 +713,7 @@ func convertForJSON(v any) any {
 	case []byte:
 		return base64.StdEncoding.EncodeToString(val)
 	case time.Time:
-		return val.UTC().Format(time.RFC3339)
+		return val.UTC().Format(time.RFC3339Nano)
 	case int64:
 		return val
 	case UID:

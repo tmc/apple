@@ -2,6 +2,7 @@ package plist
 
 import (
 	"bytes"
+	"encoding/base64"
 	"fmt"
 	"math"
 	"reflect"
@@ -38,16 +39,7 @@ func marshalValue(v reflect.Value) (any, error) {
 		return nil, nil
 	}
 
-	// Dereference pointers.
-	for v.Kind() == reflect.Ptr {
-		if v.IsNil() {
-			return nil, nil
-		}
-		v = v.Elem()
-	}
-
-	// Dereference interfaces.
-	if v.Kind() == reflect.Interface {
+	for v.Kind() == reflect.Ptr || v.Kind() == reflect.Interface {
 		if v.IsNil() {
 			return nil, nil
 		}
@@ -118,8 +110,11 @@ func marshalStructFields(v reflect.Value, m map[string]any) error {
 			continue
 		}
 		fv := v.Field(i)
-		// Flatten anonymous (embedded) struct fields.
-		if f.Anonymous {
+		name, opts := parseTag(f)
+		if name == "-" {
+			continue
+		}
+		if f.Anonymous && !opts.named {
 			for fv.Kind() == reflect.Ptr {
 				if fv.IsNil() {
 					break
@@ -132,10 +127,6 @@ func marshalStructFields(v reflect.Value, m map[string]any) error {
 				}
 				continue
 			}
-		}
-		name, opts := parseTag(f)
-		if name == "-" {
-			continue
 		}
 		if opts.omitempty && isZero(fv) {
 			continue
@@ -158,7 +149,12 @@ func marshalMap(v reflect.Value) (map[string]any, error) {
 	}
 	m := make(map[string]any)
 	for _, key := range v.MapKeys() {
-		k := fmt.Sprintf("%v", key.Interface())
+		var k string
+		if key.Kind() == reflect.String {
+			k = key.String()
+		} else {
+			k = fmt.Sprint(key.Interface())
+		}
 		val, err := marshalValue(v.MapIndex(key))
 		if err != nil {
 			return nil, fmt.Errorf("map key %s: %w", k, err)
@@ -187,6 +183,7 @@ func marshalSlice(v reflect.Value) ([]any, error) {
 }
 
 type tagOpts struct {
+	named     bool
 	omitempty bool
 }
 
@@ -200,7 +197,7 @@ func parseTag(f reflect.StructField) (string, tagOpts) {
 	if name == "" {
 		name = f.Name
 	}
-	var opts tagOpts
+	opts := tagOpts{named: parts[0] != ""}
 	for _, p := range parts[1:] {
 		if p == "omitempty" {
 			opts.omitempty = true
@@ -250,14 +247,14 @@ func Unmarshal(data []byte, v any) (Format, error) {
 		return format, err
 	}
 
-	if err := unmarshalValue(parsed, rv.Elem()); err != nil {
+	if err := unmarshalValue(format, parsed, rv.Elem()); err != nil {
 		return format, err
 	}
 	return format, nil
 }
 
 // unmarshalValue assigns a parsed plist value into a reflect.Value.
-func unmarshalValue(src any, dst reflect.Value) error {
+func unmarshalValue(format Format, src any, dst reflect.Value) error {
 	if src == nil {
 		return nil
 	}
@@ -286,23 +283,31 @@ func unmarshalValue(src any, dst reflect.Value) error {
 				dst.Set(reflect.ValueOf(t))
 				return nil
 			}
+			if text, ok := src.(string); ok && format == FormatJSON {
+				t, err := time.Parse(time.RFC3339, text)
+				if err != nil {
+					return err
+				}
+				dst.Set(reflect.ValueOf(t))
+				return nil
+			}
 			return fmt.Errorf("expected time.Time, got %T", src)
 		}
 		m, ok := src.(map[string]any)
 		if !ok {
 			return fmt.Errorf("expected dict for struct, got %T", src)
 		}
-		return unmarshalStruct(m, dst)
+		return unmarshalStruct(format, m, dst)
 
 	case reflect.Map:
 		m, ok := src.(map[string]any)
 		if !ok {
 			return fmt.Errorf("expected dict for map, got %T", src)
 		}
-		return unmarshalMap(m, dst)
+		return unmarshalMap(format, m, dst)
 
 	case reflect.Slice:
-		return unmarshalSlice(src, dst)
+		return unmarshalSlice(format, src, dst)
 
 	case reflect.String:
 		switch s := src.(type) {
@@ -361,6 +366,9 @@ func unmarshalValue(src any, dst reflect.Value) error {
 		dst.SetFloat(f)
 
 	case reflect.Interface:
+		if !reflect.TypeOf(src).AssignableTo(dst.Type()) {
+			return fmt.Errorf("cannot assign %T to %s", src, dst.Type())
+		}
 		dst.Set(reflect.ValueOf(src))
 
 	default:
@@ -369,7 +377,7 @@ func unmarshalValue(src any, dst reflect.Value) error {
 	return nil
 }
 
-func unmarshalStruct(m map[string]any, dst reflect.Value) error {
+func unmarshalStruct(format Format, m map[string]any, dst reflect.Value) error {
 	fields := collectStructFields(dst.Type())
 	for key, val := range m {
 		fi, ok := fields[key]
@@ -377,7 +385,7 @@ func unmarshalStruct(m map[string]any, dst reflect.Value) error {
 			continue
 		}
 		fv := fieldByIndex(dst, fi.index)
-		if err := unmarshalValue(val, fv); err != nil {
+		if err := unmarshalValue(format, val, fv); err != nil {
 			return fmt.Errorf("field %s: %w", key, err)
 		}
 	}
@@ -402,8 +410,12 @@ func collectFields(t reflect.Type, path []int, fields map[string]fieldInfo) {
 		if !f.IsExported() {
 			continue
 		}
+		name, opts := parseTag(f)
+		if name == "-" {
+			continue
+		}
 		idx := append(append([]int(nil), path...), i)
-		if f.Anonymous {
+		if f.Anonymous && !opts.named {
 			ft := f.Type
 			for ft.Kind() == reflect.Ptr {
 				ft = ft.Elem()
@@ -412,10 +424,6 @@ func collectFields(t reflect.Type, path []int, fields map[string]fieldInfo) {
 				collectFields(ft, idx, fields)
 				continue
 			}
-		}
-		name, _ := parseTag(f)
-		if name == "-" {
-			continue
 		}
 		if _, exists := fields[name]; !exists {
 			fields[name] = fieldInfo{index: idx}
@@ -438,7 +446,7 @@ func fieldByIndex(v reflect.Value, index []int) reflect.Value {
 	return v
 }
 
-func unmarshalMap(m map[string]any, dst reflect.Value) error {
+func unmarshalMap(format Format, m map[string]any, dst reflect.Value) error {
 	if dst.Type().Key().Kind() != reflect.String {
 		return fmt.Errorf("map key must be string, got %s", dst.Type().Key())
 	}
@@ -448,18 +456,26 @@ func unmarshalMap(m map[string]any, dst reflect.Value) error {
 	elemType := dst.Type().Elem()
 	for key, val := range m {
 		elem := reflect.New(elemType).Elem()
-		if err := unmarshalValue(val, elem); err != nil {
+		if err := unmarshalValue(format, val, elem); err != nil {
 			return fmt.Errorf("map key %s: %w", key, err)
 		}
-		dst.SetMapIndex(reflect.ValueOf(key), elem)
+		dst.SetMapIndex(reflect.ValueOf(key).Convert(dst.Type().Key()), elem)
 	}
 	return nil
 }
 
-func unmarshalSlice(src any, dst reflect.Value) error {
+func unmarshalSlice(format Format, src any, dst reflect.Value) error {
 	// []byte ← []byte (data)
 	if dst.Type().Elem().Kind() == reflect.Uint8 {
 		if b, ok := src.([]byte); ok {
+			dst.SetBytes(b)
+			return nil
+		}
+		if text, ok := src.(string); ok && format == FormatJSON {
+			b, err := base64.StdEncoding.DecodeString(text)
+			if err != nil {
+				return err
+			}
 			dst.SetBytes(b)
 			return nil
 		}
@@ -473,7 +489,7 @@ func unmarshalSlice(src any, dst reflect.Value) error {
 
 	slice := reflect.MakeSlice(dst.Type(), len(arr), len(arr))
 	for i, val := range arr {
-		if err := unmarshalValue(val, slice.Index(i)); err != nil {
+		if err := unmarshalValue(format, val, slice.Index(i)); err != nil {
 			return fmt.Errorf("index %d: %w", i, err)
 		}
 	}
