@@ -8,6 +8,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/tmc/apple/x/duplexaudio"
 )
@@ -112,7 +114,7 @@ func (c *BargeInController) HandleAudio(samples []float32) (BargeInEvent, bool) 
 		return BargeInEvent{}, false
 	}
 	rms := RMS(samples)
-	if rms < c.energy {
+	if !(rms >= c.energy) || math.IsInf(float64(rms), 0) {
 		return BargeInEvent{}, false
 	}
 	if !c.allowTrigger() {
@@ -155,6 +157,9 @@ func (c *BargeInController) FeedCapture(ctx context.Context, chunkSize int, onBa
 	defer ticker.Stop()
 
 	for {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		n := c.eng.ReadCapture(buf)
 		if n > 0 {
 			chunk := buf[:n]
@@ -210,15 +215,15 @@ func containsWordOrPhrase(text, phrase string) bool {
 		}
 		start := idx + pos
 		end := start + len(phrase)
-		leftOK := start == 0 || !isASCIIAlphaNum(text[start-1])
-		rightOK := end == len(text) || !isASCIIAlphaNum(text[end])
-		if leftOK && rightOK {
+		left, _ := utf8.DecodeLastRuneInString(text[:start])
+		right, _ := utf8.DecodeRuneInString(text[end:])
+		if !isWordRune(left) && !isWordRune(right) {
 			return true
 		}
 		idx = start + 1
 	}
 }
 
-func isASCIIAlphaNum(b byte) bool {
-	return (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9')
+func isWordRune(r rune) bool {
+	return unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsMark(r)
 }
