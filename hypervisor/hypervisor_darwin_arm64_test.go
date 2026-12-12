@@ -12,7 +12,12 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/hypervisor"
+	"github.com/tmc/apple/x/appletest"
 )
+
+func TestMain(m *testing.M) {
+	appletest.RunWithEntitlements(m, appletest.Hypervisor)
+}
 
 func requireHypervisorVM(t *testing.T) {
 	t.Helper()
