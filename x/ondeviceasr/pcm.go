@@ -65,18 +65,25 @@ func Float32FromPCMBuffer(buf avfaudio.AVAudioPCMBuffer) ([]float32, float64, er
 	if format := buf.Format(); format != nil && format.GetID() != 0 {
 		rate = format.SampleRate()
 	}
-	src := unsafe.Slice((*float32)(*chPtrs), n)
+	stride := int(buf.Stride())
+	if stride < 1 {
+		return nil, 0, fmt.Errorf("ondeviceasr: invalid PCM stride %d", stride)
+	}
+	src := unsafe.Slice((*float32)(*chPtrs), n*stride)
 	out := make([]float32, n)
-	copy(out, src)
+	if stride == 1 {
+		copy(out, src)
+	} else {
+		for i := range out {
+			out[i] = src[i*stride]
+		}
+	}
 	return out, rate, nil
 }
 
 // WritePCM16WAV writes mono float32 samples in [-1, 1] to path as a standard
 // 16-bit signed little-endian PCM RIFF/WAVE file.
 func WritePCM16WAV(path string, sampleRate int, samples []float32) error {
-	if sampleRate <= 0 {
-		return fmt.Errorf("ondeviceasr: invalid WAV sample rate %d", sampleRate)
-	}
 	if len(samples) == 0 {
 		return ErrEmptyAudio
 	}
@@ -86,6 +93,9 @@ func WritePCM16WAV(path string, sampleRate int, samples []float32) error {
 		bitsPerSample = 16
 		bytesPerFrame = numChannels * (bitsPerSample / 8)
 	)
+	if sampleRate <= 0 || sampleRate > math.MaxUint32/bytesPerFrame {
+		return fmt.Errorf("ondeviceasr: invalid WAV sample rate %d", sampleRate)
+	}
 	dataSize := len(samples) * bytesPerFrame
 	if dataSize > math.MaxUint32-36 {
 		return fmt.Errorf("ondeviceasr: audio too large for WAV (%d bytes)", dataSize)
@@ -183,6 +193,12 @@ func ReadPCM16WAV(path string) ([]float32, int, error) {
 	}
 
 	frameBytes := int(numChannels) * 2
+	if sampleRate == 0 {
+		return nil, 0, fmt.Errorf("ondeviceasr: zero WAV sample rate")
+	}
+	if len(pcmData)%frameBytes != 0 {
+		return nil, 0, fmt.Errorf("ondeviceasr: incomplete WAV frame")
+	}
 	frames := len(pcmData) / frameBytes
 	if frames == 0 {
 		return nil, 0, ErrEmptyAudio
