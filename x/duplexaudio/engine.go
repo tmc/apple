@@ -161,13 +161,13 @@ type Engine struct {
 	liveInputScratch []float32
 
 	// Atomic metrics & barge-in coordination (safe for RT callbacks).
-	renderCallbacks    atomic.Uint64
-	bargeInReqSeq      atomic.Uint64
-	bargeInAckSeq      atomic.Uint64
-	bargeInCount       atomic.Uint64
-	lastBargeInNanos   atomic.Int64
-	maxBargeInNanos    atomic.Int64
-	runningFlag        atomic.Bool
+	renderCallbacks  atomic.Uint64
+	bargeInReqSeq    atomic.Uint64
+	bargeInAckSeq    atomic.Uint64
+	bargeInCount     atomic.Uint64
+	lastBargeInNanos atomic.Int64
+	maxBargeInNanos  atomic.Int64
+	runningFlag      atomic.Bool
 }
 
 // NewEngine creates a full-duplex audio [Engine] with the given configuration.
@@ -250,6 +250,7 @@ func (e *Engine) Start(ctx context.Context) error {
 
 func (e *Engine) runLoopback(ctx context.Context, done chan struct{}) {
 	defer close(done)
+	defer e.runningFlag.Store(false)
 
 	loop := func(ctx context.Context) error {
 		sliceSamples := e.cfg.FrameSize * e.cfg.Channels
@@ -414,46 +415,40 @@ func (e *Engine) Stats() EngineStats {
 // Stop halts audio processing without closing the engine. Stop is idempotent.
 func (e *Engine) Stop() error {
 	e.mu.Lock()
+	defer e.mu.Unlock()
+	e.stopLocked()
+	return nil
+}
+
+// Keep the lifecycle lock until the worker has stopped using the rings and
+// workgroup. The render loop never acquires mu.
+func (e *Engine) stopLocked() {
 	if !e.started {
-		e.mu.Unlock()
-		return nil
+		return
 	}
 	e.started = false
 	e.runningFlag.Store(false)
-	cancel := e.cancel
-	done := e.loopDone
-	e.cancel = nil
-	e.loopDone = nil
-	mode := e.activeMode
-	wg := e.wg
-	e.wg = nil
-	e.workgroupActive = false
-
-	if mode == ModeLive {
+	if e.activeMode == ModeLive {
 		e.stopLiveAudioUnit()
+	} else {
+		e.cancel()
+		<-e.loopDone
+		e.cancel = nil
+		e.loopDone = nil
 	}
-	e.mu.Unlock()
-
-	if cancel != nil {
-		cancel()
+	if e.wg != nil {
+		_ = e.wg.Close()
+		e.wg = nil
+		e.workgroupActive = false
 	}
-	if done != nil {
-		<-done
-	}
-	if wg != nil {
-		_ = wg.Close()
-	}
-	return nil
 }
 
 // Close stops audio processing and marks the engine as closed. Close is
 // idempotent.
 func (e *Engine) Close() error {
-	if err := e.Stop(); err != nil {
-		return err
-	}
 	e.mu.Lock()
+	defer e.mu.Unlock()
 	e.closed = true
-	e.mu.Unlock()
+	e.stopLocked()
 	return nil
 }
