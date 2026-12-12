@@ -293,14 +293,19 @@ func deviceChannels(id uint32, scope uint32) int {
 		MElement:  uint32(coreaudio.KAudioObjectPropertyElementMain),
 	}
 	var size uint32
-	if rc := coreaudio.AudioObjectGetPropertyDataSize(id, &addr, 0, nil, &size); rc != 0 || size == 0 {
+	if rc := coreaudio.AudioObjectGetPropertyDataSize(id, &addr, 0, nil, &size); rc != 0 || size < 4 {
 		return 0
 	}
-	raw := make([]byte, size)
-	if rc := coreaudio.AudioObjectGetPropertyData(id, &addr, 0, nil, &size, unsafe.Pointer(&raw[0])); rc != 0 {
+	minBytes := unsafe.Sizeof(coreaudiotypes.AudioBufferList{})
+	allocBytes := max(uintptr(size), minBytes)
+	words := make([]uint64, (allocBytes+7)/8)
+	if rc := coreaudio.AudioObjectGetPropertyData(id, &addr, 0, nil, &size, unsafe.Pointer(&words[0])); rc != 0 {
 		return 0
 	}
-	list := (*coreaudiotypes.AudioBufferList)(unsafe.Pointer(&raw[0]))
+	list := (*coreaudiotypes.AudioBufferList)(unsafe.Pointer(&words[0]))
+	if list.MNumberBuffers == 0 {
+		return 0
+	}
 	bufs := unsafe.Slice(&list.MBuffers[0], int(list.MNumberBuffers))
 	total := 0
 	for i := range bufs {
