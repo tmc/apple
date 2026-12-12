@@ -4,6 +4,7 @@
 package anetest
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -13,6 +14,13 @@ import (
 
 // Run serializes m with ANE tests in other package test binaries.
 func Run(m *testing.M) {
+	// The coordinator holds the lock for the entire fuzz run. Its worker
+	// subprocesses must not wait for that same lock.
+	flag.Parse()
+	if worker := flag.Lookup("test.fuzzworker"); worker != nil && worker.Value.String() == "true" {
+		os.Exit(m.Run())
+	}
+
 	f, err := lock()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "ane test lock: %v\n", err)
