@@ -149,12 +149,15 @@ func normalizeJSON(v any) (any, error) {
 		}
 	case json.Number:
 		// Parse integers directly so a float64 round trip cannot change them.
-		if !strings.ContainsAny(string(val), ".eE") {
+		if val != "-0" && !strings.ContainsAny(string(val), ".eE") {
 			return val.Int64()
 		}
 		f, err := val.Float64()
 		if err != nil {
 			return nil, err
+		}
+		if f == 0 && math.Signbit(f) {
+			return f, nil
 		}
 		if f == math.Trunc(f) && f >= -0x1p63 && f < 0x1p63 {
 			return int64(f), nil
@@ -714,7 +717,12 @@ func convertForJSON(v any) any {
 		return base64.StdEncoding.EncodeToString(val)
 	case time.Time:
 		return val.UTC().Format(time.RFC3339Nano)
-	case int64:
+	case float64:
+		// JSON uses integer notation for some floats outside the int64
+		// range. Use an exponent so the reader recognizes them as reals.
+		if (val >= 0x1p63 || val <= -0x1p63) && !math.IsInf(val, 0) {
+			return json.Number(strconv.FormatFloat(val, 'e', -1, 64))
+		}
 		return val
 	case UID:
 		return uint64(val)

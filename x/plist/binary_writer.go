@@ -70,15 +70,21 @@ func (w *binaryWriter) addObject(v any) int {
 
 	default:
 		// Deduplicate hashable scalar values.
+		key := v
+		if f, ok := v.(float64); ok {
+			// Go compares +0 and -0 equal, but the plist stores their sign.
+			type floatKey uint64
+			key = floatKey(math.Float64bits(f))
+		}
 		if isHashable(v) {
-			if idx, ok := w.scalarIndex[v]; ok {
+			if idx, ok := w.scalarIndex[key]; ok {
 				return idx
 			}
 		}
 		idx := len(w.objects)
 		w.objects = append(w.objects, bpObject{kind: 's', value: v})
 		if isHashable(v) {
-			w.scalarIndex[v] = idx
+			w.scalarIndex[key] = idx
 		}
 		return idx
 	}
