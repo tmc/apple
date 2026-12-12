@@ -8,6 +8,7 @@ import (
 	"runtime"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/tmc/apple/x/workgroup"
 )
@@ -330,4 +331,129 @@ func TestRunPinnedPanicCleanup(t *testing.T) {
 	if err := g.Leave(tok); err != nil {
 		t.Fatalf("Leave() failed: %v", err)
 	}
+}
+
+func TestPerfLevels(t *testing.T) {
+	levels := workgroup.PerfLevels()
+	if len(levels) == 0 {
+		t.Fatal("PerfLevels() returned empty slice")
+	}
+	var totalLogical int
+	for _, l := range levels {
+		if l.PhysicalCPU <= 0 || l.LogicalCPU <= 0 {
+			t.Errorf("invalid perf level %+v", l)
+		}
+		totalLogical += l.LogicalCPU
+	}
+	if totalLogical != runtime.NumCPU() {
+		t.Errorf("sum of LogicalCPU = %d, want runtime.NumCPU() = %d", totalLogical, runtime.NumCPU())
+	}
+
+	pCores := workgroup.PerformanceCores()
+	if pCores <= 0 {
+		t.Errorf("PerformanceCores() = %d, want > 0", pCores)
+	}
+	eCores := workgroup.EfficiencyCores()
+	if runtime.GOARCH == "arm64" && eCores < 0 {
+		t.Errorf("EfficiencyCores() = %d, want >= 0", eCores)
+	}
+	t.Logf("perf levels: %+v (P=%d, E=%d)", levels, pCores, eCores)
+}
+
+func TestRunPinnedPriority(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
+	if err := workgroup.SetThreadQoS(workgroup.Default, 0); err != nil {
+		t.Fatalf("SetThreadQoS(Default) failed: %v", err)
+	}
+
+	var insideClass workgroup.QoSClass
+	var insideRel int
+	err := workgroup.RunPinnedPriority(context.Background(), workgroup.UserInitiated, -5, nil, func(ctx context.Context) error {
+		var err error
+		insideClass, insideRel, err = workgroup.CurrentThreadQoS()
+		return err
+	})
+	if err != nil {
+		t.Fatalf("RunPinnedPriority() failed: %v", err)
+	}
+	if insideClass != workgroup.UserInitiated || insideRel != -5 {
+		t.Errorf("inside RunPinnedPriority = (%s, %d), want (UserInitiated, -5)", insideClass, insideRel)
+	}
+
+	afterClass, afterRel, err := workgroup.CurrentThreadQoS()
+	if err != nil {
+		t.Fatalf("CurrentThreadQoS() after RunPinnedPriority failed: %v", err)
+	}
+	if afterClass != workgroup.Default || afterRel != 0 {
+		t.Errorf("after RunPinnedPriority = (%s, %d), want (Default, 0)", afterClass, afterRel)
+	}
+
+	if err := workgroup.RunPinnedPriority(context.Background(), workgroup.UserInitiated, 1, nil, func(context.Context) error {
+		return nil
+	}); err == nil {
+		t.Error("RunPinnedPriority with relPriority=1 succeeded, want error")
+	}
+}
+
+func TestThreadTimeConstraint(t *testing.T) {
+	t.Run("ValidationErrors", func(t *testing.T) {
+		tests := []struct {
+			name string
+			tc   workgroup.TimeConstraint
+		}{
+			{"NegativePeriod", workgroup.TimeConstraint{Period: -time.Millisecond, Computation: time.Millisecond, Constraint: 2 * time.Millisecond}},
+			{"ZeroComputation", workgroup.TimeConstraint{Period: 10 * time.Millisecond, Computation: 0, Constraint: 5 * time.Millisecond}},
+			{"ConstraintLessThanComputation", workgroup.TimeConstraint{Period: 10 * time.Millisecond, Computation: 5 * time.Millisecond, Constraint: 2 * time.Millisecond}},
+		}
+		for _, tt := range tests {
+			t.Run(tt.name, func(t *testing.T) {
+				if err := workgroup.SetThreadTimeConstraint(tt.tc); err == nil {
+					t.Errorf("SetThreadTimeConstraint(%+v) succeeded, want error", tt.tc)
+				}
+			})
+		}
+	})
+
+	t.Run("RunTimeConstrained", func(t *testing.T) {
+		g, err := workgroup.New("test.workgroup.rt")
+		if err != nil {
+			t.Fatalf("New() failed: %v", err)
+		}
+		defer g.Close()
+
+		tc := workgroup.TimeConstraint{
+			Period:      10 * time.Millisecond,
+			Computation: 1 * time.Millisecond,
+			Constraint:  5 * time.Millisecond,
+			Preemptible: true,
+		}
+		ran := false
+		err = workgroup.RunTimeConstrained(context.Background(), tc, g, func(ctx context.Context) error {
+			ran = true
+			return nil
+		})
+		if err != nil {
+			t.Fatalf("RunTimeConstrained() failed: %v", err)
+		}
+		if !ran {
+			t.Error("RunTimeConstrained did not invoke fn")
+		}
+	})
+
+	t.Run("CanceledContext", func(t *testing.T) {
+		ctx, cancel := context.WithCancel(context.Background())
+		cancel()
+		err := workgroup.RunTimeConstrained(ctx, workgroup.TimeConstraint{
+			Computation: time.Millisecond,
+			Constraint:  2 * time.Millisecond,
+		}, nil, func(context.Context) error {
+			t.Error("fn should not run on canceled context")
+			return nil
+		})
+		if !errors.Is(err, context.Canceled) {
+			t.Errorf("RunTimeConstrained(canceled) = %v, want context.Canceled", err)
+		}
+	})
 }

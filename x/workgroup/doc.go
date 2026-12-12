@@ -4,12 +4,17 @@
 // parallel workloads and pthread QoS class pinning on Apple Silicon.
 //
 // On Apple Silicon, macOS schedules threads onto performance (P) or efficiency
-// (E) cores based on their requested [QoSClass] and [Group] membership.
+// (E) cores based on their requested [QoSClass] and [Group] membership. Use
+// [PerformanceCores], [EfficiencyCores], and [PerfLevels] to size worker pools
+// to the host's core topology. For deadline-driven real-time threads, use
+// [RunTimeConstrained] or [SetThreadTimeConstraint].
+//
 // Because Go multiplexes goroutines onto OS threads, callers that use
-// [SetThreadQoS] or [Group.Join] directly must pin the goroutine with
-// [runtime.LockOSThread] and undo the change before calling
-// [runtime.UnlockOSThread]. [RunPinned] handles locking, QoS set/restore,
-// workgroup join/leave, and panic-safe cleanup automatically.
+// [SetThreadQoS], [SetThreadTimeConstraint], or [Group.Join] directly must pin
+// the goroutine with [runtime.LockOSThread] and undo the change before calling
+// [runtime.UnlockOSThread]. [RunPinned], [RunPinnedPriority], and
+// [RunTimeConstrained] handle locking, policy set/restore, workgroup
+// join/leave, and panic-safe cleanup automatically.
 //
 // The zero value of [Group] is not usable; create one with [New].
 //

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"log"
 	"runtime"
+	"time"
 
 	"github.com/tmc/apple/x/workgroup"
 )
@@ -72,4 +73,38 @@ func ExampleSetThreadQoS() {
 	fmt.Println(got)
 	// Output:
 	// UserInitiated
+}
+
+func ExampleRunPinnedPriority() {
+	err := workgroup.RunPinnedPriority(context.Background(), workgroup.UserInitiated, -3, nil, func(ctx context.Context) error {
+		qos, rel, err := workgroup.CurrentThreadQoS()
+		if err != nil {
+			return err
+		}
+		fmt.Println(qos, rel)
+		return nil
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Output:
+	// UserInitiated -3
+}
+
+func ExampleRunTimeConstrained() {
+	tc := workgroup.TimeConstraint{
+		Period:      10 * time.Millisecond,
+		Computation: 1 * time.Millisecond,
+		Constraint:  5 * time.Millisecond,
+		Preemptible: true,
+	}
+	err := workgroup.RunTimeConstrained(context.Background(), tc, nil, func(ctx context.Context) error {
+		fmt.Println("ok")
+		return nil
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Output:
+	// ok
 }

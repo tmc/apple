@@ -19,8 +19,12 @@ var (
 	symsErr  error
 
 	fnPthreadSelf            func() uintptr
+	fnPthreadMachThreadNP    func(thread uintptr) uint32
 	fnPthreadSetQoSClassSelf func(qosClass uint32, relPriority int32) int32
 	fnPthreadGetQoSClass     func(thread uintptr, qosClass *uint32, relPriority *int32) int32
+
+	fnMachTimebaseInfo func(info unsafe.Pointer) int32
+	fnThreadPolicySet  func(thread uint32, flavor uint32, policyInfo unsafe.Pointer, count uint32) int32
 
 	fnWorkgroupParallelCreate     func(name *byte, attr unsafe.Pointer) uintptr
 	fnWorkgroupJoin               func(wg uintptr, token unsafe.Pointer) int32
@@ -49,8 +53,12 @@ func loadSymbols() error {
 		}
 
 		bind(&fnPthreadSelf, "pthread_self")
+		bind(&fnPthreadMachThreadNP, "pthread_mach_thread_np")
 		bind(&fnPthreadSetQoSClassSelf, "pthread_set_qos_class_self_np")
 		bind(&fnPthreadGetQoSClass, "pthread_get_qos_class_np")
+
+		bind(&fnMachTimebaseInfo, "mach_timebase_info")
+		bind(&fnThreadPolicySet, "thread_policy_set")
 
 		bind(&fnWorkgroupParallelCreate, "os_workgroup_parallel_create")
 		bind(&fnWorkgroupJoin, "os_workgroup_join")
