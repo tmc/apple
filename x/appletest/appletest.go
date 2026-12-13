@@ -1,31 +1,16 @@
 package appletest
 
-import (
-	"bytes"
-	"encoding/xml"
-)
+import "github.com/tmc/apple/entitlements"
 
 // Common macOS entitlements that work with ad-hoc signing.
+// Additional constants are available in package [entitlements].
 const (
-	Hypervisor     = "com.apple.security.hypervisor"
-	Virtualization = "com.apple.security.virtualization"
+	Hypervisor     = entitlements.Hypervisor
+	Virtualization = entitlements.Virtualization
 )
 
 // Plist returns an XML entitlements property list enabling every key in
-// entitlements as <true/>.
-func Plist(entitlements ...string) []byte {
-	var buf bytes.Buffer
-	buf.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
-	buf.WriteString(`<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">` + "\n")
-	buf.WriteString(`<plist version="1.0">` + "\n<dict>\n")
-	for _, key := range entitlements {
-		if key == "" {
-			continue
-		}
-		buf.WriteString("\t<key>")
-		_ = xml.EscapeText(&buf, []byte(key))
-		buf.WriteString("</key>\n\t<true/>\n")
-	}
-	buf.WriteString("</dict>\n</plist>\n")
-	return buf.Bytes()
+// keys as <true/>.
+func Plist(keys ...string) []byte {
+	return entitlements.Plist(keys...)
 }
