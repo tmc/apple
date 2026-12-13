@@ -84,18 +84,18 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.web-browser-engine.restrict.notifyd
 	WebBrowserEngineRestrictNotifyd = "com.apple.developer.web-browser-engine.restrict.notifyd"
-	// WebBrowserEngineWebcontent: An entitlement that grants an alternative browser engine’s extension the ability to manage web content.
+	// WebBrowserEngineWebContent: An entitlement that grants an alternative browser engine’s extension the ability to manage web content.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.web-browser-engine.webcontent
-	WebBrowserEngineWebcontent = "com.apple.developer.web-browser-engine.webcontent"
+	WebBrowserEngineWebContent = "com.apple.developer.web-browser-engine.webcontent"
 )
 
 // App Clips entitlements.
 const (
-	// AssociatedAppclipAppIdentifiers: A list of App Clip identifiers for an app with exactly one entry.
+	// AssociatedAppClipAppIdentifiers: A list of App Clip identifiers for an app with exactly one entry.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.associated-appclip-app-identifiers
-	AssociatedAppclipAppIdentifiers = "com.apple.developer.associated-appclip-app-identifiers"
+	AssociatedAppClipAppIdentifiers = "com.apple.developer.associated-appclip-app-identifiers"
 	// OnDemandInstallCapable: A Boolean value that indicates whether a bundle represents an App Clip.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.on-demand-install-capable
@@ -144,18 +144,18 @@ const (
 
 // Authentication entitlements.
 const (
-	// Applesignin: An entitlement that lets your app use Sign in with Apple.
+	// AppleSignIn: An entitlement that lets your app use Sign in with Apple.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.applesignin
-	Applesignin = "com.apple.developer.applesignin"
+	AppleSignIn = "com.apple.developer.applesignin"
 	// AuthenticationServicesAccountCreationRequiresPhoneNumber: A Boolean value that indicates whether an app requires someone to provide a phone number to create an account.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.authentication-services.account-creation-requires-phone-number
 	AuthenticationServicesAccountCreationRequiresPhoneNumber = "com.apple.developer.authentication-services.account-creation-requires-phone-number"
-	// AuthenticationServicesAutofillCredentialProvider: A Boolean value that indicates whether the app may, with user permission, provide user names and passwords for AutoFill in Safari and other apps.
+	// AuthenticationServicesAutoFillCredentialProvider: A Boolean value that indicates whether the app may, with user permission, provide user names and passwords for AutoFill in Safari and other apps.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.authentication-services.autofill-credential-provider
-	AuthenticationServicesAutofillCredentialProvider = "com.apple.developer.authentication-services.autofill-credential-provider"
+	AuthenticationServicesAutoFillCredentialProvider = "com.apple.developer.authentication-services.autofill-credential-provider"
 )
 
 // Automation entitlements.
@@ -188,54 +188,54 @@ const (
 
 // CarPlay entitlements.
 const (
-	// CarplayAudio: A Boolean value that indicates whether the CarPlay app plays audio.
+	// CarPlayAudio: A Boolean value that indicates whether the CarPlay app plays audio.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-audio
-	CarplayAudio = "com.apple.developer.carplay-audio"
-	// CarplayCharging: A Boolean value that indicates whether the CarPlay app provides details about nearby charging facilities.
+	CarPlayAudio = "com.apple.developer.carplay-audio"
+	// CarPlayCharging: A Boolean value that indicates whether the CarPlay app provides details about nearby charging facilities.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-charging
-	CarplayCharging = "com.apple.developer.carplay-charging"
-	// CarplayCommunication: A Boolean value that indicates whether the CarPlay app offers SiriKit messaging or VoIP calling services.
+	CarPlayCharging = "com.apple.developer.carplay-charging"
+	// CarPlayCommunication: A Boolean value that indicates whether the CarPlay app offers SiriKit messaging or VoIP calling services.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-communication
-	CarplayCommunication = "com.apple.developer.carplay-communication"
-	// CarplayDrivingTask: A Boolean value that indicates whether the CarPlay app helps people perform driving-related tasks.
+	CarPlayCommunication = "com.apple.developer.carplay-communication"
+	// CarPlayDrivingTask: A Boolean value that indicates whether the CarPlay app helps people perform driving-related tasks.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-driving-task
-	CarplayDrivingTask = "com.apple.developer.carplay-driving-task"
-	// CarplayFueling: A Boolean value that indicates whether the CarPlay app provides details about nearby fueling stations.
+	CarPlayDrivingTask = "com.apple.developer.carplay-driving-task"
+	// CarPlayFueling: A Boolean value that indicates whether the CarPlay app provides details about nearby fueling stations.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-fueling
-	CarplayFueling = "com.apple.developer.carplay-fueling"
-	// CarplayMaps: A Boolean value that indicates whether the CarPlay app provides turn-by-turn directions.
+	CarPlayFueling = "com.apple.developer.carplay-fueling"
+	// CarPlayMaps: A Boolean value that indicates whether the CarPlay app provides turn-by-turn directions.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-maps
-	CarplayMaps = "com.apple.developer.carplay-maps"
-	// CarplayMessaging is the "com.apple.developer.carplay-messaging" entitlement key.
+	CarPlayMaps = "com.apple.developer.carplay-maps"
+	// CarPlayMessaging is the "com.apple.developer.carplay-messaging" entitlement key.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-messaging
-	CarplayMessaging = "com.apple.developer.carplay-messaging"
-	// CarplayParking: A Boolean value that indicates whether the CarPlay app provides details about nearby parking facilities.
+	CarPlayMessaging = "com.apple.developer.carplay-messaging"
+	// CarPlayParking: A Boolean value that indicates whether the CarPlay app provides details about nearby parking facilities.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-parking
-	CarplayParking = "com.apple.developer.carplay-parking"
-	// CarplayPublicSafety: A Boolean value that indicates whether the CarPlay app offers public safety information while driving.
+	CarPlayParking = "com.apple.developer.carplay-parking"
+	// CarPlayPublicSafety: A Boolean value that indicates whether the CarPlay app offers public safety information while driving.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-public-safety
-	CarplayPublicSafety = "com.apple.developer.carplay-public-safety"
-	// CarplayQuickOrdering: A Boolean value that indicates whether the CarPlay app helps someone order food for pickup.
+	CarPlayPublicSafety = "com.apple.developer.carplay-public-safety"
+	// CarPlayQuickOrdering: A Boolean value that indicates whether the CarPlay app helps someone order food for pickup.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-quick-ordering
-	CarplayQuickOrdering = "com.apple.developer.carplay-quick-ordering"
-	// CarplayVideo: A Boolean value that indicates whether the CarPlay app plays video content.
+	CarPlayQuickOrdering = "com.apple.developer.carplay-quick-ordering"
+	// CarPlayVideo: A Boolean value that indicates whether the CarPlay app plays video content.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-video
-	CarplayVideo = "com.apple.developer.carplay-video"
-	// CarplayVoiceBasedConversation: A Boolean value that indicates whether the CarPlay app respond to questions or requests and perform actions.
+	CarPlayVideo = "com.apple.developer.carplay-video"
+	// CarPlayVoiceBasedConversation: A Boolean value that indicates whether the CarPlay app respond to questions or requests and perform actions.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-voice-based-conversation
-	CarplayVoiceBasedConversation = "com.apple.developer.carplay-voice-based-conversation"
+	CarPlayVoiceBasedConversation = "com.apple.developer.carplay-voice-based-conversation"
 	// PlayableContent is the "com.apple.developer.playable-content" entitlement key.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.playable-content
@@ -244,10 +244,10 @@ const (
 
 // CloudKit entitlements.
 const (
-	// IcloudExtendedShareAccess: An array of strings that represent the types of information an app can request about a CloudKit share.
+	// ICloudExtendedShareAccess: An array of strings that represent the types of information an app can request about a CloudKit share.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.icloud-extended-share-access
-	IcloudExtendedShareAccess = "com.apple.developer.icloud-extended-share-access"
+	ICloudExtendedShareAccess = "com.apple.developer.icloud-extended-share-access"
 )
 
 // Contacts entitlements.
@@ -328,46 +328,46 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.print
 	Print = "com.apple.security.print"
-	// Smartcard: A Boolean that indicates whether your app has access to smart card slots and smart cards.
+	// SmartCard: A Boolean that indicates whether your app has access to smart card slots and smart cards.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.smartcard
-	Smartcard = "com.apple.security.smartcard"
+	SmartCard = "com.apple.security.smartcard"
 )
 
 // DriverKit family entitlements entitlements.
 const (
-	// DriverkitFamilyAudio: A Boolean value that indicates whether the device supports audio functionality.
+	// DriverKitFamilyAudio: A Boolean value that indicates whether the device supports audio functionality.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.audio
-	DriverkitFamilyAudio = "com.apple.developer.driverkit.family.audio"
-	// DriverkitFamilyBlockStorageDevice: A Boolean value that indicates whether to match the driver against block storage devices that use custom drivers.
+	DriverKitFamilyAudio = "com.apple.developer.driverkit.family.audio"
+	// DriverKitFamilyBlockStorageDevice: A Boolean value that indicates whether to match the driver against block storage devices that use custom drivers.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.block-storage-device
-	DriverkitFamilyBlockStorageDevice = "com.apple.developer.driverkit.family.block-storage-device"
-	// DriverkitFamilyMIDI: A Boolean value that indicates whether to match the driver against devices that support MIDI.
+	DriverKitFamilyBlockStorageDevice = "com.apple.developer.driverkit.family.block-storage-device"
+	// DriverKitFamilyMIDI: A Boolean value that indicates whether to match the driver against devices that support MIDI.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.midi
-	DriverkitFamilyMIDI = "com.apple.developer.driverkit.family.midi"
-	// DriverkitFamilyNetworking: A Boolean value that indicates whether to match the driver against devices that communicate using networking protocols.
+	DriverKitFamilyMIDI = "com.apple.developer.driverkit.family.midi"
+	// DriverKitFamilyNetworking: A Boolean value that indicates whether to match the driver against devices that communicate using networking protocols.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.networking
-	DriverkitFamilyNetworking = "com.apple.developer.driverkit.family.networking"
-	// DriverkitFamilyScsicontroller: A Boolean value that indicates whether to match the driver against devices with SCSI controllers.
+	DriverKitFamilyNetworking = "com.apple.developer.driverkit.family.networking"
+	// DriverKitFamilySCSIController: A Boolean value that indicates whether to match the driver against devices with SCSI controllers.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.scsicontroller
-	DriverkitFamilyScsicontroller = "com.apple.developer.driverkit.family.scsicontroller"
-	// DriverkitFamilySerial: A Boolean value that indicates whether to match the driver against devices with serial communication interfaces.
+	DriverKitFamilySCSIController = "com.apple.developer.driverkit.family.scsicontroller"
+	// DriverKitFamilySerial: A Boolean value that indicates whether to match the driver against devices with serial communication interfaces.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.serial
-	DriverkitFamilySerial = "com.apple.developer.driverkit.family.serial"
-	// DriverkitTransportPCI: An array of PCI device descriptors that your custom driver supports.
+	DriverKitFamilySerial = "com.apple.developer.driverkit.family.serial"
+	// DriverKitTransportPCI: An array of PCI device descriptors that your custom driver supports.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci
-	DriverkitTransportPCI = "com.apple.developer.driverkit.transport.pci"
-	// DriverkitTransportUSB: An array of dictionaries that identify the USB devices the driver supports.
+	DriverKitTransportPCI = "com.apple.developer.driverkit.transport.pci"
+	// DriverKitTransportUSB: An array of dictionaries that identify the USB devices the driver supports.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb
-	DriverkitTransportUSB = "com.apple.developer.driverkit.transport.usb"
+	DriverKitTransportUSB = "com.apple.developer.driverkit.transport.usb"
 )
 
 // Education entitlements.
@@ -400,54 +400,54 @@ const (
 
 // EnergyKit entitlements.
 const (
-	// Energykit: The entitlement the system requires for an app to use the EnergyKit framework.
+	// EnergyKit: The entitlement the system requires for an app to use the EnergyKit framework.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.energykit
-	Energykit = "com.apple.developer.energykit"
-	// EnergykitLoadeventsExperience: An entitlement that works with the EnergyKit framework to share energy data and usage insights in the Home app.
+	EnergyKit = "com.apple.developer.energykit"
+	// EnergyKitLoadEventsExperience: An entitlement that works with the EnergyKit framework to share energy data and usage insights in the Home app.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.energykit.loadevents-experience
-	EnergykitLoadeventsExperience = "com.apple.developer.energykit.loadevents-experience"
+	EnergyKitLoadEventsExperience = "com.apple.developer.energykit.loadevents-experience"
 )
 
 // Enterprise entitlements.
 const (
+	// ARKitBarcodeDetectionAllow: A Boolean value that indicates whether an app can use ARKit to detect, position, and decode barcode and QR codes.
+	//
+	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.barcode-detection.allow
+	ARKitBarcodeDetectionAllow = "com.apple.developer.arkit.barcode-detection.allow"
+	// ARKitCameraRegionAllow: A Boolean value indicating whether your app may access the camera region.
+	//
+	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.camera-region.allow
+	ARKitCameraRegionAllow = "com.apple.developer.arkit.camera-region.allow"
+	// ARKitMainCameraAccessAllow: A Boolean value that indicates whether an app can use ARKit to access the main cameras on Apple Vision Pro.
+	//
+	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.main-camera-access.allow
+	ARKitMainCameraAccessAllow = "com.apple.developer.arkit.main-camera-access.allow"
+	// ARKitObjectTrackingParameterAdjustmentAllow: A Boolean value that allows an app to use ARKit to track more objects with a higher frequency.
+	//
+	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.object-tracking-parameter-adjustment.allow
+	ARKitObjectTrackingParameterAdjustmentAllow = "com.apple.developer.arkit.object-tracking-parameter-adjustment.allow"
+	// ARKitSharedCoordinateSpaceAllow: A Boolean value indicating whether your app may use a shared coordinate space.
+	//
+	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.shared-coordinate-space.allow
+	ARKitSharedCoordinateSpaceAllow = "com.apple.developer.arkit.shared-coordinate-space.allow"
+	// ARKitVisualFidelityAllow: A Boolean value that indicates whether your app can monitor visual fidelity.
+	//
+	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.visual-fidelity.allow
+	ARKitVisualFidelityAllow = "com.apple.developer.arkit.visual-fidelity.allow"
+	// AVFoundationUVCDeviceAccess: A Boolean value that indicates whether the app can stream USB UVC devices connected to the Developer strap.
+	//
+	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.avfoundation.uvc-device-access
+	AVFoundationUVCDeviceAccess = "com.apple.developer.avfoundation.uvc-device-access"
 	// AppComputeCategory: An entitlement that allows an app to adjust thresholds that balance thermal dissipation and performance against fan noise and other factors.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.app-compute-category
 	AppComputeCategory = "com.apple.developer.app-compute-category"
-	// ArkitBarcodeDetectionAllow: A Boolean value that indicates whether an app can use ARKit to detect, position, and decode barcode and QR codes.
-	//
-	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.barcode-detection.allow
-	ArkitBarcodeDetectionAllow = "com.apple.developer.arkit.barcode-detection.allow"
-	// ArkitCameraRegionAllow: A Boolean value indicating whether your app may access the camera region.
-	//
-	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.camera-region.allow
-	ArkitCameraRegionAllow = "com.apple.developer.arkit.camera-region.allow"
-	// ArkitMainCameraAccessAllow: A Boolean value that indicates whether an app can use ARKit to access the main cameras on Apple Vision Pro.
-	//
-	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.main-camera-access.allow
-	ArkitMainCameraAccessAllow = "com.apple.developer.arkit.main-camera-access.allow"
-	// ArkitObjectTrackingParameterAdjustmentAllow: A Boolean value that allows an app to use ARKit to track more objects with a higher frequency.
-	//
-	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.object-tracking-parameter-adjustment.allow
-	ArkitObjectTrackingParameterAdjustmentAllow = "com.apple.developer.arkit.object-tracking-parameter-adjustment.allow"
-	// ArkitSharedCoordinateSpaceAllow: A Boolean value indicating whether your app may use a shared coordinate space.
-	//
-	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.shared-coordinate-space.allow
-	ArkitSharedCoordinateSpaceAllow = "com.apple.developer.arkit.shared-coordinate-space.allow"
-	// ArkitVisualFidelityAllow: A Boolean value that indicates whether your app can monitor visual fidelity.
-	//
-	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.arkit.visual-fidelity.allow
-	ArkitVisualFidelityAllow = "com.apple.developer.arkit.visual-fidelity.allow"
-	// AvfoundationUvcDeviceAccess: A Boolean value that indicates whether the app can stream USB UVC devices connected to the Developer strap.
-	//
-	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.avfoundation.uvc-device-access
-	AvfoundationUvcDeviceAccess = "com.apple.developer.avfoundation.uvc-device-access"
-	// CoremlNeuralEngineAccess: A Boolean value that indicates whether an app can use the Apple Neural Engine to speed up CoreML.
+	// CoreMLNeuralEngineAccess: A Boolean value that indicates whether an app can use the Apple Neural Engine to speed up CoreML.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.coreml.neural-engine-access
-	CoremlNeuralEngineAccess = "com.apple.developer.coreml.neural-engine-access"
+	CoreMLNeuralEngineAccess = "com.apple.developer.coreml.neural-engine-access"
 	// ProtectedContent: A Boolean value indicating whether the system prohibits capturing your app’s content.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.protected-content
@@ -464,10 +464,10 @@ const (
 
 // Essentials entitlements.
 const (
-	// Driverkit: A Boolean value that indicates whether your extension has permission to run as a user-space driver.
+	// DriverKit: A Boolean value that indicates whether your extension has permission to run as a user-space driver.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit
-	Driverkit = "com.apple.developer.driverkit"
+	DriverKit = "com.apple.developer.driverkit"
 	// SystemExtensionInstall: A Boolean value that indicates whether your app has permission to activate or deactivate system extensions.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.system-extension.install
@@ -488,10 +488,10 @@ const (
 
 // FSKit entitlements.
 const (
-	// FskitFsmodule: An entitlement that indicates an extension provides an FSKit filesystem.
+	// FSKitFSModule: An entitlement that indicates an extension provides an FSKit filesystem.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.fskit.fsmodule
-	FskitFsmodule = "com.apple.developer.fskit.fsmodule"
+	FSKitFSModule = "com.apple.developer.fskit.fsmodule"
 )
 
 // Family controls entitlements.
@@ -508,10 +508,10 @@ const (
 
 // File provider entitlements.
 const (
-	// FileproviderTestingMode: A Boolean value that indicates whether you can place domains in testing mode.
+	// FileProviderTestingMode: A Boolean value that indicates whether you can place domains in testing mode.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.fileprovider.testing-mode
-	FileproviderTestingMode = "com.apple.developer.fileprovider.testing-mode"
+	FileProviderTestingMode = "com.apple.developer.fileprovider.testing-mode"
 )
 
 // Files and media entitlements.
@@ -572,10 +572,10 @@ const (
 
 // FinanceKit entitlements.
 const (
-	// Financekit: An entitlement that allows an app to access financial data in FinanceKit.
+	// FinanceKit: An entitlement that allows an app to access financial data in FinanceKit.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.financekit
-	Financekit = "com.apple.developer.financekit"
+	FinanceKit = "com.apple.developer.financekit"
 )
 
 // Foundation Models entitlements.
@@ -608,10 +608,10 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.hardened-process
 	HardenedProcess = "com.apple.security.hardened-process"
-	// HardenedProcessDYLDRo: An entitlement that marks memory used for internal platform state as read-only.
+	// HardenedProcessDYLDRO: An entitlement that marks memory used for internal platform state as read-only.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.hardened-process.dyld-ro
-	HardenedProcessDYLDRo = "com.apple.security.hardened-process.dyld-ro"
+	HardenedProcessDYLDRO = "com.apple.security.hardened-process.dyld-ro"
 	// HardenedProcessEnhancedSecurityVersion: The entitlement required for an executable to opt in to enhanced security protections.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.hardened-process.enhanced-security-version
@@ -696,26 +696,26 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.health.fall-detection
 	HealthFallDetection = "com.apple.developer.health.fall-detection"
-	// Healthkit: A Boolean value that indicates whether the app may request user authorization to access health and activity data that appears in the Health app.
+	// HealthKit: A Boolean value that indicates whether the app may request user authorization to access health and activity data that appears in the Health app.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.healthkit
-	Healthkit = "com.apple.developer.healthkit"
-	// HealthkitAccess: Health data types that require additional permission.
+	HealthKit = "com.apple.developer.healthkit"
+	// HealthKitAccess: Health data types that require additional permission.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.healthkit.access
-	HealthkitAccess = "com.apple.developer.healthkit.access"
-	// HealthkitBackgroundDelivery: A Boolean value that indicates whether observer queries receive updates while running in the background.
+	HealthKitAccess = "com.apple.developer.healthkit.access"
+	// HealthKitBackgroundDelivery: A Boolean value that indicates whether observer queries receive updates while running in the background.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.healthkit.background-delivery
-	HealthkitBackgroundDelivery = "com.apple.developer.healthkit.background-delivery"
-	// HealthkitRecalibrateEstimates: A Boolean value that determines whether your app can recalibrate the prediction algorithm used to calculate supported sample types.
+	HealthKitBackgroundDelivery = "com.apple.developer.healthkit.background-delivery"
+	// HealthKitRecalibrateEstimates: A Boolean value that determines whether your app can recalibrate the prediction algorithm used to calculate supported sample types.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.healthkit.recalibrate-estimates
-	HealthkitRecalibrateEstimates = "com.apple.developer.healthkit.recalibrate-estimates"
-	// HealthkitResearch: A Boolean value that indicates whether an approved health research app offers only Full Access when it requests HealthKit read access.
+	HealthKitRecalibrateEstimates = "com.apple.developer.healthkit.recalibrate-estimates"
+	// HealthKitResearch: A Boolean value that indicates whether an approved health research app offers only Full Access when it requests HealthKit read access.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.healthkit.research
-	HealthkitResearch = "com.apple.developer.healthkit.research"
+	HealthKitResearch = "com.apple.developer.healthkit.research"
 )
 
 // Home automation entitlements.
@@ -724,10 +724,10 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.home
 	Home = "com.apple.developer.home"
-	// Homekit: A Boolean value that indicates whether users of the app may manage HomeKit-compatible accessories.
+	// HomeKit: A Boolean value that indicates whether users of the app may manage HomeKit-compatible accessories.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.homekit
-	Homekit = "com.apple.developer.homekit"
+	HomeKit = "com.apple.developer.homekit"
 	// MatterAllowSetupPayload: A Boolean value that allows an app to provide an optional Matter Setup payload while setting up a Matter device in an ecosystem.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.matter.allow-setup-payload
@@ -736,22 +736,22 @@ const (
 
 // Human Interface Device Drivers entitlements.
 const (
-	// DriverkitFamilyHIDDevice: A Boolean value that indicates whether the driver provides a HID-related service to the system.
+	// DriverKitFamilyHIDDevice: A Boolean value that indicates whether the driver provides a HID-related service to the system.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.hid.device
-	DriverkitFamilyHIDDevice = "com.apple.developer.driverkit.family.hid.device"
-	// DriverkitFamilyHIDEventservice: A Boolean value that indicates whether the driver provides a HID-related event service to the system.
+	DriverKitFamilyHIDDevice = "com.apple.developer.driverkit.family.hid.device"
+	// DriverKitFamilyHIDEventService: A Boolean value that indicates whether the driver provides a HID-related event service to the system.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.hid.eventservice
-	DriverkitFamilyHIDEventservice = "com.apple.developer.driverkit.family.hid.eventservice"
-	// DriverkitFamilyHIDVirtualDevice: An entitlement that lets an app create and manage virtual HID devices.
+	DriverKitFamilyHIDEventService = "com.apple.developer.driverkit.family.hid.eventservice"
+	// DriverKitFamilyHIDVirtualDevice: An entitlement that lets an app create and manage virtual HID devices.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.family.hid.virtual.device
-	DriverkitFamilyHIDVirtualDevice = "com.apple.developer.driverkit.family.hid.virtual.device"
-	// DriverkitTransportHID: A Boolean value that indicates whether the driver communicates with human interface devices.
+	DriverKitFamilyHIDVirtualDevice = "com.apple.developer.driverkit.family.hid.virtual.device"
+	// DriverKitTransportHID: A Boolean value that indicates whether the driver communicates with human interface devices.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.hid
-	DriverkitTransportHID = "com.apple.developer.driverkit.transport.hid"
+	DriverKitTransportHID = "com.apple.developer.driverkit.transport.hid"
 	// HIDVirtualDevice: A Boolean value that indicates whether the driver creates a virtual HID device.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.hid.virtual.device
@@ -832,14 +832,14 @@ const (
 
 // Media entitlements.
 const (
-	// AvfoundationMultitaskingCameraAccess: A Boolean value that indicates whether an app may continue using the camera at the same time as another foreground app.
+	// AVFoundationMultitaskingCameraAccess: A Boolean value that indicates whether an app may continue using the camera at the same time as another foreground app.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.avfoundation.multitasking-camera-access
-	AvfoundationMultitaskingCameraAccess = "com.apple.developer.avfoundation.multitasking-camera-access"
-	// CoremotionHeadPose: An entitlement that enables someone’s head movement to determine the orientation of spatialized sound output.
+	AVFoundationMultitaskingCameraAccess = "com.apple.developer.avfoundation.multitasking-camera-access"
+	// CoreMotionHeadPose: An entitlement that enables someone’s head movement to determine the orientation of spatialized sound output.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.coremotion.head-pose
-	CoremotionHeadPose = "com.apple.developer.coremotion.head-pose"
+	CoreMotionHeadPose = "com.apple.developer.coremotion.head-pose"
 	// MediaDeviceDiscoveryExtension: An entitlement for an app extension that adds a specific third-party media receiver to a system device-picker UI.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.media-device-discovery-extension
@@ -868,10 +868,10 @@ const (
 
 // MessageUI entitlements.
 const (
-	// UpiDeviceValidation: A Boolean value that indicates whether your app can use UPI device enrollment for NPCI financial transactions.
+	// UPIDeviceValidation: A Boolean value that indicates whether your app can use UPI device enrollment for NPCI financial transactions.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.upi-device-validation
-	UpiDeviceValidation = "com.apple.developer.upi-device-validation"
+	UPIDeviceValidation = "com.apple.developer.upi-device-validation"
 )
 
 // Messages entitlements.
@@ -908,14 +908,14 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.associated-domains
 	AssociatedDomains = "com.apple.developer.associated-domains"
-	// AssociatedDomainsApplinksReadWrite: A Boolean value that indicates whether the app can use universal links.
+	// AssociatedDomainsAppLinksReadWrite: A Boolean value that indicates whether the app can use universal links.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.associated-domains.applinks.read-write
-	AssociatedDomainsApplinksReadWrite = "com.apple.developer.associated-domains.applinks.read-write"
-	// DevicecheckAppattestEnvironment: The environment for an app that uses the App Attest service to validate itself.
+	AssociatedDomainsAppLinksReadWrite = "com.apple.developer.associated-domains.applinks.read-write"
+	// DeviceCheckAppAttestEnvironment: The environment for an app that uses the App Attest service to validate itself.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.devicecheck.appattest-environment
-	DevicecheckAppattestEnvironment = "com.apple.developer.devicecheck.appattest-environment"
+	DeviceCheckAppAttestEnvironment = "com.apple.developer.devicecheck.appattest-environment"
 	// NetworkClient: A Boolean value indicating whether your app may open outgoing network connections.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.network.client
@@ -924,14 +924,14 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.network.server
 	NetworkServer = "com.apple.security.network.server"
+	// NetworkingCarrierConstrainedAppCategory: The key that defines an app’s category for accessing a carrier-provided satellite network.
+	//
+	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.carrier-constrained.appcategory
+	NetworkingCarrierConstrainedAppCategory = "com.apple.developer.networking.carrier-constrained.appcategory"
 	// NetworkingCarrierConstrainedAppOptimized: A Boolean value that indicates whether your app is optimized for a carrier-provided satellite network.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.carrier-constrained.app-optimized
 	NetworkingCarrierConstrainedAppOptimized = "com.apple.developer.networking.carrier-constrained.app-optimized"
-	// NetworkingCarrierConstrainedAppcategory: The key that defines an app’s category for accessing a carrier-provided satellite network.
-	//
-	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.carrier-constrained.appcategory
-	NetworkingCarrierConstrainedAppcategory = "com.apple.developer.networking.carrier-constrained.appcategory"
 	// NetworkingManageThreadNetworkCredentials: A Boolean value that indicates whether the app can use ThreadNetwork.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.manage-thread-network-credentials
@@ -944,14 +944,14 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.networkextension
 	NetworkingNetworkExtension = "com.apple.developer.networking.networkextension"
-	// NetworkingSlicingAppcategory: The key that defines the app category entitlement to enable Cellular Network Slicing.
+	// NetworkingSlicingAppCategory: The key that defines the app category entitlement to enable Cellular Network Slicing.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.slicing.appcategory
-	NetworkingSlicingAppcategory = "com.apple.developer.networking.slicing.appcategory"
-	// NetworkingSlicingTrafficcategory: The key that defines the traffic category entitlement to enable Cellular Network Slicing.
+	NetworkingSlicingAppCategory = "com.apple.developer.networking.slicing.appcategory"
+	// NetworkingSlicingTrafficCategory: The key that defines the traffic category entitlement to enable Cellular Network Slicing.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.slicing.trafficcategory
-	NetworkingSlicingTrafficcategory = "com.apple.developer.networking.slicing.trafficcategory"
+	NetworkingSlicingTrafficCategory = "com.apple.developer.networking.slicing.trafficcategory"
 	// NetworkingVMNet is the "com.apple.developer.networking.vmnet" entitlement key.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.vmnet
@@ -972,22 +972,22 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.aps-environment
 	DeveloperAPSEnvironment = "com.apple.developer.aps-environment"
-	// UsernotificationsCriticalAlerts: An entitlement that permits an app to receive critical alert notifications.
+	// UserNotificationsCriticalAlerts: An entitlement that permits an app to receive critical alert notifications.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.usernotifications.critical-alerts
-	UsernotificationsCriticalAlerts = "com.apple.developer.usernotifications.critical-alerts"
-	// UsernotificationsFiltering: Enable receiving notifications without displaying the notification to the user.
+	UserNotificationsCriticalAlerts = "com.apple.developer.usernotifications.critical-alerts"
+	// UserNotificationsFiltering: Enable receiving notifications without displaying the notification to the user.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.usernotifications.filtering
-	UsernotificationsFiltering = "com.apple.developer.usernotifications.filtering"
+	UserNotificationsFiltering = "com.apple.developer.usernotifications.filtering"
 )
 
 // PassKit entitlements.
 const (
-	// PasskitPassPresentationSuppression: An entitlement that prevents the system from initiating Apple Pay while the app is in the foreground.
+	// PassKitPassPresentationSuppression: An entitlement that prevents the system from initiating Apple Pay while the app is in the foreground.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.passkit.pass-presentation-suppression
-	PasskitPassPresentationSuppression = "com.apple.developer.passkit.pass-presentation-suppression"
+	PassKitPassPresentationSuppression = "com.apple.developer.passkit.pass-presentation-suppression"
 )
 
 // Personal information entitlements.
@@ -1056,18 +1056,18 @@ const (
 
 // Sensitive Content Analysis entitlements.
 const (
-	// SensitivecontentanalysisClient: A code-signing entitlement that enables an app to detect nudity in images and video.
+	// SensitiveContentAnalysisClient: A code-signing entitlement that enables an app to detect nudity in images and video.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.sensitivecontentanalysis.client
-	SensitivecontentanalysisClient = "com.apple.developer.sensitivecontentanalysis.client"
+	SensitiveContentAnalysisClient = "com.apple.developer.sensitivecontentanalysis.client"
 )
 
 // Sensors entitlements.
 const (
-	// SensorkitReaderAllow: The necessary entitlement to access sensor data that’s required by your app’s preapproved research study.
+	// SensorKitReaderAllow: The necessary entitlement to access sensor data that’s required by your app’s preapproved research study.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.sensorkit.reader.allow
-	SensorkitReaderAllow = "com.apple.developer.sensorkit.reader.allow"
+	SensorKitReaderAllow = "com.apple.developer.sensorkit.reader.allow"
 )
 
 // Siri entitlements.
@@ -1080,26 +1080,26 @@ const (
 
 // StoreKit entitlements.
 const (
-	// StorekitCustomPurchaseLinkAllowedRegions: An entitlement that enables a qualifying app to offer external purchases within app or at a website, in specific regions.
+	// StoreKitCustomPurchaseLinkAllowedRegions: An entitlement that enables a qualifying app to offer external purchases within app or at a website, in specific regions.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.storekit.custom-purchase-link.allowed-regions
-	StorekitCustomPurchaseLinkAllowedRegions = "com.apple.developer.storekit.custom-purchase-link.allowed-regions"
-	// StorekitExternalLinkAccount: A Boolean value that indicates whether your app can link to an external website for account creation or management.
+	StoreKitCustomPurchaseLinkAllowedRegions = "com.apple.developer.storekit.custom-purchase-link.allowed-regions"
+	// StoreKitExternalLinkAccount: A Boolean value that indicates whether your app can link to an external website for account creation or management.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.storekit.external-link.account
-	StorekitExternalLinkAccount = "com.apple.developer.storekit.external-link.account"
-	// StorekitExternalPurchase: A Boolean value that indicates whether your app can offer external purchases.
+	StoreKitExternalLinkAccount = "com.apple.developer.storekit.external-link.account"
+	// StoreKitExternalPurchase: A Boolean value that indicates whether your app can offer external purchases.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.storekit.external-purchase
-	StorekitExternalPurchase = "com.apple.developer.storekit.external-purchase"
-	// StorekitExternalPurchaseLink: A Boolean value that indicates whether your app can include a link that directs people to a website to make an external purchase.
+	StoreKitExternalPurchase = "com.apple.developer.storekit.external-purchase"
+	// StoreKitExternalPurchaseLink: A Boolean value that indicates whether your app can include a link that directs people to a website to make an external purchase.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.storekit.external-purchase-link
-	StorekitExternalPurchaseLink = "com.apple.developer.storekit.external-purchase-link"
-	// StorekitExternalPurchaseLinkStreaming: An entitlement that grants a qualifying music-streaming app the ability to communicate and promote offers.
+	StoreKitExternalPurchaseLink = "com.apple.developer.storekit.external-purchase-link"
+	// StoreKitExternalPurchaseLinkStreaming: An entitlement that grants a qualifying music-streaming app the ability to communicate and promote offers.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.storekit.external-purchase-link-streaming
-	StorekitExternalPurchaseLinkStreaming = "com.apple.developer.storekit.external-purchase-link-streaming"
+	StoreKitExternalPurchaseLinkStreaming = "com.apple.developer.storekit.external-purchase-link-streaming"
 )
 
 // Suggested Actions entitlements.
@@ -1112,10 +1112,10 @@ const (
 
 // TV entitlements.
 const (
-	// SmootSubscriptionservice: A Boolean value that indicates whether your app meets the requirements of the video-partner program.
+	// SmootSubscriptionService: A Boolean value that indicates whether your app meets the requirements of the video-partner program.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.smoot.subscriptionservice
-	SmootSubscriptionservice = "com.apple.smoot.subscriptionservice"
+	SmootSubscriptionService = "com.apple.smoot.subscriptionservice"
 	// UserManagement: The entitlement for distinguishing between multiple user accounts on Apple TV.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.user-management
@@ -1144,30 +1144,30 @@ const (
 
 // TrustInsights entitlements.
 const (
-	// TrustinsightsBase: A string that describes the insight suite an app should use with the TrustInsights framework.
+	// TrustInsightsBase: A string that describes the insight suite an app should use with the TrustInsights framework.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.trustinsights.base
-	TrustinsightsBase = "com.apple.developer.trustinsights.base"
+	TrustInsightsBase = "com.apple.developer.trustinsights.base"
 )
 
 // User client entitlements entitlements.
 const (
-	// DriverkitAllowAnyUserclientAccess: A Boolean value that determines whether a macOS driver accepts user client connections from any application.
+	// DriverKitAllowAnyUserClientAccess: A Boolean value that determines whether a macOS driver accepts user client connections from any application.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.allow-any-userclient-access
-	DriverkitAllowAnyUserclientAccess = "com.apple.developer.driverkit.allow-any-userclient-access"
-	// DriverkitAllowThirdPartyUserclients: A Boolean value that indicates whether an iPadOS driver accepts calls from third-party user clients.
+	DriverKitAllowAnyUserClientAccess = "com.apple.developer.driverkit.allow-any-userclient-access"
+	// DriverKitAllowThirdPartyUserClients: A Boolean value that indicates whether an iPadOS driver accepts calls from third-party user clients.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.allow-third-party-userclients
-	DriverkitAllowThirdPartyUserclients = "com.apple.developer.driverkit.allow-third-party-userclients"
-	// DriverkitCommunicatesWithDrivers: A Boolean value that indicates whether an iPadOS app can communicate with drivers.
+	DriverKitAllowThirdPartyUserClients = "com.apple.developer.driverkit.allow-third-party-userclients"
+	// DriverKitCommunicatesWithDrivers: A Boolean value that indicates whether an iPadOS app can communicate with drivers.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.communicates-with-drivers
-	DriverkitCommunicatesWithDrivers = "com.apple.developer.driverkit.communicates-with-drivers"
-	// DriverkitUserclientAccess: An array of strings that represent macOS driver extensions that may communicate with other DriverKit services.
+	DriverKitCommunicatesWithDrivers = "com.apple.developer.driverkit.communicates-with-drivers"
+	// DriverKitUserClientAccess: An array of strings that represent macOS driver extensions that may communicate with other DriverKit services.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.userclient-access
-	DriverkitUserclientAccess = "com.apple.developer.driverkit.userclient-access"
+	DriverKitUserClientAccess = "com.apple.developer.driverkit.userclient-access"
 )
 
 // Wallet entitlements.
@@ -1200,10 +1200,10 @@ const (
 
 // WeatherKit entitlements.
 const (
-	// Weatherkit: A Boolean value that indicates whether the app may use WeatherKit.
+	// WeatherKit: A Boolean value that indicates whether the app may use WeatherKit.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.weatherkit
-	Weatherkit = "com.apple.developer.weatherkit"
+	WeatherKit = "com.apple.developer.weatherkit"
 )
 
 // Web browsers entitlements.
@@ -1252,30 +1252,30 @@ const (
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.external-accessory.wireless-configuration
 	ExternalAccessoryWirelessConfiguration = "com.apple.external-accessory.wireless-configuration"
-	// NFCHce: A Boolean value indicating whether your app can use the card session API.
+	// NFCHCE: A Boolean value indicating whether your app can use the card session API.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.nfc.hce
-	NFCHce = "com.apple.developer.nfc.hce"
-	// NFCHceDefaultContactlessApp: A Boolean value indicating whether your app can be a default app for contactless NFC with the card session API.
+	NFCHCE = "com.apple.developer.nfc.hce"
+	// NFCHCEDefaultContactlessApp: A Boolean value indicating whether your app can be a default app for contactless NFC with the card session API.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.nfc.hce.default-contactless-app
-	NFCHceDefaultContactlessApp = "com.apple.developer.nfc.hce.default-contactless-app"
-	// NFCHceIso7816SelectIdentifierPrefixes: An array of identifier strings the app handles with the card session API.
+	NFCHCEDefaultContactlessApp = "com.apple.developer.nfc.hce.default-contactless-app"
+	// NFCHCEISO7816SelectIdentifierPrefixes: An array of identifier strings the app handles with the card session API.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.nfc.hce.iso7816.select-identifier-prefixes
-	NFCHceIso7816SelectIdentifierPrefixes = "com.apple.developer.nfc.hce.iso7816.select-identifier-prefixes"
-	// NFCReadersessionFelicaSystemcodes: A list of FeliCa system codes that the app supports.
+	NFCHCEISO7816SelectIdentifierPrefixes = "com.apple.developer.nfc.hce.iso7816.select-identifier-prefixes"
+	// NFCReaderSessionFeliCaSystemCodes: A list of FeliCa system codes that the app supports.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.nfc.readersession.felica.systemcodes
-	NFCReadersessionFelicaSystemcodes = "com.apple.developer.nfc.readersession.felica.systemcodes"
-	// NFCReadersessionFormats: The Near Field Communication data formats an app can read.
+	NFCReaderSessionFeliCaSystemCodes = "com.apple.developer.nfc.readersession.felica.systemcodes"
+	// NFCReaderSessionFormats: The Near Field Communication data formats an app can read.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.nfc.readersession.formats
-	NFCReadersessionFormats = "com.apple.developer.nfc.readersession.formats"
-	// NFCReadersessionIso7816SelectIdentifiers: A list of application identifiers that the app supports.
+	NFCReaderSessionFormats = "com.apple.developer.nfc.readersession.formats"
+	// NFCReaderSessionISO7816SelectIdentifiers: A list of application identifiers that the app supports.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.nfc.readersession.iso7816.select-identifiers
-	NFCReadersessionIso7816SelectIdentifiers = "com.apple.developer.nfc.readersession.iso7816.select-identifiers"
+	NFCReaderSessionISO7816SelectIdentifiers = "com.apple.developer.nfc.readersession.iso7816.select-identifiers"
 	// NetworkingHotspotConfiguration: A Boolean value indicating whether your app can use the hotspot manager to configure Wi-Fi networks.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.hotspotconfiguration
@@ -1296,26 +1296,26 @@ const (
 
 // iCloud entitlements.
 const (
-	// IcloudContainerDevelopmentContainerIdentifiers: The container identifiers for the iCloud development environment.
+	// ICloudContainerDevelopmentContainerIdentifiers: The container identifiers for the iCloud development environment.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.icloud-container-development-container-identifiers
-	IcloudContainerDevelopmentContainerIdentifiers = "com.apple.developer.icloud-container-development-container-identifiers"
-	// IcloudContainerEnvironment: The development or production environment to use for the iCloud containers.
+	ICloudContainerDevelopmentContainerIdentifiers = "com.apple.developer.icloud-container-development-container-identifiers"
+	// ICloudContainerEnvironment: The development or production environment to use for the iCloud containers.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.icloud-container-environment
-	IcloudContainerEnvironment = "com.apple.developer.icloud-container-environment"
-	// IcloudContainerIdentifiers: The container identifiers for the iCloud production environment.
+	ICloudContainerEnvironment = "com.apple.developer.icloud-container-environment"
+	// ICloudContainerIdentifiers: The container identifiers for the iCloud production environment.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.icloud-container-identifiers
-	IcloudContainerIdentifiers = "com.apple.developer.icloud-container-identifiers"
-	// IcloudServices: The iCloud services used by the app.
+	ICloudContainerIdentifiers = "com.apple.developer.icloud-container-identifiers"
+	// ICloudServices: The iCloud services used by the app.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.icloud-services
-	IcloudServices = "com.apple.developer.icloud-services"
-	// UbiquityKvstoreIdentifier: The container identifier to use for iCloud key-value storage.
+	ICloudServices = "com.apple.developer.icloud-services"
+	// UbiquityKVStoreIdentifier: The container identifier to use for iCloud key-value storage.
 	//
 	// See: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.ubiquity-kvstore-identifier
-	UbiquityKvstoreIdentifier = "com.apple.developer.ubiquity-kvstore-identifier"
+	UbiquityKVStoreIdentifier = "com.apple.developer.ubiquity-kvstore-identifier"
 )
 
 // visionOS entitlements.
