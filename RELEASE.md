@@ -1,5 +1,48 @@
 # Release notes
 
+## v0.6.24
+
+### High-level Metal compute & unified memory (`x/metal`, `x/metalmem`)
+
+- **`x/metal`:** Adds a high-level Metal compute ergonomics package covering
+  device/queue setup, MSL shader compilation, command-buffer encoding and
+  dispatch, GPU timing, and capture helpers.
+- **`x/metalmem`:** Adds typed unified-memory slices, zero-copy `mmap` buffer
+  backing, arena allocation, and buffer lifecycle tracking.
+
+### Core topology, QoS, and real-time scheduling (`x/workgroup`)
+
+- **Apple Silicon core topology:** Adds `PerfLevels`, `PerformanceCores`, and
+  `EfficiencyCores` via `hw.perflevelN` sysctls for sizing P-core and E-core
+  worker pools.
+- **Relative-priority & real-time scheduling:** Adds `RunPinnedPriority` for
+  relative priority offsets within a QoS class, plus zero-cgo Mach
+  `THREAD_TIME_CONSTRAINT_POLICY` helpers (`TimeConstraint`,
+  `SetThreadTimeConstraint`, `ClearThreadTimeConstraint`, and
+  `RunTimeConstrained`, which isolates real-time OS threads so Go never
+  reuses RT-tainted threads for QoS calls).
+
+### Generated entitlements & framework fixes (`entitlements`, `x/appletest`, `network`, `speech`, `x/jaccl`)
+
+- **`entitlements` & `x/appletest`:** Adds the stdlib-only generated
+  `github.com/tmc/apple/entitlements` package with 248 Apple Bundle Resources
+  entitlement constants and `Plist(keys ...string) []byte`, wired into
+  `x/appletest`.
+- **`network` & `speech`:** Fixes `NWEthernetAddress` array-typedef decay in
+  `network` and regenerates `speech` so completion-handler methods (including
+  `SFSpeechRecognizer.RecognitionTaskWithRequestResultHandler`) defer block
+  cleanup instead of leaking Go block handles.
+- **`x/jaccl`:** Folds 2-cable p2p/AllGather striping, Ring fast path, atomic
+  `Group` state, and async copy worker support.
+
+### Notes for maintainers
+
+Verified with `GOWORK=off` on `go 1.25.0` module floor: full `go build ./...`
+and `go test -run='^$' ./...`, `-race` tests across `entitlements`,
+`x/appletest`, `x/workgroup`, `x/metal`, `x/metalmem`, `x/jaccl`, `network`,
+`speech`, and auto-signed `hypervisor` + `x/hvfkit`, plus `CGO_ENABLED=0`,
+`GOOS=darwin GOARCH=amd64`, and `GOOS=linux GOARCH=arm64` cross-builds.
+
 ## v0.6.23
 
 ### Kernel ABI, layout, and enum hardening (`kernel`)
