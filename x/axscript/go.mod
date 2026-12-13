@@ -9,5 +9,3 @@ require (
 )
 
 require github.com/ebitengine/purego v0.11.3 // indirect
-
-replace github.com/tmc/apple => ../..
