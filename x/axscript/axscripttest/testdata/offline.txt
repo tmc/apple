@@ -1,0 +1,11 @@
+echo x${AXSCRIPT_PARENT_ONLY}y
+stdout '^xy$'
+cat message.txt
+stdout '^hello'
+[GOOS:darwin] echo 'test command'
+stdout '^test command'
+! app-activate extra
+! click
+! select foo
+-- message.txt --
+hello

@@ -1,0 +1,3 @@
+[!trusted] skip 'accessibility permission required'
+[!app-running] skip 'Finder is not running'
+exists role=AXMenuBar
