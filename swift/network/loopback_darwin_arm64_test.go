@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"runtime"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -356,4 +357,39 @@ func TestLoopbackCancelReceive(t *testing.T) {
 		eventually(t, "borrowed error close", r.problem.SwiftValue().Closed)
 	}
 	t.Logf("connection cancelled, receive complete=%t error=%t", r.complete, r.problem != nil)
+}
+
+func TestLoopbackBatchError(t *testing.T) {
+	client, server, _ := loopback(t)
+	before := swiftclosure.Loans()
+	if err := client.Batch(nil); err == nil {
+		t.Error("accepted nil batch")
+	}
+	// A panic in a borrowed closure must return through Batch's error
+	// result. It must not unwind through Swift or poison the connection.
+	const message = "test batch stopped"
+	err := client.Batch(func() { panic(message) })
+	if err == nil || !strings.Contains(err.Error(), message) {
+		t.Fatalf("batch panic returned %v", err)
+	}
+	final := network.NWConnectionContentContextFinalMessage()
+	if final == nil {
+		t.Fatal("nil final message context")
+	}
+	defer final.Close()
+	var sendErr error
+	if err := client.Batch(func() {
+		sendErr = client.SendBytes([]byte("ready"), final)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if sendErr != nil {
+		t.Fatal(sendErr)
+	}
+	if n := swiftclosure.Loans(); n != before {
+		t.Errorf("live closure loans = %d, want %d", n, before)
+	}
+	if got := receive(t, server, 0); !got.complete || string(got.b) != "ready" {
+		t.Fatalf("after panic: %q, complete=%t", got.b, got.complete)
+	}
 }
