@@ -1,5 +1,32 @@
 # Release notes
 
+## v0.7.1
+
+### Security borrowed `CFStringRef` globals (`security`, `corefoundation`)
+
+- **`security`:** Exposes **507** borrowed native `<Name>Ref`
+  `corefoundation.CFStringRef` globals alongside existing Go string copies
+  (e.g. `KSecClassRef`, `KSecClassGenericPasswordRef`) via `objc.IDValueAt`,
+  enabling zero-allocation `CFDictionary` queries (such as `lds.li/keychain`)
+  with a `CFDictionary`/`CFEqual` ownership regression test.
+- **`corefoundation`:** Fixes `ExampleCFArrayGetCount` to pass a valid element
+  pointer.
+
+### AppKit static-const namespace initialization (`appkit`)
+
+- **`appkit`:** Fixes [tmc/apple#4](https://github.com/tmc/apple/issues/4) by
+  populating `NSModalResponses` (`OK`, `Cancel`, `Stop`, `Abort`, `Continue`)
+  and 6 other AppKit `static const` namespace structs directly via composite
+  literal initializers in `appkit/global_vars.gen.go`, with
+  `TestNSModalResponses` regression coverage.
+
+### Notes for maintainers
+
+Verified with `GOWORK=off`: `go test -race -count=1 ./appkit ./security
+./corefoundation`, `CGO_ENABLED=0 go test -count=1 ./security ./corefoundation`,
+`GOOS=darwin GOARCH=amd64 go build ./security ./corefoundation`, and
+`go build ./appkit ./examples/appkit/file-picker`.
+
 ## v0.7.0
 
 ### Go toolchain floor & breaking ABI/API cleanups
