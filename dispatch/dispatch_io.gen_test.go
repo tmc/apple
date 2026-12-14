@@ -11,6 +11,9 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 )
 
 func ioWorkMapCount() int {
@@ -408,5 +411,60 @@ func TestWriteBytes(t *testing.T) {
 	}
 	if string(got) != string(content) {
 		t.Fatalf("file contents = %q, want %q", got, content)
+	}
+}
+
+func TestDispatchIOHandlerBlockBorrowsData(t *testing.T) {
+	d := DataCreate([]byte("borrow-check"))
+	defer d.Release()
+
+	id := objc.ID(d.Handle())
+	before := objc.Send[uintptr](id, objc.Sel("retainCount"))
+
+	calls := 0
+	blockID, cleanup := NewDispatchIOHandlerBlock(func(done bool, data objectivec.Object, errCode int32) {
+		calls++
+		if data.GetID() != id {
+			t.Errorf("callback data ID = %#x, want %#x", data.GetID(), id)
+		}
+	})
+	for range 4 {
+		objc.Block(blockID).Invoke(true, id, int32(0))
+	}
+	cleanup()
+
+	if calls != 4 {
+		t.Fatalf("callback calls = %d, want 4", calls)
+	}
+	after := objc.Send[uintptr](id, objc.Sel("retainCount"))
+	if after != before {
+		t.Fatalf("retainCount after 4 callbacks = %d, want %d (leaked %d)", after, before, after-before)
+	}
+}
+
+func TestInvalidConstructorInputs(t *testing.T) {
+	if _, err := SerialQueueAttr().WithQOS(QOSDefault, 1<<32); err == nil {
+		t.Fatal("WithQOS accepted 1<<32 relative priority")
+	}
+	if _, err := SerialQueueAttr().WithQOS(QOSDefault, 1); err == nil {
+		t.Fatal("WithQOS accepted positive relative priority")
+	}
+	if _, err := SerialQueueAttr().WithQOS(QOSDefault, -16); err == nil {
+		t.Fatal("WithQOS accepted relative priority < -15")
+	}
+	if item := WorkItemCreateWithQOS(0, QOSDefault, 1<<32, func() {}); item.Handle() != 0 {
+		item.Release()
+		t.Fatal("WorkItemCreateWithQOS accepted 1<<32 relative priority")
+	}
+	if s := SemaphoreCreate(-1); s.Handle() != 0 {
+		s.Release()
+		t.Fatal("SemaphoreCreate accepted negative value")
+	}
+	q := QueueCreate("com.appledocs.dispatch.test.invalid-io-path")
+	defer q.Release()
+	if ch := IOCreateWithPath(IOStream, "relative/path.txt", os.O_RDONLY, 0, q, nil); ch.Handle() != 0 {
+		ch.Close(0)
+		ch.Release()
+		t.Fatal("IOCreateWithPath accepted relative path")
 	}
 }

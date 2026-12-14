@@ -13,25 +13,16 @@ import (
 	"time"
 )
 
-func sourceWorkMapCount() int {
-	count := 0
-	sourceWorkMap.Range(func(_, _ any) bool {
-		count++
-		return true
-	})
-	return count
-}
-
-func waitForSourceWorkMapCount(t *testing.T, want int) {
+func waitForSourceContextDeleted(t *testing.T, ctx uintptr) {
 	t.Helper()
 	deadline := time.Now().Add(5 * time.Second)
 	for time.Now().Before(deadline) {
-		if got := sourceWorkMapCount(); got == want {
+		if _, ok := sourceWorkMap.Load(ctx); !ok {
 			return
 		}
 		time.Sleep(time.Millisecond)
 	}
-	t.Fatalf("sourceWorkMap entries = %d, want %d", sourceWorkMapCount(), want)
+	t.Fatalf("sourceWorkMap still contains entry for context %d", ctx)
 }
 
 func TestTimerSource(t *testing.T) {
@@ -147,31 +138,41 @@ func TestSourceEventCancelAndRegistrationHandlers(t *testing.T) {
 }
 
 func TestSourceCancelDrainsHandlers(t *testing.T) {
-	before := sourceWorkMapCount()
 	q := QueueCreate("com.appledocs.dispatch.test.source-handler-drain")
 	s := SourceCreate(SourceTypeDataAdd, 0, 0, q)
 	s.SetEventHandler(func() {})
-	if got := sourceWorkMapCount(); got != before+1 {
-		t.Fatalf("sourceWorkMap entries after SetEventHandler = %d, want %d", got, before+1)
+	if s.context == 0 {
+		t.Fatal("expected nonzero source context")
+	}
+	if _, ok := sourceWorkMap.Load(s.context); !ok {
+		t.Fatalf("sourceWorkMap missing entry for context %d after SetEventHandler", s.context)
 	}
 	s.Activate()
 	s.Cancel()
-	waitForSourceWorkMapCount(t, before)
+	waitForSourceContextDeleted(t, s.context)
 	s.Release()
 }
 
 func TestSourceSetEventHandlerReplacesInPlace(t *testing.T) {
-	before := sourceWorkMapCount()
 	q := QueueCreate("com.appledocs.dispatch.test.source-handler-replace")
 	s := SourceCreate(SourceTypeDataAdd, 0, 0, q)
 	s.SetEventHandler(func() {})
+	firstCtx := s.context
+	firstEntry, ok := sourceWorkMap.Load(firstCtx)
+	if !ok {
+		t.Fatalf("sourceWorkMap missing entry for context %d", firstCtx)
+	}
 	s.SetEventHandler(func() {})
-	if got := sourceWorkMapCount(); got != before+1 {
-		t.Fatalf("sourceWorkMap entries after two event handlers = %d, want %d", got, before+1)
+	if s.context != firstCtx {
+		t.Fatalf("source context changed from %d to %d", firstCtx, s.context)
+	}
+	secondEntry, ok := sourceWorkMap.Load(s.context)
+	if !ok || secondEntry != firstEntry {
+		t.Fatal("SetEventHandler did not replace handler in place")
 	}
 	s.Activate()
 	s.Cancel()
-	waitForSourceWorkMapCount(t, before)
+	waitForSourceContextDeleted(t, s.context)
 	s.Release()
 }
 

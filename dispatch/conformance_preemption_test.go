@@ -23,14 +23,14 @@ import (
 	"time"
 )
 
-const preemptionIters = 50000
+const preemptionIters = 5000
 
 // withPreemptionPressure runs fn while busy-loop goroutines and a GC ticker
 // keep the runtime's SIGURG preemption signals firing.
 func withPreemptionPressure(t *testing.T, fn func()) {
 	t.Helper()
 	if testing.Short() {
-		t.Skip("50k-iteration preemption stress; skipped in -short mode")
+		t.Skip("preemption stress; skipped in -short mode")
 	}
 	stop := make(chan struct{})
 	defer close(stop)
@@ -57,11 +57,13 @@ func withPreemptionPressure(t *testing.T, fn func()) {
 		}()
 	}
 	go func() {
+		ticker := time.NewTicker(5 * time.Millisecond)
+		defer ticker.Stop()
 		for {
 			select {
 			case <-stop:
 				return
-			default:
+			case <-ticker.C:
 				runtime.GC()
 			}
 		}

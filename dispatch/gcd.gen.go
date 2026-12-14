@@ -502,7 +502,11 @@ func (a QueueAttr) WithAutoreleaseFrequency(freq AutoreleaseFrequency) (QueueAtt
 }
 
 // WithQOS returns a queue attribute with the given QoS class and relative priority.
+// Relative priority must be in [-15, 0].
 func (a QueueAttr) WithQOS(qos QOS, relativePriority int) (QueueAttr, error) {
+	if relativePriority > 0 || relativePriority < -15 {
+		return QueueAttr{}, fmt.Errorf("dispatch: invalid relative priority %d", relativePriority)
+	}
 	attr := _dispatch_queue_attr_make_with_qos_class(a.attr, uint32(qos), int32(relativePriority))
 	if attr == 0 {
 		return QueueAttr{}, fmt.Errorf("dispatch: invalid qos class %d or relative priority %d", qos, relativePriority)
@@ -813,7 +817,11 @@ func WorkItemCreate(flags WorkItemFlags, work func()) WorkItem {
 }
 
 // WorkItemCreateWithQOS creates a work item with an explicit QoS class.
+// Relative priority must be in [-15, 0]; invalid arguments return a zero WorkItem.
 func WorkItemCreateWithQOS(flags WorkItemFlags, qos QOS, relativePriority int, work func()) WorkItem {
+	if work == nil || relativePriority > 0 || relativePriority < -15 {
+		return WorkItem{}
+	}
 	block := objc.NewBlock(func(_ objc.Block) {
 		work()
 	})
@@ -916,7 +924,11 @@ func (g Group) Release() {
 
 // SemaphoreCreate creates a counting semaphore with the given initial value.
 // Use value=0 for signaling, value>0 for resource counting.
+// Negative values are invalid and return a zero Semaphore.
 func SemaphoreCreate(value int) Semaphore {
+	if value < 0 {
+		return Semaphore{}
+	}
 	return Semaphore{sema: dispatch_semaphore_t(_dispatch_semaphore_create(value))}
 }
 
@@ -1447,8 +1459,12 @@ func IOCreate(typ IOType, fd int, queue Queue, cleanup func(err error)) IO {
 	return IO{io: dispatch_io_t(h)}
 }
 
-// IOCreateWithPath creates a dispatch IO channel for the given file path.
+// IOCreateWithPath creates a dispatch IO channel for the given absolute file path.
+// Non-absolute paths are invalid and return a zero IO without invoking cleanup.
 func IOCreateWithPath(typ IOType, path string, oflag int, mode uint32, queue Queue, cleanup func(err error)) IO {
+	if path == "" || path[0] != '/' {
+		return IO{}
+	}
 	block := newIOCleanupBlock(cleanup)
 	defer block.Release()
 	h := _dispatch_io_create_with_path(uint(typ), path, int32(oflag), uint16(mode), uintptr(queue.queue), uintptr(block))

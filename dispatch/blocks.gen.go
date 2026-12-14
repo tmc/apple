@@ -18,7 +18,6 @@ func NewDispatchIOHandlerBlock(handler DispatchIOHandler) (objc.ID, func()) {
 	block := objc.NewBlock(func(b objc.Block, primitive bool, extra0ID objc.ID, extra1 int32) {
 		var extra0 objectivec.Object
 		if extra0ID != 0 {
-			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
 			extra0 = objectivec.ObjectFromID(extra0ID)
 		}
 		handler(primitive, extra0, extra1)
