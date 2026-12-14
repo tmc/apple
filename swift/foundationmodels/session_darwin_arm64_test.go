@@ -111,7 +111,7 @@ func TestSessionGenerationError(t *testing.T) {
 	defer cancel()
 	// Exceed the on-device context with ordinary text. Exercise the same
 	// throwing entry point used for guardrails without depending on a policy.
-	got, err := s.Respond(ctx, strings.Repeat("green blue ", 24576), fm.WithMaxTokens(8))
+	got, err := s.Respond(ctx, strings.Repeat("green blue ", 8192), fm.WithMaxTokens(8))
 	var native *swiftasync.Error
 	var cause *swiftruntime.SwiftError
 	if got != "" || ctx.Err() != nil || !errors.As(err, &native) || !errors.As(err, &cause) ||
