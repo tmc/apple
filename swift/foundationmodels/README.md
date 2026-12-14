@@ -100,6 +100,12 @@ A fixture with one native tool verified invocation and the return path.
 A Go value with only the generated `SwiftValue` and `SwiftType` methods
 cannot establish Swift conformance by itself.
 
+Run the optional native tool test from the Swift module with
+`CGO_ENABLED=0 GOWORK=off go test -count=1 -v ./foundationmodels/testdata/nativetool`.
+Only this test uses `xcrun swiftc` to build its example tool. The fixture
+counts actual invocations. The client closes the original tool before
+sending a prompt and checks for an identifier known only to the tool.
+
 ### Design for Go implementations
 
 The generated name `Tool` already describes the Swift constraint. The
