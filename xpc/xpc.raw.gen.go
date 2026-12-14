@@ -3,22 +3,30 @@
 package xpc
 
 import (
+	"sync"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
 )
 
-var rawSymbolLookupErrors = map[string]error{}
+var (
+	rawSymbolLookupMu     sync.RWMutex
+	rawSymbolLookupErrors = map[string]error{}
+)
 
 func registerRawFunc(fptr any, handle uintptr, name string) {
 	sym, err := purego.Dlsym(handle, name)
 	if err != nil {
+		rawSymbolLookupMu.Lock()
 		rawSymbolLookupErrors[name] = err
+		rawSymbolLookupMu.Unlock()
 		return
 	}
 	defer func() {
 		if r := recover(); r != nil {
+			rawSymbolLookupMu.Lock()
 			rawSymbolLookupErrors[name] = errRawRegisterPanic{name: name}
+			rawSymbolLookupMu.Unlock()
 		}
 	}()
 	purego.RegisterFunc(fptr, sym)
@@ -33,7 +41,10 @@ func (e errRawRegisterPanic) Error() string {
 }
 
 func rawSymbolError(name string) error {
-	return rawSymbolLookupErrors[name]
+	rawSymbolLookupMu.RLock()
+	err := rawSymbolLookupErrors[name]
+	rawSymbolLookupMu.RUnlock()
+	return err
 }
 
 var rawfn_launch_activate_socket func(name string, fds **int32, cnt *uintptr) int32

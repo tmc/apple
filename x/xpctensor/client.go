@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"runtime"
 	"sync"
 	"unsafe"
 
@@ -141,6 +142,71 @@ func resolvePool(opts ClientOptions) (*zerocopy.SurfacePool, bool, error) {
 	return pool, true, nil
 }
 
+func (c *Client) callAnonymous(ctx context.Context, conn uintptr, req uintptr) (uintptr, error) {
+	if err := ctx.Err(); err != nil {
+		return 0, err
+	}
+	if ctx.Done() == nil {
+		reply := fnXPCConnectionSendMessageReplySync(conn, req)
+		if reply == 0 {
+			return 0, errors.New("xpctensor: empty XPC reply")
+		}
+		if fnXPCGetType(reply) == xpcTypeError {
+			fnXPCRelease(reply)
+			return 0, errors.New("xpctensor: XPC connection error")
+		}
+		return reply, nil
+	}
+	var (
+		mu        sync.Mutex
+		abandoned bool
+		completed bool
+	)
+	done := make(chan uintptr, 1)
+	blk, err := newReplyBlock(func(reply uintptr) {
+		mu.Lock()
+		if abandoned {
+			mu.Unlock()
+			return
+		}
+		if reply != 0 {
+			fnXPCRetain(reply)
+		}
+		completed = true
+		mu.Unlock()
+		done <- reply
+	})
+	if err != nil {
+		return 0, err
+	}
+	fnXPCConnectionSendMessageWithReply(conn, req, 0, unsafe.Pointer(blk))
+	runtime.KeepAlive(blk)
+	select {
+	case reply := <-done:
+		if reply == 0 {
+			return 0, errors.New("xpctensor: empty XPC reply")
+		}
+		if fnXPCGetType(reply) == xpcTypeError {
+			fnXPCRelease(reply)
+			return 0, errors.New("xpctensor: XPC connection error")
+		}
+		return reply, nil
+	case <-ctx.Done():
+		mu.Lock()
+		if completed {
+			mu.Unlock()
+			reply := <-done
+			if reply != 0 {
+				fnXPCRelease(reply)
+			}
+			return 0, ctx.Err()
+		}
+		abandoned = true
+		mu.Unlock()
+		return 0, ctx.Err()
+	}
+}
+
 // Fetch requests the named tensor from the broker, decodes its IOSurface XPC
 // object via [DecodeSurface], and wraps it as a zero-copy Metal buffer.
 func (c *Client) Fetch(ctx context.Context, name string) (*Tensor, error) {
@@ -177,25 +243,22 @@ func (c *Client) Fetch(ctx context.Context, name string) (*Tensor, error) {
 		}
 		fnXPCDictionarySetString(req, "op", "fetch")
 		fnXPCDictionarySetString(req, "name", name)
-		reply := fnXPCConnectionSendMessageReplySync(conn, req)
+		reply, err := c.callAnonymous(ctx, conn, req)
 		fnXPCRelease(req)
-		if reply == 0 {
-			return nil, errors.New("xpctensor: empty XPC reply")
-		}
-		if fnXPCGetType(reply) == xpcTypeError {
-			fnXPCRelease(reply)
-			return nil, errors.New("xpctensor: XPC connection error")
+		if err != nil {
+			return nil, err
 		}
 		replyRaw = reply
 		needFree = true
 	} else if sess != nil {
-		msg, err := sess.CallDictionary(context.Background(), xpc.Dictionary{
+		msg, err := sess.CallDictionary(ctx, xpc.Dictionary{
 			"op":   "fetch",
 			"name": name,
 		})
 		if err != nil {
 			return nil, fmt.Errorf("xpctensor: fetch %q: %w", name, err)
 		}
+		defer msg.Close()
 		replyHeld = msg
 		replyRaw = msg.Handle()
 	} else {
@@ -266,21 +329,19 @@ func (c *Client) List(ctx context.Context) ([]TensorDesc, error) {
 			return nil, errors.New("xpctensor: failed to create list request")
 		}
 		fnXPCDictionarySetString(req, "op", "list")
-		reply := fnXPCConnectionSendMessageReplySync(conn, req)
+		reply, err := c.callAnonymous(ctx, conn, req)
 		fnXPCRelease(req)
-		if reply == 0 || fnXPCGetType(reply) == xpcTypeError {
-			if reply != 0 {
-				fnXPCRelease(reply)
-			}
-			return nil, errors.New("xpctensor: XPC connection error")
+		if err != nil {
+			return nil, err
 		}
 		replyRaw = reply
 		needFree = true
 	} else if sess != nil {
-		msg, err := sess.CallDictionary(context.Background(), xpc.Dictionary{"op": "list"})
+		msg, err := sess.CallDictionary(ctx, xpc.Dictionary{"op": "list"})
 		if err != nil {
 			return nil, fmt.Errorf("xpctensor: list: %w", err)
 		}
+		defer msg.Close()
 		replyRaw = msg.Handle()
 	} else {
 		return nil, ErrClosed

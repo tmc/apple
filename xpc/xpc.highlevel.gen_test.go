@@ -9,12 +9,14 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"math"
 	"os"
 	"path/filepath"
 	"reflect"
 	"sort"
 	"strings"
 	"testing"
+	"time"
 	"unsafe"
 
 	"github.com/tmc/apple/dispatch"
@@ -58,15 +60,19 @@ func TestBorrowedHandleRoundTrip(t *testing.T) {
 // control: it must become dead when the message releases its reference.
 func TestDecodedEndpointOwnsMessageLifetime(t *testing.T) {
 	oldGetType, oldRetain, oldRelease := rawfn_xpc_get_type, rawfn_xpc_retain, rawfn_xpc_release
+	rawSymbolLookupMu.Lock()
 	oldFramework, oldTypes, oldSymbolErrors := frameworkHandle, xpcTypeCache, rawSymbolLookupErrors
+	rawSymbolLookupErrors = map[string]error{}
+	rawSymbolLookupMu.Unlock()
 	defer func() {
 		rawfn_xpc_get_type, rawfn_xpc_retain, rawfn_xpc_release = oldGetType, oldRetain, oldRelease
+		rawSymbolLookupMu.Lock()
 		frameworkHandle, xpcTypeCache, rawSymbolLookupErrors = oldFramework, oldTypes, oldSymbolErrors
+		rawSymbolLookupMu.Unlock()
 	}()
 
 	endpointType := unsafe.Pointer(new(byte))
 	frameworkHandle = 1 // requireRawSymbols checks availability, not this fake handle.
-	rawSymbolLookupErrors = map[string]error{}
 	xpcTypeCache = map[string]unsafe.Pointer{
 		"xpc_type_null": nil, "xpc_type_bool": nil, "xpc_type_int64": nil,
 		"xpc_type_uint64": nil, "xpc_type_double": nil, "xpc_type_string": nil,
@@ -598,7 +604,7 @@ func TestReplyBlockSharesOneCallback(t *testing.T) {
 	beforeCalls := replyCount()
 	blocks := make([]*xpcReplyBlock, 0, n)
 	for i := 0; i < n; i++ {
-		blk, err := newXPCReplyBlock(func(Dictionary, error) {})
+		blk, err := newXPCReplyBlock(func(unsafe.Pointer, error) {})
 		if err != nil {
 			t.Fatalf("newXPCReplyBlock %d: %v", i, err)
 		}
@@ -797,14 +803,18 @@ func TestReceivedMessageDictionaryMemo(t *testing.T) {
 // prove that argument validation runs before symbol lookup on runtimes that
 // lack a symbol. The previous entry, if any, is restored.
 func requireSymbol(symbol string) func() {
+	rawSymbolLookupMu.Lock()
 	old, had := rawSymbolLookupErrors[symbol]
 	rawSymbolLookupErrors[symbol] = errors.New("synthetic missing symbol for test")
+	rawSymbolLookupMu.Unlock()
 	return func() {
+		rawSymbolLookupMu.Lock()
 		if had {
 			rawSymbolLookupErrors[symbol] = old
 		} else {
 			delete(rawSymbolLookupErrors, symbol)
 		}
+		rawSymbolLookupMu.Unlock()
 	}
 }
 
@@ -906,7 +916,7 @@ func TestReceivedMessageMethodSet(t *testing.T) {
 		got = append(got, typ.Method(i).Name)
 	}
 	sort.Strings(got)
-	want := []string{"Decode", "Dictionary", "Handle", "SenderSatisfies"}
+	want := []string{"Close", "Decode", "Dictionary", "Handle", "SenderSatisfies"}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("ReceivedMessage methods = %v, want %v", got, want)
 	}
@@ -1219,14 +1229,18 @@ var errPoisonedCanary = errors.New("xpc: poisoned by canary")
 // t.Parallel.
 func poisonRawSymbol(t *testing.T, name string) {
 	t.Helper()
+	rawSymbolLookupMu.Lock()
 	prev, had := rawSymbolLookupErrors[name]
 	rawSymbolLookupErrors[name] = errPoisonedCanary
+	rawSymbolLookupMu.Unlock()
 	t.Cleanup(func() {
+		rawSymbolLookupMu.Lock()
 		if had {
 			rawSymbolLookupErrors[name] = prev
 		} else {
 			delete(rawSymbolLookupErrors, name)
 		}
+		rawSymbolLookupMu.Unlock()
 	})
 }
 
@@ -1308,6 +1322,9 @@ func TestRawReachEveryEntryPointHasACanary(t *testing.T) {
 	for _, c := range canaries {
 		if _, ok := rawReachability[c.entry]; !ok {
 			t.Errorf("canary names entry point %s, which the generator does not emit", c.entry)
+		}
+		if canaryUnmeasured[c.entry] != "" {
+			t.Errorf("entry point %s appears in both canaries and canaryUnmeasured: remove it from canaryUnmeasured", c.entry)
 		}
 	}
 	t.Logf("canary coverage: %d entry points, %d canaries, %d UNMEASURED (recorded)", len(rawReachability), proven, unmeasured)
@@ -1465,4 +1482,142 @@ func TestSwiftOmissionLedgerMatchesExportedSurface(t *testing.T) {
 		}
 	}
 	t.Logf("ledger: %d omissions checked against %d exported names", len(xpcSwiftOmissions), len(exported))
+}
+
+func TestCodecRejectsLossyConversionsAndNULAndOutOfRangeDates(t *testing.T) {
+	// X13: lossy numeric and numeric-to-string conversions must error.
+	badCases := []struct {
+		name string
+		dict Dictionary
+		dst  any
+	}{
+		{"uint8_overflow", Dictionary{"N": int64(256)}, new(struct{ N uint8 })},
+		{"neg_to_uint32", Dictionary{"N": int64(-1)}, new(struct{ N uint32 })},
+		{"float_to_int", Dictionary{"N": float64(3.5)}, new(struct{ N int })},
+		{"int_to_string", Dictionary{"N": int64(65)}, new(struct{ N string })},
+	}
+	for _, tc := range badCases {
+		t.Run(tc.name, func(t *testing.T) {
+			if err := decodeMessage(ReceivedMessage{decoded: tc.dict}, tc.dst); err == nil {
+				t.Errorf("decodeMessage(%s) = nil, want error", tc.name)
+			}
+		})
+	}
+	// Positive control: 255 fits in uint8.
+	var okU8 struct{ N uint8 }
+	if err := decodeMessage(ReceivedMessage{decoded: Dictionary{"N": int64(255)}}, &okU8); err != nil || okU8.N != 255 {
+		t.Errorf("255 -> uint8: got (%d, %v), want (255, nil)", okU8.N, err)
+	}
+
+	// X13: sole struct field tagged xpc:"value" must not be unwrapped as an envelope.
+	type soleValue struct {
+		N int64 `xpc:"value"`
+	}
+	var sv soleValue
+	if err := decodeMessage(ReceivedMessage{decoded: Dictionary{"value": int64(13)}}, &sv); err != nil || sv.N != 13 {
+		t.Errorf("sole xpc:\"value\" field: got (%+v, %v), want ({N:13}, nil)", sv, err)
+	}
+
+	// X13: nested pointer and slice of structs honour xpc tags.
+	type child struct {
+		N int64 `xpc:"count"`
+	}
+	type parent struct {
+		Direct child   `xpc:"d"`
+		Ptr    *child  `xpc:"p"`
+		Slice  []child `xpc:"s"`
+	}
+	in := Dictionary{
+		"d": Dictionary{"count": int64(17)},
+		"p": Dictionary{"count": int64(18)},
+		"s": []any{Dictionary{"count": int64(19)}},
+	}
+	var got parent
+	if err := decodeMessage(ReceivedMessage{decoded: in}, &got); err != nil {
+		t.Fatalf("nested decode: %v", err)
+	}
+	if got.Direct.N != 17 || got.Ptr == nil || got.Ptr.N != 18 || len(got.Slice) != 1 || got.Slice[0].N != 19 {
+		t.Errorf("nested decode = %+v, want 17/18/19", got)
+	}
+
+	// X13: Decode(&any) preserves []byte and int64 > 2^53.
+	var anyDst any
+	rawDict := Dictionary{"bin": []byte{1, 2}, "n": int64(9007199254740993)}
+	if err := decodeMessage(ReceivedMessage{decoded: rawDict}, &anyDst); err != nil {
+		t.Fatalf("Decode(&any): %v", err)
+	}
+	m, ok := anyDst.(Dictionary)
+	if !ok {
+		t.Fatalf("Decode(&any) type = %T, want Dictionary", anyDst)
+	}
+	if b, ok := m["bin"].([]byte); !ok || len(b) != 2 || b[0] != 1 || b[1] != 2 {
+		t.Errorf("Decode(&any) bin = %#v (%T), want []byte{1, 2}", m["bin"], m["bin"])
+	}
+	if n, ok := m["n"].(int64); !ok || n != 9007199254740993 {
+		t.Errorf("Decode(&any) n = %#v (%T), want int64(9007199254740993)", m["n"], m["n"])
+	}
+
+	// X13: embedded NUL rejected in strings and dictionary keys; top-level Unsupported/FD rejected.
+	if _, err := encodeMessage(Unsupported{Type: "activity"}); err == nil {
+		t.Error("encodeMessage(Unsupported) = nil, want error")
+	}
+	if _, err := encodeMessage(&FileDescriptor{}); err == nil {
+		t.Error("encodeMessage(*FileDescriptor) = nil, want error")
+	}
+	if err := validateDictionary(Dictionary{"a\x00b": "ok"}); err == nil {
+		t.Error("validateDictionary NUL key = nil, want error")
+	}
+	if err := validateDictionary(Dictionary{"ok": "a\x00b"}); err == nil {
+		t.Error("validateDictionary NUL string = nil, want error")
+	}
+	if err := validateDictionary(Dictionary{"ok": []byte{'a', 0, 'b'}}); err != nil {
+		t.Errorf("validateDictionary binary with NUL = %v, want nil", err)
+	}
+
+	// X13: time.Time out of int64 nanosecond bounds rejected; boundaries accepted.
+	if _, err := timeToUnixNano(time.Time{}); err == nil {
+		t.Error("timeToUnixNano(zero) = nil, want error")
+	}
+	if _, err := timeToUnixNano(time.Unix(0, math.MinInt64).Add(-1)); err == nil {
+		t.Error("timeToUnixNano(min-1ns) = nil, want error")
+	}
+	if _, err := timeToUnixNano(time.Unix(0, math.MaxInt64).Add(1)); err == nil {
+		t.Error("timeToUnixNano(max+1ns) = nil, want error")
+	}
+	if ns, err := timeToUnixNano(time.Unix(0, math.MinInt64)); err != nil || ns != math.MinInt64 {
+		t.Errorf("timeToUnixNano(min) = (%d, %v), want (MinInt64, nil)", ns, err)
+	}
+	if ns, err := timeToUnixNano(time.Unix(0, math.MaxInt64)); err != nil || ns != math.MaxInt64 {
+		t.Errorf("timeToUnixNano(max) = (%d, %v), want (MaxInt64, nil)", ns, err)
+	}
+}
+
+func TestNewFileDescriptorRange(t *testing.T) {
+	if _, err := NewFileDescriptor(-1); err == nil {
+		t.Error("NewFileDescriptor(-1) = nil, want error")
+	}
+	if _, err := NewFileDescriptor(math.MaxInt32 + 1); err == nil {
+		t.Error("NewFileDescriptor(MaxInt32+1) = nil, want error")
+	}
+}
+
+func TestConnectionChurnSharesTrampoline(t *testing.T) {
+	if frameworkHandle == 0 {
+		t.Skip("XPC framework unavailable")
+	}
+	// Warm the shared trampoline.
+	xpcConnectionTrampoline()
+	before := blockCount()
+	for i := 0; i < 16; i++ {
+		c, err := NewAnonymousConnection(dispatch.Queue{}, func(Dictionary) {})
+		if err != nil {
+			t.Fatalf("NewAnonymousConnection %d: %v", i, err)
+		}
+		if err := c.Cancel(); err != nil {
+			t.Fatalf("Cancel %d: %v", i, err)
+		}
+	}
+	if spent := blockCount() - before; spent != 0 {
+		t.Errorf("16 connection cycles registered %d newXPCBlock entries, want 0", spent)
+	}
 }

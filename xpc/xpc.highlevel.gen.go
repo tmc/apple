@@ -9,9 +9,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"reflect"
 	"runtime"
 	"strconv"
+	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -142,6 +144,9 @@ type FileDescriptor struct {
 // xpc_fd_create duplicates the descriptor, so the caller keeps ownership of
 // fd and may close it as soon as this returns.
 func NewFileDescriptor(fd int) (*FileDescriptor, error) {
+	if fd < 0 || fd > math.MaxInt32 {
+		return nil, fmt.Errorf("xpc: file descriptor %d out of range", fd)
+	}
 	if err := requireRawSymbols(rawSyms_NewFileDescriptor...); err != nil {
 		return nil, err
 	}
@@ -328,34 +333,37 @@ func (e RichError) CanRetry() bool {
 }
 
 type Listener struct {
+	mu             sync.Mutex
 	raw            unsafe.Pointer
 	incoming       func(IncomingSessionRequest) IncomingDecision
 	createErr      error
 	incomingBlk    unsafe.Pointer
+	incomingToken  uint64
 	active         bool
+	canceled       bool
+	fromHandle     bool
 	requirementSet bool
 }
 
 type Session struct {
 	raw unsafe.Pointer
-	// handlerMu guards incoming and cancellation. The shared block
-	// trampolines read them from a native callback thread while the owning
-	// goroutine may still be installing them, so a plain field read would be
-	// a data race. Handlers are copied out under the lock and invoked
-	// without it, since a handler may legitimately call back into the
+	// handlerMu guards incoming, cancellation, lifecycle state, and token IDs.
+	// The shared block trampolines read handlers from a native callback thread
+	// while the owning goroutine may still be installing them, so a plain field
+	// read would be a data race. Handlers are copied out under the lock and
+	// invoked without it, since a handler may legitimately call back into the
 	// session.
 	handlerMu      sync.Mutex
 	incoming       MessageHandler
 	cancellation   CancellationHandler
 	incomingBlk    unsafe.Pointer
 	cancellationBl unsafe.Pointer
-	// Lifecycle state for the inactive-only setters. active reports whether
-	// the native object has been activated; fromHandle reports a session
-	// constructed from a raw handle whose lifecycle is unknowable; and
-	// requirementSet guards the one-installation rule. All three are advisory:
-	// the native object is the authority, and these only exist to refuse API
-	// misuse that would otherwise SIGTRAP the process from native code.
+	incomingToken  uint64
+	cancelToken    uint64
+	// Lifecycle state for the inactive-only setters and deterministic teardown.
 	active         bool
+	canceled       bool
+	owned          bool
 	fromHandle     bool
 	requirementSet bool
 }
@@ -371,10 +379,14 @@ type ConnectionHandler func(Dictionary)
 
 // Connection is a peer on XPC's classic connection API.
 type Connection struct {
-	raw      unsafe.Pointer
-	handler  ConnectionHandler
-	eventBlk unsafe.Pointer
-	active   bool
+	mu         sync.Mutex
+	raw        unsafe.Pointer
+	handler    ConnectionHandler
+	eventBlk   unsafe.Pointer
+	eventToken uint64
+	active     bool
+	canceled   bool
+	owned      bool
 }
 
 // Activity is a scheduled XPC activity. Values delivered to a handler retain
@@ -411,11 +423,11 @@ func RegisterActivity(identifier string, criteria Dictionary, handler ActivityHa
 		return err
 	}
 	defer releaseRaw(raw)
-	block, err := newXPCBlock(func(_ uintptr, activity unsafe.Pointer) { raw_xpc_retain(activity); handler(&Activity{raw: activity}) })
+	block, err := newXPCActivityBlock(identifier, handler)
 	if err != nil {
 		return err
 	}
-	raw_xpc_activity_register(identifier, raw, block)
+	raw_xpc_activity_register(identifier, raw, unsafe.Pointer(block))
 	return nil
 }
 
@@ -428,6 +440,7 @@ func UnregisterActivity(identifier string) error {
 		return err
 	}
 	raw_xpc_activity_unregister(identifier)
+	xpcActivityReleaseByID(identifier)
 	return nil
 }
 
@@ -460,6 +473,7 @@ func (a *Activity) ShouldDefer() (bool, error) {
 
 type ReceivedMessage struct {
 	raw     unsafe.Pointer
+	owner   *messageOwner
 	session *Session
 	// decoded is set when the message was synthesized from a Dictionary
 	// rather than received from XPC; such a message has no raw backing
@@ -468,26 +482,69 @@ type ReceivedMessage struct {
 	// memo caches the one decode of a raw-backed message. It is a pointer so
 	// that every copy of the value shares it: ReceivedMessage has value
 	// methods and is copied freely, and the whole point is that N calls to
-	// Dictionary cost one decode. It is set only by the two constructors that
-	// own the raw object for the message's whole life (callSyncDictionary and
-	// the SetIncomingMessageHandler block); a nil memo means "decode every
-	// call", which is what ReceivedMessageFromHandle keeps, because the
-	// caller of that constructor owns the handle and may mutate the
-	// dictionary behind it.
-	//
-	// This carries exactly one invariant: at most one raw decode, hence one
-	// xpc_dictionary_apply block registration, per raw-backed message. It
-	// carries no reply state and no one-reply flag: one-reply-per-message
-	// remains a property of the call graph (see sendReplyDictionary), not of
-	// anything stored here.
+	// Dictionary cost one decode. It is set only by constructors that control
+	// the raw object's lifetime; a nil memo means "decode every call", which
+	// is what ReceivedMessageFromHandle keeps, because the caller of that
+	// constructor owns the handle and may mutate the dictionary behind it.
 	memo *messageMemo
 }
 
-// messageMemo holds the decoded body of one raw-backed message. The mutex
-// guards only that decode; it is not a message state machine.
+// messageOwner holds shared ownership or callback-scoped validity for a
+// ReceivedMessage's raw native handle across value copies.
+type messageOwner struct {
+	mu    sync.Mutex
+	raw   unsafe.Pointer
+	owned bool
+}
+
+func newOwnedReceivedMessage(raw unsafe.Pointer, session *Session) ReceivedMessage {
+	return ReceivedMessage{
+		owner:   &messageOwner{raw: raw, owned: true},
+		session: session,
+		memo:    &messageMemo{},
+	}
+}
+
+func (m ReceivedMessage) rawHandle() unsafe.Pointer {
+	if m.owner != nil {
+		m.owner.mu.Lock()
+		raw := m.owner.raw
+		m.owner.mu.Unlock()
+		return raw
+	}
+	return m.raw
+}
+
+// Close releases the native message reference owned by m, if any. It is safe
+// to call on a borrowed, callback-scoped, zero, or already closed message.
+// Copies share the same owner and observe the closed state.
+func (m ReceivedMessage) Close() error {
+	if m.owner == nil {
+		return nil
+	}
+	m.owner.mu.Lock()
+	raw := m.owner.raw
+	owned := m.owner.owned
+	m.owner.raw = nil
+	m.owner.owned = false
+	m.owner.mu.Unlock()
+	if !owned || raw == nil {
+		return nil
+	}
+	if err := requireRawSymbols(rawSyms_ReceivedMessage_Close...); err != nil {
+		return err
+	}
+	raw_xpc_release(raw)
+	return nil
+}
+
+// messageMemo holds the decoded body and error of one raw-backed message. The
+// mutex guards only that decode; it is not a message state machine.
 type messageMemo struct {
 	mu   sync.Mutex
+	done bool
 	dict Dictionary
+	err  error
 }
 
 // Creation flags from <xpc/listener.h> and <xpc/session.h>. Both C enums are
@@ -655,6 +712,8 @@ func classicRawError(raw unsafe.Pointer) error {
 func newConnection(raw unsafe.Pointer, handler ConnectionHandler) (*Connection, error) {
 	if handler == nil {
 		if raw != nil {
+			raw_xpc_connection_cancel(raw)
+			raw_xpc_connection_activate(raw)
 			releaseRaw(raw)
 		}
 		return nil, errors.New("xpc: connection handler is nil")
@@ -662,56 +721,88 @@ func newConnection(raw unsafe.Pointer, handler ConnectionHandler) (*Connection, 
 	if raw == nil {
 		return nil, errors.New("xpc: failed to create connection")
 	}
-	c := &Connection{raw: raw, handler: handler}
-	block, err := newXPCBlock(func(_ uintptr, message unsafe.Pointer) {
-		if message == nil {
-			return
-		}
-		// Only decode genuine XPC dictionaries; listener events deliver
-		// XPC_TYPE_CONNECTION peers and transport errors deliver XPC_TYPE_ERROR.
-		if raw_xpc_get_type(message) != xpcTypeSymbol("xpc_type_dictionary") {
-			return
-		}
-		d, err := rawObjectToDictionary(message)
-		if err == nil {
-			handler(d)
-		}
-	})
+	c := &Connection{raw: raw, handler: handler, owned: true}
+	block, token, err := newXPCConnectionBlock(c)
 	if err != nil {
+		raw_xpc_connection_cancel(raw)
+		raw_xpc_connection_activate(raw)
 		releaseRaw(raw)
 		return nil, err
 	}
-	c.eventBlk = block
-	raw_xpc_connection_set_event_handler(raw, block)
+	c.eventBlk = unsafe.Pointer(block)
+	c.eventToken = token
+	raw_xpc_connection_set_event_handler(raw, c.eventBlk)
 	return c, nil
 }
 
 // Activate activates c. A connection is created suspended and must have an
 // event handler before activation.
 func (c *Connection) Activate() error {
-	if c == nil || c.raw == nil {
+	if c == nil {
 		return errors.New("xpc: connection is not initialized")
 	}
-	if c.eventBlk == nil {
+	c.mu.Lock()
+	raw := c.raw
+	blk := c.eventBlk
+	c.mu.Unlock()
+	if raw == nil {
+		return errors.New("xpc: connection is not initialized")
+	}
+	if blk == nil {
 		return errors.New("xpc: connection has no event handler")
 	}
 	if err := requireRawSymbols(rawSyms_Connection_Activate...); err != nil {
 		return err
 	}
-	raw_xpc_connection_activate(c.raw)
+	raw_xpc_connection_activate(raw)
+	c.mu.Lock()
 	c.active = true
+	c.mu.Unlock()
 	return nil
 }
 
-// Cancel terminates c. It is safe to call more than once.
+// Cancel terminates c and releases its creator reference. It is safe to call
+// more than once.
 func (c *Connection) Cancel() error {
-	if c == nil || c.raw == nil {
+	if c == nil {
 		return nil
 	}
+	c.mu.Lock()
+	raw := c.raw
+	if raw == nil || c.canceled {
+		c.mu.Unlock()
+		return nil
+	}
+	c.mu.Unlock()
 	if err := requireRawSymbols(rawSyms_Connection_Cancel...); err != nil {
 		return err
 	}
-	raw_xpc_connection_cancel(c.raw)
+	c.mu.Lock()
+	if c.raw == nil || c.canceled {
+		c.mu.Unlock()
+		return nil
+	}
+	raw = c.raw
+	active := c.active
+	owned := c.owned
+	token := c.eventToken
+	c.canceled = true
+	c.raw = nil
+	c.eventToken = 0
+	c.mu.Unlock()
+	if token != 0 {
+		xpcConnectionRelease(token)
+	}
+	raw_xpc_connection_cancel(raw)
+	if owned {
+		if !active {
+			// libxpc traps on xpc_release of a still-suspended connection;
+			// activating after cancel clears the initial suspension without
+			// delivering messages.
+			raw_xpc_connection_activate(raw)
+		}
+		releaseRaw(raw)
+	}
 	return nil
 }
 
@@ -730,10 +821,19 @@ func (c *Connection) Endpoint() (Endpoint, error) {
 	return newOwnedEndpoint(raw), nil
 }
 
-// CallDictionary sends msg and waits for its reply. ctx is caller-side only:
-// classic XPC has no per-message deadline.
+// CallDictionary sends msg and waits for its reply. When ctx can end
+// (ctx.Done() != nil), CallDictionary uses the asynchronous classic send so
+// cancellation returns ctx.Err() without blocking on the peer. When ctx cannot
+// end, it uses the blocking synchronous send (which must not be called on c's
+// own target queue).
 func (c *Connection) CallDictionary(ctx context.Context, msg Dictionary) (Dictionary, error) {
-	if c == nil || c.raw == nil {
+	if c == nil {
+		return nil, errors.New("xpc: connection is not initialized")
+	}
+	c.mu.Lock()
+	connRaw := c.raw
+	c.mu.Unlock()
+	if connRaw == nil {
 		return nil, errors.New("xpc: connection is not initialized")
 	}
 	if err := ctx.Err(); err != nil {
@@ -747,15 +847,72 @@ func (c *Connection) CallDictionary(ctx context.Context, msg Dictionary) (Dictio
 		return nil, err
 	}
 	defer releaseRaw(raw)
-	reply := raw_xpc_connection_send_message_with_reply_sync(c.raw, raw)
-	if reply == nil {
-		return nil, errNoReply
+	if ctx.Done() == nil {
+		reply := raw_xpc_connection_send_message_with_reply_sync(connRaw, raw)
+		if reply == nil {
+			return nil, errNoReply
+		}
+		defer releaseRaw(reply)
+		if err := classicRawError(reply); err != nil {
+			return nil, err
+		}
+		return rawObjectToDictionary(reply)
 	}
-	defer releaseRaw(reply)
-	if err := classicRawError(reply); err != nil {
+	type outcome struct {
+		raw unsafe.Pointer
+		err error
+	}
+	var (
+		mu        sync.Mutex
+		abandoned bool
+		completed bool
+	)
+	done := make(chan outcome, 1)
+	blk, err := newXPCConnReplyBlock(func(reply unsafe.Pointer) {
+		mu.Lock()
+		if abandoned {
+			mu.Unlock()
+			return
+		}
+		var o outcome
+		if reply == nil {
+			o.err = errNoReply
+		} else if cerr := classicRawError(reply); cerr != nil {
+			o.err = cerr
+		} else {
+			raw_xpc_retain(reply)
+			o.raw = reply
+		}
+		completed = true
+		mu.Unlock()
+		done <- o
+	})
+	if err != nil {
 		return nil, err
 	}
-	return rawObjectToDictionary(reply)
+	raw_xpc_connection_send_message_with_reply(connRaw, raw, nil, unsafe.Pointer(blk))
+	runtime.KeepAlive(blk)
+	select {
+	case o := <-done:
+		if o.err != nil {
+			return nil, o.err
+		}
+		defer releaseRaw(o.raw)
+		return rawObjectToDictionary(o.raw)
+	case <-ctx.Done():
+		mu.Lock()
+		if completed {
+			mu.Unlock()
+			o := <-done
+			if o.raw != nil {
+				releaseRaw(o.raw)
+			}
+			return nil, ctx.Err()
+		}
+		abandoned = true
+		mu.Unlock()
+		return nil, ctx.Err()
+	}
 }
 
 // SendDictionary queues msg without waiting for delivery or a reply.
@@ -962,7 +1119,7 @@ func CopyValue(value any) (any, error) {
 		return nil, errors.New("xpc: xpc_copy failed")
 	}
 	defer releaseRaw(copy)
-	return rawObjectToValue(copy), nil
+	return rawObjectToValueErr(copy)
 }
 
 // Equal reports whether two XPC values compare equal. File descriptor objects
@@ -1009,7 +1166,11 @@ func CurrentDate() (time.Time, error) {
 		return time.Time{}, errors.New("xpc: xpc_date_create_from_current failed")
 	}
 	defer releaseRaw(raw)
-	date, ok := rawObjectToValue(raw).(time.Time)
+	v, err := rawObjectToValueErr(raw)
+	if err != nil {
+		return time.Time{}, err
+	}
+	date, ok := v.(time.Time)
 	if !ok {
 		return time.Time{}, errors.New("xpc: current date has unexpected type")
 	}
@@ -1254,7 +1415,7 @@ func newRequirement(create func(richErr *unsafe.Pointer) unsafe.Pointer, symbols
 	raw := create(&richErr)
 	if raw == nil {
 		if richErr != nil {
-			return nil, richErrorFromRaw(richErr)
+			return nil, richErrorFromOwnedRaw(richErr)
 		}
 		return nil, errors.New("xpc: failed to create peer requirement")
 	}
@@ -1268,6 +1429,9 @@ func newRequirement(create func(richErr *unsafe.Pointer) unsafe.Pointer, symbols
 func nulTerminatedSigningIdentifier(signingIdentifier string) ([]byte, error) {
 	if signingIdentifier == "" {
 		return nil, errors.New("xpc: signingIdentifier must not be empty")
+	}
+	if err := validateCString(signingIdentifier); err != nil {
+		return nil, err
 	}
 	return append([]byte(signingIdentifier), 0), nil
 }
@@ -1284,7 +1448,11 @@ func entitlementValueToRawObject(value any) (unsafe.Pointer, error) {
 	case reflect.Bool:
 		return raw_xpc_bool_create(rv.Bool()), nil
 	case reflect.String:
-		return raw_xpc_string_create(rv.String()), nil
+		s := rv.String()
+		if err := validateCString(s); err != nil {
+			return nil, err
+		}
+		return raw_xpc_string_create(s), nil
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
 		return raw_xpc_int64_create(rv.Int()), nil
 	}
@@ -1313,7 +1481,7 @@ func (l *Listener) Handle() uintptr {
 // ListenerFromHandle wraps a borrowed XPC listener handle. The caller retains
 // ownership; the wrapper never releases it.
 func ListenerFromHandle(handle uintptr) *Listener {
-	return &Listener{raw: pointerFromHandle(handle)}
+	return &Listener{raw: pointerFromHandle(handle), fromHandle: true}
 }
 
 // Handle returns the underlying XPC session handle.
@@ -1331,9 +1499,10 @@ func SessionFromHandle(handle uintptr) *Session {
 	return &Session{raw: pointerFromHandle(handle), fromHandle: true}
 }
 
-// Handle returns the underlying XPC message handle.
+// Handle returns the underlying XPC message handle. It returns zero after
+// Close or after a callback-scoped incoming message handler returns.
 func (m ReceivedMessage) Handle() uintptr {
-	return uintptr(m.raw)
+	return uintptr(m.rawHandle())
 }
 
 // ReceivedMessageFromHandle wraps a borrowed XPC message handle. The caller
@@ -1485,6 +1654,19 @@ func encodeMessage(v any) (Dictionary, error) {
 		return cloneDictionary(x), nil
 	case map[string]any:
 		return cloneDictionary(Dictionary(x)), nil
+	case Unsupported:
+		return nil, fmt.Errorf("xpc: cannot encode Unsupported value of type %s", x.Type)
+	case *Unsupported:
+		if x == nil {
+			return nil, errors.New("xpc: cannot encode nil Unsupported")
+		}
+		return nil, fmt.Errorf("xpc: cannot encode Unsupported value of type %s", x.Type)
+	case *FileDescriptor, FileDescriptor:
+		return nil, errors.New("xpc: cannot encode FileDescriptor as top-level message")
+	case *SharedMemory, SharedMemory:
+		return nil, errors.New("xpc: cannot encode SharedMemory as top-level message")
+	case Endpoint, *Endpoint:
+		return nil, errors.New("xpc: cannot encode Endpoint as top-level message")
 	}
 
 	rv := reflect.ValueOf(v)
@@ -1520,19 +1702,138 @@ func encodeMessage(v any) (Dictionary, error) {
 	}
 }
 
+type decodeOwnership struct {
+	all     []any
+	claimed map[any]bool
+}
+
+func collectOwnedResources(v any, out *[]any) {
+	switch x := v.(type) {
+	case *FileDescriptor:
+		if x != nil && x.raw != nil {
+			*out = append(*out, x)
+		}
+	case *SharedMemory:
+		if x != nil && x.raw != nil {
+			*out = append(*out, x)
+		}
+	case Endpoint:
+		if x.owner != nil {
+			*out = append(*out, x)
+		}
+	case Dictionary:
+		for _, elem := range x {
+			collectOwnedResources(elem, out)
+		}
+	case map[string]any:
+		for _, elem := range x {
+			collectOwnedResources(elem, out)
+		}
+	case []any:
+		for _, elem := range x {
+			collectOwnedResources(elem, out)
+		}
+	}
+}
+
+func (o *decodeOwnership) claimValue(v any) {
+	if o == nil {
+		return
+	}
+	var found []any
+	collectOwnedResources(v, &found)
+	for _, r := range found {
+		o.claimed[ownedResourceKey(r)] = true
+	}
+}
+
+func ownedResourceKey(r any) any {
+	if e, ok := r.(Endpoint); ok {
+		return e.owner
+	}
+	return r
+}
+
+func (o *decodeOwnership) closeAll() {
+	if o == nil {
+		return
+	}
+	for _, r := range o.all {
+		closeOwnedResource(r)
+	}
+}
+
+func (o *decodeOwnership) closeUnclaimed() {
+	if o == nil {
+		return
+	}
+	for _, r := range o.all {
+		if !o.claimed[ownedResourceKey(r)] {
+			closeOwnedResource(r)
+		}
+	}
+}
+
+func closeOwnedResource(r any) {
+	switch x := r.(type) {
+	case *FileDescriptor:
+		_ = x.Close()
+	case *SharedMemory:
+		_ = x.Close()
+	case Endpoint:
+		_ = x.Close()
+	}
+}
+
 // decodeMessage fills dst from the message's dictionary, inverting
 // encodeMessage. See encodeMessage for the stability rule.
-func decodeMessage(msg ReceivedMessage, dst any) error {
+func decodeMessage(msg ReceivedMessage, dst any) (retErr error) {
 	if dst == nil {
 		return errors.New("xpc: decode destination is nil")
 	}
-	dict := msg.Dictionary()
+	var (
+		dict  Dictionary
+		track *decodeOwnership
+	)
+	if raw := msg.rawHandle(); raw != nil {
+		// Decode freshly from the raw object so caller-owned handles returned
+		// by Decode are independent of Dictionary() and any unclaimed or failed
+		// attachments are released before returning.
+		d, err := rawObjectToDictionary(raw)
+		if err != nil {
+			return err
+		}
+		dict = d
+		var owned []any
+		collectOwnedResources(dict, &owned)
+		if len(owned) > 0 {
+			track = &decodeOwnership{all: owned, claimed: map[any]bool{}}
+			defer func() {
+				if retErr != nil {
+					track.closeAll()
+				} else {
+					track.closeUnclaimed()
+				}
+			}()
+		}
+	} else {
+		var err error
+		dict, err = msg.dictionaryWithErr()
+		if err != nil {
+			return err
+		}
+	}
 	if u, ok := dst.(Unmarshaler); ok {
-		return u.UnmarshalXPC(dict)
+		if err := u.UnmarshalXPC(dict); err != nil {
+			return err
+		}
+		track.claimValue(dict)
+		return nil
 	}
 	switch p := dst.(type) {
 	case *Dictionary:
 		*p = cloneDictionary(dict)
+		track.claimValue(dict)
 		return nil
 	case *map[string]any:
 		out := make(map[string]any, len(dict))
@@ -1540,8 +1841,31 @@ func decodeMessage(msg ReceivedMessage, dst any) error {
 			out[k] = v
 		}
 		*p = out
+		track.claimValue(dict)
 		return nil
 	}
+	rv := reflect.ValueOf(dst)
+	if rv.Kind() != reflect.Pointer || rv.IsNil() {
+		return errors.New("xpc: decode destination must be a non-nil pointer")
+	}
+	elem := rv.Elem()
+
+	// Check destination shape before unwrapping the single-key "value"
+	// envelope: a struct with a sole field tagged xpc:"value" must decode
+	// from the dictionary itself rather than unwrapping into its field value.
+	if _, isText := dst.(encoding.TextUnmarshaler); !isText {
+		if _, isBin := dst.(encoding.BinaryUnmarshaler); !isBin {
+			if _, isJSON := dst.(json.Unmarshaler); !isJSON {
+				if elem.Kind() == reflect.Struct && elem.Type() != reflect.TypeOf(time.Time{}) {
+					if err := dictionaryToStruct(dict, elem, track); err != nil {
+						return fmt.Errorf("xpc: decode payload: %w", err)
+					}
+					return nil
+				}
+			}
+		}
+	}
+
 	payload := any(dict)
 	if len(dict) == 1 {
 		if value, ok := dict["value"]; ok {
@@ -1578,23 +1902,14 @@ func decodeMessage(msg ReceivedMessage, dst any) error {
 		}
 		return nil
 	}
-	// A struct destination is filled field by field so that xpc tags are
-	// honoured, matching how structToDictionary produced the message.
-	if rv := reflect.ValueOf(dst); rv.Kind() == reflect.Pointer && !rv.IsNil() {
-		if elem := rv.Elem(); elem.Kind() == reflect.Struct {
-			if d, ok := payload.(Dictionary); ok {
-				if err := dictionaryToStruct(d, elem); err != nil {
-					return fmt.Errorf("xpc: decode payload: %w", err)
-				}
-				return nil
-			}
-		}
+	// Preserve XPC-native Go values for generic *any destinations without
+	// routing through JSON (which base64-encodes []byte and rounds int64 > 2^53).
+	if elem.Kind() == reflect.Interface && elem.NumMethod() == 0 {
+		elem.Set(reflect.ValueOf(payload))
+		track.claimValue(payload)
+		return nil
 	}
-	b, err := json.Marshal(payload)
-	if err != nil {
-		return fmt.Errorf("xpc: marshal decode payload: %w", err)
-	}
-	if err := json.Unmarshal(b, dst); err != nil {
+	if err := assignValue(elem, payload, track); err != nil {
 		return fmt.Errorf("xpc: decode payload: %w", err)
 	}
 	return nil
@@ -1646,15 +1961,12 @@ func newListener(service string, opts ListenerOptions, incoming func(IncomingSes
 	l := &Listener{
 		incoming: incoming,
 	}
-	incomingBlock, err := newXPCBlock(func(_ uintptr, peer unsafe.Pointer) {
-		req := IncomingSessionRequest{peer: peer, listener: l}
-		decision := incoming(req)
-		decision.apply(req)
-	})
+	incomingBlock, token, err := newXPCListenerBlock(l)
 	if err != nil {
 		return nil, err
 	}
-	l.incomingBlk = incomingBlock
+	l.incomingBlk = unsafe.Pointer(incomingBlock)
+	l.incomingToken = token
 
 	// Installing a peer requirement needs an inactive listener: the setter
 	// traps on an active one. When options carry a requirement and the caller
@@ -1664,26 +1976,33 @@ func newListener(service string, opts ListenerOptions, incoming func(IncomingSes
 	if opts.Requirement != nil && !opts.Inactive {
 		flags |= xpcListenerCreateInactive
 	}
+	if opts.Requirement != nil {
+		if err := requireRawSymbols("xpc_listener_set_peer_requirement"); err != nil {
+			xpcListenerRelease(token)
+			return nil, err
+		}
+	}
 
 	var richErr unsafe.Pointer
-	raw := raw_xpc_listener_create(service, targetQueuePointer(opts.TargetQueue), flags, incomingBlock, &richErr)
+	raw := raw_xpc_listener_create(service, targetQueuePointer(opts.TargetQueue), flags, l.incomingBlk, &richErr)
 	if raw == nil {
+		xpcListenerRelease(token)
 		if richErr != nil {
-			return nil, richErrorFromRaw(richErr)
+			return nil, richErrorFromOwnedRaw(richErr)
 		}
 		return nil, errors.New("xpc: failed to create listener")
 	}
 	l.raw = raw
+	l.active = !opts.Inactive && opts.Requirement == nil
 
 	if opts.Requirement != nil {
-		if err := requireRawSymbols("xpc_listener_set_peer_requirement"); err != nil {
-			releaseRaw(raw)
-			return nil, err
-		}
 		raw_xpc_listener_set_peer_requirement(l.raw, opts.Requirement.raw)
 		l.requirementSet = true
 		if !opts.Inactive {
 			if err := l.Activate(); err != nil {
+				xpcListenerRelease(token)
+				l.incomingToken = 0
+				l.raw = nil
 				releaseRaw(raw)
 				return nil, err
 			}
@@ -1699,28 +2018,62 @@ func (l *Listener) Activate() error {
 	if l.createErr != nil {
 		return l.createErr
 	}
-	if l.raw == nil {
+	l.mu.Lock()
+	raw := l.raw
+	active := l.active
+	canceled := l.canceled
+	l.mu.Unlock()
+	if raw == nil {
 		return errors.New("xpc: listener is not initialized")
+	}
+	if canceled {
+		return errors.New("xpc: listener is canceled")
+	}
+	if active {
+		return errors.New("xpc: listener is already active")
 	}
 	if err := requireRawSymbols(rawSyms_Listener_Activate...); err != nil {
 		return err
 	}
 	var richErr unsafe.Pointer
-	if !raw_xpc_listener_activate(l.raw, &richErr) {
+	if !raw_xpc_listener_activate(raw, &richErr) {
 		if richErr != nil {
-			return richErrorFromRaw(richErr)
+			return richErrorFromOwnedRaw(richErr)
 		}
 		return errors.New("xpc: listener activation failed")
 	}
+	l.mu.Lock()
 	l.active = true
+	l.mu.Unlock()
 	return nil
 }
 
 func (l *Listener) Cancel() {
-	if l == nil || l.raw == nil {
+	if l == nil {
 		return
 	}
-	raw_xpc_listener_cancel(l.raw)
+	l.mu.Lock()
+	raw := l.raw
+	if raw == nil || l.canceled {
+		l.mu.Unlock()
+		return
+	}
+	active := l.active
+	fromHandle := l.fromHandle
+	token := l.incomingToken
+	l.canceled = true
+	l.raw = nil
+	l.incomingToken = 0
+	l.mu.Unlock()
+	if token != 0 {
+		xpcListenerRelease(token)
+	}
+	if active || fromHandle {
+		raw_xpc_listener_cancel(raw)
+	}
+	if !fromHandle {
+		releaseRaw(raw)
+	}
 }
 
 // String returns XPC's description of the listener. It is intended for
@@ -1785,6 +2138,10 @@ func (r IncomingSessionRequest) Reject(reason string) IncomingDecision {
 }
 
 func (d IncomingDecision) apply(req IncomingSessionRequest) {
+	applyIncomingDecision(d, req)
+}
+
+func applyIncomingDecision(d IncomingDecision, req IncomingSessionRequest) {
 	if req.peer == nil {
 		return
 	}
@@ -1796,23 +2153,37 @@ func (d IncomingDecision) apply(req IncomingSessionRequest) {
 		raw_xpc_listener_reject_peer(req.peer, reason)
 		return
 	}
+	if d.handler == nil {
+		raw_xpc_listener_reject_peer(req.peer, "missing incoming message handler")
+		return
+	}
 	s := d.session
 	if s == nil {
 		s = &Session{raw: req.peer}
 	}
-	if d.handler != nil {
-		_ = s.SetIncomingMessageHandler(d.handler)
+	if err := s.SetIncomingMessageHandler(d.handler); err != nil {
+		raw_xpc_listener_reject_peer(req.peer, err.Error())
+		return
 	}
 	if d.cancel != nil {
-		_ = s.SetCancellationHandler(d.cancel)
+		if err := s.SetCancellationHandler(d.cancel); err != nil {
+			s.retireTokens()
+			raw_xpc_listener_reject_peer(req.peer, err.Error())
+			return
+		}
 	}
 	var richErr unsafe.Pointer
 	if raw_xpc_session_activate(req.peer, &richErr) {
-		if s != nil {
-			s.active = true
+		s.handlerMu.Lock()
+		s.active = true
+		s.handlerMu.Unlock()
+	} else {
+		s.retireTokens()
+		if d.cancel != nil {
+			d.cancel(richErrorFromOwnedRaw(richErr))
+		} else if richErr != nil {
+			releaseRaw(richErr)
 		}
-	} else if d.cancel != nil {
-		d.cancel(richErrorFromRaw(richErr))
 	}
 }
 
@@ -1857,7 +2228,7 @@ func dialSession(kind, name string, opts SessionOptions) (*Session, error) {
 	}
 	if raw == nil {
 		if richErr != nil {
-			return nil, richErrorFromRaw(richErr)
+			return nil, richErrorFromOwnedRaw(richErr)
 		}
 		return nil, errors.New("xpc: failed to create session")
 	}
@@ -1865,14 +2236,17 @@ func dialSession(kind, name string, opts SessionOptions) (*Session, error) {
 	s := &Session{
 		raw:    raw,
 		active: !opts.Inactive && opts.Requirement == nil,
+		owned:  true,
 	}
 	if opts.Requirement != nil {
 		if err := s.SetPeerRequirement(opts.Requirement); err != nil {
+			s.raw = nil
 			releaseRaw(raw)
 			return nil, err
 		}
 		if !opts.Inactive {
 			if err := s.Activate(); err != nil {
+				s.raw = nil
 				releaseRaw(raw)
 				return nil, err
 			}
@@ -1885,38 +2259,98 @@ func (s *Session) Activate() error {
 	if s == nil {
 		return errors.New("xpc: session is nil")
 	}
-	if s.raw == nil {
-		return errors.New("xpc: session is not initialized")
-	}
 	if err := requireRawSymbols(rawSyms_Session_Activate...); err != nil {
 		return err
 	}
+	s.handlerMu.Lock()
+	raw := s.raw
+	active := s.active
+	canceled := s.canceled
+	s.handlerMu.Unlock()
+	if raw == nil {
+		return errors.New("xpc: session is not initialized")
+	}
+	if canceled {
+		return errors.New("xpc: session is canceled")
+	}
+	if active {
+		return errors.New("xpc: session is already active")
+	}
 	var richErr unsafe.Pointer
-	if !raw_xpc_session_activate(s.raw, &richErr) {
+	if !raw_xpc_session_activate(raw, &richErr) {
 		if richErr != nil {
-			return richErrorFromRaw(richErr)
+			return richErrorFromOwnedRaw(richErr)
 		}
 		return errors.New("xpc: session activation failed")
 	}
+	s.handlerMu.Lock()
 	s.active = true
+	s.handlerMu.Unlock()
 	return nil
 }
 
-// Cancel cancels the session. Any in-flight message fails and the cancel
-// handler runs. Cancel is idempotent and safe on a nil or already-cancelled
-// session.
+// retireTokens drops session block tokens from the global table.
+func (s *Session) retireTokens() {
+	s.handlerMu.Lock()
+	inTok := s.incomingToken
+	canTok := s.cancelToken
+	s.incomingToken = 0
+	s.cancelToken = 0
+	s.handlerMu.Unlock()
+	if inTok != 0 {
+		xpcSessionRelease(inTok)
+	}
+	if canTok != 0 {
+		xpcSessionRelease(canTok)
+	}
+}
+
+// Cancel cancels the session and releases its creator reference if owned. Any
+// in-flight message fails and the cancel handler runs. Cancel is idempotent
+// and safe on a nil, inactive, or already-cancelled session.
 //
 // There is no reason string: xpc_session_cancel takes only the session, so a
 // reason parameter would be accepted and discarded. Compare
 // IncomingSessionRequest.Reject, which does carry a reason to the peer.
 func (s *Session) Cancel() {
-	if s == nil || s.raw == nil {
+	if s == nil {
 		return
 	}
 	if err := requireRawSymbols(rawSyms_Session_Cancel...); err != nil {
 		return
 	}
-	raw_xpc_session_cancel(s.raw)
+	s.handlerMu.Lock()
+	raw := s.raw
+	if raw == nil || s.canceled {
+		s.handlerMu.Unlock()
+		return
+	}
+	active := s.active
+	fromHandle := s.fromHandle
+	owned := s.owned
+	inTok := s.incomingToken
+	canTok := s.cancelToken
+	hasCancelHandler := s.cancellation != nil
+	s.canceled = true
+	s.raw = nil
+	s.incomingToken = 0
+	if !hasCancelHandler || (!active && !fromHandle) {
+		s.cancelToken = 0
+	}
+	s.handlerMu.Unlock()
+
+	if inTok != 0 {
+		xpcSessionRelease(inTok)
+	}
+	if (!hasCancelHandler || (!active && !fromHandle)) && canTok != 0 {
+		xpcSessionRelease(canTok)
+	}
+	if active || fromHandle {
+		raw_xpc_session_cancel(raw)
+	}
+	if owned {
+		releaseRaw(raw)
+	}
 }
 
 // String returns XPC's description of the session. It is intended for
@@ -1967,18 +2401,22 @@ func (s *Session) SetIncomingMessageHandler(handler MessageHandler) error {
 	}
 	s.handlerMu.Lock()
 	defer s.handlerMu.Unlock()
-	if s.active {
+	if s.raw == nil || s.canceled {
+		return errors.New("xpc: session is canceled")
+	}
+	if s.fromHandle || s.active {
 		return errors.New("xpc: incoming handler requires an inactive session")
 	}
 	// One block per session, not one per installation: replacing a handler
 	// reuses the block, because the block only carries the session's token
 	// and the handler is read from the session at invocation time.
 	if s.incomingBlk == nil {
-		block, err := newXPCSessionBlock(xpcIncomingTrampoline(), s)
+		block, token, err := newXPCSessionBlock(xpcIncomingTrampoline(), s)
 		if err != nil {
 			return err
 		}
 		s.incomingBlk = block
+		s.incomingToken = token
 	}
 	s.incoming = handler
 	raw_xpc_session_set_incoming_message_handler(s.raw, s.incomingBlk)
@@ -1997,15 +2435,19 @@ func (s *Session) SetCancellationHandler(handler CancellationHandler) error {
 	}
 	s.handlerMu.Lock()
 	defer s.handlerMu.Unlock()
-	if s.active {
+	if s.raw == nil || s.canceled {
+		return errors.New("xpc: session is canceled")
+	}
+	if s.fromHandle || s.active {
 		return errors.New("xpc: cancellation handler requires an inactive session")
 	}
 	if s.cancellationBl == nil {
-		block, err := newXPCSessionBlock(xpcCancelTrampoline(), s)
+		block, token, err := newXPCSessionBlock(xpcCancelTrampoline(), s)
 		if err != nil {
 			return err
 		}
 		s.cancellationBl = block
+		s.cancelToken = token
 	}
 	s.cancellation = handler
 	raw_xpc_session_set_cancel_handler(s.raw, s.cancellationBl)
@@ -2084,14 +2526,26 @@ func (s *Session) NotifyDictionary(msg Dictionary) error {
 	if err := requireRawSymbols(rawSyms_Session_NotifyDictionary...); err != nil {
 		return err
 	}
+	s.handlerMu.Lock()
+	raw := s.raw
+	active := s.active
+	fromHandle := s.fromHandle
+	canceled := s.canceled
+	s.handlerMu.Unlock()
+	if raw == nil || canceled {
+		return errors.New("xpc: session is not initialized")
+	}
+	if !active && !fromHandle {
+		return errors.New("xpc: session is inactive")
+	}
 	rawMsg, err := dictionaryToRawObject(msg)
 	if err != nil {
 		return err
 	}
 	defer releaseRaw(rawMsg)
-	richErr := raw_xpc_session_send_message(s.raw, rawMsg)
+	richErr := raw_xpc_session_send_message(raw, rawMsg)
 	if richErr != nil {
-		return richErrorFromRaw(richErr)
+		return richErrorFromOwnedRaw(richErr)
 	}
 	return nil
 }
@@ -2106,12 +2560,24 @@ func (s *Session) Notify(msg any) error {
 	return s.NotifyDictionary(dict)
 }
 
-// callAsyncDictionary is the asynchronous C send. It is unexported: its only
-// caller is CallDictionary, on the cancellable-context path. Its raw symbols
-// are covered by that caller's guard, which is derived transitively.
-func (s *Session) callAsyncDictionary(msg Dictionary, reply func(Dictionary, error)) error {
-	if s == nil || s.raw == nil {
+// callAsyncRaw is the asynchronous C send returning the borrowed native reply
+// pointer to reply. CallDictionary uses this directly so abandoned calls never
+// retain or decode late replies.
+func (s *Session) callAsyncRaw(msg Dictionary, reply func(unsafe.Pointer, error)) error {
+	if s == nil {
 		return errors.New("xpc: session is nil")
+	}
+	s.handlerMu.Lock()
+	raw := s.raw
+	active := s.active
+	fromHandle := s.fromHandle
+	canceled := s.canceled
+	s.handlerMu.Unlock()
+	if raw == nil || canceled {
+		return errors.New("xpc: session is nil")
+	}
+	if !active && !fromHandle {
+		return errors.New("xpc: session is inactive")
 	}
 	if reply == nil {
 		return errors.New("xpc: reply callback is nil")
@@ -2125,7 +2591,7 @@ func (s *Session) callAsyncDictionary(msg Dictionary, reply func(Dictionary, err
 		releaseRaw(rawMsg)
 		return err
 	}
-	raw_xpc_session_send_message_with_reply_async(s.raw, rawMsg, unsafe.Pointer(block))
+	raw_xpc_session_send_message_with_reply_async(raw, rawMsg, unsafe.Pointer(block))
 	releaseRaw(rawMsg)
 	// The literal must outlive this frame; xpcReplyState holds it until the
 	// trampoline runs, and this keeps it alive across the native send.
@@ -2133,15 +2599,32 @@ func (s *Session) callAsyncDictionary(msg Dictionary, reply func(Dictionary, err
 	return nil
 }
 
-// CallDictionary sends msg and waits for the peer's reply.
+// callAsyncDictionary decodes the reply into a Dictionary for callers that
+// expect a decoded map (such as live cancellation tests).
+func (s *Session) callAsyncDictionary(msg Dictionary, reply func(Dictionary, error)) error {
+	if reply == nil {
+		return errors.New("xpc: reply callback is nil")
+	}
+	return s.callAsyncRaw(msg, func(raw unsafe.Pointer, err error) {
+		if err != nil {
+			reply(nil, err)
+			return
+		}
+		d, derr := rawObjectToDictionary(raw)
+		reply(d, derr)
+	})
+}
+
+// CallDictionary sends msg and waits for the peer's reply. The returned
+// ReceivedMessage owns its native reply object on both blocking and
+// cancellable paths; callers should call Close when done with it.
 //
 // libxpc has no per-message timeout and no per-message cancellation: none of
 // the xpc_session_send_message* entry points takes a deadline, and
 // xpc_session_cancel tears down the whole session rather than one call. ctx is
 // therefore honoured on the caller's side only. If ctx ends first,
-// CallDictionary returns ctx.Err(), but the peer keeps running the request and
-// the pending reply context stays alive in libxpc until the reply arrives or
-// the session is cancelled: a cancelled call costs one leaked reply slot.
+// CallDictionary returns ctx.Err(), and any late-arriving reply is dropped
+// without retaining its attachments.
 //
 // If ctx cannot end (ctx.Done() == nil, as for context.Background),
 // CallDictionary uses the cheaper blocking C send.
@@ -2158,18 +2641,37 @@ func (s *Session) CallDictionary(ctx context.Context, msg Dictionary) (ReceivedM
 	if err := requireRawSymbols(rawSyms_Session_CallDictionary...); err != nil {
 		return ReceivedMessage{}, err
 	}
-	if s.raw == nil {
-		return ReceivedMessage{}, errors.New("xpc: session is nil")
-	}
 	type outcome struct {
-		dict Dictionary
-		err  error
+		raw unsafe.Pointer
+		err error
 	}
+	var (
+		mu        sync.Mutex
+		abandoned bool
+		completed bool
+	)
 	// Buffered so the native callback thread never blocks writing into a
 	// call that has already given up on ctx.
 	done := make(chan outcome, 1)
-	if err := s.callAsyncDictionary(msg, func(d Dictionary, err error) {
-		done <- outcome{d, err}
+	if err := s.callAsyncRaw(msg, func(raw unsafe.Pointer, err error) {
+		mu.Lock()
+		if abandoned {
+			mu.Unlock()
+			return
+		}
+		if err == nil && raw != nil {
+			if rerr := requireRawSymbols("xpc_retain"); rerr != nil {
+				err = rerr
+				raw = nil
+			} else {
+				raw_xpc_retain(raw)
+			}
+		} else if err == nil && raw == nil {
+			err = errNoReply
+		}
+		completed = true
+		mu.Unlock()
+		done <- outcome{raw: raw, err: err}
 	}); err != nil {
 		return ReceivedMessage{}, err
 	}
@@ -2178,8 +2680,19 @@ func (s *Session) CallDictionary(ctx context.Context, msg Dictionary) (ReceivedM
 		if o.err != nil {
 			return ReceivedMessage{}, o.err
 		}
-		return ReceivedMessage{session: s, decoded: cloneDictionary(o.dict)}, nil
+		return newOwnedReceivedMessage(o.raw, s), nil
 	case <-ctx.Done():
+		mu.Lock()
+		if completed {
+			mu.Unlock()
+			o := <-done
+			if o.raw != nil {
+				releaseRaw(o.raw)
+			}
+			return ReceivedMessage{}, ctx.Err()
+		}
+		abandoned = true
+		mu.Unlock()
 		return ReceivedMessage{}, ctx.Err()
 	}
 }
@@ -2192,8 +2705,17 @@ func (s *Session) callSyncDictionary(msg Dictionary) (ReceivedMessage, error) {
 	if err := requireRawSymbols(rawSyms_Session_CallDictionary...); err != nil {
 		return ReceivedMessage{}, err
 	}
-	if s.raw == nil {
+	s.handlerMu.Lock()
+	raw := s.raw
+	active := s.active
+	fromHandle := s.fromHandle
+	canceled := s.canceled
+	s.handlerMu.Unlock()
+	if raw == nil || canceled {
 		return ReceivedMessage{}, errors.New("xpc: session is nil")
+	}
+	if !active && !fromHandle {
+		return ReceivedMessage{}, errors.New("xpc: session is inactive")
 	}
 	rawMsg, err := dictionaryToRawObject(msg)
 	if err != nil {
@@ -2202,18 +2724,17 @@ func (s *Session) callSyncDictionary(msg Dictionary) (ReceivedMessage, error) {
 	defer releaseRaw(rawMsg)
 
 	var richErr unsafe.Pointer
-	reply := raw_xpc_session_send_message_with_reply_sync(s.raw, rawMsg, &richErr)
+	reply := raw_xpc_session_send_message_with_reply_sync(raw, rawMsg, &richErr)
 	if richErr != nil {
-		return ReceivedMessage{}, richErrorFromRaw(richErr)
+		if reply != nil {
+			releaseRaw(reply)
+		}
+		return ReceivedMessage{}, richErrorFromOwnedRaw(richErr)
 	}
 	if reply == nil {
 		return ReceivedMessage{}, errNoReply
 	}
-	return ReceivedMessage{
-		raw:     reply,
-		session: s,
-		memo:    &messageMemo{},
-	}, nil
+	return newOwnedReceivedMessage(reply, s), nil
 }
 
 // Call encodes msg with the package wire format, sends it, and waits for the
@@ -2235,30 +2756,50 @@ func (s *Session) Call(ctx context.Context, msg any) (ReceivedMessage, error) {
 // callback block, so repeated calls would otherwise consume a bounded process
 // resource. A message wrapped with ReceivedMessageFromHandle has no such cache
 // and decodes on every call, because its handle belongs to the caller.
-func (m ReceivedMessage) Dictionary() Dictionary {
+func (m ReceivedMessage) dictionaryWithErr() (Dictionary, error) {
 	if m.decoded != nil {
-		return cloneDictionary(m.decoded)
+		return cloneDictionary(m.decoded), nil
 	}
-	if m.raw == nil {
-		return Dictionary{}
+	raw := m.rawHandle()
+	if raw == nil {
+		return Dictionary{}, nil
 	}
 	if m.memo == nil {
-		d, err := rawObjectToDictionary(m.raw)
-		if err != nil || d == nil {
-			return Dictionary{}
+		d, err := rawObjectToDictionary(raw)
+		if err != nil {
+			return nil, err
 		}
-		return d
+		if d == nil {
+			return Dictionary{}, nil
+		}
+		return d, nil
 	}
 	m.memo.mu.Lock()
 	defer m.memo.mu.Unlock()
-	if m.memo.dict == nil {
-		d, err := rawObjectToDictionary(m.raw)
-		if err != nil || d == nil {
-			d = Dictionary{}
+	if !m.memo.done {
+		d, err := rawObjectToDictionary(raw)
+		if err != nil {
+			m.memo.err = err
+			m.memo.dict = Dictionary{}
+		} else if d == nil {
+			m.memo.dict = Dictionary{}
+		} else {
+			m.memo.dict = d
 		}
-		m.memo.dict = d
+		m.memo.done = true
 	}
-	return cloneDictionary(m.memo.dict)
+	if m.memo.err != nil {
+		return nil, m.memo.err
+	}
+	return cloneDictionary(m.memo.dict), nil
+}
+
+func (m ReceivedMessage) Dictionary() Dictionary {
+	d, err := m.dictionaryWithErr()
+	if err != nil || d == nil {
+		return Dictionary{}
+	}
+	return d
 }
 
 func (m ReceivedMessage) Decode(dst any) error {
@@ -2271,14 +2812,24 @@ func (m ReceivedMessage) Decode(dst any) error {
 // property of the control-flow graph rather than of a runtime flag. Its raw
 // symbols are covered by that caller's guard, derived transitively.
 func (m ReceivedMessage) sendReplyDictionary(reply Dictionary) error {
-	if m.session == nil || m.session.raw == nil {
+	if m.session == nil {
 		return errors.New("xpc: cannot reply without an active session")
 	}
-	if m.raw == nil {
+	m.session.handlerMu.Lock()
+	sessRaw := m.session.raw
+	m.session.handlerMu.Unlock()
+	if sessRaw == nil {
+		return errors.New("xpc: cannot reply without an active session")
+	}
+	raw := m.rawHandle()
+	if raw == nil {
 		return errors.New("xpc: reply target is missing")
 	}
+	if err := validateDictionary(reply); err != nil {
+		return err
+	}
 
-	replyObj := raw_xpc_dictionary_create_reply(m.raw)
+	replyObj := raw_xpc_dictionary_create_reply(raw)
 	if replyObj == nil {
 		return errors.New("xpc: failed to create reply dictionary")
 	}
@@ -2287,22 +2838,22 @@ func (m ReceivedMessage) sendReplyDictionary(reply Dictionary) error {
 	if err := writeDictionaryToRaw(replyObj, reply); err != nil {
 		return err
 	}
-	richErr := raw_xpc_session_send_message(m.session.raw, replyObj)
+	richErr := raw_xpc_session_send_message(sessRaw, replyObj)
 	if richErr != nil {
-		return richErrorFromRaw(richErr)
+		return richErrorFromOwnedRaw(richErr)
 	}
 	return nil
 }
 
 func (m ReceivedMessage) SenderSatisfies(req *PeerRequirement) bool {
-	if req == nil || req.raw == nil || m.raw == nil {
+	raw := m.rawHandle()
+	if req == nil || req.raw == nil || raw == nil {
 		return false
 	}
 	if err := requireRawSymbols(rawSyms_ReceivedMessage_SenderSatisfies...); err != nil {
 		return false
 	}
-	var richErr unsafe.Pointer
-	return raw_xpc_peer_requirement_match_received_message(req.raw, m.raw, &richErr)
+	return raw_xpc_peer_requirement_match_received_message(req.raw, raw, nil)
 }
 
 func requireRawSymbols(symbols ...string) error {
@@ -2317,14 +2868,21 @@ func requireRawSymbols(symbols ...string) error {
 	return nil
 }
 
-func richErrorFromRaw(raw unsafe.Pointer) RichError {
+func richErrorFromOwnedRaw(raw unsafe.Pointer) RichError {
+	if raw == nil {
+		return RichError{}
+	}
+	defer releaseRaw(raw)
+	return richErrorFromBorrowedRaw(raw)
+}
+
+func richErrorFromBorrowedRaw(raw unsafe.Pointer) RichError {
 	if raw == nil {
 		return RichError{}
 	}
 	msg := ownedString(raw_xpc_rich_error_copy_description(raw))
 	canRetry := raw_xpc_rich_error_can_retry(raw)
 	return RichError{
-		raw:      raw,
 		message:  msg,
 		canRetry: canRetry,
 	}
@@ -2374,7 +2932,7 @@ func structToDictionary(v reflect.Value) Dictionary {
 // dictionaryToStruct fills a struct from a dictionary using fieldKey. Decoding
 // used to fall through to encoding/json, which does not know about xpc tags,
 // so every xpc-tagged field silently kept its zero value.
-func dictionaryToStruct(dict Dictionary, v reflect.Value) error {
+func dictionaryToStruct(dict Dictionary, v reflect.Value, track *decodeOwnership) error {
 	typ := v.Type()
 	for i := 0; i < typ.NumField(); i++ {
 		field := typ.Field(i)
@@ -2385,44 +2943,286 @@ func dictionaryToStruct(dict Dictionary, v reflect.Value) error {
 		if !ok || raw == nil {
 			continue
 		}
-		if err := assignValue(v.Field(i), raw); err != nil {
+		if err := assignValue(v.Field(i), raw, track); err != nil {
 			return fmt.Errorf("field %s: %w", field.Name, err)
 		}
 	}
 	return nil
 }
 
-// assignValue stores one decoded XPC value into a struct field. XPC reports
-// every integer as int64 or uint64 and every float as float64, so widths are
-// converted here rather than rejected.
-func assignValue(dst reflect.Value, raw any) error {
+// assignValue stores one decoded XPC value into dst without lossy conversions
+// or JSON round-trips that drop native handle ownership.
+func assignValue(dst reflect.Value, raw any, track *decodeOwnership) error {
+	if raw == nil {
+		return nil
+	}
 	rv := reflect.ValueOf(raw)
 	if rv.Type().AssignableTo(dst.Type()) {
 		dst.Set(rv)
+		track.claimValue(raw)
 		return nil
 	}
-	if nested, ok := raw.(Dictionary); ok && dst.Kind() == reflect.Struct {
-		return dictionaryToStruct(nested, dst)
+	if dst.Kind() == reflect.Interface && dst.NumMethod() == 0 {
+		dst.Set(rv)
+		track.claimValue(raw)
+		return nil
 	}
-	if rv.Type().ConvertibleTo(dst.Type()) {
-		switch dst.Kind() {
-		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
-			reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64,
-			reflect.Float32, reflect.Float64, reflect.String, reflect.Bool:
-			dst.Set(rv.Convert(dst.Type()))
+	if dst.Kind() == reflect.Pointer {
+		ptr := reflect.New(dst.Type().Elem())
+		if err := assignValue(ptr.Elem(), raw, track); err != nil {
+			return err
+		}
+		dst.Set(ptr)
+		return nil
+	}
+	if dst.Kind() == reflect.Struct {
+		switch d := raw.(type) {
+		case Dictionary:
+			return dictionaryToStruct(d, dst, track)
+		case map[string]any:
+			return dictionaryToStruct(Dictionary(d), dst, track)
+		}
+	}
+	if dst.Kind() == reflect.Slice {
+		if rv.Kind() == reflect.Slice || rv.Kind() == reflect.Array {
+			n := rv.Len()
+			out := reflect.MakeSlice(dst.Type(), n, n)
+			for i := 0; i < n; i++ {
+				if err := assignValue(out.Index(i), rv.Index(i).Interface(), track); err != nil {
+					return fmt.Errorf("index %d: %w", i, err)
+				}
+			}
+			dst.Set(out)
 			return nil
 		}
 	}
-	// Anything else (slices, maps, nested pointers) goes through json, which
-	// handles the shapes reflect conversion does not.
-	b, err := json.Marshal(raw)
-	if err != nil {
-		return fmt.Errorf("marshal %T: %w", raw, err)
+	if dst.Kind() == reflect.Array {
+		if rv.Kind() == reflect.Slice || rv.Kind() == reflect.Array {
+			if rv.Len() != dst.Len() {
+				return fmt.Errorf("cannot assign %d elements into %s", rv.Len(), dst.Type())
+			}
+			for i := 0; i < dst.Len(); i++ {
+				if err := assignValue(dst.Index(i), rv.Index(i).Interface(), track); err != nil {
+					return fmt.Errorf("index %d: %w", i, err)
+				}
+			}
+			return nil
+		}
 	}
-	if err := json.Unmarshal(b, dst.Addr().Interface()); err != nil {
-		return fmt.Errorf("unmarshal into %s: %w", dst.Type(), err)
+	if dst.Kind() == reflect.Map && dst.Type().Key().Kind() == reflect.String {
+		var src map[string]any
+		switch m := raw.(type) {
+		case Dictionary:
+			src = map[string]any(m)
+		case map[string]any:
+			src = m
+		}
+		if src != nil {
+			out := reflect.MakeMapWithSize(dst.Type(), len(src))
+			for k, v := range src {
+				elem := reflect.New(dst.Type().Elem()).Elem()
+				if err := assignValue(elem, v, track); err != nil {
+					return fmt.Errorf("key %q: %w", k, err)
+				}
+				out.SetMapIndex(reflect.ValueOf(k).Convert(dst.Type().Key()), elem)
+			}
+			dst.Set(out)
+			return nil
+		}
+	}
+	switch dst.Kind() {
+	case reflect.String:
+		if rv.Kind() == reflect.String {
+			dst.SetString(rv.String())
+			return nil
+		}
+		return fmt.Errorf("cannot decode %T into %s", raw, dst.Type())
+	case reflect.Bool:
+		if rv.Kind() == reflect.Bool {
+			dst.SetBool(rv.Bool())
+			return nil
+		}
+		return fmt.Errorf("cannot decode %T into %s", raw, dst.Type())
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64,
+		reflect.Float32, reflect.Float64:
+		return assignNumeric(dst, rv)
+	}
+	return fmt.Errorf("cannot decode %T into %s", raw, dst.Type())
+}
+
+// assignNumeric checks sign, integrality, and width before converting rv into
+// dst, rejecting silent truncation, wraparound, or non-integer float-to-int.
+func assignNumeric(dst, rv reflect.Value) error {
+	switch dst.Kind() {
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		switch rv.Kind() {
+		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+			v := rv.Int()
+			if dst.OverflowInt(v) {
+				return fmt.Errorf("integer %d overflows %s", v, dst.Type())
+			}
+			dst.SetInt(v)
+			return nil
+		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+			v := rv.Uint()
+			if v > math.MaxInt64 || dst.OverflowInt(int64(v)) {
+				return fmt.Errorf("unsigned integer %d overflows %s", v, dst.Type())
+			}
+			dst.SetInt(int64(v))
+			return nil
+		case reflect.Float32, reflect.Float64:
+			f := rv.Float()
+			if math.IsNaN(f) || math.IsInf(f, 0) || math.Trunc(f) != f {
+				return fmt.Errorf("float %v is not an integer for %s", f, dst.Type())
+			}
+			if f < -9223372036854775808.0 || f >= 9223372036854775808.0 {
+				return fmt.Errorf("float %v overflows %s", f, dst.Type())
+			}
+			v := int64(f)
+			if dst.OverflowInt(v) {
+				return fmt.Errorf("float %v overflows %s", f, dst.Type())
+			}
+			dst.SetInt(v)
+			return nil
+		}
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		switch rv.Kind() {
+		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+			v := rv.Int()
+			if v < 0 || dst.OverflowUint(uint64(v)) {
+				return fmt.Errorf("integer %d overflows %s", v, dst.Type())
+			}
+			dst.SetUint(uint64(v))
+			return nil
+		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+			v := rv.Uint()
+			if dst.OverflowUint(v) {
+				return fmt.Errorf("unsigned integer %d overflows %s", v, dst.Type())
+			}
+			dst.SetUint(v)
+			return nil
+		case reflect.Float32, reflect.Float64:
+			f := rv.Float()
+			if math.IsNaN(f) || math.IsInf(f, 0) || math.Trunc(f) != f {
+				return fmt.Errorf("float %v is not an integer for %s", f, dst.Type())
+			}
+			if f < 0 || f >= 18446744073709551616.0 {
+				return fmt.Errorf("float %v overflows %s", f, dst.Type())
+			}
+			v := uint64(f)
+			if dst.OverflowUint(v) {
+				return fmt.Errorf("float %v overflows %s", f, dst.Type())
+			}
+			dst.SetUint(v)
+			return nil
+		}
+	case reflect.Float32, reflect.Float64:
+		switch rv.Kind() {
+		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+			f := float64(rv.Int())
+			if dst.OverflowFloat(f) {
+				return fmt.Errorf("integer %d overflows %s", rv.Int(), dst.Type())
+			}
+			dst.SetFloat(f)
+			return nil
+		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+			f := float64(rv.Uint())
+			if dst.OverflowFloat(f) {
+				return fmt.Errorf("unsigned integer %d overflows %s", rv.Uint(), dst.Type())
+			}
+			dst.SetFloat(f)
+			return nil
+		case reflect.Float32, reflect.Float64:
+			f := rv.Float()
+			if !math.IsNaN(f) && !math.IsInf(f, 0) && dst.OverflowFloat(f) {
+				return fmt.Errorf("float %v overflows %s", f, dst.Type())
+			}
+			dst.SetFloat(f)
+			return nil
+		}
+	}
+	return fmt.Errorf("cannot decode %s into %s", rv.Type(), dst.Type())
+}
+
+func validateCString(s string) error {
+	if strings.IndexByte(s, 0) >= 0 {
+		return errors.New("xpc: string contains embedded NUL byte")
 	}
 	return nil
+}
+
+var (
+	xpcMinDate = time.Unix(0, math.MinInt64)
+	xpcMaxDate = time.Unix(0, math.MaxInt64)
+)
+
+func timeToUnixNano(t time.Time) (int64, error) {
+	if t.IsZero() || t.Before(xpcMinDate) || t.After(xpcMaxDate) {
+		return 0, fmt.Errorf("xpc: time %v is outside int64 nanosecond range", t)
+	}
+	return t.UnixNano(), nil
+}
+
+func validateDictionary(dict Dictionary) error {
+	for key, value := range dict {
+		if err := validateCString(key); err != nil {
+			return fmt.Errorf("xpc: dictionary key %q: %w", key, err)
+		}
+		if err := validateValue(key, value); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func validateValue(key string, value any) error {
+	switch v := value.(type) {
+	case nil, bool, int, int8, int16, int32, int64,
+		uint, uint8, uint16, uint32, uint64,
+		float32, float64, []byte, UUID:
+		return nil
+	case string:
+		if err := validateCString(v); err != nil {
+			return fmt.Errorf("xpc: key %q: %w", key, err)
+		}
+		return nil
+	case Dictionary:
+		return validateDictionary(v)
+	case map[string]any:
+		return validateDictionary(Dictionary(v))
+	case []any:
+		for i, elem := range v {
+			if err := validateValue(fmt.Sprintf("%s[%d]", key, i), elem); err != nil {
+				return err
+			}
+		}
+		return nil
+	case Endpoint:
+		if v.rawHandle() == nil {
+			return fmt.Errorf("xpc: zero Endpoint for key %q", key)
+		}
+		return nil
+	case time.Time:
+		if _, err := timeToUnixNano(v); err != nil {
+			return err
+		}
+		return nil
+	case *FileDescriptor:
+		if v == nil || v.raw == nil {
+			return fmt.Errorf("xpc: closed FileDescriptor for key %q", key)
+		}
+		return nil
+	case *SharedMemory:
+		if v == nil || v.raw == nil {
+			return fmt.Errorf("xpc: closed SharedMemory for key %q", key)
+		}
+		return nil
+	case Unsupported:
+		return fmt.Errorf("xpc: cannot encode Unsupported value of type %s for key %q", v.Type, key)
+	default:
+		return fmt.Errorf("xpc: unsupported dictionary value type %T for key %q", value, key)
+	}
 }
 
 func indexComma(s string) int {
@@ -2459,6 +3259,9 @@ func writeDictionaryToRaw(dst unsafe.Pointer, dict Dictionary) error {
 }
 
 func writeRawDictionaryValue(dst unsafe.Pointer, key string, value any) error {
+	if err := validateCString(key); err != nil {
+		return fmt.Errorf("xpc: dictionary key %q: %w", key, err)
+	}
 	switch v := value.(type) {
 	case nil:
 		nullObj := raw_xpc_null_create()
@@ -2504,6 +3307,9 @@ func writeRawDictionaryValue(dst unsafe.Pointer, key string, value any) error {
 		raw_xpc_dictionary_set_double(dst, key, v)
 		return nil
 	case string:
+		if err := validateCString(v); err != nil {
+			return fmt.Errorf("xpc: key %q: %w", key, err)
+		}
 		raw_xpc_dictionary_set_string(dst, key, v)
 		return nil
 	case []byte:
@@ -2548,7 +3354,11 @@ func writeRawDictionaryValue(dst unsafe.Pointer, key string, value any) error {
 		raw_xpc_dictionary_set_value(dst, key, raw)
 		return nil
 	case time.Time:
-		date := raw_xpc_date_create(v.UnixNano())
+		ns, err := timeToUnixNano(v)
+		if err != nil {
+			return err
+		}
+		date := raw_xpc_date_create(ns)
 		if date == nil {
 			return fmt.Errorf("xpc: cannot create date for key %q", key)
 		}
@@ -2641,18 +3451,27 @@ func scalarToRawObject(value any) (unsafe.Pointer, error) {
 	case float64:
 		return raw_xpc_double_create(v), nil
 	case string:
+		if err := validateCString(v); err != nil {
+			return nil, err
+		}
 		return raw_xpc_string_create(v), nil
 	case []byte:
 		if len(v) == 0 {
 			return raw_xpc_data_create(nil, 0), nil
 		}
 		return raw_xpc_data_create(unsafe.Pointer(&v[0]), uintptr(len(v))), nil
+	case []any:
+		return sliceToRawArray(v)
 	case Dictionary:
 		return dictionaryToRawObject(v)
 	case map[string]any:
 		return dictionaryToRawObject(Dictionary(v))
 	case time.Time:
-		return raw_xpc_date_create(v.UnixNano()), nil
+		ns, err := timeToUnixNano(v)
+		if err != nil {
+			return nil, err
+		}
+		return raw_xpc_date_create(ns), nil
 	case UUID:
 		return raw_xpc_uuid_create(v), nil
 	case Endpoint:
@@ -2674,11 +3493,17 @@ func scalarToRawObject(value any) (unsafe.Pointer, error) {
 		if v == nil || v.raw == nil {
 			return nil, errors.New("xpc: closed FileDescriptor")
 		}
+		if err := requireRawSymbols("xpc_retain"); err != nil {
+			return nil, err
+		}
 		raw_xpc_retain(v.raw)
 		return v.raw, nil
 	case *SharedMemory:
 		if v == nil || v.raw == nil {
 			return nil, errors.New("xpc: closed SharedMemory")
+		}
+		if err := requireRawSymbols("xpc_retain"); err != nil {
+			return nil, err
 		}
 		raw_xpc_retain(v.raw)
 		return v.raw, nil
@@ -2689,6 +3514,16 @@ func scalarToRawObject(value any) (unsafe.Pointer, error) {
 	}
 }
 
+type dictApplierState struct {
+	out Dictionary
+	err error
+}
+
+type arrayApplierState struct {
+	out []any
+	err error
+}
+
 func rawObjectToDictionary(raw unsafe.Pointer) (Dictionary, error) {
 	if raw == nil {
 		return Dictionary{}, nil
@@ -2696,86 +3531,139 @@ func rawObjectToDictionary(raw unsafe.Pointer) (Dictionary, error) {
 	if err := requireRawSymbols("xpc_dictionary_apply"); err != nil {
 		return nil, err
 	}
-	out := Dictionary{}
-	blk, token, err := newXPCApplierBlock(xpcDictApplier(), out)
+	state := &dictApplierState{out: Dictionary{}}
+	blk, token, err := newXPCApplierBlock(xpcDictApplier(), state)
 	if err != nil {
 		return nil, err
 	}
 	defer xpcApplierRelease(token)
 	raw_xpc_dictionary_apply(raw, unsafe.Pointer(blk))
 	runtime.KeepAlive(blk)
-	return out, nil
+	if state.err != nil {
+		var owned []any
+		collectOwnedResources(state.out, &owned)
+		for _, r := range owned {
+			closeOwnedResource(r)
+		}
+		return nil, state.err
+	}
+	return state.out, nil
 }
 
-func rawArrayToSlice(raw unsafe.Pointer) []any {
+func rawArrayToSliceErr(raw unsafe.Pointer) ([]any, error) {
 	if raw == nil {
-		return nil
+		return nil, nil
 	}
 	if err := requireRawSymbols("xpc_array_apply"); err != nil {
-		return nil
+		return nil, err
 	}
-	var out []any
-	blk, token, err := newXPCApplierBlock(xpcArrayApplier(), &out)
+	state := &arrayApplierState{}
+	blk, token, err := newXPCApplierBlock(xpcArrayApplier(), state)
 	if err != nil {
-		return nil
+		return nil, err
 	}
 	defer xpcApplierRelease(token)
 	raw_xpc_array_apply(raw, unsafe.Pointer(blk))
 	runtime.KeepAlive(blk)
-	return out
+	if state.err != nil {
+		var owned []any
+		collectOwnedResources(state.out, &owned)
+		for _, r := range owned {
+			closeOwnedResource(r)
+		}
+		return nil, state.err
+	}
+	return state.out, nil
 }
 
 func rawObjectToValue(raw unsafe.Pointer) any {
+	v, _ := rawObjectToValueErr(raw)
+	return v
+}
+
+func rawObjectToValueErr(raw unsafe.Pointer) (any, error) {
 	if raw == nil {
-		return nil
+		return nil, nil
+	}
+	if err := requireRawSymbols("xpc_get_type"); err != nil {
+		return nil, err
 	}
 	typ := raw_xpc_get_type(raw)
 	switch {
 	case typ == xpcTypeSymbol("xpc_type_null"):
-		return nil
+		return nil, nil
 	case typ == xpcTypeSymbol("xpc_type_bool"):
-		return raw_xpc_bool_get_value(raw)
+		if err := requireRawSymbols("xpc_bool_get_value"); err != nil {
+			return nil, err
+		}
+		return raw_xpc_bool_get_value(raw), nil
 	case typ == xpcTypeSymbol("xpc_type_int64"):
-		return raw_xpc_int64_get_value(raw)
+		if err := requireRawSymbols("xpc_int64_get_value"); err != nil {
+			return nil, err
+		}
+		return raw_xpc_int64_get_value(raw), nil
 	case typ == xpcTypeSymbol("xpc_type_uint64"):
-		return raw_xpc_uint64_get_value(raw)
+		if err := requireRawSymbols("xpc_uint64_get_value"); err != nil {
+			return nil, err
+		}
+		return raw_xpc_uint64_get_value(raw), nil
 	case typ == xpcTypeSymbol("xpc_type_double"):
-		return raw_xpc_double_get_value(raw)
+		if err := requireRawSymbols("xpc_double_get_value"); err != nil {
+			return nil, err
+		}
+		return raw_xpc_double_get_value(raw), nil
 	case typ == xpcTypeSymbol("xpc_type_string"):
-		return goString(raw_xpc_string_get_string_ptr(raw))
+		if err := requireRawSymbols("xpc_string_get_string_ptr"); err != nil {
+			return nil, err
+		}
+		return goString(raw_xpc_string_get_string_ptr(raw)), nil
 	case typ == xpcTypeSymbol("xpc_type_data"):
-		return copyRawData(raw)
+		if err := requireRawSymbols("xpc_data_get_length", "xpc_data_get_bytes_ptr"); err != nil {
+			return nil, err
+		}
+		return copyRawData(raw), nil
 	case typ == xpcTypeSymbol("xpc_type_dictionary"):
-		d, _ := rawObjectToDictionary(raw)
-		return d
+		return rawObjectToDictionary(raw)
 	case typ == xpcTypeSymbol("xpc_type_array"):
-		return rawArrayToSlice(raw)
+		return rawArrayToSliceErr(raw)
 	case typ == xpcTypeSymbol("xpc_type_endpoint"):
 		if err := requireRawSymbols("xpc_retain"); err != nil {
-			return Unsupported{Type: "endpoint", Description: "xpc_retain is unavailable"}
+			return nil, err
 		}
 		raw_xpc_retain(raw)
-		return newOwnedEndpoint(raw)
+		return newOwnedEndpoint(raw), nil
 	case typ == xpcTypeSymbol("xpc_type_date"):
+		if err := requireRawSymbols("xpc_date_get_value"); err != nil {
+			return nil, err
+		}
 		// XPC dates are nanoseconds since the Unix epoch.
-		return time.Unix(0, raw_xpc_date_get_value(raw))
+		return time.Unix(0, raw_xpc_date_get_value(raw)), nil
 	case typ == xpcTypeSymbol("xpc_type_uuid"):
+		if err := requireRawSymbols("xpc_uuid_get_bytes"); err != nil {
+			return nil, err
+		}
 		var u UUID
 		if p := raw_xpc_uuid_get_bytes(raw); p != nil {
 			copy(u[:], unsafe.Slice(p, len(u)))
 		}
-		return u
+		return u, nil
 	case typ == xpcTypeSymbol("xpc_type_fd"):
 		// Retained, unlike every case above it. Those decode to Go values
 		// that own their contents; this one hands back a handle into an
 		// object the message owns, and the message is released when the
 		// callback returns. Without the retain a FileDescriptor that
 		// outlived its handler would be a use-after-free.
+		if err := requireRawSymbols("xpc_retain"); err != nil {
+			return nil, err
+		}
 		raw_xpc_retain(raw)
-		return &FileDescriptor{raw: raw}
+		return &FileDescriptor{raw: raw}, nil
 	case typ == xpcTypeSymbol("xpc_type_shmem"):
+		if err := requireRawSymbols("xpc_retain"); err != nil {
+			return nil, err
+		}
 		raw_xpc_retain(raw)
-		return &SharedMemory{raw: raw}
+		return &SharedMemory{raw: raw}, nil
 	}
 	// Not a type this package models. Decoding must not invent a value that
 	// a caller cannot distinguish from real data: returning the description
@@ -2784,7 +3672,7 @@ func rawObjectToValue(raw unsafe.Pointer) any {
 	return Unsupported{
 		Type:        goString(raw_xpc_type_get_name(typ)),
 		Description: ownedString(raw_xpc_copy_description(raw)),
-	}
+	}, nil
 }
 
 // mmap and munmap are bound here rather than taken from the syscall package
@@ -3082,35 +3970,40 @@ func xpcDictApplier() uintptr {
 		// value is a live block address the caller holds, so purego can
 		// hand it over as a pointer directly.
 		xpcDictApplierFn = purego.NewCallback(func(blk *xpcApplierBlock, key *byte, value unsafe.Pointer) bool {
-			out, ok := xpcApplierLookup(blk.token).(Dictionary)
+			state, ok := xpcApplierLookup(blk.token).(*dictApplierState)
 			if !ok {
 				// The token was released before the apply
 				// returned. Stop rather than write to a dead
 				// accumulator.
 				return false
 			}
-			out[goString(key)] = rawObjectToValue(value)
+			v, err := rawObjectToValueErr(value)
+			if err != nil {
+				state.err = err
+				return false
+			}
+			state.out[goString(key)] = v
 			return true
 		})
 	})
 	return xpcDictApplierFn
 }
 
-// xpcSessionBlock is a block literal carrying a session token. Session
-// handlers were the other per-traffic callback registration: a listener
-// installs an incoming-message handler and a cancellation handler on every
-// accepted peer, so two callback slots were consumed per connection and a
-// listener died of callback exhaustion after about a thousand peers regardless
-// of how cheap decoding became.
+// xpcSessionBlock is a block literal carrying a session token.
 type xpcSessionBlock struct {
 	xpcBlockLiteral
 	token uint64
 }
 
+type xpcSessionEntry struct {
+	s   *Session
+	blk *xpcSessionBlock
+}
+
 var (
 	xpcSessionMu     sync.Mutex
 	xpcSessionNext   uint64
-	xpcSessionTokens = map[uint64]*Session{}
+	xpcSessionTokens = map[uint64]*xpcSessionEntry{}
 
 	xpcIncomingOnce sync.Once
 	xpcIncomingFn   uintptr
@@ -3119,28 +4012,13 @@ var (
 )
 
 // newXPCSessionBlock builds a block literal that dispatches to the shared
-// trampoline at invoke and identifies s by token.
-//
-// The token is NOT freed. Unlike an applier token, whose apply call is
-// synchronous, a session block's lifetime belongs to libxpc: it retains the
-// block, and the cancellation handler fires after the session is cancelled, so
-// there is no point at which releasing the token is known to be safe. Dropping
-// it early would silently stop delivering messages, which is worse than
-// holding it. What the token table buys is the kind of growth: a map entry per
-// session is ordinary memory that grows without limit, where a purego callback
-// slot per session hits a fixed ceiling of 2000 and aborts the process. Each
-// session takes at most one incoming token and one cancel token no matter how
-// many times its handlers are replaced.
-func newXPCSessionBlock(invoke uintptr, s *Session) (unsafe.Pointer, error) {
+// trampoline at invoke and identifies s by token. The block literal is kept
+// alive by xpcSessionTokens until retired via xpcSessionRelease.
+func newXPCSessionBlock(invoke uintptr, s *Session) (unsafe.Pointer, uint64, error) {
 	class, err := xpcBlockClass()
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
-	xpcSessionMu.Lock()
-	xpcSessionNext++
-	token := xpcSessionNext
-	xpcSessionTokens[token] = s
-	xpcSessionMu.Unlock()
 	blk := &xpcSessionBlock{
 		xpcBlockLiteral: xpcBlockLiteral{
 			isa:        class,
@@ -3148,20 +4026,32 @@ func newXPCSessionBlock(invoke uintptr, s *Session) (unsafe.Pointer, error) {
 			invoke:     invoke,
 			descriptor: &xpcBlockDescriptor{size: uint64(unsafe.Sizeof(xpcSessionBlock{}))},
 		},
-		token: token,
 	}
-	// The literal must outlive the native retain, and nothing else refers to
-	// it once the caller stores only the unsafe.Pointer, so keep it here too.
-	xpcBlockKeepaliveMu.Lock()
-	xpcBlockKeepalive = append(xpcBlockKeepalive, blk, blk.descriptor, blk)
-	xpcBlockKeepaliveMu.Unlock()
-	return unsafe.Pointer(blk), nil
+	xpcSessionMu.Lock()
+	xpcSessionNext++
+	token := xpcSessionNext
+	blk.token = token
+	xpcSessionTokens[token] = &xpcSessionEntry{s: s, blk: blk}
+	xpcSessionMu.Unlock()
+	return unsafe.Pointer(blk), token, nil
 }
 
 func xpcSessionForToken(token uint64) *Session {
 	xpcSessionMu.Lock()
 	defer xpcSessionMu.Unlock()
-	return xpcSessionTokens[token]
+	if e := xpcSessionTokens[token]; e != nil {
+		return e.s
+	}
+	return nil
+}
+
+func xpcSessionRelease(token uint64) {
+	if token == 0 {
+		return
+	}
+	xpcSessionMu.Lock()
+	delete(xpcSessionTokens, token)
+	xpcSessionMu.Unlock()
 }
 
 // xpcIncomingTrampoline returns the one callback shared by every session's
@@ -3179,8 +4069,14 @@ func xpcIncomingTrampoline() uintptr {
 			if handler == nil {
 				return
 			}
+			owner := &messageOwner{raw: message, owned: false}
+			defer func() {
+				owner.mu.Lock()
+				owner.raw = nil
+				owner.mu.Unlock()
+			}()
 			received := ReceivedMessage{
-				raw:     message,
+				owner:   owner,
 				session: s,
 				memo:    &messageMemo{},
 			}
@@ -3200,6 +4096,10 @@ func xpcIncomingTrampoline() uintptr {
 				_ = received.sendReplyDictionary(Dictionary{"error": encErr.Error()})
 				return
 			}
+			if valErr := validateDictionary(dict); valErr != nil {
+				_ = received.sendReplyDictionary(Dictionary{"error": valErr.Error()})
+				return
+			}
 			_ = received.sendReplyDictionary(dict)
 		})
 	})
@@ -3207,19 +4107,22 @@ func xpcIncomingTrampoline() uintptr {
 }
 
 // xpcCancelTrampoline returns the one callback shared by every session's
-// cancellation block.
+// cancellation block. Cancellation is terminal, so the cancel token is retired
+// as soon as it fires.
 func xpcCancelTrampoline() uintptr {
 	xpcCancelOnce.Do(func() {
 		xpcCancelFn = purego.NewCallback(func(blk *xpcSessionBlock, richErr unsafe.Pointer) {
 			s := xpcSessionForToken(blk.token)
+			xpcSessionRelease(blk.token)
 			if s == nil {
 				return
 			}
 			s.handlerMu.Lock()
 			handler := s.cancellation
+			s.cancelToken = 0
 			s.handlerMu.Unlock()
 			if handler != nil {
-				handler(richErrorFromRaw(richErr))
+				handler(richErrorFromBorrowedRaw(richErr))
 			}
 		})
 	})
@@ -3228,28 +4131,13 @@ func xpcCancelTrampoline() uintptr {
 
 // xpcReplyBlock is a block literal carrying a token identifying the Go
 // callback for one in-flight reply.
-//
-// The reply block was the last per-message callback registration. Every
-// CallDictionary on the cancellable-context path built its reply handler with
-// newXPCBlock, which burns one entry of purego's fixed 2000-entry callback
-// table with no way to give it back, so any caller passing a context with a
-// deadline or a cancel died at about two thousand calls — and died by panicking
-// on a native callback thread, which aborts the process rather than returning
-// an error. The literal is now an ordinary Go allocation carrying a token, and
-// one shared callback serves every call.
 type xpcReplyBlock struct {
 	xpcBlockLiteral
 	token uint64
 }
 
-// xpcReplyEntry holds the Go callback for one in-flight reply and the literal
-// libxpc was handed. The literal is kept here rather than in
-// xpcBlockKeepalive: the keepalive slice only grows, and a per-message entry
-// on it would trade a bounded callback table for unbounded memory. This entry
-// is deleted when the reply arrives, so the table's steady-state size is the
-// number of calls in flight.
 type xpcReplyEntry struct {
-	fn  func(Dictionary, error)
+	fn  func(unsafe.Pointer, error)
 	blk *xpcReplyBlock
 }
 
@@ -3262,11 +4150,6 @@ var (
 	xpcReplyFn   uintptr
 )
 
-// xpcReplyTake removes and returns the entry for token. A reply block is
-// invoked at most once by libxpc — on the reply, or on the rich error that
-// stands in for it — so taking the entry is what frees the token, and a second
-// invocation finds nothing and does nothing rather than calling a Go closure
-// twice.
 func xpcReplyTake(token uint64) *xpcReplyEntry {
 	xpcReplyMu.Lock()
 	defer xpcReplyMu.Unlock()
@@ -3283,35 +4166,18 @@ func xpcReplyTrampoline() uintptr {
 			if e == nil {
 				return
 			}
-			// The callback is bound to a local before it is called, so the
-			// call reads as "reply(...)" rather than "e.fn(...)". That is
-			// not cosmetic: the raw-symbol reachability analysis follows a
-			// call through an identifier and records it as an unresolved
-			// edge to be justified in rawReachAllowed, but a call through a
-			// struct field of func type is dropped without a report (see
-			// xpcgen/rawreach.go: a selector whose name is not a declared
-			// method "cannot reach a raw_ call"). Spelling it this way keeps
-			// this edge in the audited population.
 			reply := e.fn
 			if richErr != nil {
-				reply(nil, richErrorFromRaw(richErr))
+				reply(nil, richErrorFromBorrowedRaw(richErr))
 				return
 			}
-			d, derr := rawObjectToDictionary(message)
-			reply(d, derr)
+			reply(message, nil)
 		})
 	})
 	return xpcReplyFn
 }
 
-// newXPCReplyBlock builds a reply block dispatching to the shared trampoline
-// and carrying fn under a fresh token. The token is freed by the trampoline.
-//
-// If libxpc never invokes the block — a session torn down with a send still
-// pending — the entry stays in the map. That is ordinary memory, one map entry
-// per abandoned call, and it is the deliberate trade: the resource it replaces
-// has a hard ceiling of 2000 and aborts the process when it is reached.
-func newXPCReplyBlock(fn func(Dictionary, error)) (*xpcReplyBlock, error) {
+func newXPCReplyBlock(fn func(unsafe.Pointer, error)) (*xpcReplyBlock, error) {
 	class, err := xpcBlockClass()
 	if err != nil {
 		return nil, err
@@ -3319,10 +4185,8 @@ func newXPCReplyBlock(fn func(Dictionary, error)) (*xpcReplyBlock, error) {
 	invoke := xpcReplyTrampoline()
 	blk := &xpcReplyBlock{
 		xpcBlockLiteral: xpcBlockLiteral{
-			isa:   class,
-			flags: xpcBlockIsGlobal,
-			// The descriptor's size must cover the whole literal,
-			// token included, or a copying runtime would truncate it.
+			isa:        class,
+			flags:      xpcBlockIsGlobal,
 			invoke:     invoke,
 			descriptor: &xpcBlockDescriptor{size: uint64(unsafe.Sizeof(xpcReplyBlock{}))},
 		},
@@ -3335,16 +4199,310 @@ func newXPCReplyBlock(fn func(Dictionary, error)) (*xpcReplyBlock, error) {
 	return blk, nil
 }
 
+// xpcConnectionBlock shares one purego callback across all classic connections.
+type xpcConnectionBlock struct {
+	xpcBlockLiteral
+	token uint64
+}
+
+type xpcConnectionEntry struct {
+	c   *Connection
+	blk *xpcConnectionBlock
+}
+
+var (
+	xpcConnectionMu     sync.Mutex
+	xpcConnectionNext   uint64
+	xpcConnectionTokens = map[uint64]*xpcConnectionEntry{}
+
+	xpcConnectionOnce sync.Once
+	xpcConnectionFn   uintptr
+)
+
+func xpcConnectionTrampoline() uintptr {
+	xpcConnectionOnce.Do(func() {
+		xpcConnectionFn = purego.NewCallback(func(blk *xpcConnectionBlock, message unsafe.Pointer) {
+			if message == nil {
+				return
+			}
+			xpcConnectionMu.Lock()
+			e := xpcConnectionTokens[blk.token]
+			xpcConnectionMu.Unlock()
+			if e == nil || e.c == nil {
+				return
+			}
+			if raw_xpc_get_type(message) != xpcTypeSymbol("xpc_type_dictionary") {
+				return
+			}
+			d, err := rawObjectToDictionary(message)
+			if err != nil {
+				return
+			}
+			handler := e.c.handler
+			if handler != nil {
+				handler(d)
+			}
+		})
+	})
+	return xpcConnectionFn
+}
+
+func newXPCConnectionBlock(c *Connection) (*xpcConnectionBlock, uint64, error) {
+	class, err := xpcBlockClass()
+	if err != nil {
+		return nil, 0, err
+	}
+	invoke := xpcConnectionTrampoline()
+	blk := &xpcConnectionBlock{
+		xpcBlockLiteral: xpcBlockLiteral{
+			isa:        class,
+			flags:      xpcBlockIsGlobal,
+			invoke:     invoke,
+			descriptor: &xpcBlockDescriptor{size: uint64(unsafe.Sizeof(xpcConnectionBlock{}))},
+		},
+	}
+	xpcConnectionMu.Lock()
+	xpcConnectionNext++
+	token := xpcConnectionNext
+	blk.token = token
+	xpcConnectionTokens[token] = &xpcConnectionEntry{c: c, blk: blk}
+	xpcConnectionMu.Unlock()
+	return blk, token, nil
+}
+
+func xpcConnectionRelease(token uint64) {
+	if token == 0 {
+		return
+	}
+	xpcConnectionMu.Lock()
+	delete(xpcConnectionTokens, token)
+	xpcConnectionMu.Unlock()
+}
+
+// xpcConnReplyBlock shares one purego callback across all async classic calls.
+type xpcConnReplyBlock struct {
+	xpcBlockLiteral
+	token uint64
+}
+
+type xpcConnReplyEntry struct {
+	fn  func(unsafe.Pointer)
+	blk *xpcConnReplyBlock
+}
+
+var (
+	xpcConnReplyMu    sync.Mutex
+	xpcConnReplyNext  uint64
+	xpcConnReplyState = map[uint64]*xpcConnReplyEntry{}
+
+	xpcConnReplyOnce sync.Once
+	xpcConnReplyFn   uintptr
+)
+
+func xpcConnReplyTrampoline() uintptr {
+	xpcConnReplyOnce.Do(func() {
+		xpcConnReplyFn = purego.NewCallback(func(blk *xpcConnReplyBlock, reply unsafe.Pointer) {
+			xpcConnReplyMu.Lock()
+			e := xpcConnReplyState[blk.token]
+			delete(xpcConnReplyState, blk.token)
+			xpcConnReplyMu.Unlock()
+			if e == nil {
+				return
+			}
+			fn := e.fn
+			if fn != nil {
+				fn(reply)
+			}
+		})
+	})
+	return xpcConnReplyFn
+}
+
+func newXPCConnReplyBlock(fn func(unsafe.Pointer)) (*xpcConnReplyBlock, error) {
+	class, err := xpcBlockClass()
+	if err != nil {
+		return nil, err
+	}
+	invoke := xpcConnReplyTrampoline()
+	blk := &xpcConnReplyBlock{
+		xpcBlockLiteral: xpcBlockLiteral{
+			isa:        class,
+			flags:      xpcBlockIsGlobal,
+			invoke:     invoke,
+			descriptor: &xpcBlockDescriptor{size: uint64(unsafe.Sizeof(xpcConnReplyBlock{}))},
+		},
+	}
+	xpcConnReplyMu.Lock()
+	xpcConnReplyNext++
+	blk.token = xpcConnReplyNext
+	xpcConnReplyState[blk.token] = &xpcConnReplyEntry{fn: fn, blk: blk}
+	xpcConnReplyMu.Unlock()
+	return blk, nil
+}
+
+// xpcListenerBlock shares one purego callback across all listeners.
+type xpcListenerBlock struct {
+	xpcBlockLiteral
+	token uint64
+}
+
+type xpcListenerEntry struct {
+	l   *Listener
+	blk *xpcListenerBlock
+}
+
+var (
+	xpcListenerMu     sync.Mutex
+	xpcListenerNext   uint64
+	xpcListenerTokens = map[uint64]*xpcListenerEntry{}
+
+	xpcListenerOnce sync.Once
+	xpcListenerFn   uintptr
+)
+
+func xpcListenerTrampoline() uintptr {
+	xpcListenerOnce.Do(func() {
+		xpcListenerFn = purego.NewCallback(func(blk *xpcListenerBlock, peer unsafe.Pointer) {
+			xpcListenerMu.Lock()
+			e := xpcListenerTokens[blk.token]
+			xpcListenerMu.Unlock()
+			if e == nil || e.l == nil {
+				return
+			}
+			incoming := e.l.incoming
+			if incoming == nil {
+				return
+			}
+			req := IncomingSessionRequest{peer: peer, listener: e.l}
+			decision := incoming(req)
+			applyIncomingDecision(decision, req)
+		})
+	})
+	return xpcListenerFn
+}
+
+func newXPCListenerBlock(l *Listener) (*xpcListenerBlock, uint64, error) {
+	class, err := xpcBlockClass()
+	if err != nil {
+		return nil, 0, err
+	}
+	invoke := xpcListenerTrampoline()
+	blk := &xpcListenerBlock{
+		xpcBlockLiteral: xpcBlockLiteral{
+			isa:        class,
+			flags:      xpcBlockIsGlobal,
+			invoke:     invoke,
+			descriptor: &xpcBlockDescriptor{size: uint64(unsafe.Sizeof(xpcListenerBlock{}))},
+		},
+	}
+	xpcListenerMu.Lock()
+	xpcListenerNext++
+	token := xpcListenerNext
+	blk.token = token
+	xpcListenerTokens[token] = &xpcListenerEntry{l: l, blk: blk}
+	xpcListenerMu.Unlock()
+	return blk, token, nil
+}
+
+func xpcListenerRelease(token uint64) {
+	if token == 0 {
+		return
+	}
+	xpcListenerMu.Lock()
+	delete(xpcListenerTokens, token)
+	xpcListenerMu.Unlock()
+}
+
+// xpcActivityBlock shares one purego callback across all activity registrations.
+type xpcActivityBlock struct {
+	xpcBlockLiteral
+	token uint64
+}
+
+type xpcActivityEntry struct {
+	id      string
+	handler ActivityHandler
+	blk     *xpcActivityBlock
+}
+
+var (
+	xpcActivityMu     sync.Mutex
+	xpcActivityNext   uint64
+	xpcActivityTokens = map[uint64]*xpcActivityEntry{}
+
+	xpcActivityOnce sync.Once
+	xpcActivityFn   uintptr
+)
+
+func xpcActivityTrampoline() uintptr {
+	xpcActivityOnce.Do(func() {
+		xpcActivityFn = purego.NewCallback(func(blk *xpcActivityBlock, activity unsafe.Pointer) {
+			xpcActivityMu.Lock()
+			e := xpcActivityTokens[blk.token]
+			xpcActivityMu.Unlock()
+			if e == nil || e.handler == nil {
+				return
+			}
+			raw_xpc_retain(activity)
+			handler := e.handler
+			handler(&Activity{raw: activity})
+		})
+	})
+	return xpcActivityFn
+}
+
+func newXPCActivityBlock(id string, handler ActivityHandler) (*xpcActivityBlock, error) {
+	class, err := xpcBlockClass()
+	if err != nil {
+		return nil, err
+	}
+	invoke := xpcActivityTrampoline()
+	blk := &xpcActivityBlock{
+		xpcBlockLiteral: xpcBlockLiteral{
+			isa:        class,
+			flags:      xpcBlockIsGlobal,
+			invoke:     invoke,
+			descriptor: &xpcBlockDescriptor{size: uint64(unsafe.Sizeof(xpcActivityBlock{}))},
+		},
+	}
+	xpcActivityMu.Lock()
+	for tok, existing := range xpcActivityTokens {
+		if existing.id == id {
+			delete(xpcActivityTokens, tok)
+		}
+	}
+	xpcActivityNext++
+	blk.token = xpcActivityNext
+	xpcActivityTokens[blk.token] = &xpcActivityEntry{id: id, handler: handler, blk: blk}
+	xpcActivityMu.Unlock()
+	return blk, nil
+}
+
+func xpcActivityReleaseByID(id string) {
+	xpcActivityMu.Lock()
+	for tok, existing := range xpcActivityTokens {
+		if existing.id == id {
+			delete(xpcActivityTokens, tok)
+		}
+	}
+	xpcActivityMu.Unlock()
+}
+
 // xpcArrayApplier returns the one callback shared by every xpc_array_apply
 // block.
 func xpcArrayApplier() uintptr {
 	xpcArrayApplierOnce.Do(func() {
 		xpcArrayApplierFn = purego.NewCallback(func(blk *xpcApplierBlock, _ uintptr, value unsafe.Pointer) bool {
-			out, ok := xpcApplierLookup(blk.token).(*[]any)
+			state, ok := xpcApplierLookup(blk.token).(*arrayApplierState)
 			if !ok {
 				return false
 			}
-			*out = append(*out, rawObjectToValue(value))
+			v, err := rawObjectToValueErr(value)
+			if err != nil {
+				state.err = err
+				return false
+			}
+			state.out = append(state.out, v)
 			return true
 		})
 	})

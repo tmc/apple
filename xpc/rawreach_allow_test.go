@@ -29,7 +29,8 @@ var rawReachAllowed = map[string]string{
 	// shared reply trampoline when reply blocks stopped registering a callback
 	// per message. It is the same callback with the same justification, at its
 	// new home.
-	"xpcReplyTrampoline|reply(...)": "the reply callback is supplied by CallDictionary, which only writes to a channel; no caller can substitute one, because callAsyncDictionary is unexported",
+	"xpcReplyTrampoline|reply(...)": "the reply callback is supplied by CallDictionary, which only writes to a channel; no caller can substitute one, because callAsyncRaw is unexported",
+	"(*Session).callAsyncDictionary|reply(...)": "caller-supplied reply callback on the unexported test helper; reaches no package raw_ call",
 	// The handler bodies moved out of Set{Incoming,Cancellation}Handler and
 	// into the two shared block trampolines when session blocks stopped being
 	// registered per session; the edges are the same four, at their new home.
@@ -37,13 +38,19 @@ var rawReachAllowed = map[string]string{
 	"xpcIncomingTrampoline|handler(...)":         "caller-supplied MessageHandler; not package code",
 	"xpcIncomingTrampoline|err.Error(...)":       "error interface method; RichError.Error reaches no raw_ call",
 	"xpcIncomingTrampoline|encErr.Error(...)":    "error interface method on encodeMessage's error; reaches no raw_ call",
+	"xpcIncomingTrampoline|valErr.Error(...)":    "error interface method on validateDictionary's error; reaches no raw_ call",
+	"applyIncomingDecision|err.Error(...)":       "error interface method on handler-install error; reaches no raw_ call",
 	"(RichError).Error|e.cause.Error(...)":       "wrapped error's Error method; not package code",
-	"newListener|incoming(...)":                  "caller-supplied incoming handler; not package code",
+	"xpcListenerTrampoline|incoming(...)":        "caller-supplied incoming handler; not package code",
 	"newRequirement|create(...)":                 "the create closure is supplied by each New*Requirement constructor and its raw call is recorded at the constructor",
 	"targetQueuePointer|queue.Handle(...)":       "dispatch.Queue.Handle lives in another package and cannot reach an xpc raw_ call",
 	"SetEventStreamHandler|handler(...)":         "caller-supplied EventHandler; package code only decodes the inbound dictionary before invoking it",
-	"newConnection|handler(...)":                 "caller-supplied ConnectionHandler; package code only decodes the inbound dictionary before invoking it",
-	"RegisterActivity|handler(...)":              "caller-supplied ActivityHandler; package code retains the inbound activity before invoking it",
+	"xpcConnectionTrampoline|handler(...)":       "caller-supplied ConnectionHandler; package code only decodes the inbound dictionary before invoking it",
+	"xpcConnReplyTrampoline|fn(...)":             "internal CallDictionary callback; only retains reply and writes to channel",
+	"xpcActivityTrampoline|handler(...)":         "caller-supplied ActivityHandler; package code retains the inbound activity before invoking it",
+	"assignValue|rv.String(...)":                 "reflect.Value.String is a standard-library method and cannot reach an xpc raw_ call",
+	"closeOwnedResource|x.Close(...)":            "type-switched Close on FileDescriptor, SharedMemory, or Endpoint; each checks xpc_release via its own Close",
+	"validateValue|v.rawHandle(...)":             "the type switch narrows v to Endpoint; rawHandle only reads its retained handle and makes no raw_ call",
 	"encodeMessage|iter.Key(...).String(...)":    "reflect.Value.String is a standard-library method and cannot reach an xpc raw_ call",
 	"entitlementValueToRawObject|rv.String(...)": "reflect.Value.String is a standard-library method and cannot reach an xpc raw_ call",
 	"jsonNumbersToWire|x.String(...)":            "json.Number.String is a standard-library method and cannot reach an xpc raw_ call",
@@ -267,6 +274,12 @@ var canaries = []canaryRow{
 		t.Cleanup(func() { rawfn_xpc_release = oldRelease })
 		return newOwnedEndpoint(pointerFromHandle(0x1234)).Close()
 	}},
+	{"(ReceivedMessage).Close", "xpc_release", func(t *testing.T) error {
+		oldRelease := rawfn_xpc_release
+		rawfn_xpc_release = func(unsafe.Pointer) {}
+		t.Cleanup(func() { rawfn_xpc_release = oldRelease })
+		return newOwnedReceivedMessage(pointerFromHandle(0x1234), nil).Close()
+	}},
 	{"CopyValue", "xpc_copy", func(t *testing.T) error {
 		_, err := CopyValue("canary")
 		return err
@@ -366,11 +379,7 @@ var canaryUnmeasured = map[string]string{
 	"(*Session).String":                                 "needs a live session; String intentionally hides availability errors",
 	"SetEventStreamHandler":                             "process-global and cannot be safely repeated by a negative control",
 	"ActivateSocket":                                    "touches launchd and can be called only once per socket name; belongs to the xpclive suite",
-	"NewAnonymousConnection":                            "creates an anonymous listener and needs an active endpoint-transfer rig",
 	"NewConnectionFromEndpoint":                         "needs a live endpoint from another process",
-	"(*Connection).Activate":                            "needs a live connection",
-	"(*Connection).Cancel":                              "nonreporting and needs a live connection",
-	"(*Connection).Endpoint":                            "needs an active anonymous listener connection",
 	"(*Connection).CallDictionary":                      "needs a live peer and may block",
 	"(*Connection).SendDictionary":                      "needs a live peer",
 	"(*Connection).Suspend":                             "needs a live connection",
@@ -381,13 +390,7 @@ var canaryUnmeasured = map[string]string{
 	"(*Connection).AuditSessionID":                      "peer credentials require a connected peer",
 	"(*Connection).Name":                                "needs a live connection",
 	"(*Connection).InvalidationReason":                  "needs a live invalidated connection",
-	"(*Connection).SetTargetQueue":                      "needs a live inactive connection",
-	"(*Connection).SetPeerRequirement":                  "needs a live inactive connection",
-	"(*Connection).SetPeerCodeSigningRequirement":       "needs a live inactive connection",
 	"NewMachServiceConnection":                          "touches launchd and needs a registered Mach service",
-	"(*Connection).SetPeerEntitlementExistsRequirement": "needs a live inactive connection",
-	"(*Connection).SetPeerPlatformIdentityRequirement":  "needs a live inactive connection",
-	"(*Connection).SetPeerTeamIdentityRequirement":      "needs a live inactive connection",
 	"RegisterActivity":                                  "process-global registration needs a unique system activity environment",
 	"UnregisterActivity":                                "process-global registration needs a matching registration",
 	"(*Activity).Close":                                 "needs an activity delivered by the scheduler",

@@ -5,6 +5,7 @@ package xpctensor
 import (
 	"errors"
 	"fmt"
+	"math"
 	"sync"
 
 	"github.com/tmc/apple/iosurface"
@@ -77,9 +78,15 @@ func (d TensorDesc) Validate() error {
 			if dim <= 0 {
 				return fmt.Errorf("xpctensor: tensor %q shape[%d]=%d must be positive", d.Name, i, dim)
 			}
+			if dim > math.MaxInt64/elems {
+				return fmt.Errorf("xpctensor: tensor %q shape overflows int64", d.Name)
+			}
 			elems *= dim
 		}
 		if es := d.DType.ElementSize(); es > 0 {
+			if elems > math.MaxInt64/int64(es) {
+				return fmt.Errorf("xpctensor: tensor %q shape*dtype overflows int64", d.Name)
+			}
 			want := elems * int64(es)
 			if d.ByteLength < want {
 				return fmt.Errorf("xpctensor: tensor %q byte length %d < shape*dtype (%d)", d.Name, d.ByteLength, want)

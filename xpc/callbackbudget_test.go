@@ -203,17 +203,10 @@ type blockSite struct {
 // that no longer exists.
 var newXPCBlockLedger = []blockSite{
 	{
-		fn:         "newListener",
-		perMessage: false,
-		why:        "one block per listener, registered before the listener is activated; a process creates a bounded number of listeners",
-	},
-	{
 		fn:         "SetEventStreamHandler",
 		perMessage: false,
 		why:        "one block per process-wide event stream registration; handlers are not installed on the event delivery path",
 	},
-	{fn: "newConnection", perMessage: false, why: "one handler block per connection; connection creation is not a message path"},
-	{fn: "RegisterActivity", perMessage: false, why: "one block per process-global activity registration; activity delivery does not allocate callbacks"},
 }
 
 // wantPerMessageSites is the number of ledgered per-message registrations. It

@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/x/xpctensor"
@@ -64,6 +65,16 @@ func TestTensorDescValidate(t *testing.T) {
 				Shape:      []int64{1024, 1024},
 				DType:      xpctensor.DTypeFloat16,
 				ByteLength: 1024,
+			},
+			wantErr: true,
+		},
+		{
+			name: "shape multiplication overflows int64",
+			desc: xpctensor.TensorDesc{
+				Name:       "x",
+				Shape:      []int64{1 << 31, 1 << 31},
+				DType:      xpctensor.DTypeFloat16,
+				ByteLength: 4096,
 			},
 			wantErr: true,
 		},
@@ -256,6 +267,64 @@ func TestClientAndBrokerErrors(t *testing.T) {
 	}
 	if _, err := broker.Endpoint(); !errors.Is(err, xpctensor.ErrClosed) {
 		t.Errorf("Endpoint after Close = %v, want ErrClosed", err)
+	}
+}
+
+func TestAnonymousCallRespectsContextCancellation(t *testing.T) {
+	pool, err := zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
+	if err != nil {
+		t.Skipf("Metal unavailable: %v", err)
+	}
+	defer pool.Close()
+
+	q := dispatch.QueueCreate("xpctensor.cancel.test")
+	broker, err := xpctensor.NewBroker(xpctensor.BrokerOptions{TargetQueue: q})
+	if err != nil {
+		t.Fatalf("NewBroker: %v", err)
+	}
+	defer broker.Close()
+
+	ep, err := broker.Endpoint()
+	if err != nil {
+		t.Fatalf("Endpoint: %v", err)
+	}
+	client, err := xpctensor.ConnectEndpoint(ep, xpctensor.ClientOptions{Pool: pool})
+	if err != nil {
+		t.Fatalf("ConnectEndpoint: %v", err)
+	}
+	defer client.Close()
+
+	// Warm up peer acceptance before blocking the broker's serial queue.
+	if _, err := client.List(context.Background()); err != nil {
+		t.Fatalf("warm List: %v", err)
+	}
+
+	entered := make(chan struct{})
+	release := make(chan struct{})
+	q.Async(func() {
+		close(entered)
+		<-release
+	})
+	<-entered
+
+	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	defer cancel()
+
+	start := time.Now()
+	_, err = client.List(ctx)
+	elapsed := time.Since(start)
+	close(release)
+
+	if !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("List with cancelled ctx = %v, want context.DeadlineExceeded", err)
+	}
+	if elapsed > 2*time.Second {
+		t.Fatalf("List blocked for %v after cancellation", elapsed)
+	}
+
+	// Subsequent call after releasing the queue still succeeds.
+	if _, err := client.List(context.Background()); err != nil {
+		t.Fatalf("post-cancel List: %v", err)
 	}
 }
 

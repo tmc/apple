@@ -70,8 +70,9 @@ var (
 	fnXPCConnectionSetEventHandler       func(uintptr, unsafe.Pointer)
 	fnXPCConnectionActivate              func(uintptr)
 	fnXPCConnectionCancel                func(uintptr)
-	fnXPCConnectionSendMessage           func(uintptr, uintptr)
-	fnXPCConnectionSendMessageReplySync  func(uintptr, uintptr) uintptr
+	fnXPCConnectionSendMessage          func(uintptr, uintptr)
+	fnXPCConnectionSendMessageWithReply func(uintptr, uintptr, uintptr, unsafe.Pointer)
+	fnXPCConnectionSendMessageReplySync func(uintptr, uintptr) uintptr
 	fnXPCConnectionGetPID                func(uintptr) int32
 	fnXPCConnectionSetTargetQueue        func(uintptr, uintptr)
 	fnXPCConnectionSetPeerRequirement    func(uintptr, uintptr)
@@ -86,7 +87,19 @@ var (
 	eventHandlersMu sync.RWMutex
 	eventHandlers   = map[uint64]func(uintptr){}
 	eventNextToken  atomic.Uint64
+
+	replyDispatchOnce sync.Once
+	replyDispatchFn   uintptr
+
+	replyHandlersMu sync.Mutex
+	replyHandlers   = map[uint64]replyEntry{}
+	replyNextToken  atomic.Uint64
 )
+
+type replyEntry struct {
+	fn  func(uintptr)
+	blk *eventBlock
+}
 
 func initRaw() error {
 	rawOnce.Do(func() {
@@ -159,6 +172,7 @@ func initRaw() error {
 		purego.RegisterLibFunc(&fnXPCConnectionActivate, xpcLib, "xpc_connection_activate")
 		purego.RegisterLibFunc(&fnXPCConnectionCancel, xpcLib, "xpc_connection_cancel")
 		purego.RegisterLibFunc(&fnXPCConnectionSendMessage, xpcLib, "xpc_connection_send_message")
+		purego.RegisterLibFunc(&fnXPCConnectionSendMessageWithReply, xpcLib, "xpc_connection_send_message_with_reply")
 		purego.RegisterLibFunc(&fnXPCConnectionSendMessageReplySync, xpcLib, "xpc_connection_send_message_with_reply_sync")
 		purego.RegisterLibFunc(&fnXPCConnectionGetPID, xpcLib, "xpc_connection_get_pid")
 		purego.RegisterLibFunc(&fnXPCConnectionSetTargetQueue, xpcLib, "xpc_connection_set_target_queue")
@@ -228,6 +242,47 @@ func releaseEventBlock(token uint64) {
 	eventHandlersMu.Lock()
 	delete(eventHandlers, token)
 	eventHandlersMu.Unlock()
+}
+
+func replyDispatcher() uintptr {
+	replyDispatchOnce.Do(func() {
+		replyDispatchFn = purego.NewCallback(func(blk *eventBlock, reply uintptr) {
+			if blk == nil {
+				return
+			}
+			replyHandlersMu.Lock()
+			entry, ok := replyHandlers[blk.token]
+			delete(replyHandlers, blk.token)
+			replyHandlersMu.Unlock()
+			if ok && entry.fn != nil {
+				entry.fn(reply)
+			}
+		})
+	})
+	return replyDispatchFn
+}
+
+func newReplyBlock(fn func(uintptr)) (*eventBlock, error) {
+	if err := initRaw(); err != nil {
+		return nil, err
+	}
+	token := replyNextToken.Add(1)
+	desc := &xpcBlockDescriptor{
+		size: uint64(unsafe.Sizeof(eventBlock{})),
+	}
+	blk := &eventBlock{
+		xpcBlockLiteral: xpcBlockLiteral{
+			isa:        nsGlobalBlock,
+			flags:      xpcBlockIsGlobal,
+			invoke:     replyDispatcher(),
+			descriptor: desc,
+		},
+		token: token,
+	}
+	replyHandlersMu.Lock()
+	replyHandlers[token] = replyEntry{fn: fn, blk: blk}
+	replyHandlersMu.Unlock()
+	return blk, nil
 }
 
 func queuePtr(q dispatch.Queue) uintptr {
