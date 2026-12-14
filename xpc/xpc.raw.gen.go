@@ -500,9 +500,9 @@ func raw_xpc_array_apply(xarray unsafe.Pointer, applier unsafe.Pointer) bool {
 	return rawfn_xpc_array_apply(xarray, applier)
 }
 
-var rawfn_xpc_array_create func(objects *unsafe.Pointer, count uintptr) unsafe.Pointer
+var rawfn_xpc_array_create func(objects unsafe.Pointer, count uintptr) unsafe.Pointer
 
-func raw_xpc_array_create(objects *unsafe.Pointer, count uintptr) unsafe.Pointer {
+func raw_xpc_array_create(objects unsafe.Pointer, count uintptr) unsafe.Pointer {
 	if rawfn_xpc_array_create == nil {
 		var zero unsafe.Pointer
 		return zero
@@ -1177,9 +1177,9 @@ func raw_xpc_dictionary_copy_mach_send(xdict unsafe.Pointer, key string) uint32 
 	return rawfn_xpc_dictionary_copy_mach_send(xdict, key)
 }
 
-var rawfn_xpc_dictionary_create func(keys **byte, values *unsafe.Pointer, count uintptr) unsafe.Pointer
+var rawfn_xpc_dictionary_create func(keys **byte, values unsafe.Pointer, count uintptr) unsafe.Pointer
 
-func raw_xpc_dictionary_create(keys **byte, values *unsafe.Pointer, count uintptr) unsafe.Pointer {
+func raw_xpc_dictionary_create(keys **byte, values unsafe.Pointer, count uintptr) unsafe.Pointer {
 	if rawfn_xpc_dictionary_create == nil {
 		var zero unsafe.Pointer
 		return zero

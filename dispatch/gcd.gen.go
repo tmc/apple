@@ -171,6 +171,8 @@ var sourceContextMu sync.Mutex
 
 type sourceHandlers struct {
 	mu           sync.RWMutex
+	handle       uintptr
+	cancelled    bool
 	event        func()
 	cancel       func()
 	registration func()
@@ -284,6 +286,7 @@ func init() {
 			handlers := value.(*sourceHandlers)
 			handlers.mu.Lock()
 			fn := handlers.cancel
+			handlers.cancelled = true
 			handlers.event = nil
 			handlers.cancel = nil
 			handlers.registration = nil
@@ -739,11 +742,17 @@ func (q Queue) SyncWorkItem(item WorkItem) {
 //
 // Like AsyncAndWait, this avoids dispatch_async_and_wait, whose
 // ownership-handoff wait loses its wakeup when Go's async-preemption signal
-// (SIGURG) interrupts it. The item is submitted asynchronously and awaited
-// with dispatch_block_wait, whose wait path tolerates interruption.
+// (SIGURG) interrupts it. Waiting through a fresh dispatch group avoids
+// consuming the item's single allowed dispatch_block_wait so the item can be
+// reused across multiple submissions.
 func (q Queue) AsyncAndWaitWorkItem(item WorkItem) {
-	_dispatch_async(uintptr(q.queue), dispatchPtr(uintptr(item.block)))
-	_dispatch_block_wait(dispatchPtr(uintptr(item.block)), uint64(TimeForever))
+	if item.block == 0 {
+		return
+	}
+	g := GroupCreate()
+	defer g.Release()
+	_dispatch_group_async(uintptr(g.group), uintptr(q.queue), dispatchPtr(uintptr(item.block)))
+	g.Wait(TimeForever)
 }
 
 // BarrierAsyncWorkItem submits a barrier work item for asynchronous execution.
@@ -757,7 +766,11 @@ func (q Queue) BarrierSyncWorkItem(item WorkItem) {
 }
 
 // After schedules work to execute after a delay.
+// A TimeForever deadline never fires and is ignored without retaining work.
 func After(when Time, queue Queue, work func()) {
+	if when == TimeForever || work == nil {
+		return
+	}
 	_dispatch_after_f(uint64(when), uintptr(queue.queue), storeWork(work), sharedTrampoline)
 }
 
@@ -816,7 +829,10 @@ func (w WorkItem) Handle() uintptr {
 
 // Perform invokes the work item directly on the current thread.
 func (w WorkItem) Perform() {
-	w.block.Invoke()
+	if w.block == 0 {
+		return
+	}
+	_dispatch_block_perform(0, dispatchPtr(uintptr(w.block)))
 }
 
 // Notify schedules work to run when the work item completes.
@@ -989,6 +1005,9 @@ func DataEmpty() Data {
 
 // DataGetSize returns the number of bytes in the data object.
 func DataGetSize(d Data) int {
+	if d.data == 0 {
+		return 0
+	}
 	return int(_dispatch_data_get_size(uintptr(d.data)))
 }
 
@@ -1164,29 +1183,62 @@ func (s Source) Handle() uintptr {
 
 // SourceCreate creates a new dispatch source to monitor low-level system events.
 // The source is created in a suspended state; call Activate or Resume to begin
-// receiving events.
+// receiving events. Returns a zero Source if native creation fails.
 func SourceCreate(typ SourceType, handle, mask uintptr, queue Queue) Source {
 	source := _dispatch_source_create(uintptr(typ), handle, mask, uintptr(queue.queue))
+	if source == 0 {
+		return Source{}
+	}
 	context := uintptr(sourceWorkCounter.Add(1))
+	sourceWorkMap.Store(context, &sourceHandlers{handle: source})
 	_dispatch_set_context(source, context)
 	_dispatch_source_set_cancel_handler_f(source, dispatchPtr(sharedCancelTrampoline))
 	return Source{source: dispatch_source_t(source), context: context}
 }
 
 func sourceHandlersFor(s Source) *sourceHandlers {
-	context := s.context
-	if context == 0 {
-		sourceContextMu.Lock()
-		context = _dispatch_get_context(uintptr(s.source))
-		if _, ok := sourceWorkMap.Load(context); !ok {
-			context = uintptr(sourceWorkCounter.Add(1))
-			_dispatch_set_context(uintptr(s.source), context)
-			_dispatch_source_set_cancel_handler_f(uintptr(s.source), dispatchPtr(sharedCancelTrampoline))
-		}
-		sourceContextMu.Unlock()
+	handle := uintptr(s.source)
+	if handle == 0 {
+		return nil
 	}
-	value, _ := sourceWorkMap.LoadOrStore(context, new(sourceHandlers))
-	return value.(*sourceHandlers)
+	if s.context != 0 {
+		if value, ok := sourceWorkMap.Load(s.context); ok {
+			h := value.(*sourceHandlers)
+			h.mu.RLock()
+			valid := h.handle == handle && !h.cancelled
+			h.mu.RUnlock()
+			if valid {
+				return h
+			}
+		}
+		// Managed source whose cancel handler already drained: do not recreate.
+		if _dispatch_source_testcancel(handle) != 0 {
+			return nil
+		}
+	}
+	sourceContextMu.Lock()
+	defer sourceContextMu.Unlock()
+	if _dispatch_source_testcancel(handle) != 0 {
+		return nil
+	}
+	context := _dispatch_get_context(handle)
+	if context != 0 {
+		if value, ok := sourceWorkMap.Load(context); ok {
+			h := value.(*sourceHandlers)
+			h.mu.RLock()
+			valid := h.handle == handle && !h.cancelled
+			h.mu.RUnlock()
+			if valid {
+				return h
+			}
+		}
+	}
+	context = uintptr(sourceWorkCounter.Add(1))
+	h := &sourceHandlers{handle: handle}
+	sourceWorkMap.Store(context, h)
+	_dispatch_set_context(handle, context)
+	_dispatch_source_set_cancel_handler_f(handle, dispatchPtr(sharedCancelTrampoline))
+	return h
 }
 
 // Activate marks the source as ready to receive events (macOS 10.12+).
@@ -1247,6 +1299,9 @@ func (s Source) MergeData(value uintptr) {
 // SetEventHandler installs a handler called each time the source fires.
 func (s Source) SetEventHandler(handler func()) {
 	handlers := sourceHandlersFor(s)
+	if handlers == nil {
+		return
+	}
 	handlers.mu.Lock()
 	handlers.event = handler
 	handlers.mu.Unlock()
@@ -1256,6 +1311,9 @@ func (s Source) SetEventHandler(handler func()) {
 // SetCancelHandler installs a handler called when the source is cancelled.
 func (s Source) SetCancelHandler(handler func()) {
 	handlers := sourceHandlersFor(s)
+	if handlers == nil {
+		return
+	}
 	handlers.mu.Lock()
 	handlers.cancel = handler
 	handlers.mu.Unlock()
@@ -1265,6 +1323,9 @@ func (s Source) SetCancelHandler(handler func()) {
 // is first activated (registered with the kernel).
 func (s Source) SetRegistrationHandler(handler func()) {
 	handlers := sourceHandlersFor(s)
+	if handlers == nil {
+		return
+	}
 	handlers.mu.Lock()
 	handlers.registration = handler
 	handlers.mu.Unlock()
@@ -1273,11 +1334,17 @@ func (s Source) SetRegistrationHandler(handler func()) {
 
 // SetTimer configures a timer source's start time, interval, and leeway.
 func (s Source) SetTimer(start Time, interval, leeway time.Duration) {
+	if s.source == 0 {
+		return
+	}
 	_dispatch_source_set_timer(uintptr(s.source), uint64(start), uint64(interval.Nanoseconds()), uint64(leeway.Nanoseconds()))
 }
 
 func newDataSource(typ SourceType, handle, mask uintptr, queue Queue, handler func(uintptr)) Source {
 	s := SourceCreate(typ, handle, mask, queue)
+	if s.source == 0 {
+		return Source{}
+	}
 	s.SetEventHandler(func() {
 		handler(s.GetData())
 	})
@@ -1340,6 +1407,9 @@ func NewVnodeSource(fd int, mask VnodeFlags, queue Queue, handler func(events Vn
 // The source is returned in an activated state.
 func NewTimerSource(interval, leeway time.Duration, queue Queue, handler func()) Source {
 	s := SourceCreate(SourceTypeTimer, 0, 0, queue)
+	if s.source == 0 {
+		return Source{}
+	}
 	s.SetEventHandler(handler)
 	s.SetTimer(TimeNow, interval, leeway)
 	s.Activate()
@@ -1454,24 +1524,23 @@ func (i IO) SetInterval(interval time.Duration, flags IOIntervalFlags) {
 	_dispatch_io_set_interval(uintptr(i.io), uint64(interval.Nanoseconds()), uint(flags))
 }
 
-// Read schedules a one-shot asynchronous read from a file descriptor.
+// Read schedules a one-shot asynchronous read from a file descriptor using
+// dispatch_read. The Data passed to handler is borrowed for the duration of
+// the callback (do not call Release on it).
 func Read(fd int, length int, queue Queue, handler func(data Data, err error)) {
-	var accumulated []byte
-	var lastErr error
-	ch := IOCreate(IOStream, fd, queue, func(err error) {})
-	ch.Read(0, uint64(length), queue, func(done bool, data Data, err error) {
-		if data.Len() > 0 {
-			accumulated = append(accumulated, data.Bytes()...)
+	block := objc.NewBlock(func(_ objc.Block, dataHandle uintptr, errCode int32) {
+		var err error
+		if errCode != 0 {
+			err = syscall.Errno(errCode)
 		}
-		if err != nil {
-			lastErr = err
+		d := DataFromHandle(dataHandle)
+		if d.Handle() == 0 {
+			d = DataEmpty()
 		}
-		if done {
-			ch.Close(0)
-			ch.Release()
-			handler(DataCreate(accumulated), lastErr)
-		}
+		handler(d, err)
 	})
+	defer block.Release()
+	_dispatch_read(int32(fd), uintptr(length), uintptr(queue.queue), dispatchPtr(uintptr(block)))
 }
 
 // ReadBytes schedules a one-shot asynchronous read and copies the result into a Go slice.
@@ -1481,26 +1550,32 @@ func ReadBytes(fd int, length int, queue Queue, handler func(data []byte, err er
 	})
 }
 
-// Write schedules a one-shot asynchronous write to a file descriptor.
+// Write schedules a one-shot asynchronous write from a Data object to a file
+// descriptor using dispatch_write. The remaining Data passed to handler is
+// borrowed for the duration of the callback (do not call Release on it).
 func Write(fd int, data Data, queue Queue, handler func(remaining Data, err error)) {
-	ch := IOCreate(IOStream, fd, queue, func(err error) {})
-	ch.Write(0, data, queue, func(done bool, remaining Data, err error) {
-		if done {
-			ch.Close(0)
-			ch.Release()
-			if remaining.Handle() == 0 {
-				remaining = DataEmpty()
-			}
-			handler(remaining, err)
+	block := objc.NewBlock(func(_ objc.Block, remHandle uintptr, errCode int32) {
+		var err error
+		if errCode != 0 {
+			err = syscall.Errno(errCode)
 		}
+		rem := DataFromHandle(remHandle)
+		if rem.Handle() == 0 {
+			rem = DataEmpty()
+		}
+		handler(rem, err)
 	})
+	defer block.Release()
+	_dispatch_write(int32(fd), uintptr(data.Handle()), uintptr(queue.queue), dispatchPtr(uintptr(block)))
 }
 
 // WriteBytes schedules a one-shot asynchronous write from a Go slice.
 func WriteBytes(fd int, buf []byte, queue Queue, handler func(remaining []byte, err error)) {
-	Write(fd, DataCreate(buf), queue, func(remaining Data, err error) {
+	d := DataCreate(buf)
+	Write(fd, d, queue, func(remaining Data, err error) {
 		handler(remaining.Bytes(), err)
 	})
+	d.Release()
 }
 
 // ReadFD is a convenience function that reads up to length bytes from a

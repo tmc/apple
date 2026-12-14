@@ -590,6 +590,9 @@ func targetQueuePointer(queue dispatch.Queue) unsafe.Pointer {
 // NewAnonymousConnection creates an inactive anonymous listener connection.
 // handler is installed before the connection can be activated.
 func NewAnonymousConnection(queue dispatch.Queue, handler ConnectionHandler) (*Connection, error) {
+	if handler == nil {
+		return nil, errors.New("xpc: connection handler is nil")
+	}
 	if err := requireRawSymbols(rawSyms_NewAnonymousConnection...); err != nil {
 		return nil, err
 	}
@@ -599,6 +602,9 @@ func NewAnonymousConnection(queue dispatch.Queue, handler ConnectionHandler) (*C
 // NewConnectionFromEndpoint creates an inactive peer connection to endpoint.
 // handler is installed before the connection can be activated.
 func NewConnectionFromEndpoint(endpoint Endpoint, handler ConnectionHandler) (*Connection, error) {
+	if handler == nil {
+		return nil, errors.New("xpc: connection handler is nil")
+	}
 	raw := endpoint.rawHandle()
 	if raw == nil {
 		return nil, errors.New("xpc: endpoint is zero or closed")
@@ -618,6 +624,9 @@ const (
 
 // NewMachServiceConnection creates an inactive connection to name.
 func NewMachServiceConnection(name string, queue dispatch.Queue, flags uint64, handler ConnectionHandler) (*Connection, error) {
+	if handler == nil {
+		return nil, errors.New("xpc: connection handler is nil")
+	}
 	if name == "" {
 		return nil, errors.New("xpc: mach service name is empty")
 	}
@@ -630,8 +639,24 @@ func NewMachServiceConnection(name string, queue dispatch.Queue, flags uint64, h
 	return newConnection(raw_xpc_connection_create_mach_service(name, targetQueuePointer(queue), flags), handler)
 }
 
+func classicRawError(raw unsafe.Pointer) error {
+	if raw == nil {
+		return errNoReply
+	}
+	if raw_xpc_get_type(raw) != xpcTypeSymbol("xpc_type_error") {
+		return nil
+	}
+	if desc := goString(raw_xpc_dictionary_get_string(raw, "XPCErrorDescription")); desc != "" {
+		return fmt.Errorf("xpc: %s", desc)
+	}
+	return errors.New("xpc: transport error")
+}
+
 func newConnection(raw unsafe.Pointer, handler ConnectionHandler) (*Connection, error) {
 	if handler == nil {
+		if raw != nil {
+			releaseRaw(raw)
+		}
 		return nil, errors.New("xpc: connection handler is nil")
 	}
 	if raw == nil {
@@ -639,6 +664,14 @@ func newConnection(raw unsafe.Pointer, handler ConnectionHandler) (*Connection, 
 	}
 	c := &Connection{raw: raw, handler: handler}
 	block, err := newXPCBlock(func(_ uintptr, message unsafe.Pointer) {
+		if message == nil {
+			return
+		}
+		// Only decode genuine XPC dictionaries; listener events deliver
+		// XPC_TYPE_CONNECTION peers and transport errors deliver XPC_TYPE_ERROR.
+		if raw_xpc_get_type(message) != xpcTypeSymbol("xpc_type_dictionary") {
+			return
+		}
 		d, err := rawObjectToDictionary(message)
 		if err == nil {
 			handler(d)
@@ -719,6 +752,9 @@ func (c *Connection) CallDictionary(ctx context.Context, msg Dictionary) (Dictio
 		return nil, errNoReply
 	}
 	defer releaseRaw(reply)
+	if err := classicRawError(reply); err != nil {
+		return nil, err
+	}
 	return rawObjectToDictionary(reply)
 }
 
@@ -760,6 +796,7 @@ func (c *Connection) Resume() error {
 		return err
 	}
 	raw_xpc_connection_resume(c.raw)
+	c.active = true
 	return nil
 }
 
@@ -1919,7 +1956,7 @@ func (s *Session) SetPeerCodeSigningRequirement(requirement string) error {
 }
 
 func (s *Session) SetIncomingMessageHandler(handler MessageHandler) error {
-	if s == nil {
+	if s == nil || s.raw == nil {
 		return errors.New("xpc: session is nil")
 	}
 	if handler == nil {
@@ -1929,8 +1966,10 @@ func (s *Session) SetIncomingMessageHandler(handler MessageHandler) error {
 		return err
 	}
 	s.handlerMu.Lock()
-	s.incoming = handler
-	s.handlerMu.Unlock()
+	defer s.handlerMu.Unlock()
+	if s.active {
+		return errors.New("xpc: incoming handler requires an inactive session")
+	}
 	// One block per session, not one per installation: replacing a handler
 	// reuses the block, because the block only carries the session's token
 	// and the handler is read from the session at invocation time.
@@ -1941,14 +1980,13 @@ func (s *Session) SetIncomingMessageHandler(handler MessageHandler) error {
 		}
 		s.incomingBlk = block
 	}
-	block := s.incomingBlk
-	s.incomingBlk = block
-	raw_xpc_session_set_incoming_message_handler(s.raw, block)
+	s.incoming = handler
+	raw_xpc_session_set_incoming_message_handler(s.raw, s.incomingBlk)
 	return nil
 }
 
 func (s *Session) SetCancellationHandler(handler CancellationHandler) error {
-	if s == nil {
+	if s == nil || s.raw == nil {
 		return errors.New("xpc: session is nil")
 	}
 	if handler == nil {
@@ -1958,8 +1996,10 @@ func (s *Session) SetCancellationHandler(handler CancellationHandler) error {
 		return err
 	}
 	s.handlerMu.Lock()
-	s.cancellation = handler
-	s.handlerMu.Unlock()
+	defer s.handlerMu.Unlock()
+	if s.active {
+		return errors.New("xpc: cancellation handler requires an inactive session")
+	}
 	if s.cancellationBl == nil {
 		block, err := newXPCSessionBlock(xpcCancelTrampoline(), s)
 		if err != nil {
@@ -1967,9 +2007,8 @@ func (s *Session) SetCancellationHandler(handler CancellationHandler) error {
 		}
 		s.cancellationBl = block
 	}
-	block := s.cancellationBl
-	s.cancellationBl = block
-	raw_xpc_session_set_cancel_handler(s.raw, block)
+	s.cancellation = handler
+	raw_xpc_session_set_cancel_handler(s.raw, s.cancellationBl)
 	return nil
 }
 
@@ -2071,7 +2110,7 @@ func (s *Session) Notify(msg any) error {
 // caller is CallDictionary, on the cancellable-context path. Its raw symbols
 // are covered by that caller's guard, which is derived transitively.
 func (s *Session) callAsyncDictionary(msg Dictionary, reply func(Dictionary, error)) error {
-	if s == nil {
+	if s == nil || s.raw == nil {
 		return errors.New("xpc: session is nil")
 	}
 	if reply == nil {
@@ -2119,6 +2158,9 @@ func (s *Session) CallDictionary(ctx context.Context, msg Dictionary) (ReceivedM
 	if err := requireRawSymbols(rawSyms_Session_CallDictionary...); err != nil {
 		return ReceivedMessage{}, err
 	}
+	if s.raw == nil {
+		return ReceivedMessage{}, errors.New("xpc: session is nil")
+	}
 	type outcome struct {
 		dict Dictionary
 		err  error
@@ -2149,6 +2191,9 @@ func (s *Session) callSyncDictionary(msg Dictionary) (ReceivedMessage, error) {
 	}
 	if err := requireRawSymbols(rawSyms_Session_CallDictionary...); err != nil {
 		return ReceivedMessage{}, err
+	}
+	if s.raw == nil {
+		return ReceivedMessage{}, errors.New("xpc: session is nil")
 	}
 	rawMsg, err := dictionaryToRawObject(msg)
 	if err != nil {

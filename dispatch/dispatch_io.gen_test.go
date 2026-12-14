@@ -152,7 +152,10 @@ func TestIOStreamRead(t *testing.T) {
 	var resultErr error
 	var wg sync.WaitGroup
 	wg.Add(1)
-	ch := IOCreate(IOStream, int(f.Fd()), q, func(err error) {})
+	cleanup := make(chan error, 1)
+	ch := IOCreate(IOStream, int(f.Fd()), q, func(err error) {
+		cleanup <- err
+	})
 	ch.Read(0, uint64(len(content)+1), q, func(done bool, data Data, err error) {
 		if data.Len() > 0 {
 			result = append(result, data.Bytes()...)
@@ -171,6 +174,9 @@ func TestIOStreamRead(t *testing.T) {
 	case <-time.After(5 * time.Second):
 		t.Fatal("timeout waiting for IO read")
 	}
+	ch.Close(0)
+	waitForIOCleanup(t, cleanup)
+	ch.Release()
 	if resultErr != nil {
 		t.Fatalf("IO read error: %v", resultErr)
 	}
@@ -266,8 +272,14 @@ func TestIOCreateWithIO(t *testing.T) {
 	defer f.Close()
 
 	q := QueueCreate("com.appledocs.dispatch.test.io-create-with-io")
-	base := IOCreate(IOStream, int(f.Fd()), q, func(err error) {})
-	ch := IOCreateWithIO(IOStream, base, q, func(err error) {})
+	baseCleanup := make(chan error, 1)
+	childCleanup := make(chan error, 1)
+	base := IOCreate(IOStream, int(f.Fd()), q, func(err error) {
+		baseCleanup <- err
+	})
+	ch := IOCreateWithIO(IOStream, base, q, func(err error) {
+		childCleanup <- err
+	})
 	var result []byte
 	var resultErr error
 	var wg sync.WaitGroup
@@ -290,6 +302,12 @@ func TestIOCreateWithIO(t *testing.T) {
 	case <-time.After(5 * time.Second):
 		t.Fatal("timeout waiting for IOCreateWithIO read")
 	}
+	ch.Close(0)
+	base.Close(0)
+	waitForIOCleanup(t, childCleanup)
+	waitForIOCleanup(t, baseCleanup)
+	ch.Release()
+	base.Release()
 	if resultErr != nil {
 		t.Fatalf("IOCreateWithIO read error: %v", resultErr)
 	}
@@ -311,7 +329,10 @@ func TestIOSetInterval(t *testing.T) {
 	defer f.Close()
 
 	q := QueueCreate("com.appledocs.dispatch.test.io-interval")
-	ch := IOCreate(IOStream, int(f.Fd()), q, func(err error) {})
+	cleanup := make(chan error, 1)
+	ch := IOCreate(IOStream, int(f.Fd()), q, func(err error) {
+		cleanup <- err
+	})
 	ch.SetInterval(10*time.Millisecond, IOStrictInterval)
 	var result []byte
 	var resultErr error
@@ -335,6 +356,9 @@ func TestIOSetInterval(t *testing.T) {
 	case <-time.After(5 * time.Second):
 		t.Fatal("timeout waiting for IO interval read")
 	}
+	ch.Close(0)
+	waitForIOCleanup(t, cleanup)
+	ch.Release()
 	if resultErr != nil {
 		t.Fatalf("IO interval read error: %v", resultErr)
 	}

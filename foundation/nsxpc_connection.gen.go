@@ -228,8 +228,12 @@ func NewNSXPCConnection() NSXPCConnection {
 	return rv
 }
 
-// Deprecated: use NewNSXPCConnection instead.
-var NewXPCConnection = NewNSXPCConnection
+// Deprecated: Use [NewNSXPCConnection] instead.
+//
+//go:fix inline
+func NewXPCConnection() NSXPCConnection {
+	return NewNSXPCConnection()
+}
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in another process, identified by an [NSXPCListenerEndpoint] object.
@@ -243,8 +247,12 @@ func NewNSXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSX
 	return NSXPCConnectionFromID(rv)
 }
 
-// Deprecated: use NewNSXPCConnectionWithListenerEndpoint instead.
-var NewXPCConnectionWithListenerEndpoint = NewNSXPCConnectionWithListenerEndpoint
+// Deprecated: Use [NewNSXPCConnectionWithListenerEndpoint] instead.
+//
+//go:fix inline
+func NewXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPCConnection {
+	return NewNSXPCConnectionWithListenerEndpoint(endpoint)
+}
 
 // Initializes an [NSXPCConnection] object to connect to a LaunchAgent or
 // LaunchDaemon with a name advertised in a `launchd.Plist()`.
@@ -268,8 +276,12 @@ func NewNSXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConn
 	return NSXPCConnectionFromID(rv)
 }
 
-// Deprecated: use NewNSXPCConnectionWithMachServiceNameOptions instead.
-var NewXPCConnectionWithMachServiceNameOptions = NewNSXPCConnectionWithMachServiceNameOptions
+// Deprecated: Use [NewNSXPCConnectionWithMachServiceNameOptions] instead.
+//
+//go:fix inline
+func NewXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnectionOptions) NSXPCConnection {
+	return NewNSXPCConnectionWithMachServiceNameOptions(name, options)
+}
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in an XPC service, identified by a service name.
@@ -286,8 +298,12 @@ func NewNSXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
 	return NSXPCConnectionFromID(rv)
 }
 
-// Deprecated: use NewNSXPCConnectionWithServiceName instead.
-var NewXPCConnectionWithServiceName = NewNSXPCConnectionWithServiceName
+// Deprecated: Use [NewNSXPCConnectionWithServiceName] instead.
+//
+//go:fix inline
+func NewXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
+	return NewNSXPCConnectionWithServiceName(serviceName)
+}
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in another process, identified by an [NSXPCListenerEndpoint] object.
@@ -666,35 +682,5 @@ func (x NSXPCConnection) ScheduleSendBarrierBlockSync(ctx context.Context) error
 		return nil
 	case <-ctx.Done():
 		return ctx.Err()
-	}
-}
-
-// RemoteObjectProxyWithErrorHandlerSync is a synchronous wrapper around [NSXPCConnection.RemoteObjectProxyWithErrorHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (x NSXPCConnection) RemoteObjectProxyWithErrorHandlerSync(ctx context.Context) (objectivec.IObject, error) {
-	done := make(chan error, 1)
-	rv := x.RemoteObjectProxyWithErrorHandler(func(err error) {
-		done <- err
-	})
-	select {
-	case err := <-done:
-		return rv, err
-	case <-ctx.Done():
-		return rv, ctx.Err()
-	}
-}
-
-// SynchronousRemoteObjectProxyWithErrorHandlerSync is a synchronous wrapper around [NSXPCConnection.SynchronousRemoteObjectProxyWithErrorHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (x NSXPCConnection) SynchronousRemoteObjectProxyWithErrorHandlerSync(ctx context.Context) (objectivec.IObject, error) {
-	done := make(chan error, 1)
-	rv := x.SynchronousRemoteObjectProxyWithErrorHandler(func(err error) {
-		done <- err
-	})
-	select {
-	case err := <-done:
-		return rv, err
-	case <-ctx.Done():
-		return rv, ctx.Err()
 	}
 }

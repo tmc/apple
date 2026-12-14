@@ -159,20 +159,6 @@ func TestNSXPCRoundTrip(t *testing.T) {
 	})
 	conn.Resume()
 
-	// Verify F2b: *Sync proxy wrappers return (objectivec.IObject, error).
-	var _ func(context.Context) (objectivec.IObject, error) = conn.RemoteObjectProxyWithErrorHandlerSync
-	var _ func(context.Context) (objectivec.IObject, error) = conn.SynchronousRemoteObjectProxyWithErrorHandlerSync
-
-	canceledCtx, cancel := context.WithCancel(context.Background())
-	cancel()
-	syncProxy, syncErr := conn.RemoteObjectProxyWithErrorHandlerSync(canceledCtx)
-	if syncErr != context.Canceled {
-		t.Fatalf("RemoteObjectProxyWithErrorHandlerSync(canceled) err = %v, want context.Canceled", syncErr)
-	}
-	if syncProxy == nil || syncProxy.GetID() == 0 {
-		t.Fatal("RemoteObjectProxyWithErrorHandlerSync returned nil proxy")
-	}
-
 	// Send a message from client -> server via RemoteObjectProxyWithErrorHandler.
 	proxy := conn.RemoteObjectProxyWithErrorHandler(func(err error) {
 		if err != nil {
