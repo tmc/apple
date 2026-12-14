@@ -120,6 +120,15 @@ func checkTool(t *testing.T, lib *swiftgo.Library, mode string) {
 		t.Fatal("tool did not retain callback")
 	}
 	t.Log("native type", v.Type().Name())
+	// Read the actual name through Tool's dispatch thunk, including for
+	// a type defined outside the FoundationModels image.
+	if mode == "return" {
+		dup, err := fm.NewSession(fm.WithTools(fixture{v}, fixture{v}))
+		if dup != nil || err == nil || !strings.Contains(err.Error(), `duplicate tool name "lookupPalette"`) {
+			dup.Close()
+			t.Fatalf("duplicate Swift tool: %v", err)
+		}
+	}
 	s, err := fm.NewSession(fm.WithTools(fixture{v}), fm.WithInstructions("Use the lookupPalette tool to look up the room. Return the exact identifier from the tool."))
 	if err != nil {
 		t.Fatal(err)
