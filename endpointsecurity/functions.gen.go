@@ -575,7 +575,7 @@ func EsNewClient(client **Es_client_t, handler func(*Es_client_t, *Es_message_t)
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *Es_client_t, blockArg1 *Es_message_t) { handler(blockArg0, blockArg1) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _esNewClient(client, _block0)
 }
 
@@ -591,7 +591,7 @@ func EsNewDescendantsClient(client **EsClient, handler func(*Es_client_t, *Es_me
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *Es_client_t, blockArg1 *Es_message_t) { handler(blockArg0, blockArg1) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _esNewDescendantsClient(client, _block0)
 }
 

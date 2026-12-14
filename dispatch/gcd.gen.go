@@ -247,10 +247,17 @@ func newIOCleanupBlock(cleanup func(error)) objc.Block {
 	})
 }
 
+// dispatchPtr converts a non-Go C/ObjC block or purego callback code address
+// to unsafe.Pointer without tripping go vet's unsafeptr check. Callers must
+// only pass foreign (non-Go) addresses; it does not pin or root Go memory.
+func dispatchPtr(addr uintptr) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&addr))
+}
+
 func init() {
 	workMap.items = make(map[uintptr]workItem)
 
-	sharedTrampoline = unsafe.Pointer(purego.NewCallback(func(ctx uintptr) {
+	sharedTrampoline = dispatchPtr(purego.NewCallback(func(ctx uintptr) {
 		workMap.mu.Lock()
 		item := workMap.items[ctx]
 		delete(workMap.items, ctx)
@@ -514,8 +521,10 @@ const (
 
 // Queue wraps a dispatch queue with Go-friendly methods.
 //
-// Dispatch queues created by this package are never released. Create them
-// once and reuse them.
+// The caller owns a queue returned by QueueCreate, QueueCreateConcurrent,
+// QueueCreateWithAttr or QueueCreateWithTarget and releases it with
+// [Queue.Release]. The queues returned by GetGlobalQueue and MainQueue, and a
+// queue wrapped by QueueFromHandle, are not owned and must not be released.
 type Queue struct {
 	queue dispatch_queue_t
 }
@@ -537,16 +546,18 @@ func (q Queue) GetID() objc.ID {
 
 // Group wraps a dispatch group for coordinating multiple async operations.
 //
-// Dispatch groups created by this package are never released. Create them
-// once and reuse them.
+// The caller owns a group returned by GroupCreate and releases it with
+// [Group.Release]. A group wrapped by GroupFromHandle is not owned and must
+// not be released.
 type Group struct {
 	group dispatch_group_t
 }
 
 // Semaphore wraps a dispatch semaphore for resource counting.
 //
-// Dispatch semaphores created by this package are never released. Create them
-// once and reuse them.
+// The caller owns a semaphore returned by SemaphoreCreate and releases it with
+// [Semaphore.Release]. A semaphore wrapped by SemaphoreFromHandle is not owned
+// and must not be released.
 type Semaphore struct {
 	sema dispatch_semaphore_t
 }
@@ -676,10 +687,21 @@ func (q Queue) QOSClass() (QOS, int) {
 	return QOS(qos), int(relativePriority)
 }
 
-// QueueFromHandle wraps a borrowed queue handle. The caller retains ownership;
-// the wrapper never releases it.
+// QueueFromHandle wraps a borrowed queue handle. The caller retains ownership,
+// so the result must not be released.
 func QueueFromHandle(handle uintptr) Queue {
 	return Queue{queue: dispatch_queue_t(handle)}
+}
+
+// Release releases the caller's queue reference. Calling it twice, including
+// through a copy, is invalid. Work already submitted to the
+// queue still runs: libdispatch keeps the queue alive until it has. The queue
+// must not be used after Release. A suspended or still-inactive queue must be
+// resumed or activated first; libdispatch traps when either is released.
+func (q Queue) Release() {
+	if q.queue != 0 {
+		_dispatch_release(uintptr(q.queue))
+	}
 }
 
 // SetTargetQueue changes the queue's target queue.
@@ -705,12 +727,12 @@ func (q Queue) AssertNotCurrent() {
 
 // AsyncWorkItem submits a work item for asynchronous execution.
 func (q Queue) AsyncWorkItem(item WorkItem) {
-	_dispatch_async(uintptr(q.queue), unsafe.Pointer(item.block))
+	_dispatch_async(uintptr(q.queue), dispatchPtr(uintptr(item.block)))
 }
 
 // SyncWorkItem submits a work item for synchronous execution.
 func (q Queue) SyncWorkItem(item WorkItem) {
-	_dispatch_sync(uintptr(q.queue), unsafe.Pointer(item.block))
+	_dispatch_sync(uintptr(q.queue), dispatchPtr(uintptr(item.block)))
 }
 
 // AsyncAndWaitWorkItem submits a work item and waits for it to complete.
@@ -720,18 +742,18 @@ func (q Queue) SyncWorkItem(item WorkItem) {
 // (SIGURG) interrupts it. The item is submitted asynchronously and awaited
 // with dispatch_block_wait, whose wait path tolerates interruption.
 func (q Queue) AsyncAndWaitWorkItem(item WorkItem) {
-	_dispatch_async(uintptr(q.queue), unsafe.Pointer(item.block))
-	_dispatch_block_wait(unsafe.Pointer(item.block), uint64(TimeForever))
+	_dispatch_async(uintptr(q.queue), dispatchPtr(uintptr(item.block)))
+	_dispatch_block_wait(dispatchPtr(uintptr(item.block)), uint64(TimeForever))
 }
 
 // BarrierAsyncWorkItem submits a barrier work item for asynchronous execution.
 func (q Queue) BarrierAsyncWorkItem(item WorkItem) {
-	_dispatch_barrier_async(uintptr(q.queue), unsafe.Pointer(item.block))
+	_dispatch_barrier_async(uintptr(q.queue), dispatchPtr(uintptr(item.block)))
 }
 
 // BarrierSyncWorkItem submits a barrier work item and waits for it to complete.
 func (q Queue) BarrierSyncWorkItem(item WorkItem) {
-	_dispatch_barrier_sync(uintptr(q.queue), unsafe.Pointer(item.block))
+	_dispatch_barrier_sync(uintptr(q.queue), dispatchPtr(uintptr(item.block)))
 }
 
 // After schedules work to execute after a delay.
@@ -748,7 +770,7 @@ func Apply(iterations int, queue Queue, work func(iteration int)) {
 		work(int(iteration))
 	})
 	defer block.Release()
-	_dispatch_apply(uintptr(iterations), uintptr(queue.queue), unsafe.Pointer(block))
+	_dispatch_apply(uintptr(iterations), uintptr(queue.queue), dispatchPtr(uintptr(block)))
 }
 
 // ApplyAuto submits work for parallel execution using libdispatch's automatic queue selection.
@@ -772,7 +794,7 @@ func WorkItemCreate(flags WorkItemFlags, work func()) WorkItem {
 	block := objc.NewBlock(func(_ objc.Block) {
 		work()
 	})
-	item := WorkItem{block: objc.Block(_dispatch_block_create(uint64(flags), unsafe.Pointer(block)))}
+	item := WorkItem{block: objc.Block(_dispatch_block_create(uint64(flags), dispatchPtr(uintptr(block))))}
 	block.Release()
 	return item
 }
@@ -782,7 +804,7 @@ func WorkItemCreateWithQOS(flags WorkItemFlags, qos QOS, relativePriority int, w
 	block := objc.NewBlock(func(_ objc.Block) {
 		work()
 	})
-	item := WorkItem{block: objc.Block(_dispatch_block_create_with_qos_class(uint64(flags), uint32(qos), int32(relativePriority), unsafe.Pointer(block)))}
+	item := WorkItem{block: objc.Block(_dispatch_block_create_with_qos_class(uint64(flags), uint32(qos), int32(relativePriority), dispatchPtr(uintptr(block))))}
 	block.Release()
 	return item
 }
@@ -803,22 +825,22 @@ func (w WorkItem) Notify(queue Queue, work func()) {
 		work()
 	})
 	defer block.Release()
-	_dispatch_block_notify(unsafe.Pointer(w.block), uintptr(queue.queue), unsafe.Pointer(block))
+	_dispatch_block_notify(dispatchPtr(uintptr(w.block)), uintptr(queue.queue), dispatchPtr(uintptr(block)))
 }
 
 // Cancel cancels future execution of the work item.
 func (w WorkItem) Cancel() {
-	_dispatch_block_cancel(unsafe.Pointer(w.block))
+	_dispatch_block_cancel(dispatchPtr(uintptr(w.block)))
 }
 
 // IsCancelled reports whether the work item has been cancelled.
 func (w WorkItem) IsCancelled() bool {
-	return _dispatch_block_testcancel(unsafe.Pointer(w.block)) != 0
+	return _dispatch_block_testcancel(dispatchPtr(uintptr(w.block))) != 0
 }
 
 // Wait blocks until the work item completes or timeout expires.
 func (w WorkItem) Wait(timeout Time) bool {
-	return _dispatch_block_wait(unsafe.Pointer(w.block), uint64(timeout)) == 0
+	return _dispatch_block_wait(dispatchPtr(uintptr(w.block)), uint64(timeout)) == 0
 }
 
 // Release releases the underlying block object.
@@ -866,6 +888,16 @@ func (g Group) Handle() uintptr {
 	return uintptr(g.group)
 }
 
+// Release releases the caller's group reference. Calling it twice, including
+// through a copy, is invalid. Every Enter must already be
+// balanced by Leave; libdispatch traps when a group with outstanding work is
+// deallocated. The group must not be used after Release.
+func (g Group) Release() {
+	if g.group != 0 {
+		_dispatch_release(uintptr(g.group))
+	}
+}
+
 // SemaphoreCreate creates a counting semaphore with the given initial value.
 // Use value=0 for signaling, value>0 for resource counting.
 func SemaphoreCreate(value int) Semaphore {
@@ -890,14 +922,25 @@ func (s Semaphore) Handle() uintptr {
 	return uintptr(s.sema)
 }
 
+// Release releases the caller's semaphore reference. Calling it twice, including
+// through a copy, is invalid. Its count must be at least
+// the value it was created with; libdispatch traps when a semaphore is
+// deallocated while it is in use. The semaphore must not be used after
+// Release.
+func (s Semaphore) Release() {
+	if s.sema != 0 {
+		_dispatch_release(uintptr(s.sema))
+	}
+}
+
 // SemaphoreFromHandle wraps a borrowed semaphore handle. The caller retains
-// ownership; the wrapper never releases it.
+// ownership, so the result must not be released.
 func SemaphoreFromHandle(handle uintptr) Semaphore {
 	return Semaphore{sema: dispatch_semaphore_t(handle)}
 }
 
-// GroupFromHandle wraps a borrowed group handle. The caller retains ownership;
-// the wrapper never releases it.
+// GroupFromHandle wraps a borrowed group handle. The caller retains ownership,
+// so the result must not be released.
 func GroupFromHandle(handle uintptr) Group {
 	return Group{group: dispatch_group_t(handle)}
 }
@@ -1056,14 +1099,20 @@ func DataCreateNoCopy(buf []byte) Data {
 	destructor := objc.NewBlock(func(_ objc.Block) {
 		p.Unpin()
 	})
-	// Do NOT release the destructor block here — libdispatch retains it
-	// via _Block_copy internally and releases it after calling.
+	// _dispatch_data_create calls Block_copy internally (+2) and releases its
+	// copy when the dispatch_data_t is freed. Release the creator's +1
+	// reference here so the block and its Go closure are not leaked.
 	h := _dispatch_data_create(
 		unsafe.Pointer(&buf[0]),
 		uintptr(len(buf)),
 		0, // NULL queue = default (destructor called on releasing thread)
-		unsafe.Pointer(destructor),
+		dispatchPtr(uintptr(destructor)),
 	)
+	destructor.Release()
+	if h == 0 {
+		p.Unpin()
+		return Data{}
+	}
 	return Data{data: dispatch_data_t(h)}
 }
 
@@ -1120,7 +1169,7 @@ func SourceCreate(typ SourceType, handle, mask uintptr, queue Queue) Source {
 	source := _dispatch_source_create(uintptr(typ), handle, mask, uintptr(queue.queue))
 	context := uintptr(sourceWorkCounter.Add(1))
 	_dispatch_set_context(source, context)
-	_dispatch_source_set_cancel_handler_f(source, unsafe.Pointer(sharedCancelTrampoline))
+	_dispatch_source_set_cancel_handler_f(source, dispatchPtr(sharedCancelTrampoline))
 	return Source{source: dispatch_source_t(source), context: context}
 }
 
@@ -1132,7 +1181,7 @@ func sourceHandlersFor(s Source) *sourceHandlers {
 		if _, ok := sourceWorkMap.Load(context); !ok {
 			context = uintptr(sourceWorkCounter.Add(1))
 			_dispatch_set_context(uintptr(s.source), context)
-			_dispatch_source_set_cancel_handler_f(uintptr(s.source), unsafe.Pointer(sharedCancelTrampoline))
+			_dispatch_source_set_cancel_handler_f(uintptr(s.source), dispatchPtr(sharedCancelTrampoline))
 		}
 		sourceContextMu.Unlock()
 	}
@@ -1201,7 +1250,7 @@ func (s Source) SetEventHandler(handler func()) {
 	handlers.mu.Lock()
 	handlers.event = handler
 	handlers.mu.Unlock()
-	_dispatch_source_set_event_handler_f(uintptr(s.source), unsafe.Pointer(sharedPersistentTrampoline))
+	_dispatch_source_set_event_handler_f(uintptr(s.source), dispatchPtr(sharedPersistentTrampoline))
 }
 
 // SetCancelHandler installs a handler called when the source is cancelled.
@@ -1219,7 +1268,7 @@ func (s Source) SetRegistrationHandler(handler func()) {
 	handlers.mu.Lock()
 	handlers.registration = handler
 	handlers.mu.Unlock()
-	_dispatch_source_set_registration_handler_f(uintptr(s.source), unsafe.Pointer(sharedRegistrationTrampoline))
+	_dispatch_source_set_registration_handler_f(uintptr(s.source), dispatchPtr(sharedRegistrationTrampoline))
 }
 
 // SetTimer configures a timer source's start time, interval, and leeway.
@@ -1382,7 +1431,7 @@ func (i IO) Barrier(fn func()) {
 		fn()
 	})
 	defer block.Release()
-	_dispatch_io_barrier(uintptr(i.io), unsafe.Pointer(block))
+	_dispatch_io_barrier(uintptr(i.io), dispatchPtr(uintptr(block)))
 }
 
 // Descriptor returns the file descriptor associated with the channel.

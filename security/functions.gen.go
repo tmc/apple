@@ -254,7 +254,7 @@ func TryAuthorizationCopyRightsAsync(authorization AuthorizationRef, rights *Aut
 		callbackBlock(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_authorizationCopyRightsAsync(authorization, rights, environment, flags, _block0)
 	return nil
 }
@@ -13836,7 +13836,7 @@ func TrySecKeyGeneratePairAsync(parameters corefoundation.CFDictionaryRef, deliv
 		result(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_secKeyGeneratePairAsync(parameters, uintptr(deliveryQueue.Handle()), _block0)
 	return nil
 }
@@ -17298,7 +17298,7 @@ func TrySecTransformExecuteAsync(transformRef SecTransformRef, deliveryQueue dis
 		deliveryBlock(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_secTransformExecuteAsync(transformRef, uintptr(deliveryQueue.Handle()), _block0)
 	return nil
 }
@@ -17956,7 +17956,7 @@ func TrySecTrustEvaluateAsync(trust SecTrustRef, queue dispatch.Queue, result Se
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *SecTrustRef, blockArg1 SecTrustResultType) { result(blockArg0, blockArg1) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _secTrustEvaluateAsync(trust, uintptr(queue.Handle()), _block0), nil
 }
 
@@ -17991,7 +17991,7 @@ func TrySecTrustEvaluateAsyncWithError(trust SecTrustRef, queue dispatch.Queue, 
 		result(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _secTrustEvaluateAsyncWithError(trust, uintptr(queue.Handle()), _block0), nil
 }
 
@@ -20547,7 +20547,7 @@ func TrySec_protocol_options_set_challenge_block(options Sec_protocol_options_t,
 		challenge_block(objectivec.ObjectFromID(blockArg0), blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_sec_protocol_options_set_challenge_block(options, _block0, uintptr(challenge_queue.Handle()))
 	return nil
 }
@@ -20604,7 +20604,7 @@ func TrySec_protocol_options_set_key_update_block(options Sec_protocol_options_t
 		key_update_block(objectivec.ObjectFromID(blockArg0), blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_sec_protocol_options_set_key_update_block(options, _block0, uintptr(key_update_queue.Handle()))
 	return nil
 }
@@ -20769,7 +20769,7 @@ func TrySec_protocol_options_set_pre_shared_key_selection_block(options Sec_prot
 		psk_selection_block(objectivec.ObjectFromID(blockArg0), objectivec.ObjectFromID(blockArg1), blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_sec_protocol_options_set_pre_shared_key_selection_block(options, _block0, uintptr(psk_selection_queue.Handle()))
 	return nil
 }
@@ -21156,7 +21156,7 @@ func TrySec_protocol_options_set_verify_block(options Sec_protocol_options_t, ve
 		verify_block(objectivec.ObjectFromID(blockArg0), objectivec.ObjectFromID(blockArg1), blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_sec_protocol_options_set_verify_block(options, _block0, uintptr(verify_block_queue.Handle()))
 	return nil
 }

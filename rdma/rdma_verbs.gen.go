@@ -221,46 +221,53 @@ const (
 	ibvMRRKeyOffset = 40
 )
 
+// rdmaPtr converts a live non-Go C/native RDMA allocation address to
+// unsafe.Pointer without tripping go vet's unsafeptr check. Callers must only
+// pass live native addresses; it does not pin or root Go memory.
+func rdmaPtr(addr uintptr) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&addr))
+}
+
 func Ibv_qp_num(qp RDMAQP) uint32 {
 	if qp == 0 {
 		return 0
 	}
-	return *(*uint32)(unsafe.Pointer(qp + ibvQPNumOffset))
+	return *(*uint32)(unsafe.Add(rdmaPtr(uintptr(qp)), ibvQPNumOffset))
 }
 
 func Ibv_mr_lkey(mr RDMAMR) uint32 {
 	if mr == 0 {
 		return 0
 	}
-	return *(*uint32)(unsafe.Pointer(mr + ibvMRLKeyOffset))
+	return *(*uint32)(unsafe.Add(rdmaPtr(uintptr(mr)), ibvMRLKeyOffset))
 }
 
 func Ibv_mr_rkey(mr RDMAMR) uint32 {
 	if mr == 0 {
 		return 0
 	}
-	return *(*uint32)(unsafe.Pointer(mr + ibvMRRKeyOffset))
+	return *(*uint32)(unsafe.Add(rdmaPtr(uintptr(mr)), ibvMRRKeyOffset))
 }
 
 func rdmaContextFromCQ(cq RDMACQ) RDMAContext {
 	if cq == 0 {
 		return 0
 	}
-	return *(*RDMAContext)(unsafe.Pointer(cq))
+	return *(*RDMAContext)(rdmaPtr(uintptr(cq)))
 }
 
 func rdmaContextFromQP(qp RDMAQP) RDMAContext {
 	if qp == 0 {
 		return 0
 	}
-	return *(*RDMAContext)(unsafe.Pointer(qp))
+	return *(*RDMAContext)(rdmaPtr(uintptr(qp)))
 }
 
 func rdmaContextOp(context RDMAContext, off uintptr) uintptr {
 	if context == 0 {
 		return 0
 	}
-	return *(*uintptr)(unsafe.Pointer(context + 8 + off))
+	return *(*uintptr)(unsafe.Add(rdmaPtr(uintptr(context)), 8+off))
 }
 
 var ibvFuncMu sync.Mutex

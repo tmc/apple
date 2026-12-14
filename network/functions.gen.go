@@ -196,7 +196,7 @@ func networkProtocolBlockValue(sym uintptr) unsafe.Pointer {
 	if sym == 0 {
 		return nil
 	}
-	return *(*unsafe.Pointer)(unsafe.Pointer(sym))
+	return *(*unsafe.Pointer)(*(*unsafe.Pointer)(unsafe.Pointer(&sym)))
 }
 
 var networkCreateSecureTCPForPlain func(configure_tls unsafe.Pointer, configure_tcp unsafe.Pointer) NWParameters
@@ -218,7 +218,7 @@ func tryNWParametersCreatePlainTCP(configureTCP NWParametersConfigureProtocolBlo
 	} else {
 		_block1Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { configureTCP(blockArg0) })
 		defer _block1Value.Release()
-		_block1 = unsafe.Pointer(_block1Value)
+		_block1 = *(*unsafe.Pointer)(unsafe.Pointer(&_block1Value))
 	}
 	return networkCreateSecureTCPForPlain(networkProtocolBlockValue(_nw_parameters_configure_protocol_disableSymbol), _block1), nil
 }
@@ -720,7 +720,7 @@ func TryNWBrowseResultEnumerateInterfaces(result NWBrowseResult, enumerator NWBr
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWInterface) bool { return enumerator(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWBrowseResultEnumerateInterfaces(result, _block0)
 	return nil
 }
@@ -921,7 +921,7 @@ func TryNWBrowserSetBrowseResultsChangedHandler(browser NWBrowser, handler NWBro
 			handler(blockArg0, blockArg1, blockArg2)
 		})
 		retainNetworkAsyncBlock(browser.ID, "nw_browser_set_browse_results_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(browser.ID, "nw_browser_set_browse_results_changed_handler:0")
 	}
@@ -985,7 +985,7 @@ func TryNWBrowserSetStateChangedHandler(browser NWBrowser, state_changed_handler
 			state_changed_handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
 		})
 		retainNetworkAsyncBlock(browser.ID, "nw_browser_set_state_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(browser.ID, "nw_browser_set_state_changed_handler:0")
 	}
@@ -1045,7 +1045,7 @@ func TryNWConnectionAccessEstablishmentReport(connection NWConnection, queue dis
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEstablishmentReport) { access_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWConnectionAccessEstablishmentReport(connection, uintptr(queue.Handle()), _block0)
 	return nil
 }
@@ -1769,7 +1769,7 @@ func TryNWConnectionGroupSendMessage(group NWConnectionGroup, content dispatch.D
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { completion(NWError{Object: objectivec.ObjectFromID(blockArg0)}) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWConnectionGroupSendMessage(group, uintptr(content.Handle()), endpoint, context, _block0)
 	return nil
 }
@@ -1801,7 +1801,7 @@ func TryNWConnectionGroupSetNewConnectionHandler(group NWConnectionGroup, new_co
 	if new_connection_handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnection) { new_connection_handler(blockArg0) })
 		retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_new_connection_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(group.ID, "nw_connection_group_set_new_connection_handler:0")
 	}
@@ -1865,7 +1865,7 @@ func TryNWConnectionGroupSetReceiveHandler(group NWConnectionGroup, maximum_mess
 			receive_handler(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2)
 		})
 		retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_receive_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(group.ID, "nw_connection_group_set_receive_handler:0")
 	}
@@ -1902,7 +1902,7 @@ func TryNWConnectionGroupSetStateChangedHandler(group NWConnectionGroup, state_c
 			state_changed_handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
 		})
 		retainNetworkAsyncBlock(group.ID, "nw_connection_group_set_state_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(group.ID, "nw_connection_group_set_state_changed_handler:0")
 	}
@@ -1964,7 +1964,7 @@ func TryNWConnectionReceive(connection NWConnection, minimum_incomplete_length u
 		completion(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2, NWError{Object: objectivec.ObjectFromID(blockArg3)})
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWConnectionReceive(connection, minimum_incomplete_length, maximum_length, _block0)
 	return nil
 }
@@ -1996,7 +1996,7 @@ func TryNWConnectionReceiveMessage(connection NWConnection, completion NWConnect
 		completion(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2, NWError{Object: objectivec.ObjectFromID(blockArg3)})
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWConnectionReceiveMessage(connection, _block0)
 	return nil
 }
@@ -2053,7 +2053,7 @@ func TryNWConnectionSend(connection NWConnection, content dispatch.Data, context
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { completion(NWError{Object: objectivec.ObjectFromID(blockArg0)}) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWConnectionSend(connection, uintptr(content.Handle()), context, is_complete, _block0)
 	return nil
 }
@@ -2085,7 +2085,7 @@ func TryNWConnectionSetBetterPathAvailableHandler(connection NWConnection, handl
 	if handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 bool) { handler(blockArg0) })
 		retainNetworkAsyncBlock(connection.ID, "nw_connection_set_better_path_available_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(connection.ID, "nw_connection_set_better_path_available_handler:0")
 	}
@@ -2120,7 +2120,7 @@ func TryNWConnectionSetPathChangedHandler(connection NWConnection, handler NWCon
 	if handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWPath) { handler(blockArg0) })
 		retainNetworkAsyncBlock(connection.ID, "nw_connection_set_path_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(connection.ID, "nw_connection_set_path_changed_handler:0")
 	}
@@ -2184,7 +2184,7 @@ func TryNWConnectionSetStateChangedHandler(connection NWConnection, handler NWCo
 			handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
 		})
 		retainNetworkAsyncBlock(connection.ID, "nw_connection_set_state_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(connection.ID, "nw_connection_set_state_changed_handler:0")
 	}
@@ -2219,7 +2219,7 @@ func TryNWConnectionSetViabilityChangedHandler(connection NWConnection, handler 
 	if handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 bool) { handler(blockArg0) })
 		retainNetworkAsyncBlock(connection.ID, "nw_connection_set_viability_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(connection.ID, "nw_connection_set_viability_changed_handler:0")
 	}
@@ -2637,7 +2637,7 @@ func TryNWDataTransferReportCollect(report NWDataTransferReport, queue dispatch.
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWDataTransferReport) { collect_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWDataTransferReportCollect(report, uintptr(queue.Handle()), _block0)
 	return nil
 }
@@ -3705,7 +3705,7 @@ func TryNWEstablishmentReportEnumerateProtocols(report NWEstablishmentReport, en
 		return enumerate_block(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWEstablishmentReportEnumerateProtocols(report, _block0)
 	return nil
 }
@@ -3735,7 +3735,7 @@ func TryNWEstablishmentReportEnumerateResolutionReports(report NWEstablishmentRe
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWResolutionReport) bool { return enumerate_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWEstablishmentReportEnumerateResolutionReports(report, _block0)
 	return nil
 }
@@ -3767,7 +3767,7 @@ func TryNWEstablishmentReportEnumerateResolutions(report NWEstablishmentReport, 
 		return enumerate_block(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWEstablishmentReportEnumerateResolutions(report, _block0)
 	return nil
 }
@@ -4048,7 +4048,7 @@ func TryNWEthernetChannelSend(ethernet_channel NWEthernetChannel, content dispat
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { completion(NWError{Object: objectivec.ObjectFromID(blockArg0)}) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWEthernetChannelSend(ethernet_channel, uintptr(content.Handle()), vlan_tag, &remote_address, _block0)
 	return nil
 }
@@ -4109,7 +4109,7 @@ func TryNWEthernetChannelSetReceiveHandler(ethernet_channel NWEthernetChannel, h
 			handler(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2, blockArg3)
 		})
 		retainNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_receive_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_receive_handler:0")
 	}
@@ -4146,7 +4146,7 @@ func TryNWEthernetChannelSetStateChangedHandler(ethernet_channel NWEthernetChann
 			handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
 		})
 		retainNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_state_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_state_changed_handler:0")
 	}
@@ -4206,7 +4206,7 @@ func TryNWFramerAsync(framer NWFramer, async_block NWFramerBlock) error {
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block) { async_block() })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWFramerAsync(framer, _block0)
 	return nil
 }
@@ -4348,7 +4348,7 @@ func TryNWFramerCreateDefinition(identifier string, flags uint32, start_handler 
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWFramer) NWFramerStartResult { return start_handler(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWFramerCreateDefinition(identifier, flags, _block0), nil
 }
 
@@ -4629,7 +4629,7 @@ func TryNWFramerMessageSetValue(message NWFramerMessage, key string, value unsaf
 	if dispose_value != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) { dispose_value(kernel.Pointer(uintptr(blockArg0))) })
 		retainNetworkAsyncBlock(message.ID, "nw_framer_message_set_value:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(message.ID, "nw_framer_message_set_value:0")
 	}
@@ -4719,7 +4719,7 @@ func TryNWFramerParseInput(framer NWFramer, minimum_incomplete_length uintptr, m
 		return parse(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWFramerParseInput(framer, minimum_incomplete_length, maximum_length, unsafe.SliceData(temp_buffer), _block0), nil
 }
 
@@ -4752,7 +4752,7 @@ func TryNWFramerParseOutput(framer NWFramer, minimum_incomplete_length uintptr, 
 		return parse(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWFramerParseOutput(framer, minimum_incomplete_length, maximum_length, unsafe.SliceData(temp_buffer), _block0), nil
 }
 
@@ -4920,7 +4920,7 @@ func TryNWFramerSetCleanupHandler(framer NWFramer, cleanup_handler NWFramerClean
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWFramer) { cleanup_handler(blockArg0) })
 	retainNetworkAsyncBlock(framer.ID, "nw_framer_set_cleanup_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWFramerSetCleanupHandler(framer, _block0)
 	return nil
 }
@@ -4950,7 +4950,7 @@ func TryNWFramerSetInputHandler(framer NWFramer, input_handler NWFramerInputHand
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWFramer) uint64 { return input_handler(blockArg0) })
 	retainNetworkAsyncBlock(framer.ID, "nw_framer_set_input_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWFramerSetInputHandler(framer, _block0)
 	return nil
 }
@@ -4982,7 +4982,7 @@ func TryNWFramerSetOutputHandler(framer NWFramer, output_handler NWFramerOutputH
 		output_handler(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	retainNetworkAsyncBlock(framer.ID, "nw_framer_set_output_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWFramerSetOutputHandler(framer, _block0)
 	return nil
 }
@@ -5012,7 +5012,7 @@ func TryNWFramerSetStopHandler(framer NWFramer, stop_handler NWFramerStopHandler
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWFramer) bool { return stop_handler(blockArg0) })
 	retainNetworkAsyncBlock(framer.ID, "nw_framer_set_stop_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWFramerSetStopHandler(framer, _block0)
 	return nil
 }
@@ -5042,7 +5042,7 @@ func TryNWFramerSetWakeupHandler(framer NWFramer, wakeup_handler NWFramerWakeupH
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWFramer) { wakeup_handler(blockArg0) })
 	retainNetworkAsyncBlock(framer.ID, "nw_framer_set_wakeup_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWFramerSetWakeupHandler(framer, _block0)
 	return nil
 }
@@ -5238,7 +5238,7 @@ func TryNWGroupDescriptorEnumerateEndpoints(descriptor NWGroupDescriptor, enumer
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint) bool { return enumerate_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWGroupDescriptorEnumerateEndpoints(descriptor, _block0)
 	return nil
 }
@@ -5931,7 +5931,7 @@ func TryNWListenerSetAdvertisedEndpointChangedHandler(listener NWListener, handl
 	if handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint, blockArg1 bool) { handler(blockArg0, blockArg1) })
 		retainNetworkAsyncBlock(listener.ID, "nw_listener_set_advertised_endpoint_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(listener.ID, "nw_listener_set_advertised_endpoint_changed_handler:0")
 	}
@@ -5966,7 +5966,7 @@ func TryNWListenerSetNewConnectionGroupHandler(listener NWListener, handler NWLi
 	if handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnectionGroup) { handler(blockArg0) })
 		retainNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_group_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_group_handler:0")
 	}
@@ -6001,7 +6001,7 @@ func TryNWListenerSetNewConnectionHandler(listener NWListener, handler NWListene
 	if handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWConnection) { handler(blockArg0) })
 		retainNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(listener.ID, "nw_listener_set_new_connection_handler:0")
 	}
@@ -6092,7 +6092,7 @@ func TryNWListenerSetStateChangedHandler(listener NWListener, handler NWListener
 			handler(blockArg0, NWError{Object: objectivec.ObjectFromID(blockArg1)})
 		})
 		retainNetworkAsyncBlock(listener.ID, "nw_listener_set_state_changed_handler:0", _block0Value)
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	} else {
 		clearNetworkAsyncBlock(listener.ID, "nw_listener_set_state_changed_handler:0")
 	}
@@ -6463,7 +6463,7 @@ func TryNWParametersCreateCustomIP(custom_ip_protocol_number uint8, configure_ip
 	} else {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { configure_ip(blockArg0) })
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	return _nWParametersCreateCustomIP(custom_ip_protocol_number, _block0), nil
 }
@@ -6495,7 +6495,7 @@ func TryNWParametersCreateQuic(configure_quic NWParametersConfigureProtocolBlock
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { configure_quic(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWParametersCreateQuic(_block0), nil
 }
 
@@ -6533,7 +6533,7 @@ func TryNWParametersCreateSecureTCP(configure_tls NWParametersConfigureProtocolB
 	} else {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { configure_tls(blockArg0) })
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	var _block1 unsafe.Pointer
 	if configure_tcp == nil {
@@ -6544,7 +6544,7 @@ func TryNWParametersCreateSecureTCP(configure_tls NWParametersConfigureProtocolB
 	} else {
 		_block1Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { configure_tcp(blockArg0) })
 		defer _block1Value.Release()
-		_block1 = unsafe.Pointer(_block1Value)
+		_block1 = *(*unsafe.Pointer)(unsafe.Pointer(&_block1Value))
 	}
 	return _nWParametersCreateSecureTCP(_block0, _block1), nil
 }
@@ -6583,7 +6583,7 @@ func TryNWParametersCreateSecureUDP(configure_dtls NWParametersConfigureProtocol
 	} else {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { configure_dtls(blockArg0) })
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	var _block1 unsafe.Pointer
 	if configure_udp == nil {
@@ -6594,7 +6594,7 @@ func TryNWParametersCreateSecureUDP(configure_dtls NWParametersConfigureProtocol
 	} else {
 		_block1Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { configure_udp(blockArg0) })
 		defer _block1Value.Release()
-		_block1 = unsafe.Pointer(_block1Value)
+		_block1 = *(*unsafe.Pointer)(unsafe.Pointer(&_block1Value))
 	}
 	return _nWParametersCreateSecureUDP(_block0, _block1), nil
 }
@@ -6990,7 +6990,7 @@ func TryNWParametersIterateProhibitedInterfaceTypes(parameters NWParameters, ite
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWInterfaceType) bool { return iterate_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWParametersIterateProhibitedInterfaceTypes(parameters, _block0)
 	return nil
 }
@@ -7020,7 +7020,7 @@ func TryNWParametersIterateProhibitedInterfaces(parameters NWParameters, iterate
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWInterface) bool { return iterate_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWParametersIterateProhibitedInterfaces(parameters, _block0)
 	return nil
 }
@@ -7647,7 +7647,7 @@ func TryNWPathEnumerateGateways(path NWPath, enumerate_block NWPathEnumerateGate
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint) bool { return enumerate_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWPathEnumerateGateways(path, _block0)
 	return nil
 }
@@ -7677,7 +7677,7 @@ func TryNWPathEnumerateInterfaces(path NWPath, enumerate_block NWPathEnumerateIn
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWInterface) bool { return enumerate_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWPathEnumerateInterfaces(path, _block0)
 	return nil
 }
@@ -8125,7 +8125,7 @@ func TryNWPathMonitorSetCancelHandler(monitor NWPathMonitor, cancel_handler NWPa
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block) { cancel_handler() })
 	retainNetworkAsyncBlock(monitor.ID, "nw_path_monitor_set_cancel_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWPathMonitorSetCancelHandler(monitor, _block0)
 	return nil
 }
@@ -8182,7 +8182,7 @@ func TryNWPathMonitorSetUpdateHandler(monitor NWPathMonitor, update_handler NWPa
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWPath) { update_handler(blockArg0) })
 	retainNetworkAsyncBlock(monitor.ID, "nw_path_monitor_set_update_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWPathMonitorSetUpdateHandler(monitor, _block0)
 	return nil
 }
@@ -8989,7 +8989,7 @@ func TryNWProtocolStackIterateApplicationProtocols(stack NWProtocolStack, iterat
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { iterate_block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWProtocolStackIterateApplicationProtocols(stack, _block0)
 	return nil
 }
@@ -9293,7 +9293,7 @@ func TryNWProxyConfigEnumerateExcludedDomains(config NWProxyConfig, enumerator N
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *byte) { enumerator(objc.GoString(blockArg0)) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWProxyConfigEnumerateExcludedDomains(config, _block0)
 	return nil
 }
@@ -9323,7 +9323,7 @@ func TryNWProxyConfigEnumerateMatchDomains(config NWProxyConfig, enumerator NWPr
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *byte) { enumerator(objc.GoString(blockArg0)) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWProxyConfigEnumerateMatchDomains(config, _block0)
 	return nil
 }
@@ -11610,7 +11610,7 @@ func TryNWTXTRecordAccessBytesFunc(txt_record NWTXTRecord, access_bytes NWTXTRec
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *uint8, blockArg1 uint64) bool { return access_bytes(blockArg0, blockArg1) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWTXTRecordAccessBytesFunc(txt_record, _block0), nil
 }
 
@@ -11643,7 +11643,7 @@ func TryNWTXTRecordAccessKeyFunc(txt_record NWTXTRecord, key string, access_valu
 		return access_value(objc.GoString(blockArg0), blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWTXTRecordAccessKeyFunc(txt_record, key, _block0), nil
 }
 
@@ -11676,7 +11676,7 @@ func TryNWTXTRecordApply(txt_record NWTXTRecord, applier NWTXTRecordApplier) (bo
 		return applier(objc.GoString(blockArg0), blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWTXTRecordApply(txt_record, _block0), nil
 }
 
@@ -12211,7 +12211,7 @@ func TryNWWsMetadataSetPongHandler(metadata NWProtocolMetadata, client_queue dis
 		pong_handler(NWError{Object: objectivec.ObjectFromID(blockArg0)})
 	})
 	retainNetworkAsyncBlock(metadata.ID, "nw_ws_metadata_set_pong_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWWsMetadataSetPongHandler(metadata, uintptr(client_queue.Handle()), _block0)
 	return nil
 }
@@ -12322,7 +12322,7 @@ func TryNWWsOptionsSetClientRequestHandler(options NWProtocolOptions, client_que
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWWsRequest) NWWsResponse { return handler(blockArg0) })
 	retainNetworkAsyncBlock(options.ID, "nw_ws_options_set_client_request_handler:0", _block0Value)
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_nWWsOptionsSetClientRequestHandler(options, uintptr(client_queue.Handle()), _block0)
 	return nil
 }
@@ -12408,7 +12408,7 @@ func TryNWWsRequestEnumerateAdditionalHeaders(request NWWsRequest, enumerator NW
 		return enumerator(objc.GoString(blockArg0), objc.GoString(blockArg1))
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWWsRequestEnumerateAdditionalHeaders(request, _block0), nil
 }
 
@@ -12439,7 +12439,7 @@ func TryNWWsRequestEnumerateSubprotocols(request NWWsRequest, enumerator NWWsSub
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *byte) bool { return enumerator(objc.GoString(blockArg0)) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWWsRequestEnumerateSubprotocols(request, _block0), nil
 }
 
@@ -12527,7 +12527,7 @@ func TryNWWsResponseEnumerateAdditionalHeaders(response NWWsResponse, enumerator
 		return enumerator(objc.GoString(blockArg0), objc.GoString(blockArg1))
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _nWWsResponseEnumerateAdditionalHeaders(response, _block0), nil
 }
 

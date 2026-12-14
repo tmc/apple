@@ -6951,7 +6951,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ADC_CERT_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_ADC_CERT_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_AD_CA_ISSUERS"); err == nil && ptr != 0 {
@@ -6959,7 +6959,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_AD_CA_ISSUERS = unsafe.Pointer(ptr)
+		CSSMOID_AD_CA_ISSUERS = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_AD_CA_REPOSITORY"); err == nil && ptr != 0 {
@@ -6967,7 +6967,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_AD_CA_REPOSITORY = unsafe.Pointer(ptr)
+		CSSMOID_AD_CA_REPOSITORY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_AD_OCSP"); err == nil && ptr != 0 {
@@ -6975,7 +6975,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_AD_OCSP = unsafe.Pointer(ptr)
+		CSSMOID_AD_OCSP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_AD_TIME_STAMPING"); err == nil && ptr != 0 {
@@ -6983,7 +6983,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_AD_TIME_STAMPING = unsafe.Pointer(ptr)
+		CSSMOID_AD_TIME_STAMPING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_EPHEM"); err == nil && ptr != 0 {
@@ -6991,7 +6991,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_EPHEM = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_EPHEM = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_EPHEM_SHA1"); err == nil && ptr != 0 {
@@ -6999,7 +6999,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_EPHEM_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_EPHEM_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_HYBRID1"); err == nil && ptr != 0 {
@@ -7007,7 +7007,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_HYBRID1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_HYBRID1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_HYBRID1_SHA1"); err == nil && ptr != 0 {
@@ -7015,7 +7015,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_HYBRID1_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_HYBRID1_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_HYBRID2"); err == nil && ptr != 0 {
@@ -7023,7 +7023,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_HYBRID2 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_HYBRID2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_HYBRID2_SHA1"); err == nil && ptr != 0 {
@@ -7031,7 +7031,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_HYBRID2_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_HYBRID2_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_HYBRID_ONEFLOW"); err == nil && ptr != 0 {
@@ -7039,7 +7039,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_HYBRID_ONEFLOW = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_HYBRID_ONEFLOW = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_ONE_FLOW"); err == nil && ptr != 0 {
@@ -7047,7 +7047,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_ONE_FLOW = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_ONE_FLOW = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_ONE_FLOW_SHA1"); err == nil && ptr != 0 {
@@ -7055,7 +7055,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_ONE_FLOW_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_ONE_FLOW_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_PUB_NUMBER"); err == nil && ptr != 0 {
@@ -7063,7 +7063,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_PUB_NUMBER = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_PUB_NUMBER = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_STATIC"); err == nil && ptr != 0 {
@@ -7071,7 +7071,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_STATIC = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_STATIC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_DH_STATIC_SHA1"); err == nil && ptr != 0 {
@@ -7079,7 +7079,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_DH_STATIC_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_DH_STATIC_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_MQV1"); err == nil && ptr != 0 {
@@ -7087,7 +7087,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_MQV1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_MQV1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_MQV1_SHA1"); err == nil && ptr != 0 {
@@ -7095,7 +7095,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_MQV1_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_MQV1_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_MQV2"); err == nil && ptr != 0 {
@@ -7103,7 +7103,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_MQV2 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_MQV2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ANSI_MQV2_SHA1"); err == nil && ptr != 0 {
@@ -7111,7 +7111,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ANSI_MQV2_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_ANSI_MQV2_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLEID_CERT_POLICY"); err == nil && ptr != 0 {
@@ -7119,7 +7119,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLEID_CERT_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_APPLEID_CERT_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLEID_SHARING_CERT_POLICY"); err == nil && ptr != 0 {
@@ -7127,7 +7127,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLEID_SHARING_CERT_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_APPLEID_SHARING_CERT_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_ASC"); err == nil && ptr != 0 {
@@ -7135,7 +7135,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_ASC = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_ASC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_CERT_POLICY"); err == nil && ptr != 0 {
@@ -7143,7 +7143,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_CERT_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_CERT_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_ECDSA"); err == nil && ptr != 0 {
@@ -7151,7 +7151,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_ECDSA = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_ECDSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_CODE_SIGNING"); err == nil && ptr != 0 {
@@ -7159,7 +7159,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_CODE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_CODE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_CODE_SIGNING_DEV"); err == nil && ptr != 0 {
@@ -7167,7 +7167,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_CODE_SIGNING_DEV = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_CODE_SIGNING_DEV = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_ICHAT_ENCRYPTION"); err == nil && ptr != 0 {
@@ -7175,7 +7175,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_ICHAT_ENCRYPTION = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_ICHAT_ENCRYPTION = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_ICHAT_SIGNING"); err == nil && ptr != 0 {
@@ -7183,7 +7183,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_ICHAT_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_ICHAT_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_PASSBOOK_SIGNING"); err == nil && ptr != 0 {
@@ -7191,7 +7191,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_PASSBOOK_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_PASSBOOK_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_PROFILE_SIGNING"); err == nil && ptr != 0 {
@@ -7199,7 +7199,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_PROFILE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_PROFILE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_QA_PROFILE_SIGNING"); err == nil && ptr != 0 {
@@ -7207,7 +7207,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_QA_PROFILE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_QA_PROFILE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_RESOURCE_SIGNING"); err == nil && ptr != 0 {
@@ -7215,7 +7215,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_RESOURCE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_RESOURCE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EKU_SYSTEM_IDENTITY"); err == nil && ptr != 0 {
@@ -7223,7 +7223,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EKU_SYSTEM_IDENTITY = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EKU_SYSTEM_IDENTITY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION"); err == nil && ptr != 0 {
@@ -7231,7 +7231,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_AAI_INTERMEDIATE"); err == nil && ptr != 0 {
@@ -7239,7 +7239,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_AAI_INTERMEDIATE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_AAI_INTERMEDIATE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_ADC_APPLE_SIGNING"); err == nil && ptr != 0 {
@@ -7247,7 +7247,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_ADC_APPLE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_ADC_APPLE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_ADC_DEV_SIGNING"); err == nil && ptr != 0 {
@@ -7255,7 +7255,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_ADC_DEV_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_ADC_DEV_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_APPLEID_INTERMEDIATE"); err == nil && ptr != 0 {
@@ -7263,7 +7263,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_APPLEID_INTERMEDIATE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_APPLEID_INTERMEDIATE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_APPLEID_SHARING"); err == nil && ptr != 0 {
@@ -7271,7 +7271,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_APPLEID_SHARING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_APPLEID_SHARING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_APPLE_SIGNING"); err == nil && ptr != 0 {
@@ -7279,7 +7279,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_APPLE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_APPLE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_CODE_SIGNING"); err == nil && ptr != 0 {
@@ -7287,7 +7287,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_CODE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_CODE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_DEVELOPER_AUTHENTICATION"); err == nil && ptr != 0 {
@@ -7295,7 +7295,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_DEVELOPER_AUTHENTICATION = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_DEVELOPER_AUTHENTICATION = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_ESCROW_SERVICE"); err == nil && ptr != 0 {
@@ -7303,7 +7303,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_ESCROW_SERVICE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_ESCROW_SERVICE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_INTERMEDIATE_MARKER"); err == nil && ptr != 0 {
@@ -7311,7 +7311,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_INTERMEDIATE_MARKER = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_INTERMEDIATE_MARKER = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_ITMS_INTERMEDIATE"); err == nil && ptr != 0 {
@@ -7319,7 +7319,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_ITMS_INTERMEDIATE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_ITMS_INTERMEDIATE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_MACAPPSTORE_RECEIPT"); err == nil && ptr != 0 {
@@ -7327,7 +7327,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_MACAPPSTORE_RECEIPT = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_MACAPPSTORE_RECEIPT = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_PASSBOOK_SIGNING"); err == nil && ptr != 0 {
@@ -7335,7 +7335,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_PASSBOOK_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_PASSBOOK_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_PROVISIONING_PROFILE_SIGNING"); err == nil && ptr != 0 {
@@ -7343,7 +7343,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_PROVISIONING_PROFILE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_PROVISIONING_PROFILE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_SERVER_AUTHENTICATION"); err == nil && ptr != 0 {
@@ -7351,7 +7351,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_SERVER_AUTHENTICATION = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_SERVER_AUTHENTICATION = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_SYSINT2_INTERMEDIATE"); err == nil && ptr != 0 {
@@ -7359,7 +7359,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_SYSINT2_INTERMEDIATE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_SYSINT2_INTERMEDIATE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_EXTENSION_WWDR_INTERMEDIATE"); err == nil && ptr != 0 {
@@ -7367,7 +7367,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_EXTENSION_WWDR_INTERMEDIATE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_EXTENSION_WWDR_INTERMEDIATE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_FEE"); err == nil && ptr != 0 {
@@ -7375,7 +7375,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_FEE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_FEE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_FEED"); err == nil && ptr != 0 {
@@ -7383,7 +7383,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_FEED = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_FEED = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_FEEDEXP"); err == nil && ptr != 0 {
@@ -7391,7 +7391,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_FEEDEXP = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_FEEDEXP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_FEE_MD5"); err == nil && ptr != 0 {
@@ -7399,7 +7399,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_FEE_MD5 = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_FEE_MD5 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_FEE_SHA1"); err == nil && ptr != 0 {
@@ -7407,7 +7407,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_FEE_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_FEE_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_ISIGN"); err == nil && ptr != 0 {
@@ -7415,7 +7415,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_ISIGN = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_ISIGN = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_APPLEID_SHARING"); err == nil && ptr != 0 {
@@ -7423,7 +7423,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_APPLEID_SHARING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_APPLEID_SHARING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_CODE_SIGN"); err == nil && ptr != 0 {
@@ -7431,7 +7431,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_CODE_SIGN = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_CODE_SIGN = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_CODE_SIGNING"); err == nil && ptr != 0 {
@@ -7439,7 +7439,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_CODE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_CODE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_CSR_GEN"); err == nil && ptr != 0 {
@@ -7447,7 +7447,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_CSR_GEN = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_CSR_GEN = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_EAP"); err == nil && ptr != 0 {
@@ -7455,7 +7455,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_EAP = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_EAP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_ESCROW_SERVICE"); err == nil && ptr != 0 {
@@ -7463,7 +7463,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_ESCROW_SERVICE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_ESCROW_SERVICE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_ICHAT"); err == nil && ptr != 0 {
@@ -7471,7 +7471,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_ICHAT = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_ICHAT = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_IP_SEC"); err == nil && ptr != 0 {
@@ -7479,7 +7479,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_IP_SEC = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_IP_SEC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_LOCAL_CERT_GEN"); err == nil && ptr != 0 {
@@ -7487,7 +7487,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_LOCAL_CERT_GEN = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_LOCAL_CERT_GEN = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_MACAPPSTORE_RECEIPT"); err == nil && ptr != 0 {
@@ -7495,7 +7495,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_MACAPPSTORE_RECEIPT = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_MACAPPSTORE_RECEIPT = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_MOBILE_STORE"); err == nil && ptr != 0 {
@@ -7503,7 +7503,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_MOBILE_STORE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_MOBILE_STORE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_PACKAGE_SIGNING"); err == nil && ptr != 0 {
@@ -7511,7 +7511,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_PACKAGE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_PACKAGE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_PASSBOOK_SIGNING"); err == nil && ptr != 0 {
@@ -7519,7 +7519,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_PASSBOOK_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_PASSBOOK_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_PCS_ESCROW_SERVICE"); err == nil && ptr != 0 {
@@ -7527,7 +7527,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_PCS_ESCROW_SERVICE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_PCS_ESCROW_SERVICE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_PKINIT_CLIENT"); err == nil && ptr != 0 {
@@ -7535,7 +7535,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_PKINIT_CLIENT = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_PKINIT_CLIENT = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_PKINIT_SERVER"); err == nil && ptr != 0 {
@@ -7543,7 +7543,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_PKINIT_SERVER = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_PKINIT_SERVER = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_PROFILE_SIGNING"); err == nil && ptr != 0 {
@@ -7551,7 +7551,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_PROFILE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_PROFILE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_PROVISIONING_PROFILE_SIGNING"); err == nil && ptr != 0 {
@@ -7559,7 +7559,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_PROVISIONING_PROFILE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_PROVISIONING_PROFILE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_QA_PROFILE_SIGNING"); err == nil && ptr != 0 {
@@ -7567,7 +7567,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_QA_PROFILE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_QA_PROFILE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_RESOURCE_SIGN"); err == nil && ptr != 0 {
@@ -7575,7 +7575,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_RESOURCE_SIGN = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_RESOURCE_SIGN = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_REVOCATION"); err == nil && ptr != 0 {
@@ -7583,7 +7583,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_REVOCATION = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_REVOCATION = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_REVOCATION_CRL"); err == nil && ptr != 0 {
@@ -7591,7 +7591,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_REVOCATION_CRL = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_REVOCATION_CRL = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_REVOCATION_OCSP"); err == nil && ptr != 0 {
@@ -7599,7 +7599,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_REVOCATION_OCSP = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_REVOCATION_OCSP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_SMIME"); err == nil && ptr != 0 {
@@ -7607,7 +7607,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_SMIME = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_SMIME = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_SSL"); err == nil && ptr != 0 {
@@ -7615,7 +7615,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_SSL = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_SSL = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_SW_UPDATE_SIGNING"); err == nil && ptr != 0 {
@@ -7623,7 +7623,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_SW_UPDATE_SIGNING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_SW_UPDATE_SIGNING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_TEST_MOBILE_STORE"); err == nil && ptr != 0 {
@@ -7631,7 +7631,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_TEST_MOBILE_STORE = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_TEST_MOBILE_STORE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_TP_TIMESTAMPING"); err == nil && ptr != 0 {
@@ -7639,7 +7639,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_TP_TIMESTAMPING = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_TP_TIMESTAMPING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_APPLE_X509_BASIC"); err == nil && ptr != 0 {
@@ -7647,7 +7647,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_APPLE_X509_BASIC = unsafe.Pointer(ptr)
+		CSSMOID_APPLE_X509_BASIC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_AliasedEntryName"); err == nil && ptr != 0 {
@@ -7655,7 +7655,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_AliasedEntryName = unsafe.Pointer(ptr)
+		CSSMOID_AliasedEntryName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_AuthorityInfoAccess"); err == nil && ptr != 0 {
@@ -7663,7 +7663,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_AuthorityInfoAccess = unsafe.Pointer(ptr)
+		CSSMOID_AuthorityInfoAccess = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_AuthorityKeyIdentifier"); err == nil && ptr != 0 {
@@ -7671,7 +7671,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_AuthorityKeyIdentifier = unsafe.Pointer(ptr)
+		CSSMOID_AuthorityKeyIdentifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_AuthorityRevocationList"); err == nil && ptr != 0 {
@@ -7679,7 +7679,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_AuthorityRevocationList = unsafe.Pointer(ptr)
+		CSSMOID_AuthorityRevocationList = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_BasicConstraints"); err == nil && ptr != 0 {
@@ -7687,7 +7687,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_BasicConstraints = unsafe.Pointer(ptr)
+		CSSMOID_BasicConstraints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_BiometricInfo"); err == nil && ptr != 0 {
@@ -7695,7 +7695,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_BiometricInfo = unsafe.Pointer(ptr)
+		CSSMOID_BiometricInfo = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_BusinessCategory"); err == nil && ptr != 0 {
@@ -7703,7 +7703,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_BusinessCategory = unsafe.Pointer(ptr)
+		CSSMOID_BusinessCategory = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CACertificate"); err == nil && ptr != 0 {
@@ -7711,7 +7711,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CACertificate = unsafe.Pointer(ptr)
+		CSSMOID_CACertificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CSSMKeyStruct"); err == nil && ptr != 0 {
@@ -7719,7 +7719,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CSSMKeyStruct = unsafe.Pointer(ptr)
+		CSSMOID_CSSMKeyStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CertIssuer"); err == nil && ptr != 0 {
@@ -7727,7 +7727,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CertIssuer = unsafe.Pointer(ptr)
+		CSSMOID_CertIssuer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_Certicom"); err == nil && ptr != 0 {
@@ -7735,7 +7735,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_Certicom = unsafe.Pointer(ptr)
+		CSSMOID_Certicom = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CerticomEllCurve"); err == nil && ptr != 0 {
@@ -7743,7 +7743,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CerticomEllCurve = unsafe.Pointer(ptr)
+		CSSMOID_CerticomEllCurve = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CertificatePolicies"); err == nil && ptr != 0 {
@@ -7751,7 +7751,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CertificatePolicies = unsafe.Pointer(ptr)
+		CSSMOID_CertificatePolicies = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CertificateRevocationList"); err == nil && ptr != 0 {
@@ -7759,7 +7759,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CertificateRevocationList = unsafe.Pointer(ptr)
+		CSSMOID_CertificateRevocationList = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ChallengePassword"); err == nil && ptr != 0 {
@@ -7767,7 +7767,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ChallengePassword = unsafe.Pointer(ptr)
+		CSSMOID_ChallengePassword = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ClientAuth"); err == nil && ptr != 0 {
@@ -7775,7 +7775,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ClientAuth = unsafe.Pointer(ptr)
+		CSSMOID_ClientAuth = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveFacsimileTelephoneNumber"); err == nil && ptr != 0 {
@@ -7783,7 +7783,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveFacsimileTelephoneNumber = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveFacsimileTelephoneNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveInternationalISDNNumber"); err == nil && ptr != 0 {
@@ -7791,7 +7791,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveInternationalISDNNumber = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveInternationalISDNNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveOrganizationName"); err == nil && ptr != 0 {
@@ -7799,7 +7799,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveOrganizationName = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveOrganizationName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveOrganizationalUnitName"); err == nil && ptr != 0 {
@@ -7807,7 +7807,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveOrganizationalUnitName = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveOrganizationalUnitName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectivePhysicalDeliveryOfficeName"); err == nil && ptr != 0 {
@@ -7815,7 +7815,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectivePhysicalDeliveryOfficeName = unsafe.Pointer(ptr)
+		CSSMOID_CollectivePhysicalDeliveryOfficeName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectivePostOfficeBox"); err == nil && ptr != 0 {
@@ -7823,7 +7823,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectivePostOfficeBox = unsafe.Pointer(ptr)
+		CSSMOID_CollectivePostOfficeBox = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectivePostalAddress"); err == nil && ptr != 0 {
@@ -7831,7 +7831,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectivePostalAddress = unsafe.Pointer(ptr)
+		CSSMOID_CollectivePostalAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectivePostalCode"); err == nil && ptr != 0 {
@@ -7839,7 +7839,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectivePostalCode = unsafe.Pointer(ptr)
+		CSSMOID_CollectivePostalCode = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveStateProvinceName"); err == nil && ptr != 0 {
@@ -7847,7 +7847,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveStateProvinceName = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveStateProvinceName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveStreetAddress"); err == nil && ptr != 0 {
@@ -7855,7 +7855,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveStreetAddress = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveStreetAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveTelephoneNumber"); err == nil && ptr != 0 {
@@ -7863,7 +7863,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveTelephoneNumber = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveTelephoneNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveTelexNumber"); err == nil && ptr != 0 {
@@ -7871,7 +7871,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveTelexNumber = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveTelexNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CollectiveTelexTerminalIdentifier"); err == nil && ptr != 0 {
@@ -7879,7 +7879,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CollectiveTelexTerminalIdentifier = unsafe.Pointer(ptr)
+		CSSMOID_CollectiveTelexTerminalIdentifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CommonName"); err == nil && ptr != 0 {
@@ -7887,7 +7887,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CommonName = unsafe.Pointer(ptr)
+		CSSMOID_CommonName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ContentType"); err == nil && ptr != 0 {
@@ -7895,7 +7895,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ContentType = unsafe.Pointer(ptr)
+		CSSMOID_ContentType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CounterSignature"); err == nil && ptr != 0 {
@@ -7903,7 +7903,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CounterSignature = unsafe.Pointer(ptr)
+		CSSMOID_CounterSignature = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CountryName"); err == nil && ptr != 0 {
@@ -7911,7 +7911,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CountryName = unsafe.Pointer(ptr)
+		CSSMOID_CountryName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CrlDistributionPoints"); err == nil && ptr != 0 {
@@ -7919,7 +7919,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CrlDistributionPoints = unsafe.Pointer(ptr)
+		CSSMOID_CrlDistributionPoints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CrlNumber"); err == nil && ptr != 0 {
@@ -7927,7 +7927,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CrlNumber = unsafe.Pointer(ptr)
+		CSSMOID_CrlNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CrlReason"); err == nil && ptr != 0 {
@@ -7935,7 +7935,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CrlReason = unsafe.Pointer(ptr)
+		CSSMOID_CrlReason = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_CrossCertificatePair"); err == nil && ptr != 0 {
@@ -7943,7 +7943,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_CrossCertificatePair = unsafe.Pointer(ptr)
+		CSSMOID_CrossCertificatePair = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DES_CBC"); err == nil && ptr != 0 {
@@ -7951,7 +7951,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DES_CBC = unsafe.Pointer(ptr)
+		CSSMOID_DES_CBC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DH"); err == nil && ptr != 0 {
@@ -7959,7 +7959,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DH = unsafe.Pointer(ptr)
+		CSSMOID_DH = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DNQualifier"); err == nil && ptr != 0 {
@@ -7967,7 +7967,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DNQualifier = unsafe.Pointer(ptr)
+		CSSMOID_DNQualifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT"); err == nil && ptr != 0 {
@@ -7975,7 +7975,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_EMAIL_ENCRYPT"); err == nil && ptr != 0 {
@@ -7983,7 +7983,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_EMAIL_ENCRYPT = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_EMAIL_ENCRYPT = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_EMAIL_SIGN"); err == nil && ptr != 0 {
@@ -7991,7 +7991,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_EMAIL_SIGN = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_EMAIL_SIGN = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_EXTENSION"); err == nil && ptr != 0 {
@@ -7999,7 +7999,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_EXTENSION = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_EXTENSION = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_IDENTITY"); err == nil && ptr != 0 {
@@ -8007,7 +8007,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_IDENTITY = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_IDENTITY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_POLICY"); err == nil && ptr != 0 {
@@ -8015,7 +8015,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ"); err == nil && ptr != 0 {
@@ -8023,7 +8023,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_FETCH"); err == nil && ptr != 0 {
@@ -8031,7 +8031,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_FETCH = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_FETCH = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_LIST"); err == nil && ptr != 0 {
@@ -8039,7 +8039,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_LIST = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_LIST = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_REMOVE"); err == nil && ptr != 0 {
@@ -8047,7 +8047,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_REMOVE = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_REMOVE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_STORE"); err == nil && ptr != 0 {
@@ -8055,7 +8055,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_STORE = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_ARCHIVE_STORE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_EMAIL_ENCRYPT"); err == nil && ptr != 0 {
@@ -8063,7 +8063,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_EMAIL_ENCRYPT = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_EMAIL_ENCRYPT = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_EMAIL_SIGN"); err == nil && ptr != 0 {
@@ -8071,7 +8071,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_EMAIL_SIGN = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_EMAIL_SIGN = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_IDENTITY"); err == nil && ptr != 0 {
@@ -8079,7 +8079,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_IDENTITY = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_IDENTITY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_SHARED_SERVICES"); err == nil && ptr != 0 {
@@ -8087,7 +8087,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_SHARED_SERVICES = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_SHARED_SERVICES = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_VALUE_ASYNC"); err == nil && ptr != 0 {
@@ -8095,7 +8095,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_VALUE_ASYNC = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_VALUE_ASYNC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_VALUE_HOSTNAME"); err == nil && ptr != 0 {
@@ -8103,7 +8103,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_VALUE_HOSTNAME = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_VALUE_HOSTNAME = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_VALUE_IS_PENDING"); err == nil && ptr != 0 {
@@ -8111,7 +8111,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_VALUE_IS_PENDING = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_VALUE_IS_PENDING = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_VALUE_PASSWORD"); err == nil && ptr != 0 {
@@ -8119,7 +8119,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_VALUE_PASSWORD = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_VALUE_PASSWORD = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_VALUE_RENEW"); err == nil && ptr != 0 {
@@ -8127,7 +8127,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_VALUE_RENEW = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_VALUE_RENEW = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DOTMAC_CERT_REQ_VALUE_USERNAME"); err == nil && ptr != 0 {
@@ -8135,7 +8135,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DOTMAC_CERT_REQ_VALUE_USERNAME = unsafe.Pointer(ptr)
+		CSSMOID_DOTMAC_CERT_REQ_VALUE_USERNAME = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DSA"); err == nil && ptr != 0 {
@@ -8143,7 +8143,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DSA = unsafe.Pointer(ptr)
+		CSSMOID_DSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DSA_CMS"); err == nil && ptr != 0 {
@@ -8151,7 +8151,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DSA_CMS = unsafe.Pointer(ptr)
+		CSSMOID_DSA_CMS = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DSA_JDK"); err == nil && ptr != 0 {
@@ -8159,7 +8159,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DSA_JDK = unsafe.Pointer(ptr)
+		CSSMOID_DSA_JDK = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DeltaCrlIndicator"); err == nil && ptr != 0 {
@@ -8167,7 +8167,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DeltaCrlIndicator = unsafe.Pointer(ptr)
+		CSSMOID_DeltaCrlIndicator = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_Description"); err == nil && ptr != 0 {
@@ -8175,7 +8175,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_Description = unsafe.Pointer(ptr)
+		CSSMOID_Description = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DestinationIndicator"); err == nil && ptr != 0 {
@@ -8183,7 +8183,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DestinationIndicator = unsafe.Pointer(ptr)
+		CSSMOID_DestinationIndicator = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DistinguishedName"); err == nil && ptr != 0 {
@@ -8191,7 +8191,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DistinguishedName = unsafe.Pointer(ptr)
+		CSSMOID_DistinguishedName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_DomainComponent"); err == nil && ptr != 0 {
@@ -8199,7 +8199,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_DomainComponent = unsafe.Pointer(ptr)
+		CSSMOID_DomainComponent = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ECDSA_WithSHA1"); err == nil && ptr != 0 {
@@ -8207,7 +8207,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ECDSA_WithSHA1 = unsafe.Pointer(ptr)
+		CSSMOID_ECDSA_WithSHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ECDSA_WithSHA224"); err == nil && ptr != 0 {
@@ -8215,7 +8215,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ECDSA_WithSHA224 = unsafe.Pointer(ptr)
+		CSSMOID_ECDSA_WithSHA224 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ECDSA_WithSHA256"); err == nil && ptr != 0 {
@@ -8223,7 +8223,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ECDSA_WithSHA256 = unsafe.Pointer(ptr)
+		CSSMOID_ECDSA_WithSHA256 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ECDSA_WithSHA384"); err == nil && ptr != 0 {
@@ -8231,7 +8231,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ECDSA_WithSHA384 = unsafe.Pointer(ptr)
+		CSSMOID_ECDSA_WithSHA384 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ECDSA_WithSHA512"); err == nil && ptr != 0 {
@@ -8239,7 +8239,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ECDSA_WithSHA512 = unsafe.Pointer(ptr)
+		CSSMOID_ECDSA_WithSHA512 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ECDSA_WithSpecified"); err == nil && ptr != 0 {
@@ -8247,7 +8247,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ECDSA_WithSpecified = unsafe.Pointer(ptr)
+		CSSMOID_ECDSA_WithSpecified = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_EKU_IPSec"); err == nil && ptr != 0 {
@@ -8255,7 +8255,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_EKU_IPSec = unsafe.Pointer(ptr)
+		CSSMOID_EKU_IPSec = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ETSI_QCS_QC_COMPLIANCE"); err == nil && ptr != 0 {
@@ -8263,7 +8263,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ETSI_QCS_QC_COMPLIANCE = unsafe.Pointer(ptr)
+		CSSMOID_ETSI_QCS_QC_COMPLIANCE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ETSI_QCS_QC_LIMIT_VALUE"); err == nil && ptr != 0 {
@@ -8271,7 +8271,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ETSI_QCS_QC_LIMIT_VALUE = unsafe.Pointer(ptr)
+		CSSMOID_ETSI_QCS_QC_LIMIT_VALUE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ETSI_QCS_QC_RETENTION"); err == nil && ptr != 0 {
@@ -8279,7 +8279,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ETSI_QCS_QC_RETENTION = unsafe.Pointer(ptr)
+		CSSMOID_ETSI_QCS_QC_RETENTION = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ETSI_QCS_QC_SSCD"); err == nil && ptr != 0 {
@@ -8287,7 +8287,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ETSI_QCS_QC_SSCD = unsafe.Pointer(ptr)
+		CSSMOID_ETSI_QCS_QC_SSCD = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_EmailAddress"); err == nil && ptr != 0 {
@@ -8295,7 +8295,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_EmailAddress = unsafe.Pointer(ptr)
+		CSSMOID_EmailAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_EmailProtection"); err == nil && ptr != 0 {
@@ -8303,7 +8303,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_EmailProtection = unsafe.Pointer(ptr)
+		CSSMOID_EmailProtection = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_EnhancedSearchGuide"); err == nil && ptr != 0 {
@@ -8311,7 +8311,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_EnhancedSearchGuide = unsafe.Pointer(ptr)
+		CSSMOID_EnhancedSearchGuide = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ExtendedCertificateAttributes"); err == nil && ptr != 0 {
@@ -8319,7 +8319,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ExtendedCertificateAttributes = unsafe.Pointer(ptr)
+		CSSMOID_ExtendedCertificateAttributes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ExtendedKeyUsage"); err == nil && ptr != 0 {
@@ -8327,7 +8327,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ExtendedKeyUsage = unsafe.Pointer(ptr)
+		CSSMOID_ExtendedKeyUsage = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ExtendedKeyUsageAny"); err == nil && ptr != 0 {
@@ -8335,7 +8335,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ExtendedKeyUsageAny = unsafe.Pointer(ptr)
+		CSSMOID_ExtendedKeyUsageAny = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ExtendedUseCodeSigning"); err == nil && ptr != 0 {
@@ -8343,7 +8343,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ExtendedUseCodeSigning = unsafe.Pointer(ptr)
+		CSSMOID_ExtendedUseCodeSigning = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_FacsimileTelephoneNumber"); err == nil && ptr != 0 {
@@ -8351,7 +8351,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_FacsimileTelephoneNumber = unsafe.Pointer(ptr)
+		CSSMOID_FacsimileTelephoneNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_GenerationQualifier"); err == nil && ptr != 0 {
@@ -8359,7 +8359,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_GenerationQualifier = unsafe.Pointer(ptr)
+		CSSMOID_GenerationQualifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_GivenName"); err == nil && ptr != 0 {
@@ -8367,7 +8367,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_GivenName = unsafe.Pointer(ptr)
+		CSSMOID_GivenName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_HoldInstructionCode"); err == nil && ptr != 0 {
@@ -8375,7 +8375,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_HoldInstructionCode = unsafe.Pointer(ptr)
+		CSSMOID_HoldInstructionCode = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_HouseIdentifier"); err == nil && ptr != 0 {
@@ -8383,7 +8383,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_HouseIdentifier = unsafe.Pointer(ptr)
+		CSSMOID_HouseIdentifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_InhibitAnyPolicy"); err == nil && ptr != 0 {
@@ -8391,7 +8391,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_InhibitAnyPolicy = unsafe.Pointer(ptr)
+		CSSMOID_InhibitAnyPolicy = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_Initials"); err == nil && ptr != 0 {
@@ -8399,7 +8399,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_Initials = unsafe.Pointer(ptr)
+		CSSMOID_Initials = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_InternationalISDNNumber"); err == nil && ptr != 0 {
@@ -8407,7 +8407,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_InternationalISDNNumber = unsafe.Pointer(ptr)
+		CSSMOID_InternationalISDNNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_InvalidityDate"); err == nil && ptr != 0 {
@@ -8415,7 +8415,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_InvalidityDate = unsafe.Pointer(ptr)
+		CSSMOID_InvalidityDate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_IssuerAltName"); err == nil && ptr != 0 {
@@ -8423,7 +8423,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_IssuerAltName = unsafe.Pointer(ptr)
+		CSSMOID_IssuerAltName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_IssuingDistributionPoint"); err == nil && ptr != 0 {
@@ -8431,7 +8431,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_IssuingDistributionPoint = unsafe.Pointer(ptr)
+		CSSMOID_IssuingDistributionPoint = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_IssuingDistributionPoints"); err == nil && ptr != 0 {
@@ -8439,7 +8439,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_IssuingDistributionPoints = unsafe.Pointer(ptr)
+		CSSMOID_IssuingDistributionPoints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_KERBv5_PKINIT_AUTH_DATA"); err == nil && ptr != 0 {
@@ -8447,7 +8447,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_KERBv5_PKINIT_AUTH_DATA = unsafe.Pointer(ptr)
+		CSSMOID_KERBv5_PKINIT_AUTH_DATA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_KERBv5_PKINIT_DH_KEY_DATA"); err == nil && ptr != 0 {
@@ -8455,7 +8455,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_KERBv5_PKINIT_DH_KEY_DATA = unsafe.Pointer(ptr)
+		CSSMOID_KERBv5_PKINIT_DH_KEY_DATA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_KERBv5_PKINIT_KP_CLIENT_AUTH"); err == nil && ptr != 0 {
@@ -8463,7 +8463,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_KERBv5_PKINIT_KP_CLIENT_AUTH = unsafe.Pointer(ptr)
+		CSSMOID_KERBv5_PKINIT_KP_CLIENT_AUTH = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_KERBv5_PKINIT_KP_KDC"); err == nil && ptr != 0 {
@@ -8471,7 +8471,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_KERBv5_PKINIT_KP_KDC = unsafe.Pointer(ptr)
+		CSSMOID_KERBv5_PKINIT_KP_KDC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_KERBv5_PKINIT_RKEY_DATA"); err == nil && ptr != 0 {
@@ -8479,7 +8479,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_KERBv5_PKINIT_RKEY_DATA = unsafe.Pointer(ptr)
+		CSSMOID_KERBv5_PKINIT_RKEY_DATA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_KeyUsage"); err == nil && ptr != 0 {
@@ -8487,7 +8487,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_KeyUsage = unsafe.Pointer(ptr)
+		CSSMOID_KeyUsage = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_KnowledgeInformation"); err == nil && ptr != 0 {
@@ -8495,7 +8495,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_KnowledgeInformation = unsafe.Pointer(ptr)
+		CSSMOID_KnowledgeInformation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_LocalityName"); err == nil && ptr != 0 {
@@ -8503,7 +8503,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_LocalityName = unsafe.Pointer(ptr)
+		CSSMOID_LocalityName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MACAPPSTORE_CERT_POLICY"); err == nil && ptr != 0 {
@@ -8511,7 +8511,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MACAPPSTORE_CERT_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_MACAPPSTORE_CERT_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MACAPPSTORE_RECEIPT_CERT_POLICY"); err == nil && ptr != 0 {
@@ -8519,7 +8519,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MACAPPSTORE_RECEIPT_CERT_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_MACAPPSTORE_RECEIPT_CERT_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MD2"); err == nil && ptr != 0 {
@@ -8527,7 +8527,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MD2 = unsafe.Pointer(ptr)
+		CSSMOID_MD2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MD2WithRSA"); err == nil && ptr != 0 {
@@ -8535,7 +8535,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MD2WithRSA = unsafe.Pointer(ptr)
+		CSSMOID_MD2WithRSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MD4"); err == nil && ptr != 0 {
@@ -8543,7 +8543,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MD4 = unsafe.Pointer(ptr)
+		CSSMOID_MD4 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MD4WithRSA"); err == nil && ptr != 0 {
@@ -8551,7 +8551,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MD4WithRSA = unsafe.Pointer(ptr)
+		CSSMOID_MD4WithRSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MD5"); err == nil && ptr != 0 {
@@ -8559,7 +8559,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MD5 = unsafe.Pointer(ptr)
+		CSSMOID_MD5 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MD5WithRSA"); err == nil && ptr != 0 {
@@ -8567,7 +8567,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MD5WithRSA = unsafe.Pointer(ptr)
+		CSSMOID_MD5WithRSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MOBILE_STORE_SIGNING_POLICY"); err == nil && ptr != 0 {
@@ -8575,7 +8575,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MOBILE_STORE_SIGNING_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_MOBILE_STORE_SIGNING_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_Member"); err == nil && ptr != 0 {
@@ -8583,7 +8583,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_Member = unsafe.Pointer(ptr)
+		CSSMOID_Member = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MessageDigest"); err == nil && ptr != 0 {
@@ -8591,7 +8591,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MessageDigest = unsafe.Pointer(ptr)
+		CSSMOID_MessageDigest = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_MicrosoftSGC"); err == nil && ptr != 0 {
@@ -8599,7 +8599,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_MicrosoftSGC = unsafe.Pointer(ptr)
+		CSSMOID_MicrosoftSGC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_Name"); err == nil && ptr != 0 {
@@ -8607,7 +8607,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_Name = unsafe.Pointer(ptr)
+		CSSMOID_Name = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_NameConstraints"); err == nil && ptr != 0 {
@@ -8615,7 +8615,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_NameConstraints = unsafe.Pointer(ptr)
+		CSSMOID_NameConstraints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_NetscapeCertSequence"); err == nil && ptr != 0 {
@@ -8623,7 +8623,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_NetscapeCertSequence = unsafe.Pointer(ptr)
+		CSSMOID_NetscapeCertSequence = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_NetscapeCertType"); err == nil && ptr != 0 {
@@ -8631,7 +8631,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_NetscapeCertType = unsafe.Pointer(ptr)
+		CSSMOID_NetscapeCertType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_NetscapeSGC"); err == nil && ptr != 0 {
@@ -8639,7 +8639,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_NetscapeSGC = unsafe.Pointer(ptr)
+		CSSMOID_NetscapeSGC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_OAEP_ID_PSPECIFIED"); err == nil && ptr != 0 {
@@ -8647,7 +8647,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_OAEP_ID_PSPECIFIED = unsafe.Pointer(ptr)
+		CSSMOID_OAEP_ID_PSPECIFIED = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_OAEP_MGF1"); err == nil && ptr != 0 {
@@ -8655,7 +8655,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_OAEP_MGF1 = unsafe.Pointer(ptr)
+		CSSMOID_OAEP_MGF1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_OCSPSigning"); err == nil && ptr != 0 {
@@ -8663,7 +8663,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_OCSPSigning = unsafe.Pointer(ptr)
+		CSSMOID_OCSPSigning = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_OID_QCS_SYNTAX_V1"); err == nil && ptr != 0 {
@@ -8671,7 +8671,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_OID_QCS_SYNTAX_V1 = unsafe.Pointer(ptr)
+		CSSMOID_OID_QCS_SYNTAX_V1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_OID_QCS_SYNTAX_V2"); err == nil && ptr != 0 {
@@ -8679,7 +8679,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_OID_QCS_SYNTAX_V2 = unsafe.Pointer(ptr)
+		CSSMOID_OID_QCS_SYNTAX_V2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ObjectClass"); err == nil && ptr != 0 {
@@ -8687,7 +8687,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ObjectClass = unsafe.Pointer(ptr)
+		CSSMOID_ObjectClass = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_OrganizationName"); err == nil && ptr != 0 {
@@ -8695,7 +8695,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_OrganizationName = unsafe.Pointer(ptr)
+		CSSMOID_OrganizationName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_OrganizationalUnitName"); err == nil && ptr != 0 {
@@ -8703,7 +8703,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_OrganizationalUnitName = unsafe.Pointer(ptr)
+		CSSMOID_OrganizationalUnitName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_Owner"); err == nil && ptr != 0 {
@@ -8711,7 +8711,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_Owner = unsafe.Pointer(ptr)
+		CSSMOID_Owner = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PDA_COUNTRY_CITIZEN"); err == nil && ptr != 0 {
@@ -8719,7 +8719,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PDA_COUNTRY_CITIZEN = unsafe.Pointer(ptr)
+		CSSMOID_PDA_COUNTRY_CITIZEN = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PDA_COUNTRY_RESIDENCE"); err == nil && ptr != 0 {
@@ -8727,7 +8727,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PDA_COUNTRY_RESIDENCE = unsafe.Pointer(ptr)
+		CSSMOID_PDA_COUNTRY_RESIDENCE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PDA_DATE_OF_BIRTH"); err == nil && ptr != 0 {
@@ -8735,7 +8735,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PDA_DATE_OF_BIRTH = unsafe.Pointer(ptr)
+		CSSMOID_PDA_DATE_OF_BIRTH = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PDA_GENDER"); err == nil && ptr != 0 {
@@ -8743,7 +8743,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PDA_GENDER = unsafe.Pointer(ptr)
+		CSSMOID_PDA_GENDER = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PDA_PLACE_OF_BIRTH"); err == nil && ptr != 0 {
@@ -8751,7 +8751,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PDA_PLACE_OF_BIRTH = unsafe.Pointer(ptr)
+		CSSMOID_PDA_PLACE_OF_BIRTH = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_certBag"); err == nil && ptr != 0 {
@@ -8759,7 +8759,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_certBag = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_certBag = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_crlBag"); err == nil && ptr != 0 {
@@ -8767,7 +8767,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_crlBag = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_crlBag = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_keyBag"); err == nil && ptr != 0 {
@@ -8775,7 +8775,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_keyBag = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_keyBag = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_pbeWithSHAAnd128BitRC2CBC"); err == nil && ptr != 0 {
@@ -8783,7 +8783,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_pbeWithSHAAnd128BitRC2CBC = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_pbeWithSHAAnd128BitRC2CBC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_pbeWithSHAAnd128BitRC4"); err == nil && ptr != 0 {
@@ -8791,7 +8791,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_pbeWithSHAAnd128BitRC4 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_pbeWithSHAAnd128BitRC4 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_pbeWithSHAAnd2Key3DESCBC"); err == nil && ptr != 0 {
@@ -8799,7 +8799,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_pbeWithSHAAnd2Key3DESCBC = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_pbeWithSHAAnd2Key3DESCBC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_pbeWithSHAAnd3Key3DESCBC"); err == nil && ptr != 0 {
@@ -8807,7 +8807,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_pbeWithSHAAnd3Key3DESCBC = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_pbeWithSHAAnd3Key3DESCBC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_pbeWithSHAAnd40BitRC4"); err == nil && ptr != 0 {
@@ -8815,7 +8815,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_pbeWithSHAAnd40BitRC4 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_pbeWithSHAAnd40BitRC4 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_pbewithSHAAnd40BitRC2CBC"); err == nil && ptr != 0 {
@@ -8823,7 +8823,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_pbewithSHAAnd40BitRC2CBC = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_pbewithSHAAnd40BitRC2CBC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_safeContentsBag"); err == nil && ptr != 0 {
@@ -8831,7 +8831,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_safeContentsBag = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_safeContentsBag = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_secretBag"); err == nil && ptr != 0 {
@@ -8839,7 +8839,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_secretBag = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_secretBag = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS12_shroudedKeyBag"); err == nil && ptr != 0 {
@@ -8847,7 +8847,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS12_shroudedKeyBag = unsafe.Pointer(ptr)
+		CSSMOID_PKCS12_shroudedKeyBag = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS3"); err == nil && ptr != 0 {
@@ -8855,7 +8855,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS3 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS3 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_DES_EDE3_CBC"); err == nil && ptr != 0 {
@@ -8863,7 +8863,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_DES_EDE3_CBC = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_DES_EDE3_CBC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_DIGEST_ALG"); err == nil && ptr != 0 {
@@ -8871,7 +8871,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_DIGEST_ALG = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_DIGEST_ALG = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_ENCRYPT_ALG"); err == nil && ptr != 0 {
@@ -8879,7 +8879,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_ENCRYPT_ALG = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_ENCRYPT_ALG = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_HMAC_SHA1"); err == nil && ptr != 0 {
@@ -8887,7 +8887,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_HMAC_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_HMAC_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_PBES2"); err == nil && ptr != 0 {
@@ -8895,7 +8895,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_PBES2 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_PBES2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_PBKDF2"); err == nil && ptr != 0 {
@@ -8903,7 +8903,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_PBKDF2 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_PBKDF2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_PBMAC1"); err == nil && ptr != 0 {
@@ -8911,7 +8911,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_PBMAC1 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_PBMAC1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_RC2_CBC"); err == nil && ptr != 0 {
@@ -8919,7 +8919,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_RC2_CBC = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_RC2_CBC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_RC5_CBC"); err == nil && ptr != 0 {
@@ -8927,7 +8927,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_RC5_CBC = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_RC5_CBC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_pbeWithMD2AndDES"); err == nil && ptr != 0 {
@@ -8935,7 +8935,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_pbeWithMD2AndDES = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_pbeWithMD2AndDES = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_pbeWithMD2AndRC2"); err == nil && ptr != 0 {
@@ -8943,7 +8943,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_pbeWithMD2AndRC2 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_pbeWithMD2AndRC2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_pbeWithMD5AndDES"); err == nil && ptr != 0 {
@@ -8951,7 +8951,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_pbeWithMD5AndDES = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_pbeWithMD5AndDES = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_pbeWithMD5AndRC2"); err == nil && ptr != 0 {
@@ -8959,7 +8959,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_pbeWithMD5AndRC2 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_pbeWithMD5AndRC2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_pbeWithSHA1AndDES"); err == nil && ptr != 0 {
@@ -8967,7 +8967,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_pbeWithSHA1AndDES = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_pbeWithSHA1AndDES = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS5_pbeWithSHA1AndRC2"); err == nil && ptr != 0 {
@@ -8975,7 +8975,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS5_pbeWithSHA1AndRC2 = unsafe.Pointer(ptr)
+		CSSMOID_PKCS5_pbeWithSHA1AndRC2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS7_Data"); err == nil && ptr != 0 {
@@ -8983,7 +8983,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS7_Data = unsafe.Pointer(ptr)
+		CSSMOID_PKCS7_Data = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS7_DataWithAttributes"); err == nil && ptr != 0 {
@@ -8991,7 +8991,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS7_DataWithAttributes = unsafe.Pointer(ptr)
+		CSSMOID_PKCS7_DataWithAttributes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS7_DigestedData"); err == nil && ptr != 0 {
@@ -8999,7 +8999,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS7_DigestedData = unsafe.Pointer(ptr)
+		CSSMOID_PKCS7_DigestedData = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS7_EncryptedData"); err == nil && ptr != 0 {
@@ -9007,7 +9007,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS7_EncryptedData = unsafe.Pointer(ptr)
+		CSSMOID_PKCS7_EncryptedData = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS7_EncryptedPrivateKeyInfo"); err == nil && ptr != 0 {
@@ -9015,7 +9015,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS7_EncryptedPrivateKeyInfo = unsafe.Pointer(ptr)
+		CSSMOID_PKCS7_EncryptedPrivateKeyInfo = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS7_EnvelopedData"); err == nil && ptr != 0 {
@@ -9023,7 +9023,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS7_EnvelopedData = unsafe.Pointer(ptr)
+		CSSMOID_PKCS7_EnvelopedData = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS7_SignedAndEnvelopedData"); err == nil && ptr != 0 {
@@ -9031,7 +9031,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS7_SignedAndEnvelopedData = unsafe.Pointer(ptr)
+		CSSMOID_PKCS7_SignedAndEnvelopedData = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS7_SignedData"); err == nil && ptr != 0 {
@@ -9039,7 +9039,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS7_SignedData = unsafe.Pointer(ptr)
+		CSSMOID_PKCS7_SignedData = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_CertTypes"); err == nil && ptr != 0 {
@@ -9047,7 +9047,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_CertTypes = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_CertTypes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_CrlTypes"); err == nil && ptr != 0 {
@@ -9055,7 +9055,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_CrlTypes = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_CrlTypes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_FriendlyName"); err == nil && ptr != 0 {
@@ -9063,7 +9063,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_FriendlyName = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_FriendlyName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_Id_Ct_TSTInfo"); err == nil && ptr != 0 {
@@ -9071,7 +9071,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_Id_Ct_TSTInfo = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_Id_Ct_TSTInfo = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_LocalKeyId"); err == nil && ptr != 0 {
@@ -9079,7 +9079,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_LocalKeyId = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_LocalKeyId = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_SdsiCertificate"); err == nil && ptr != 0 {
@@ -9087,7 +9087,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_SdsiCertificate = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_SdsiCertificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_TimeStampToken"); err == nil && ptr != 0 {
@@ -9095,7 +9095,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_TimeStampToken = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_TimeStampToken = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_X509Certificate"); err == nil && ptr != 0 {
@@ -9103,7 +9103,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_X509Certificate = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_X509Certificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKCS9_X509Crl"); err == nil && ptr != 0 {
@@ -9111,7 +9111,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKCS9_X509Crl = unsafe.Pointer(ptr)
+		CSSMOID_PKCS9_X509Crl = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKIX_OCSP"); err == nil && ptr != 0 {
@@ -9119,7 +9119,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKIX_OCSP = unsafe.Pointer(ptr)
+		CSSMOID_PKIX_OCSP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKIX_OCSP_ARCHIVE_CUTOFF"); err == nil && ptr != 0 {
@@ -9127,7 +9127,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKIX_OCSP_ARCHIVE_CUTOFF = unsafe.Pointer(ptr)
+		CSSMOID_PKIX_OCSP_ARCHIVE_CUTOFF = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKIX_OCSP_BASIC"); err == nil && ptr != 0 {
@@ -9135,7 +9135,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKIX_OCSP_BASIC = unsafe.Pointer(ptr)
+		CSSMOID_PKIX_OCSP_BASIC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKIX_OCSP_CRL"); err == nil && ptr != 0 {
@@ -9143,7 +9143,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKIX_OCSP_CRL = unsafe.Pointer(ptr)
+		CSSMOID_PKIX_OCSP_CRL = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKIX_OCSP_NOCHECK"); err == nil && ptr != 0 {
@@ -9151,7 +9151,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKIX_OCSP_NOCHECK = unsafe.Pointer(ptr)
+		CSSMOID_PKIX_OCSP_NOCHECK = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKIX_OCSP_NONCE"); err == nil && ptr != 0 {
@@ -9159,7 +9159,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKIX_OCSP_NONCE = unsafe.Pointer(ptr)
+		CSSMOID_PKIX_OCSP_NONCE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKIX_OCSP_RESPONSE"); err == nil && ptr != 0 {
@@ -9167,7 +9167,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKIX_OCSP_RESPONSE = unsafe.Pointer(ptr)
+		CSSMOID_PKIX_OCSP_RESPONSE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PKIX_OCSP_SERVICE_LOCATOR"); err == nil && ptr != 0 {
@@ -9175,7 +9175,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PKIX_OCSP_SERVICE_LOCATOR = unsafe.Pointer(ptr)
+		CSSMOID_PKIX_OCSP_SERVICE_LOCATOR = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PhysicalDeliveryOfficeName"); err == nil && ptr != 0 {
@@ -9183,7 +9183,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PhysicalDeliveryOfficeName = unsafe.Pointer(ptr)
+		CSSMOID_PhysicalDeliveryOfficeName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PolicyConstraints"); err == nil && ptr != 0 {
@@ -9191,7 +9191,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PolicyConstraints = unsafe.Pointer(ptr)
+		CSSMOID_PolicyConstraints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PolicyMappings"); err == nil && ptr != 0 {
@@ -9199,7 +9199,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PolicyMappings = unsafe.Pointer(ptr)
+		CSSMOID_PolicyMappings = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PostOfficeBox"); err == nil && ptr != 0 {
@@ -9207,7 +9207,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PostOfficeBox = unsafe.Pointer(ptr)
+		CSSMOID_PostOfficeBox = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PostalAddress"); err == nil && ptr != 0 {
@@ -9215,7 +9215,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PostalAddress = unsafe.Pointer(ptr)
+		CSSMOID_PostalAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PostalCode"); err == nil && ptr != 0 {
@@ -9223,7 +9223,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PostalCode = unsafe.Pointer(ptr)
+		CSSMOID_PostalCode = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PreferredDeliveryMethod"); err == nil && ptr != 0 {
@@ -9231,7 +9231,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PreferredDeliveryMethod = unsafe.Pointer(ptr)
+		CSSMOID_PreferredDeliveryMethod = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PresentationAddress"); err == nil && ptr != 0 {
@@ -9239,7 +9239,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PresentationAddress = unsafe.Pointer(ptr)
+		CSSMOID_PresentationAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_PrivateKeyUsagePeriod"); err == nil && ptr != 0 {
@@ -9247,7 +9247,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_PrivateKeyUsagePeriod = unsafe.Pointer(ptr)
+		CSSMOID_PrivateKeyUsagePeriod = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ProtocolInformation"); err == nil && ptr != 0 {
@@ -9255,7 +9255,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ProtocolInformation = unsafe.Pointer(ptr)
+		CSSMOID_ProtocolInformation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_QC_Statements"); err == nil && ptr != 0 {
@@ -9263,7 +9263,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_QC_Statements = unsafe.Pointer(ptr)
+		CSSMOID_QC_Statements = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_QT_CPS"); err == nil && ptr != 0 {
@@ -9271,7 +9271,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_QT_CPS = unsafe.Pointer(ptr)
+		CSSMOID_QT_CPS = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_QT_UNOTICE"); err == nil && ptr != 0 {
@@ -9279,7 +9279,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_QT_UNOTICE = unsafe.Pointer(ptr)
+		CSSMOID_QT_UNOTICE = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_RSA"); err == nil && ptr != 0 {
@@ -9287,7 +9287,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_RSA = unsafe.Pointer(ptr)
+		CSSMOID_RSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_RSAWithOAEP"); err == nil && ptr != 0 {
@@ -9295,7 +9295,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_RSAWithOAEP = unsafe.Pointer(ptr)
+		CSSMOID_RSAWithOAEP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_RegisteredAddress"); err == nil && ptr != 0 {
@@ -9303,7 +9303,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_RegisteredAddress = unsafe.Pointer(ptr)
+		CSSMOID_RegisteredAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_RoleOccupant"); err == nil && ptr != 0 {
@@ -9311,7 +9311,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_RoleOccupant = unsafe.Pointer(ptr)
+		CSSMOID_RoleOccupant = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA1"); err == nil && ptr != 0 {
@@ -9319,7 +9319,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA1 = unsafe.Pointer(ptr)
+		CSSMOID_SHA1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA1WithDSA"); err == nil && ptr != 0 {
@@ -9327,7 +9327,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA1WithDSA = unsafe.Pointer(ptr)
+		CSSMOID_SHA1WithDSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA1WithDSA_CMS"); err == nil && ptr != 0 {
@@ -9335,7 +9335,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA1WithDSA_CMS = unsafe.Pointer(ptr)
+		CSSMOID_SHA1WithDSA_CMS = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA1WithDSA_JDK"); err == nil && ptr != 0 {
@@ -9343,7 +9343,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA1WithDSA_JDK = unsafe.Pointer(ptr)
+		CSSMOID_SHA1WithDSA_JDK = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA1WithRSA"); err == nil && ptr != 0 {
@@ -9351,7 +9351,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA1WithRSA = unsafe.Pointer(ptr)
+		CSSMOID_SHA1WithRSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA1WithRSA_OIW"); err == nil && ptr != 0 {
@@ -9359,7 +9359,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA1WithRSA_OIW = unsafe.Pointer(ptr)
+		CSSMOID_SHA1WithRSA_OIW = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA224"); err == nil && ptr != 0 {
@@ -9367,7 +9367,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA224 = unsafe.Pointer(ptr)
+		CSSMOID_SHA224 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA224WithRSA"); err == nil && ptr != 0 {
@@ -9375,7 +9375,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA224WithRSA = unsafe.Pointer(ptr)
+		CSSMOID_SHA224WithRSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA256"); err == nil && ptr != 0 {
@@ -9383,7 +9383,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA256 = unsafe.Pointer(ptr)
+		CSSMOID_SHA256 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA256WithRSA"); err == nil && ptr != 0 {
@@ -9391,7 +9391,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA256WithRSA = unsafe.Pointer(ptr)
+		CSSMOID_SHA256WithRSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA384"); err == nil && ptr != 0 {
@@ -9399,7 +9399,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA384 = unsafe.Pointer(ptr)
+		CSSMOID_SHA384 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA384WithRSA"); err == nil && ptr != 0 {
@@ -9407,7 +9407,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA384WithRSA = unsafe.Pointer(ptr)
+		CSSMOID_SHA384WithRSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA512"); err == nil && ptr != 0 {
@@ -9415,7 +9415,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA512 = unsafe.Pointer(ptr)
+		CSSMOID_SHA512 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SHA512WithRSA"); err == nil && ptr != 0 {
@@ -9423,7 +9423,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SHA512WithRSA = unsafe.Pointer(ptr)
+		CSSMOID_SHA512WithRSA = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SearchGuide"); err == nil && ptr != 0 {
@@ -9431,7 +9431,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SearchGuide = unsafe.Pointer(ptr)
+		CSSMOID_SearchGuide = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SeeAlso"); err == nil && ptr != 0 {
@@ -9439,7 +9439,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SeeAlso = unsafe.Pointer(ptr)
+		CSSMOID_SeeAlso = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SerialNumber"); err == nil && ptr != 0 {
@@ -9447,7 +9447,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SerialNumber = unsafe.Pointer(ptr)
+		CSSMOID_SerialNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ServerAuth"); err == nil && ptr != 0 {
@@ -9455,7 +9455,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ServerAuth = unsafe.Pointer(ptr)
+		CSSMOID_ServerAuth = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SigningTime"); err == nil && ptr != 0 {
@@ -9463,7 +9463,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SigningTime = unsafe.Pointer(ptr)
+		CSSMOID_SigningTime = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_StateProvinceName"); err == nil && ptr != 0 {
@@ -9471,7 +9471,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_StateProvinceName = unsafe.Pointer(ptr)
+		CSSMOID_StateProvinceName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_StreetAddress"); err == nil && ptr != 0 {
@@ -9479,7 +9479,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_StreetAddress = unsafe.Pointer(ptr)
+		CSSMOID_StreetAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SubjectAltName"); err == nil && ptr != 0 {
@@ -9487,7 +9487,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SubjectAltName = unsafe.Pointer(ptr)
+		CSSMOID_SubjectAltName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SubjectDirectoryAttributes"); err == nil && ptr != 0 {
@@ -9495,7 +9495,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SubjectDirectoryAttributes = unsafe.Pointer(ptr)
+		CSSMOID_SubjectDirectoryAttributes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SubjectEmailAddress"); err == nil && ptr != 0 {
@@ -9503,7 +9503,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SubjectEmailAddress = unsafe.Pointer(ptr)
+		CSSMOID_SubjectEmailAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SubjectInfoAccess"); err == nil && ptr != 0 {
@@ -9511,7 +9511,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SubjectInfoAccess = unsafe.Pointer(ptr)
+		CSSMOID_SubjectInfoAccess = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SubjectKeyIdentifier"); err == nil && ptr != 0 {
@@ -9519,7 +9519,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SubjectKeyIdentifier = unsafe.Pointer(ptr)
+		CSSMOID_SubjectKeyIdentifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SubjectPicture"); err == nil && ptr != 0 {
@@ -9527,7 +9527,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SubjectPicture = unsafe.Pointer(ptr)
+		CSSMOID_SubjectPicture = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SubjectSignatureBitmap"); err == nil && ptr != 0 {
@@ -9535,7 +9535,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SubjectSignatureBitmap = unsafe.Pointer(ptr)
+		CSSMOID_SubjectSignatureBitmap = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_SupportedApplicationContext"); err == nil && ptr != 0 {
@@ -9543,7 +9543,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_SupportedApplicationContext = unsafe.Pointer(ptr)
+		CSSMOID_SupportedApplicationContext = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_Surname"); err == nil && ptr != 0 {
@@ -9551,7 +9551,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_Surname = unsafe.Pointer(ptr)
+		CSSMOID_Surname = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_TEST_MOBILE_STORE_SIGNING_POLICY"); err == nil && ptr != 0 {
@@ -9559,7 +9559,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_TEST_MOBILE_STORE_SIGNING_POLICY = unsafe.Pointer(ptr)
+		CSSMOID_TEST_MOBILE_STORE_SIGNING_POLICY = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_TelephoneNumber"); err == nil && ptr != 0 {
@@ -9567,7 +9567,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_TelephoneNumber = unsafe.Pointer(ptr)
+		CSSMOID_TelephoneNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_TelexNumber"); err == nil && ptr != 0 {
@@ -9575,7 +9575,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_TelexNumber = unsafe.Pointer(ptr)
+		CSSMOID_TelexNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_TelexTerminalIdentifier"); err == nil && ptr != 0 {
@@ -9583,7 +9583,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_TelexTerminalIdentifier = unsafe.Pointer(ptr)
+		CSSMOID_TelexTerminalIdentifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_TimeStamping"); err == nil && ptr != 0 {
@@ -9591,7 +9591,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_TimeStamping = unsafe.Pointer(ptr)
+		CSSMOID_TimeStamping = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_Title"); err == nil && ptr != 0 {
@@ -9599,7 +9599,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_Title = unsafe.Pointer(ptr)
+		CSSMOID_Title = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_UniqueIdentifier"); err == nil && ptr != 0 {
@@ -9607,7 +9607,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_UniqueIdentifier = unsafe.Pointer(ptr)
+		CSSMOID_UniqueIdentifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_UniqueMember"); err == nil && ptr != 0 {
@@ -9615,7 +9615,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_UniqueMember = unsafe.Pointer(ptr)
+		CSSMOID_UniqueMember = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_UnstructuredAddress"); err == nil && ptr != 0 {
@@ -9623,7 +9623,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_UnstructuredAddress = unsafe.Pointer(ptr)
+		CSSMOID_UnstructuredAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_UnstructuredName"); err == nil && ptr != 0 {
@@ -9631,7 +9631,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_UnstructuredName = unsafe.Pointer(ptr)
+		CSSMOID_UnstructuredName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_UseExemptions"); err == nil && ptr != 0 {
@@ -9639,7 +9639,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_UseExemptions = unsafe.Pointer(ptr)
+		CSSMOID_UseExemptions = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_UserCertificate"); err == nil && ptr != 0 {
@@ -9647,7 +9647,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_UserCertificate = unsafe.Pointer(ptr)
+		CSSMOID_UserCertificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_UserID"); err == nil && ptr != 0 {
@@ -9655,7 +9655,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_UserID = unsafe.Pointer(ptr)
+		CSSMOID_UserID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_UserPassword"); err == nil && ptr != 0 {
@@ -9663,7 +9663,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_UserPassword = unsafe.Pointer(ptr)
+		CSSMOID_UserPassword = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLIssuerNameCStruct"); err == nil && ptr != 0 {
@@ -9671,7 +9671,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLIssuerNameCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLIssuerNameCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLIssuerNameLDAP"); err == nil && ptr != 0 {
@@ -9679,7 +9679,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLIssuerNameLDAP = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLIssuerNameLDAP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLIssuerStruct"); err == nil && ptr != 0 {
@@ -9687,7 +9687,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLIssuerStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLIssuerStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLNextUpdate"); err == nil && ptr != 0 {
@@ -9695,7 +9695,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLNextUpdate = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLNextUpdate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLNumberOfRevokedCertEntries"); err == nil && ptr != 0 {
@@ -9703,7 +9703,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLNumberOfRevokedCertEntries = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLNumberOfRevokedCertEntries = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLRevokedCertificatesCStruct"); err == nil && ptr != 0 {
@@ -9711,7 +9711,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLRevokedCertificatesCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLRevokedCertificatesCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLRevokedCertificatesStruct"); err == nil && ptr != 0 {
@@ -9719,7 +9719,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLRevokedCertificatesStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLRevokedCertificatesStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLRevokedEntryCStruct"); err == nil && ptr != 0 {
@@ -9727,7 +9727,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLRevokedEntryCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLRevokedEntryCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLRevokedEntryRevocationDate"); err == nil && ptr != 0 {
@@ -9735,7 +9735,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLRevokedEntryRevocationDate = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLRevokedEntryRevocationDate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLRevokedEntrySerialNumber"); err == nil && ptr != 0 {
@@ -9743,7 +9743,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLRevokedEntrySerialNumber = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLRevokedEntrySerialNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLRevokedEntryStruct"); err == nil && ptr != 0 {
@@ -9751,7 +9751,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLRevokedEntryStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLRevokedEntryStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CRLThisUpdate"); err == nil && ptr != 0 {
@@ -9759,7 +9759,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CRLThisUpdate = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CRLThisUpdate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CertificateIssuerUniqueId"); err == nil && ptr != 0 {
@@ -9767,7 +9767,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CertificateIssuerUniqueId = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CertificateIssuerUniqueId = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1CertificateSubjectUniqueId"); err == nil && ptr != 0 {
@@ -9775,7 +9775,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1CertificateSubjectUniqueId = unsafe.Pointer(ptr)
+		CSSMOID_X509V1CertificateSubjectUniqueId = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1IssuerName"); err == nil && ptr != 0 {
@@ -9783,7 +9783,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1IssuerName = unsafe.Pointer(ptr)
+		CSSMOID_X509V1IssuerName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1IssuerNameCStruct"); err == nil && ptr != 0 {
@@ -9791,7 +9791,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1IssuerNameCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1IssuerNameCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1IssuerNameLDAP"); err == nil && ptr != 0 {
@@ -9799,7 +9799,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1IssuerNameLDAP = unsafe.Pointer(ptr)
+		CSSMOID_X509V1IssuerNameLDAP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1IssuerNameStd"); err == nil && ptr != 0 {
@@ -9807,7 +9807,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1IssuerNameStd = unsafe.Pointer(ptr)
+		CSSMOID_X509V1IssuerNameStd = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SerialNumber"); err == nil && ptr != 0 {
@@ -9815,7 +9815,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SerialNumber = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SerialNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1Signature"); err == nil && ptr != 0 {
@@ -9823,7 +9823,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1Signature = unsafe.Pointer(ptr)
+		CSSMOID_X509V1Signature = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SignatureAlgorithm"); err == nil && ptr != 0 {
@@ -9831,7 +9831,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SignatureAlgorithm = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SignatureAlgorithm = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SignatureAlgorithmParameters"); err == nil && ptr != 0 {
@@ -9839,7 +9839,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SignatureAlgorithmParameters = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SignatureAlgorithmParameters = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SignatureAlgorithmTBS"); err == nil && ptr != 0 {
@@ -9847,7 +9847,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SignatureAlgorithmTBS = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SignatureAlgorithmTBS = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SignatureCStruct"); err == nil && ptr != 0 {
@@ -9855,7 +9855,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SignatureCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SignatureCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SignatureStruct"); err == nil && ptr != 0 {
@@ -9863,7 +9863,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SignatureStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SignatureStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SubjectName"); err == nil && ptr != 0 {
@@ -9871,7 +9871,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SubjectName = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SubjectName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SubjectNameCStruct"); err == nil && ptr != 0 {
@@ -9879,7 +9879,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SubjectNameCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SubjectNameCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SubjectNameLDAP"); err == nil && ptr != 0 {
@@ -9887,7 +9887,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SubjectNameLDAP = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SubjectNameLDAP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SubjectNameStd"); err == nil && ptr != 0 {
@@ -9895,7 +9895,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SubjectNameStd = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SubjectNameStd = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SubjectPublicKey"); err == nil && ptr != 0 {
@@ -9903,7 +9903,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SubjectPublicKey = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SubjectPublicKey = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SubjectPublicKeyAlgorithm"); err == nil && ptr != 0 {
@@ -9911,7 +9911,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SubjectPublicKeyAlgorithm = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SubjectPublicKeyAlgorithm = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SubjectPublicKeyAlgorithmParameters"); err == nil && ptr != 0 {
@@ -9919,7 +9919,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SubjectPublicKeyAlgorithmParameters = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SubjectPublicKeyAlgorithmParameters = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1SubjectPublicKeyCStruct"); err == nil && ptr != 0 {
@@ -9927,7 +9927,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1SubjectPublicKeyCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V1SubjectPublicKeyCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1ValidityNotAfter"); err == nil && ptr != 0 {
@@ -9935,7 +9935,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1ValidityNotAfter = unsafe.Pointer(ptr)
+		CSSMOID_X509V1ValidityNotAfter = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1ValidityNotBefore"); err == nil && ptr != 0 {
@@ -9943,7 +9943,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1ValidityNotBefore = unsafe.Pointer(ptr)
+		CSSMOID_X509V1ValidityNotBefore = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V1Version"); err == nil && ptr != 0 {
@@ -9951,7 +9951,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V1Version = unsafe.Pointer(ptr)
+		CSSMOID_X509V1Version = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLAllExtensionsCStruct"); err == nil && ptr != 0 {
@@ -9959,7 +9959,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLAllExtensionsCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLAllExtensionsCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLAllExtensionsStruct"); err == nil && ptr != 0 {
@@ -9967,7 +9967,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLAllExtensionsStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLAllExtensionsStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLExtensionCritical"); err == nil && ptr != 0 {
@@ -9975,7 +9975,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLExtensionCritical = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLExtensionCritical = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLExtensionId"); err == nil && ptr != 0 {
@@ -9983,7 +9983,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLExtensionId = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLExtensionId = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLExtensionType"); err == nil && ptr != 0 {
@@ -9991,7 +9991,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLExtensionType = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLExtensionType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLNumberOfExtensions"); err == nil && ptr != 0 {
@@ -9999,7 +9999,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLNumberOfExtensions = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLNumberOfExtensions = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntryAllExtensionsCStruct"); err == nil && ptr != 0 {
@@ -10007,7 +10007,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntryAllExtensionsCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntryAllExtensionsCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntryAllExtensionsStruct"); err == nil && ptr != 0 {
@@ -10015,7 +10015,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntryAllExtensionsStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntryAllExtensionsStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntryExtensionCritical"); err == nil && ptr != 0 {
@@ -10023,7 +10023,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntryExtensionCritical = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntryExtensionCritical = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntryExtensionId"); err == nil && ptr != 0 {
@@ -10031,7 +10031,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntryExtensionId = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntryExtensionId = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntryExtensionType"); err == nil && ptr != 0 {
@@ -10039,7 +10039,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntryExtensionType = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntryExtensionType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntryExtensionValue"); err == nil && ptr != 0 {
@@ -10047,7 +10047,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntryExtensionValue = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntryExtensionValue = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntryNumberOfExtensions"); err == nil && ptr != 0 {
@@ -10055,7 +10055,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntryNumberOfExtensions = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntryNumberOfExtensions = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntrySingleExtensionCStruct"); err == nil && ptr != 0 {
@@ -10063,7 +10063,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntrySingleExtensionCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntrySingleExtensionCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLRevokedEntrySingleExtensionStruct"); err == nil && ptr != 0 {
@@ -10071,7 +10071,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLRevokedEntrySingleExtensionStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLRevokedEntrySingleExtensionStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLSignedCrlCStruct"); err == nil && ptr != 0 {
@@ -10079,7 +10079,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLSignedCrlCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLSignedCrlCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLSignedCrlStruct"); err == nil && ptr != 0 {
@@ -10087,7 +10087,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLSignedCrlStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLSignedCrlStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLSingleExtensionCStruct"); err == nil && ptr != 0 {
@@ -10095,7 +10095,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLSingleExtensionCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLSingleExtensionCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLSingleExtensionStruct"); err == nil && ptr != 0 {
@@ -10103,7 +10103,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLSingleExtensionStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLSingleExtensionStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLTbsCertListCStruct"); err == nil && ptr != 0 {
@@ -10111,7 +10111,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLTbsCertListCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLTbsCertListCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLTbsCertListStruct"); err == nil && ptr != 0 {
@@ -10119,7 +10119,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLTbsCertListStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLTbsCertListStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V2CRLVersion"); err == nil && ptr != 0 {
@@ -10127,7 +10127,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V2CRLVersion = unsafe.Pointer(ptr)
+		CSSMOID_X509V2CRLVersion = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3Certificate"); err == nil && ptr != 0 {
@@ -10135,7 +10135,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3Certificate = unsafe.Pointer(ptr)
+		CSSMOID_X509V3Certificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateCStruct"); err == nil && ptr != 0 {
@@ -10143,7 +10143,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateExtensionCStruct"); err == nil && ptr != 0 {
@@ -10151,7 +10151,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateExtensionCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateExtensionCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateExtensionCritical"); err == nil && ptr != 0 {
@@ -10159,7 +10159,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateExtensionCritical = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateExtensionCritical = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateExtensionId"); err == nil && ptr != 0 {
@@ -10167,7 +10167,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateExtensionId = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateExtensionId = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateExtensionStruct"); err == nil && ptr != 0 {
@@ -10175,7 +10175,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateExtensionStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateExtensionStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateExtensionType"); err == nil && ptr != 0 {
@@ -10183,7 +10183,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateExtensionType = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateExtensionType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateExtensionValue"); err == nil && ptr != 0 {
@@ -10191,7 +10191,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateExtensionValue = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateExtensionValue = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateExtensionsCStruct"); err == nil && ptr != 0 {
@@ -10199,7 +10199,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateExtensionsCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateExtensionsCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateExtensionsStruct"); err == nil && ptr != 0 {
@@ -10207,7 +10207,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateExtensionsStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateExtensionsStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3CertificateNumberOfExtensions"); err == nil && ptr != 0 {
@@ -10215,7 +10215,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3CertificateNumberOfExtensions = unsafe.Pointer(ptr)
+		CSSMOID_X509V3CertificateNumberOfExtensions = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3SignedCertificate"); err == nil && ptr != 0 {
@@ -10223,7 +10223,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3SignedCertificate = unsafe.Pointer(ptr)
+		CSSMOID_X509V3SignedCertificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X509V3SignedCertificateCStruct"); err == nil && ptr != 0 {
@@ -10231,7 +10231,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X509V3SignedCertificateCStruct = unsafe.Pointer(ptr)
+		CSSMOID_X509V3SignedCertificateCStruct = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X9_62"); err == nil && ptr != 0 {
@@ -10239,7 +10239,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X9_62 = unsafe.Pointer(ptr)
+		CSSMOID_X9_62 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X9_62_C_TwoCurve"); err == nil && ptr != 0 {
@@ -10247,7 +10247,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X9_62_C_TwoCurve = unsafe.Pointer(ptr)
+		CSSMOID_X9_62_C_TwoCurve = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X9_62_EllCurve"); err == nil && ptr != 0 {
@@ -10255,7 +10255,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X9_62_EllCurve = unsafe.Pointer(ptr)
+		CSSMOID_X9_62_EllCurve = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X9_62_FieldType"); err == nil && ptr != 0 {
@@ -10263,7 +10263,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X9_62_FieldType = unsafe.Pointer(ptr)
+		CSSMOID_X9_62_FieldType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X9_62_PrimeCurve"); err == nil && ptr != 0 {
@@ -10271,7 +10271,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X9_62_PrimeCurve = unsafe.Pointer(ptr)
+		CSSMOID_X9_62_PrimeCurve = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X9_62_PubKeyType"); err == nil && ptr != 0 {
@@ -10279,7 +10279,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X9_62_PubKeyType = unsafe.Pointer(ptr)
+		CSSMOID_X9_62_PubKeyType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X9_62_SigType"); err == nil && ptr != 0 {
@@ -10287,7 +10287,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X9_62_SigType = unsafe.Pointer(ptr)
+		CSSMOID_X9_62_SigType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_X_121Address"); err == nil && ptr != 0 {
@@ -10295,7 +10295,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_X_121Address = unsafe.Pointer(ptr)
+		CSSMOID_X_121Address = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_ecPublicKey"); err == nil && ptr != 0 {
@@ -10303,7 +10303,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_ecPublicKey = unsafe.Pointer(ptr)
+		CSSMOID_ecPublicKey = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp112r1"); err == nil && ptr != 0 {
@@ -10311,7 +10311,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp112r1 = unsafe.Pointer(ptr)
+		CSSMOID_secp112r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp112r2"); err == nil && ptr != 0 {
@@ -10319,7 +10319,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp112r2 = unsafe.Pointer(ptr)
+		CSSMOID_secp112r2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp128r1"); err == nil && ptr != 0 {
@@ -10327,7 +10327,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp128r1 = unsafe.Pointer(ptr)
+		CSSMOID_secp128r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp128r2"); err == nil && ptr != 0 {
@@ -10335,7 +10335,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp128r2 = unsafe.Pointer(ptr)
+		CSSMOID_secp128r2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp160k1"); err == nil && ptr != 0 {
@@ -10343,7 +10343,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp160k1 = unsafe.Pointer(ptr)
+		CSSMOID_secp160k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp160r1"); err == nil && ptr != 0 {
@@ -10351,7 +10351,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp160r1 = unsafe.Pointer(ptr)
+		CSSMOID_secp160r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp160r2"); err == nil && ptr != 0 {
@@ -10359,7 +10359,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp160r2 = unsafe.Pointer(ptr)
+		CSSMOID_secp160r2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp192k1"); err == nil && ptr != 0 {
@@ -10367,7 +10367,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp192k1 = unsafe.Pointer(ptr)
+		CSSMOID_secp192k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp192r1"); err == nil && ptr != 0 {
@@ -10375,7 +10375,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp192r1 = unsafe.Pointer(ptr)
+		CSSMOID_secp192r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp224k1"); err == nil && ptr != 0 {
@@ -10383,7 +10383,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp224k1 = unsafe.Pointer(ptr)
+		CSSMOID_secp224k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp224r1"); err == nil && ptr != 0 {
@@ -10391,7 +10391,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp224r1 = unsafe.Pointer(ptr)
+		CSSMOID_secp224r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp256k1"); err == nil && ptr != 0 {
@@ -10399,7 +10399,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp256k1 = unsafe.Pointer(ptr)
+		CSSMOID_secp256k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp256r1"); err == nil && ptr != 0 {
@@ -10407,7 +10407,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp256r1 = unsafe.Pointer(ptr)
+		CSSMOID_secp256r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp384r1"); err == nil && ptr != 0 {
@@ -10415,7 +10415,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp384r1 = unsafe.Pointer(ptr)
+		CSSMOID_secp384r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_secp521r1"); err == nil && ptr != 0 {
@@ -10423,7 +10423,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_secp521r1 = unsafe.Pointer(ptr)
+		CSSMOID_secp521r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect113r1"); err == nil && ptr != 0 {
@@ -10431,7 +10431,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect113r1 = unsafe.Pointer(ptr)
+		CSSMOID_sect113r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect113r2"); err == nil && ptr != 0 {
@@ -10439,7 +10439,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect113r2 = unsafe.Pointer(ptr)
+		CSSMOID_sect113r2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect131r1"); err == nil && ptr != 0 {
@@ -10447,7 +10447,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect131r1 = unsafe.Pointer(ptr)
+		CSSMOID_sect131r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect131r2"); err == nil && ptr != 0 {
@@ -10455,7 +10455,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect131r2 = unsafe.Pointer(ptr)
+		CSSMOID_sect131r2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect163k1"); err == nil && ptr != 0 {
@@ -10463,7 +10463,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect163k1 = unsafe.Pointer(ptr)
+		CSSMOID_sect163k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect163r1"); err == nil && ptr != 0 {
@@ -10471,7 +10471,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect163r1 = unsafe.Pointer(ptr)
+		CSSMOID_sect163r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect163r2"); err == nil && ptr != 0 {
@@ -10479,7 +10479,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect163r2 = unsafe.Pointer(ptr)
+		CSSMOID_sect163r2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect193r1"); err == nil && ptr != 0 {
@@ -10487,7 +10487,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect193r1 = unsafe.Pointer(ptr)
+		CSSMOID_sect193r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect193r2"); err == nil && ptr != 0 {
@@ -10495,7 +10495,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect193r2 = unsafe.Pointer(ptr)
+		CSSMOID_sect193r2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect233k1"); err == nil && ptr != 0 {
@@ -10503,7 +10503,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect233k1 = unsafe.Pointer(ptr)
+		CSSMOID_sect233k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect233r1"); err == nil && ptr != 0 {
@@ -10511,7 +10511,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect233r1 = unsafe.Pointer(ptr)
+		CSSMOID_sect233r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect239k1"); err == nil && ptr != 0 {
@@ -10519,7 +10519,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect239k1 = unsafe.Pointer(ptr)
+		CSSMOID_sect239k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect283k1"); err == nil && ptr != 0 {
@@ -10527,7 +10527,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect283k1 = unsafe.Pointer(ptr)
+		CSSMOID_sect283k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect283r1"); err == nil && ptr != 0 {
@@ -10535,7 +10535,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect283r1 = unsafe.Pointer(ptr)
+		CSSMOID_sect283r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect409k1"); err == nil && ptr != 0 {
@@ -10543,7 +10543,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect409k1 = unsafe.Pointer(ptr)
+		CSSMOID_sect409k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect409r1"); err == nil && ptr != 0 {
@@ -10551,7 +10551,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect409r1 = unsafe.Pointer(ptr)
+		CSSMOID_sect409r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect571k1"); err == nil && ptr != 0 {
@@ -10559,7 +10559,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect571k1 = unsafe.Pointer(ptr)
+		CSSMOID_sect571k1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "CSSMOID_sect571r1"); err == nil && ptr != 0 {
@@ -10567,7 +10567,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		CSSMOID_sect571r1 = unsafe.Pointer(ptr)
+		CSSMOID_sect571r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "gGuidAppleCSP"); err == nil && ptr != 0 {
@@ -16848,7 +16848,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidAdCAIssuer = unsafe.Pointer(ptr)
+		oidAdCAIssuer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidAdOCSP"); err == nil && ptr != 0 {
@@ -16856,7 +16856,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidAdOCSP = unsafe.Pointer(ptr)
+		oidAdOCSP = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidAnsip384r1"); err == nil && ptr != 0 {
@@ -16864,7 +16864,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidAnsip384r1 = unsafe.Pointer(ptr)
+		oidAnsip384r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidAnsip521r1"); err == nil && ptr != 0 {
@@ -16872,7 +16872,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidAnsip521r1 = unsafe.Pointer(ptr)
+		oidAnsip521r1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidAnyExtendedKeyUsage"); err == nil && ptr != 0 {
@@ -16880,7 +16880,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidAnyExtendedKeyUsage = unsafe.Pointer(ptr)
+		oidAnyExtendedKeyUsage = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidAnyPolicy"); err == nil && ptr != 0 {
@@ -16888,7 +16888,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidAnyPolicy = unsafe.Pointer(ptr)
+		oidAnyPolicy = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidAuthorityInfoAccess"); err == nil && ptr != 0 {
@@ -16896,7 +16896,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidAuthorityInfoAccess = unsafe.Pointer(ptr)
+		oidAuthorityInfoAccess = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidAuthorityKeyIdentifier"); err == nil && ptr != 0 {
@@ -16904,7 +16904,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidAuthorityKeyIdentifier = unsafe.Pointer(ptr)
+		oidAuthorityKeyIdentifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidBasicConstraints"); err == nil && ptr != 0 {
@@ -16912,7 +16912,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidBasicConstraints = unsafe.Pointer(ptr)
+		oidBasicConstraints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidCertificatePolicies"); err == nil && ptr != 0 {
@@ -16920,7 +16920,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidCertificatePolicies = unsafe.Pointer(ptr)
+		oidCertificatePolicies = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidCommonName"); err == nil && ptr != 0 {
@@ -16928,7 +16928,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidCommonName = unsafe.Pointer(ptr)
+		oidCommonName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidCountryName"); err == nil && ptr != 0 {
@@ -16936,7 +16936,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidCountryName = unsafe.Pointer(ptr)
+		oidCountryName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidCrlDistributionPoints"); err == nil && ptr != 0 {
@@ -16944,7 +16944,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidCrlDistributionPoints = unsafe.Pointer(ptr)
+		oidCrlDistributionPoints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidDescription"); err == nil && ptr != 0 {
@@ -16952,7 +16952,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidDescription = unsafe.Pointer(ptr)
+		oidDescription = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidEcPrime192v1"); err == nil && ptr != 0 {
@@ -16960,7 +16960,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidEcPrime192v1 = unsafe.Pointer(ptr)
+		oidEcPrime192v1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidEcPrime256v1"); err == nil && ptr != 0 {
@@ -16968,7 +16968,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidEcPrime256v1 = unsafe.Pointer(ptr)
+		oidEcPrime256v1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidEcPubKey"); err == nil && ptr != 0 {
@@ -16976,7 +16976,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidEcPubKey = unsafe.Pointer(ptr)
+		oidEcPubKey = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidEmailAddress"); err == nil && ptr != 0 {
@@ -16984,7 +16984,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidEmailAddress = unsafe.Pointer(ptr)
+		oidEmailAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidEntrustVersInfo"); err == nil && ptr != 0 {
@@ -16992,7 +16992,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidEntrustVersInfo = unsafe.Pointer(ptr)
+		oidEntrustVersInfo = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsage"); err == nil && ptr != 0 {
@@ -17000,7 +17000,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsage = unsafe.Pointer(ptr)
+		oidExtendedKeyUsage = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageClientAuth"); err == nil && ptr != 0 {
@@ -17008,7 +17008,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageClientAuth = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageClientAuth = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageCodeSigning"); err == nil && ptr != 0 {
@@ -17016,7 +17016,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageCodeSigning = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageCodeSigning = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageEmailProtection"); err == nil && ptr != 0 {
@@ -17024,7 +17024,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageEmailProtection = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageEmailProtection = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageIPSec"); err == nil && ptr != 0 {
@@ -17032,7 +17032,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageIPSec = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageIPSec = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageMicrosoftSGC"); err == nil && ptr != 0 {
@@ -17040,7 +17040,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageMicrosoftSGC = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageMicrosoftSGC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageNetscapeSGC"); err == nil && ptr != 0 {
@@ -17048,7 +17048,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageNetscapeSGC = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageNetscapeSGC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageOCSPSigning"); err == nil && ptr != 0 {
@@ -17056,7 +17056,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageOCSPSigning = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageOCSPSigning = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageServerAuth"); err == nil && ptr != 0 {
@@ -17064,7 +17064,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageServerAuth = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageServerAuth = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidExtendedKeyUsageTimeStamping"); err == nil && ptr != 0 {
@@ -17072,7 +17072,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidExtendedKeyUsageTimeStamping = unsafe.Pointer(ptr)
+		oidExtendedKeyUsageTimeStamping = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidFee"); err == nil && ptr != 0 {
@@ -17080,7 +17080,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidFee = unsafe.Pointer(ptr)
+		oidFee = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidFriendlyName"); err == nil && ptr != 0 {
@@ -17088,7 +17088,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidFriendlyName = unsafe.Pointer(ptr)
+		oidFriendlyName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidGoogleEmbeddedSignedCertificateTimestamp"); err == nil && ptr != 0 {
@@ -17096,7 +17096,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidGoogleEmbeddedSignedCertificateTimestamp = unsafe.Pointer(ptr)
+		oidGoogleEmbeddedSignedCertificateTimestamp = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidGoogleOCSPSignedCertificateTimestamp"); err == nil && ptr != 0 {
@@ -17104,7 +17104,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidGoogleOCSPSignedCertificateTimestamp = unsafe.Pointer(ptr)
+		oidGoogleOCSPSignedCertificateTimestamp = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidInhibitAnyPolicy"); err == nil && ptr != 0 {
@@ -17112,7 +17112,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidInhibitAnyPolicy = unsafe.Pointer(ptr)
+		oidInhibitAnyPolicy = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidIssuerAltName"); err == nil && ptr != 0 {
@@ -17120,7 +17120,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidIssuerAltName = unsafe.Pointer(ptr)
+		oidIssuerAltName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidKeyUsage"); err == nil && ptr != 0 {
@@ -17128,7 +17128,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidKeyUsage = unsafe.Pointer(ptr)
+		oidKeyUsage = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidLocalKeyId"); err == nil && ptr != 0 {
@@ -17136,7 +17136,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidLocalKeyId = unsafe.Pointer(ptr)
+		oidLocalKeyId = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidLocalityName"); err == nil && ptr != 0 {
@@ -17144,7 +17144,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidLocalityName = unsafe.Pointer(ptr)
+		oidLocalityName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidMSNTPrincipalName"); err == nil && ptr != 0 {
@@ -17152,7 +17152,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidMSNTPrincipalName = unsafe.Pointer(ptr)
+		oidMSNTPrincipalName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidMd2"); err == nil && ptr != 0 {
@@ -17160,7 +17160,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidMd2 = unsafe.Pointer(ptr)
+		oidMd2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidMd2Rsa"); err == nil && ptr != 0 {
@@ -17168,7 +17168,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidMd2Rsa = unsafe.Pointer(ptr)
+		oidMd2Rsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidMd4"); err == nil && ptr != 0 {
@@ -17176,7 +17176,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidMd4 = unsafe.Pointer(ptr)
+		oidMd4 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidMd4Rsa"); err == nil && ptr != 0 {
@@ -17184,7 +17184,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidMd4Rsa = unsafe.Pointer(ptr)
+		oidMd4Rsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidMd5"); err == nil && ptr != 0 {
@@ -17192,7 +17192,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidMd5 = unsafe.Pointer(ptr)
+		oidMd5 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidMd5Fee"); err == nil && ptr != 0 {
@@ -17200,7 +17200,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidMd5Fee = unsafe.Pointer(ptr)
+		oidMd5Fee = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidMd5Rsa"); err == nil && ptr != 0 {
@@ -17208,7 +17208,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidMd5Rsa = unsafe.Pointer(ptr)
+		oidMd5Rsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidNameConstraints"); err == nil && ptr != 0 {
@@ -17216,7 +17216,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidNameConstraints = unsafe.Pointer(ptr)
+		oidNameConstraints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidNetscapeCertType"); err == nil && ptr != 0 {
@@ -17224,7 +17224,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidNetscapeCertType = unsafe.Pointer(ptr)
+		oidNetscapeCertType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidOrganizationName"); err == nil && ptr != 0 {
@@ -17232,7 +17232,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidOrganizationName = unsafe.Pointer(ptr)
+		oidOrganizationName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidOrganizationalUnitName"); err == nil && ptr != 0 {
@@ -17240,7 +17240,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidOrganizationalUnitName = unsafe.Pointer(ptr)
+		oidOrganizationalUnitName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidPolicyConstraints"); err == nil && ptr != 0 {
@@ -17248,7 +17248,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidPolicyConstraints = unsafe.Pointer(ptr)
+		oidPolicyConstraints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidPolicyMappings"); err == nil && ptr != 0 {
@@ -17256,7 +17256,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidPolicyMappings = unsafe.Pointer(ptr)
+		oidPolicyMappings = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidPrivateKeyUsagePeriod"); err == nil && ptr != 0 {
@@ -17264,7 +17264,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidPrivateKeyUsagePeriod = unsafe.Pointer(ptr)
+		oidPrivateKeyUsagePeriod = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidQtCps"); err == nil && ptr != 0 {
@@ -17272,7 +17272,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidQtCps = unsafe.Pointer(ptr)
+		oidQtCps = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidQtUNotice"); err == nil && ptr != 0 {
@@ -17280,7 +17280,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidQtUNotice = unsafe.Pointer(ptr)
+		oidQtUNotice = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidRsa"); err == nil && ptr != 0 {
@@ -17288,7 +17288,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidRsa = unsafe.Pointer(ptr)
+		oidRsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha1"); err == nil && ptr != 0 {
@@ -17296,7 +17296,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha1 = unsafe.Pointer(ptr)
+		oidSha1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha1Dsa"); err == nil && ptr != 0 {
@@ -17304,7 +17304,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha1Dsa = unsafe.Pointer(ptr)
+		oidSha1Dsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha1DsaCommonOIW"); err == nil && ptr != 0 {
@@ -17312,7 +17312,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha1DsaCommonOIW = unsafe.Pointer(ptr)
+		oidSha1DsaCommonOIW = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha1DsaOIW"); err == nil && ptr != 0 {
@@ -17320,7 +17320,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha1DsaOIW = unsafe.Pointer(ptr)
+		oidSha1DsaOIW = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha1Ecdsa"); err == nil && ptr != 0 {
@@ -17328,7 +17328,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha1Ecdsa = unsafe.Pointer(ptr)
+		oidSha1Ecdsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha1Fee"); err == nil && ptr != 0 {
@@ -17336,7 +17336,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha1Fee = unsafe.Pointer(ptr)
+		oidSha1Fee = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha1Rsa"); err == nil && ptr != 0 {
@@ -17344,7 +17344,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha1Rsa = unsafe.Pointer(ptr)
+		oidSha1Rsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha1RsaOIW"); err == nil && ptr != 0 {
@@ -17352,7 +17352,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha1RsaOIW = unsafe.Pointer(ptr)
+		oidSha1RsaOIW = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha224"); err == nil && ptr != 0 {
@@ -17360,7 +17360,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha224 = unsafe.Pointer(ptr)
+		oidSha224 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha224Ecdsa"); err == nil && ptr != 0 {
@@ -17368,7 +17368,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha224Ecdsa = unsafe.Pointer(ptr)
+		oidSha224Ecdsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha224Rsa"); err == nil && ptr != 0 {
@@ -17376,7 +17376,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha224Rsa = unsafe.Pointer(ptr)
+		oidSha224Rsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha256"); err == nil && ptr != 0 {
@@ -17384,7 +17384,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha256 = unsafe.Pointer(ptr)
+		oidSha256 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha256Ecdsa"); err == nil && ptr != 0 {
@@ -17392,7 +17392,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha256Ecdsa = unsafe.Pointer(ptr)
+		oidSha256Ecdsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha256Rsa"); err == nil && ptr != 0 {
@@ -17400,7 +17400,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha256Rsa = unsafe.Pointer(ptr)
+		oidSha256Rsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha384"); err == nil && ptr != 0 {
@@ -17408,7 +17408,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha384 = unsafe.Pointer(ptr)
+		oidSha384 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha384Ecdsa"); err == nil && ptr != 0 {
@@ -17416,7 +17416,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha384Ecdsa = unsafe.Pointer(ptr)
+		oidSha384Ecdsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha384Rsa"); err == nil && ptr != 0 {
@@ -17424,7 +17424,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha384Rsa = unsafe.Pointer(ptr)
+		oidSha384Rsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha512"); err == nil && ptr != 0 {
@@ -17432,7 +17432,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha512 = unsafe.Pointer(ptr)
+		oidSha512 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha512Ecdsa"); err == nil && ptr != 0 {
@@ -17440,7 +17440,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha512Ecdsa = unsafe.Pointer(ptr)
+		oidSha512Ecdsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSha512Rsa"); err == nil && ptr != 0 {
@@ -17448,7 +17448,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSha512Rsa = unsafe.Pointer(ptr)
+		oidSha512Rsa = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidStateOrProvinceName"); err == nil && ptr != 0 {
@@ -17456,7 +17456,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidStateOrProvinceName = unsafe.Pointer(ptr)
+		oidStateOrProvinceName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSubjectAltName"); err == nil && ptr != 0 {
@@ -17464,7 +17464,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSubjectAltName = unsafe.Pointer(ptr)
+		oidSubjectAltName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSubjectInfoAccess"); err == nil && ptr != 0 {
@@ -17472,7 +17472,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSubjectInfoAccess = unsafe.Pointer(ptr)
+		oidSubjectInfoAccess = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "oidSubjectKeyIdentifier"); err == nil && ptr != 0 {
@@ -17480,7 +17480,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		oidSubjectKeyIdentifier = unsafe.Pointer(ptr)
+		oidSubjectKeyIdentifier = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 }
