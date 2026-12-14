@@ -10,7 +10,7 @@ Go with `CGO_ENABLED=0`. Start with an executable example for
 If you use the beta, see [Migrating to v0.8.0](MIGRATION.md).
 
 This nested module requires Go 1.27, `github.com/tmc/apple` v0.7.0 and
-SwiftGo v0.2.2. These workflows were tested on macOS 27.2.1 arm64 with
+SwiftGo v0.2.3. These workflows were tested on macOS 27.2.1 arm64 with
 an M4 Max. The generated packages set a macOS 14.0 minimum except for
 FoundationModels (26.0). Metal 4 compilation also needs macOS 26 or later.
 Older systems still need runtime qualification.
@@ -32,7 +32,8 @@ platform. Use the default libraries unless the example opens one explicitly.
 | `cryptokit` | `NewAESGCMSealedBoxCombined` with `*foundation.Data` | Parses a combined box. Call `AESGCMOpenUsing` to authenticate it. |
 | `cryptokit` | `AESGCMOpenUsing` | Returns owned plaintext Data on success. A wrong key or altered message returns an error and no plaintext. |
 | `foundation`, `cryptokit` | `Close` on `*Data`, `*SymmetricKey`, `*AESGCMNonce` and `*AESGCMSealedBox` | Releases an owned value. Repeated calls, nil and zero values are safe. |
-| `foundationmodels` | `Available`, `NewSession`, `WithModel`, `WithInstructions`, `WithTools` and `Session.Close` | Checks model availability. Tools require native Swift conformances. One active request per session. |
+| `foundationmodels` | `Available`, `NewSession`, `WithModel`, `WithInstructions` and `Session.Close` | Checks model availability. One active request per session. |
+| `foundationmodels` | [`GoTool`, `WithGoTools`](foundationmodels/README.md#go-tools) and `WithTools` | Register Go callbacks or native Swift tools. Go tools receive JSON and return text or an error. Closing the session revokes callbacks. |
 | `foundationmodels` | `Session.Respond` and `Session.Stream` | Returns text or an `iter.Seq2[string, error]` of native snapshots. Supports cancellation, token limits, temperature and the three [sampling presets](foundationmodels/README.md). |
 | `foundationmodels` | `SchemaFor[T]`, `Session.RespondJSON[T]` and `Session.RespondSchema` | Guides generation with a native schema. Close owned schemas and `GeneratedContent` after use. |
 | `network` | `NewDispatchQueue`, `NWConnection.Clone`, `Data.CopyBytes` and `NWConnection.SendBytes` | Serial callbacks, an owned connection reference, copied bytes and idempotent sends on TCP loopback. |
@@ -66,10 +67,11 @@ each `Stream` result. Breaking the loop releases the iterator. `Session.Close`
 can cancel a request, including from a loop body. Let that request finish
 before unloading an explicitly opened library.
 
-`WithTools` accepts native Swift tools. An optional [integration test](foundationmodels/testdata/nativetool)
-uses a small Swift tool to invoke Go. Direct Go tool registration is not
-available. The [Go tool design](foundationmodels/README.md#design-for-go-implementations)
-describes the SwiftGo and SwiftGen work needed to remove that fixture.
+Pass `WithGoTools` to `NewSession` to register a [Go implementation](foundationmodels/tool_example_darwin_arm64_test.go)
+of `FoundationModels.Tool`. No Swift compiler or shim is required.
+Return a fresh schema from `Parameters` and honor cancellation in `Execute`.
+Use `errors.Is` to match a Go tool error in a failed response. Use
+`WithTools` for tools already implemented in Swift.
 
 ### TCP loopback
 

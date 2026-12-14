@@ -36,7 +36,7 @@ Set `SWIFTGEN_RECEIPTS` to preserve the full census, generation and ledger
 reports. The compact receipts ship beside the bindings. Use the same DocC
 cache snapshot to reproduce comments.
 
-The module requires the published Apple v0.7.0 and SwiftGo v0.2.2
+The module requires the published Apple v0.7.0 and SwiftGo v0.2.3
 modules. With the module cache primed, verify the bindings offline.
 The static gate checks all 15 packages using only the Go standard library.
 

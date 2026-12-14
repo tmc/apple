@@ -2,7 +2,8 @@
 
 Use Go 1.27 on Apple silicon with macOS 26 or newer. The Go client builds
 with `CGO_ENABLED=0`. Running inference requires an available on-device
-model. No Swift shim is needed for sessions, streaming or schemas.
+model. Sessions, streaming, guided generation and Go tools need no Swift
+compiler or shim.
 
 Import `github.com/tmc/apple/swift/foundationmodels` as `fm`. Inside a
 function returning `(string, error)`, given a context `ctx` and a string
@@ -88,63 +89,98 @@ See the executable [session](session_example_darwin_arm64_test.go),
 [stream](stream_darwin_arm64_test.go) and [schema](schema_darwin_arm64_test.go)
 examples. The handwritten adapters bind the public `Response.content` and
 `ResponseStream.Snapshot.content` getters and `DynamicGenerationSchema.init(type:guides:)`.
-SwiftGen can replace these adapters when it emits the specialized getters
-and the generic initializer with its metadata and `Generable` witness.
 
-## Tool calling
+## Go tools
 
-`WithTools(tools ...Tool)` accepts existing native [Swift Tool](https://developer.apple.com/documentation/foundationmodels/tool)
-values. `NewSession` packs copies into the native existential array and
-checks the actual Swift conformance. The caller can close its wrappers
-after construction. Keep the library containing the tool code loaded.
-A fixture with one native tool verified invocation and the return path.
-A Go value with only the generated `SwiftValue` and `SwiftType` methods
-cannot establish Swift conformance by itself.
-
-Run the optional native tool test from the Swift module with
-`CGO_ENABLED=0 GOWORK=off go test -count=1 -v ./foundationmodels/testdata/nativetool`.
-Only this test uses `xcrun swiftc`. The [Swift fixture](testdata/nativetool/Palette.swift)
-supplies the conformance and passes the model's arguments as JSON to an
-[async Go closure](testdata/nativetool/tool_darwin_arm64_test.go). The test
-closes the original tool before sending a prompt. It checks an identifier
-known only to Go, a Go error thrown through Swift and cancellation from
-inside the callback. Each case requires a real invocation with the requested
-room and the eventual destruction of the closure context.
-
-### Design for Go implementations
-
-The generated name `Tool` already describes the Swift constraint. The
-proposed Go surface below is a design. It is not exported in this release.
+Pass a `GoTool` to `WithGoTools`. The session registers it as an Apple
+[Tool](https://developer.apple.com/documentation/foundationmodels/tool)
+at runtime. The model chooses when to call it. Describe what it does
+and which arguments it accepts.
 
 ```go
-type GoTool interface {
-    Name() string
-    Description() string
-    Parameters() (*GenerationSchema, error)
-    Execute(context.Context, json.RawMessage) (string, error)
+type palette map[string]string
+
+type roomQuery struct {
+    Room string `json:"room"`
+}
+
+func (palette) Name() string { return "lookupPalette" }
+
+func (palette) Description() string {
+    return "Look up a room's paint color identifier by room name."
+}
+
+func (palette) Parameters() (*fm.GenerationSchema, error) {
+    return fm.SchemaFor[roomQuery]()
+}
+
+func (p palette) Execute(ctx context.Context, args json.RawMessage) (string, error) {
+    if err := ctx.Err(); err != nil {
+        return "", err
+    }
+    var q roomQuery
+    if err := json.Unmarshal(args, &q); err != nil {
+        return "", err
+    }
+    room := strings.TrimSuffix(strings.ToLower(strings.TrimSpace(q.Room)), " room")
+    code, ok := p[room]
+    if !ok {
+        return "", fmt.Errorf("unknown room %q", room)
+    }
+    return code, nil
 }
 ```
 
-A future `WithGoTools` would validate unique names, adopt each returned
-schema, and create a native proxy with `GeneratedContent` arguments and
-`String` output. Its value stores a numeric registration ID. A session owns
-the registration and tracks in-flight calls. Each invocation copies its
-arguments into Go, inherits cancellation from the active request and the
-Swift task, and returns an owned Swift string or a Swift error. Closing
-the session must stop new calls, cancel active ones and retire each ID
-after its last callback returns.
+Use the same struct for `SchemaFor` and JSON decoding. Here `ctx` is the
+request context.
 
-SwiftGo v0.2.2 has two useful pieces. `swiftproto.MethodWitness` handles
-synchronous methods. `swiftclosure.LendEscapingAsyncFrameFunc` suspends
-and resumes Swift tasks and bridges errors for an async closure. Its
-context is a retained closure box. A compiled `Tool.call(arguments:)`
-witness receives an indirect output buffer, Swift async context, arguments,
-the conforming value as `swiftself`, type metadata and a witness table.
-Passing a closure pointer in the witness slot would misinterpret the receiver.
+```go
+colors := palette{"orchid": "RIVER-514"}
+s, err := fm.NewSession(fm.WithGoTools(colors),
+    fm.WithInstructions("Use lookupPalette and return the exact paint color identifier."))
+if err != nil { return "", err }
+defer s.Close()
+return s.Respond(ctx, "What is the paint color identifier for the orchid room?", fm.WithDeterministic())
+```
 
-To remove the Swift fixture, SwiftGo needs an async throwing protocol
-witness that maps the receiver to a registration, keeps arguments live,
-handles task cancellation, translates panics and resumes exactly once.
-SwiftGen can then emit the witness and the associated type bindings.
-Exercise concurrent calls, revocation and late completion before offering
-this as a public Go API.
+The [runnable examples](tool_example_darwin_arm64_test.go) exercise
+`Execute` directly and through the on-device model. The same registration
+works with `Stream`, `RespondJSON` and `RespondSchema`.
+
+- Choose a unique [name](https://developer.apple.com/documentation/foundationmodels/tool/name)
+  across the session's Go and Swift tools. `NewSession` rejects duplicates.
+- Return a fresh schema from `Parameters`. The session copies it into
+  Swift storage and closes the original, including on setup failure.
+- `Execute` receives its own JSON bytes. Validate the inputs and return
+  UTF-8 text. Calls can overlap, so protect mutable state.
+- Pass the supplied context to any work the tool starts. The context
+  inherits the request's deadline and values. Canceling the request,
+  canceling the Swift task or closing the session cancels the tool.
+  `Close` revokes further calls without waiting for running ones to exit.
+- If the tool fails, use `errors.Is` or `errors.As` on the response error
+  to find the original Go error. The Swift error is also available as a
+  `*swiftasync.Error`.
+
+Run the [live tests](tool_darwin_arm64_test.go) from the Swift module
+directory with no Swift build step.
+
+```sh
+GOWORK=off CGO_ENABLED=0 go test -count=1 -v -run '^(TestGoTool|ExampleGoTool|ExampleWithGoTools)' ./foundationmodels
+```
+
+Check for `NOT_RUN` on hosts without an available model. A successful
+live test requires the model to call Go with the requested room and use
+the identifier known only to the tool. The [revocation test](tool_internal_darwin_arm64_test.go)
+keeps a Swift copy after `Close` and checks that a late call throws
+without running the Go implementation.
+
+## Existing Swift tools
+
+Use `WithTools` for values that already conform to the Swift protocol.
+`NewSession` checks the conformance and copies each value. You can close
+the wrappers after construction. Keep the library containing the tool
+code loaded through the last request.
+
+Only the optional [native tool test](testdata/nativetool/tool_darwin_arm64_test.go)
+uses `xcrun swiftc` to compile a separate [Swift fixture](testdata/nativetool/Palette.swift).
+Run it with `GOWORK=off CGO_ENABLED=0 go test -count=1 -v ./foundationmodels/testdata/nativetool`.
