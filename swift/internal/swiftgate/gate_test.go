@@ -252,6 +252,7 @@ func (t AliasType) SwiftType() (Type, error) {
 }
 `, "bound by DemoType and AliasType"},
 		{"too low", "MacOSAtLeast(26, 1)", "MacOSAtLeast(26, 0)", "without a preceding macOS 26.1 guard"},
+		{"octal guard", "MacOSAtLeast(26, 1)", "MacOSAtLeast(031, 1)", "without a preceding macOS 26.1 guard"},
 		{"redundant", "MacOSAtLeast(26, 1)", "MacOSAtLeast(14, 0)", "redundant macOS 14.0 guard"},
 		{"wrong package version", `WithMinimumMacOS("14.0")`, `WithMinimumMacOS("13.0")`, "differs from baseline"},
 		{"nested", "if !swiftgo.MacOSAtLeast(26, 0) { return Type{}, swiftgo.ErrUnavailable }",
@@ -339,4 +340,27 @@ func (l Library) Empty() error {
 			t.Fatal(err)
 		}
 	}
+}
+
+func FuzzMacOSGuard(f *testing.F) {
+	for _, seed := range []string{"14, 0", "26,1", "031,1", "0x1a,0", "1, -1", "0, 0", "15", "1,2,3", "99999999999999999999999999, 0"} {
+		f.Add(seed)
+	}
+	f.Fuzz(func(t *testing.T, args string) {
+		if len(args) > 128 {
+			t.Skip()
+		}
+		src := `package p
+func f() { if !swiftgo.MacOSAtLeast(` + args + `) { return swiftgo.ErrUnavailable } }`
+		file, err := parser.ParseFile(token.NewFileSet(), "guard.go", src, parser.SkipObjectResolution)
+		if err != nil {
+			return
+		}
+		stmt := file.Decls[0].(*ast.FuncDecl).Body.List[0]
+		if v, ok := negativeGuard(stmt); ok {
+			if v.major < 1 || v.minor < 0 || !sameVersion(v.String(), v) {
+				t.Fatalf("invalid guard %q parsed as %v", args, v)
+			}
+		}
+	})
 }

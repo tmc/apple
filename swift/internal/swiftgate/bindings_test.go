@@ -518,14 +518,21 @@ func negativeGuard(stmt ast.Stmt) (version, bool) {
 }
 
 func versionFromArgs(args []ast.Expr) (version, bool) {
-	var parts []string
-	for _, arg := range args {
+	var parts [2]int
+	if len(args) != len(parts) {
+		return version{}, false
+	}
+	for i, arg := range args {
 		lit, ok := arg.(*ast.BasicLit)
 		if !ok || lit.Kind != token.INT {
 			return version{}, false
 		}
-		parts = append(parts, lit.Value)
+		// These are Go literals. For example, 031 guards macOS 25.
+		n, err := strconv.ParseInt(lit.Value, 0, strconv.IntSize)
+		if err != nil {
+			return version{}, false
+		}
+		parts[i] = int(n)
 	}
-	v, err := parseVersion(strings.Join(parts, "."))
-	return v, err == nil
+	return version{major: parts[0], minor: parts[1]}, parts[0] > 0
 }
