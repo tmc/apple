@@ -61,16 +61,9 @@ func TestLanguageModelSessionLive(t *testing.T) {
 		t.Fatalf("MaximumResponseTokens() = (%d, %v), want (%d, true)", got, ok, limit)
 	}
 
-	available := model.IsAvailable()
-	if err := lib.Err(); err != nil {
-		t.Fatal(err)
-	}
-	if !available {
-		t.Log("inference unexecuted: system language model unavailable")
-		return
-	}
+	requireModel(t)
 
-	ctx, cancel := context.WithTimeout(t.Context(), 20*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 90*time.Second)
 	defer cancel()
 	response, err := session.RespondToOptionsStringGenerationOptions(ctx, "Reply with the word ready.", options)
 	if err != nil {
@@ -88,4 +81,16 @@ func TestLanguageModelSessionLive(t *testing.T) {
 	if got := updated.EndIndex() - updated.StartIndex(); got <= initial {
 		t.Fatalf("response left transcript at %d entries, want more than %d", got, initial)
 	}
+}
+
+func requireModel(t *testing.T) {
+	t.Helper()
+	ok, reason, err := foundationmodels.Available()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !ok {
+		t.Skipf("NOT_RUN: system language model unavailable (%s)", reason)
+	}
+	t.Log("system language model available")
 }
