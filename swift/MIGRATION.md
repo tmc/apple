@@ -1,7 +1,7 @@
 # Upgrading the Swift module from v0.7.0-beta.2 to v0.8.0
 
-The [support table](README.md#supported-operations) covers Foundation Data
-and CryptoKit AES-GCM. Those entry points retain their beta signatures.
+The Foundation Data and CryptoKit AES-GCM operations in the
+[support table](README.md#supported-operations) retain their beta signatures.
 The v0.8.0 candidate adds `cryptokit.NewAESGCMNonceChecked`,
 `(*cryptokit.AESGCMSealedBox).CombinedChecked` and `cryptokit.ErrNoCombined`.
 Prefer the checked forms when an operation can fail. See the
@@ -14,8 +14,11 @@ module have separate tags. The version in this guide is a release target.
 ## What changed
 
 `apidiff -m -incompatible` reports 161 incompatible items against
-`swift/v0.7.0-beta.2`. All are in the experimental Metal and Network
-packages. A namespace method and a package function count separately.
+`swift/v0.7.0-beta.2`. All are in Metal and Network. A namespace method
+and a package function count separately. For new code, see the supported
+[TCP loopback](README.md#tcp-loopback), [Metal](README.md#metal) and
+[FoundationModels](foundationmodels/README.md) workflows. The new helpers
+are additive.
 
 | Package | Changed | Removed | Total |
 | --- | ---: | ---: | ---: |
