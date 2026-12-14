@@ -73,14 +73,25 @@ func TestSessionRespondSchema(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer schema.Close()
-	content, err := s.RespondSchema(ctx, "Identify Berlin, Germany.", schema, fm.WithMaxTokens(100))
+	var content *fm.GeneratedContent
+	err = duringSwiftCall(t, ctx, func() error {
+		var err error
+		content, err = s.RespondSchema(ctx, "Identify Berlin, Germany.", schema, fm.WithMaxTokens(100))
+		return err
+	}, func() {
+		if err := schema.Close(); err != nil {
+			t.Error(err)
+		}
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer content.Close()
-	schema.Close()
-	if _, err := s.RespondSchema(ctx, "test", schema); !errors.Is(err, swiftgo.ErrClosed) {
-		t.Errorf("closed schema: %v", err)
+	for _, invalid := range []*fm.GenerationSchema{nil, {}, schema} {
+		if v, err := s.RespondSchema(ctx, "test", invalid); v != nil || !errors.Is(err, swiftgo.ErrClosed) {
+			v.Close()
+			t.Errorf("invalid schema: %v, %v", v, err)
+		}
 	}
 	s.Close()
 	if !content.IsComplete() || !strings.Contains(content.JSONString(), `"city_name"`) {

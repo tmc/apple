@@ -12,22 +12,26 @@ import (
 	"github.com/tmc/swiftgo"
 )
 
-// RespondSchema guides generation with a native schema. The caller keeps
-// ownership of schema and must Close the returned content. Both the session
-// and schema must use the same library.
+// RespondSchema guides generation with a native schema. The request takes
+// its own copy of schema. The caller owns both the original schema and the
+// returned content and must Close each when done.
 func (s *Session) RespondSchema(ctx context.Context, prompt string, schema *GenerationSchema, opts ...RespondOption) (*GeneratedContent, error) {
 	r, err := s.begin(ctx, prompt, opts)
 	if err != nil {
 		return nil, err
 	}
 	defer r.end()
-	return r.generate(prompt, schema)
+	// The generated async call borrows storage until Swift returns. Hold
+	// an independent value even if the caller closes the original.
+	v, err := schema.SwiftValue().Clone()
+	if err != nil {
+		return nil, err
+	}
+	defer v.Close()
+	return r.generate(prompt, &GenerationSchema{lib: schema.lib, val: v})
 }
 
 func (r *request) generate(prompt string, schema *GenerationSchema) (*GeneratedContent, error) {
-	if schema == nil || schema.val.Closed() {
-		return nil, swiftgo.ErrClosed
-	}
 	if err := r.ctx.Err(); err != nil {
 		return nil, err
 	}

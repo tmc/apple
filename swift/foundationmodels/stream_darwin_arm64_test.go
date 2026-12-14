@@ -115,52 +115,57 @@ func TestSessionStreamErrors(t *testing.T) {
 	}
 }
 
+// duringSwiftCall runs action only after SwiftGo has registered a native
+// async task, then waits for both the call and its cleanup to finish.
+func duringSwiftCall(t *testing.T, ctx context.Context, call func() error, action func()) error {
+	t.Helper()
+	initial := swiftasync.RuntimeStats()
+	done := make(chan error, 1)
+	go func() { done <- call() }()
+	ticker := time.NewTicker(time.Millisecond)
+	defer ticker.Stop()
+	for swiftasync.CallsLive() == initial.Live {
+		select {
+		case err := <-done:
+			t.Fatalf("returned before observing a live Swift call: %v", err)
+		case <-ctx.Done():
+			t.Fatal(ctx.Err())
+		case <-ticker.C:
+		}
+	}
+	action()
+	select {
+	case err := <-done:
+		if got := swiftasync.RuntimeStats(); got != initial {
+			t.Fatalf("Swift async registry = %+v, want %+v", got, initial)
+		}
+		return err
+	case <-time.After(90 * time.Second):
+		t.Fatal("Swift call did not finish")
+	}
+	return nil
+}
+
 func TestCancelInFlight(t *testing.T) {
 	for _, op := range []string{"Respond", "Stream"} {
 		t.Run(op, func(t *testing.T) {
 			s := newSession(t)
-			initial := swiftasync.RuntimeStats()
 			ctx, cancel := context.WithTimeout(t.Context(), 2*time.Minute)
 			defer cancel()
-			done := make(chan error, 1)
-			go func() {
+			err := duringSwiftCall(t, ctx, func() error {
 				if op == "Respond" {
 					_, err := s.Respond(ctx, colorPrompt, fm.WithMaxTokens(120))
-					done <- err
-					return
+					return err
 				}
-				var terminal error
 				for _, err := range s.Stream(ctx, colorPrompt, fm.WithMaxTokens(120)) {
 					if err != nil {
-						terminal = err
+						return err
 					}
 				}
-				done <- terminal
-			}()
-			// Cancel only when SwiftGo has registered an async task. A
-			// pre-cancelled context would never enter the Swift runtime.
-			ticker := time.NewTicker(time.Millisecond)
-			defer ticker.Stop()
-			for swiftasync.CallsLive() == initial.Live {
-				select {
-				case err := <-done:
-					t.Fatalf("returned before observing a live Swift call: %v", err)
-				case <-ctx.Done():
-					t.Fatal(ctx.Err())
-				case <-ticker.C:
-				}
-			}
-			cancel()
-			select {
-			case err := <-done:
-				if !errors.Is(err, context.Canceled) {
-					t.Fatalf("cancellation: %v", err)
-				}
-			case <-time.After(90 * time.Second):
-				t.Fatal("cancelled Swift call did not finish")
-			}
-			if got := swiftasync.RuntimeStats(); got != initial {
-				t.Fatalf("Swift async registry = %+v, want %+v", got, initial)
+				return nil
+			}, cancel)
+			if !errors.Is(err, context.Canceled) {
+				t.Fatalf("cancellation: %v", err)
 			}
 		})
 	}
