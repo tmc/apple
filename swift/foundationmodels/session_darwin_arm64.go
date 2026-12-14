@@ -28,6 +28,7 @@ type Session struct {
 	mu     sync.Mutex
 	native *LanguageModelSession
 	cancel context.CancelFunc
+	tools  []sessionTool
 }
 
 // NewSession starts a conversation with the default on-device model unless
@@ -41,6 +42,9 @@ func NewSession(opts ...SessionOption) (*Session, error) {
 		if err := apply(&o); err != nil {
 			return nil, err
 		}
+	}
+	if err := o.checkToolNames(); err != nil {
+		return nil, err
 	}
 	m := o.model
 	if m == nil {
@@ -58,15 +62,25 @@ func NewSession(opts ...SessionOption) (*Session, error) {
 	if !ok {
 		return nil, fmt.Errorf("%w: %s", ErrUnavailable, reason)
 	}
+	for i := range o.goTools {
+		t := &o.goTools[i]
+		v, err := t.value()
+		if err != nil {
+			return nil, fmt.Errorf("foundationmodels: register tool %q: %w", t.name, err)
+		}
+		defer v.Close()
+		o.tools = append(o.tools, nativeGoTool{v})
+	}
 	n, err := m.lib.LanguageModelSession().swiftgenCallNewModelToolsInstructions(m, o.tools, o.instructions)
 	if err != nil {
 		return nil, fmt.Errorf("foundationmodels: new session: %w", err)
 	}
-	return &Session{native: n}, nil
+	return &Session{native: n, tools: o.goTools}, nil
 }
 
-// Close cancels an active request and prevents new ones. An active request
-// releases the native session as it returns, so Close is safe in a stream loop.
+// Close revokes the session's Go tools, cancels an active request and
+// prevents new ones. An active request releases the native session as it
+// returns, so Close is safe in a tool callback or stream loop.
 // Close is idempotent and accepts a nil receiver.
 func (s *Session) Close() error {
 	if s == nil {
@@ -75,6 +89,8 @@ func (s *Session) Close() error {
 	s.mu.Lock()
 	n, cancel := s.native, s.cancel
 	s.native = nil
+	s.revokeTools()
+	s.tools = nil
 	s.mu.Unlock()
 	if cancel != nil {
 		cancel()
@@ -88,6 +104,7 @@ type request struct {
 	session *Session
 	native  *LanguageModelSession
 	options *GenerationOptions
+	toolErr error // guarded by session.mu
 }
 
 func (s *Session) begin(ctx context.Context, prompt string, opts []RespondOption) (*request, error) {
@@ -126,7 +143,11 @@ func (s *Session) begin(ctx context.Context, prompt string, opts []RespondOption
 		return nil, err
 	}
 	ctx, s.cancel = context.WithCancel(ctx)
-	return &request{ctx: ctx, session: s, native: n, options: options}, nil
+	r := &request{ctx: ctx, session: s, native: n, options: options}
+	for _, t := range s.tools {
+		activeTools.Store(t.id, toolCall{t, r})
+	}
+	return r, nil
 }
 
 func (r *request) end() {
@@ -134,6 +155,7 @@ func (r *request) end() {
 	s := r.session
 	s.mu.Lock()
 	closed, cancel := s.native == nil, s.cancel
+	s.revokeTools()
 	s.cancel = nil
 	s.mu.Unlock()
 	cancel()
@@ -145,6 +167,13 @@ func (r *request) end() {
 // Swift may throw a native cancellation error or finish after cancellation.
 // Keep the native error available to errors.As in either case.
 func (r *request) result(err error) error {
+	if err != nil {
+		r.session.mu.Lock()
+		if r.toolErr != nil {
+			err = errors.Join(r.toolErr, err)
+		}
+		r.session.mu.Unlock()
+	}
 	if cause := r.ctx.Err(); cause != nil {
 		if err == nil {
 			return cause

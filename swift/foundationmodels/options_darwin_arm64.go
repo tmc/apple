@@ -13,6 +13,7 @@ type sessionOptions struct {
 	model        *SystemLanguageModel
 	instructions *string
 	tools        []Tool
+	goTools      []sessionTool
 }
 
 // A SessionOption configures [NewSession].
@@ -42,8 +43,8 @@ func WithModel(model *SystemLanguageModel) SessionOption {
 }
 
 // WithTools adds native Swift values conforming to FoundationModels.Tool.
-// The session copies the values during [NewSession]. Implementing the Go
-// [Tool] interface alone does not supply a Swift protocol conformance.
+// The session copies the values during [NewSession]. Use [WithGoTools]
+// to implement a tool in Go.
 func WithTools(tools ...Tool) SessionOption {
 	list := append([]Tool(nil), tools...)
 	return func(o *sessionOptions) error {
