@@ -46,7 +46,8 @@ func (v *Data) Bytes() []byte {
 	return b
 }
 
-// CopyBytes copies the contents of v to a new Go slice.
+// CopyBytes copies the contents of v to a new Go slice. The copy remains
+// valid after Close. A nil, zero or closed Data returns [swiftgo.ErrClosed].
 func (v *Data) CopyBytes() ([]byte, error) {
 	if v == nil || v.val == nil {
 		return nil, swiftgo.ErrClosed

@@ -50,3 +50,50 @@ func TestDataCurrency(t *testing.T) {
 		})
 	}
 }
+
+func TestDataClosed(t *testing.T) {
+	for _, v := range []*foundation.Data{nil, {}} {
+		if err := v.Close(); err != nil {
+			t.Fatal(err)
+		}
+		if got, err := v.CopyBytes(); got != nil || !errors.Is(err, swiftgo.ErrClosed) {
+			t.Errorf("CopyBytes = (%x, %v), want nil and ErrClosed", got, err)
+		}
+	}
+}
+
+func FuzzDataCopyBytes(f *testing.F) {
+	for _, n := range []int{0, 1, 13, 14, 15, 16, 17, 31, 32, 257} {
+		f.Add(bytes.Repeat([]byte{0xa5}, n))
+	}
+	f.Fuzz(func(t *testing.T, input []byte) {
+		if len(input) > 1024 {
+			t.Skip()
+		}
+		src := bytes.Clone(input)
+		v, err := foundation.NewData(src)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer v.Close()
+		clear(src)
+		first, err := v.CopyBytes()
+		if err != nil || !bytes.Equal(first, input) {
+			t.Fatalf("first copy = %x, %v, want %x", first, err, input)
+		}
+		clear(first)
+		second, err := v.CopyBytes()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := v.Close(); err != nil {
+			t.Fatal(err)
+		}
+		if !bytes.Equal(second, input) {
+			t.Fatalf("second copy after close = %x, want %x", second, input)
+		}
+		if got, err := v.CopyBytes(); got != nil || !errors.Is(err, swiftgo.ErrClosed) {
+			t.Fatalf("CopyBytes after Close = (%x, %v), want nil and ErrClosed", got, err)
+		}
+	})
+}
