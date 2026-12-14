@@ -1,18 +1,17 @@
 import FoundationModels
-import Synchronization
 
-private let invocations = Mutex(0)
 public struct Palette: Tool {
+    let run: @Sendable (String) async throws -> String
     public let name = "lookupPalette"
     public let description = "Returns the unique paint color identifier assigned to a room. Always call this for requests about room paint codes."
     @Generable public struct Arguments {
         public let room: String
     }
     public func call(arguments: Arguments) async throws -> String {
-        invocations.withLock { $0 += 1 }
-        return "RIVER-514"
+        try await run(arguments.generatedContent.jsonString)
     }
 }
 
-public func fixture() -> Palette { Palette() }
-public func count() -> Int { invocations.withLock { $0 } }
+public func fixture(_ run: @escaping @Sendable (String) async throws -> String) -> Palette {
+    Palette(run: run)
+}

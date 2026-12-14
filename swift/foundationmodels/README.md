@@ -81,7 +81,8 @@ nested structs and slices of these types. Pointer fields, `omitempty` and
 recursion, duplicate keys, custom decoders and unsupported tag options fail
 during schema construction. For more control, create a schema once with
 `SchemaFor[T]` or a native constructor and pass it to `RespondSchema`. Close
-the schema and each returned content value separately.
+the schema and each returned content value separately. A request copies its
+schema before invoking the async Swift method.
 
 See the executable [session](session_example_darwin_arm64_test.go),
 [stream](stream_darwin_arm64_test.go) and [schema](schema_darwin_arm64_test.go)
@@ -102,9 +103,13 @@ cannot establish Swift conformance by itself.
 
 Run the optional native tool test from the Swift module with
 `CGO_ENABLED=0 GOWORK=off go test -count=1 -v ./foundationmodels/testdata/nativetool`.
-Only this test uses `xcrun swiftc` to build its example tool. The fixture
-counts actual invocations. The client closes the original tool before
-sending a prompt and checks for an identifier known only to the tool.
+Only this test uses `xcrun swiftc`. The [Swift fixture](testdata/nativetool/Palette.swift)
+supplies the conformance and passes the model's arguments as JSON to an
+[async Go closure](testdata/nativetool/tool_darwin_arm64_test.go). The test
+closes the original tool before sending a prompt. It checks an identifier
+known only to Go, a Go error thrown through Swift and cancellation from
+inside the callback. Each case requires a real invocation with the requested
+room and the eventual destruction of the closure context.
 
 ### Design for Go implementations
 
@@ -129,12 +134,17 @@ Swift task, and returns an owned Swift string or a Swift error. Closing
 the session must stop new calls, cancel active ones and retire each ID
 after its last callback returns.
 
-SwiftGo v0.2.2 supplies synchronous `swiftproto.MethodWitness`,
-associated types and conformances. The compiled `Tool.call(arguments:)`
-witness uses `swifttailcc` and a Swift async context. It needs a reverse
-async-throwing entry point with an indirect result, retained arguments,
-task cancellation, panic conversion and exactly one Swift continuation
-resume. `swiftasync` currently drives calls in the other direction.
-SwiftGen needs to generate this witness and its associated type bindings
-once the runtime supports it. Test concurrent calls, errors, cancellation,
-revocation and late completions before exposing Go callbacks.
+SwiftGo v0.2.2 has two useful pieces. `swiftproto.MethodWitness` handles
+synchronous methods. `swiftclosure.LendEscapingAsyncFrameFunc` suspends
+and resumes Swift tasks and bridges errors for an async closure. Its
+context is a retained closure box. A compiled `Tool.call(arguments:)`
+witness receives an indirect output buffer, Swift async context, arguments,
+the conforming value as `swiftself`, type metadata and a witness table.
+Passing a closure pointer in the witness slot would misinterpret the receiver.
+
+To remove the Swift fixture, SwiftGo needs an async throwing protocol
+witness that maps the receiver to a registration, keeps arguments live,
+handles task cancellation, translates panics and resumes exactly once.
+SwiftGen can then emit the witness and the associated type bindings.
+Exercise concurrent calls, revocation and late completion before offering
+this as a public Go API.
