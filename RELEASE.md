@@ -1,5 +1,42 @@
 # Release notes
 
+## v0.7.0
+
+### Go toolchain floor & breaking ABI/API cleanups
+
+- **Go 1.26 floor:** Bumps the root module's `go.mod` requirement from
+  `go 1.25.0` to `go 1.26.0`.
+- **`security` ABI fix:** Fixes `CE_GeneralNameType` width (`int` → `uint32`
+  matching `certextensions.h`), aligning `CE_GeneralName` and
+  `CE_AccessDescription` with the macOS SDK and adding `layout_gen_test.go`
+  (43/43 proved structs, 0 mismatches).
+- **`endpointsecurity`:** Opts into `omit_try_wrappers`, removing redundant
+  `Try*` twins in favor of native `Es*` status-code returns.
+- **`x/hvfkit`:** Uses typed `hypervisor.HVMemoryFlags` and
+  `hypervisor.HVAllocateFlags` instead of untyped `uint64` flags.
+
+### Metal MoE megakernels (`x/metalmoe`)
+
+- Adds `x/metalmoe`, `x/metalmoe/quant`, `x/metalmoe/specdecode`, and
+  `x/metalmoe/qwen4` covering work-stealing MoE megakernels, mmap safetensors
+  loading, Mirai-M/S Trellis kernels, and a Qwen4-35B-A3B-S CPU reference
+  decoder.
+
+### Accessibility scripting submodule (`github.com/tmc/apple/x/axscript`)
+
+- Adds the standalone `x/axscript` module (`github.com/tmc/apple/x/axscript`,
+  tagged `x/axscript/v0.1.0`) integrating macOS accessibility automation with
+  `rsc.io/script` and `txtar` via `x/axscript/axscripttest` (main-thread
+  dispatch with panic propagation and restricted script environment).
+
+### Notes for maintainers
+
+Verified with `GOWORK=off`: full root `go build ./...` and
+`go test -run='^$' ./...`, `-short -race` across `x/metalmoe/...`, `x/hvfkit`,
+`security`, `endpointsecurity`, `hypervisor`, `x/workgroup`, `entitlements`,
+and `x/appletest`, and `go vet ./...` + `go test -race ./...` on
+`x/axscript/...`.
+
 ## v0.6.24
 
 ### High-level Metal compute & unified memory (`x/metal`, `x/metalmem`)
