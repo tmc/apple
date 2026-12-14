@@ -37,7 +37,9 @@ func repoRoot(t *testing.T) string {
 	}
 }
 
-// generatedFiles returns every .gen.go in the tree, at any depth.
+// generatedFiles returns every .gen.go in the root module, at any depth,
+// stopping at nested module boundaries (subdirectories containing their own
+// go.mod).
 //
 // It used to glob exactly <root>/<dir>/*.gen.go, one level deep, and its
 // comment claimed it returned every generated file. Everything nested deeper
@@ -46,7 +48,10 @@ func repoRoot(t *testing.T) string {
 // dropped eight accessors from three files under private/ and no gate could
 // have seen it, because those files were never in the population.
 //
-// A depth limit reads as a whole-tree answer, which is why this walks.
+// Walking without module boundaries has the opposite failure: nested Go
+// modules (such as swift/, which targets a newer Go language version and uses
+// generic methods, or worktrees checked out inside the tree) are outside the
+// root module and must not be parsed as part of github.com/tmc/apple.
 func generatedFiles(t *testing.T, root string) []string {
 	t.Helper()
 	var out []string
@@ -56,10 +61,15 @@ func generatedFiles(t *testing.T, root string) []string {
 		}
 		name := d.Name()
 		if d.IsDir() {
-			// Skip dotted directories (.git, .build) and the module cache-like
-			// testdata trees; nothing generated lives in either.
-			if path != root && (strings.HasPrefix(name, ".") || name == "testdata") {
-				return filepath.SkipDir
+			if path != root {
+				// Skip dotted directories (.git, .build), testdata trees, and
+				// nested Go modules (directories with their own go.mod).
+				if strings.HasPrefix(name, ".") || name == "testdata" {
+					return filepath.SkipDir
+				}
+				if _, err := os.Stat(filepath.Join(path, "go.mod")); err == nil {
+					return filepath.SkipDir
+				}
 			}
 			return nil
 		}
@@ -75,9 +85,72 @@ func generatedFiles(t *testing.T, root string) []string {
 	return out
 }
 
+// inNestedModule reports whether relPath (relative to root) lies inside a
+// subdirectory that owns its own go.mod.
+func inNestedModule(root, relPath string) bool {
+	dir := filepath.Dir(filepath.Clean(relPath))
+	for dir != "." && dir != string(filepath.Separator) && dir != "" {
+		if _, err := os.Stat(filepath.Join(root, dir, "go.mod")); err == nil {
+			return true
+		}
+		next := filepath.Dir(dir)
+		if next == dir {
+			break
+		}
+		dir = next
+	}
+	return false
+}
+
 func rel(root, path string) string {
 	if r, err := filepath.Rel(root, path); err == nil {
 		return r
 	}
 	return path
+}
+
+func TestGeneratedFilesSkipsNestedModules(t *testing.T) {
+	root := t.TempDir()
+	write := func(relPath, content string) {
+		t.Helper()
+		full := filepath.Join(root, relPath)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	write("go.mod", "module example.com/root\n\ngo 1.26.0\n")
+	write("foundation/a.gen.go", "package foundation\n")
+	write("private/xcode/sub/b.gen.go", "package sub\n")
+	write("testdata/ignored.gen.go", "package ignored\n")
+	write(".hidden/ignored.gen.go", "package ignored\n")
+	write("swift/go.mod", "module example.com/root/swift\n\ngo 1.27.0\n")
+	write("swift/cryptokit/aes_key_wrap.gen.go", "package cryptokit\nfunc (t T) Unwrap[K any](k K) {}\n")
+
+	got := generatedFiles(t, root)
+	want := []string{
+		filepath.Join(root, "foundation", "a.gen.go"),
+		filepath.Join(root, "private", "xcode", "sub", "b.gen.go"),
+	}
+	if len(got) != len(want) {
+		t.Fatalf("generatedFiles = %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Errorf("generatedFiles[%d] = %q, want %q", i, got[i], want[i])
+		}
+	}
+
+	if inNestedModule(root, "foundation/a.gen.go") {
+		t.Error("inNestedModule(foundation/a.gen.go) = true, want false")
+	}
+	if inNestedModule(root, "private/xcode/sub/b.gen.go") {
+		t.Error("inNestedModule(private/xcode/sub/b.gen.go) = true, want false")
+	}
+	if !inNestedModule(root, "swift/cryptokit/aes_key_wrap.gen.go") {
+		t.Error("inNestedModule(swift/cryptokit/aes_key_wrap.gen.go) = false, want true")
+	}
 }

@@ -687,7 +687,7 @@ func TestNoUncommittedTypeDegradation(t *testing.T) {
 	}
 	expected := map[string]bool{}
 	for line := range strings.SplitSeq(strings.TrimSpace(string(out)), "\n") {
-		if line != "" {
+		if line != "" && !inNestedModule(root, line) {
 			expected[line] = true
 		}
 	}

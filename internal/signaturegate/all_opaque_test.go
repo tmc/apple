@@ -120,6 +120,14 @@ var allOpaqueRecords = map[string]string{
 	"kernel.Smrq_stailq_head": "UNADJUDICATED: intrusive queue link, members are pointers in C",
 	"kernel.Smrq_tailq_head":  "UNADJUDICATED: intrusive queue link, members are pointers in C",
 
+	// Opaque by design, adjudicated 2026-12-14 against Kernel.framework headers
+	// and verified by kernel/layout_gen_test.go (sizeof=16, alignof=8, offsets
+	// 0 and 8). Every C field is a pointer:
+	//   net/if.h:     struct rslvmulti_req { struct sockaddr *sa; struct sockaddr **llsa; };
+	//   sys/vnode.h:  struct vnodeopv_entry_desc { struct vnodeop_desc *opve_op; int (*opve_impl)(void *); };
+	"kernel.Rslvmulti_req":       "opaque by design: Kernel.framework/Headers/net/if.h, both fields are C pointers",
+	"kernel.Vnodeopv_entry_desc": "opaque by design: Kernel.framework/Headers/sys/vnode.h, struct pointer and function pointer",
+
 	// UNADJUDICATED. Private-framework records with no public header to read,
 	// so the SDK cannot settle these the way it settled CMDeviceInfo.
 	//
