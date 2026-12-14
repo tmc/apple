@@ -4,7 +4,8 @@ Use `github.com/tmc/apple/swift/foundation` to exchange bytes with Swift
 and `github.com/tmc/apple/swift/cryptokit` to seal and open AES-GCM messages.
 Both packages run on Apple silicon with `CGO_ENABLED=0`. Start with the
 [Data examples](foundation/example_darwin_arm64_test.go) or the
-[AES-GCM examples](cryptokit/example_darwin_arm64_test.go).
+[AES-GCM examples](cryptokit/example_darwin_arm64_test.go). If you use
+the beta, see [Migrating to v0.8.0](MIGRATION.md).
 
 The nested `github.com/tmc/apple/swift` module requires Go 1.27,
 `github.com/tmc/apple` v0.7.0 and SwiftGo v0.2.2. The two packages
