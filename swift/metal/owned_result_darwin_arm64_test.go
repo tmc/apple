@@ -6,6 +6,8 @@ import (
 	"context"
 	"errors"
 	"runtime"
+	"strings"
+	"sync"
 	"testing"
 	"time"
 	"unsafe"
@@ -88,6 +90,11 @@ func compile(t *testing.T, device applemetal.MTLDevice, pipelines *[2]applemetal
 	if err != nil || compiler == nil || compiler.GetID() == 0 {
 		t.Fatalf("new compiler: %v", err)
 	}
+	for _, when := range []string{"before", "after"} {
+		t.Run("cancel-"+when+"-enqueue", func(t *testing.T) {
+			checkCancelledCompile(t, compiler, when)
+		})
+	}
 	ctx, cancel := context.WithTimeout(t.Context(), 60*time.Second)
 	defer cancel()
 	var library applemetal.MTLLibrary
@@ -141,6 +148,87 @@ func compile(t *testing.T, device applemetal.MTLDevice, pipelines *[2]applemetal
 	if got != nil || !errors.Is(err, swiftgo.ErrClosed) {
 		t.Fatalf("compiler on closed Swift library: %v, %v", got, err)
 	}
+}
+
+// SwiftGo v0.2.2 checks Err before enqueueing the task and watches Done
+// afterward. Cancel at the latter boundary without guessing a compile time.
+type cancelOnWatch struct {
+	context.Context
+	watch func()
+}
+
+func (c cancelOnWatch) Done() <-chan struct{} {
+	c.watch()
+	return c.Context.Done()
+}
+
+func checkCancelledCompile(t *testing.T, compiler applemetal.MTL4Compiler, when string) {
+	before := swiftasync.RuntimeStats()
+	lib, err := swiftmetal.Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer lib.Close()
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	closed := make(chan error, 1)
+	if when == "before" {
+		cancel()
+	} else {
+		ctx = cancelOnWatch{ctx, sync.OnceFunc(func() {
+			if swiftasync.CallsLive() != before.Live+1 {
+				t.Error("no registered Swift call during cancellation")
+			}
+			cancel()
+			// Close waits for the outstanding task, so run it separately.
+			go func() { closed <- lib.Close() }()
+		})}
+	}
+	var result applemetal.MTLLibrary
+	defer func() { release(t, result) }()
+	pool(t, func() {
+		input := applemetal.NewMTL4LibraryDescriptor()
+		defer release(t, input)
+		input.SetSource(source)
+		result, err = lib.MTL4CompilerMakeLibrary(ctx, compiler, input)
+	})
+	if !errors.Is(ctx.Err(), context.Canceled) {
+		t.Fatal("context was never cancelled")
+	}
+	if when == "before" {
+		closed <- lib.Close()
+	}
+	select {
+	case closeErr := <-closed:
+		if closeErr != nil {
+			t.Fatal(closeErr)
+		}
+	case <-time.After(time.Minute):
+		t.Fatal("library did not close")
+	}
+	if got := swiftasync.RuntimeStats(); got != before {
+		t.Fatalf("Swift async registry = %+v, want %+v", got, before)
+	}
+	// Cancellation is cooperative. A successful result still carries +1.
+	if err != nil {
+		var native *swiftasync.Error
+		cancelled := errors.Is(err, context.Canceled) ||
+			errors.As(err, &native) && strings.Contains(native.Error(), "CancellationError")
+		if result != nil || !cancelled {
+			t.Fatalf("cancel returned %v, %v", result, err)
+		}
+		t.Logf("compile returned %v", err)
+		return
+	}
+	if result == nil || result.GetID() == 0 {
+		t.Fatal("compile returned neither library nor error")
+	}
+	pool(t, func() {
+		if names := result.FunctionNames(); len(names) != 1 || names[0] != kernelName {
+			t.Fatalf("functions after cancellation = %v", names)
+		}
+	})
+	t.Log("verified owned library after cancellation and shutdown")
 }
 
 func runPipeline(t *testing.T, device applemetal.MTLDevice, pipeline applemetal.MTLComputePipelineState) {
