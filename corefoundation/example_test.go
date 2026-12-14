@@ -21,8 +21,8 @@ func ExampleCFArrayGetCount() {
 	arr := corefoundation.CFArrayCreateMutable(0, 0, nil)
 	fmt.Println(corefoundation.CFArrayGetCount(corefoundation.CFArrayRef(arr)))
 
-	val := uintptr(42)
-	corefoundation.CFArrayAppendValue(arr, unsafe.Pointer(val))
+	val := 42
+	corefoundation.CFArrayAppendValue(arr, unsafe.Pointer(&val))
 	fmt.Println(corefoundation.CFArrayGetCount(corefoundation.CFArrayRef(arr)))
 
 	// Output:
