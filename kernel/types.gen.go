@@ -357,23 +357,25 @@ type IODMACommandSpecification struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ioexternalmethodarguments
 type IOExternalMethodArguments struct {
-	ScalarInput                   *uint64
 	Version                       uint32
-	ScalarOutput                  *uint64
-	StructureInput                unsafe.Pointer
-	StructureOutputDescriptorSize uint32
-	StructureInputSize            uint32
-	AsyncReference                *Io_user_reference_t
 	Selector                      uint32
-	StructureInputDescriptor      *IOMemoryDescriptor
-	StructureOutput               unsafe.Pointer
-	StructureOutputDescriptor     *IOMemoryDescriptor
-	ScalarInputCount              uint32
-	AsyncWakePort                 uint32
-	StructureVariableOutputData   **OSObject
-	StructureOutputSize           uint32
+	AsyncWakePort                 unsafe.Pointer
+	AsyncReference                *Io_user_reference_t
 	AsyncReferenceCount           uint32
+	ScalarInput                   *uint64
+	ScalarInputCount              uint32
+	StructureInput                unsafe.Pointer
+	StructureInputSize            uint32
+	StructureInputDescriptor      *IOMemoryDescriptor
+	ScalarOutput                  *uint64
 	ScalarOutputCount             uint32
+	StructureOutput               unsafe.Pointer
+	StructureOutputSize           uint32
+	StructureOutputDescriptor     *IOMemoryDescriptor
+	StructureOutputDescriptorSize uint32
+	ReservedA                     uint32
+	StructureVariableOutputData   **OSObject
+	Reserved                      [30]uint32
 }
 
 // IOFWAsyncPHYCommand - Send an async PHY packet
@@ -8726,7 +8728,7 @@ type Image_params struct {
 	Ip_interp_sugid_fd            int32
 	Ip_vfs_context                unsafe.Pointer
 	Ip_ndp                        unsafe.Pointer
-	Ip_new_thread                 Thread_t
+	Ip_new_thread                 unsafe.Pointer
 	Ip_execlabelp                 unsafe.Pointer
 	Ip_scriptlabelp               unsafe.Pointer
 	Ip_scriptvp                   unsafe.Pointer
@@ -8735,10 +8737,8 @@ type Image_params struct {
 	Ip_px_sa                      unsafe.Pointer
 	Ip_px_sfa                     unsafe.Pointer
 	Ip_px_spa                     unsafe.Pointer
-	Ip_free_map                   uint32
-	Array                         unsafe.Pointer
-	Data                          unsafe.Pointer
-	Datalen                       uint64
+	Ip_free_map                   unsafe.Pointer
+	Ip_px_smpx                    [3]uint64
 	Ip_px_persona                 unsafe.Pointer
 	Ip_px_pcred_info              unsafe.Pointer
 	Ip_cs_error                   unsafe.Pointer
@@ -8750,8 +8750,6 @@ type Image_params struct {
 	Ip_dyld_fsobjid               uint64
 	Ip_inherited_jop_pid          uint64
 	Ip_flags2                     uint32
-	Ip_px_smpx                    [3]uint64
-	Ip_simulator_binary           uint32
 }
 
 // In6_addrlifetime
@@ -8784,11 +8782,10 @@ type In6_addrpolicy struct {
 type In6_aliasreq struct {
 	Ifra_name       [16]int8
 	Ifra_addr       Sockaddr_in6
-	Ifra_broadaddr  Sockaddr_in6
+	Ifra_dstaddr    Sockaddr_in6
 	Ifra_prefixmask Sockaddr_in6
 	Ifra_flags      int32
 	Ifra_lifetime   In6_addrlifetime
-	Ifra_dstaddr    Sockaddr_in6
 }
 
 // In6_ifreq
@@ -12878,11 +12875,11 @@ type Nextvend struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nfs_args
 type Nfs_args struct {
 	Version      int32
-	Addr         User32_addr_t
+	Addr         unsafe.Pointer
 	Addrlen      uint8
 	Sotype       int32
 	Proto        int32
-	Fh           User32_addr_t
+	Fh           *byte
 	Fhsize       int32
 	Flags        int32
 	Wsize        int32
@@ -12894,7 +12891,7 @@ type Nfs_args struct {
 	Readahead    int32
 	Leaseterm    int32
 	Deadthresh   int32
-	Hostname     User32_addr_t
+	Hostname     *byte
 	Acregmin     int32
 	Acregmax     int32
 	Acdirmin     int32
@@ -12933,11 +12930,11 @@ type Nfs_exphandle struct {
 type Nfs_export_args struct {
 	Nxa_fsid     uint32
 	Nxa_expid    uint32
-	Nxa_fspath   User32_addr_t
-	Nxa_exppath  User32_addr_t
+	Nxa_fspath   *byte
+	Nxa_exppath  *byte
 	Nxa_flags    uint32
 	Nxa_netcount uint32
-	Nxa_nets     User32_addr_t
+	Nxa_nets     *Nfs_export_net_args
 }
 
 // Nfs_export_net_args
@@ -13261,7 +13258,7 @@ type Nfsclntstats struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nfsd_args
 type Nfsd_args struct {
 	Sock    int32
-	Name    User32_addr_t
+	Name    *byte
 	Namelen int32
 }
 
@@ -13332,13 +13329,11 @@ func (s *Ni_reply_fqdn) SetNi_fqdn_name(v [3]U_int8_t) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nlist
 type Nlist struct {
-	N_name  *byte
-	N_type  uint8 // A byte value consisting of data accessed using four bit masks:
-	N_other int8
-	N_desc  int16          // A 16-bit value providing additional information about the nature of this symbol for non-stab symbols. The reference flags can be accessed using the `REFERENCE_TYPE` mask (0xF) and are defined as follows:
-	N_value uint32         // An integer that contains the value of the symbol. The format of this value is different for each type of symbol table entry (as specified by the `n_type` field). For the `N_SECT` symbol type, `n_value` is the address of the symbol. See the description of the `n_type` field for information on other possible values.
-	N_un    unsafe.Pointer // A union that holds an index into the string table, `n_strx`. To specify an empty string (`""`), set this value to 0. The `n_name` field is not used in Mach-O files.
-	N_sect  uint8          // An integer specifying the number of the section that this symbol can be found in, or `NO_SECT` if the symbol is not to be found in any section of this image. The sections are contiguously numbered across segments, starting from 1, according to the order they appear in the `LC_SEGMENT` load commands.
+	N_un    uint32 // A union that holds an index into the string table, `n_strx`. To specify an empty string (`""`), set this value to 0. The `n_name` field is not used in Mach-O files.
+	N_type  uint8  // A byte value consisting of data accessed using four bit masks:
+	N_sect  uint8  // An integer specifying the number of the section that this symbol can be found in, or `NO_SECT` if the symbol is not to be found in any section of this image. The sections are contiguously numbered across segments, starting from 1, according to the order they appear in the `LC_SEGMENT` load commands.
+	N_desc  int16  // A 16-bit value providing additional information about the nature of this symbol for non-stab symbols. The reference flags can be accessed using the `REFERENCE_TYPE` mask (0xF) and are defined as follows:
+	N_value uint32 // An integer that contains the value of the symbol. The format of this value is different for each type of symbol table entry (as specified by the `n_type` field). For the `N_SECT` symbol type, `n_value` is the address of the symbol. See the description of the `n_type` field for information on other possible values.
 
 }
 
@@ -16432,6 +16427,8 @@ type Symtab_command struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/sysctl_oid
 type Sysctl_oid struct {
+	Oid_parent  *Sysctl_oid_list
+	Oid_link    unsafe.Pointer
 	Oid_number  int32
 	Oid_kind    int32
 	Oid_arg1    unsafe.Pointer
@@ -16442,8 +16439,6 @@ type Sysctl_oid struct {
 	Oid_descr   *byte
 	Oid_version int32
 	Oid_refcnt  int32
-	Oid_link    unsafe.Pointer
-	Oid_parent  *objc.ID
 }
 
 // Sysctl_oid_list
@@ -18832,29 +18827,6 @@ type Tcpstat struct {
 	Tcps_fin_timeout_drops                        U_int32_t
 	Tcps_rst_dup_suppressed                       U_int64_t
 	Tcps_rst_not_suppressed                       U_int64_t
-	Tcps_dsack_disable                            U_int32_t
-	Tcps_hc_added                                 U_int32_t
-	Tcps_hc_bucketoverflow                        U_int32_t
-	Tcps_mp_outofwin                              U_int32_t
-	Tcps_mp_sel_peer                              U_int32_t
-	Tcps_mp_sel_symtomsd                          U_int32_t
-	Tcps_nostretchack                             U_int32_t
-	Tcps_pcbcachemiss                             U_int32_t
-	Tcps_rescue_rxmt                              U_int32_t
-	Tcps_sc_added                                 U_int32_t
-	Tcps_sc_badack                                U_int32_t
-	Tcps_sc_bucketoverflow                        U_int32_t
-	Tcps_sc_cacheoverflow                         U_int32_t
-	Tcps_sc_dupsyn                                U_int32_t
-	Tcps_sc_reset                                 U_int32_t
-	Tcps_sc_retransmitted                         U_int32_t
-	Tcps_sc_stale                                 U_int32_t
-	Tcps_sc_unreach                               U_int32_t
-	Tcps_sc_zonefail                              U_int32_t
-	Tcps_unnecessary_rxmt                         U_int32_t
-	Tcps_unused_1                                 U_int32_t
-	Tcps_unused_2                                 U_int32_t
-	Tcps_unused_3                                 U_int32_t
 }
 
 // Tcpstat_local
@@ -20875,21 +20847,21 @@ type User64_dyld_uuid_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/user64_msqid_ds
 type User64_msqid_ds struct {
-	Msg_perm   Ipc_perm
-	Msg_first  int32
-	Msg_last   int32
-	Msg_cbytes User64_msglen_t
-	Msg_qnum   User64_msgqnum_t
-	Msg_qbytes User64_msglen_t
-	Msg_lspid  int32
-	Msg_lrpid  int32
-	Msg_stime  User64_time_t
-	Msg_pad1   int32
-	Msg_rtime  User64_time_t
-	Msg_pad2   int32
-	Msg_ctime  User64_time_t
-	Msg_pad3   int32
-	Msg_pad4   [4]int32
+	Msg_perm   [24]byte
+	Msg_first  [4]byte
+	Msg_last   [4]byte
+	Msg_cbytes [8]byte
+	Msg_qnum   [8]byte
+	Msg_qbytes [8]byte
+	Msg_lspid  [4]byte
+	Msg_lrpid  [4]byte
+	Msg_stime  [8]byte
+	Msg_pad1   [4]byte
+	Msg_rtime  [8]byte
+	Msg_pad2   [4]byte
+	Msg_ctime  [8]byte
+	Msg_pad3   [4]byte
+	Msg_pad4   [16]byte
 }
 
 // User_msqid_ds

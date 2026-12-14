@@ -3,6 +3,8 @@
 package kernel
 
 import (
+	"runtime"
+	"strings"
 	"testing"
 	"unsafe"
 )
@@ -59,22 +61,28 @@ func TestFunctionRegistration(t *testing.T) {
 		{"strtouq", _strtouq != nil, _strtouqErr},
 		{"sysctlbyname", _sysctlbyname != nil, _sysctlbynameErr},
 		{"task_register_dyld_shared_cache_image_info", _task_register_dyld_shared_cache_image_info != nil, _task_register_dyld_shared_cache_image_infoErr},
-		{"uuid_clear", _uuid_clear != nil, _uuid_clearErr},
-		{"uuid_compare", _uuid_compare != nil, _uuid_compareErr},
-		{"uuid_copy", _uuid_copy != nil, _uuid_copyErr},
-		{"uuid_generate", _uuid_generate != nil, _uuid_generateErr},
-		{"uuid_generate_random", _uuid_generate_random != nil, _uuid_generate_randomErr},
-		{"uuid_generate_time", _uuid_generate_time != nil, _uuid_generate_timeErr},
-		{"uuid_is_null", _uuid_is_null != nil, _uuid_is_nullErr},
-		{"uuid_parse", _uuid_parse != nil, _uuid_parseErr},
-		{"uuid_unparse", _uuid_unparse != nil, _uuid_unparseErr},
-		{"uuid_unparse_lower", _uuid_unparse_lower != nil, _uuid_unparse_lowerErr},
-		{"uuid_unparse_upper", _uuid_unparse_upper != nil, _uuid_unparse_upperErr},
+		{"uuid_clear", _uuid_clearSymbol != 0, _uuid_clearErr},
+		{"uuid_compare", _uuid_compareSymbol != 0, _uuid_compareErr},
+		{"uuid_copy", _uuid_copySymbol != 0, _uuid_copyErr},
+		{"uuid_generate", _uuid_generateSymbol != 0, _uuid_generateErr},
+		{"uuid_generate_random", _uuid_generate_randomSymbol != 0, _uuid_generate_randomErr},
+		{"uuid_generate_time", _uuid_generate_timeSymbol != 0, _uuid_generate_timeErr},
+		{"uuid_is_null", _uuid_is_nullSymbol != 0, _uuid_is_nullErr},
+		{"uuid_parse", _uuid_parseSymbol != 0, _uuid_parseErr},
+		{"uuid_unparse", _uuid_unparseSymbol != 0, _uuid_unparseErr},
+		{"uuid_unparse_lower", _uuid_unparse_lowerSymbol != 0, _uuid_unparse_lowerErr},
+		{"uuid_unparse_upper", _uuid_unparse_upperSymbol != 0, _uuid_unparse_upperErr},
 		{"vprintf", _vprintf != nil, _vprintfErr},
 		{"vsnprintf", _vsnprintf != nil, _vsnprintfErr},
 		{"vsprintf", _vsprintf != nil, _vsprintfErr},
 		{"vsscanf", _vsscanf != nil, _vsscanfErr},
 	} {
+		if runtime.GOARCH == "amd64" && (tt.name == "modfl" || tt.name == "nanl") {
+			if tt.bound || tt.err == nil || !strings.Contains(tt.err.Error(), "long double") {
+				t.Errorf("%s bound=%t, error=%v", tt.name, tt.bound, tt.err)
+			}
+			continue
+		}
 		if err := SymbolError(tt.name); err != nil {
 			t.Errorf("%s lookup: %v", tt.name, err)
 		} else if !tt.bound || tt.err != nil {
@@ -99,5 +107,40 @@ func TestFunctionBuffers(t *testing.T) {
 	var integer [1]float64
 	if frac, err := TryModf(3.25, integer[:]); err != nil || frac != 0.25 || integer[0] != 3 {
 		t.Fatalf("modf returned %v, %v and wrote %v", frac, err, integer[0])
+	}
+}
+
+func TestLongDoubleABI(t *testing.T) {
+	if runtime.GOARCH == "amd64" {
+		if _acoslSymbol != 0 || _modfl != nil || _nanl != nil {
+			t.Fatal("bound incompatible x86 long double function")
+		}
+		if _, err := TryAcosl(1); err == nil {
+			t.Error("TryAcosl succeeded")
+		}
+		if _, err := TryModfl(3.25, make([]float64, 1)); err == nil {
+			t.Error("TryModfl succeeded")
+		}
+		if _, err := TryNanl(""); err == nil {
+			t.Error("TryNanl succeeded")
+		}
+		return
+	}
+	var integer [1]float64
+	if frac, err := TryModfl(3.25, integer[:]); err != nil || frac != 0.25 || integer[0] != 3 {
+		t.Fatalf("modfl returned %v, %v and wrote %v", frac, err, integer[0])
+	}
+}
+
+func TestUUIDArrayArguments(t *testing.T) {
+	src := [16]byte{1, 2, 3}
+	var dst [16]byte
+	Uuid_copy(&dst, src)
+	if dst != src || Uuid_compare(src, dst) != 0 || Uuid_is_null(dst) != 0 {
+		t.Fatalf("uuid_copy wrote %x", dst)
+	}
+	Uuid_clear(&dst)
+	if dst != [16]byte{} || Uuid_is_null(dst) == 0 {
+		t.Fatalf("uuid_clear wrote %x", dst)
 	}
 }

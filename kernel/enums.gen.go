@@ -13452,7 +13452,29 @@ func (e KHubLocalPowerStatusConstants) String() string {
 	}
 }
 
-type KHubPortIndicatorConstants uint
+type KHubPortIndicatorConstants uint32
+
+const (
+	KHubPortIndicatorAmber     KHubPortIndicatorConstants = 1
+	KHubPortIndicatorAutomatic KHubPortIndicatorConstants = 0
+	KHubPortIndicatorGreen     KHubPortIndicatorConstants = 2
+	KHubPortIndicatorOff       KHubPortIndicatorConstants = 3
+)
+
+func (e KHubPortIndicatorConstants) String() string {
+	switch e {
+	case KHubPortIndicatorAmber:
+		return "KHubPortIndicatorAmber"
+	case KHubPortIndicatorAutomatic:
+		return "KHubPortIndicatorAutomatic"
+	case KHubPortIndicatorGreen:
+		return "KHubPortIndicatorGreen"
+	case KHubPortIndicatorOff:
+		return "KHubPortIndicatorOff"
+	default:
+		return fmt.Sprintf("KHubPortIndicatorConstants(%d)", e)
+	}
+}
 
 type KHubSuperSpeedProtocolConstants uint32
 
@@ -16537,11 +16559,83 @@ func (e KIOEnet) String() string {
 	}
 }
 
-type KIOEthernetControllerAVBState uint
+type KIOEthernetControllerAVBState uint32
 
-type KIOEthernetControllerAVBStateEvent uint
+const (
+	KIOEthernetControllerAVBStateAVBEnabled      KIOEthernetControllerAVBState = 3
+	KIOEthernetControllerAVBStateActivated       KIOEthernetControllerAVBState = 1
+	KIOEthernetControllerAVBStateDisabled        KIOEthernetControllerAVBState = 0
+	KIOEthernetControllerAVBStateTimeSyncEnabled KIOEthernetControllerAVBState = 2
+)
 
-type KIOEthernetControllerAVBTimeSyncSupport uint
+func (e KIOEthernetControllerAVBState) String() string {
+	switch e {
+	case KIOEthernetControllerAVBStateAVBEnabled:
+		return "KIOEthernetControllerAVBStateAVBEnabled"
+	case KIOEthernetControllerAVBStateActivated:
+		return "KIOEthernetControllerAVBStateActivated"
+	case KIOEthernetControllerAVBStateDisabled:
+		return "KIOEthernetControllerAVBStateDisabled"
+	case KIOEthernetControllerAVBStateTimeSyncEnabled:
+		return "KIOEthernetControllerAVBStateTimeSyncEnabled"
+	default:
+		return fmt.Sprintf("KIOEthernetControllerAVBState(%d)", e)
+	}
+}
+
+type KIOEthernetControllerAVBStateEvent uint32
+
+const (
+	KIOEthernetControllerAVBStateEventDisable        KIOEthernetControllerAVBStateEvent = 0
+	KIOEthernetControllerAVBStateEventEnable         KIOEthernetControllerAVBStateEvent = 1
+	KIOEthernetControllerAVBStateEventStartStreaming KIOEthernetControllerAVBStateEvent = 4
+	KIOEthernetControllerAVBStateEventStartTimeSync  KIOEthernetControllerAVBStateEvent = 2
+	KIOEthernetControllerAVBStateEventStopStreaming  KIOEthernetControllerAVBStateEvent = 5
+	KIOEthernetControllerAVBStateEventStopTimeSync   KIOEthernetControllerAVBStateEvent = 3
+)
+
+func (e KIOEthernetControllerAVBStateEvent) String() string {
+	switch e {
+	case KIOEthernetControllerAVBStateEventDisable:
+		return "KIOEthernetControllerAVBStateEventDisable"
+	case KIOEthernetControllerAVBStateEventEnable:
+		return "KIOEthernetControllerAVBStateEventEnable"
+	case KIOEthernetControllerAVBStateEventStartStreaming:
+		return "KIOEthernetControllerAVBStateEventStartStreaming"
+	case KIOEthernetControllerAVBStateEventStartTimeSync:
+		return "KIOEthernetControllerAVBStateEventStartTimeSync"
+	case KIOEthernetControllerAVBStateEventStopStreaming:
+		return "KIOEthernetControllerAVBStateEventStopStreaming"
+	case KIOEthernetControllerAVBStateEventStopTimeSync:
+		return "KIOEthernetControllerAVBStateEventStopTimeSync"
+	default:
+		return fmt.Sprintf("KIOEthernetControllerAVBStateEvent(%d)", e)
+	}
+}
+
+type KIOEthernetControllerAVBTimeSyncSupport uint32
+
+const (
+	KIOEthernetControllerAVBTimeSyncSupportHardware  KIOEthernetControllerAVBTimeSyncSupport = 1
+	KIOEthernetControllerAVBTimeSyncSupportInterrupt KIOEthernetControllerAVBTimeSyncSupport = 2
+	KIOEthernetControllerAVBTimeSyncSupportNone      KIOEthernetControllerAVBTimeSyncSupport = 0
+	KIOEthernetControllerAVBTimeSyncSupportSoftware  KIOEthernetControllerAVBTimeSyncSupport = 3
+)
+
+func (e KIOEthernetControllerAVBTimeSyncSupport) String() string {
+	switch e {
+	case KIOEthernetControllerAVBTimeSyncSupportHardware:
+		return "KIOEthernetControllerAVBTimeSyncSupportHardware"
+	case KIOEthernetControllerAVBTimeSyncSupportInterrupt:
+		return "KIOEthernetControllerAVBTimeSyncSupportInterrupt"
+	case KIOEthernetControllerAVBTimeSyncSupportNone:
+		return "KIOEthernetControllerAVBTimeSyncSupportNone"
+	case KIOEthernetControllerAVBTimeSyncSupportSoftware:
+		return "KIOEthernetControllerAVBTimeSyncSupportSoftware"
+	default:
+		return fmt.Sprintf("KIOEthernetControllerAVBTimeSyncSupport(%d)", e)
+	}
+}
 
 type KIOEthernetWakeOn uint
 
@@ -19949,7 +20043,23 @@ func (e KIOPCIProbeOption) String() string {
 	}
 }
 
-type KIOPCIReset uint
+type KIOPCIReset uint32
+
+const (
+	KIOPCIResetHot  KIOPCIReset = 1
+	KIOPCIResetNone KIOPCIReset = 0
+)
+
+func (e KIOPCIReset) String() string {
+	switch e {
+	case KIOPCIResetHot:
+		return "KIOPCIResetHot"
+	case KIOPCIResetNone:
+		return "KIOPCIResetNone"
+	default:
+		return fmt.Sprintf("KIOPCIReset(%d)", e)
+	}
+}
 
 type KIOPCIStatus uint32
 
@@ -39674,7 +39784,29 @@ func (e Kmodesenseparameterheader10Longlba) String() string {
 	}
 }
 
-type Kpc uint
+type Kpc uint16
+
+const (
+	KPC_CAPTURED_PC     Kpc = 8
+	KPC_KERNEL_COUNTING Kpc = 2
+	KPC_KERNEL_PC       Kpc = 1
+	KPC_USER_COUNTING   Kpc = 4
+)
+
+func (e Kpc) String() string {
+	switch e {
+	case KPC_CAPTURED_PC:
+		return "KPC_CAPTURED_PC"
+	case KPC_KERNEL_COUNTING:
+		return "KPC_KERNEL_COUNTING"
+	case KPC_KERNEL_PC:
+		return "KPC_KERNEL_PC"
+	case KPC_USER_COUNTING:
+		return "KPC_USER_COUNTING"
+	default:
+		return fmt.Sprintf("Kpc(%d)", e)
+	}
+}
 
 type KreadCapacityProt uint
 

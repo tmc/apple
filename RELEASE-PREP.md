@@ -68,3 +68,36 @@ Whole-candidate qualification is still pending. Follow appledocs'
 `docs/macos26-release.md` for exact profile capture, generation, test and API
 commands and evidence requirements. Preserve historical `RELEASE.md` and all
 existing tags. Local preparation does not publish or push.
+
+## Kernel checks
+
+Run `scripts/kernel-gate.sh` from the clean candidate on Apple silicon with
+Xcode and Rosetta installed. It builds the main module, compiles test-only
+packages separately, and runs native kernel tests, race checks, UUID fuzzing
+and x86-64 tests under Rosetta. The `kernelsdk` test tag adds checks against
+the selected macOS SDK. These checks complement the generated arm64 layout
+tests. They cover C member widths and offsets, excluding bit fields, and
+check packing separately for the Mach out-of-line descriptor. The Go pointer
+in that descriptor requires stricter alignment than its C counterpart.
+
+The generated bindings use the LP64 user-space NFS and Mach-O layouts.
+Packed User64_msqid_ds members are byte arrays in native byte order.
+On amd64 use Try functions to handle unsupported long double calls.
+A successful symbol lookup alone does not establish ABI compatibility.
+
+For SDK 26B118 the generator proved 617 records. The SDK test covers 20
+additional records plus four that overlap the generated tests. Its Mach
+out-of-line descriptor check verifies the wire size and field offsets
+with the alignment exception above. The remaining 18 entries in the
+unproved list are outside the C record checks. One is the Go-only
+unavailableSymbolError. The following 17 represent C++ classes. Their Go
+declarations do not describe object storage and must not be used for
+by-value copies or allocations.
+
+- AVCCommandHandlerInfo, AVCSubunitInfo, IOATACommand, IOATAReg8,
+  IOATAReg16, IOATAReg32
+- IOFWAsyncPHYCommand, IOFWIsochChannel, IOFireWireAVCAsynchronousCommand,
+  IOFireWireBus, IOFireWireMultiIsochReceivePacket, IOFireWireSBP2ORB
+- IOFramebuffer, IOHIDEventService, IONotifier, OSIterator, OSMetaClassBase
+
+The generator separately excludes 19 opaque SDK types.

@@ -15676,16 +15676,16 @@ func Truncl(arg0 float64) float64 {
 	return result
 }
 
-var _uuid_clear func(uu *[16]byte)
+var _uuid_clearSymbol uintptr
 var _uuid_clearErr error
 
 // TryUuid_clear is like [Uuid_clear] but returns an error
 // instead of panicking if uuid_clear is unavailable at run time.
 func TryUuid_clear(uu *[16]byte) error {
-	if _uuid_clear == nil {
+	if _uuid_clearSymbol == 0 {
 		return symbolCallError("uuid_clear", "10.4", _uuid_clearErr)
 	}
-	_uuid_clear(uu)
+	appleffi.Call1(_uuid_clearSymbol, uintptr(unsafe.Pointer(uu)))
 	return nil
 }
 
@@ -15703,16 +15703,17 @@ func Uuid_clear(uu *[16]byte) {
 	}
 }
 
-var _uuid_compare func(uu1 *[16]byte, uu2 *[16]byte) int32
+var _uuid_compareSymbol uintptr
 var _uuid_compareErr error
 
 // TryUuid_compare is like [Uuid_compare] but returns an error
 // instead of panicking if uuid_compare is unavailable at run time.
 func TryUuid_compare(uu1 [16]byte, uu2 [16]byte) (int32, error) {
-	if _uuid_compare == nil {
+	if _uuid_compareSymbol == 0 {
 		return 0, symbolCallError("uuid_compare", "10.4", _uuid_compareErr)
 	}
-	return _uuid_compare(&uu1, &uu2), nil
+	_r1 := appleffi.Call2(_uuid_compareSymbol, uintptr(unsafe.Pointer(&uu1)), uintptr(unsafe.Pointer(&uu2)))
+	return int32(_r1), nil
 }
 
 // Uuid_compare.
@@ -15731,16 +15732,16 @@ func Uuid_compare(uu1 [16]byte, uu2 [16]byte) int32 {
 	return result
 }
 
-var _uuid_copy func(dst *[16]byte, src *[16]byte)
+var _uuid_copySymbol uintptr
 var _uuid_copyErr error
 
 // TryUuid_copy is like [Uuid_copy] but returns an error
 // instead of panicking if uuid_copy is unavailable at run time.
 func TryUuid_copy(dst *[16]byte, src [16]byte) error {
-	if _uuid_copy == nil {
+	if _uuid_copySymbol == 0 {
 		return symbolCallError("uuid_copy", "10.4", _uuid_copyErr)
 	}
-	_uuid_copy(dst, &src)
+	appleffi.Call2(_uuid_copySymbol, uintptr(unsafe.Pointer(dst)), uintptr(unsafe.Pointer(&src)))
 	return nil
 }
 
@@ -15758,16 +15759,16 @@ func Uuid_copy(dst *[16]byte, src [16]byte) {
 	}
 }
 
-var _uuid_generate func(out *[16]byte)
+var _uuid_generateSymbol uintptr
 var _uuid_generateErr error
 
 // TryUuid_generate is like [Uuid_generate] but returns an error
 // instead of panicking if uuid_generate is unavailable at run time.
 func TryUuid_generate(out *[16]byte) error {
-	if _uuid_generate == nil {
+	if _uuid_generateSymbol == 0 {
 		return symbolCallError("uuid_generate", "10.4", _uuid_generateErr)
 	}
-	_uuid_generate(out)
+	appleffi.Call1(_uuid_generateSymbol, uintptr(unsafe.Pointer(out)))
 	return nil
 }
 
@@ -15785,16 +15786,16 @@ func Uuid_generate(out *[16]byte) {
 	}
 }
 
-var _uuid_generate_random func(out *[16]byte)
+var _uuid_generate_randomSymbol uintptr
 var _uuid_generate_randomErr error
 
 // TryUuid_generate_random is like [Uuid_generate_random] but returns an error
 // instead of panicking if uuid_generate_random is unavailable at run time.
 func TryUuid_generate_random(out *[16]byte) error {
-	if _uuid_generate_random == nil {
+	if _uuid_generate_randomSymbol == 0 {
 		return symbolCallError("uuid_generate_random", "10.4", _uuid_generate_randomErr)
 	}
-	_uuid_generate_random(out)
+	appleffi.Call1(_uuid_generate_randomSymbol, uintptr(unsafe.Pointer(out)))
 	return nil
 }
 
@@ -15812,16 +15813,16 @@ func Uuid_generate_random(out *[16]byte) {
 	}
 }
 
-var _uuid_generate_time func(out *[16]byte)
+var _uuid_generate_timeSymbol uintptr
 var _uuid_generate_timeErr error
 
 // TryUuid_generate_time is like [Uuid_generate_time] but returns an error
 // instead of panicking if uuid_generate_time is unavailable at run time.
 func TryUuid_generate_time(out *[16]byte) error {
-	if _uuid_generate_time == nil {
+	if _uuid_generate_timeSymbol == 0 {
 		return symbolCallError("uuid_generate_time", "10.4", _uuid_generate_timeErr)
 	}
-	_uuid_generate_time(out)
+	appleffi.Call1(_uuid_generate_timeSymbol, uintptr(unsafe.Pointer(out)))
 	return nil
 }
 
@@ -15839,16 +15840,17 @@ func Uuid_generate_time(out *[16]byte) {
 	}
 }
 
-var _uuid_is_null func(uu *[16]byte) int32
+var _uuid_is_nullSymbol uintptr
 var _uuid_is_nullErr error
 
 // TryUuid_is_null is like [Uuid_is_null] but returns an error
 // instead of panicking if uuid_is_null is unavailable at run time.
 func TryUuid_is_null(uu [16]byte) (int32, error) {
-	if _uuid_is_null == nil {
+	if _uuid_is_nullSymbol == 0 {
 		return 0, symbolCallError("uuid_is_null", "10.4", _uuid_is_nullErr)
 	}
-	return _uuid_is_null(&uu), nil
+	_r1 := appleffi.Call1(_uuid_is_nullSymbol, uintptr(unsafe.Pointer(&uu)))
+	return int32(_r1), nil
 }
 
 // Uuid_is_null.
@@ -15867,16 +15869,17 @@ func Uuid_is_null(uu [16]byte) int32 {
 	return result
 }
 
-var _uuid_parse func(in *Uuid_string_t, uu *[16]byte) int32
+var _uuid_parseSymbol uintptr
 var _uuid_parseErr error
 
 // TryUuid_parse is like [Uuid_parse] but returns an error
 // instead of panicking if uuid_parse is unavailable at run time.
 func TryUuid_parse(in Uuid_string_t, uu *[16]byte) (int32, error) {
-	if _uuid_parse == nil {
+	if _uuid_parseSymbol == 0 {
 		return 0, symbolCallError("uuid_parse", "10.4", _uuid_parseErr)
 	}
-	return _uuid_parse(&in, uu), nil
+	_r1 := appleffi.Call2(_uuid_parseSymbol, uintptr(unsafe.Pointer(&in)), uintptr(unsafe.Pointer(uu)))
+	return int32(_r1), nil
 }
 
 // Uuid_parse.
@@ -15895,16 +15898,16 @@ func Uuid_parse(in Uuid_string_t, uu *[16]byte) int32 {
 	return result
 }
 
-var _uuid_unparse func(uu *[16]byte, out *Uuid_string_t)
+var _uuid_unparseSymbol uintptr
 var _uuid_unparseErr error
 
 // TryUuid_unparse is like [Uuid_unparse] but returns an error
 // instead of panicking if uuid_unparse is unavailable at run time.
 func TryUuid_unparse(uu [16]byte, out *Uuid_string_t) error {
-	if _uuid_unparse == nil {
+	if _uuid_unparseSymbol == 0 {
 		return symbolCallError("uuid_unparse", "10.4", _uuid_unparseErr)
 	}
-	_uuid_unparse(&uu, out)
+	appleffi.Call2(_uuid_unparseSymbol, uintptr(unsafe.Pointer(&uu)), uintptr(unsafe.Pointer(out)))
 	return nil
 }
 
@@ -15922,16 +15925,16 @@ func Uuid_unparse(uu [16]byte, out *Uuid_string_t) {
 	}
 }
 
-var _uuid_unparse_lower func(uu *[16]byte, out *Uuid_string_t)
+var _uuid_unparse_lowerSymbol uintptr
 var _uuid_unparse_lowerErr error
 
 // TryUuid_unparse_lower is like [Uuid_unparse_lower] but returns an error
 // instead of panicking if uuid_unparse_lower is unavailable at run time.
 func TryUuid_unparse_lower(uu [16]byte, out *Uuid_string_t) error {
-	if _uuid_unparse_lower == nil {
+	if _uuid_unparse_lowerSymbol == 0 {
 		return symbolCallError("uuid_unparse_lower", "10.4", _uuid_unparse_lowerErr)
 	}
-	_uuid_unparse_lower(&uu, out)
+	appleffi.Call2(_uuid_unparse_lowerSymbol, uintptr(unsafe.Pointer(&uu)), uintptr(unsafe.Pointer(out)))
 	return nil
 }
 
@@ -15949,16 +15952,16 @@ func Uuid_unparse_lower(uu [16]byte, out *Uuid_string_t) {
 	}
 }
 
-var _uuid_unparse_upper func(uu *[16]byte, out *Uuid_string_t)
+var _uuid_unparse_upperSymbol uintptr
 var _uuid_unparse_upperErr error
 
 // TryUuid_unparse_upper is like [Uuid_unparse_upper] but returns an error
 // instead of panicking if uuid_unparse_upper is unavailable at run time.
 func TryUuid_unparse_upper(uu [16]byte, out *Uuid_string_t) error {
-	if _uuid_unparse_upper == nil {
+	if _uuid_unparse_upperSymbol == 0 {
 		return symbolCallError("uuid_unparse_upper", "10.4", _uuid_unparse_upperErr)
 	}
-	_uuid_unparse_upper(&uu, out)
+	appleffi.Call2(_uuid_unparse_upperSymbol, uintptr(unsafe.Pointer(&uu)), uintptr(unsafe.Pointer(out)))
 	return nil
 }
 
@@ -16865,35 +16868,71 @@ func init() {
 	registerSymbol(&_acosfSymbol, &_acosfErr, frameworkHandle, "acosf", "10.10")
 	registerSymbol(&_acoshSymbol, &_acoshErr, frameworkHandle, "acosh", "10.10")
 	registerSymbol(&_acoshfSymbol, &_acoshfErr, frameworkHandle, "acoshf", "10.10")
-	registerSymbol(&_acoshlSymbol, &_acoshlErr, frameworkHandle, "acoshl", "10.10")
-	registerSymbol(&_acoslSymbol, &_acoslErr, frameworkHandle, "acosl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_acoshlErr = fmt.Errorf("kernel: acoshl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_acoshlSymbol, &_acoshlErr, frameworkHandle, "acoshl", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_acoslErr = fmt.Errorf("kernel: acosl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_acoslSymbol, &_acoslErr, frameworkHandle, "acosl", "10.10")
+	}
 	registerSymbol(&_act_get_stateSymbol, &_act_get_stateErr, frameworkHandle, "act_get_state", "10.0")
 	registerSymbol(&_act_set_stateSymbol, &_act_set_stateErr, frameworkHandle, "act_set_state", "10.0")
 	registerSymbol(&_asinSymbol, &_asinErr, frameworkHandle, "asin", "10.10")
 	registerSymbol(&_asinfSymbol, &_asinfErr, frameworkHandle, "asinf", "10.10")
 	registerSymbol(&_asinhSymbol, &_asinhErr, frameworkHandle, "asinh", "10.10")
 	registerSymbol(&_asinhfSymbol, &_asinhfErr, frameworkHandle, "asinhf", "10.10")
-	registerSymbol(&_asinhlSymbol, &_asinhlErr, frameworkHandle, "asinhl", "10.10")
-	registerSymbol(&_asinlSymbol, &_asinlErr, frameworkHandle, "asinl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_asinhlErr = fmt.Errorf("kernel: asinhl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_asinhlSymbol, &_asinhlErr, frameworkHandle, "asinhl", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_asinlErr = fmt.Errorf("kernel: asinl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_asinlSymbol, &_asinlErr, frameworkHandle, "asinl", "10.10")
+	}
 	registerSymbol(&_atanSymbol, &_atanErr, frameworkHandle, "atan", "10.10")
 	registerSymbol(&_atan2Symbol, &_atan2Err, frameworkHandle, "atan2", "10.10")
 	registerSymbol(&_atan2fSymbol, &_atan2fErr, frameworkHandle, "atan2f", "10.10")
-	registerSymbol(&_atan2lSymbol, &_atan2lErr, frameworkHandle, "atan2l", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_atan2lErr = fmt.Errorf("kernel: atan2l requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_atan2lSymbol, &_atan2lErr, frameworkHandle, "atan2l", "10.10")
+	}
 	registerSymbol(&_atanfSymbol, &_atanfErr, frameworkHandle, "atanf", "10.10")
 	registerSymbol(&_atanhSymbol, &_atanhErr, frameworkHandle, "atanh", "10.10")
 	registerSymbol(&_atanhfSymbol, &_atanhfErr, frameworkHandle, "atanhf", "10.10")
-	registerSymbol(&_atanhlSymbol, &_atanhlErr, frameworkHandle, "atanhl", "10.10")
-	registerSymbol(&_atanlSymbol, &_atanlErr, frameworkHandle, "atanl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_atanhlErr = fmt.Errorf("kernel: atanhl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_atanhlSymbol, &_atanhlErr, frameworkHandle, "atanhl", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_atanlErr = fmt.Errorf("kernel: atanl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_atanlSymbol, &_atanlErr, frameworkHandle, "atanl", "10.10")
+	}
 	registerSymbol(&_backtraceSymbol, &_backtraceErr, frameworkHandle, "backtrace", "10.12")
 	registerSymbol(&_bcmpSymbol, &_bcmpErr, frameworkHandle, "bcmp", "10.0")
 	registerSymbol(&_bcopySymbol, &_bcopyErr, frameworkHandle, "bcopy", "10.0")
 	registerSymbol(&_bzeroSymbol, &_bzeroErr, frameworkHandle, "bzero", "10.0")
 	registerSymbol(&_cbrtSymbol, &_cbrtErr, frameworkHandle, "cbrt", "10.10")
 	registerSymbol(&_cbrtfSymbol, &_cbrtfErr, frameworkHandle, "cbrtf", "10.10")
-	registerSymbol(&_cbrtlSymbol, &_cbrtlErr, frameworkHandle, "cbrtl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_cbrtlErr = fmt.Errorf("kernel: cbrtl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_cbrtlSymbol, &_cbrtlErr, frameworkHandle, "cbrtl", "10.10")
+	}
 	registerSymbol(&_ceilSymbol, &_ceilErr, frameworkHandle, "ceil", "10.10")
 	registerSymbol(&_ceilfSymbol, &_ceilfErr, frameworkHandle, "ceilf", "10.10")
-	registerSymbol(&_ceillSymbol, &_ceillErr, frameworkHandle, "ceill", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_ceillErr = fmt.Errorf("kernel: ceill requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_ceillSymbol, &_ceillErr, frameworkHandle, "ceill", "10.10")
+	}
 	registerFunc(&_clock_alarm, &_clock_alarmErr, frameworkHandle, "clock_alarm", "10.0")
 	registerFunc(&_clock_alarm_reply, &_clock_alarm_replyErr, frameworkHandle, "clock_alarm_reply", "10.0")
 	registerSymbol(&_clock_get_attributesSymbol, &_clock_get_attributesErr, frameworkHandle, "clock_get_attributes", "10.0")
@@ -16903,60 +16942,124 @@ func init() {
 	registerSymbol(&_clock_sleep_trapSymbol, &_clock_sleep_trapErr, frameworkHandle, "clock_sleep_trap", "")
 	registerSymbol(&_copysignSymbol, &_copysignErr, frameworkHandle, "copysign", "10.10")
 	registerSymbol(&_copysignfSymbol, &_copysignfErr, frameworkHandle, "copysignf", "10.10")
-	registerSymbol(&_copysignlSymbol, &_copysignlErr, frameworkHandle, "copysignl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_copysignlErr = fmt.Errorf("kernel: copysignl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_copysignlSymbol, &_copysignlErr, frameworkHandle, "copysignl", "10.10")
+	}
 	registerSymbol(&_cosSymbol, &_cosErr, frameworkHandle, "cos", "10.10")
 	registerSymbol(&_cosfSymbol, &_cosfErr, frameworkHandle, "cosf", "10.10")
 	registerSymbol(&_coshSymbol, &_coshErr, frameworkHandle, "cosh", "10.10")
 	registerSymbol(&_coshfSymbol, &_coshfErr, frameworkHandle, "coshf", "10.10")
-	registerSymbol(&_coshlSymbol, &_coshlErr, frameworkHandle, "coshl", "10.10")
-	registerSymbol(&_coslSymbol, &_coslErr, frameworkHandle, "cosl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_coshlErr = fmt.Errorf("kernel: coshl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_coshlSymbol, &_coshlErr, frameworkHandle, "coshl", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_coslErr = fmt.Errorf("kernel: cosl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_coslSymbol, &_coslErr, frameworkHandle, "cosl", "10.10")
+	}
 	registerSymbol(&_debug_control_port_for_pidSymbol, &_debug_control_port_for_pidErr, frameworkHandle, "debug_control_port_for_pid", "")
 	registerSymbol(&_erfSymbol, &_erfErr, frameworkHandle, "erf", "10.10")
 	registerSymbol(&_erfcSymbol, &_erfcErr, frameworkHandle, "erfc", "10.10")
 	registerSymbol(&_erfcfSymbol, &_erfcfErr, frameworkHandle, "erfcf", "10.10")
-	registerSymbol(&_erfclSymbol, &_erfclErr, frameworkHandle, "erfcl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_erfclErr = fmt.Errorf("kernel: erfcl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_erfclSymbol, &_erfclErr, frameworkHandle, "erfcl", "10.10")
+	}
 	registerSymbol(&_erffSymbol, &_erffErr, frameworkHandle, "erff", "10.10")
-	registerSymbol(&_erflSymbol, &_erflErr, frameworkHandle, "erfl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_erflErr = fmt.Errorf("kernel: erfl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_erflSymbol, &_erflErr, frameworkHandle, "erfl", "10.10")
+	}
 	registerSymbol(&_etap_trace_threadSymbol, &_etap_trace_threadErr, frameworkHandle, "etap_trace_thread", "10.0")
 	registerSymbol(&_exc_serverSymbol, &_exc_serverErr, frameworkHandle, "exc_server", "10.0")
 	registerSymbol(&_exc_server_routineSymbol, &_exc_server_routineErr, frameworkHandle, "exc_server_routine", "10.0")
 	registerSymbol(&_expSymbol, &_expErr, frameworkHandle, "exp", "10.10")
 	registerSymbol(&_exp2Symbol, &_exp2Err, frameworkHandle, "exp2", "10.10")
 	registerSymbol(&_exp2fSymbol, &_exp2fErr, frameworkHandle, "exp2f", "10.10")
-	registerSymbol(&_exp2lSymbol, &_exp2lErr, frameworkHandle, "exp2l", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_exp2lErr = fmt.Errorf("kernel: exp2l requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_exp2lSymbol, &_exp2lErr, frameworkHandle, "exp2l", "10.10")
+	}
 	registerSymbol(&_expfSymbol, &_expfErr, frameworkHandle, "expf", "10.9")
-	registerSymbol(&_explSymbol, &_explErr, frameworkHandle, "expl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_explErr = fmt.Errorf("kernel: expl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_explSymbol, &_explErr, frameworkHandle, "expl", "10.10")
+	}
 	registerSymbol(&_expm1Symbol, &_expm1Err, frameworkHandle, "expm1", "10.10")
 	registerSymbol(&_expm1fSymbol, &_expm1fErr, frameworkHandle, "expm1f", "10.10")
-	registerSymbol(&_expm1lSymbol, &_expm1lErr, frameworkHandle, "expm1l", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_expm1lErr = fmt.Errorf("kernel: expm1l requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_expm1lSymbol, &_expm1lErr, frameworkHandle, "expm1l", "10.10")
+	}
 	registerSymbol(&_fabsSymbol, &_fabsErr, frameworkHandle, "fabs", "10.10")
 	registerSymbol(&_fabsfSymbol, &_fabsfErr, frameworkHandle, "fabsf", "10.10")
-	registerSymbol(&_fabslSymbol, &_fabslErr, frameworkHandle, "fabsl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_fabslErr = fmt.Errorf("kernel: fabsl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_fabslSymbol, &_fabslErr, frameworkHandle, "fabsl", "10.10")
+	}
 	registerSymbol(&_fdimSymbol, &_fdimErr, frameworkHandle, "fdim", "10.10")
 	registerSymbol(&_fdimfSymbol, &_fdimfErr, frameworkHandle, "fdimf", "10.10")
-	registerSymbol(&_fdimlSymbol, &_fdimlErr, frameworkHandle, "fdiml", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_fdimlErr = fmt.Errorf("kernel: fdiml requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_fdimlSymbol, &_fdimlErr, frameworkHandle, "fdiml", "10.10")
+	}
 	registerSymbol(&_ffsSymbol, &_ffsErr, frameworkHandle, "ffs", "10.0")
 	registerSymbol(&_ffsllSymbol, &_ffsllErr, frameworkHandle, "ffsll", "10.13")
 	registerSymbol(&_floorSymbol, &_floorErr, frameworkHandle, "floor", "10.10")
 	registerSymbol(&_floorfSymbol, &_floorfErr, frameworkHandle, "floorf", "10.10")
-	registerSymbol(&_floorlSymbol, &_floorlErr, frameworkHandle, "floorl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_floorlErr = fmt.Errorf("kernel: floorl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_floorlSymbol, &_floorlErr, frameworkHandle, "floorl", "10.10")
+	}
 	registerSymbol(&_flsSymbol, &_flsErr, frameworkHandle, "fls", "10.13")
 	registerSymbol(&_flsllSymbol, &_flsllErr, frameworkHandle, "flsll", "10.13")
 	registerSymbol(&_fmaSymbol, &_fmaErr, frameworkHandle, "fma", "10.10")
 	registerSymbol(&_fmafSymbol, &_fmafErr, frameworkHandle, "fmaf", "10.10")
-	registerSymbol(&_fmalSymbol, &_fmalErr, frameworkHandle, "fmal", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_fmalErr = fmt.Errorf("kernel: fmal requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_fmalSymbol, &_fmalErr, frameworkHandle, "fmal", "10.10")
+	}
 	registerSymbol(&_fmaxSymbol, &_fmaxErr, frameworkHandle, "fmax", "10.10")
 	registerSymbol(&_fmaxfSymbol, &_fmaxfErr, frameworkHandle, "fmaxf", "10.10")
-	registerSymbol(&_fmaxlSymbol, &_fmaxlErr, frameworkHandle, "fmaxl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_fmaxlErr = fmt.Errorf("kernel: fmaxl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_fmaxlSymbol, &_fmaxlErr, frameworkHandle, "fmaxl", "10.10")
+	}
 	registerSymbol(&_fminSymbol, &_fminErr, frameworkHandle, "fmin", "10.10")
 	registerSymbol(&_fminfSymbol, &_fminfErr, frameworkHandle, "fminf", "10.10")
-	registerSymbol(&_fminlSymbol, &_fminlErr, frameworkHandle, "fminl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_fminlErr = fmt.Errorf("kernel: fminl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_fminlSymbol, &_fminlErr, frameworkHandle, "fminl", "10.10")
+	}
 	registerSymbol(&_fmodSymbol, &_fmodErr, frameworkHandle, "fmod", "10.10")
 	registerSymbol(&_fmodfSymbol, &_fmodfErr, frameworkHandle, "fmodf", "10.10")
-	registerSymbol(&_fmodlSymbol, &_fmodlErr, frameworkHandle, "fmodl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_fmodlErr = fmt.Errorf("kernel: fmodl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_fmodlSymbol, &_fmodlErr, frameworkHandle, "fmodl", "10.10")
+	}
 	registerSymbol(&_frexpSymbol, &_frexpErr, frameworkHandle, "frexp", "10.10")
 	registerSymbol(&_frexpfSymbol, &_frexpfErr, frameworkHandle, "frexpf", "10.10")
-	registerSymbol(&_frexplSymbol, &_frexplErr, frameworkHandle, "frexpl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_frexplErr = fmt.Errorf("kernel: frexpl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_frexplSymbol, &_frexplErr, frameworkHandle, "frexpl", "10.10")
+	}
 	registerFunc(&_host_create_mach_voucher, &_host_create_mach_voucherErr, frameworkHandle, "host_create_mach_voucher", "10.10")
 	registerFunc(&_host_create_mach_voucher_trap, &_host_create_mach_voucher_trapErr, frameworkHandle, "host_create_mach_voucher_trap", "")
 	registerSymbol(&_host_default_memory_managerSymbol, &_host_default_memory_managerErr, frameworkHandle, "host_default_memory_manager", "10.0")
@@ -16994,10 +17097,18 @@ func init() {
 	registerSymbol(&_host_virtual_physical_table_infoSymbol, &_host_virtual_physical_table_infoErr, frameworkHandle, "host_virtual_physical_table_info", "10.0")
 	registerSymbol(&_hypotSymbol, &_hypotErr, frameworkHandle, "hypot", "10.10")
 	registerSymbol(&_hypotfSymbol, &_hypotfErr, frameworkHandle, "hypotf", "10.10")
-	registerSymbol(&_hypotlSymbol, &_hypotlErr, frameworkHandle, "hypotl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_hypotlErr = fmt.Errorf("kernel: hypotl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_hypotlSymbol, &_hypotlErr, frameworkHandle, "hypotl", "10.10")
+	}
 	registerSymbol(&_ilogbSymbol, &_ilogbErr, frameworkHandle, "ilogb", "10.10")
 	registerSymbol(&_ilogbfSymbol, &_ilogbfErr, frameworkHandle, "ilogbf", "10.10")
-	registerSymbol(&_ilogblSymbol, &_ilogblErr, frameworkHandle, "ilogbl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_ilogblErr = fmt.Errorf("kernel: ilogbl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_ilogblSymbol, &_ilogblErr, frameworkHandle, "ilogbl", "10.10")
+	}
 	registerFunc(&_inet_aton, &_inet_atonErr, frameworkHandle, "inet_aton", "10.9")
 	registerSymbol(&_inet_ntopSymbol, &_inet_ntopErr, frameworkHandle, "inet_ntop", "10.4")
 	registerSymbol(&_insqueSymbol, &_insqueErr, frameworkHandle, "insque", "10.0")
@@ -17018,38 +17129,82 @@ func init() {
 	registerSymbol(&_kqueueSymbol, &_kqueueErr, frameworkHandle, "kqueue", "")
 	registerSymbol(&_ldexpSymbol, &_ldexpErr, frameworkHandle, "ldexp", "10.10")
 	registerSymbol(&_ldexpfSymbol, &_ldexpfErr, frameworkHandle, "ldexpf", "10.10")
-	registerSymbol(&_ldexplSymbol, &_ldexplErr, frameworkHandle, "ldexpl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_ldexplErr = fmt.Errorf("kernel: ldexpl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_ldexplSymbol, &_ldexplErr, frameworkHandle, "ldexpl", "10.10")
+	}
 	registerSymbol(&_lgammaSymbol, &_lgammaErr, frameworkHandle, "lgamma", "10.10")
 	registerSymbol(&_lgammafSymbol, &_lgammafErr, frameworkHandle, "lgammaf", "10.10")
-	registerSymbol(&_lgammalSymbol, &_lgammalErr, frameworkHandle, "lgammal", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_lgammalErr = fmt.Errorf("kernel: lgammal requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_lgammalSymbol, &_lgammalErr, frameworkHandle, "lgammal", "10.10")
+	}
 	registerSymbol(&_llrintSymbol, &_llrintErr, frameworkHandle, "llrint", "10.10")
 	registerSymbol(&_llrintfSymbol, &_llrintfErr, frameworkHandle, "llrintf", "10.10")
-	registerSymbol(&_llrintlSymbol, &_llrintlErr, frameworkHandle, "llrintl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_llrintlErr = fmt.Errorf("kernel: llrintl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_llrintlSymbol, &_llrintlErr, frameworkHandle, "llrintl", "10.10")
+	}
 	registerSymbol(&_llroundSymbol, &_llroundErr, frameworkHandle, "llround", "10.10")
 	registerSymbol(&_llroundfSymbol, &_llroundfErr, frameworkHandle, "llroundf", "10.10")
-	registerSymbol(&_llroundlSymbol, &_llroundlErr, frameworkHandle, "llroundl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_llroundlErr = fmt.Errorf("kernel: llroundl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_llroundlSymbol, &_llroundlErr, frameworkHandle, "llroundl", "10.10")
+	}
 	registerSymbol(&_lock_set_createSymbol, &_lock_set_createErr, frameworkHandle, "lock_set_create", "10.0")
 	registerSymbol(&_lock_set_destroySymbol, &_lock_set_destroyErr, frameworkHandle, "lock_set_destroy", "10.0")
 	registerSymbol(&_log10Symbol, &_log10Err, frameworkHandle, "log10", "10.10")
 	registerSymbol(&_log10fSymbol, &_log10fErr, frameworkHandle, "log10f", "10.9")
-	registerSymbol(&_log10lSymbol, &_log10lErr, frameworkHandle, "log10l", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_log10lErr = fmt.Errorf("kernel: log10l requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_log10lSymbol, &_log10lErr, frameworkHandle, "log10l", "10.10")
+	}
 	registerSymbol(&_log1pSymbol, &_log1pErr, frameworkHandle, "log1p", "10.10")
 	registerSymbol(&_log1pfSymbol, &_log1pfErr, frameworkHandle, "log1pf", "10.10")
-	registerSymbol(&_log1plSymbol, &_log1plErr, frameworkHandle, "log1pl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_log1plErr = fmt.Errorf("kernel: log1pl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_log1plSymbol, &_log1plErr, frameworkHandle, "log1pl", "10.10")
+	}
 	registerSymbol(&_log2Symbol, &_log2Err, frameworkHandle, "log2", "10.10")
 	registerSymbol(&_log2fSymbol, &_log2fErr, frameworkHandle, "log2f", "10.10")
-	registerSymbol(&_log2lSymbol, &_log2lErr, frameworkHandle, "log2l", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_log2lErr = fmt.Errorf("kernel: log2l requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_log2lSymbol, &_log2lErr, frameworkHandle, "log2l", "10.10")
+	}
 	registerSymbol(&_logbSymbol, &_logbErr, frameworkHandle, "logb", "10.10")
 	registerSymbol(&_logbfSymbol, &_logbfErr, frameworkHandle, "logbf", "10.10")
-	registerSymbol(&_logblSymbol, &_logblErr, frameworkHandle, "logbl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_logblErr = fmt.Errorf("kernel: logbl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_logblSymbol, &_logblErr, frameworkHandle, "logbl", "10.10")
+	}
 	registerSymbol(&_logfSymbol, &_logfErr, frameworkHandle, "logf", "10.9")
-	registerSymbol(&_loglSymbol, &_loglErr, frameworkHandle, "logl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_loglErr = fmt.Errorf("kernel: logl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_loglSymbol, &_loglErr, frameworkHandle, "logl", "10.10")
+	}
 	registerSymbol(&_lrintSymbol, &_lrintErr, frameworkHandle, "lrint", "10.10")
 	registerSymbol(&_lrintfSymbol, &_lrintfErr, frameworkHandle, "lrintf", "10.10")
-	registerSymbol(&_lrintlSymbol, &_lrintlErr, frameworkHandle, "lrintl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_lrintlErr = fmt.Errorf("kernel: lrintl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_lrintlSymbol, &_lrintlErr, frameworkHandle, "lrintl", "10.10")
+	}
 	registerSymbol(&_lroundSymbol, &_lroundErr, frameworkHandle, "lround", "10.10")
 	registerSymbol(&_lroundfSymbol, &_lroundfErr, frameworkHandle, "lroundf", "10.10")
-	registerSymbol(&_lroundlSymbol, &_lroundlErr, frameworkHandle, "lroundl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_lroundlErr = fmt.Errorf("kernel: lroundl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_lroundlSymbol, &_lroundlErr, frameworkHandle, "lroundl", "10.10")
+	}
 	registerSymbol(&_mach_absolute_timeSymbol, &_mach_absolute_timeErr, frameworkHandle, "mach_absolute_time", "10.0")
 	registerSymbol(&_mach_approximate_timeSymbol, &_mach_approximate_timeErr, frameworkHandle, "mach_approximate_time", "10.10")
 	registerSymbol(&_mach_continuous_approximate_timeSymbol, &_mach_continuous_approximate_timeErr, frameworkHandle, "mach_continuous_approximate_time", "10.12")
@@ -17170,19 +17325,47 @@ func init() {
 	registerFunc(&_mig_strncpy_zerofill, &_mig_strncpy_zerofillErr, frameworkHandle, "mig_strncpy_zerofill", "10.12")
 	registerFunc(&_modf, &_modfErr, frameworkHandle, "modf", "10.10")
 	registerFunc(&_modff, &_modffErr, frameworkHandle, "modff", "10.10")
-	registerFunc(&_modfl, &_modflErr, frameworkHandle, "modfl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_modflErr = fmt.Errorf("kernel: modfl requires unsupported x86 long double ABI")
+	} else {
+		registerFunc(&_modfl, &_modflErr, frameworkHandle, "modfl", "10.10")
+	}
 	registerFunc(&_nan, &_nanErr, frameworkHandle, "nan", "10.10")
 	registerFunc(&_nanf, &_nanfErr, frameworkHandle, "nanf", "10.10")
-	registerFunc(&_nanl, &_nanlErr, frameworkHandle, "nanl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_nanlErr = fmt.Errorf("kernel: nanl requires unsupported x86 long double ABI")
+	} else {
+		registerFunc(&_nanl, &_nanlErr, frameworkHandle, "nanl", "10.10")
+	}
 	registerSymbol(&_nearbyintSymbol, &_nearbyintErr, frameworkHandle, "nearbyint", "10.10")
 	registerSymbol(&_nearbyintfSymbol, &_nearbyintfErr, frameworkHandle, "nearbyintf", "10.10")
-	registerSymbol(&_nearbyintlSymbol, &_nearbyintlErr, frameworkHandle, "nearbyintl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_nearbyintlErr = fmt.Errorf("kernel: nearbyintl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_nearbyintlSymbol, &_nearbyintlErr, frameworkHandle, "nearbyintl", "10.10")
+	}
 	registerSymbol(&_nextafterSymbol, &_nextafterErr, frameworkHandle, "nextafter", "10.10")
 	registerSymbol(&_nextafterfSymbol, &_nextafterfErr, frameworkHandle, "nextafterf", "10.10")
-	registerSymbol(&_nextafterlSymbol, &_nextafterlErr, frameworkHandle, "nextafterl", "10.10")
-	registerSymbol(&_nexttowardSymbol, &_nexttowardErr, frameworkHandle, "nexttoward", "10.10")
-	registerSymbol(&_nexttowardfSymbol, &_nexttowardfErr, frameworkHandle, "nexttowardf", "10.10")
-	registerSymbol(&_nexttowardlSymbol, &_nexttowardlErr, frameworkHandle, "nexttowardl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_nextafterlErr = fmt.Errorf("kernel: nextafterl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_nextafterlSymbol, &_nextafterlErr, frameworkHandle, "nextafterl", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_nexttowardErr = fmt.Errorf("kernel: nexttoward requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_nexttowardSymbol, &_nexttowardErr, frameworkHandle, "nexttoward", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_nexttowardfErr = fmt.Errorf("kernel: nexttowardf requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_nexttowardfSymbol, &_nexttowardfErr, frameworkHandle, "nexttowardf", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_nexttowardlErr = fmt.Errorf("kernel: nexttowardl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_nexttowardlSymbol, &_nexttowardlErr, frameworkHandle, "nexttowardl", "10.10")
+	}
 	registerSymbol(&_nfsclntSymbol, &_nfsclntErr, frameworkHandle, "nfsclnt", "13.0")
 	registerFunc(&_os_log_create, &_os_log_createErr, frameworkHandle, "os_log_create", "10.12")
 	registerSymbol(&_os_releaseSymbol, &_os_releaseErr, frameworkHandle, "os_release", "10.12")
@@ -17190,7 +17373,11 @@ func init() {
 	registerSymbol(&_pid_for_taskSymbol, &_pid_for_taskErr, frameworkHandle, "pid_for_task", "")
 	registerSymbol(&_powSymbol, &_powErr, frameworkHandle, "pow", "10.10")
 	registerSymbol(&_powfSymbol, &_powfErr, frameworkHandle, "powf", "10.10")
-	registerSymbol(&_powlSymbol, &_powlErr, frameworkHandle, "powl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_powlErr = fmt.Errorf("kernel: powl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_powlSymbol, &_powlErr, frameworkHandle, "powl", "10.10")
+	}
 	registerSymbol(&_proc_nameSymbol, &_proc_nameErr, frameworkHandle, "proc_name", "10.4")
 	registerSymbol(&_processor_assignSymbol, &_processor_assignErr, frameworkHandle, "processor_assign", "10.0")
 	registerSymbol(&_processor_controlSymbol, &_processor_controlErr, frameworkHandle, "processor_control", "10.0")
@@ -17214,24 +17401,48 @@ func init() {
 	registerSymbol(&_randomSymbol, &_randomErr, frameworkHandle, "random", "10.0")
 	registerSymbol(&_remainderSymbol, &_remainderErr, frameworkHandle, "remainder", "10.10")
 	registerSymbol(&_remainderfSymbol, &_remainderfErr, frameworkHandle, "remainderf", "10.10")
-	registerSymbol(&_remainderlSymbol, &_remainderlErr, frameworkHandle, "remainderl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_remainderlErr = fmt.Errorf("kernel: remainderl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_remainderlSymbol, &_remainderlErr, frameworkHandle, "remainderl", "10.10")
+	}
 	registerSymbol(&_remqueSymbol, &_remqueErr, frameworkHandle, "remque", "10.0")
 	registerSymbol(&_remquoSymbol, &_remquoErr, frameworkHandle, "remquo", "10.10")
 	registerSymbol(&_remquofSymbol, &_remquofErr, frameworkHandle, "remquof", "10.10")
-	registerSymbol(&_remquolSymbol, &_remquolErr, frameworkHandle, "remquol", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_remquolErr = fmt.Errorf("kernel: remquol requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_remquolSymbol, &_remquolErr, frameworkHandle, "remquol", "10.10")
+	}
 	registerSymbol(&_rintSymbol, &_rintErr, frameworkHandle, "rint", "10.10")
 	registerSymbol(&_rintfSymbol, &_rintfErr, frameworkHandle, "rintf", "10.10")
-	registerSymbol(&_rintlSymbol, &_rintlErr, frameworkHandle, "rintl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_rintlErr = fmt.Errorf("kernel: rintl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_rintlSymbol, &_rintlErr, frameworkHandle, "rintl", "10.10")
+	}
 	registerSymbol(&_roundSymbol, &_roundErr, frameworkHandle, "round", "10.10")
 	registerSymbol(&_roundfSymbol, &_roundfErr, frameworkHandle, "roundf", "10.10")
-	registerSymbol(&_roundlSymbol, &_roundlErr, frameworkHandle, "roundl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_roundlErr = fmt.Errorf("kernel: roundl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_roundlSymbol, &_roundlErr, frameworkHandle, "roundl", "10.10")
+	}
 	registerSymbol(&_scalbSymbol, &_scalbErr, frameworkHandle, "scalb", "10.10")
 	registerSymbol(&_scalblnSymbol, &_scalblnErr, frameworkHandle, "scalbln", "10.10")
 	registerSymbol(&_scalblnfSymbol, &_scalblnfErr, frameworkHandle, "scalblnf", "10.10")
-	registerSymbol(&_scalblnlSymbol, &_scalblnlErr, frameworkHandle, "scalblnl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_scalblnlErr = fmt.Errorf("kernel: scalblnl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_scalblnlSymbol, &_scalblnlErr, frameworkHandle, "scalblnl", "10.10")
+	}
 	registerSymbol(&_scalbnSymbol, &_scalbnErr, frameworkHandle, "scalbn", "10.10")
 	registerSymbol(&_scalbnfSymbol, &_scalbnfErr, frameworkHandle, "scalbnf", "10.10")
-	registerSymbol(&_scalbnlSymbol, &_scalbnlErr, frameworkHandle, "scalbnl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_scalbnlErr = fmt.Errorf("kernel: scalbnl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_scalbnlSymbol, &_scalbnlErr, frameworkHandle, "scalbnl", "10.10")
+	}
 	registerSymbol(&_selectFuncSymbol, &_selectFuncErr, frameworkHandle, "select", "11.0")
 	registerSymbol(&_semaphore_createSymbol, &_semaphore_createErr, frameworkHandle, "semaphore_create", "10.0")
 	registerSymbol(&_semaphore_destroySymbol, &_semaphore_destroyErr, frameworkHandle, "semaphore_destroy", "10.0")
@@ -17243,11 +17454,23 @@ func init() {
 	registerSymbol(&_sinfSymbol, &_sinfErr, frameworkHandle, "sinf", "10.10")
 	registerSymbol(&_sinhSymbol, &_sinhErr, frameworkHandle, "sinh", "10.10")
 	registerSymbol(&_sinhfSymbol, &_sinhfErr, frameworkHandle, "sinhf", "10.10")
-	registerSymbol(&_sinhlSymbol, &_sinhlErr, frameworkHandle, "sinhl", "10.10")
-	registerSymbol(&_sinlSymbol, &_sinlErr, frameworkHandle, "sinl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_sinhlErr = fmt.Errorf("kernel: sinhl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_sinhlSymbol, &_sinhlErr, frameworkHandle, "sinhl", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_sinlErr = fmt.Errorf("kernel: sinl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_sinlSymbol, &_sinlErr, frameworkHandle, "sinl", "10.10")
+	}
 	registerSymbol(&_sqrtSymbol, &_sqrtErr, frameworkHandle, "sqrt", "10.10")
 	registerSymbol(&_sqrtfSymbol, &_sqrtfErr, frameworkHandle, "sqrtf", "10.9")
-	registerSymbol(&_sqrtlSymbol, &_sqrtlErr, frameworkHandle, "sqrtl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_sqrtlErr = fmt.Errorf("kernel: sqrtl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_sqrtlSymbol, &_sqrtlErr, frameworkHandle, "sqrtl", "10.10")
+	}
 	registerFunc(&_strcasecmp, &_strcasecmpErr, frameworkHandle, "strcasecmp", "10.4")
 	registerFunc(&_strcat, &_strcatErr, frameworkHandle, "strcat", "10.0")
 	registerFunc(&_strchr, &_strchrErr, frameworkHandle, "strchr", "10.0")
@@ -17274,8 +17497,16 @@ func init() {
 	registerSymbol(&_tanfSymbol, &_tanfErr, frameworkHandle, "tanf", "10.10")
 	registerSymbol(&_tanhSymbol, &_tanhErr, frameworkHandle, "tanh", "10.10")
 	registerSymbol(&_tanhfSymbol, &_tanhfErr, frameworkHandle, "tanhf", "10.10")
-	registerSymbol(&_tanhlSymbol, &_tanhlErr, frameworkHandle, "tanhl", "10.10")
-	registerSymbol(&_tanlSymbol, &_tanlErr, frameworkHandle, "tanl", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_tanhlErr = fmt.Errorf("kernel: tanhl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_tanhlSymbol, &_tanhlErr, frameworkHandle, "tanhl", "10.10")
+	}
+	if runtime.GOARCH == "amd64" {
+		_tanlErr = fmt.Errorf("kernel: tanl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_tanlSymbol, &_tanlErr, frameworkHandle, "tanl", "10.10")
+	}
 	registerSymbol(&_task_assignSymbol, &_task_assignErr, frameworkHandle, "task_assign", "10.0")
 	registerSymbol(&_task_assign_defaultSymbol, &_task_assign_defaultErr, frameworkHandle, "task_assign_default", "10.0")
 	registerSymbol(&_task_createSymbol, &_task_createErr, frameworkHandle, "task_create", "10.0")
@@ -17341,7 +17572,11 @@ func init() {
 	registerSymbol(&_task_zone_infoSymbol, &_task_zone_infoErr, frameworkHandle, "task_zone_info", "10.7")
 	registerSymbol(&_tgammaSymbol, &_tgammaErr, frameworkHandle, "tgamma", "10.10")
 	registerSymbol(&_tgammafSymbol, &_tgammafErr, frameworkHandle, "tgammaf", "10.10")
-	registerSymbol(&_tgammalSymbol, &_tgammalErr, frameworkHandle, "tgammal", "10.10")
+	if runtime.GOARCH == "amd64" {
+		_tgammalErr = fmt.Errorf("kernel: tgammal requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_tgammalSymbol, &_tgammalErr, frameworkHandle, "tgammal", "10.10")
+	}
 	registerSymbol(&_thread_abortSymbol, &_thread_abortErr, frameworkHandle, "thread_abort", "10.0")
 	registerSymbol(&_thread_abort_safelySymbol, &_thread_abort_safelyErr, frameworkHandle, "thread_abort_safely", "10.0")
 	registerSymbol(&_thread_adopt_exception_handlerSymbol, &_thread_adopt_exception_handlerErr, frameworkHandle, "thread_adopt_exception_handler", "15.0")
@@ -17378,18 +17613,22 @@ func init() {
 	registerSymbol(&_timingsafe_bcmpSymbol, &_timingsafe_bcmpErr, frameworkHandle, "timingsafe_bcmp", "10.15")
 	registerSymbol(&_truncSymbol, &_truncErr, frameworkHandle, "trunc", "10.10")
 	registerSymbol(&_truncfSymbol, &_truncfErr, frameworkHandle, "truncf", "10.10")
-	registerSymbol(&_trunclSymbol, &_trunclErr, frameworkHandle, "truncl", "10.10")
-	registerFunc(&_uuid_clear, &_uuid_clearErr, frameworkHandle, "uuid_clear", "10.4")
-	registerFunc(&_uuid_compare, &_uuid_compareErr, frameworkHandle, "uuid_compare", "10.4")
-	registerFunc(&_uuid_copy, &_uuid_copyErr, frameworkHandle, "uuid_copy", "10.4")
-	registerFunc(&_uuid_generate, &_uuid_generateErr, frameworkHandle, "uuid_generate", "10.4")
-	registerFunc(&_uuid_generate_random, &_uuid_generate_randomErr, frameworkHandle, "uuid_generate_random", "10.4")
-	registerFunc(&_uuid_generate_time, &_uuid_generate_timeErr, frameworkHandle, "uuid_generate_time", "10.4")
-	registerFunc(&_uuid_is_null, &_uuid_is_nullErr, frameworkHandle, "uuid_is_null", "10.4")
-	registerFunc(&_uuid_parse, &_uuid_parseErr, frameworkHandle, "uuid_parse", "10.4")
-	registerFunc(&_uuid_unparse, &_uuid_unparseErr, frameworkHandle, "uuid_unparse", "10.4")
-	registerFunc(&_uuid_unparse_lower, &_uuid_unparse_lowerErr, frameworkHandle, "uuid_unparse_lower", "10.4")
-	registerFunc(&_uuid_unparse_upper, &_uuid_unparse_upperErr, frameworkHandle, "uuid_unparse_upper", "10.4")
+	if runtime.GOARCH == "amd64" {
+		_trunclErr = fmt.Errorf("kernel: truncl requires unsupported x86 long double ABI")
+	} else {
+		registerSymbol(&_trunclSymbol, &_trunclErr, frameworkHandle, "truncl", "10.10")
+	}
+	registerSymbol(&_uuid_clearSymbol, &_uuid_clearErr, frameworkHandle, "uuid_clear", "10.4")
+	registerSymbol(&_uuid_compareSymbol, &_uuid_compareErr, frameworkHandle, "uuid_compare", "10.4")
+	registerSymbol(&_uuid_copySymbol, &_uuid_copyErr, frameworkHandle, "uuid_copy", "10.4")
+	registerSymbol(&_uuid_generateSymbol, &_uuid_generateErr, frameworkHandle, "uuid_generate", "10.4")
+	registerSymbol(&_uuid_generate_randomSymbol, &_uuid_generate_randomErr, frameworkHandle, "uuid_generate_random", "10.4")
+	registerSymbol(&_uuid_generate_timeSymbol, &_uuid_generate_timeErr, frameworkHandle, "uuid_generate_time", "10.4")
+	registerSymbol(&_uuid_is_nullSymbol, &_uuid_is_nullErr, frameworkHandle, "uuid_is_null", "10.4")
+	registerSymbol(&_uuid_parseSymbol, &_uuid_parseErr, frameworkHandle, "uuid_parse", "10.4")
+	registerSymbol(&_uuid_unparseSymbol, &_uuid_unparseErr, frameworkHandle, "uuid_unparse", "10.4")
+	registerSymbol(&_uuid_unparse_lowerSymbol, &_uuid_unparse_lowerErr, frameworkHandle, "uuid_unparse_lower", "10.4")
+	registerSymbol(&_uuid_unparse_upperSymbol, &_uuid_unparse_upperErr, frameworkHandle, "uuid_unparse_upper", "10.4")
 	registerSymbol(&_vm_allocateSymbol, &_vm_allocateErr, frameworkHandle, "vm_allocate", "10.0")
 	registerSymbol(&_vm_allocate_cpmSymbol, &_vm_allocate_cpmErr, frameworkHandle, "vm_allocate_cpm", "10.0")
 	registerSymbol(&_vm_behavior_setSymbol, &_vm_behavior_setErr, frameworkHandle, "vm_behavior_set", "10.0")

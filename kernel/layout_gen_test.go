@@ -11,7 +11,7 @@ import (
 
 // Layouts proved on darwin/arm64 against SDK build 26B118.
 // Layout source: libclang.
-// 613 of 674 rendered structs are proved; only those are asserted.
+// 617 of 674 rendered structs are proved; only those are asserted.
 
 // TestGeneratedLayouts checks each proved struct against the C layout
 // the SDK compiler measured for it.
@@ -4859,7 +4859,166 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Igmpv3.Igmp_numsrc: offset = %d, want 10", got)
 		}
 	})
-	t.Run("0222_In6_addrlifetime", func(t *testing.T) {
+	t.Run("0222_Image_params", func(t *testing.T) {
+		var v Image_params
+		if got := unsafe.Sizeof(v); got != 872 {
+			t.Errorf("Image_params: sizeof = %d, want 872", got)
+		}
+		if got := unsafe.Alignof(v); got != 8 {
+			t.Errorf("Image_params: alignof = %d, want 8", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_user_fname); got != 0 {
+			t.Errorf("Image_params.Ip_user_fname: offset = %d, want 0", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_user_argv); got != 8 {
+			t.Errorf("Image_params.Ip_user_argv: offset = %d, want 8", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_user_envv); got != 16 {
+			t.Errorf("Image_params.Ip_user_envv: offset = %d, want 16", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_seg); got != 24 {
+			t.Errorf("Image_params.Ip_seg: offset = %d, want 24", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_vp); got != 32 {
+			t.Errorf("Image_params.Ip_vp: offset = %d, want 32", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_vattr); got != 40 {
+			t.Errorf("Image_params.Ip_vattr: offset = %d, want 40", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_origvattr); got != 48 {
+			t.Errorf("Image_params.Ip_origvattr: offset = %d, want 48", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_origcputype); got != 56 {
+			t.Errorf("Image_params.Ip_origcputype: offset = %d, want 56", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_origcpusubtype); got != 60 {
+			t.Errorf("Image_params.Ip_origcpusubtype: offset = %d, want 60", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_vdata); got != 64 {
+			t.Errorf("Image_params.Ip_vdata: offset = %d, want 64", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_flags); got != 72 {
+			t.Errorf("Image_params.Ip_flags: offset = %d, want 72", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_argc); got != 76 {
+			t.Errorf("Image_params.Ip_argc: offset = %d, want 76", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_envc); got != 80 {
+			t.Errorf("Image_params.Ip_envc: offset = %d, want 80", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_applec); got != 84 {
+			t.Errorf("Image_params.Ip_applec: offset = %d, want 84", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_startargv); got != 88 {
+			t.Errorf("Image_params.Ip_startargv: offset = %d, want 88", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_endargv); got != 96 {
+			t.Errorf("Image_params.Ip_endargv: offset = %d, want 96", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_endenvv); got != 104 {
+			t.Errorf("Image_params.Ip_endenvv: offset = %d, want 104", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_strings); got != 112 {
+			t.Errorf("Image_params.Ip_strings: offset = %d, want 112", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_strendp); got != 120 {
+			t.Errorf("Image_params.Ip_strendp: offset = %d, want 120", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_subsystem_root_path); got != 128 {
+			t.Errorf("Image_params.Ip_subsystem_root_path: offset = %d, want 128", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_argspace); got != 136 {
+			t.Errorf("Image_params.Ip_argspace: offset = %d, want 136", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_strspace); got != 140 {
+			t.Errorf("Image_params.Ip_strspace: offset = %d, want 140", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_arch_offset); got != 144 {
+			t.Errorf("Image_params.Ip_arch_offset: offset = %d, want 144", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_arch_size); got != 152 {
+			t.Errorf("Image_params.Ip_arch_size: offset = %d, want 152", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_interp_buffer); got != 160 {
+			t.Errorf("Image_params.Ip_interp_buffer: offset = %d, want 160", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_interp_sugid_fd); got != 672 {
+			t.Errorf("Image_params.Ip_interp_sugid_fd: offset = %d, want 672", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_vfs_context); got != 680 {
+			t.Errorf("Image_params.Ip_vfs_context: offset = %d, want 680", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_ndp); got != 688 {
+			t.Errorf("Image_params.Ip_ndp: offset = %d, want 688", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_new_thread); got != 696 {
+			t.Errorf("Image_params.Ip_new_thread: offset = %d, want 696", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_execlabelp); got != 704 {
+			t.Errorf("Image_params.Ip_execlabelp: offset = %d, want 704", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_scriptlabelp); got != 712 {
+			t.Errorf("Image_params.Ip_scriptlabelp: offset = %d, want 712", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_scriptvp); got != 720 {
+			t.Errorf("Image_params.Ip_scriptvp: offset = %d, want 720", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_csflags); got != 728 {
+			t.Errorf("Image_params.Ip_csflags: offset = %d, want 728", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_mac_return); got != 732 {
+			t.Errorf("Image_params.Ip_mac_return: offset = %d, want 732", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_px_sa); got != 736 {
+			t.Errorf("Image_params.Ip_px_sa: offset = %d, want 736", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_px_sfa); got != 744 {
+			t.Errorf("Image_params.Ip_px_sfa: offset = %d, want 744", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_px_spa); got != 752 {
+			t.Errorf("Image_params.Ip_px_spa: offset = %d, want 752", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_free_map); got != 760 {
+			t.Errorf("Image_params.Ip_free_map: offset = %d, want 760", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_px_smpx); got != 768 {
+			t.Errorf("Image_params.Ip_px_smpx: offset = %d, want 768", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_px_persona); got != 792 {
+			t.Errorf("Image_params.Ip_px_persona: offset = %d, want 792", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_px_pcred_info); got != 800 {
+			t.Errorf("Image_params.Ip_px_pcred_info: offset = %d, want 800", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_cs_error); got != 808 {
+			t.Errorf("Image_params.Ip_cs_error: offset = %d, want 808", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_inherited_shared_region_id); got != 816 {
+			t.Errorf("Image_params.Ip_inherited_shared_region_id: offset = %d, want 816", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_shared_region_namespace); got != 824 {
+			t.Errorf("Image_params.Ip_shared_region_namespace: offset = %d, want 824", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_shared_region_loc); got != 832 {
+			t.Errorf("Image_params.Ip_shared_region_loc: offset = %d, want 832", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_shared_region_stubs); got != 833 {
+			t.Errorf("Image_params.Ip_shared_region_stubs: offset = %d, want 833", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_dyld_fsid); got != 840 {
+			t.Errorf("Image_params.Ip_dyld_fsid: offset = %d, want 840", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_dyld_fsobjid); got != 848 {
+			t.Errorf("Image_params.Ip_dyld_fsobjid: offset = %d, want 848", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_inherited_jop_pid); got != 856 {
+			t.Errorf("Image_params.Ip_inherited_jop_pid: offset = %d, want 856", got)
+		}
+		if got := unsafe.Offsetof(v.Ip_flags2); got != 864 {
+			t.Errorf("Image_params.Ip_flags2: offset = %d, want 864", got)
+		}
+	})
+	t.Run("0223_In6_addrlifetime", func(t *testing.T) {
 		var v In6_addrlifetime
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("In6_addrlifetime: sizeof = %d, want 24", got)
@@ -4880,7 +5039,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In6_addrlifetime.Ia6t_pltime: offset = %d, want 20", got)
 		}
 	})
-	t.Run("0223_In6_addrpolicy", func(t *testing.T) {
+	t.Run("0224_In6_addrpolicy", func(t *testing.T) {
 		var v In6_addrpolicy
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("In6_addrpolicy: sizeof = %d, want 72", got)
@@ -4904,7 +5063,34 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In6_addrpolicy.Use: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0224_In6_ifreq", func(t *testing.T) {
+	t.Run("0225_In6_aliasreq", func(t *testing.T) {
+		var v In6_aliasreq
+		if got := unsafe.Sizeof(v); got != 128 {
+			t.Errorf("In6_aliasreq: sizeof = %d, want 128", got)
+		}
+		if got := unsafe.Alignof(v); got != 8 {
+			t.Errorf("In6_aliasreq: alignof = %d, want 8", got)
+		}
+		if got := unsafe.Offsetof(v.Ifra_name); got != 0 {
+			t.Errorf("In6_aliasreq.Ifra_name: offset = %d, want 0", got)
+		}
+		if got := unsafe.Offsetof(v.Ifra_addr); got != 16 {
+			t.Errorf("In6_aliasreq.Ifra_addr: offset = %d, want 16", got)
+		}
+		if got := unsafe.Offsetof(v.Ifra_dstaddr); got != 44 {
+			t.Errorf("In6_aliasreq.Ifra_dstaddr: offset = %d, want 44", got)
+		}
+		if got := unsafe.Offsetof(v.Ifra_prefixmask); got != 72 {
+			t.Errorf("In6_aliasreq.Ifra_prefixmask: offset = %d, want 72", got)
+		}
+		if got := unsafe.Offsetof(v.Ifra_flags); got != 100 {
+			t.Errorf("In6_aliasreq.Ifra_flags: offset = %d, want 100", got)
+		}
+		if got := unsafe.Offsetof(v.Ifra_lifetime); got != 104 {
+			t.Errorf("In6_aliasreq.Ifra_lifetime: offset = %d, want 104", got)
+		}
+	})
+	t.Run("0226_In6_ifreq", func(t *testing.T) {
 		var v In6_ifreq
 		if got := unsafe.Sizeof(v); got != 288 {
 			t.Errorf("In6_ifreq: sizeof = %d, want 288", got)
@@ -4919,7 +5105,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In6_ifreq.Ifr_ifru: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0225_In6_ifstat", func(t *testing.T) {
+	t.Run("0227_In6_ifstat", func(t *testing.T) {
 		var v In6_ifstat
 		if got := unsafe.Sizeof(v); got != 200 {
 			t.Errorf("In6_ifstat: sizeof = %d, want 200", got)
@@ -5003,7 +5189,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In6_ifstat.Ifs6_defrtr_expiry_cnt: offset = %d, want 192", got)
 		}
 	})
-	t.Run("0226_In6_pktinfo", func(t *testing.T) {
+	t.Run("0228_In6_pktinfo", func(t *testing.T) {
 		var v In6_pktinfo
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("In6_pktinfo: sizeof = %d, want 20", got)
@@ -5018,7 +5204,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In6_pktinfo.Ipi6_ifindex: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0227_In6_prefixreq", func(t *testing.T) {
+	t.Run("0229_In6_prefixreq", func(t *testing.T) {
 		var v In6_prefixreq
 		if got := unsafe.Sizeof(v); got != 64 {
 			t.Errorf("In6_prefixreq: sizeof = %d, want 64", got)
@@ -5048,7 +5234,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In6_prefixreq.Ipr_prefix: offset = %d, want 36", got)
 		}
 	})
-	t.Run("0228_In6_prflags", func(t *testing.T) {
+	t.Run("0230_In6_prflags", func(t *testing.T) {
 		var v In6_prflags
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("In6_prflags: sizeof = %d, want 8", got)
@@ -5069,7 +5255,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In6_prflags.Prf_reserved4: offset = %d, want 6", got)
 		}
 	})
-	t.Run("0229_In6_rrenumreq", func(t *testing.T) {
+	t.Run("0231_In6_rrenumreq", func(t *testing.T) {
 		var v In6_rrenumreq
 		if got := unsafe.Sizeof(v); got != 96 {
 			t.Errorf("In6_rrenumreq: sizeof = %d, want 96", got)
@@ -5114,7 +5300,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In6_rrenumreq.Irr_useprefix: offset = %d, want 68", got)
 		}
 	})
-	t.Run("0230_In_addr", func(t *testing.T) {
+	t.Run("0232_In_addr", func(t *testing.T) {
 		var v In_addr
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("In_addr: sizeof = %d, want 4", got)
@@ -5126,7 +5312,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In_addr.S_addr: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0231_In_addr_4in6", func(t *testing.T) {
+	t.Run("0233_In_addr_4in6", func(t *testing.T) {
 		var v In_addr_4in6
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("In_addr_4in6: sizeof = %d, want 16", got)
@@ -5141,7 +5327,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In_addr_4in6.Ia46_addr4: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0232_In_aliasreq", func(t *testing.T) {
+	t.Run("0234_In_aliasreq", func(t *testing.T) {
 		var v In_aliasreq
 		if got := unsafe.Sizeof(v); got != 64 {
 			t.Errorf("In_aliasreq: sizeof = %d, want 64", got)
@@ -5162,7 +5348,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In_aliasreq.Ifra_mask: offset = %d, want 48", got)
 		}
 	})
-	t.Run("0233_In_pktinfo", func(t *testing.T) {
+	t.Run("0235_In_pktinfo", func(t *testing.T) {
 		var v In_pktinfo
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("In_pktinfo: sizeof = %d, want 12", got)
@@ -5180,7 +5366,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("In_pktinfo.Ipi_addr: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0234_Info_tuple", func(t *testing.T) {
+	t.Run("0236_Info_tuple", func(t *testing.T) {
 		var v Info_tuple
 		if got := unsafe.Sizeof(v); got != 60 {
 			t.Errorf("Info_tuple: sizeof = %d, want 60", got)
@@ -5198,35 +5384,35 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Info_tuple.Itpl_remoteaddr: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0235_Inpcb", func(t *testing.T) {
+	t.Run("0237_Inpcb", func(t *testing.T) {
 		var v Inpcb
 		if got := unsafe.Sizeof(v); got != 208 {
 			t.Errorf("Inpcb: sizeof = %d, want 208", got)
 		}
 		// alignment 4 is not assertable: clang lays Inpcb out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0236_Inpcb64_list_entry", func(t *testing.T) {
+	t.Run("0238_Inpcb64_list_entry", func(t *testing.T) {
 		var v Inpcb64_list_entry
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Inpcb64_list_entry: sizeof = %d, want 16", got)
 		}
 		// alignment 4 is not assertable: clang lays Inpcb64_list_entry out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0237_Instrs_cycles_snapshot", func(t *testing.T) {
+	t.Run("0239_Instrs_cycles_snapshot", func(t *testing.T) {
 		var v Instrs_cycles_snapshot
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Instrs_cycles_snapshot: sizeof = %d, want 16", got)
 		}
 		// alignment 1 is not assertable: clang lays Instrs_cycles_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0238_Instrs_cycles_snapshot_v2", func(t *testing.T) {
+	t.Run("0240_Instrs_cycles_snapshot_v2", func(t *testing.T) {
 		var v Instrs_cycles_snapshot_v2
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Instrs_cycles_snapshot_v2: sizeof = %d, want 32", got)
 		}
 		// alignment 1 is not assertable: clang lays Instrs_cycles_snapshot_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0239_Internal_state", func(t *testing.T) {
+	t.Run("0241_Internal_state", func(t *testing.T) {
 		var v Internal_state
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Internal_state: sizeof = %d, want 4", got)
@@ -5238,7 +5424,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Internal_state.Dummy: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0240_Io_stat_entry", func(t *testing.T) {
+	t.Run("0242_Io_stat_entry", func(t *testing.T) {
 		var v Io_stat_entry
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Io_stat_entry: sizeof = %d, want 16", got)
@@ -5253,14 +5439,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Io_stat_entry.Size: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0241_Io_stats_snapshot", func(t *testing.T) {
+	t.Run("0243_Io_stats_snapshot", func(t *testing.T) {
 		var v Io_stats_snapshot
 		if got := unsafe.Sizeof(v); got != 160 {
 			t.Errorf("Io_stats_snapshot: sizeof = %d, want 160", got)
 		}
 		// alignment 1 is not assertable: clang lays Io_stats_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0242_Iocompressionstats_notification_subsystem", func(t *testing.T) {
+	t.Run("0244_Iocompressionstats_notification_subsystem", func(t *testing.T) {
 		var v Iocompressionstats_notification_subsystem
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Iocompressionstats_notification_subsystem: sizeof = %d, want 72", got)
@@ -5287,7 +5473,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Iocompressionstats_notification_subsystem.Routine: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0243_Iocs_store_buffer_entry", func(t *testing.T) {
+	t.Run("0245_Iocs_store_buffer_entry", func(t *testing.T) {
 		var v Iocs_store_buffer_entry
 		if got := unsafe.Sizeof(v); got != 488 {
 			t.Errorf("Iocs_store_buffer_entry: sizeof = %d, want 488", got)
@@ -5302,7 +5488,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Iocs_store_buffer_entry.Iocs: offset = %d, want 128", got)
 		}
 	})
-	t.Run("0244_Iovec", func(t *testing.T) {
+	t.Run("0246_Iovec", func(t *testing.T) {
 		var v Iovec
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Iovec: sizeof = %d, want 16", got)
@@ -5317,7 +5503,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Iovec.Iov_len: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0245_Ip", func(t *testing.T) {
+	t.Run("0247_Ip", func(t *testing.T) {
 		var v Ip
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Ip: sizeof = %d, want 20", got)
@@ -5353,7 +5539,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip.Ip_dst: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0246_Ip6_dest", func(t *testing.T) {
+	t.Run("0248_Ip6_dest", func(t *testing.T) {
 		var v Ip6_dest
 		if got := unsafe.Sizeof(v); got != 2 {
 			t.Errorf("Ip6_dest: sizeof = %d, want 2", got)
@@ -5368,7 +5554,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_dest.Ip6d_len: offset = %d, want 1", got)
 		}
 	})
-	t.Run("0247_Ip6_ext", func(t *testing.T) {
+	t.Run("0249_Ip6_ext", func(t *testing.T) {
 		var v Ip6_ext
 		if got := unsafe.Sizeof(v); got != 2 {
 			t.Errorf("Ip6_ext: sizeof = %d, want 2", got)
@@ -5383,14 +5569,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_ext.Ip6e_len: offset = %d, want 1", got)
 		}
 	})
-	t.Run("0248_Ip6_frag", func(t *testing.T) {
+	t.Run("0250_Ip6_frag", func(t *testing.T) {
 		var v Ip6_frag
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Ip6_frag: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Ip6_frag out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0249_Ip6_hbh", func(t *testing.T) {
+	t.Run("0251_Ip6_hbh", func(t *testing.T) {
 		var v Ip6_hbh
 		if got := unsafe.Sizeof(v); got != 2 {
 			t.Errorf("Ip6_hbh: sizeof = %d, want 2", got)
@@ -5405,14 +5591,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_hbh.Ip6h_len: offset = %d, want 1", got)
 		}
 	})
-	t.Run("0250_Ip6_hdr", func(t *testing.T) {
+	t.Run("0252_Ip6_hdr", func(t *testing.T) {
 		var v Ip6_hdr
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Ip6_hdr: sizeof = %d, want 40", got)
 		}
 		// alignment 1 is not assertable: clang lays Ip6_hdr out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0251_Ip6_mtuinfo", func(t *testing.T) {
+	t.Run("0253_Ip6_mtuinfo", func(t *testing.T) {
 		var v Ip6_mtuinfo
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Ip6_mtuinfo: sizeof = %d, want 32", got)
@@ -5427,7 +5613,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_mtuinfo.Ip6m_mtu: offset = %d, want 28", got)
 		}
 	})
-	t.Run("0252_Ip6_opt", func(t *testing.T) {
+	t.Run("0254_Ip6_opt", func(t *testing.T) {
 		var v Ip6_opt
 		if got := unsafe.Sizeof(v); got != 2 {
 			t.Errorf("Ip6_opt: sizeof = %d, want 2", got)
@@ -5442,7 +5628,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_opt.Ip6o_len: offset = %d, want 1", got)
 		}
 	})
-	t.Run("0253_Ip6_opt_jumbo", func(t *testing.T) {
+	t.Run("0255_Ip6_opt_jumbo", func(t *testing.T) {
 		var v Ip6_opt_jumbo
 		if got := unsafe.Sizeof(v); got != 6 {
 			t.Errorf("Ip6_opt_jumbo: sizeof = %d, want 6", got)
@@ -5460,7 +5646,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_opt_jumbo.Ip6oj_jumbo_len: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0254_Ip6_opt_nsap", func(t *testing.T) {
+	t.Run("0256_Ip6_opt_nsap", func(t *testing.T) {
 		var v Ip6_opt_nsap
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Ip6_opt_nsap: sizeof = %d, want 4", got)
@@ -5481,7 +5667,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_opt_nsap.Ip6on_dst_nsap_len: offset = %d, want 3", got)
 		}
 	})
-	t.Run("0255_Ip6_opt_router", func(t *testing.T) {
+	t.Run("0257_Ip6_opt_router", func(t *testing.T) {
 		var v Ip6_opt_router
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Ip6_opt_router: sizeof = %d, want 4", got)
@@ -5499,7 +5685,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_opt_router.Ip6or_value: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0256_Ip6_opt_tunnel", func(t *testing.T) {
+	t.Run("0258_Ip6_opt_tunnel", func(t *testing.T) {
 		var v Ip6_opt_tunnel
 		if got := unsafe.Sizeof(v); got != 3 {
 			t.Errorf("Ip6_opt_tunnel: sizeof = %d, want 3", got)
@@ -5517,7 +5703,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_opt_tunnel.Ip6ot_encap_limit: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0257_Ip6_rthdr", func(t *testing.T) {
+	t.Run("0259_Ip6_rthdr", func(t *testing.T) {
 		var v Ip6_rthdr
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Ip6_rthdr: sizeof = %d, want 4", got)
@@ -5538,14 +5724,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip6_rthdr.Ip6r_segleft: offset = %d, want 3", got)
 		}
 	})
-	t.Run("0258_Ip6_rthdr0", func(t *testing.T) {
+	t.Run("0260_Ip6_rthdr0", func(t *testing.T) {
 		var v Ip6_rthdr0
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Ip6_rthdr0: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Ip6_rthdr0 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0259_Ip_linklocal_stat", func(t *testing.T) {
+	t.Run("0261_Ip_linklocal_stat", func(t *testing.T) {
 		var v Ip_linklocal_stat
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Ip_linklocal_stat: sizeof = %d, want 16", got)
@@ -5566,7 +5752,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip_linklocal_stat.Iplls_out_badttl: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0260_Ip_mreq", func(t *testing.T) {
+	t.Run("0262_Ip_mreq", func(t *testing.T) {
 		var v Ip_mreq
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Ip_mreq: sizeof = %d, want 8", got)
@@ -5581,7 +5767,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip_mreq.Imr_interface: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0261_Ip_mreq_source", func(t *testing.T) {
+	t.Run("0263_Ip_mreq_source", func(t *testing.T) {
 		var v Ip_mreq_source
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Ip_mreq_source: sizeof = %d, want 12", got)
@@ -5599,7 +5785,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip_mreq_source.Imr_interface: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0262_Ip_mreqn", func(t *testing.T) {
+	t.Run("0264_Ip_mreqn", func(t *testing.T) {
 		var v Ip_mreqn
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Ip_mreqn: sizeof = %d, want 12", got)
@@ -5617,7 +5803,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip_mreqn.Imr_ifindex: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0263_Ip_opts", func(t *testing.T) {
+	t.Run("0265_Ip_opts", func(t *testing.T) {
 		var v Ip_opts
 		if got := unsafe.Sizeof(v); got != 44 {
 			t.Errorf("Ip_opts: sizeof = %d, want 44", got)
@@ -5632,7 +5818,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip_opts.Ip_opts: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0264_Ip_timestamp", func(t *testing.T) {
+	t.Run("0266_Ip_timestamp", func(t *testing.T) {
 		var v Ip_timestamp
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Ip_timestamp: sizeof = %d, want 12", got)
@@ -5653,7 +5839,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ip_timestamp.Ipt_timestamp: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0265_Ipc_perm", func(t *testing.T) {
+	t.Run("0267_Ipc_perm", func(t *testing.T) {
 		var v Ipc_perm
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Ipc_perm: sizeof = %d, want 24", got)
@@ -5683,7 +5869,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipc_perm._key: offset = %d, want 20", got)
 		}
 	})
-	t.Run("0266_Ipcomp", func(t *testing.T) {
+	t.Run("0268_Ipcomp", func(t *testing.T) {
 		var v Ipcomp
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Ipcomp: sizeof = %d, want 4", got)
@@ -5701,7 +5887,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipcomp.Comp_cpi: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0267_Ipovly", func(t *testing.T) {
+	t.Run("0269_Ipovly", func(t *testing.T) {
 		var v Ipovly
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Ipovly: sizeof = %d, want 20", got)
@@ -5725,7 +5911,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipovly.Ih_dst: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0268_Ipsec_stats_param", func(t *testing.T) {
+	t.Run("0270_Ipsec_stats_param", func(t *testing.T) {
 		var v Ipsec_stats_param
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Ipsec_stats_param: sizeof = %d, want 24", got)
@@ -5743,7 +5929,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipsec_stats_param.Utsp_errors: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0269_Ipsec_wake_pkt_event_data", func(t *testing.T) {
+	t.Run("0271_Ipsec_wake_pkt_event_data", func(t *testing.T) {
 		var v Ipsec_wake_pkt_event_data
 		if got := unsafe.Sizeof(v); got != 37 {
 			t.Errorf("Ipsec_wake_pkt_event_data: sizeof = %d, want 37", got)
@@ -5755,7 +5941,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipsec_wake_pkt_event_data.Wake_uuid: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0270_Ipsec_wake_pkt_info", func(t *testing.T) {
+	t.Run("0272_Ipsec_wake_pkt_info", func(t *testing.T) {
 		var v Ipsec_wake_pkt_info
 		if got := unsafe.Sizeof(v); got != 152 {
 			t.Errorf("Ipsec_wake_pkt_info: sizeof = %d, want 152", got)
@@ -5779,7 +5965,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipsec_wake_pkt_info.Wake_pkt_len: offset = %d, want 148", got)
 		}
 	})
-	t.Run("0271_Ipsecstat", func(t *testing.T) {
+	t.Run("0273_Ipsecstat", func(t *testing.T) {
 		var v Ipsecstat
 		if got := unsafe.Sizeof(v); got != 12456 {
 			t.Errorf("Ipsecstat: sizeof = %d, want 12456", got)
@@ -5869,7 +6055,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipsecstat.Out_flowctl: offset = %d, want 12448", got)
 		}
 	})
-	t.Run("0272_Ipstat", func(t *testing.T) {
+	t.Run("0274_Ipstat", func(t *testing.T) {
 		var v Ipstat
 		if got := unsafe.Sizeof(v); got != 196 {
 			t.Errorf("Ipstat: sizeof = %d, want 196", got)
@@ -6025,7 +6211,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipstat.Ips_src_addr_not_avail: offset = %d, want 192", got)
 		}
 	})
-	t.Run("0273_Ipv6_mreq", func(t *testing.T) {
+	t.Run("0275_Ipv6_mreq", func(t *testing.T) {
 		var v Ipv6_mreq
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Ipv6_mreq: sizeof = %d, want 20", got)
@@ -6040,7 +6226,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipv6_mreq.Ipv6mr_interface: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0274_Ipv6_prefix", func(t *testing.T) {
+	t.Run("0276_Ipv6_prefix", func(t *testing.T) {
 		var v Ipv6_prefix
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Ipv6_prefix: sizeof = %d, want 20", got)
@@ -6055,7 +6241,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ipv6_prefix.Prefix_len: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0275_Itimerval", func(t *testing.T) {
+	t.Run("0277_Itimerval", func(t *testing.T) {
 		var v Itimerval
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Itimerval: sizeof = %d, want 32", got)
@@ -6070,14 +6256,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Itimerval.It_value: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0276_Jetsam_coalition_snapshot", func(t *testing.T) {
+	t.Run("0278_Jetsam_coalition_snapshot", func(t *testing.T) {
 		var v Jetsam_coalition_snapshot
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Jetsam_coalition_snapshot: sizeof = %d, want 32", got)
 		}
 		// alignment 1 is not assertable: clang lays Jetsam_coalition_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0277_Kauth_cache_sizes", func(t *testing.T) {
+	t.Run("0279_Kauth_cache_sizes", func(t *testing.T) {
 		var v Kauth_cache_sizes
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Kauth_cache_sizes: sizeof = %d, want 8", got)
@@ -6092,14 +6278,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kauth_cache_sizes.Kcs_id_size: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0278_Kauth_identity_extlookup", func(t *testing.T) {
+	t.Run("0280_Kauth_identity_extlookup", func(t *testing.T) {
 		var v Kauth_identity_extlookup
 		if got := unsafe.Sizeof(v); got != 304 {
 			t.Errorf("Kauth_identity_extlookup: sizeof = %d, want 304", got)
 		}
 		// alignment 8 is not assertable: clang lays Kauth_identity_extlookup out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0279_Kcdata_type_definition", func(t *testing.T) {
+	t.Run("0281_Kcdata_type_definition", func(t *testing.T) {
 		var v Kcdata_type_definition
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Kcdata_type_definition: sizeof = %d, want 40", got)
@@ -6117,7 +6303,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kcdata_type_definition.Kct_name: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0280_Kern_ctl_reg", func(t *testing.T) {
+	t.Run("0282_Kern_ctl_reg", func(t *testing.T) {
 		var v Kern_ctl_reg
 		if got := unsafe.Sizeof(v); got != 160 {
 			t.Errorf("Kern_ctl_reg: sizeof = %d, want 160", got)
@@ -6159,7 +6345,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kern_ctl_reg.Ctl_getopt: offset = %d, want 152", got)
 		}
 	})
-	t.Run("0281_Kern_event_msg", func(t *testing.T) {
+	t.Run("0283_Kern_event_msg", func(t *testing.T) {
 		var v Kern_event_msg
 		if got := unsafe.Sizeof(v); got != 28 {
 			t.Errorf("Kern_event_msg: sizeof = %d, want 28", got)
@@ -6189,7 +6375,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kern_event_msg.Event_data: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0282_Kernel_triage_info_v1", func(t *testing.T) {
+	t.Run("0284_Kernel_triage_info_v1", func(t *testing.T) {
 		var v Kernel_triage_info_v1
 		if got := unsafe.Sizeof(v); got != 640 {
 			t.Errorf("Kernel_triage_info_v1: sizeof = %d, want 640", got)
@@ -6213,7 +6399,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kernel_triage_info_v1.Triage_string5: offset = %d, want 512", got)
 		}
 	})
-	t.Run("0283_Kev_d_vectors", func(t *testing.T) {
+	t.Run("0285_Kev_d_vectors", func(t *testing.T) {
 		var v Kev_d_vectors
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Kev_d_vectors: sizeof = %d, want 16", got)
@@ -6228,7 +6414,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_d_vectors.Data_ptr: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0284_Kev_dl_issues", func(t *testing.T) {
+	t.Run("0286_Kev_dl_issues", func(t *testing.T) {
 		var v Kev_dl_issues
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Kev_dl_issues: sizeof = %d, want 72", got)
@@ -6249,7 +6435,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_dl_issues.Info: offset = %d, want 56", got)
 		}
 	})
-	t.Run("0285_Kev_dl_link_quality_metric_data", func(t *testing.T) {
+	t.Run("0287_Kev_dl_link_quality_metric_data", func(t *testing.T) {
 		var v Kev_dl_link_quality_metric_data
 		if got := unsafe.Sizeof(v); got != 28 {
 			t.Errorf("Kev_dl_link_quality_metric_data: sizeof = %d, want 28", got)
@@ -6264,7 +6450,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_dl_link_quality_metric_data.Link_quality_metric: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0286_Kev_dl_low_power_mode", func(t *testing.T) {
+	t.Run("0288_Kev_dl_low_power_mode", func(t *testing.T) {
 		var v Kev_dl_low_power_mode
 		if got := unsafe.Sizeof(v); got != 28 {
 			t.Errorf("Kev_dl_low_power_mode: sizeof = %d, want 28", got)
@@ -6279,7 +6465,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_dl_low_power_mode.Low_power_event: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0287_Kev_dl_node_absence", func(t *testing.T) {
+	t.Run("0289_Kev_dl_node_absence", func(t *testing.T) {
 		var v Kev_dl_node_absence
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Kev_dl_node_absence: sizeof = %d, want 72", got)
@@ -6297,7 +6483,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_dl_node_absence.Sdl_node_address: offset = %d, want 52", got)
 		}
 	})
-	t.Run("0288_Kev_dl_node_presence", func(t *testing.T) {
+	t.Run("0290_Kev_dl_node_presence", func(t *testing.T) {
 		var v Kev_dl_node_presence
 		if got := unsafe.Sizeof(v); got != 132 {
 			t.Errorf("Kev_dl_node_presence: sizeof = %d, want 132", got)
@@ -6327,7 +6513,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_dl_node_presence.Node_service_info: offset = %d, want 84", got)
 		}
 	})
-	t.Run("0289_Kev_dl_proto_data", func(t *testing.T) {
+	t.Run("0291_Kev_dl_proto_data", func(t *testing.T) {
 		var v Kev_dl_proto_data
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Kev_dl_proto_data: sizeof = %d, want 32", got)
@@ -6345,7 +6531,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_dl_proto_data.Proto_remaining_count: offset = %d, want 28", got)
 		}
 	})
-	t.Run("0290_Kev_dl_rrc_state", func(t *testing.T) {
+	t.Run("0292_Kev_dl_rrc_state", func(t *testing.T) {
 		var v Kev_dl_rrc_state
 		if got := unsafe.Sizeof(v); got != 28 {
 			t.Errorf("Kev_dl_rrc_state: sizeof = %d, want 28", got)
@@ -6360,7 +6546,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_dl_rrc_state.Rrc_state: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0291_Kev_in6_addrlifetime", func(t *testing.T) {
+	t.Run("0293_Kev_in6_addrlifetime", func(t *testing.T) {
 		var v Kev_in6_addrlifetime
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Kev_in6_addrlifetime: sizeof = %d, want 16", got)
@@ -6381,7 +6567,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_in6_addrlifetime.Ia6t_pltime: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0292_Kev_in6_data", func(t *testing.T) {
+	t.Run("0294_Kev_in6_data", func(t *testing.T) {
 		var v Kev_in6_data
 		if got := unsafe.Sizeof(v); got != 168 {
 			t.Errorf("Kev_in6_data: sizeof = %d, want 168", got)
@@ -6417,7 +6603,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_in6_data.Ia_mac: offset = %d, want 160", got)
 		}
 	})
-	t.Run("0293_Kev_in_arpalive", func(t *testing.T) {
+	t.Run("0295_Kev_in_arpalive", func(t *testing.T) {
 		var v Kev_in_arpalive
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Kev_in_arpalive: sizeof = %d, want 24", got)
@@ -6429,7 +6615,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_in_arpalive.Link_data: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0294_Kev_in_arpfailure", func(t *testing.T) {
+	t.Run("0296_Kev_in_arpfailure", func(t *testing.T) {
 		var v Kev_in_arpfailure
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Kev_in_arpfailure: sizeof = %d, want 24", got)
@@ -6441,7 +6627,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_in_arpfailure.Link_data: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0295_Kev_in_collision", func(t *testing.T) {
+	t.Run("0297_Kev_in_collision", func(t *testing.T) {
 		var v Kev_in_collision
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Kev_in_collision: sizeof = %d, want 32", got)
@@ -6459,7 +6645,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_in_collision.Hw_len: offset = %d, want 28", got)
 		}
 	})
-	t.Run("0296_Kev_in_data", func(t *testing.T) {
+	t.Run("0298_Kev_in_data", func(t *testing.T) {
 		var v Kev_in_data
 		if got := unsafe.Sizeof(v); got != 52 {
 			t.Errorf("Kev_in_data: sizeof = %d, want 52", got)
@@ -6492,7 +6678,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_in_data.Ia_dstaddr: offset = %d, want 48", got)
 		}
 	})
-	t.Run("0297_Kev_in_portinuse", func(t *testing.T) {
+	t.Run("0299_Kev_in_portinuse", func(t *testing.T) {
 		var v Kev_in_portinuse
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Kev_in_portinuse: sizeof = %d, want 16", got)
@@ -6510,7 +6696,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_in_portinuse.Reserved: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0298_Kev_msg", func(t *testing.T) {
+	t.Run("0300_Kev_msg", func(t *testing.T) {
 		var v Kev_msg
 		if got := unsafe.Sizeof(v); got != 96 {
 			t.Errorf("Kev_msg: sizeof = %d, want 96", got)
@@ -6534,7 +6720,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_msg.Dv: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0299_Kev_netevent_apnfallbk_data", func(t *testing.T) {
+	t.Run("0301_Kev_netevent_apnfallbk_data", func(t *testing.T) {
 		var v Kev_netevent_apnfallbk_data
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Kev_netevent_apnfallbk_data: sizeof = %d, want 20", got)
@@ -6549,7 +6735,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_netevent_apnfallbk_data.Euuid: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0300_Kev_netevent_clat46_data", func(t *testing.T) {
+	t.Run("0302_Kev_netevent_clat46_data", func(t *testing.T) {
 		var v Kev_netevent_clat46_data
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Kev_netevent_clat46_data: sizeof = %d, want 24", got)
@@ -6567,7 +6753,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_netevent_clat46_data.Euuid: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0301_Kev_request", func(t *testing.T) {
+	t.Run("0303_Kev_request", func(t *testing.T) {
 		var v Kev_request
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Kev_request: sizeof = %d, want 12", got)
@@ -6585,7 +6771,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_request.Kev_subclass: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0302_Kev_vendor_code", func(t *testing.T) {
+	t.Run("0304_Kev_vendor_code", func(t *testing.T) {
 		var v Kev_vendor_code
 		if got := unsafe.Sizeof(v); got != 204 {
 			t.Errorf("Kev_vendor_code: sizeof = %d, want 204", got)
@@ -6600,14 +6786,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kev_vendor_code.Vendor_string: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0303_Kevent", func(t *testing.T) {
+	t.Run("0305_Kevent", func(t *testing.T) {
 		var v Kevent
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Kevent: sizeof = %d, want 32", got)
 		}
 		// alignment 4 is not assertable: clang lays Kevent out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0304_Kevent64_s", func(t *testing.T) {
+	t.Run("0306_Kevent64_s", func(t *testing.T) {
 		var v Kevent64_s
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Kevent64_s: sizeof = %d, want 48", got)
@@ -6637,7 +6823,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Kevent64_s.Ext: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0305_Ledger_entry_info", func(t *testing.T) {
+	t.Run("0307_Ledger_entry_info", func(t *testing.T) {
 		var v Ledger_entry_info
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Ledger_entry_info: sizeof = %d, want 48", got)
@@ -6664,7 +6850,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ledger_entry_info.Lei_last_refill: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0306_Ledger_info", func(t *testing.T) {
+	t.Run("0308_Ledger_info", func(t *testing.T) {
 		var v Ledger_info
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Ledger_info: sizeof = %d, want 48", got)
@@ -6682,7 +6868,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ledger_info.Li_entries: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0307_Ledger_limit_args", func(t *testing.T) {
+	t.Run("0309_Ledger_limit_args", func(t *testing.T) {
 		var v Ledger_limit_args
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Ledger_limit_args: sizeof = %d, want 48", got)
@@ -6700,7 +6886,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ledger_limit_args.Lla_refill_period: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0308_Ledger_template_info", func(t *testing.T) {
+	t.Run("0310_Ledger_template_info", func(t *testing.T) {
 		var v Ledger_template_info
 		if got := unsafe.Sizeof(v); got != 96 {
 			t.Errorf("Ledger_template_info: sizeof = %d, want 96", got)
@@ -6718,7 +6904,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ledger_template_info.Lti_units: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0309_Linger", func(t *testing.T) {
+	t.Run("0311_Linger", func(t *testing.T) {
 		var v Linger
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Linger: sizeof = %d, want 8", got)
@@ -6733,7 +6919,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Linger.L_linger: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0310_Linkedit_data_command", func(t *testing.T) {
+	t.Run("0312_Linkedit_data_command", func(t *testing.T) {
 		var v Linkedit_data_command
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Linkedit_data_command: sizeof = %d, want 16", got)
@@ -6754,7 +6940,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Linkedit_data_command.Datasize: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0311_Linker_option_command", func(t *testing.T) {
+	t.Run("0313_Linker_option_command", func(t *testing.T) {
 		var v Linker_option_command
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Linker_option_command: sizeof = %d, want 12", got)
@@ -6772,14 +6958,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Linker_option_command.Count: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0312_Llc", func(t *testing.T) {
+	t.Run("0314_Llc", func(t *testing.T) {
 		var v Llc
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Llc: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Llc out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0313_Load_command", func(t *testing.T) {
+	t.Run("0315_Load_command", func(t *testing.T) {
 		var v Load_command
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Load_command: sizeof = %d, want 8", got)
@@ -6794,7 +6980,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Load_command.Cmdsize: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0314_Lockd_ans", func(t *testing.T) {
+	t.Run("0316_Lockd_ans", func(t *testing.T) {
 		var v Lockd_ans
 		if got := unsafe.Sizeof(v); got != 112 {
 			t.Errorf("Lockd_ans: sizeof = %d, want 112", got)
@@ -6830,7 +7016,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Lockd_ans.La_fh: offset = %d, want 44", got)
 		}
 	})
-	t.Run("0315_Lockd_notify", func(t *testing.T) {
+	t.Run("0317_Lockd_notify", func(t *testing.T) {
 		var v Lockd_notify
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Lockd_notify: sizeof = %d, want 24", got)
@@ -6854,7 +7040,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Lockd_notify.Ln_addr: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0316_Lockf", func(t *testing.T) {
+	t.Run("0318_Lockf", func(t *testing.T) {
 		var v Lockf
 		if got := unsafe.Sizeof(v); got != 96 {
 			t.Errorf("Lockf: sizeof = %d, want 96", got)
@@ -6893,7 +7079,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Lockf.Lf_owner: offset = %d, want 88", got)
 		}
 	})
-	t.Run("0317_Locklist", func(t *testing.T) {
+	t.Run("0319_Locklist", func(t *testing.T) {
 		var v Locklist
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Locklist: sizeof = %d, want 16", got)
@@ -6908,14 +7094,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Locklist.Tqh_last: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0318_Log2phys", func(t *testing.T) {
+	t.Run("0320_Log2phys", func(t *testing.T) {
 		var v Log2phys
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Log2phys: sizeof = %d, want 20", got)
 		}
 		// alignment 4 is not assertable: clang lays Log2phys out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0319_Ltchars", func(t *testing.T) {
+	t.Run("0321_Ltchars", func(t *testing.T) {
 		var v Ltchars
 		if got := unsafe.Sizeof(v); got != 6 {
 			t.Errorf("Ltchars: sizeof = %d, want 6", got)
@@ -6942,28 +7128,28 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ltchars.T_lnextc: offset = %d, want 5", got)
 		}
 	})
-	t.Run("0320_Mach_assert_3x", func(t *testing.T) {
+	t.Run("0322_Mach_assert_3x", func(t *testing.T) {
 		var v Mach_assert_3x
 		if got := unsafe.Sizeof(v); got != 36 {
 			t.Errorf("Mach_assert_3x: sizeof = %d, want 36", got)
 		}
 		// alignment 4 is not assertable: clang lays Mach_assert_3x out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0321_Mach_assert_default", func(t *testing.T) {
+	t.Run("0323_Mach_assert_default", func(t *testing.T) {
 		var v Mach_assert_default
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Mach_assert_default: sizeof = %d, want 20", got)
 		}
 		// alignment 4 is not assertable: clang lays Mach_assert_default out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0322_Mach_assert_hdr", func(t *testing.T) {
+	t.Run("0324_Mach_assert_hdr", func(t *testing.T) {
 		var v Mach_assert_hdr
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Mach_assert_hdr: sizeof = %d, want 12", got)
 		}
 		// alignment 4 is not assertable: clang lays Mach_assert_hdr out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0323_Mach_core_details", func(t *testing.T) {
+	t.Run("0325_Mach_core_details", func(t *testing.T) {
 		var v Mach_core_details
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Mach_core_details: sizeof = %d, want 32", got)
@@ -6981,7 +7167,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mach_core_details.Core_name: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0324_Mach_core_details_v2", func(t *testing.T) {
+	t.Run("0326_Mach_core_details_v2", func(t *testing.T) {
 		var v Mach_core_details_v2
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Mach_core_details_v2: sizeof = %d, want 40", got)
@@ -7002,7 +7188,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mach_core_details_v2.Core_name: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0325_Mach_core_fileheader", func(t *testing.T) {
+	t.Run("0327_Mach_core_fileheader", func(t *testing.T) {
 		var v Mach_core_fileheader
 		if got := unsafe.Sizeof(v); got != 544 {
 			t.Errorf("Mach_core_fileheader: sizeof = %d, want 544", got)
@@ -7026,7 +7212,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mach_core_fileheader.Files: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0326_Mach_core_fileheader_base", func(t *testing.T) {
+	t.Run("0328_Mach_core_fileheader_base", func(t *testing.T) {
 		var v Mach_core_fileheader_base
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Mach_core_fileheader_base: sizeof = %d, want 16", got)
@@ -7041,7 +7227,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mach_core_fileheader_base.Version: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0327_Mach_core_fileheader_v2", func(t *testing.T) {
+	t.Run("0329_Mach_core_fileheader_v2", func(t *testing.T) {
 		var v Mach_core_fileheader_v2
 		if got := unsafe.Sizeof(v); got != 64 {
 			t.Errorf("Mach_core_fileheader_v2: sizeof = %d, want 64", got)
@@ -7074,7 +7260,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mach_core_fileheader_v2.Num_files: offset = %d, want 56", got)
 		}
 	})
-	t.Run("0328_Mach_header", func(t *testing.T) {
+	t.Run("0330_Mach_header", func(t *testing.T) {
 		var v Mach_header
 		if got := unsafe.Sizeof(v); got != 28 {
 			t.Errorf("Mach_header: sizeof = %d, want 28", got)
@@ -7104,7 +7290,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mach_header.Flags: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0329_Mach_header_64", func(t *testing.T) {
+	t.Run("0331_Mach_header_64", func(t *testing.T) {
 		var v Mach_header_64
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Mach_header_64: sizeof = %d, want 32", got)
@@ -7137,14 +7323,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mach_header_64.Reserved: offset = %d, want 28", got)
 		}
 	})
-	t.Run("0330_Macos_panic_header", func(t *testing.T) {
+	t.Run("0332_Macos_panic_header", func(t *testing.T) {
 		var v Macos_panic_header
 		if got := unsafe.Sizeof(v); got != 56 {
 			t.Errorf("Macos_panic_header: sizeof = %d, want 56", got)
 		}
 		// alignment 1 is not assertable: clang lays Macos_panic_header out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0331_Mbstat", func(t *testing.T) {
+	t.Run("0333_Mbstat", func(t *testing.T) {
 		var v Mbstat
 		if got := unsafe.Sizeof(v); got != 584 {
 			t.Errorf("Mbstat: sizeof = %d, want 584", got)
@@ -7210,7 +7396,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mbstat.M_forcedefunct: offset = %d, want 580", got)
 		}
 	})
-	t.Run("0332_Mbuf_stat", func(t *testing.T) {
+	t.Run("0334_Mbuf_stat", func(t *testing.T) {
 		var v Mbuf_stat
 		if got := unsafe.Sizeof(v); got != 576 {
 			t.Errorf("Mbuf_stat: sizeof = %d, want 576", got)
@@ -7270,14 +7456,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mbuf_stat.Bigmclbytes: offset = %d, want 572", got)
 		}
 	})
-	t.Run("0333_Mem_and_io_snapshot", func(t *testing.T) {
+	t.Run("0335_Mem_and_io_snapshot", func(t *testing.T) {
 		var v Mem_and_io_snapshot
 		if got := unsafe.Sizeof(v); got != 61 {
 			t.Errorf("Mem_and_io_snapshot: sizeof = %d, want 61", got)
 		}
 		// alignment 1 is not assertable: clang lays Mem_and_io_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0334_Memory_error_notification_subsystem", func(t *testing.T) {
+	t.Run("0336_Memory_error_notification_subsystem", func(t *testing.T) {
 		var v Memory_error_notification_subsystem
 		if got := unsafe.Sizeof(v); got != 152 {
 			t.Errorf("Memory_error_notification_subsystem: sizeof = %d, want 152", got)
@@ -7304,21 +7490,21 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Memory_error_notification_subsystem.Routine: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0335_Micro_snapshot", func(t *testing.T) {
+	t.Run("0337_Micro_snapshot", func(t *testing.T) {
 		var v Micro_snapshot
 		if got := unsafe.Sizeof(v); got != 27 {
 			t.Errorf("Micro_snapshot: sizeof = %d, want 27", got)
 		}
 		// alignment 1 is not assertable: clang lays Micro_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0336_Mld_hdr", func(t *testing.T) {
+	t.Run("0338_Mld_hdr", func(t *testing.T) {
 		var v Mld_hdr
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Mld_hdr: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Mld_hdr out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0337_Mptcp_itf_stats", func(t *testing.T) {
+	t.Run("0339_Mptcp_itf_stats", func(t *testing.T) {
 		var v Mptcp_itf_stats
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Mptcp_itf_stats: sizeof = %d, want 72", got)
@@ -7357,7 +7543,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mptcp_itf_stats.Mpis_cell_rxbytes: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0338_Msghdr", func(t *testing.T) {
+	t.Run("0340_Msghdr", func(t *testing.T) {
 		var v Msghdr
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Msghdr: sizeof = %d, want 48", got)
@@ -7387,7 +7573,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Msghdr.Msg_flags: offset = %d, want 44", got)
 		}
 	})
-	t.Run("0339_Msginfo", func(t *testing.T) {
+	t.Run("0341_Msginfo", func(t *testing.T) {
 		var v Msginfo
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Msginfo: sizeof = %d, want 24", got)
@@ -7414,7 +7600,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Msginfo.Msgseg: offset = %d, want 20", got)
 		}
 	})
-	t.Run("0340_Msgmap", func(t *testing.T) {
+	t.Run("0342_Msgmap", func(t *testing.T) {
 		var v Msgmap
 		if got := unsafe.Sizeof(v); got != 2 {
 			t.Errorf("Msgmap: sizeof = %d, want 2", got)
@@ -7426,7 +7612,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Msgmap.Next: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0341_Msqid_kernel", func(t *testing.T) {
+	t.Run("0343_Msqid_kernel", func(t *testing.T) {
 		var v Msqid_kernel
 		if got := unsafe.Sizeof(v); got != 144 {
 			t.Errorf("Msqid_kernel: sizeof = %d, want 144", got)
@@ -7441,7 +7627,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Msqid_kernel.Label: offset = %d, want 136", got)
 		}
 	})
-	t.Run("0342_Mwl_info_hdr", func(t *testing.T) {
+	t.Run("0344_Mwl_info_hdr", func(t *testing.T) {
 		var v Mwl_info_hdr
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Mwl_info_hdr: sizeof = %d, want 40", got)
@@ -7477,7 +7663,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mwl_info_hdr.Mwli_image_address: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0343_Mwl_region", func(t *testing.T) {
+	t.Run("0345_Mwl_region", func(t *testing.T) {
 		var v Mwl_region
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Mwl_region: sizeof = %d, want 32", got)
@@ -7501,7 +7687,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mwl_region.Mwlr_size: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0344_Mymsg", func(t *testing.T) {
+	t.Run("0346_Mymsg", func(t *testing.T) {
 		var v Mymsg
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Mymsg: sizeof = %d, want 16", got)
@@ -7516,28 +7702,28 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Mymsg.Mtext: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0345_Nd_neighbor_advert", func(t *testing.T) {
+	t.Run("0347_Nd_neighbor_advert", func(t *testing.T) {
 		var v Nd_neighbor_advert
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Nd_neighbor_advert: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_neighbor_advert out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0346_Nd_neighbor_solicit", func(t *testing.T) {
+	t.Run("0348_Nd_neighbor_solicit", func(t *testing.T) {
 		var v Nd_neighbor_solicit
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Nd_neighbor_solicit: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_neighbor_solicit out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0347_Nd_opt_dnssl", func(t *testing.T) {
+	t.Run("0349_Nd_opt_dnssl", func(t *testing.T) {
 		var v Nd_opt_dnssl
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Nd_opt_dnssl: sizeof = %d, want 16", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_opt_dnssl out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0348_Nd_opt_hdr", func(t *testing.T) {
+	t.Run("0350_Nd_opt_hdr", func(t *testing.T) {
 		var v Nd_opt_hdr
 		if got := unsafe.Sizeof(v); got != 2 {
 			t.Errorf("Nd_opt_hdr: sizeof = %d, want 2", got)
@@ -7552,14 +7738,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nd_opt_hdr.Nd_opt_len: offset = %d, want 1", got)
 		}
 	})
-	t.Run("0349_Nd_opt_mtu", func(t *testing.T) {
+	t.Run("0351_Nd_opt_mtu", func(t *testing.T) {
 		var v Nd_opt_mtu
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Nd_opt_mtu: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_opt_mtu out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0350_Nd_opt_nonce", func(t *testing.T) {
+	t.Run("0352_Nd_opt_nonce", func(t *testing.T) {
 		var v Nd_opt_nonce
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Nd_opt_nonce: sizeof = %d, want 8", got)
@@ -7577,70 +7763,70 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nd_opt_nonce.Nd_opt_nonce: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0351_Nd_opt_pref64", func(t *testing.T) {
+	t.Run("0353_Nd_opt_pref64", func(t *testing.T) {
 		var v Nd_opt_pref64
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Nd_opt_pref64: sizeof = %d, want 16", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_opt_pref64 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0352_Nd_opt_prefix_info", func(t *testing.T) {
+	t.Run("0354_Nd_opt_prefix_info", func(t *testing.T) {
 		var v Nd_opt_prefix_info
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Nd_opt_prefix_info: sizeof = %d, want 32", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_opt_prefix_info out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0353_Nd_opt_pvd", func(t *testing.T) {
+	t.Run("0355_Nd_opt_pvd", func(t *testing.T) {
 		var v Nd_opt_pvd
 		if got := unsafe.Sizeof(v); got != 7 {
 			t.Errorf("Nd_opt_pvd: sizeof = %d, want 7", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_opt_pvd out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0354_Nd_opt_rd_hdr", func(t *testing.T) {
+	t.Run("0356_Nd_opt_rd_hdr", func(t *testing.T) {
 		var v Nd_opt_rd_hdr
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Nd_opt_rd_hdr: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_opt_rd_hdr out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0355_Nd_opt_rdnss", func(t *testing.T) {
+	t.Run("0357_Nd_opt_rdnss", func(t *testing.T) {
 		var v Nd_opt_rdnss
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Nd_opt_rdnss: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_opt_rdnss out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0356_Nd_opt_route_info", func(t *testing.T) {
+	t.Run("0358_Nd_opt_route_info", func(t *testing.T) {
 		var v Nd_opt_route_info
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Nd_opt_route_info: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_opt_route_info out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0357_Nd_redirect", func(t *testing.T) {
+	t.Run("0359_Nd_redirect", func(t *testing.T) {
 		var v Nd_redirect
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Nd_redirect: sizeof = %d, want 40", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_redirect out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0358_Nd_router_advert", func(t *testing.T) {
+	t.Run("0360_Nd_router_advert", func(t *testing.T) {
 		var v Nd_router_advert
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Nd_router_advert: sizeof = %d, want 16", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_router_advert out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0359_Nd_router_solicit", func(t *testing.T) {
+	t.Run("0361_Nd_router_solicit", func(t *testing.T) {
 		var v Nd_router_solicit
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Nd_router_solicit: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Nd_router_solicit out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0360_Ndrv_demux_desc", func(t *testing.T) {
+	t.Run("0362_Ndrv_demux_desc", func(t *testing.T) {
 		var v Ndrv_demux_desc
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Ndrv_demux_desc: sizeof = %d, want 32", got)
@@ -7658,7 +7844,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ndrv_demux_desc.Data: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0361_Ndrv_protocol_desc", func(t *testing.T) {
+	t.Run("0363_Ndrv_protocol_desc", func(t *testing.T) {
 		var v Ndrv_protocol_desc
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Ndrv_protocol_desc: sizeof = %d, want 24", got)
@@ -7679,7 +7865,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ndrv_protocol_desc.Demux_list: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0362_Net_event_data", func(t *testing.T) {
+	t.Run("0364_Net_event_data", func(t *testing.T) {
 		var v Net_event_data
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Net_event_data: sizeof = %d, want 24", got)
@@ -7697,7 +7883,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Net_event_data.If_name: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0363_Netfs_status", func(t *testing.T) {
+	t.Run("0365_Netfs_status", func(t *testing.T) {
 		var v Netfs_status
 		if got := unsafe.Sizeof(v); got != 528 {
 			t.Errorf("Netfs_status: sizeof = %d, want 528", got)
@@ -7718,7 +7904,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Netfs_status.Ns_threadcount: offset = %d, want 520", got)
 		}
 	})
-	t.Run("0364_Newah", func(t *testing.T) {
+	t.Run("0366_Newah", func(t *testing.T) {
 		var v Newah
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Newah: sizeof = %d, want 12", got)
@@ -7742,7 +7928,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Newah.Ah_seq: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0365_Newesp", func(t *testing.T) {
+	t.Run("0367_Newesp", func(t *testing.T) {
 		var v Newesp
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Newesp: sizeof = %d, want 8", got)
@@ -7757,7 +7943,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Newesp.Esp_seq: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0366_Nfs_etype", func(t *testing.T) {
+	t.Run("0368_Nfs_etype", func(t *testing.T) {
 		var v Nfs_etype
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Nfs_etype: sizeof = %d, want 20", got)
@@ -7775,7 +7961,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfs_etype.Etypes: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0367_Nfs_exphandle", func(t *testing.T) {
+	t.Run("0369_Nfs_exphandle", func(t *testing.T) {
 		var v Nfs_exphandle
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Nfs_exphandle: sizeof = %d, want 20", got)
@@ -7802,7 +7988,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfs_exphandle.Nxh_fidlen: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0368_Nfs_export_net_args", func(t *testing.T) {
+	t.Run("0370_Nfs_export_net_args", func(t *testing.T) {
 		var v Nfs_export_net_args
 		if got := unsafe.Sizeof(v); got != 360 {
 			t.Errorf("Nfs_export_net_args: sizeof = %d, want 360", got)
@@ -7826,21 +8012,21 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfs_export_net_args.Nxna_sec: offset = %d, want 336", got)
 		}
 	})
-	t.Run("0369_Nfs_export_stat_desc", func(t *testing.T) {
+	t.Run("0371_Nfs_export_stat_desc", func(t *testing.T) {
 		var v Nfs_export_stat_desc
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Nfs_export_stat_desc: sizeof = %d, want 12", got)
 		}
 		// alignment 1 is not assertable: clang lays Nfs_export_stat_desc out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0370_Nfs_export_stat_rec", func(t *testing.T) {
+	t.Run("0372_Nfs_export_stat_rec", func(t *testing.T) {
 		var v Nfs_export_stat_rec
 		if got := unsafe.Sizeof(v); got != 1049 {
 			t.Errorf("Nfs_export_stat_rec: sizeof = %d, want 1049", got)
 		}
 		// alignment 1 is not assertable: clang lays Nfs_export_stat_rec out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0371_Nfs_filehandle", func(t *testing.T) {
+	t.Run("0373_Nfs_filehandle", func(t *testing.T) {
 		var v Nfs_filehandle
 		if got := unsafe.Sizeof(v); got != 144 {
 			t.Errorf("Nfs_filehandle: sizeof = %d, want 144", got)
@@ -7861,7 +8047,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfs_filehandle.Nfh_fhp: offset = %d, want 136", got)
 		}
 	})
-	t.Run("0372_Nfs_sec", func(t *testing.T) {
+	t.Run("0374_Nfs_sec", func(t *testing.T) {
 		var v Nfs_sec
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Nfs_sec: sizeof = %d, want 24", got)
@@ -7876,7 +8062,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfs_sec.Flavors: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0373_Nfs_testmapid", func(t *testing.T) {
+	t.Run("0375_Nfs_testmapid", func(t *testing.T) {
 		var v Nfs_testmapid
 		if got := unsafe.Sizeof(v); got != 1056 {
 			t.Errorf("Nfs_testmapid: sizeof = %d, want 1056", got)
@@ -7903,14 +8089,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfs_testmapid.Ntm_name: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0374_Nfs_user_stat_desc", func(t *testing.T) {
+	t.Run("0376_Nfs_user_stat_desc", func(t *testing.T) {
 		var v Nfs_user_stat_desc
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Nfs_user_stat_desc: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Nfs_user_stat_desc out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0375_Nfs_user_stat_path_rec", func(t *testing.T) {
+	t.Run("0377_Nfs_user_stat_path_rec", func(t *testing.T) {
 		var v Nfs_user_stat_path_rec
 		if got := unsafe.Sizeof(v); got != 1026 {
 			t.Errorf("Nfs_user_stat_path_rec: sizeof = %d, want 1026", got)
@@ -7925,14 +8111,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfs_user_stat_path_rec.Path: offset = %d, want 1", got)
 		}
 	})
-	t.Run("0376_Nfs_user_stat_user_rec", func(t *testing.T) {
+	t.Run("0378_Nfs_user_stat_user_rec", func(t *testing.T) {
 		var v Nfs_user_stat_user_rec
 		if got := unsafe.Sizeof(v); got != 173 {
 			t.Errorf("Nfs_user_stat_user_rec: sizeof = %d, want 173", got)
 		}
 		// alignment 1 is not assertable: clang lays Nfs_user_stat_user_rec out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0377_Nfsclntstats", func(t *testing.T) {
+	t.Run("0379_Nfsclntstats", func(t *testing.T) {
 		var v Nfsclntstats
 		if got := unsafe.Sizeof(v); got != 1872 {
 			t.Errorf("Nfsclntstats: sizeof = %d, want 1872", got)
@@ -8043,7 +8229,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfsclntstats.Errs_unknown: offset = %d, want 1864", got)
 		}
 	})
-	t.Run("0378_Nfsrvstats", func(t *testing.T) {
+	t.Run("0380_Nfsrvstats", func(t *testing.T) {
 		var v Nfsrvstats
 		if got := unsafe.Sizeof(v); got != 488 {
 			t.Errorf("Nfsrvstats: sizeof = %d, want 488", got)
@@ -8082,14 +8268,38 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nfsrvstats.Errs_unknown: offset = %d, want 480", got)
 		}
 	})
-	t.Run("0379_Ni_reply_fqdn", func(t *testing.T) {
+	t.Run("0381_Ni_reply_fqdn", func(t *testing.T) {
 		var v Ni_reply_fqdn
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Ni_reply_fqdn: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Ni_reply_fqdn out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0380_Nlist_64", func(t *testing.T) {
+	t.Run("0382_Nlist", func(t *testing.T) {
+		var v Nlist
+		if got := unsafe.Sizeof(v); got != 12 {
+			t.Errorf("Nlist: sizeof = %d, want 12", got)
+		}
+		if got := unsafe.Alignof(v); got != 4 {
+			t.Errorf("Nlist: alignof = %d, want 4", got)
+		}
+		if got := unsafe.Offsetof(v.N_un); got != 0 {
+			t.Errorf("Nlist.N_un: offset = %d, want 0", got)
+		}
+		if got := unsafe.Offsetof(v.N_type); got != 4 {
+			t.Errorf("Nlist.N_type: offset = %d, want 4", got)
+		}
+		if got := unsafe.Offsetof(v.N_sect); got != 5 {
+			t.Errorf("Nlist.N_sect: offset = %d, want 5", got)
+		}
+		if got := unsafe.Offsetof(v.N_desc); got != 6 {
+			t.Errorf("Nlist.N_desc: offset = %d, want 6", got)
+		}
+		if got := unsafe.Offsetof(v.N_value); got != 8 {
+			t.Errorf("Nlist.N_value: offset = %d, want 8", got)
+		}
+	})
+	t.Run("0383_Nlist_64", func(t *testing.T) {
 		var v Nlist_64
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Nlist_64: sizeof = %d, want 16", got)
@@ -8113,7 +8323,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Nlist_64.N_value: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0381_Note_command", func(t *testing.T) {
+	t.Run("0384_Note_command", func(t *testing.T) {
 		var v Note_command
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Note_command: sizeof = %d, want 40", got)
@@ -8137,7 +8347,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Note_command.Size: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0382_Ntptimeval", func(t *testing.T) {
+	t.Run("0385_Ntptimeval", func(t *testing.T) {
 		var v Ntptimeval
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Ntptimeval: sizeof = %d, want 48", got)
@@ -8161,7 +8371,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ntptimeval.Time_state: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0383_OSClassDescription", func(t *testing.T) {
+	t.Run("0386_OSClassDescription", func(t *testing.T) {
 		var v OSClassDescription
 		if got := unsafe.Sizeof(v); got != 312 {
 			t.Errorf("OSClassDescription: sizeof = %d, want 312", got)
@@ -8215,7 +8425,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("OSClassDescription.Resv1: offset = %d, want 248", got)
 		}
 	})
-	t.Run("0384_OSNotificationHeader64", func(t *testing.T) {
+	t.Run("0387_OSNotificationHeader64", func(t *testing.T) {
 		var v OSNotificationHeader64
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("OSNotificationHeader64: sizeof = %d, want 72", got)
@@ -8233,7 +8443,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("OSNotificationHeader64.Reference: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0385_Ombstat", func(t *testing.T) {
+	t.Run("0388_Ombstat", func(t *testing.T) {
 		var v Ombstat
 		if got := unsafe.Sizeof(v); got != 568 {
 			t.Errorf("Ombstat: sizeof = %d, want 568", got)
@@ -8287,7 +8497,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ombstat.M_mhlen: offset = %d, want 564", got)
 		}
 	})
-	t.Run("0386_Ostat", func(t *testing.T) {
+	t.Run("0389_Ostat", func(t *testing.T) {
 		var v Ostat
 		if got := unsafe.Sizeof(v); got != 96 {
 			t.Errorf("Ostat: sizeof = %d, want 96", got)
@@ -8341,7 +8551,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ostat.St_gen: offset = %d, want 92", got)
 		}
 	})
-	t.Run("0387_Persona_modify_info", func(t *testing.T) {
+	t.Run("0390_Persona_modify_info", func(t *testing.T) {
 		var v Persona_modify_info
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Persona_modify_info: sizeof = %d, want 16", got)
@@ -8356,7 +8566,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Persona_modify_info.Unique_pid: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0388_Persona_token", func(t *testing.T) {
+	t.Run("0391_Persona_token", func(t *testing.T) {
 		var v Persona_token
 		if got := unsafe.Sizeof(v); got != 96 {
 			t.Errorf("Persona_token: sizeof = %d, want 96", got)
@@ -8371,14 +8581,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Persona_token.Proximate: offset = %d, want 48", got)
 		}
 	})
-	t.Run("0389_Portlabel_info", func(t *testing.T) {
+	t.Run("0392_Portlabel_info", func(t *testing.T) {
 		var v Portlabel_info
 		if got := unsafe.Sizeof(v); got != 5 {
 			t.Errorf("Portlabel_info: sizeof = %d, want 5", got)
 		}
 		// alignment 1 is not assertable: clang lays Portlabel_info out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0390_Prebind_cksum_command", func(t *testing.T) {
+	t.Run("0393_Prebind_cksum_command", func(t *testing.T) {
 		var v Prebind_cksum_command
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Prebind_cksum_command: sizeof = %d, want 12", got)
@@ -8396,7 +8606,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Prebind_cksum_command.Cksum: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0391_Prebound_dylib_command", func(t *testing.T) {
+	t.Run("0394_Prebound_dylib_command", func(t *testing.T) {
 		var v Prebound_dylib_command
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Prebound_dylib_command: sizeof = %d, want 20", got)
@@ -8420,7 +8630,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Prebound_dylib_command.Linked_modules: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0392_Priority_queue_deadline_max", func(t *testing.T) {
+	t.Run("0395_Priority_queue_deadline_max", func(t *testing.T) {
 		var v Priority_queue_deadline_max
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Priority_queue_deadline_max: sizeof = %d, want 8", got)
@@ -8432,7 +8642,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Priority_queue_deadline_max.Pq_root: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0393_Priority_queue_deadline_min", func(t *testing.T) {
+	t.Run("0396_Priority_queue_deadline_min", func(t *testing.T) {
 		var v Priority_queue_deadline_min
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Priority_queue_deadline_min: sizeof = %d, want 8", got)
@@ -8444,7 +8654,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Priority_queue_deadline_min.Pq_root: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0394_Priority_queue_max", func(t *testing.T) {
+	t.Run("0397_Priority_queue_max", func(t *testing.T) {
 		var v Priority_queue_max
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Priority_queue_max: sizeof = %d, want 16", got)
@@ -8459,7 +8669,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Priority_queue_max.Pq_cmp_fn: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0395_Priority_queue_min", func(t *testing.T) {
+	t.Run("0398_Priority_queue_min", func(t *testing.T) {
 		var v Priority_queue_min
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Priority_queue_min: sizeof = %d, want 16", got)
@@ -8474,7 +8684,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Priority_queue_min.Pq_cmp_fn: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0396_Priority_queue_sched_max", func(t *testing.T) {
+	t.Run("0399_Priority_queue_sched_max", func(t *testing.T) {
 		var v Priority_queue_sched_max
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Priority_queue_sched_max: sizeof = %d, want 8", got)
@@ -8486,7 +8696,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Priority_queue_sched_max.Pq_root: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0397_Priority_queue_sched_min", func(t *testing.T) {
+	t.Run("0400_Priority_queue_sched_min", func(t *testing.T) {
 		var v Priority_queue_sched_min
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Priority_queue_sched_min: sizeof = %d, want 8", got)
@@ -8498,7 +8708,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Priority_queue_sched_min.Pq_root: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0398_Priority_queue_sched_stable_max", func(t *testing.T) {
+	t.Run("0401_Priority_queue_sched_stable_max", func(t *testing.T) {
 		var v Priority_queue_sched_stable_max
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Priority_queue_sched_stable_max: sizeof = %d, want 8", got)
@@ -8510,7 +8720,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Priority_queue_sched_stable_max.Pq_root: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0399_Priority_queue_sched_stable_min", func(t *testing.T) {
+	t.Run("0402_Priority_queue_sched_stable_min", func(t *testing.T) {
 		var v Priority_queue_sched_stable_min
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Priority_queue_sched_stable_min: sizeof = %d, want 8", got)
@@ -8522,7 +8732,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Priority_queue_sched_stable_min.Pq_root: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0400_Proc_persona_info", func(t *testing.T) {
+	t.Run("0403_Proc_persona_info", func(t *testing.T) {
 		var v Proc_persona_info
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Proc_persona_info: sizeof = %d, want 48", got)
@@ -8555,7 +8765,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Proc_persona_info.Macho_uuid: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0401_Proc_rlimit_control_wakeupmon", func(t *testing.T) {
+	t.Run("0404_Proc_rlimit_control_wakeupmon", func(t *testing.T) {
 		var v Proc_rlimit_control_wakeupmon
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Proc_rlimit_control_wakeupmon: sizeof = %d, want 8", got)
@@ -8570,7 +8780,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Proc_rlimit_control_wakeupmon.Wm_rate: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0402_Pseminfo", func(t *testing.T) {
+	t.Run("0405_Pseminfo", func(t *testing.T) {
 		var v Pseminfo
 		if got := unsafe.Sizeof(v); got != 88 {
 			t.Errorf("Pseminfo: sizeof = %d, want 88", got)
@@ -8609,7 +8819,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Pseminfo.Psem_creator_uniqueid: offset = %d, want 80", got)
 		}
 	})
-	t.Run("0403_Pshminfo", func(t *testing.T) {
+	t.Run("0406_Pshminfo", func(t *testing.T) {
 		var v Pshminfo
 		if got := unsafe.Sizeof(v); got != 80 {
 			t.Errorf("Pshminfo: sizeof = %d, want 80", got)
@@ -8645,7 +8855,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Pshminfo.Pshm_label: offset = %d, want 72", got)
 		}
 	})
-	t.Run("0404_Radvisory", func(t *testing.T) {
+	t.Run("0407_Radvisory", func(t *testing.T) {
 		var v Radvisory
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Radvisory: sizeof = %d, want 16", got)
@@ -8660,7 +8870,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Radvisory.Ra_count: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0405_Receive_sysdiagnose_notification_subsystem", func(t *testing.T) {
+	t.Run("0408_Receive_sysdiagnose_notification_subsystem", func(t *testing.T) {
 		var v Receive_sysdiagnose_notification_subsystem
 		if got := unsafe.Sizeof(v); got != 112 {
 			t.Errorf("Receive_sysdiagnose_notification_subsystem: sizeof = %d, want 112", got)
@@ -8687,7 +8897,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Receive_sysdiagnose_notification_subsystem.Routine: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0406_Receive_vfs_nspace_subsystem", func(t *testing.T) {
+	t.Run("0409_Receive_vfs_nspace_subsystem", func(t *testing.T) {
 		var v Receive_vfs_nspace_subsystem
 		if got := unsafe.Sizeof(v); got != 352 {
 			t.Errorf("Receive_vfs_nspace_subsystem: sizeof = %d, want 352", got)
@@ -8714,7 +8924,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Receive_vfs_nspace_subsystem.Routine: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0407_Reg_desc", func(t *testing.T) {
+	t.Run("0410_Reg_desc", func(t *testing.T) {
 		var v Reg_desc
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Reg_desc: sizeof = %d, want 32", got)
@@ -8738,7 +8948,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Reg_desc.Rd_values: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0408_Reg_values", func(t *testing.T) {
+	t.Run("0411_Reg_values", func(t *testing.T) {
 		var v Reg_values
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Reg_values: sizeof = %d, want 16", got)
@@ -8753,7 +8963,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Reg_values.Rv_name: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0409_Relocation_info", func(t *testing.T) {
+	t.Run("0412_Relocation_info", func(t *testing.T) {
 		var v Relocation_info
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Relocation_info: sizeof = %d, want 8", got)
@@ -8765,7 +8975,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Relocation_info.R_address: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0410_Rip6stat", func(t *testing.T) {
+	t.Run("0413_Rip6stat", func(t *testing.T) {
 		var v Rip6stat
 		if got := unsafe.Sizeof(v); got != 56 {
 			t.Errorf("Rip6stat: sizeof = %d, want 56", got)
@@ -8795,7 +9005,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rip6stat.Rip6s_opackets: offset = %d, want 48", got)
 		}
 	})
-	t.Run("0411_Rlimit", func(t *testing.T) {
+	t.Run("0414_Rlimit", func(t *testing.T) {
 		var v Rlimit
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Rlimit: sizeof = %d, want 16", got)
@@ -8810,7 +9020,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rlimit.Rlim_max: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0412_Route_in6_old", func(t *testing.T) {
+	t.Run("0415_Route_in6_old", func(t *testing.T) {
 		var v Route_in6_old
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Route_in6_old: sizeof = %d, want 40", got)
@@ -8828,7 +9038,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Route_in6_old.Ro_dst: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0413_Route_old", func(t *testing.T) {
+	t.Run("0416_Route_old", func(t *testing.T) {
 		var v Route_old
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Route_old: sizeof = %d, want 32", got)
@@ -8846,7 +9056,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Route_old.Ro_dst: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0414_Routines_command", func(t *testing.T) {
+	t.Run("0417_Routines_command", func(t *testing.T) {
 		var v Routines_command
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Routines_command: sizeof = %d, want 40", got)
@@ -8885,7 +9095,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Routines_command.Reserved6: offset = %d, want 36", got)
 		}
 	})
-	t.Run("0415_Routines_command_64", func(t *testing.T) {
+	t.Run("0418_Routines_command_64", func(t *testing.T) {
 		var v Routines_command_64
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Routines_command_64: sizeof = %d, want 72", got)
@@ -8924,7 +9134,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Routines_command_64.Reserved6: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0416_Rpath_command", func(t *testing.T) {
+	t.Run("0419_Rpath_command", func(t *testing.T) {
 		var v Rpath_command
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Rpath_command: sizeof = %d, want 12", got)
@@ -8942,7 +9152,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rpath_command.Path: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0417_Rpc_signature", func(t *testing.T) {
+	t.Run("0420_Rpc_signature", func(t *testing.T) {
 		var v Rpc_signature
 		if got := unsafe.Sizeof(v); got != 56 {
 			t.Errorf("Rpc_signature: sizeof = %d, want 56", got)
@@ -8957,28 +9167,28 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rpc_signature.Rad: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0418_Rr_pco_match", func(t *testing.T) {
+	t.Run("0421_Rr_pco_match", func(t *testing.T) {
 		var v Rr_pco_match
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Rr_pco_match: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Rr_pco_match out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0419_Rr_pco_use", func(t *testing.T) {
+	t.Run("0422_Rr_pco_use", func(t *testing.T) {
 		var v Rr_pco_use
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Rr_pco_use: sizeof = %d, want 32", got)
 		}
 		// alignment 1 is not assertable: clang lays Rr_pco_use out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0420_Rr_result", func(t *testing.T) {
+	t.Run("0423_Rr_result", func(t *testing.T) {
 		var v Rr_result
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Rr_result: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Rr_result out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0421_Rslvmulti_req", func(t *testing.T) {
+	t.Run("0424_Rslvmulti_req", func(t *testing.T) {
 		var v Rslvmulti_req
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Rslvmulti_req: sizeof = %d, want 16", got)
@@ -8993,7 +9203,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rslvmulti_req.Llsa: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0422_Rt_addrinfo", func(t *testing.T) {
+	t.Run("0425_Rt_addrinfo", func(t *testing.T) {
 		var v Rt_addrinfo
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Rt_addrinfo: sizeof = %d, want 72", got)
@@ -9008,7 +9218,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_addrinfo.Rti_info: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0423_Rt_addrinfo_ext", func(t *testing.T) {
+	t.Run("0426_Rt_addrinfo_ext", func(t *testing.T) {
 		var v Rt_addrinfo_ext
 		if got := unsafe.Sizeof(v); got != 208 {
 			t.Errorf("Rt_addrinfo_ext: sizeof = %d, want 208", got)
@@ -9026,7 +9236,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_addrinfo_ext.Rtix_next_tiny: offset = %d, want 200", got)
 		}
 	})
-	t.Run("0424_Rt_metrics", func(t *testing.T) {
+	t.Run("0427_Rt_metrics", func(t *testing.T) {
 		var v Rt_metrics
 		if got := unsafe.Sizeof(v); got != 56 {
 			t.Errorf("Rt_metrics: sizeof = %d, want 56", got)
@@ -9068,7 +9278,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_metrics.Rmx_filler: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0425_Rt_msghdr", func(t *testing.T) {
+	t.Run("0428_Rt_msghdr", func(t *testing.T) {
 		var v Rt_msghdr
 		if got := unsafe.Sizeof(v); got != 92 {
 			t.Errorf("Rt_msghdr: sizeof = %d, want 92", got)
@@ -9113,7 +9323,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_msghdr.Rtm_rmx: offset = %d, want 36", got)
 		}
 	})
-	t.Run("0426_Rt_msghdr2", func(t *testing.T) {
+	t.Run("0429_Rt_msghdr2", func(t *testing.T) {
 		var v Rt_msghdr2
 		if got := unsafe.Sizeof(v); got != 92 {
 			t.Errorf("Rt_msghdr2: sizeof = %d, want 92", got)
@@ -9158,7 +9368,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_msghdr2.Rtm_rmx: offset = %d, want 36", got)
 		}
 	})
-	t.Run("0427_Rt_msghdr_common", func(t *testing.T) {
+	t.Run("0430_Rt_msghdr_common", func(t *testing.T) {
 		var v Rt_msghdr_common
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Rt_msghdr_common: sizeof = %d, want 32", got)
@@ -9197,7 +9407,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_msghdr_common.Rtm_use: offset = %d, want 28", got)
 		}
 	})
-	t.Run("0428_Rt_msghdr_ext", func(t *testing.T) {
+	t.Run("0431_Rt_msghdr_ext", func(t *testing.T) {
 		var v Rt_msghdr_ext
 		if got := unsafe.Sizeof(v); got != 136 {
 			t.Errorf("Rt_msghdr_ext: sizeof = %d, want 136", got)
@@ -9248,7 +9458,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_msghdr_ext.Rtm_ri: offset = %d, want 96", got)
 		}
 	})
-	t.Run("0429_Rt_msghdr_prelude", func(t *testing.T) {
+	t.Run("0432_Rt_msghdr_prelude", func(t *testing.T) {
 		var v Rt_msghdr_prelude
 		if got := unsafe.Sizeof(v); got != 2 {
 			t.Errorf("Rt_msghdr_prelude: sizeof = %d, want 2", got)
@@ -9260,7 +9470,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_msghdr_prelude.Rtm_msglen: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0430_Rt_reach_info", func(t *testing.T) {
+	t.Run("0433_Rt_reach_info", func(t *testing.T) {
 		var v Rt_reach_info
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Rt_reach_info: sizeof = %d, want 40", got)
@@ -9290,7 +9500,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rt_reach_info.Ri_npm: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0431_Rtstat", func(t *testing.T) {
+	t.Run("0434_Rtstat", func(t *testing.T) {
 		var v Rtstat
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Rtstat: sizeof = %d, want 12", got)
@@ -9317,7 +9527,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rtstat.Rts_badrtgwroute: offset = %d, want 10", got)
 		}
 	})
-	t.Run("0432_Rtstat_64", func(t *testing.T) {
+	t.Run("0435_Rtstat_64", func(t *testing.T) {
 		var v Rtstat_64
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Rtstat_64: sizeof = %d, want 48", got)
@@ -9344,7 +9554,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rtstat_64.Rts_badrtgwroute: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0433_Rusage", func(t *testing.T) {
+	t.Run("0436_Rusage", func(t *testing.T) {
 		var v Rusage
 		if got := unsafe.Sizeof(v); got != 144 {
 			t.Errorf("Rusage: sizeof = %d, want 144", got)
@@ -9401,7 +9611,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rusage.Ru_nivcsw: offset = %d, want 136", got)
 		}
 	})
-	t.Run("0434_Rusage_info_v0", func(t *testing.T) {
+	t.Run("0437_Rusage_info_v0", func(t *testing.T) {
 		var v Rusage_info_v0
 		if got := unsafe.Sizeof(v); got != 96 {
 			t.Errorf("Rusage_info_v0: sizeof = %d, want 96", got)
@@ -9443,7 +9653,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rusage_info_v0.Ri_proc_exit_abstime: offset = %d, want 88", got)
 		}
 	})
-	t.Run("0435_Rusage_info_v1", func(t *testing.T) {
+	t.Run("0438_Rusage_info_v1", func(t *testing.T) {
 		var v Rusage_info_v1
 		if got := unsafe.Sizeof(v); got != 144 {
 			t.Errorf("Rusage_info_v1: sizeof = %d, want 144", got)
@@ -9503,7 +9713,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rusage_info_v1.Ri_child_elapsed_abstime: offset = %d, want 136", got)
 		}
 	})
-	t.Run("0436_Rusage_info_v2", func(t *testing.T) {
+	t.Run("0439_Rusage_info_v2", func(t *testing.T) {
 		var v Rusage_info_v2
 		if got := unsafe.Sizeof(v); got != 160 {
 			t.Errorf("Rusage_info_v2: sizeof = %d, want 160", got)
@@ -9569,7 +9779,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rusage_info_v2.Ri_diskio_byteswritten: offset = %d, want 152", got)
 		}
 	})
-	t.Run("0437_Rusage_info_v3", func(t *testing.T) {
+	t.Run("0440_Rusage_info_v3", func(t *testing.T) {
 		var v Rusage_info_v3
 		if got := unsafe.Sizeof(v); got != 232 {
 			t.Errorf("Rusage_info_v3: sizeof = %d, want 232", got)
@@ -9662,7 +9872,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rusage_info_v3.Ri_serviced_system_time: offset = %d, want 224", got)
 		}
 	})
-	t.Run("0438_Rusage_info_v4", func(t *testing.T) {
+	t.Run("0441_Rusage_info_v4", func(t *testing.T) {
 		var v Rusage_info_v4
 		if got := unsafe.Sizeof(v); got != 296 {
 			t.Errorf("Rusage_info_v4: sizeof = %d, want 296", got)
@@ -9779,7 +9989,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rusage_info_v4.Ri_runnable_time: offset = %d, want 288", got)
 		}
 	})
-	t.Run("0439_Rusage_info_v5", func(t *testing.T) {
+	t.Run("0442_Rusage_info_v5", func(t *testing.T) {
 		var v Rusage_info_v5
 		if got := unsafe.Sizeof(v); got != 304 {
 			t.Errorf("Rusage_info_v5: sizeof = %d, want 304", got)
@@ -9899,7 +10109,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Rusage_info_v5.Ri_flags: offset = %d, want 296", got)
 		}
 	})
-	t.Run("0440_Sadb_address", func(t *testing.T) {
+	t.Run("0443_Sadb_address", func(t *testing.T) {
 		var v Sadb_address
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Sadb_address: sizeof = %d, want 8", got)
@@ -9923,7 +10133,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_address.Sadb_address_reserved: offset = %d, want 6", got)
 		}
 	})
-	t.Run("0441_Sadb_alg", func(t *testing.T) {
+	t.Run("0444_Sadb_alg", func(t *testing.T) {
 		var v Sadb_alg
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Sadb_alg: sizeof = %d, want 8", got)
@@ -9947,7 +10157,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_alg.Sadb_alg_reserved: offset = %d, want 6", got)
 		}
 	})
-	t.Run("0442_Sadb_comb", func(t *testing.T) {
+	t.Run("0445_Sadb_comb", func(t *testing.T) {
 		var v Sadb_comb
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Sadb_comb: sizeof = %d, want 72", got)
@@ -10004,7 +10214,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_comb.Sadb_comb_hard_usetime: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0443_Sadb_ext", func(t *testing.T) {
+	t.Run("0446_Sadb_ext", func(t *testing.T) {
 		var v Sadb_ext
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Sadb_ext: sizeof = %d, want 4", got)
@@ -10019,7 +10229,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_ext.Sadb_ext_type: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0444_Sadb_ident", func(t *testing.T) {
+	t.Run("0447_Sadb_ident", func(t *testing.T) {
 		var v Sadb_ident
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sadb_ident: sizeof = %d, want 16", got)
@@ -10043,7 +10253,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_ident.Sadb_ident_id: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0445_Sadb_key", func(t *testing.T) {
+	t.Run("0448_Sadb_key", func(t *testing.T) {
 		var v Sadb_key
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Sadb_key: sizeof = %d, want 8", got)
@@ -10064,7 +10274,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_key.Sadb_key_reserved: offset = %d, want 6", got)
 		}
 	})
-	t.Run("0446_Sadb_lifetime", func(t *testing.T) {
+	t.Run("0449_Sadb_lifetime", func(t *testing.T) {
 		var v Sadb_lifetime
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Sadb_lifetime: sizeof = %d, want 32", got)
@@ -10091,7 +10301,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_lifetime.Sadb_lifetime_usetime: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0447_Sadb_msg", func(t *testing.T) {
+	t.Run("0450_Sadb_msg", func(t *testing.T) {
 		var v Sadb_msg
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sadb_msg: sizeof = %d, want 16", got)
@@ -10124,7 +10334,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_msg.Sadb_msg_pid: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0448_Sadb_prop", func(t *testing.T) {
+	t.Run("0451_Sadb_prop", func(t *testing.T) {
 		var v Sadb_prop
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Sadb_prop: sizeof = %d, want 8", got)
@@ -10145,7 +10355,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_prop.Sadb_prop_reserved: offset = %d, want 5", got)
 		}
 	})
-	t.Run("0449_Sadb_sa", func(t *testing.T) {
+	t.Run("0452_Sadb_sa", func(t *testing.T) {
 		var v Sadb_sa
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sadb_sa: sizeof = %d, want 16", got)
@@ -10178,7 +10388,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_sa.Sadb_sa_flags: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0450_Sadb_sastat", func(t *testing.T) {
+	t.Run("0453_Sadb_sastat", func(t *testing.T) {
 		var v Sadb_sastat
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sadb_sastat: sizeof = %d, want 16", got)
@@ -10202,7 +10412,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_sastat.Sadb_sastat_list_len: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0451_Sadb_sens", func(t *testing.T) {
+	t.Run("0454_Sadb_sens", func(t *testing.T) {
 		var v Sadb_sens
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sadb_sens: sizeof = %d, want 16", got)
@@ -10235,7 +10445,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_sens.Sadb_sens_reserved: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0452_Sadb_session_id", func(t *testing.T) {
+	t.Run("0455_Sadb_session_id", func(t *testing.T) {
 		var v Sadb_session_id
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Sadb_session_id: sizeof = %d, want 24", got)
@@ -10253,7 +10463,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_session_id.Sadb_session_id_v: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0453_Sadb_spirange", func(t *testing.T) {
+	t.Run("0456_Sadb_spirange", func(t *testing.T) {
 		var v Sadb_spirange
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sadb_spirange: sizeof = %d, want 16", got)
@@ -10277,7 +10487,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_spirange.Sadb_spirange_reserved: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0454_Sadb_supported", func(t *testing.T) {
+	t.Run("0457_Sadb_supported", func(t *testing.T) {
 		var v Sadb_supported
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Sadb_supported: sizeof = %d, want 8", got)
@@ -10295,7 +10505,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_supported.Sadb_supported_reserved: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0455_Sadb_x_ipsecrequest", func(t *testing.T) {
+	t.Run("0458_Sadb_x_ipsecrequest", func(t *testing.T) {
 		var v Sadb_x_ipsecrequest
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Sadb_x_ipsecrequest: sizeof = %d, want 8", got)
@@ -10319,7 +10529,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_x_ipsecrequest.Sadb_x_ipsecrequest_reqid: offset = %d, want 6", got)
 		}
 	})
-	t.Run("0456_Sadb_x_kmprivate", func(t *testing.T) {
+	t.Run("0459_Sadb_x_kmprivate", func(t *testing.T) {
 		var v Sadb_x_kmprivate
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Sadb_x_kmprivate: sizeof = %d, want 8", got)
@@ -10337,7 +10547,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_x_kmprivate.Sadb_x_kmprivate_reserved: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0457_Sadb_x_policy", func(t *testing.T) {
+	t.Run("0460_Sadb_x_policy", func(t *testing.T) {
 		var v Sadb_x_policy
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sadb_x_policy: sizeof = %d, want 16", got)
@@ -10367,7 +10577,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_x_policy.Sadb_x_policy_reserved2: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0458_Sadb_x_sa2", func(t *testing.T) {
+	t.Run("0461_Sadb_x_sa2", func(t *testing.T) {
 		var v Sadb_x_sa2
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sadb_x_sa2: sizeof = %d, want 16", got)
@@ -10397,7 +10607,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sadb_x_sa2.Sadb_x_sa2_reqid: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0459_Sastat", func(t *testing.T) {
+	t.Run("0462_Sastat", func(t *testing.T) {
 		var v Sastat
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Sastat: sizeof = %d, want 40", got)
@@ -10415,7 +10625,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sastat.Lft_c: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0460_Sbuf", func(t *testing.T) {
+	t.Run("0463_Sbuf", func(t *testing.T) {
 		var v Sbuf
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Sbuf: sizeof = %d, want 32", got)
@@ -10439,7 +10649,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sbuf.S_flags: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0461_Scattered_relocation_info", func(t *testing.T) {
+	t.Run("0464_Scattered_relocation_info", func(t *testing.T) {
 		var v Scattered_relocation_info
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Scattered_relocation_info: sizeof = %d, want 8", got)
@@ -10451,14 +10661,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Scattered_relocation_info.R_value: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0462_Searchstate", func(t *testing.T) {
+	t.Run("0465_Searchstate", func(t *testing.T) {
 		var v Searchstate
 		if got := unsafe.Sizeof(v); got != 556 {
 			t.Errorf("Searchstate: sizeof = %d, want 556", got)
 		}
 		// alignment 1 is not assertable: clang lays Searchstate out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0463_Section", func(t *testing.T) {
+	t.Run("0466_Section", func(t *testing.T) {
 		var v Section
 		if got := unsafe.Sizeof(v); got != 68 {
 			t.Errorf("Section: sizeof = %d, want 68", got)
@@ -10500,7 +10710,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Section.Reserved2: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0464_Section_64", func(t *testing.T) {
+	t.Run("0467_Section_64", func(t *testing.T) {
 		var v Section_64
 		if got := unsafe.Sizeof(v); got != 80 {
 			t.Errorf("Section_64: sizeof = %d, want 80", got)
@@ -10545,7 +10755,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Section_64.Reserved3: offset = %d, want 76", got)
 		}
 	})
-	t.Run("0465_Segment_command", func(t *testing.T) {
+	t.Run("0468_Segment_command", func(t *testing.T) {
 		var v Segment_command
 		if got := unsafe.Sizeof(v); got != 56 {
 			t.Errorf("Segment_command: sizeof = %d, want 56", got)
@@ -10587,7 +10797,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Segment_command.Flags: offset = %d, want 52", got)
 		}
 	})
-	t.Run("0466_Segment_command_64", func(t *testing.T) {
+	t.Run("0469_Segment_command_64", func(t *testing.T) {
 		var v Segment_command_64
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Segment_command_64: sizeof = %d, want 72", got)
@@ -10629,7 +10839,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Segment_command_64.Flags: offset = %d, want 68", got)
 		}
 	})
-	t.Run("0467_Sem", func(t *testing.T) {
+	t.Run("0470_Sem", func(t *testing.T) {
 		var v Sem
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Sem: sizeof = %d, want 12", got)
@@ -10650,7 +10860,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sem.Semzcnt: offset = %d, want 10", got)
 		}
 	})
-	t.Run("0468_Sembuf", func(t *testing.T) {
+	t.Run("0471_Sembuf", func(t *testing.T) {
 		var v Sembuf
 		if got := unsafe.Sizeof(v); got != 6 {
 			t.Errorf("Sembuf: sizeof = %d, want 6", got)
@@ -10668,7 +10878,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sembuf.Sem_flg: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0469_Sf_hdtr", func(t *testing.T) {
+	t.Run("0472_Sf_hdtr", func(t *testing.T) {
 		var v Sf_hdtr
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Sf_hdtr: sizeof = %d, want 32", got)
@@ -10689,7 +10899,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sf_hdtr.Trl_cnt: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0470_Sflt_filter", func(t *testing.T) {
+	t.Run("0473_Sflt_filter", func(t *testing.T) {
 		var v Sflt_filter
 		if got := unsafe.Sizeof(v); got != 192 {
 			t.Errorf("Sflt_filter: sizeof = %d, want 192", got)
@@ -10761,7 +10971,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sflt_filter.Sf_ext_rsvd: offset = %d, want 152", got)
 		}
 	})
-	t.Run("0471_Sgttyb", func(t *testing.T) {
+	t.Run("0474_Sgttyb", func(t *testing.T) {
 		var v Sgttyb
 		if got := unsafe.Sizeof(v); got != 6 {
 			t.Errorf("Sgttyb: sizeof = %d, want 6", got)
@@ -10785,7 +10995,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sgttyb.Sg_flags: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0472_Shared_file_mapping_np", func(t *testing.T) {
+	t.Run("0475_Shared_file_mapping_np", func(t *testing.T) {
 		var v Shared_file_mapping_np
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Shared_file_mapping_np: sizeof = %d, want 32", got)
@@ -10809,7 +11019,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Shared_file_mapping_np.Sfm_init_prot: offset = %d, want 28", got)
 		}
 	})
-	t.Run("0473_Shared_file_np", func(t *testing.T) {
+	t.Run("0476_Shared_file_np", func(t *testing.T) {
 		var v Shared_file_np
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Shared_file_np: sizeof = %d, want 12", got)
@@ -10827,7 +11037,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Shared_file_np.Sf_slide: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0474_Shared_region_range_np", func(t *testing.T) {
+	t.Run("0477_Shared_region_range_np", func(t *testing.T) {
 		var v Shared_region_range_np
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Shared_region_range_np: sizeof = %d, want 16", got)
@@ -10842,7 +11052,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Shared_region_range_np.Srr_size: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0475_Sigaction", func(t *testing.T) {
+	t.Run("0478_Sigaction", func(t *testing.T) {
 		var v Sigaction
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sigaction: sizeof = %d, want 16", got)
@@ -10860,7 +11070,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sigaction.Sa_flags: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0476_Sigstack", func(t *testing.T) {
+	t.Run("0479_Sigstack", func(t *testing.T) {
 		var v Sigstack
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sigstack: sizeof = %d, want 16", got)
@@ -10875,7 +11085,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sigstack.Ss_onstack: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0477_Sigvec", func(t *testing.T) {
+	t.Run("0480_Sigvec", func(t *testing.T) {
 		var v Sigvec
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sigvec: sizeof = %d, want 16", got)
@@ -10893,7 +11103,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sigvec.Sv_flags: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0478_Smrq_link", func(t *testing.T) {
+	t.Run("0481_Smrq_link", func(t *testing.T) {
 		var v Smrq_link
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Smrq_link: sizeof = %d, want 16", got)
@@ -10908,7 +11118,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Smrq_link.Prev: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0479_Smrq_list_head", func(t *testing.T) {
+	t.Run("0482_Smrq_list_head", func(t *testing.T) {
 		var v Smrq_list_head
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Smrq_list_head: sizeof = %d, want 8", got)
@@ -10920,7 +11130,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Smrq_list_head.First: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0480_Smrq_slink", func(t *testing.T) {
+	t.Run("0483_Smrq_slink", func(t *testing.T) {
 		var v Smrq_slink
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Smrq_slink: sizeof = %d, want 8", got)
@@ -10932,7 +11142,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Smrq_slink.Next: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0481_Smrq_slist_head", func(t *testing.T) {
+	t.Run("0484_Smrq_slist_head", func(t *testing.T) {
 		var v Smrq_slist_head
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Smrq_slist_head: sizeof = %d, want 8", got)
@@ -10944,7 +11154,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Smrq_slist_head.First: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0482_Smrq_stailq_head", func(t *testing.T) {
+	t.Run("0485_Smrq_stailq_head", func(t *testing.T) {
 		var v Smrq_stailq_head
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Smrq_stailq_head: sizeof = %d, want 16", got)
@@ -10959,7 +11169,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Smrq_stailq_head.Last: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0483_Smrq_tailq_head", func(t *testing.T) {
+	t.Run("0486_Smrq_tailq_head", func(t *testing.T) {
 		var v Smrq_tailq_head
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Smrq_tailq_head: sizeof = %d, want 16", got)
@@ -10974,7 +11184,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Smrq_tailq_head.Last: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0484_So_nke", func(t *testing.T) {
+	t.Run("0487_So_nke", func(t *testing.T) {
 		var v So_nke
 		if got := unsafe.Sizeof(v); got != 28 {
 			t.Errorf("So_nke: sizeof = %d, want 28", got)
@@ -10995,7 +11205,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("So_nke.Reserved: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0485_So_np_extensions", func(t *testing.T) {
+	t.Run("0488_So_np_extensions", func(t *testing.T) {
 		var v So_np_extensions
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("So_np_extensions: sizeof = %d, want 8", got)
@@ -11010,7 +11220,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("So_np_extensions.Npx_mask: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0486_Sockaddr_ctl", func(t *testing.T) {
+	t.Run("0489_Sockaddr_ctl", func(t *testing.T) {
 		var v Sockaddr_ctl
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Sockaddr_ctl: sizeof = %d, want 32", got)
@@ -11037,7 +11247,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_ctl.Sc_reserved: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0487_Sockaddr_dl", func(t *testing.T) {
+	t.Run("0490_Sockaddr_dl", func(t *testing.T) {
 		var v Sockaddr_dl
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Sockaddr_dl: sizeof = %d, want 20", got)
@@ -11070,7 +11280,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_dl.Sdl_data: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0488_Sockaddr_in", func(t *testing.T) {
+	t.Run("0491_Sockaddr_in", func(t *testing.T) {
 		var v Sockaddr_in
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sockaddr_in: sizeof = %d, want 16", got)
@@ -11094,7 +11304,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_in.Sin_zero: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0489_Sockaddr_in6", func(t *testing.T) {
+	t.Run("0492_Sockaddr_in6", func(t *testing.T) {
 		var v Sockaddr_in6
 		if got := unsafe.Sizeof(v); got != 28 {
 			t.Errorf("Sockaddr_in6: sizeof = %d, want 28", got)
@@ -11121,7 +11331,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_in6.Sin6_scope_id: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0490_Sockaddr_inarp", func(t *testing.T) {
+	t.Run("0493_Sockaddr_inarp", func(t *testing.T) {
 		var v Sockaddr_inarp
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sockaddr_inarp: sizeof = %d, want 16", got)
@@ -11151,7 +11361,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_inarp.Sin_other: offset = %d, want 14", got)
 		}
 	})
-	t.Run("0491_Sockaddr_inifscope", func(t *testing.T) {
+	t.Run("0494_Sockaddr_inifscope", func(t *testing.T) {
 		var v Sockaddr_inifscope
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Sockaddr_inifscope: sizeof = %d, want 16", got)
@@ -11175,7 +11385,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_inifscope.Un: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0492_Sockaddr_ndrv", func(t *testing.T) {
+	t.Run("0495_Sockaddr_ndrv", func(t *testing.T) {
 		var v Sockaddr_ndrv
 		if got := unsafe.Sizeof(v); got != 18 {
 			t.Errorf("Sockaddr_ndrv: sizeof = %d, want 18", got)
@@ -11193,7 +11403,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_ndrv.Snd_name: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0493_Sockaddr_sys", func(t *testing.T) {
+	t.Run("0496_Sockaddr_sys", func(t *testing.T) {
 		var v Sockaddr_sys
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Sockaddr_sys: sizeof = %d, want 32", got)
@@ -11214,7 +11424,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_sys.Ss_reserved: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0494_Sockaddr_un", func(t *testing.T) {
+	t.Run("0497_Sockaddr_un", func(t *testing.T) {
 		var v Sockaddr_un
 		if got := unsafe.Sizeof(v); got != 106 {
 			t.Errorf("Sockaddr_un: sizeof = %d, want 106", got)
@@ -11232,14 +11442,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockaddr_un.Sun_path: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0495_Sockaddr_vm", func(t *testing.T) {
+	t.Run("0498_Sockaddr_vm", func(t *testing.T) {
 		var v Sockaddr_vm
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Sockaddr_vm: sizeof = %d, want 12", got)
 		}
 		// alignment 1 is not assertable: clang lays Sockaddr_vm out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0496_Sockproto", func(t *testing.T) {
+	t.Run("0499_Sockproto", func(t *testing.T) {
 		var v Sockproto
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Sockproto: sizeof = %d, want 4", got)
@@ -11254,7 +11464,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sockproto.Sp_protocol: offset = %d, want 2", got)
 		}
 	})
-	t.Run("0497_Source_version_command", func(t *testing.T) {
+	t.Run("0500_Source_version_command", func(t *testing.T) {
 		var v Source_version_command
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Source_version_command: sizeof = %d, want 16", got)
@@ -11272,7 +11482,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Source_version_command.Version: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0498_Specinfo", func(t *testing.T) {
+	t.Run("0501_Specinfo", func(t *testing.T) {
 		var v Specinfo
 		if got := unsafe.Sizeof(v); got != 80 {
 			t.Errorf("Specinfo: sizeof = %d, want 80", got)
@@ -11323,7 +11533,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Specinfo.Si_mountingowner: offset = %d, want 72", got)
 		}
 	})
-	t.Run("0499_Stack_snapshot_frame32", func(t *testing.T) {
+	t.Run("0502_Stack_snapshot_frame32", func(t *testing.T) {
 		var v Stack_snapshot_frame32
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Stack_snapshot_frame32: sizeof = %d, want 8", got)
@@ -11338,7 +11548,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Stack_snapshot_frame32.Sp: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0500_Stack_snapshot_frame64", func(t *testing.T) {
+	t.Run("0503_Stack_snapshot_frame64", func(t *testing.T) {
 		var v Stack_snapshot_frame64
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Stack_snapshot_frame64: sizeof = %d, want 16", got)
@@ -11353,7 +11563,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Stack_snapshot_frame64.Sp: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0501_Stack_snapshot_stacktop", func(t *testing.T) {
+	t.Run("0504_Stack_snapshot_stacktop", func(t *testing.T) {
 		var v Stack_snapshot_stacktop
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Stack_snapshot_stacktop: sizeof = %d, want 16", got)
@@ -11368,105 +11578,105 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Stack_snapshot_stacktop.Stack_contents: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0502_Stackshot_cpu_architecture", func(t *testing.T) {
+	t.Run("0505_Stackshot_cpu_architecture", func(t *testing.T) {
 		var v Stackshot_cpu_architecture
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Stackshot_cpu_architecture: sizeof = %d, want 8", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_cpu_architecture out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0503_Stackshot_cpu_times", func(t *testing.T) {
+	t.Run("0506_Stackshot_cpu_times", func(t *testing.T) {
 		var v Stackshot_cpu_times
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Stackshot_cpu_times: sizeof = %d, want 16", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_cpu_times out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0504_Stackshot_cpu_times_v2", func(t *testing.T) {
+	t.Run("0507_Stackshot_cpu_times_v2", func(t *testing.T) {
 		var v Stackshot_cpu_times_v2
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Stackshot_cpu_times_v2: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_cpu_times_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0505_Stackshot_duration", func(t *testing.T) {
+	t.Run("0508_Stackshot_duration", func(t *testing.T) {
 		var v Stackshot_duration
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Stackshot_duration: sizeof = %d, want 16", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_duration out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0506_Stackshot_duration_v2", func(t *testing.T) {
+	t.Run("0509_Stackshot_duration_v2", func(t *testing.T) {
 		var v Stackshot_duration_v2
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Stackshot_duration_v2: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_duration_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0507_Stackshot_fault_stats", func(t *testing.T) {
+	t.Run("0510_Stackshot_fault_stats", func(t *testing.T) {
 		var v Stackshot_fault_stats
 		if got := unsafe.Sizeof(v); got != 21 {
 			t.Errorf("Stackshot_fault_stats: sizeof = %d, want 21", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_fault_stats out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0508_Stackshot_latency_collection", func(t *testing.T) {
+	t.Run("0511_Stackshot_latency_collection", func(t *testing.T) {
 		var v Stackshot_latency_collection
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Stackshot_latency_collection: sizeof = %d, want 32", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_latency_collection out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0509_Stackshot_latency_collection_v2", func(t *testing.T) {
+	t.Run("0512_Stackshot_latency_collection_v2", func(t *testing.T) {
 		var v Stackshot_latency_collection_v2
 		if got := unsafe.Sizeof(v); got != 96 {
 			t.Errorf("Stackshot_latency_collection_v2: sizeof = %d, want 96", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_latency_collection_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0510_Stackshot_latency_cpu", func(t *testing.T) {
+	t.Run("0513_Stackshot_latency_cpu", func(t *testing.T) {
 		var v Stackshot_latency_cpu
 		if got := unsafe.Sizeof(v); got != 88 {
 			t.Errorf("Stackshot_latency_cpu: sizeof = %d, want 88", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_latency_cpu out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0511_Stackshot_latency_task", func(t *testing.T) {
+	t.Run("0514_Stackshot_latency_task", func(t *testing.T) {
 		var v Stackshot_latency_task
 		if got := unsafe.Sizeof(v); got != 80 {
 			t.Errorf("Stackshot_latency_task: sizeof = %d, want 80", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_latency_task out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0512_Stackshot_latency_thread", func(t *testing.T) {
+	t.Run("0515_Stackshot_latency_thread", func(t *testing.T) {
 		var v Stackshot_latency_thread
 		if got := unsafe.Sizeof(v); got != 80 {
 			t.Errorf("Stackshot_latency_thread: sizeof = %d, want 80", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_latency_thread out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0513_Stackshot_suspension_info", func(t *testing.T) {
+	t.Run("0516_Stackshot_suspension_info", func(t *testing.T) {
 		var v Stackshot_suspension_info
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Stackshot_suspension_info: sizeof = %d, want 32", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_suspension_info out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0514_Stackshot_suspension_source", func(t *testing.T) {
+	t.Run("0517_Stackshot_suspension_source", func(t *testing.T) {
 		var v Stackshot_suspension_source
 		if got := unsafe.Sizeof(v); got != 85 {
 			t.Errorf("Stackshot_suspension_source: sizeof = %d, want 85", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_suspension_source out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0515_Stackshot_task_codesigning_info", func(t *testing.T) {
+	t.Run("0518_Stackshot_task_codesigning_info", func(t *testing.T) {
 		var v Stackshot_task_codesigning_info
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Stackshot_task_codesigning_info: sizeof = %d, want 12", got)
 		}
 		// alignment 1 is not assertable: clang lays Stackshot_task_codesigning_info out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0516_Stat", func(t *testing.T) {
+	t.Run("0519_Stat", func(t *testing.T) {
 		var v Stat
 		if got := unsafe.Sizeof(v); got != 144 {
 			t.Errorf("Stat: sizeof = %d, want 144", got)
@@ -11529,14 +11739,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Stat.St_qspare: offset = %d, want 128", got)
 		}
 	})
-	t.Run("0517_StdFBShmem_t", func(t *testing.T) {
+	t.Run("0520_StdFBShmem_t", func(t *testing.T) {
 		var v StdFBShmem_t
 		if got := unsafe.Sizeof(v); got != 5360 {
 			t.Errorf("StdFBShmem_t: sizeof = %d, want 5360", got)
 		}
 		// alignment 8 is not assertable: clang lays StdFBShmem_t out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0518_Sub_client_command", func(t *testing.T) {
+	t.Run("0521_Sub_client_command", func(t *testing.T) {
 		var v Sub_client_command
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Sub_client_command: sizeof = %d, want 12", got)
@@ -11554,7 +11764,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sub_client_command.Client: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0519_Sub_framework_command", func(t *testing.T) {
+	t.Run("0522_Sub_framework_command", func(t *testing.T) {
 		var v Sub_framework_command
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Sub_framework_command: sizeof = %d, want 12", got)
@@ -11572,7 +11782,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sub_framework_command.Umbrella: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0520_Sub_library_command", func(t *testing.T) {
+	t.Run("0523_Sub_library_command", func(t *testing.T) {
 		var v Sub_library_command
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Sub_library_command: sizeof = %d, want 12", got)
@@ -11590,7 +11800,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sub_library_command.Sub_library: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0521_Sub_umbrella_command", func(t *testing.T) {
+	t.Run("0524_Sub_umbrella_command", func(t *testing.T) {
 		var v Sub_umbrella_command
 		if got := unsafe.Sizeof(v); got != 12 {
 			t.Errorf("Sub_umbrella_command: sizeof = %d, want 12", got)
@@ -11608,7 +11818,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sub_umbrella_command.Sub_umbrella: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0522_Symseg_command", func(t *testing.T) {
+	t.Run("0525_Symseg_command", func(t *testing.T) {
 		var v Symseg_command
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Symseg_command: sizeof = %d, want 16", got)
@@ -11629,7 +11839,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Symseg_command.Size: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0523_Symtab_command", func(t *testing.T) {
+	t.Run("0526_Symtab_command", func(t *testing.T) {
 		var v Symtab_command
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Symtab_command: sizeof = %d, want 24", got)
@@ -11656,7 +11866,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Symtab_command.Strsize: offset = %d, want 20", got)
 		}
 	})
-	t.Run("0524_Sysctl_req", func(t *testing.T) {
+	t.Run("0527_Sysctl_req", func(t *testing.T) {
 		var v Sysctl_req
 		if got := unsafe.Sizeof(v); got != 80 {
 			t.Errorf("Sysctl_req: sizeof = %d, want 80", got)
@@ -11695,7 +11905,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Sysctl_req.Newfunc: offset = %d, want 72", got)
 		}
 	})
-	t.Run("0525_Task_access_subsystem", func(t *testing.T) {
+	t.Run("0528_Task_access_subsystem", func(t *testing.T) {
 		var v Task_access_subsystem
 		if got := unsafe.Sizeof(v); got != 152 {
 			t.Errorf("Task_access_subsystem: sizeof = %d, want 152", got)
@@ -11722,28 +11932,28 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Task_access_subsystem.Routine: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0526_Task_delta_snapshot_v2", func(t *testing.T) {
+	t.Run("0529_Task_delta_snapshot_v2", func(t *testing.T) {
 		var v Task_delta_snapshot_v2
 		if got := unsafe.Sizeof(v); got != 76 {
 			t.Errorf("Task_delta_snapshot_v2: sizeof = %d, want 76", got)
 		}
 		// alignment 1 is not assertable: clang lays Task_delta_snapshot_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0527_Task_snapshot", func(t *testing.T) {
+	t.Run("0530_Task_snapshot", func(t *testing.T) {
 		var v Task_snapshot
 		if got := unsafe.Sizeof(v); got != 293 {
 			t.Errorf("Task_snapshot: sizeof = %d, want 293", got)
 		}
 		// alignment 1 is not assertable: clang lays Task_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0528_Task_snapshot_v2", func(t *testing.T) {
+	t.Run("0531_Task_snapshot_v2", func(t *testing.T) {
 		var v Task_snapshot_v2
 		if got := unsafe.Sizeof(v); got != 120 {
 			t.Errorf("Task_snapshot_v2: sizeof = %d, want 120", got)
 		}
 		// alignment 1 is not assertable: clang lays Task_snapshot_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0529_Tchars", func(t *testing.T) {
+	t.Run("0532_Tchars", func(t *testing.T) {
 		var v Tchars
 		if got := unsafe.Sizeof(v); got != 6 {
 			t.Errorf("Tchars: sizeof = %d, want 6", got)
@@ -11770,7 +11980,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tchars.T_brkc: offset = %d, want 5", got)
 		}
 	})
-	t.Run("0530_Tcp_conn_status", func(t *testing.T) {
+	t.Run("0533_Tcp_conn_status", func(t *testing.T) {
 		var v Tcp_conn_status
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Tcp_conn_status: sizeof = %d, want 4", got)
@@ -11779,7 +11989,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tcp_conn_status: alignof = %d, want 4", got)
 		}
 	})
-	t.Run("0531_Tcp_connection_info", func(t *testing.T) {
+	t.Run("0534_Tcp_connection_info", func(t *testing.T) {
 		var v Tcp_connection_info
 		if got := unsafe.Sizeof(v); got != 112 {
 			t.Errorf("Tcp_connection_info: sizeof = %d, want 112", got)
@@ -11857,14 +12067,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tcp_connection_info.Tcpi_txretransmitpackets: offset = %d, want 104", got)
 		}
 	})
-	t.Run("0532_Tcp_info", func(t *testing.T) {
+	t.Run("0535_Tcp_info", func(t *testing.T) {
 		var v Tcp_info
 		if got := unsafe.Sizeof(v); got != 424 {
 			t.Errorf("Tcp_info: sizeof = %d, want 424", got)
 		}
 		// alignment 4 is not assertable: clang lays Tcp_info out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0533_Tcp_measure_bw_burst", func(t *testing.T) {
+	t.Run("0536_Tcp_measure_bw_burst", func(t *testing.T) {
 		var v Tcp_measure_bw_burst
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Tcp_measure_bw_burst: sizeof = %d, want 8", got)
@@ -11879,7 +12089,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tcp_measure_bw_burst.Max_burst_size: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0534_Tcp_notify_ack_complete", func(t *testing.T) {
+	t.Run("0537_Tcp_notify_ack_complete", func(t *testing.T) {
 		var v Tcp_notify_ack_complete
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Tcp_notify_ack_complete: sizeof = %d, want 48", got)
@@ -11897,7 +12107,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tcp_notify_ack_complete.Notify_complete_id: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0535_Tcpcb", func(t *testing.T) {
+	t.Run("0538_Tcpcb", func(t *testing.T) {
 		var v Tcpcb
 		if got := unsafe.Sizeof(v); got != 204 {
 			t.Errorf("Tcpcb: sizeof = %d, want 204", got)
@@ -12062,7 +12272,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tcpcb.T_badrxtwin: offset = %d, want 200", got)
 		}
 	})
-	t.Run("0536_Tcphdr", func(t *testing.T) {
+	t.Run("0539_Tcphdr", func(t *testing.T) {
 		var v Tcphdr
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Tcphdr: sizeof = %d, want 20", got)
@@ -12095,7 +12305,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tcphdr.Th_urp: offset = %d, want 18", got)
 		}
 	})
-	t.Run("0537_Tcpiphdr", func(t *testing.T) {
+	t.Run("0540_Tcpiphdr", func(t *testing.T) {
 		var v Tcpiphdr
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Tcpiphdr: sizeof = %d, want 40", got)
@@ -12110,7 +12320,676 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tcpiphdr.Ti_t: offset = %d, want 20", got)
 		}
 	})
-	t.Run("0538_Tcpstat_local", func(t *testing.T) {
+	t.Run("0541_Tcpstat", func(t *testing.T) {
+		var v Tcpstat
+		if got := unsafe.Sizeof(v); got != 912 {
+			t.Errorf("Tcpstat: sizeof = %d, want 912", got)
+		}
+		if got := unsafe.Alignof(v); got != 8 {
+			t.Errorf("Tcpstat: alignof = %d, want 8", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_connattempt); got != 0 {
+			t.Errorf("Tcpstat.Tcps_connattempt: offset = %d, want 0", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_accepts); got != 4 {
+			t.Errorf("Tcpstat.Tcps_accepts: offset = %d, want 4", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_connects); got != 8 {
+			t.Errorf("Tcpstat.Tcps_connects: offset = %d, want 8", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_drops); got != 12 {
+			t.Errorf("Tcpstat.Tcps_drops: offset = %d, want 12", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_conndrops); got != 16 {
+			t.Errorf("Tcpstat.Tcps_conndrops: offset = %d, want 16", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_closed); got != 20 {
+			t.Errorf("Tcpstat.Tcps_closed: offset = %d, want 20", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_segstimed); got != 24 {
+			t.Errorf("Tcpstat.Tcps_segstimed: offset = %d, want 24", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rttupdated); got != 28 {
+			t.Errorf("Tcpstat.Tcps_rttupdated: offset = %d, want 28", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_delack); got != 32 {
+			t.Errorf("Tcpstat.Tcps_delack: offset = %d, want 32", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timeoutdrop); got != 36 {
+			t.Errorf("Tcpstat.Tcps_timeoutdrop: offset = %d, want 36", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rexmttimeo); got != 40 {
+			t.Errorf("Tcpstat.Tcps_rexmttimeo: offset = %d, want 40", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_persisttimeo); got != 44 {
+			t.Errorf("Tcpstat.Tcps_persisttimeo: offset = %d, want 44", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_keeptimeo); got != 48 {
+			t.Errorf("Tcpstat.Tcps_keeptimeo: offset = %d, want 48", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_keepprobe); got != 52 {
+			t.Errorf("Tcpstat.Tcps_keepprobe: offset = %d, want 52", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_keepdrops); got != 56 {
+			t.Errorf("Tcpstat.Tcps_keepdrops: offset = %d, want 56", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndtotal); got != 60 {
+			t.Errorf("Tcpstat.Tcps_sndtotal: offset = %d, want 60", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndpack); got != 64 {
+			t.Errorf("Tcpstat.Tcps_sndpack: offset = %d, want 64", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndbyte); got != 68 {
+			t.Errorf("Tcpstat.Tcps_sndbyte: offset = %d, want 68", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndrexmitpack); got != 72 {
+			t.Errorf("Tcpstat.Tcps_sndrexmitpack: offset = %d, want 72", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndrexmitbyte); got != 76 {
+			t.Errorf("Tcpstat.Tcps_sndrexmitbyte: offset = %d, want 76", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndacks); got != 80 {
+			t.Errorf("Tcpstat.Tcps_sndacks: offset = %d, want 80", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndprobe); got != 84 {
+			t.Errorf("Tcpstat.Tcps_sndprobe: offset = %d, want 84", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndurg); got != 88 {
+			t.Errorf("Tcpstat.Tcps_sndurg: offset = %d, want 88", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndwinup); got != 92 {
+			t.Errorf("Tcpstat.Tcps_sndwinup: offset = %d, want 92", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndctrl); got != 96 {
+			t.Errorf("Tcpstat.Tcps_sndctrl: offset = %d, want 96", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvtotal); got != 100 {
+			t.Errorf("Tcpstat.Tcps_rcvtotal: offset = %d, want 100", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvpack); got != 104 {
+			t.Errorf("Tcpstat.Tcps_rcvpack: offset = %d, want 104", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvbyte); got != 108 {
+			t.Errorf("Tcpstat.Tcps_rcvbyte: offset = %d, want 108", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvbadsum); got != 112 {
+			t.Errorf("Tcpstat.Tcps_rcvbadsum: offset = %d, want 112", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvbadoff); got != 116 {
+			t.Errorf("Tcpstat.Tcps_rcvbadoff: offset = %d, want 116", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvmemdrop); got != 120 {
+			t.Errorf("Tcpstat.Tcps_rcvmemdrop: offset = %d, want 120", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvshort); got != 124 {
+			t.Errorf("Tcpstat.Tcps_rcvshort: offset = %d, want 124", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvduppack); got != 128 {
+			t.Errorf("Tcpstat.Tcps_rcvduppack: offset = %d, want 128", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvdupbyte); got != 132 {
+			t.Errorf("Tcpstat.Tcps_rcvdupbyte: offset = %d, want 132", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvpartduppack); got != 136 {
+			t.Errorf("Tcpstat.Tcps_rcvpartduppack: offset = %d, want 136", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvpartdupbyte); got != 140 {
+			t.Errorf("Tcpstat.Tcps_rcvpartdupbyte: offset = %d, want 140", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvoopack); got != 144 {
+			t.Errorf("Tcpstat.Tcps_rcvoopack: offset = %d, want 144", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvoobyte); got != 148 {
+			t.Errorf("Tcpstat.Tcps_rcvoobyte: offset = %d, want 148", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvpackafterwin); got != 152 {
+			t.Errorf("Tcpstat.Tcps_rcvpackafterwin: offset = %d, want 152", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvbyteafterwin); got != 156 {
+			t.Errorf("Tcpstat.Tcps_rcvbyteafterwin: offset = %d, want 156", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvafterclose); got != 160 {
+			t.Errorf("Tcpstat.Tcps_rcvafterclose: offset = %d, want 160", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvwinprobe); got != 164 {
+			t.Errorf("Tcpstat.Tcps_rcvwinprobe: offset = %d, want 164", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvdupack); got != 168 {
+			t.Errorf("Tcpstat.Tcps_rcvdupack: offset = %d, want 168", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvacktoomuch); got != 172 {
+			t.Errorf("Tcpstat.Tcps_rcvacktoomuch: offset = %d, want 172", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvackpack); got != 176 {
+			t.Errorf("Tcpstat.Tcps_rcvackpack: offset = %d, want 176", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvackbyte); got != 180 {
+			t.Errorf("Tcpstat.Tcps_rcvackbyte: offset = %d, want 180", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcvwinupd); got != 184 {
+			t.Errorf("Tcpstat.Tcps_rcvwinupd: offset = %d, want 184", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_pawsdrop); got != 188 {
+			t.Errorf("Tcpstat.Tcps_pawsdrop: offset = %d, want 188", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_predack); got != 192 {
+			t.Errorf("Tcpstat.Tcps_predack: offset = %d, want 192", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_preddat); got != 196 {
+			t.Errorf("Tcpstat.Tcps_preddat: offset = %d, want 196", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_cachedrtt); got != 200 {
+			t.Errorf("Tcpstat.Tcps_cachedrtt: offset = %d, want 200", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_cachedrttvar); got != 204 {
+			t.Errorf("Tcpstat.Tcps_cachedrttvar: offset = %d, want 204", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_cachedssthresh); got != 208 {
+			t.Errorf("Tcpstat.Tcps_cachedssthresh: offset = %d, want 208", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_usedrtt); got != 212 {
+			t.Errorf("Tcpstat.Tcps_usedrtt: offset = %d, want 212", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_usedrttvar); got != 216 {
+			t.Errorf("Tcpstat.Tcps_usedrttvar: offset = %d, want 216", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_usedssthresh); got != 220 {
+			t.Errorf("Tcpstat.Tcps_usedssthresh: offset = %d, want 220", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_persistdrop); got != 224 {
+			t.Errorf("Tcpstat.Tcps_persistdrop: offset = %d, want 224", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_badsyn); got != 228 {
+			t.Errorf("Tcpstat.Tcps_badsyn: offset = %d, want 228", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mturesent); got != 232 {
+			t.Errorf("Tcpstat.Tcps_mturesent: offset = %d, want 232", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_listendrop); got != 236 {
+			t.Errorf("Tcpstat.Tcps_listendrop: offset = %d, want 236", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_synchallenge); got != 240 {
+			t.Errorf("Tcpstat.Tcps_synchallenge: offset = %d, want 240", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rstchallenge); got != 244 {
+			t.Errorf("Tcpstat.Tcps_rstchallenge: offset = %d, want 244", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_minmssdrops); got != 248 {
+			t.Errorf("Tcpstat.Tcps_minmssdrops: offset = %d, want 248", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sndrexmitbad); got != 252 {
+			t.Errorf("Tcpstat.Tcps_sndrexmitbad: offset = %d, want 252", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_badrst); got != 256 {
+			t.Errorf("Tcpstat.Tcps_badrst: offset = %d, want 256", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sc_dropped); got != 260 {
+			t.Errorf("Tcpstat.Tcps_sc_dropped: offset = %d, want 260", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sc_completed); got != 264 {
+			t.Errorf("Tcpstat.Tcps_sc_completed: offset = %d, want 264", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sc_aborted); got != 268 {
+			t.Errorf("Tcpstat.Tcps_sc_aborted: offset = %d, want 268", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sc_sendcookie); got != 272 {
+			t.Errorf("Tcpstat.Tcps_sc_sendcookie: offset = %d, want 272", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sc_recvcookie); got != 276 {
+			t.Errorf("Tcpstat.Tcps_sc_recvcookie: offset = %d, want 276", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sack_recovery_episode); got != 280 {
+			t.Errorf("Tcpstat.Tcps_sack_recovery_episode: offset = %d, want 280", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sack_rexmits); got != 284 {
+			t.Errorf("Tcpstat.Tcps_sack_rexmits: offset = %d, want 284", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sack_rexmit_bytes); got != 288 {
+			t.Errorf("Tcpstat.Tcps_sack_rexmit_bytes: offset = %d, want 288", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sack_rcv_blocks); got != 292 {
+			t.Errorf("Tcpstat.Tcps_sack_rcv_blocks: offset = %d, want 292", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sack_send_blocks); got != 296 {
+			t.Errorf("Tcpstat.Tcps_sack_send_blocks: offset = %d, want 296", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sack_sboverflow); got != 300 {
+			t.Errorf("Tcpstat.Tcps_sack_sboverflow: offset = %d, want 300", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rack_recovery_episode); got != 304 {
+			t.Errorf("Tcpstat.Tcps_rack_recovery_episode: offset = %d, want 304", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rack_reordering_timeout_recovery_episode); got != 308 {
+			t.Errorf("Tcpstat.Tcps_rack_reordering_timeout_recovery_episode: offset = %d, want 308", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rack_rexmits); got != 312 {
+			t.Errorf("Tcpstat.Tcps_rack_rexmits: offset = %d, want 312", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_bg_rcvtotal); got != 316 {
+			t.Errorf("Tcpstat.Tcps_bg_rcvtotal: offset = %d, want 316", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rxtfindrop); got != 320 {
+			t.Errorf("Tcpstat.Tcps_rxtfindrop: offset = %d, want 320", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_fcholdpacket); got != 324 {
+			t.Errorf("Tcpstat.Tcps_fcholdpacket: offset = %d, want 324", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_limited_txt); got != 328 {
+			t.Errorf("Tcpstat.Tcps_limited_txt: offset = %d, want 328", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_early_rexmt); got != 332 {
+			t.Errorf("Tcpstat.Tcps_early_rexmt: offset = %d, want 332", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_sack_ackadv); got != 336 {
+			t.Errorf("Tcpstat.Tcps_sack_ackadv: offset = %d, want 336", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcv_swcsum); got != 340 {
+			t.Errorf("Tcpstat.Tcps_rcv_swcsum: offset = %d, want 340", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcv_swcsum_bytes); got != 344 {
+			t.Errorf("Tcpstat.Tcps_rcv_swcsum_bytes: offset = %d, want 344", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcv6_swcsum); got != 348 {
+			t.Errorf("Tcpstat.Tcps_rcv6_swcsum: offset = %d, want 348", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rcv6_swcsum_bytes); got != 352 {
+			t.Errorf("Tcpstat.Tcps_rcv6_swcsum_bytes: offset = %d, want 352", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_snd_swcsum); got != 356 {
+			t.Errorf("Tcpstat.Tcps_snd_swcsum: offset = %d, want 356", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_snd_swcsum_bytes); got != 360 {
+			t.Errorf("Tcpstat.Tcps_snd_swcsum_bytes: offset = %d, want 360", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_snd6_swcsum); got != 364 {
+			t.Errorf("Tcpstat.Tcps_snd6_swcsum: offset = %d, want 364", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_snd6_swcsum_bytes); got != 368 {
+			t.Errorf("Tcpstat.Tcps_snd6_swcsum_bytes: offset = %d, want 368", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_invalid_mpcap); got != 372 {
+			t.Errorf("Tcpstat.Tcps_invalid_mpcap: offset = %d, want 372", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_invalid_joins); got != 376 {
+			t.Errorf("Tcpstat.Tcps_invalid_joins: offset = %d, want 376", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mpcap_fallback); got != 380 {
+			t.Errorf("Tcpstat.Tcps_mpcap_fallback: offset = %d, want 380", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_join_fallback); got != 384 {
+			t.Errorf("Tcpstat.Tcps_join_fallback: offset = %d, want 384", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_estab_fallback); got != 388 {
+			t.Errorf("Tcpstat.Tcps_estab_fallback: offset = %d, want 388", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_invalid_opt); got != 392 {
+			t.Errorf("Tcpstat.Tcps_invalid_opt: offset = %d, want 392", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_reducedwin); got != 396 {
+			t.Errorf("Tcpstat.Tcps_mp_reducedwin: offset = %d, want 396", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_badcsum); got != 400 {
+			t.Errorf("Tcpstat.Tcps_mp_badcsum: offset = %d, want 400", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_oodata); got != 404 {
+			t.Errorf("Tcpstat.Tcps_mp_oodata: offset = %d, want 404", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_switches); got != 408 {
+			t.Errorf("Tcpstat.Tcps_mp_switches: offset = %d, want 408", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_rcvtotal); got != 412 {
+			t.Errorf("Tcpstat.Tcps_mp_rcvtotal: offset = %d, want 412", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_rcvbytes); got != 416 {
+			t.Errorf("Tcpstat.Tcps_mp_rcvbytes: offset = %d, want 416", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_sndpacks); got != 420 {
+			t.Errorf("Tcpstat.Tcps_mp_sndpacks: offset = %d, want 420", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_sndbytes); got != 424 {
+			t.Errorf("Tcpstat.Tcps_mp_sndbytes: offset = %d, want 424", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_join_rxmts); got != 428 {
+			t.Errorf("Tcpstat.Tcps_join_rxmts: offset = %d, want 428", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tailloss_rto); got != 432 {
+			t.Errorf("Tcpstat.Tcps_tailloss_rto: offset = %d, want 432", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_reordered_pkts); got != 436 {
+			t.Errorf("Tcpstat.Tcps_reordered_pkts: offset = %d, want 436", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_recovered_pkts); got != 440 {
+			t.Errorf("Tcpstat.Tcps_recovered_pkts: offset = %d, want 440", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_pto); got != 444 {
+			t.Errorf("Tcpstat.Tcps_pto: offset = %d, want 444", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rto_after_pto); got != 448 {
+			t.Errorf("Tcpstat.Tcps_rto_after_pto: offset = %d, want 448", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tlp_recovery); got != 452 {
+			t.Errorf("Tcpstat.Tcps_tlp_recovery: offset = %d, want 452", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tlp_recoverlastpkt); got != 456 {
+			t.Errorf("Tcpstat.Tcps_tlp_recoverlastpkt: offset = %d, want 456", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_client_success); got != 460 {
+			t.Errorf("Tcpstat.Tcps_ecn_client_success: offset = %d, want 460", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_recv_ece); got != 464 {
+			t.Errorf("Tcpstat.Tcps_ecn_recv_ece: offset = %d, want 464", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_sent_ece); got != 468 {
+			t.Errorf("Tcpstat.Tcps_ecn_sent_ece: offset = %d, want 468", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_detect_reordering); got != 472 {
+			t.Errorf("Tcpstat.Tcps_detect_reordering: offset = %d, want 472", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_delay_recovery); got != 476 {
+			t.Errorf("Tcpstat.Tcps_delay_recovery: offset = %d, want 476", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_avoid_rxmt); got != 480 {
+			t.Errorf("Tcpstat.Tcps_avoid_rxmt: offset = %d, want 480", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_pto_in_recovery); got != 484 {
+			t.Errorf("Tcpstat.Tcps_pto_in_recovery: offset = %d, want 484", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_pmtudbh_reverted); got != 488 {
+			t.Errorf("Tcpstat.Tcps_pmtudbh_reverted: offset = %d, want 488", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_dsack_ackloss); got != 492 {
+			t.Errorf("Tcpstat.Tcps_dsack_ackloss: offset = %d, want 492", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_dsack_badrexmt); got != 496 {
+			t.Errorf("Tcpstat.Tcps_dsack_badrexmt: offset = %d, want 496", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_dsack_sent); got != 500 {
+			t.Errorf("Tcpstat.Tcps_dsack_sent: offset = %d, want 500", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_dsack_recvd); got != 504 {
+			t.Errorf("Tcpstat.Tcps_dsack_recvd: offset = %d, want 504", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_dsack_recvd_old); got != 508 {
+			t.Errorf("Tcpstat.Tcps_dsack_recvd_old: offset = %d, want 508", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_sel_rtt); got != 512 {
+			t.Errorf("Tcpstat.Tcps_mp_sel_rtt: offset = %d, want 512", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_sel_rto); got != 516 {
+			t.Errorf("Tcpstat.Tcps_mp_sel_rto: offset = %d, want 516", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_num_probes); got != 520 {
+			t.Errorf("Tcpstat.Tcps_mp_num_probes: offset = %d, want 520", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mp_verdowngrade); got != 524 {
+			t.Errorf("Tcpstat.Tcps_mp_verdowngrade: offset = %d, want 524", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_drop_after_sleep); got != 528 {
+			t.Errorf("Tcpstat.Tcps_drop_after_sleep: offset = %d, want 528", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_probe_if); got != 532 {
+			t.Errorf("Tcpstat.Tcps_probe_if: offset = %d, want 532", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_probe_if_conflict); got != 536 {
+			t.Errorf("Tcpstat.Tcps_probe_if_conflict: offset = %d, want 536", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_client_setup); got != 540 {
+			t.Errorf("Tcpstat.Tcps_ecn_client_setup: offset = %d, want 540", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_server_setup); got != 544 {
+			t.Errorf("Tcpstat.Tcps_ecn_server_setup: offset = %d, want 544", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_server_success); got != 548 {
+			t.Errorf("Tcpstat.Tcps_ecn_server_success: offset = %d, want 548", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_ace_syn_not_ect); got != 552 {
+			t.Errorf("Tcpstat.Tcps_ecn_ace_syn_not_ect: offset = %d, want 552", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_ace_syn_ect1); got != 556 {
+			t.Errorf("Tcpstat.Tcps_ecn_ace_syn_ect1: offset = %d, want 556", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_ace_syn_ect0); got != 560 {
+			t.Errorf("Tcpstat.Tcps_ecn_ace_syn_ect0: offset = %d, want 560", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_ace_syn_ce); got != 564 {
+			t.Errorf("Tcpstat.Tcps_ecn_ace_syn_ce: offset = %d, want 564", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_lost_synack); got != 568 {
+			t.Errorf("Tcpstat.Tcps_ecn_lost_synack: offset = %d, want 568", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_lost_syn); got != 572 {
+			t.Errorf("Tcpstat.Tcps_ecn_lost_syn: offset = %d, want 572", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_not_supported); got != 576 {
+			t.Errorf("Tcpstat.Tcps_ecn_not_supported: offset = %d, want 576", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_recv_ce); got != 580 {
+			t.Errorf("Tcpstat.Tcps_ecn_recv_ce: offset = %d, want 580", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_ace_recv_ce); got != 584 {
+			t.Errorf("Tcpstat.Tcps_ecn_ace_recv_ce: offset = %d, want 584", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_conn_recv_ce); got != 588 {
+			t.Errorf("Tcpstat.Tcps_ecn_conn_recv_ce: offset = %d, want 588", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_conn_recv_ece); got != 592 {
+			t.Errorf("Tcpstat.Tcps_ecn_conn_recv_ece: offset = %d, want 592", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_conn_plnoce); got != 596 {
+			t.Errorf("Tcpstat.Tcps_ecn_conn_plnoce: offset = %d, want 596", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_conn_pl_ce); got != 600 {
+			t.Errorf("Tcpstat.Tcps_ecn_conn_pl_ce: offset = %d, want 600", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_conn_nopl_ce); got != 604 {
+			t.Errorf("Tcpstat.Tcps_ecn_conn_nopl_ce: offset = %d, want 604", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_fallback_synloss); got != 608 {
+			t.Errorf("Tcpstat.Tcps_ecn_fallback_synloss: offset = %d, want 608", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_fallback_reorder); got != 612 {
+			t.Errorf("Tcpstat.Tcps_ecn_fallback_reorder: offset = %d, want 612", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_fallback_ce); got != 616 {
+			t.Errorf("Tcpstat.Tcps_ecn_fallback_ce: offset = %d, want 616", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_syn_data_rcv); got != 620 {
+			t.Errorf("Tcpstat.Tcps_tfo_syn_data_rcv: offset = %d, want 620", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_cookie_req_rcv); got != 624 {
+			t.Errorf("Tcpstat.Tcps_tfo_cookie_req_rcv: offset = %d, want 624", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_cookie_sent); got != 628 {
+			t.Errorf("Tcpstat.Tcps_tfo_cookie_sent: offset = %d, want 628", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_cookie_invalid); got != 632 {
+			t.Errorf("Tcpstat.Tcps_tfo_cookie_invalid: offset = %d, want 632", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_cookie_req); got != 636 {
+			t.Errorf("Tcpstat.Tcps_tfo_cookie_req: offset = %d, want 636", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_cookie_rcv); got != 640 {
+			t.Errorf("Tcpstat.Tcps_tfo_cookie_rcv: offset = %d, want 640", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_syn_data_sent); got != 644 {
+			t.Errorf("Tcpstat.Tcps_tfo_syn_data_sent: offset = %d, want 644", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_syn_data_acked); got != 648 {
+			t.Errorf("Tcpstat.Tcps_tfo_syn_data_acked: offset = %d, want 648", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_syn_loss); got != 652 {
+			t.Errorf("Tcpstat.Tcps_tfo_syn_loss: offset = %d, want 652", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_blackhole); got != 656 {
+			t.Errorf("Tcpstat.Tcps_tfo_blackhole: offset = %d, want 656", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_cookie_wrong); got != 660 {
+			t.Errorf("Tcpstat.Tcps_tfo_cookie_wrong: offset = %d, want 660", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_no_cookie_rcv); got != 664 {
+			t.Errorf("Tcpstat.Tcps_tfo_no_cookie_rcv: offset = %d, want 664", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_heuristics_disable); got != 668 {
+			t.Errorf("Tcpstat.Tcps_tfo_heuristics_disable: offset = %d, want 668", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_tfo_sndblackhole); got != 672 {
+			t.Errorf("Tcpstat.Tcps_tfo_sndblackhole: offset = %d, want 672", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mss_to_default); got != 676 {
+			t.Errorf("Tcpstat.Tcps_mss_to_default: offset = %d, want 676", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mss_to_medium); got != 680 {
+			t.Errorf("Tcpstat.Tcps_mss_to_medium: offset = %d, want 680", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mss_to_low); got != 684 {
+			t.Errorf("Tcpstat.Tcps_mss_to_low: offset = %d, want 684", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_fallback_droprst); got != 688 {
+			t.Errorf("Tcpstat.Tcps_ecn_fallback_droprst: offset = %d, want 688", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_fallback_droprxmt); got != 692 {
+			t.Errorf("Tcpstat.Tcps_ecn_fallback_droprxmt: offset = %d, want 692", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ecn_fallback_synrst); got != 696 {
+			t.Errorf("Tcpstat.Tcps_ecn_fallback_synrst: offset = %d, want 696", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_rcvmemdrop); got != 700 {
+			t.Errorf("Tcpstat.Tcps_mptcp_rcvmemdrop: offset = %d, want 700", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_rcvduppack); got != 704 {
+			t.Errorf("Tcpstat.Tcps_mptcp_rcvduppack: offset = %d, want 704", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_rcvpackafterwin); got != 708 {
+			t.Errorf("Tcpstat.Tcps_mptcp_rcvpackafterwin: offset = %d, want 708", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_le_1_ms); got != 712 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_le_1_ms: offset = %d, want 712", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_le_10_ms); got != 716 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_le_10_ms: offset = %d, want 716", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_le_20_ms); got != 720 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_le_20_ms: offset = %d, want 720", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_le_50_ms); got != 724 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_le_50_ms: offset = %d, want 724", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_le_100_ms); got != 728 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_le_100_ms: offset = %d, want 728", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_le_200_ms); got != 732 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_le_200_ms: offset = %d, want 732", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_le_500_ms); got != 736 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_le_500_ms: offset = %d, want 736", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_le_1000_ms); got != 740 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_le_1000_ms: offset = %d, want 740", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_timer_drift_gt_1000_ms); got != 744 {
+			t.Errorf("Tcpstat.Tcps_timer_drift_gt_1000_ms: offset = %d, want 744", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_handover_attempt); got != 748 {
+			t.Errorf("Tcpstat.Tcps_mptcp_handover_attempt: offset = %d, want 748", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_interactive_attempt); got != 752 {
+			t.Errorf("Tcpstat.Tcps_mptcp_interactive_attempt: offset = %d, want 752", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_aggregate_attempt); got != 756 {
+			t.Errorf("Tcpstat.Tcps_mptcp_aggregate_attempt: offset = %d, want 756", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_fp_handover_attempt); got != 760 {
+			t.Errorf("Tcpstat.Tcps_mptcp_fp_handover_attempt: offset = %d, want 760", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_fp_interactive_attempt); got != 764 {
+			t.Errorf("Tcpstat.Tcps_mptcp_fp_interactive_attempt: offset = %d, want 764", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_fp_aggregate_attempt); got != 768 {
+			t.Errorf("Tcpstat.Tcps_mptcp_fp_aggregate_attempt: offset = %d, want 768", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_heuristic_fallback); got != 772 {
+			t.Errorf("Tcpstat.Tcps_mptcp_heuristic_fallback: offset = %d, want 772", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_fp_heuristic_fallback); got != 776 {
+			t.Errorf("Tcpstat.Tcps_mptcp_fp_heuristic_fallback: offset = %d, want 776", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_handover_success_wifi); got != 780 {
+			t.Errorf("Tcpstat.Tcps_mptcp_handover_success_wifi: offset = %d, want 780", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_handover_success_cell); got != 784 {
+			t.Errorf("Tcpstat.Tcps_mptcp_handover_success_cell: offset = %d, want 784", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_interactive_success); got != 788 {
+			t.Errorf("Tcpstat.Tcps_mptcp_interactive_success: offset = %d, want 788", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_aggregate_success); got != 792 {
+			t.Errorf("Tcpstat.Tcps_mptcp_aggregate_success: offset = %d, want 792", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_fp_handover_success_wifi); got != 796 {
+			t.Errorf("Tcpstat.Tcps_mptcp_fp_handover_success_wifi: offset = %d, want 796", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_fp_handover_success_cell); got != 800 {
+			t.Errorf("Tcpstat.Tcps_mptcp_fp_handover_success_cell: offset = %d, want 800", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_fp_interactive_success); got != 804 {
+			t.Errorf("Tcpstat.Tcps_mptcp_fp_interactive_success: offset = %d, want 804", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_fp_aggregate_success); got != 808 {
+			t.Errorf("Tcpstat.Tcps_mptcp_fp_aggregate_success: offset = %d, want 808", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_handover_cell_from_wifi); got != 812 {
+			t.Errorf("Tcpstat.Tcps_mptcp_handover_cell_from_wifi: offset = %d, want 812", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_handover_wifi_from_cell); got != 816 {
+			t.Errorf("Tcpstat.Tcps_mptcp_handover_wifi_from_cell: offset = %d, want 816", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_interactive_cell_from_wifi); got != 820 {
+			t.Errorf("Tcpstat.Tcps_mptcp_interactive_cell_from_wifi: offset = %d, want 820", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_handover_cell_bytes); got != 824 {
+			t.Errorf("Tcpstat.Tcps_mptcp_handover_cell_bytes: offset = %d, want 824", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_interactive_cell_bytes); got != 832 {
+			t.Errorf("Tcpstat.Tcps_mptcp_interactive_cell_bytes: offset = %d, want 832", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_aggregate_cell_bytes); got != 840 {
+			t.Errorf("Tcpstat.Tcps_mptcp_aggregate_cell_bytes: offset = %d, want 840", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_handover_all_bytes); got != 848 {
+			t.Errorf("Tcpstat.Tcps_mptcp_handover_all_bytes: offset = %d, want 848", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_interactive_all_bytes); got != 856 {
+			t.Errorf("Tcpstat.Tcps_mptcp_interactive_all_bytes: offset = %d, want 856", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_aggregate_all_bytes); got != 864 {
+			t.Errorf("Tcpstat.Tcps_mptcp_aggregate_all_bytes: offset = %d, want 864", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_back_to_wifi); got != 872 {
+			t.Errorf("Tcpstat.Tcps_mptcp_back_to_wifi: offset = %d, want 872", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_wifi_proxy); got != 876 {
+			t.Errorf("Tcpstat.Tcps_mptcp_wifi_proxy: offset = %d, want 876", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_cell_proxy); got != 880 {
+			t.Errorf("Tcpstat.Tcps_mptcp_cell_proxy: offset = %d, want 880", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_ka_offload_drops); got != 884 {
+			t.Errorf("Tcpstat.Tcps_ka_offload_drops: offset = %d, want 884", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_mptcp_triggered_cell); got != 888 {
+			t.Errorf("Tcpstat.Tcps_mptcp_triggered_cell: offset = %d, want 888", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_fin_timeout_drops); got != 892 {
+			t.Errorf("Tcpstat.Tcps_fin_timeout_drops: offset = %d, want 892", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rst_dup_suppressed); got != 896 {
+			t.Errorf("Tcpstat.Tcps_rst_dup_suppressed: offset = %d, want 896", got)
+		}
+		if got := unsafe.Offsetof(v.Tcps_rst_not_suppressed); got != 904 {
+			t.Errorf("Tcpstat.Tcps_rst_not_suppressed: offset = %d, want 904", got)
+		}
+	})
+	t.Run("0542_Tcpstat_local", func(t *testing.T) {
 		var v Tcpstat_local
 		if got := unsafe.Sizeof(v); got != 152 {
 			t.Errorf("Tcpstat_local: sizeof = %d, want 152", got)
@@ -12176,7 +13055,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tcpstat_local.Linkheur_rxmtfloor: offset = %d, want 144", got)
 		}
 	})
-	t.Run("0539_Telemetry_notification_subsystem", func(t *testing.T) {
+	t.Run("0543_Telemetry_notification_subsystem", func(t *testing.T) {
 		var v Telemetry_notification_subsystem
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Telemetry_notification_subsystem: sizeof = %d, want 72", got)
@@ -12203,7 +13082,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Telemetry_notification_subsystem.Routine: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0540_Termios", func(t *testing.T) {
+	t.Run("0544_Termios", func(t *testing.T) {
 		var v Termios
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("Termios: sizeof = %d, want 72", got)
@@ -12233,7 +13112,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Termios.C_ospeed: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0541_Termios32", func(t *testing.T) {
+	t.Run("0545_Termios32", func(t *testing.T) {
 		var v Termios32
 		if got := unsafe.Sizeof(v); got != 44 {
 			t.Errorf("Termios32: sizeof = %d, want 44", got)
@@ -12263,7 +13142,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Termios32.C_ospeed: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0542_Thread_command", func(t *testing.T) {
+	t.Run("0546_Thread_command", func(t *testing.T) {
 		var v Thread_command
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Thread_command: sizeof = %d, want 8", got)
@@ -12278,84 +13157,84 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Thread_command.Cmdsize: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0543_Thread_crash_exclaves_info", func(t *testing.T) {
+	t.Run("0547_Thread_crash_exclaves_info", func(t *testing.T) {
 		var v Thread_crash_exclaves_info
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("Thread_crash_exclaves_info: sizeof = %d, want 20", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_crash_exclaves_info out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0544_Thread_delta_snapshot_v2", func(t *testing.T) {
+	t.Run("0548_Thread_delta_snapshot_v2", func(t *testing.T) {
 		var v Thread_delta_snapshot_v2
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Thread_delta_snapshot_v2: sizeof = %d, want 48", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_delta_snapshot_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0545_Thread_delta_snapshot_v3", func(t *testing.T) {
+	t.Run("0549_Thread_delta_snapshot_v3", func(t *testing.T) {
 		var v Thread_delta_snapshot_v3
 		if got := unsafe.Sizeof(v); got != 64 {
 			t.Errorf("Thread_delta_snapshot_v3: sizeof = %d, want 64", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_delta_snapshot_v3 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0546_Thread_exclaves_info", func(t *testing.T) {
+	t.Run("0550_Thread_exclaves_info", func(t *testing.T) {
 		var v Thread_exclaves_info
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Thread_exclaves_info: sizeof = %d, want 16", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_exclaves_info out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0547_Thread_group_snapshot", func(t *testing.T) {
+	t.Run("0551_Thread_group_snapshot", func(t *testing.T) {
 		var v Thread_group_snapshot
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Thread_group_snapshot: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_group_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0548_Thread_group_snapshot_v2", func(t *testing.T) {
+	t.Run("0552_Thread_group_snapshot_v2", func(t *testing.T) {
 		var v Thread_group_snapshot_v2
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Thread_group_snapshot_v2: sizeof = %d, want 32", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_group_snapshot_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0549_Thread_group_snapshot_v3", func(t *testing.T) {
+	t.Run("0553_Thread_group_snapshot_v3", func(t *testing.T) {
 		var v Thread_group_snapshot_v3
 		if got := unsafe.Sizeof(v); got != 48 {
 			t.Errorf("Thread_group_snapshot_v3: sizeof = %d, want 48", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_group_snapshot_v3 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0550_Thread_snapshot", func(t *testing.T) {
+	t.Run("0554_Thread_snapshot", func(t *testing.T) {
 		var v Thread_snapshot
 		if got := unsafe.Sizeof(v); got != 316 {
 			t.Errorf("Thread_snapshot: sizeof = %d, want 316", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0551_Thread_snapshot_v2", func(t *testing.T) {
+	t.Run("0555_Thread_snapshot_v2", func(t *testing.T) {
 		var v Thread_snapshot_v2
 		if got := unsafe.Sizeof(v); got != 104 {
 			t.Errorf("Thread_snapshot_v2: sizeof = %d, want 104", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_snapshot_v2 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0552_Thread_snapshot_v3", func(t *testing.T) {
+	t.Run("0556_Thread_snapshot_v3", func(t *testing.T) {
 		var v Thread_snapshot_v3
 		if got := unsafe.Sizeof(v); got != 112 {
 			t.Errorf("Thread_snapshot_v3: sizeof = %d, want 112", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_snapshot_v3 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0553_Thread_snapshot_v4", func(t *testing.T) {
+	t.Run("0557_Thread_snapshot_v4", func(t *testing.T) {
 		var v Thread_snapshot_v4
 		if got := unsafe.Sizeof(v); got != 128 {
 			t.Errorf("Thread_snapshot_v4: sizeof = %d, want 128", got)
 		}
 		// alignment 1 is not assertable: clang lays Thread_snapshot_v4 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0554_Thsc_cpi", func(t *testing.T) {
+	t.Run("0558_Thsc_cpi", func(t *testing.T) {
 		var v Thsc_cpi
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Thsc_cpi: sizeof = %d, want 16", got)
@@ -12370,7 +13249,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Thsc_cpi.Tcpi_cycles: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0555_Thsc_time_cpi", func(t *testing.T) {
+	t.Run("0559_Thsc_time_cpi", func(t *testing.T) {
 		var v Thsc_time_cpi
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Thsc_time_cpi: sizeof = %d, want 32", got)
@@ -12391,7 +13270,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Thsc_time_cpi.Ttci_system_time_mach: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0556_Thsc_time_energy_cpi", func(t *testing.T) {
+	t.Run("0560_Thsc_time_energy_cpi", func(t *testing.T) {
 		var v Thsc_time_energy_cpi
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Thsc_time_energy_cpi: sizeof = %d, want 40", got)
@@ -12415,7 +13294,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Thsc_time_energy_cpi.Ttec_energy_nj: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0557_Timebase_freq_t", func(t *testing.T) {
+	t.Run("0561_Timebase_freq_t", func(t *testing.T) {
 		var v Timebase_freq_t
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Timebase_freq_t: sizeof = %d, want 16", got)
@@ -12430,7 +13309,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Timebase_freq_t.Timebase_den: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0558_Timespec", func(t *testing.T) {
+	t.Run("0562_Timespec", func(t *testing.T) {
 		var v Timespec
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Timespec: sizeof = %d, want 16", got)
@@ -12445,7 +13324,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Timespec.Tv_nsec: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0559_Timeval", func(t *testing.T) {
+	t.Run("0563_Timeval", func(t *testing.T) {
 		var v Timeval
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Timeval: sizeof = %d, want 16", got)
@@ -12460,7 +13339,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Timeval.Tv_usec: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0560_Timeval32", func(t *testing.T) {
+	t.Run("0564_Timeval32", func(t *testing.T) {
 		var v Timeval32
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Timeval32: sizeof = %d, want 8", got)
@@ -12475,7 +13354,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Timeval32.Tv_usec: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0561_Timeval64", func(t *testing.T) {
+	t.Run("0565_Timeval64", func(t *testing.T) {
 		var v Timeval64
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Timeval64: sizeof = %d, want 16", got)
@@ -12490,7 +13369,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Timeval64.Tv_usec: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0562_Timex", func(t *testing.T) {
+	t.Run("0566_Timex", func(t *testing.T) {
 		var v Timex
 		if got := unsafe.Sizeof(v); got != 136 {
 			t.Errorf("Timex: sizeof = %d, want 136", got)
@@ -12550,7 +13429,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Timex.Stbcnt: offset = %d, want 128", got)
 		}
 	})
-	t.Run("0563_Timezone", func(t *testing.T) {
+	t.Run("0567_Timezone", func(t *testing.T) {
 		var v Timezone
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Timezone: sizeof = %d, want 8", got)
@@ -12565,7 +13444,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Timezone.Tz_dsttime: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0564_Tlv_descriptor", func(t *testing.T) {
+	t.Run("0568_Tlv_descriptor", func(t *testing.T) {
 		var v Tlv_descriptor
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Tlv_descriptor: sizeof = %d, want 24", got)
@@ -12583,14 +13462,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tlv_descriptor.Offset: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0565_Transitioning_task_snapshot", func(t *testing.T) {
+	t.Run("0569_Transitioning_task_snapshot", func(t *testing.T) {
 		var v Transitioning_task_snapshot
 		if got := unsafe.Sizeof(v); got != 60 {
 			t.Errorf("Transitioning_task_snapshot: sizeof = %d, want 60", got)
 		}
 		// alignment 1 is not assertable: clang lays Transitioning_task_snapshot out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0566_Trust_cache_entry1", func(t *testing.T) {
+	t.Run("0570_Trust_cache_entry1", func(t *testing.T) {
 		var v Trust_cache_entry1
 		if got := unsafe.Sizeof(v); got != 22 {
 			t.Errorf("Trust_cache_entry1: sizeof = %d, want 22", got)
@@ -12608,14 +13487,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Trust_cache_entry1.Flags: offset = %d, want 21", got)
 		}
 	})
-	t.Run("0567_Trust_cache_module1", func(t *testing.T) {
+	t.Run("0571_Trust_cache_module1", func(t *testing.T) {
 		var v Trust_cache_module1
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Trust_cache_module1: sizeof = %d, want 24", got)
 		}
 		// alignment 1 is not assertable: clang lays Trust_cache_module1 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0568_Tsegqe_head", func(t *testing.T) {
+	t.Run("0572_Tsegqe_head", func(t *testing.T) {
 		var v Tsegqe_head
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Tsegqe_head: sizeof = %d, want 4", got)
@@ -12627,7 +13506,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Tsegqe_head.Lh_first: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0569_Ttysize", func(t *testing.T) {
+	t.Run("0573_Ttysize", func(t *testing.T) {
 		var v Ttysize
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Ttysize: sizeof = %d, want 8", got)
@@ -12648,7 +13527,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Ttysize.Ts_yyy: offset = %d, want 6", got)
 		}
 	})
-	t.Run("0570_Twolevel_hint", func(t *testing.T) {
+	t.Run("0574_Twolevel_hint", func(t *testing.T) {
 		var v Twolevel_hint
 		if got := unsafe.Sizeof(v); got != 4 {
 			t.Errorf("Twolevel_hint: sizeof = %d, want 4", got)
@@ -12657,7 +13536,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Twolevel_hint: alignof = %d, want 4", got)
 		}
 	})
-	t.Run("0571_Twolevel_hints_command", func(t *testing.T) {
+	t.Run("0575_Twolevel_hints_command", func(t *testing.T) {
 		var v Twolevel_hints_command
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Twolevel_hints_command: sizeof = %d, want 16", got)
@@ -12678,7 +13557,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Twolevel_hints_command.Nhints: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0572_Udphdr", func(t *testing.T) {
+	t.Run("0576_Udphdr", func(t *testing.T) {
 		var v Udphdr
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Udphdr: sizeof = %d, want 8", got)
@@ -12699,7 +13578,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Udphdr.Uh_sum: offset = %d, want 6", got)
 		}
 	})
-	t.Run("0573_Udpiphdr", func(t *testing.T) {
+	t.Run("0577_Udpiphdr", func(t *testing.T) {
 		var v Udpiphdr
 		if got := unsafe.Sizeof(v); got != 28 {
 			t.Errorf("Udpiphdr: sizeof = %d, want 28", got)
@@ -12714,7 +13593,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Udpiphdr.Ui_u: offset = %d, want 20", got)
 		}
 	})
-	t.Run("0574_Udpstat", func(t *testing.T) {
+	t.Run("0578_Udpstat", func(t *testing.T) {
 		var v Udpstat
 		if got := unsafe.Sizeof(v); got != 104 {
 			t.Errorf("Udpstat: sizeof = %d, want 104", got)
@@ -12795,7 +13674,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Udpstat.Udps_port_unreach_not_suppressed: offset = %d, want 96", got)
 		}
 	})
-	t.Run("0575_User32_dyld_uuid_info", func(t *testing.T) {
+	t.Run("0579_User32_dyld_uuid_info", func(t *testing.T) {
 		var v User32_dyld_uuid_info
 		if got := unsafe.Sizeof(v); got != 20 {
 			t.Errorf("User32_dyld_uuid_info: sizeof = %d, want 20", got)
@@ -12810,7 +13689,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("User32_dyld_uuid_info.ImageUUID: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0576_User64_dyld_aot_info", func(t *testing.T) {
+	t.Run("0580_User64_dyld_aot_info", func(t *testing.T) {
 		var v User64_dyld_aot_info
 		if got := unsafe.Sizeof(v); got != 56 {
 			t.Errorf("User64_dyld_aot_info: sizeof = %d, want 56", got)
@@ -12831,7 +13710,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("User64_dyld_aot_info.AotImageKey: offset = %d, want 24", got)
 		}
 	})
-	t.Run("0577_User64_dyld_uuid_info", func(t *testing.T) {
+	t.Run("0581_User64_dyld_uuid_info", func(t *testing.T) {
 		var v User64_dyld_uuid_info
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("User64_dyld_uuid_info: sizeof = %d, want 24", got)
@@ -12846,7 +13725,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("User64_dyld_uuid_info.ImageUUID: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0578_User_msqid_ds", func(t *testing.T) {
+	t.Run("0582_User_msqid_ds", func(t *testing.T) {
 		var v User_msqid_ds
 		if got := unsafe.Sizeof(v); got != 136 {
 			t.Errorf("User_msqid_ds: sizeof = %d, want 136", got)
@@ -12900,7 +13779,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("User_msqid_ds.Msg_pad4: offset = %d, want 116", got)
 		}
 	})
-	t.Run("0579_User_nfs_args", func(t *testing.T) {
+	t.Run("0583_User_nfs_args", func(t *testing.T) {
 		var v User_nfs_args
 		if got := unsafe.Sizeof(v); got != 120 {
 			t.Errorf("User_nfs_args: sizeof = %d, want 120", got)
@@ -12981,7 +13860,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("User_nfs_args.Deadtimeout: offset = %d, want 116", got)
 		}
 	})
-	t.Run("0580_User_nfs_export_args", func(t *testing.T) {
+	t.Run("0584_User_nfs_export_args", func(t *testing.T) {
 		var v User_nfs_export_args
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("User_nfs_export_args: sizeof = %d, want 40", got)
@@ -13011,7 +13890,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("User_nfs_export_args.Nxa_nets: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0581_User_nfsd_args", func(t *testing.T) {
+	t.Run("0585_User_nfsd_args", func(t *testing.T) {
 		var v User_nfsd_args
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("User_nfsd_args: sizeof = %d, want 24", got)
@@ -13029,7 +13908,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("User_nfsd_args.Namelen: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0582_User_termios", func(t *testing.T) {
+	t.Run("0586_User_termios", func(t *testing.T) {
 		var v User_termios
 		if got := unsafe.Sizeof(v); got != 72 {
 			t.Errorf("User_termios: sizeof = %d, want 72", got)
@@ -13059,7 +13938,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("User_termios.C_ospeed: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0583_Utun_stats_param", func(t *testing.T) {
+	t.Run("0587_Utun_stats_param", func(t *testing.T) {
 		var v Utun_stats_param
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Utun_stats_param: sizeof = %d, want 24", got)
@@ -13077,7 +13956,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Utun_stats_param.Utsp_errors: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0584_Uuid_command", func(t *testing.T) {
+	t.Run("0588_Uuid_command", func(t *testing.T) {
 		var v Uuid_command
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Uuid_command: sizeof = %d, want 24", got)
@@ -13095,7 +13974,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Uuid_command.Uuid: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0585_Vend", func(t *testing.T) {
+	t.Run("0589_Vend", func(t *testing.T) {
 		var v Vend
 		if got := unsafe.Sizeof(v); got != 64 {
 			t.Errorf("Vend: sizeof = %d, want 64", got)
@@ -13113,7 +13992,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vend.V_unused: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0586_Version_min_command", func(t *testing.T) {
+	t.Run("0590_Version_min_command", func(t *testing.T) {
 		var v Version_min_command
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Version_min_command: sizeof = %d, want 16", got)
@@ -13134,7 +14013,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Version_min_command.Sdk: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0587_Vfs_server", func(t *testing.T) {
+	t.Run("0591_Vfs_server", func(t *testing.T) {
 		var v Vfs_server
 		if got := unsafe.Sizeof(v); got != 772 {
 			t.Errorf("Vfs_server: sizeof = %d, want 772", got)
@@ -13149,7 +14028,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vfs_server.Vs_server_name: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0588_Vfsconf", func(t *testing.T) {
+	t.Run("0592_Vfsconf", func(t *testing.T) {
 		var v Vfsconf
 		if got := unsafe.Sizeof(v); got != 40 {
 			t.Errorf("Vfsconf: sizeof = %d, want 40", got)
@@ -13179,7 +14058,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vfsconf.Vfc_reserved3: offset = %d, want 36", got)
 		}
 	})
-	t.Run("0589_Vfsidctl", func(t *testing.T) {
+	t.Run("0593_Vfsidctl", func(t *testing.T) {
 		var v Vfsidctl
 		if got := unsafe.Sizeof(v); got != 80 {
 			t.Errorf("Vfsidctl: sizeof = %d, want 80", got)
@@ -13203,7 +14082,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vfsidctl.Vc_spare: offset = %d, want 32", got)
 		}
 	})
-	t.Run("0590_Vfsquery", func(t *testing.T) {
+	t.Run("0594_Vfsquery", func(t *testing.T) {
 		var v Vfsquery
 		if got := unsafe.Sizeof(v); got != 128 {
 			t.Errorf("Vfsquery: sizeof = %d, want 128", got)
@@ -13218,14 +14097,14 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vfsquery.Vq_spare: offset = %d, want 4", got)
 		}
 	})
-	t.Run("0591_Vfsstatfs", func(t *testing.T) {
+	t.Run("0595_Vfsstatfs", func(t *testing.T) {
 		var v Vfsstatfs
 		if got := unsafe.Sizeof(v); got != 2164 {
 			t.Errorf("Vfsstatfs: sizeof = %d, want 2164", got)
 		}
 		// alignment 4 is not assertable: clang lays Vfsstatfs out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0592_Vlanreq", func(t *testing.T) {
+	t.Run("0596_Vlanreq", func(t *testing.T) {
 		var v Vlanreq
 		if got := unsafe.Sizeof(v); got != 18 {
 			t.Errorf("Vlanreq: sizeof = %d, want 18", got)
@@ -13240,7 +14119,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vlanreq.Vlr_tag: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0593_Vmspace", func(t *testing.T) {
+	t.Run("0597_Vmspace", func(t *testing.T) {
 		var v Vmspace
 		if got := unsafe.Sizeof(v); got != 64 {
 			t.Errorf("Vmspace: sizeof = %d, want 64", got)
@@ -13261,7 +14140,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vmspace.Dummy4: offset = %d, want 40", got)
 		}
 	})
-	t.Run("0594_Vnode_attr", func(t *testing.T) {
+	t.Run("0598_Vnode_attr", func(t *testing.T) {
 		var v Vnode_attr
 		if got := unsafe.Sizeof(v); got != 456 {
 			t.Errorf("Vnode_attr: sizeof = %d, want 456", got)
@@ -13429,7 +14308,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vnode_attr.Va_clone_refcnt: offset = %d, want 448", got)
 		}
 	})
-	t.Run("0595_Vnode_fsparam", func(t *testing.T) {
+	t.Run("0599_Vnode_fsparam", func(t *testing.T) {
 		var v Vnode_fsparam
 		if got := unsafe.Sizeof(v); got != 88 {
 			t.Errorf("Vnode_fsparam: sizeof = %d, want 88", got)
@@ -13474,7 +14353,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vnode_fsparam.Vnfs_flags: offset = %d, want 80", got)
 		}
 	})
-	t.Run("0596_Vnodeopv_desc", func(t *testing.T) {
+	t.Run("0600_Vnodeopv_desc", func(t *testing.T) {
 		var v Vnodeopv_desc
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Vnodeopv_desc: sizeof = %d, want 16", got)
@@ -13489,7 +14368,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vnodeopv_desc.Opv_desc_ops: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0597_Vnodeopv_entry_desc", func(t *testing.T) {
+	t.Run("0601_Vnodeopv_entry_desc", func(t *testing.T) {
 		var v Vnodeopv_entry_desc
 		if got := unsafe.Sizeof(v); got != 16 {
 			t.Errorf("Vnodeopv_entry_desc: sizeof = %d, want 16", got)
@@ -13504,7 +14383,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vnodeopv_entry_desc.Opve_impl: offset = %d, want 8", got)
 		}
 	})
-	t.Run("0598_Vnop_generic_args", func(t *testing.T) {
+	t.Run("0602_Vnop_generic_args", func(t *testing.T) {
 		var v Vnop_generic_args
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Vnop_generic_args: sizeof = %d, want 8", got)
@@ -13516,7 +14395,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Vnop_generic_args.A_desc: offset = %d, want 0", got)
 		}
 	})
-	t.Run("0599_Winsize", func(t *testing.T) {
+	t.Run("0603_Winsize", func(t *testing.T) {
 		var v Winsize
 		if got := unsafe.Sizeof(v); got != 8 {
 			t.Errorf("Winsize: sizeof = %d, want 8", got)
@@ -13537,7 +14416,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Winsize.Ws_ypixel: offset = %d, want 6", got)
 		}
 	})
-	t.Run("0600_XdrbufCStruct", func(t *testing.T) {
+	t.Run("0604_XdrbufCStruct", func(t *testing.T) {
 		var v XdrbufCStruct
 		if got := unsafe.Sizeof(v); got != 56 {
 			t.Errorf("XdrbufCStruct: sizeof = %d, want 56", got)
@@ -13564,28 +14443,28 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("XdrbufCStruct.Xb_flags: offset = %d, want 52", got)
 		}
 	})
-	t.Run("0601_Xinpcb", func(t *testing.T) {
+	t.Run("0605_Xinpcb", func(t *testing.T) {
 		var v Xinpcb
 		if got := unsafe.Sizeof(v); got != 320 {
 			t.Errorf("Xinpcb: sizeof = %d, want 320", got)
 		}
 		// alignment 4 is not assertable: clang lays Xinpcb out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0602_Xinpcb64", func(t *testing.T) {
+	t.Run("0606_Xinpcb64", func(t *testing.T) {
 		var v Xinpcb64
 		if got := unsafe.Sizeof(v); got != 260 {
 			t.Errorf("Xinpcb64: sizeof = %d, want 260", got)
 		}
 		// alignment 4 is not assertable: clang lays Xinpcb64 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0603_Xinpgen", func(t *testing.T) {
+	t.Run("0607_Xinpgen", func(t *testing.T) {
 		var v Xinpgen
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Xinpgen: sizeof = %d, want 24", got)
 		}
 		// alignment 4 is not assertable: clang lays Xinpgen out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0604_Xsockbuf", func(t *testing.T) {
+	t.Run("0608_Xsockbuf", func(t *testing.T) {
 		var v Xsockbuf
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Xsockbuf: sizeof = %d, want 24", got)
@@ -13615,7 +14494,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Xsockbuf.Sb_timeo: offset = %d, want 22", got)
 		}
 	})
-	t.Run("0605_Xsocket", func(t *testing.T) {
+	t.Run("0609_Xsocket", func(t *testing.T) {
 		var v Xsocket
 		if got := unsafe.Sizeof(v); got != 100 {
 			t.Errorf("Xsocket: sizeof = %d, want 100", got)
@@ -13681,28 +14560,28 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Xsocket.So_uid: offset = %d, want 96", got)
 		}
 	})
-	t.Run("0606_Xsocket64", func(t *testing.T) {
+	t.Run("0610_Xsocket64", func(t *testing.T) {
 		var v Xsocket64
 		if got := unsafe.Sizeof(v); got != 108 {
 			t.Errorf("Xsocket64: sizeof = %d, want 108", got)
 		}
 		// alignment 4 is not assertable: clang lays Xsocket64 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0607_Xtcpcb", func(t *testing.T) {
+	t.Run("0611_Xtcpcb", func(t *testing.T) {
 		var v Xtcpcb
 		if got := unsafe.Sizeof(v); got != 524 {
 			t.Errorf("Xtcpcb: sizeof = %d, want 524", got)
 		}
 		// alignment 4 is not assertable: clang lays Xtcpcb out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0608_Xtcpcb64", func(t *testing.T) {
+	t.Run("0612_Xtcpcb64", func(t *testing.T) {
 		var v Xtcpcb64
 		if got := unsafe.Sizeof(v); got != 472 {
 			t.Errorf("Xtcpcb64: sizeof = %d, want 472", got)
 		}
 		// alignment 4 is not assertable: clang lays Xtcpcb64 out under observable packing, and no Go rendering has alignment below what its members demand. Size and offsets above carry array stride and member addresses.
 	})
-	t.Run("0609_Xucred", func(t *testing.T) {
+	t.Run("0613_Xucred", func(t *testing.T) {
 		var v Xucred
 		if got := unsafe.Sizeof(v); got != 76 {
 			t.Errorf("Xucred: sizeof = %d, want 76", got)
@@ -13723,7 +14602,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Xucred.Cr_groups: offset = %d, want 12", got)
 		}
 	})
-	t.Run("0610_Xunpgen", func(t *testing.T) {
+	t.Run("0614_Xunpgen", func(t *testing.T) {
 		var v Xunpgen
 		if got := unsafe.Sizeof(v); got != 24 {
 			t.Errorf("Xunpgen: sizeof = %d, want 24", got)
@@ -13744,7 +14623,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Xunpgen.Xug_sogen: offset = %d, want 16", got)
 		}
 	})
-	t.Run("0611_Xvsockpcb", func(t *testing.T) {
+	t.Run("0615_Xvsockpcb", func(t *testing.T) {
 		var v Xvsockpcb
 		if got := unsafe.Sizeof(v); got != 168 {
 			t.Errorf("Xvsockpcb: sizeof = %d, want 168", got)
@@ -13792,7 +14671,7 @@ func TestGeneratedLayouts(t *testing.T) {
 			t.Errorf("Xvsockpcb.Xv_socket: offset = %d, want 64", got)
 		}
 	})
-	t.Run("0612_Xvsockpgen", func(t *testing.T) {
+	t.Run("0616_Xvsockpgen", func(t *testing.T) {
 		var v Xvsockpgen
 		if got := unsafe.Sizeof(v); got != 32 {
 			t.Errorf("Xvsockpgen: sizeof = %d, want 32", got)
