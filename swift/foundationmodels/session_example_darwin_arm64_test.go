@@ -10,6 +10,7 @@ import (
 	"time"
 
 	fm "github.com/tmc/apple/swift/foundationmodels"
+	"github.com/tmc/swiftgo"
 )
 
 func Example() {
@@ -47,7 +48,8 @@ func ExampleSession_Respond() {
 	defer s.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
-	text, err := s.Respond(ctx, "Name one planet.", fm.WithDeterministic(), fm.WithMaxTokens(16))
+	opts := []fm.RespondOption{fm.WithDeterministic(), fm.WithMaxTokens(16)}
+	text, err := s.Respond(ctx, "Name one planet.", opts...)
 	if err != nil {
 		panic(err)
 	}
@@ -58,7 +60,8 @@ func ExampleSession_Respond() {
 func ExampleNewSession() {
 	model := fm.SystemLanguageModelDefault()
 	defer model.Close()
-	s, err := fm.NewSession(fm.WithModel(model), fm.WithInstructions("Use short sentences."))
+	opts := []fm.SessionOption{fm.WithModel(model), fm.WithInstructions("Use short sentences.")}
+	s, err := fm.NewSession(opts...)
 	if errors.Is(err, fm.ErrUnavailable) {
 		log.Println("NOT_RUN:", err)
 		return
@@ -74,4 +77,14 @@ func ExampleSession_Close() {
 	var s fm.Session
 	fmt.Println(s.Close())
 	// Output: <nil>
+}
+
+func ExampleWithTools() {
+	// Each tool needs a live Swift value conforming to FoundationModels.Tool.
+	// A missing value fails before the session starts.
+	var tool fm.Tool
+	s, err := fm.NewSession(fm.WithTools(tool))
+	defer s.Close()
+	fmt.Println(errors.Is(err, swiftgo.ErrClosed))
+	// Output: true
 }
