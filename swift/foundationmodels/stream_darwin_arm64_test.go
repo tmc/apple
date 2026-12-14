@@ -73,6 +73,24 @@ func TestSessionStreamStop(t *testing.T) {
 				if terminal != nil {
 					t.Fatal(terminal)
 				}
+				// Swift may still be finishing the interrupted request.
+				// Once it is idle the same conversation must work again.
+				for {
+					got, err := s.Respond(ctx, "Name one primary color.", fm.WithMaxTokens(24))
+					if errors.Is(err, fm.ErrSessionBusy) {
+						select {
+						case <-ctx.Done():
+							t.Fatal(ctx.Err())
+						case <-time.After(25 * time.Millisecond):
+							continue
+						}
+					}
+					if err != nil || strings.TrimSpace(got) == "" {
+						t.Fatalf("response after break = %q, %v", got, err)
+					}
+					t.Logf("response after break: %d bytes", len(got))
+					break
+				}
 			} else if !errors.Is(terminal, context.Canceled) {
 				t.Fatalf("terminal error %v", terminal)
 			}
