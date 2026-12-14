@@ -4,348 +4,356 @@ package network_test
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
+	"runtime"
+	"sync/atomic"
 	"testing"
 	"time"
-	"unsafe"
 
-	"github.com/tmc/apple/dispatch"
-	"github.com/tmc/apple/swift/foundation"
 	"github.com/tmc/apple/swift/network"
+	"github.com/tmc/swiftgo"
+	"github.com/tmc/swiftgo/swiftclosure"
 )
 
-func newTestDispatchQueue(t *testing.T, label string) *network.DispatchQueue {
+const loopbackTimeout = 15 * time.Second
+
+// All Swift callbacks run on one serial queue. They report events and
+// return immediately. Only the test goroutine waits for events or fails.
+func await[T any](t *testing.T, what string, ch <-chan T) T {
 	t.Helper()
-	raw := uintptr(dispatch.QueueCreate(label).ID())
-	if raw == 0 {
-		t.Fatal("dispatch.QueueCreate returned nil")
+	select {
+	case v := <-ch:
+		return v
+	case <-time.After(loopbackTimeout):
+		t.Fatalf("timed out waiting for %s", what)
 	}
-	lib := network.Default()
-	qType, err := lib.DispatchQueue().SwiftType()
-	if err != nil {
-		t.Fatalf("DispatchQueue.SwiftType: %v", err)
-	}
-	val, err := lib.SwiftLibrary().NewValue(qType, func(dst unsafe.Pointer) error {
-		*(*uintptr)(dst) = raw
-		return nil
-	})
-	if err != nil {
-		t.Fatalf("NewValue(DispatchQueue): %v", err)
-	}
-	q, err := lib.DispatchQueue().AdoptSwiftValue(val)
-	if err != nil {
-		_ = val.Close()
-		t.Fatalf("AdoptSwiftValue(DispatchQueue): %v", err)
-	}
-	return q
+	var zero T
+	return zero
 }
 
-func cloneConnection(conn *network.NWConnection) (*network.NWConnection, error) {
-	lib := network.Default()
-	cType, err := lib.NWConnection().SwiftType()
-	if err != nil {
-		return nil, err
-	}
-	srcPtr, err := conn.SwiftValue().PointerFor(lib.SwiftLibrary())
-	if err != nil {
-		return nil, err
-	}
-	val, err := lib.SwiftLibrary().NewValue(cType, func(dst unsafe.Pointer) error {
-		return cType.Copy(dst, srcPtr)
-	})
-	if err != nil {
-		return nil, err
-	}
-	owned, err := lib.NWConnection().AdoptSwiftValue(val)
-	if err != nil {
-		_ = val.Close()
-		return nil, err
-	}
-	return owned, nil
-}
-
-func foundationDataFromBytes(b []byte) *foundation.Data {
-	d := foundation.NewDataEmpty()
-	if len(b) > 0 {
-		d.AppendContentsOf(b)
-	}
-	return d
-}
-
-func bytesFromNetworkData(d *network.Data) ([]byte, error) {
-	if d == nil {
-		return nil, nil
-	}
-	flib := foundation.Default()
-	dType, err := flib.Data().SwiftType()
-	if err != nil {
-		return nil, err
-	}
-	srcPtr, err := d.SwiftValue().PointerFor(flib.SwiftLibrary())
-	if err != nil {
-		return nil, err
-	}
-	val, err := flib.SwiftLibrary().NewValue(dType, func(dst unsafe.Pointer) error {
-		return dType.Copy(dst, srcPtr)
-	})
-	if err != nil {
-		return nil, err
-	}
-	fd, err := flib.Data().AdoptSwiftValue(val)
-	if err != nil {
-		_ = val.Close()
-		return nil, err
-	}
-	defer fd.Close()
-	n := fd.Count()
-	out := make([]byte, n)
-	for i := 0; i < n; i++ {
-		out[i] = fd.GetAt(i)
-	}
-	return out, nil
-}
-
-func TestLoopbackTCPLive(t *testing.T) {
-	queue := newTestDispatchQueue(t, "com.tmc.swift.network.loopback")
-	defer queue.Close()
-
-	serverParams := network.NWParametersTCP()
-	if serverParams == nil {
-		t.Fatal("NWParametersTCP returned nil")
-	}
-	defer serverParams.Close()
-
-	anyPort := network.NWEndpointPortAny()
-	if anyPort == nil {
-		t.Fatal("NWEndpointPortAny returned nil")
-	}
-	defer anyPort.Close()
-
-	listener, err := network.NewNWListenerUsing(serverParams, anyPort)
-	if err != nil {
-		t.Fatalf("NewNWListenerUsing: %v", err)
-	}
-	defer func() {
-		listener.SetNewConnectionHandler(nil)
-		listener.SetStateUpdateHandler(nil)
-		listener.Cancel()
-		listener.Close()
-	}()
-
-	listenerReady := make(chan error, 1)
-	listener.SetStateUpdateHandler(func(state *network.NWListenerState) {
-		if ok, _ := state.IsReady(); ok {
-			select {
-			case listenerReady <- nil:
-			default:
-			}
-			return
+func eventually(t *testing.T, what string, done func() bool) {
+	t.Helper()
+	end := time.Now().Add(loopbackTimeout)
+	tick := time.NewTicker(time.Millisecond)
+	defer tick.Stop()
+	for !done() {
+		if time.Now().After(end) {
+			t.Fatalf("timed out waiting for %s", what)
 		}
-		if ok, _ := state.IsFailed(); ok {
-			select {
-			case listenerReady <- fmt.Errorf("listener failed: %s", state.String()):
-			default:
-			}
+		<-tick.C
+	}
+}
+
+func checkCallbacks(t *testing.T) {
+	live, contexts := swiftclosure.EscapingLive(), swiftclosure.EscapingContextsLive()
+	revoked, destroyed := swiftclosure.EscapingRevoked(), swiftclosure.EscapingDestroyed()
+	t.Cleanup(func() {
+		defer func() {
+			t.Logf("callbacks live=%d contexts=%d destroyed=%d revoked=%d",
+				swiftclosure.EscapingLive(), swiftclosure.EscapingContextsLive(),
+				swiftclosure.EscapingDestroyed()-destroyed, swiftclosure.EscapingRevoked()-revoked)
+		}()
+		eventually(t, "Swift callback release", func() bool {
+			return swiftclosure.EscapingLive() == live && swiftclosure.EscapingContextsLive() == contexts
+		})
+		if swiftclosure.EscapingRevoked() != revoked {
+			t.Error("Swift invoked a revoked callback")
+		}
+		if swiftclosure.EscapingDestroyed() == destroyed {
+			t.Error("no escaping callbacks destroyed")
 		}
 	})
+}
 
-	serverDone := make(chan error, 1)
-	acceptedConnCh := make(chan *network.NWConnection, 1)
-	listener.SetNewConnectionHandler(func(conn *network.NWConnection) {
-		owned, err := cloneConnection(conn)
-		if err != nil {
-			select {
-			case serverDone <- fmt.Errorf("clone accepted connection: %w", err):
+func start(t *testing.T, c *network.NWConnection, q *network.DispatchQueue, cancelled chan<- *network.NWConnectionState) <-chan error {
+	t.Helper()
+	ready := make(chan error, 1)
+	c.SetStateUpdateHandler(func(state *network.NWConnectionState) {
+		which, err := state.Case()
+		if err == nil {
+			switch which {
+			case network.NWConnectionStateCaseCancelled:
+				select {
+				case cancelled <- state:
+				default:
+				}
+				return
+			case network.NWConnectionStateCaseReady:
+			case network.NWConnectionStateCaseFailed:
+				err = fmt.Errorf("connection failed: %s", state)
 			default:
+				return
 			}
-			return
 		}
 		select {
-		case acceptedConnCh <- owned:
+		case ready <- err:
 		default:
-			owned.Cancel()
-			owned.Close()
-			return
 		}
-		owned.SetStateUpdateHandler(func(state *network.NWConnectionState) {
-			if ok, _ := state.IsFailed(); ok {
-				select {
-				case serverDone <- fmt.Errorf("server connection failed: %s", state.String()):
-				default:
-				}
-			}
-		})
-		owned.Start(queue)
-		owned.Receive(1, 4096, func(data *network.Data, ctx *network.NWConnectionContentContext, isComplete bool, nwErr *network.NWError) {
-			if nwErr != nil {
-				select {
-				case serverDone <- fmt.Errorf("server receive error: %s", nwErr.String()):
-				default:
-				}
-				return
-			}
-			got, err := bytesFromNetworkData(data)
-			if err != nil {
-				select {
-				case serverDone <- fmt.Errorf("decode received data: %w", err):
-				default:
-				}
-				return
-			}
-			reply := foundationDataFromBytes(got)
-			defer reply.Close()
-			finalCtx := network.NWConnectionContentContextFinalMessage()
-			defer finalCtx.Close()
-			if err := owned.Send(
-				network.SwiftOptional[*foundation.Data]{Value: reply, Present: true},
-				finalCtx,
-				true,
-				network.NWConnectionSendCompletionIdempotent,
-			); err != nil {
-				select {
-				case serverDone <- fmt.Errorf("server send echo: %w", err):
-				default:
-				}
-				return
-			}
-			select {
-			case serverDone <- nil:
-			default:
-			}
-		})
+	})
+	c.Start(q)
+	t.Cleanup(func() {
+		c.SetStateUpdateHandler(nil)
+		c.Cancel()
+		if err := c.Close(); err != nil {
+			t.Error(err)
+		}
+	})
+	return ready
+}
+
+func loopback(t *testing.T) (client, server *network.NWConnection, stopped <-chan *network.NWConnectionState) {
+	t.Helper()
+	checkCallbacks(t)
+	q, err := network.NewDispatchQueue("com.tmc.apple.swift.network.loopback")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		if err := q.Close(); err != nil {
+			t.Error(err)
+		}
+	})
+	params := network.NWParametersTCP()
+	if params == nil {
+		t.Fatal("nil TCP parameters")
+	}
+	defer params.Close()
+	params.SetRequiredInterfaceType(network.NWInterfaceInterfaceTypeLoopback)
+	anyPort := network.NWEndpointPortAny()
+	if anyPort == nil {
+		t.Fatal("nil port")
+	}
+	defer anyPort.Close()
+	l, err := network.NewNWListenerUsing(params, anyPort)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		l.SetNewConnectionHandler(nil)
+		l.SetStateUpdateHandler(nil)
+		l.Cancel()
+		if err := l.Close(); err != nil {
+			t.Error(err)
+		}
 	})
 
-	listener.Start(queue)
-	select {
-	case err := <-listenerReady:
-		if err != nil {
-			t.Fatal(err)
+	ready := make(chan error, 1)
+	l.SetStateUpdateHandler(func(state *network.NWListenerState) {
+		which, err := state.Case()
+		if err == nil {
+			switch which {
+			case network.NWListenerStateCaseReady:
+			case network.NWListenerStateCaseFailed:
+				err = fmt.Errorf("listener failed: %s", state)
+			default:
+				return
+			}
 		}
-	case <-time.After(5 * time.Second):
-		t.Fatal("timed out waiting for NWListener ready")
+		select {
+		case ready <- err:
+		default:
+		}
+	})
+	type accepted struct {
+		borrowed, owned *network.NWConnection
+		err             error
 	}
-
-	boundPort := listener.Port()
-	if boundPort == nil {
-		t.Fatal("listener.Port() returned nil after ready")
+	connections := make(chan accepted, 1)
+	var replaced atomic.Bool
+	l.SetNewConnectionHandler(func(c *network.NWConnection) { replaced.Store(true); c.Cancel() })
+	l.SetNewConnectionHandler(func(c *network.NWConnection) {
+		owned, err := c.Clone()
+		select {
+		case connections <- accepted{c, owned, err}:
+		default:
+			c.Cancel()
+			owned.Close()
+		}
+	})
+	l.Start(q)
+	if err := await(t, "listener", ready); err != nil {
+		t.Fatal(err)
 	}
-	defer boundPort.Close()
-	if boundPort.RawValue() == 0 {
-		t.Fatal("listener.Port().RawValue() == 0 after ready")
+	port := l.Port()
+	defer port.Close()
+	if port == nil || port.RawValue() == 0 {
+		t.Fatal("no listener port")
 	}
 
 	host := network.NewNWEndpointHost("127.0.0.1")
 	if host == nil {
-		t.Fatal("NewNWEndpointHost returned nil")
+		t.Fatal("nil host")
 	}
 	defer host.Close()
-
-	clientParams := network.NWParametersTCP()
-	if clientParams == nil {
-		t.Fatal("client NWParametersTCP returned nil")
+	cp := network.NWParametersTCP()
+	if cp == nil {
+		t.Fatal("nil client parameters")
 	}
-	defer clientParams.Close()
-
-	client := network.NewNWConnectionHost(host, boundPort, clientParams)
+	defer cp.Close()
+	cp.SetRequiredInterfaceType(network.NWInterfaceInterfaceTypeLoopback)
+	client = network.NewNWConnectionHost(host, port, cp)
 	if client == nil {
-		t.Fatal("NewNWConnectionHost returned nil")
+		t.Fatal("nil client")
 	}
-	defer func() {
-		client.SetStateUpdateHandler(nil)
-		client.Cancel()
-		client.Close()
-	}()
+	clientReady := start(t, client, q, nil)
+	a := await(t, "new connection", connections)
+	if a.err != nil {
+		t.Fatal(a.err)
+	}
+	if replaced.Load() {
+		t.Fatal("replaced handler ran")
+	}
+	// Do not start the clone until the generated callback released its copy.
+	eventually(t, "borrowed connection close", a.borrowed.SwiftValue().Closed)
+	if _, err := a.borrowed.Clone(); !errors.Is(err, swiftgo.ErrClosed) {
+		t.Errorf("expired callback clone: %v", err)
+	}
+	runtime.GC()
+	server = a.owned
+	cancelled := make(chan *network.NWConnectionState, 1)
+	serverReady := start(t, server, q, cancelled)
+	if err := await(t, "client ready", clientReady); err != nil {
+		t.Fatal(err)
+	}
+	if err := await(t, "server ready", serverReady); err != nil {
+		t.Fatal(err)
+	}
+	return client, server, cancelled
+}
 
-	clientReady := make(chan error, 1)
-	client.SetStateUpdateHandler(func(state *network.NWConnectionState) {
-		if ok, _ := state.IsReady(); ok {
-			select {
-			case clientReady <- nil:
-			default:
-			}
-			return
-		}
-		if ok, _ := state.IsFailed(); ok {
-			select {
-			case clientReady <- fmt.Errorf("client failed: %s", state.String()):
-			default:
-			}
-		}
-	})
+type received struct {
+	data     *network.Data
+	context  *network.NWConnectionContentContext
+	b        []byte
+	complete bool
+	err      error
+}
 
-	client.Start(queue)
-	select {
-	case err := <-clientReady:
-		if err != nil {
-			t.Fatal(err)
-		}
-	case <-time.After(5 * time.Second):
-		t.Fatal("timed out waiting for client NWConnection ready")
-	}
-
-	want := []byte("hello pure swift network loopback")
-	batchRan := false
-	if err := client.Batch(func() {
-		batchRan = true
-		payload := foundationDataFromBytes(want)
-		defer payload.Close()
-		msgCtx := network.NWConnectionContentContextDefaultMessage()
-		defer msgCtx.Close()
-		if err := client.Send(
-			network.SwiftOptional[*foundation.Data]{Value: payload, Present: true},
-			msgCtx,
-			true,
-			network.NWConnectionSendCompletionIdempotent,
-		); err != nil {
-			t.Errorf("client.Send: %v", err)
-		}
-	}); err != nil {
-		t.Fatalf("client.Batch: %v", err)
-	}
-	if !batchRan {
-		t.Fatal("client.Batch closure did not execute")
-	}
-
-	type recvResult struct {
-		data []byte
-		err  error
-	}
-	echoCh := make(chan recvResult, 1)
-	client.ReceiveMessage(func(data *network.Data, ctx *network.NWConnectionContentContext, isComplete bool, nwErr *network.NWError) {
+func receive(t *testing.T, c *network.NWConnection, max int) received {
+	t.Helper()
+	ch := make(chan received, 1)
+	done := func(data *network.Data, ctx *network.NWConnectionContentContext, complete bool, nwErr *network.NWError) {
+		r := received{data: data, context: ctx, complete: complete}
 		if nwErr != nil {
-			echoCh <- recvResult{err: fmt.Errorf("client ReceiveMessage error: %s", nwErr.String())}
-			return
+			r.err = fmt.Errorf("receive: %s", nwErr)
+		} else if data != nil {
+			r.b, r.err = data.CopyBytes()
 		}
-		got, err := bytesFromNetworkData(data)
-		echoCh <- recvResult{data: got, err: err}
+		ch <- r
+	}
+	if max == 0 {
+		c.ReceiveMessage(done)
+	} else {
+		c.Receive(1, max, done)
+	}
+	r := await(t, "data", ch)
+	if r.err != nil {
+		t.Fatal(r.err)
+	}
+	if r.data != nil {
+		eventually(t, "borrowed data close", r.data.SwiftValue().Closed)
+		if _, err := r.data.CopyBytes(); !errors.Is(err, swiftgo.ErrClosed) {
+			t.Errorf("expired callback data: %v", err)
+		}
+	}
+	if r.context != nil {
+		eventually(t, "borrowed context close", r.context.SwiftValue().Closed)
+	}
+	return r
+}
+
+func TestLoopbackTCPLive(t *testing.T) {
+	client, server, _ := loopback(t)
+	want := bytes.Repeat([]byte("Swift\x00Network\xff"), 32)
+	payload := bytes.Clone(want)
+	msg := network.NWConnectionContentContextDefaultMessage()
+	if msg == nil {
+		t.Fatal("nil message context")
+	}
+	defer msg.Close()
+	var sent bool
+	var sendErr error
+	if err := client.Batch(func() {
+		sendErr = client.SendBytes(payload, msg)
+		sent = true
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if !sent || sendErr != nil {
+		t.Fatalf("batch executed=%t send=%v", sent, sendErr)
+	}
+	clear(payload)
+	msg.Close()
+
+	var input []byte
+	fragments := 0
+	for len(input) < len(want) {
+		r := receive(t, server, 37)
+		if len(r.b) == 0 || len(r.b) > 37 {
+			t.Fatalf("unexpected fragment length %d", len(r.b))
+		}
+		input = append(input, r.b...)
+		fragments++
+	}
+	if fragments < 2 || !bytes.Equal(input, want) {
+		t.Fatalf("received %d bytes in %d fragments", len(input), fragments)
+	}
+	final := network.NWConnectionContentContextFinalMessage()
+	if final == nil {
+		t.Fatal("nil final message context")
+	}
+	defer final.Close()
+	if err := server.SendBytes(input, final); err != nil {
+		t.Fatal(err)
+	}
+	clear(input)
+	final.Close()
+	echo := receive(t, client, 0)
+	runtime.GC()
+	if !echo.complete || !bytes.Equal(echo.b, want) {
+		t.Fatalf("echo length=%d complete=%t", len(echo.b), echo.complete)
+	}
+	t.Logf("%d bytes received in %d fragments, echo complete", len(want), fragments)
+}
+
+func TestLoopbackCancelReceive(t *testing.T) {
+	var calls atomic.Int32
+	t.Cleanup(func() {
+		if n := calls.Load(); n != 1 {
+			t.Errorf("receive completions %d, want 1", n)
+		}
 	})
-
-	select {
-	case err := <-serverDone:
-		if err != nil {
-			t.Fatal(err)
-		}
-	case <-time.After(5 * time.Second):
-		t.Fatal("timed out waiting for server echo")
+	_, server, stopped := loopback(t)
+	type completion struct {
+		data     *network.Data
+		complete bool
+		problem  *network.NWError
 	}
-
-	select {
-	case res := <-echoCh:
-		if res.err != nil {
-			t.Fatal(res.err)
+	result := make(chan completion, 1)
+	server.Receive(1, 64, func(data *network.Data, _ *network.NWConnectionContentContext, complete bool, err *network.NWError) {
+		if calls.Add(1) == 1 {
+			result <- completion{data, complete, err}
 		}
-		if !bytes.Equal(res.data, want) {
-			t.Fatalf("echoed bytes = %q, want %q", res.data, want)
-		}
-	case <-time.After(5 * time.Second):
-		t.Fatal("timed out waiting for client ReceiveMessage")
+	})
+	runtime.GC()
+	if calls.Load() != 0 {
+		t.Fatal("receive completed before cancellation")
 	}
-
-	select {
-	case srvConn := <-acceptedConnCh:
-		srvConn.SetStateUpdateHandler(nil)
-		srvConn.Cancel()
-		srvConn.Close()
-	default:
+	server.Cancel()
+	state := await(t, "cancelled state", stopped)
+	eventually(t, "borrowed state close", state.SwiftValue().Closed)
+	r := await(t, "cancelled receive", result)
+	if r.data != nil {
+		t.Fatal("cancelled receive delivered data")
 	}
+	// Both EOF and a cancellation error are terminal. Neither may
+	// deliver bytes, and both require the connection's cancelled state.
+	if !r.complete && r.problem == nil {
+		t.Fatal("receive returned neither completion nor error")
+	}
+	if r.problem != nil {
+		eventually(t, "borrowed error close", r.problem.SwiftValue().Closed)
+	}
+	t.Logf("connection cancelled, receive complete=%t error=%t", r.complete, r.problem != nil)
 }
