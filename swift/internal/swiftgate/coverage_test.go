@@ -27,7 +27,7 @@ type packageBaseline struct {
 	Available         int // Public declarations admitted by the census availability filter.
 	Counts            map[string]int
 	MatchedOperations int
-	Availability      []requirement
+	Availability      []requirement `json:",omitempty"`
 }
 
 type interfacePin struct {
@@ -98,11 +98,8 @@ func readJSON(path string, dst any) error {
 	return nil
 }
 
-func readCensus(path string) ([]census, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
+func decodeCensus(data []byte) ([]census, error) {
+	var err error
 	var modules []census
 	if bytes.HasPrefix(bytes.TrimSpace(data), []byte("{")) {
 		modules = make([]census, 1)
@@ -110,10 +107,7 @@ func readCensus(path string) ([]census, error) {
 	} else {
 		err = json.Unmarshal(data, &modules)
 	}
-	if err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
-	}
-	return modules, nil
+	return modules, err
 }
 
 func validDigest(s string, size int) bool {
@@ -283,19 +277,22 @@ func TestSwiftCoverageAndBindings(t *testing.T) {
 		seen[dir] = true
 		t.Run(dir, func(t *testing.T) {
 			path := filepath.Join(moduleRoot, dir)
-			modules, err := readCensus(filepath.Join(path, "census.gen.json"))
+			g, err := readGenerated(path, dir)
 			if err != nil {
 				t.Fatal(err)
 			}
-			var coverage ledger
-			if err := readJSON(filepath.Join(path, "ledger.gen.json"), &coverage); err != nil {
+			rows, err := checkCoverage(pin, g.modules, g.coverage)
+			if err != nil {
 				t.Fatal(err)
 			}
-			rows, err := checkCoverage(pin, modules, coverage)
+			min, err := parseVersion(pin.MinimumMacOS)
 			if err != nil {
+				t.Fatal(err)
+			}
+			for _, err := range checkSyntax(g.fset, g.files, min, pin.Availability, rows) {
 				t.Error(err)
 			}
-			for _, err := range checkBindings(path, pin, rows) {
+			if err := checkReceipt(path, pin, g, *createReceipts && !t.Failed()); err != nil {
 				t.Error(err)
 			}
 		})

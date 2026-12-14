@@ -4,9 +4,7 @@ import (
 	"cmp"
 	"fmt"
 	"go/ast"
-	"go/parser"
 	"go/token"
-	"path/filepath"
 	"strconv"
 	"strings"
 )
@@ -70,30 +68,6 @@ type symbolUse struct {
 	receiver string
 	pos      token.Pos
 	guard    version
-}
-
-func checkBindings(dir string, pin packageBaseline, rows map[string]ledgerRow) []error {
-	files, err := filepath.Glob(filepath.Join(dir, "*.gen.go"))
-	if err != nil {
-		return []error{err}
-	}
-	if len(files) == 0 {
-		return []error{fmt.Errorf("no generated Go in %s", dir)}
-	}
-	fset := token.NewFileSet()
-	var syntax []*ast.File
-	for _, path := range files {
-		file, err := parser.ParseFile(fset, path, nil, parser.SkipObjectResolution)
-		if err != nil {
-			return []error{err}
-		}
-		syntax = append(syntax, file)
-	}
-	min, err := parseVersion(pin.MinimumMacOS)
-	if err != nil {
-		return []error{err}
-	}
-	return checkSyntax(fset, syntax, min, pin.Availability, rows)
 }
 
 func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory []requirement, rows map[string]ledgerRow) []error {

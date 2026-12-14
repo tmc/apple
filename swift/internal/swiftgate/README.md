@@ -4,6 +4,20 @@ Run `GOWORK=off go test ./internal/swiftgate` from the Swift module with
 the toolchain in the module's `go.mod`. The gate reads generated Go source
 without loading any framework.
 
+Each `swiftgen.manifest.gen.json` must list every `*.gen.go` file once,
+using its base name. The gate checks that the files are regular generated
+sources for this package. It recomputes the version 1 `swiftgate.gen.json`
+receipt from the independent baseline, the generated declarations and the
+SHA-256 of every listed file, the manifest, the census and the ledger.
+The receipt uses applegen's compact JSON encoding. Duplicate or unexpected
+keys, altered hashes and stale documentation counts fail the comparison.
+Handwritten Go files are outside the receipt.
+
+`internal/gen/generate.sh` runs the gate with `-args -create-receipts` in
+its temporary output directory. That flag creates missing receipts only
+after the package passes verification. Existing receipts must match. A
+normal test run never writes receipts.
+
 For each generated package, keep `census.gen.json` and `ledger.gen.json`
 next to the generated Go source. Generate receipts with identity schema 1 using a clean SwiftGen
 revision and the same SDK and availability filter used for generation.

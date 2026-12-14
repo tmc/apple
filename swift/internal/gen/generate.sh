@@ -155,7 +155,9 @@ cp "$scratch/baseline.json" "$stage_gate/"
 	printf 'module swiftgate-check\n\n'
 	awk '$1 == "go" { print }' "$root/go.mod"
 } >"$scratch/output/go.mod"
-(cd "$stage_gate" && GOWORK=off go test -count=1)
+# Direct SwiftGen output needs the same receipt that applegen already
+# supplies. Existing receipts must match and are never rewritten.
+(cd "$stage_gate" && GOWORK=off go test -count=1 -args -create-receipts)
 
 if [[ -n $selected ]]; then
 	jq --slurpfile staged "$scratch/baseline.json" '
