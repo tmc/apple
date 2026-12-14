@@ -1,7 +1,11 @@
 package network
 
 import (
+	"runtime"
 	"testing"
+	"time"
+
+	"github.com/tmc/apple/dispatch"
 )
 
 func newTestBrowser(t testing.TB) NWBrowser {
@@ -27,55 +31,82 @@ func newTestBrowser(t testing.TB) NWBrowser {
 	return browser
 }
 
-func TestBrowserStateChangedHandlerIsRetained(t *testing.T) {
-	browser := newTestBrowser(t)
-	key := networkAsyncBlockKey{
-		owner:  browser.ID,
-		setter: "nw_browser_set_state_changed_handler:0",
-	}
-	t.Cleanup(func() { clearNetworkAsyncBlock(browser.ID, key.setter) })
+// A cleanup on a captured object observes the lifetime of the Go closure
+// without making assumptions about native reference counts.
+func watchHandler() (*[256]byte, <-chan struct{}) {
+	p := new([256]byte)
+	done := make(chan struct{})
+	runtime.AddCleanup(p, func(ch chan struct{}) { close(ch) }, done)
+	return p, done
+}
 
-	NWBrowserSetStateChangedHandler(browser, func(NWBrowserState, NWError) {})
-
-	networkAsyncBlockMu.Lock()
-	block := networkAsyncBlocks[key]
-	networkAsyncBlockMu.Unlock()
-	if block == 0 {
-		t.Fatal("browser state changed handler block was not retained")
+func waitForRelease(t *testing.T, done <-chan struct{}) {
+	t.Helper()
+	deadline := time.After(5 * time.Second)
+	for {
+		runtime.GC()
+		select {
+		case <-done:
+			return
+		case <-time.After(10 * time.Millisecond):
+		case <-deadline:
+			t.Fatal("callback capture remained reachable")
+		}
 	}
 }
 
-func TestBrowserStateChangedHandlerReplacementKeepsSingleRegistration(t *testing.T) {
-	browser := newTestBrowser(t)
-	key := networkAsyncBlockKey{
-		owner:  browser.ID,
-		setter: "nw_browser_set_state_changed_handler:0",
-	}
-	t.Cleanup(func() { clearNetworkAsyncBlock(browser.ID, key.setter) })
+func installBrowserHandler(b NWBrowser) <-chan struct{} {
+	p, done := watchHandler()
+	NWBrowserSetStateChangedHandler(b, func(NWBrowserState, NWError) { runtime.KeepAlive(p) })
+	return done
+}
 
-	NWBrowserSetStateChangedHandler(browser, func(NWBrowserState, NWError) {})
+func TestBrowserHandlerLifetime(t *testing.T) {
+	b := newTestBrowser(t)
+	first := installBrowserHandler(b)
+	runtime.GC()
+	select {
+	case <-first:
+		t.Fatal("handler released before replacement")
+	default:
+	}
+	second := installBrowserHandler(b)
+	waitForRelease(t, first)
+	NWBrowserSetStateChangedHandler(b, nil)
+	waitForRelease(t, second)
+}
 
-	networkAsyncBlockMu.Lock()
-	first := networkAsyncBlocks[key]
-	firstCount := len(networkAsyncBlocks)
-	networkAsyncBlockMu.Unlock()
-	if first == 0 {
-		t.Fatal("first retained block missing")
-	}
+func TestBrowserReleaseDropsHandler(t *testing.T) {
+	var done <-chan struct{}
+	t.Run("owner", func(t *testing.T) {
+		b := newTestBrowser(t)
+		done = installBrowserHandler(b)
+		NWBrowserCancel(b)
+	})
+	waitForRelease(t, done)
+}
 
-	NWBrowserSetStateChangedHandler(browser, func(NWBrowserState, NWError) {})
-
-	networkAsyncBlockMu.Lock()
-	second := networkAsyncBlocks[key]
-	secondCount := len(networkAsyncBlocks)
-	networkAsyncBlockMu.Unlock()
-	if second == 0 {
-		t.Fatal("second retained block missing")
+func TestPathMonitorHandlerLifetime(t *testing.T) {
+	q := dispatch.QueueCreate("test.monitor")
+	defer q.Release()
+	m := NWPathMonitorCreate()
+	if m.ID == 0 {
+		t.Fatal("nil monitor")
 	}
-	if second == first {
-		t.Fatal("setter replacement reused the old retained block")
+	NWPathMonitorSetQueue(m, q)
+	cancelled := make(chan struct{})
+	p, done := watchHandler()
+	NWPathMonitorSetCancelHandler(m, func() { runtime.KeepAlive(p); close(cancelled) })
+	NWPathMonitorSetUpdateHandler(m, func(NWPath) { runtime.KeepAlive(p) })
+	runtime.GC()
+	NWPathMonitorStart(m)
+	NWPathMonitorCancel(m)
+	select {
+	case <-cancelled:
+	case <-time.After(5 * time.Second):
+		m.Release()
+		t.Fatal("missing cancellation callback")
 	}
-	if secondCount != firstCount {
-		t.Fatalf("retained block count = %d, want %d", secondCount, firstCount)
-	}
+	m.Release()
+	waitForRelease(t, done)
 }

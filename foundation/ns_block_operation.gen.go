@@ -3,7 +3,6 @@
 package foundation
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -154,34 +153,4 @@ func (_BlockOperationClass BlockOperationClass) BlockOperationWithBlock(block Vo
 	defer _cleanup0()
 	rv := objc.Send[objc.ID](objc.ID(_BlockOperationClass.class), objc.Sel("blockOperationWithBlock:"), _block0)
 	return NSBlockOperationFromID(rv)
-}
-
-// BlockOperationWithBlockSync is a synchronous wrapper around [BlockOperation.BlockOperationWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (bc BlockOperationClass) BlockOperationWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
-	bc.BlockOperationWithBlock(func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// AddExecutionBlockSync is a synchronous wrapper around [BlockOperation.AddExecutionBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (b BlockOperation) AddExecutionBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
-	b.AddExecutionBlock(func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
 }

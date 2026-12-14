@@ -3,7 +3,6 @@
 package networkextension
 
 import (
-	"context"
 	"errors"
 	"sync"
 	"unsafe"
@@ -198,22 +197,8 @@ func (t NETunnelProviderSession) StopTunnel() {
 //
 // [NSData]: https://developer.apple.com/documentation/Foundation/NSData
 func (t NETunnelProviderSession) SendProviderMessageReturnErrorResponseHandler(messageData foundation.NSData, error_ *objc.ID, responseHandler DataHandler) bool {
-	_block2, _ := NewDataBlock(responseHandler)
+	_block2, _cleanup2 := NewDataBlock(responseHandler)
+	defer _cleanup2()
 	rv := objc.Send[bool](t.ID, objc.Sel("sendProviderMessage:returnError:responseHandler:"), messageData, error_, _block2)
 	return rv
-}
-
-// SendProviderMessageReturnErrorResponseHandlerSync is a synchronous wrapper around [NETunnelProviderSession.SendProviderMessageReturnErrorResponseHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t NETunnelProviderSession) SendProviderMessageReturnErrorResponseHandlerSync(ctx context.Context, messageData foundation.NSData, error_ *objc.ID) (*foundation.NSData, error) {
-	done := make(chan *foundation.NSData, 1)
-	t.SendProviderMessageReturnErrorResponseHandler(messageData, error_, func(val *foundation.NSData) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

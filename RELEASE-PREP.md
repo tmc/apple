@@ -101,3 +101,28 @@ by-value copies or allocations.
 - IOFramebuffer, IOHIDEventService, IONotifier, OSIterator, OSMetaClassBase
 
 The generator separately excludes 19 opaque SDK types.
+
+## Callback lifecycle changes
+
+The following generated Sync methods waited for work that the caller
+must start or for a repeating callback with no way to remove it. Use the
+corresponding methods without the Sync suffix.
+
+- For BlockOperationWithBlockSync and AddExecutionBlockSync, keep the
+  operation and enqueue it or call Start. For InitWithBlockSync, start
+  the returned thread.
+- For TimerWithTimeIntervalRepeatsBlockSync and
+  InitWithFireDateIntervalRepeatsBlockSync, add the timer to a run loop
+  or call Fire. ScheduledTimerWithTimeIntervalRepeatsBlockSync already
+  schedules a timer. Keep it and call Invalidate when finished.
+- For LiveUpdaterWithQueueHandlerSync and
+  LiveUpdaterWithConfigurationQueueHandlerSync, retain the updater,
+  call Resume, and call Invalidate when finished.
+- For AddGlobalMonitorForEventsMatchingMaskHandlerSync, keep the monitor
+  token and pass it to RemoveMonitor.
+
+Keep foundation/notification_wait.go, networkextension/tunnel_message.go
+and internal/objcresult with regenerated bindings. These waits transfer
+one retained result to the caller, who must release it. A provider reply
+without data now returns an error. Test with the published dependency
+using `GOWORK=off go test -short -race ./internal/objcresult ./foundation ./network ./networkextension ./corelocation ./appkit`.

@@ -3,7 +3,6 @@
 package foundation
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -425,19 +424,4 @@ func (n NotificationCenter) PostNotificationNameObject(aName NSNotificationName,
 func (_NotificationCenterClass NotificationCenterClass) DefaultCenter() NSNotificationCenter {
 	rv := objc.Send[objc.ID](objc.ID(_NotificationCenterClass.class), objc.Sel("defaultCenter"))
 	return NSNotificationCenterFromID(objc.ID(rv))
-}
-
-// AddObserverForNameObjectQueueUsingBlockSync is a synchronous wrapper around [NotificationCenter.AddObserverForNameObjectQueueUsingBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (n NotificationCenter) AddObserverForNameObjectQueueUsingBlockSync(ctx context.Context, name NSNotificationName, obj objectivec.IObject, queue INSOperationQueue) (*NSNotification, error) {
-	done := make(chan *NSNotification, 1)
-	n.AddObserverForNameObjectQueueUsingBlock(name, obj, queue, func(val *NSNotification) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

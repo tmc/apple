@@ -705,21 +705,6 @@ func (_ThreadClass ThreadClass) CallStackSymbols() []string {
 	return objc.ConvertSliceToStrings(rv)
 }
 
-// InitWithBlockSync is a synchronous wrapper around [Thread.InitWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t Thread) InitWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
-	t.InitWithBlock(func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
 // DetachNewThreadWithBlockSync is a synchronous wrapper around [Thread.DetachNewThreadWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (tc ThreadClass) DetachNewThreadWithBlockSync(ctx context.Context) error {

@@ -3,7 +3,6 @@
 package corelocation
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/dispatch"
@@ -153,7 +152,8 @@ func (l CLLocationUpdater) Resume() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationUpdater/liveUpdaterWithConfiguration:queue:handler:
 func (_CLLocationUpdaterClass CLLocationUpdaterClass) LiveUpdaterWithConfigurationQueueHandler(configuration CLLiveUpdateConfiguration, queue dispatch.Queue, handler CLUpdateHandler) CLLocationUpdater {
-	_block2, _ := NewCLUpdateBlock(handler)
+	_block2, _cleanup2 := NewCLUpdateBlock(handler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](objc.ID(_CLLocationUpdaterClass.class), objc.Sel("liveUpdaterWithConfiguration:queue:handler:"), configuration, uintptr(queue.Handle()), _block2)
 	return CLLocationUpdaterFromID(rv)
 }
@@ -172,37 +172,8 @@ func (_CLLocationUpdaterClass CLLocationUpdaterClass) LiveUpdaterWithConfigurati
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationUpdater/liveUpdaterWithQueue:handler:
 func (_CLLocationUpdaterClass CLLocationUpdaterClass) LiveUpdaterWithQueueHandler(queue dispatch.Queue, handler CLUpdateHandler) CLLocationUpdater {
-	_block1, _ := NewCLUpdateBlock(handler)
+	_block1, _cleanup1 := NewCLUpdateBlock(handler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](objc.ID(_CLLocationUpdaterClass.class), objc.Sel("liveUpdaterWithQueue:handler:"), uintptr(queue.Handle()), _block1)
 	return CLLocationUpdaterFromID(rv)
-}
-
-// LiveUpdaterWithConfigurationQueueHandlerSync is a synchronous wrapper around [CLLocationUpdater.LiveUpdaterWithConfigurationQueueHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (lc CLLocationUpdaterClass) LiveUpdaterWithConfigurationQueueHandlerSync(ctx context.Context, configuration CLLiveUpdateConfiguration, queue dispatch.Queue) (*CLUpdate, error) {
-	done := make(chan *CLUpdate, 1)
-	lc.LiveUpdaterWithConfigurationQueueHandler(configuration, queue, func(val *CLUpdate) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
-}
-
-// LiveUpdaterWithQueueHandlerSync is a synchronous wrapper around [CLLocationUpdater.LiveUpdaterWithQueueHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (lc CLLocationUpdaterClass) LiveUpdaterWithQueueHandlerSync(ctx context.Context, queue dispatch.Queue) (*CLUpdate, error) {
-	done := make(chan *CLUpdate, 1)
-	lc.LiveUpdaterWithQueueHandler(queue, func(val *CLUpdate) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

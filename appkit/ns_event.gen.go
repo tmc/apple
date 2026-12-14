@@ -3,7 +3,6 @@
 package appkit
 
 import (
-	"context"
 	"sync"
 	"unsafe"
 
@@ -2349,19 +2348,4 @@ func (_NSEventClass NSEventClass) IsMouseCoalescingEnabled() bool {
 }
 func (_NSEventClass NSEventClass) SetMouseCoalescingEnabled(value bool) {
 	objc.Send[struct{}](objc.ID(_NSEventClass.class), objc.Sel("setMouseCoalescingEnabled:"), value)
-}
-
-// AddGlobalMonitorForEventsMatchingMaskHandlerSync is a synchronous wrapper around [NSEvent.AddGlobalMonitorForEventsMatchingMaskHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (ec NSEventClass) AddGlobalMonitorForEventsMatchingMaskHandlerSync(ctx context.Context, mask NSEventMask) (*NSEvent, error) {
-	done := make(chan *NSEvent, 1)
-	ec.AddGlobalMonitorForEventsMatchingMaskHandler(mask, func(val *NSEvent) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

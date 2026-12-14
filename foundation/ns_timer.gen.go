@@ -3,7 +3,6 @@
 package foundation
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -740,49 +739,4 @@ func (t Timer) Tolerance() float64 {
 }
 func (t Timer) SetTolerance(value float64) {
 	objc.Send[struct{}](t.ID, objc.Sel("setTolerance:"), value)
-}
-
-// ScheduledTimerWithTimeIntervalRepeatsBlockSync is a synchronous wrapper around [Timer.ScheduledTimerWithTimeIntervalRepeatsBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (tc TimerClass) ScheduledTimerWithTimeIntervalRepeatsBlockSync(ctx context.Context, interval float64, repeats bool) (*NSTimer, error) {
-	done := make(chan *NSTimer, 1)
-	tc.ScheduledTimerWithTimeIntervalRepeatsBlock(interval, repeats, func(val *NSTimer) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
-}
-
-// TimerWithTimeIntervalRepeatsBlockSync is a synchronous wrapper around [Timer.TimerWithTimeIntervalRepeatsBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (tc TimerClass) TimerWithTimeIntervalRepeatsBlockSync(ctx context.Context, interval float64, repeats bool) (*NSTimer, error) {
-	done := make(chan *NSTimer, 1)
-	tc.TimerWithTimeIntervalRepeatsBlock(interval, repeats, func(val *NSTimer) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
-}
-
-// InitWithFireDateIntervalRepeatsBlockSync is a synchronous wrapper around [Timer.InitWithFireDateIntervalRepeatsBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t Timer) InitWithFireDateIntervalRepeatsBlockSync(ctx context.Context, date INSDate, interval float64, repeats bool) (*NSTimer, error) {
-	done := make(chan *NSTimer, 1)
-	t.InitWithFireDateIntervalRepeatsBlock(date, interval, repeats, func(val *NSTimer) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }
