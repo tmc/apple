@@ -66,11 +66,15 @@ func checkInlineWrappers(files []*ast.File, min version, rows map[string]ledgerR
 	return errs
 }
 
+func checkInlineEvidence(op operation) error {
+	if !token.IsIdentifier(op.Name) || op.Symbol != "" || op.BindingSymbols == nil || len(op.BindingSymbols) != 0 {
+		return fmt.Errorf("inline operation %q has contradictory native evidence", op.Name)
+	}
+	return nil
+}
+
 func checkInlineWrapper(row ledgerRow, op operation, min version, methods map[inlineMethod][]*ast.FuncDecl) error {
 	receipt := op.InlineWrapper
-	if !token.IsIdentifier(op.Name) || op.Symbol != "" || op.BindingSymbols == nil || len(op.BindingSymbols) != 0 {
-		return fmt.Errorf("%s inline operation %q has contradictory native evidence", row.ID, op.Name)
-	}
 	key := inlineMethod{receiver: receipt.Receiver, name: op.Name}
 	if receipt.Receiver == "" {
 		key.receiver, key.pointer = "Library", true

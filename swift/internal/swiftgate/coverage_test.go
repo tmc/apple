@@ -220,7 +220,13 @@ func checkDisposition(row ledgerRow) error {
 			return fmt.Errorf("generated declaration lacks operations")
 		}
 		for _, op := range row.Operations {
-			if op.Name == "" || op.Symbol == "" {
+			if op.InlineWrapper != nil {
+				if err := checkInlineEvidence(op); err != nil {
+					return err
+				}
+				continue
+			}
+			if op.Name == "" || op.Symbol == "" || len(op.bindingSymbols()) == 0 {
 				return fmt.Errorf("incomplete operation %+v", op)
 			}
 			seen := make(map[string]bool)

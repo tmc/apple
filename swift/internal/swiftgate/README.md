@@ -37,8 +37,17 @@ must have one disposition. Keep an explicit reason for each skipped
 declaration. Resolve missing or duplicate identities and operations outside
 the census before updating a baseline.
 
-The gate uses each census row's `introducedMacOS` and the ledger's emitted
-type and operation symbols to check runtime guards. An optional
+The gate checks every native operation against a call in the named Go
+method or its `swiftgenCall` helper. It also checks that every generated
+plan has a ledger entry. Each type's metadata must match its `SwiftType`
+accessor, an alias or a use at the call site. Eight enums represented by
+case tags have nominal descriptors only. `tagOnlyEnums` pins their exact
+names and descriptors and the gate requires their tag methods.
+
+Only operations and metadata introduced above the package minimum need
+a runtime guard. An absent `introducedMacOS` still requires a binding.
+An inline operation needs an explicit empty `bindingSymbols` list, an
+`inlineWrapper` record and a matching Go method. An optional
 `availability` entry supplies earlier evidence keyed by `declarationID`,
 `symbol`, `introducedMacOS`, and `goName` for an operation. Provide this
 only from interface availability and a matching generated binding.

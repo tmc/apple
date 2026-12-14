@@ -139,6 +139,10 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 	uses := make(map[string][]symbolUse)
 	metadata := make(map[string]symbolUse)
 	metaByType := make(map[string]string)
+	aliases := make(map[string]string)
+	enums := make(map[string]bool)
+	type method struct{ receiver, name string }
+	forwarded := make(map[method]bool)
 	add := func(symbol string, use symbolUse, accessorKey string) {
 		uses[symbol] = append(uses[symbol], use)
 		if accessorKey == "" || use.name != "SwiftType" || use.receiver == "" {
@@ -162,9 +166,32 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 				continue
 			}
 			use := symbolUse{name: fn.Name.Name, receiver: receiverName(fn)}
+			var recv string
+			if use.receiver != "" && len(fn.Recv.List[0].Names) == 1 {
+				recv = fn.Recv.List[0].Names[0].Name
+			}
+			if enum, ok := strings.CutPrefix(use.name, "enumTag"); ok && use.receiver == "Library" && len(fn.Body.List) > 0 {
+				enums[enum] = true
+			}
 			accessorKey := ""
 			if use.name == "SwiftType" && use.receiver != "" {
 				accessorKey = metadataSignature(fn)
+				if target := metadataAlias(fn, recv); target != "" {
+					aliases[use.receiver] = target
+				}
+			}
+			recordPlan := func(expr ast.Expr) {
+				if sel, ok := expr.(*ast.SelectorExpr); ok && sel.Sel.Name == "Symbol" {
+					expr = sel.X
+				}
+				symbol := planSymbol(expr)
+				if id, ok := expr.(*ast.Ident); ok {
+					symbol = plans[id.Name]
+				}
+				if symbol != "" {
+					use.pos = expr.Pos()
+					add(symbol, use, "")
+				}
 			}
 			for _, stmt := range fn.Body.List {
 				ast.Inspect(stmt, func(n ast.Node) bool {
@@ -174,7 +201,14 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 						if !ok {
 							break
 						}
+						// A nonthrowing wrapper records the error returned by
+						// its private swiftgenCall helper on the same receiver.
+						if recv != "" && selected(selector, recv, "swiftgenCall"+use.name) {
+							forwarded[method{use.receiver, use.name}] = true
+						}
+						recordPlan(selector.X)
 						for _, arg := range n.Args {
+							recordPlan(arg)
 							symbol := stringLiteral(arg)
 							if isMetadata(symbol) {
 								use.pos = arg.Pos()
@@ -192,16 +226,6 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 								add(symbol, use, "")
 							}
 						}
-					case *ast.Ident:
-						if symbol := plans[n.Name]; symbol != "" {
-							use.pos = n.Pos()
-							add(symbol, use, "")
-						}
-					case *ast.CompositeLit:
-						if symbol := planSymbol(n); symbol != "" {
-							use.pos = n.Pos()
-							add(symbol, use, "")
-						}
 					case *ast.IfStmt:
 						if guard, ok := negativeGuard(n); ok && guard.compare(min) <= 0 {
 							report(n.Pos(), "redundant macOS %s guard at package minimum %s", guard, min)
@@ -218,10 +242,18 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 
 	errs = append(errs, checkInlineWrappers(files, min, rows)...)
 
+	for name, target := range aliases {
+		if aliases[target] != "" || metaByType[target] == "" {
+			errs = append(errs, fmt.Errorf("%s.SwiftType forwards to missing accessor %s.SwiftType", name, target))
+			continue
+		}
+		metaByType[name] = metaByType[target]
+	}
 	type binding struct {
 		symbol, name string
 	}
 	required := make(map[binding]version)
+	native := make(map[string]bool)
 	note := func(symbol, name string, v version) {
 		key := binding{symbol, name}
 		if v.compare(required[key]) > 0 {
@@ -229,23 +261,43 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 		}
 	}
 	for _, row := range rows {
-		if row.IntroducedMacOS == "" || (row.GoType == "" && len(row.Operations) == 0) {
+		if row.GoType == "" && row.MetadataSymbol == "" && len(row.Operations) == 0 {
 			continue
 		}
-		v, err := parseVersion(row.IntroducedMacOS)
-		if err != nil {
-			errs = append(errs, fmt.Errorf("%s.%s: %w", row.Module, row.Name, err))
-			continue
+		// Every binding must exist. Only introductions above the package
+		// minimum require a runtime guard.
+		v := min
+		if row.IntroducedMacOS != "" {
+			var err error
+			v, err = parseVersion(row.IntroducedMacOS)
+			if err != nil {
+				errs = append(errs, fmt.Errorf("%s.%s: %w", row.Module, row.Name, err))
+				continue
+			}
 		}
-		if row.MetadataSymbol != "" {
-			note(row.MetadataSymbol, "", v)
-		} else if symbol := metaByType[row.GoType+"Type"]; symbol != "" && row.GoType != "" {
+		symbol := metaByType[row.GoType+"Type"]
+		if row.Kind == "enum" && enums[row.GoType] {
+			// Value enums resolve metadata at the call site, if needed.
+			symbol = row.MetadataSymbol
+			if symbol != "" && symbol == tagOnlyEnums[row.Module+"."+row.GoType] && len(uses[symbol]) == 0 {
+				symbol = ""
+			}
+		} else if row.MetadataSymbol != "" && symbol != row.MetadataSymbol {
+			errs = append(errs, fmt.Errorf("%sType.SwiftType binds %q, want %q", row.GoType, symbol, row.MetadataSymbol))
+		}
+		if symbol != "" {
 			note(symbol, "", v)
 		}
 		for _, op := range row.Operations {
 			for _, symbol := range op.bindingSymbols() {
+				native[symbol] = true
 				note(symbol, op.Name, v)
 			}
+		}
+	}
+	for name, symbol := range plans {
+		if !native[symbol] {
+			errs = append(errs, fmt.Errorf("plan %s binds %s outside the ledger", name, symbol))
 		}
 	}
 	seen := make(map[binding]bool)
@@ -278,16 +330,14 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 		}
 	}
 	for key, want := range required {
-		if want.compare(min) <= 0 {
-			continue
-		}
 		found := false
 		for _, use := range uses[key.symbol] {
-			if key.name != "" && key.name != use.name {
+			if key.name != "" && key.name != use.name &&
+				!(use.name == "swiftgenCall"+key.name && forwarded[method{use.receiver, key.name}]) {
 				continue
 			}
 			found = true
-			if use.guard.compare(want) < 0 {
+			if want.compare(min) > 0 && use.guard.compare(want) < 0 {
 				report(use.pos, "%s.%s binds %s without a preceding macOS %s guard", use.receiver, use.name, key.symbol, want)
 			}
 		}
@@ -296,6 +346,47 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 		}
 	}
 	return errs
+}
+
+// SwiftGen records nominal metadata even when an enum is represented solely by
+// case tags. Pin those descriptors individually. They are never call symbols.
+var tagOnlyEnums = map[string]string{
+	"Foundation.JSONDecoderDataDecodingStrategy": "$s10Foundation11JSONDecoderC20DataDecodingStrategyOMa",
+	"Foundation.JSONDecoderKeyDecodingStrategy":  "$s10Foundation11JSONDecoderC19KeyDecodingStrategyOMa",
+	"Foundation.JSONEncoderDataEncodingStrategy": "$s10Foundation11JSONEncoderC20DataEncodingStrategyOMa",
+	"Foundation.JSONEncoderKeyEncodingStrategy":  "$s10Foundation11JSONEncoderC19KeyEncodingStrategyOMa",
+	"Foundation.SortOrder":                       "$s10Foundation9SortOrderOMa",
+	"WeatherKit.MoonPhase":                       "$s10WeatherKit9MoonPhaseOMa",
+	"WeatherKit.UVIndexExposureCategory":         "$s10WeatherKit7UVIndexV16ExposureCategoryOMa",
+	"WeatherKit.WindCompassDirection":            "$s10WeatherKit4WindV16CompassDirectionOMa",
+}
+
+// metadataAlias recognizes return t.lib.Other().SwiftType().
+func metadataAlias(fn *ast.FuncDecl, recv string) string {
+	if len(fn.Body.List) == 0 {
+		return ""
+	}
+	ret, ok := fn.Body.List[len(fn.Body.List)-1].(*ast.ReturnStmt)
+	if !ok || len(ret.Results) != 1 {
+		return ""
+	}
+	call, ok := ret.Results[0].(*ast.CallExpr)
+	if !ok || len(call.Args) != 0 {
+		return ""
+	}
+	sel, ok := call.Fun.(*ast.SelectorExpr)
+	if !ok || sel.Sel.Name != "SwiftType" {
+		return ""
+	}
+	target, ok := sel.X.(*ast.CallExpr)
+	if !ok || len(target.Args) != 0 {
+		return ""
+	}
+	name, ok := target.Fun.(*ast.SelectorExpr)
+	if !ok || !selected(name.X, recv, "lib") {
+		return ""
+	}
+	return name.Sel.Name + "Type"
 }
 
 // metadataSignature resolves the distinction between Swift nominal metadata

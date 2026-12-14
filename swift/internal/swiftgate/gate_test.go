@@ -38,6 +38,17 @@ func TestCoverageRejectsDamagedEvidence(t *testing.T) {
 		{"changed availability", func(_ *packageBaseline, _ *census, l *ledger) {
 			l.Declarations[0].IntroducedMacOS = "25.0"
 		}, "does not match census"},
+		{"empty native bindings", func(_ *packageBaseline, _ *census, l *ledger) {
+			l.Declarations[0].Operations[0].BindingSymbols = []string{}
+		}, "incomplete operation"},
+		{"inline with native symbol", func(_ *packageBaseline, _ *census, l *ledger) {
+			l.Declarations[0].Operations[0].InlineWrapper = &inlineWrapper{}
+		}, "contradictory native evidence"},
+		{"inline", func(_ *packageBaseline, _ *census, l *ledger) {
+			l.Declarations[0].Operations[0] = operation{
+				Name: "Live", BindingSymbols: []string{}, InlineWrapper: &inlineWrapper{MinimumMacOS: "26.0"},
+			}
+		}, ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			hash, revision := strings.Repeat("a", 64), strings.Repeat("b", 40)
@@ -66,14 +77,99 @@ func TestCoverageRejectsDamagedEvidence(t *testing.T) {
 			if tc.change != nil {
 				tc.change(&b, &c, &l)
 			}
-			_, err := checkCoverage(b, []census{c}, l)
+			rows, err := checkCoverage(b, []census{c}, l)
 			if tc.want == "" {
 				if err != nil {
 					t.Fatal(err)
 				}
+				if rows["call"].Operations[0].InlineWrapper != nil {
+					const src = `package demo
+var opts = []swiftgo.Option{swiftgo.WithMinimumMacOS("14.0")}
+func (l *Library) Live() (int, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) { return 0, swiftgo.ErrUnavailable }
+	return 1, nil
+}`
+					checkSource(t, src, rows, "")
+				}
 			} else if err == nil || !strings.Contains(err.Error(), tc.want) {
 				t.Errorf("got %v, want error containing %q", err, tc.want)
 			}
+		})
+	}
+}
+
+func checkSource(t *testing.T, src string, rows map[string]ledgerRow, want string) {
+	t.Helper()
+	fset := token.NewFileSet()
+	file, err := parser.ParseFile(fset, "demo.gen.go", src, parser.SkipObjectResolution)
+	if err != nil {
+		t.Fatal(err)
+	}
+	errs := checkSyntax(fset, []*ast.File{file}, version{major: 14}, nil, rows)
+	if want == "" {
+		if len(errs) != 0 {
+			t.Fatal(errs)
+		}
+	} else if !slices.ContainsFunc(errs, func(err error) bool { return strings.Contains(err.Error(), want) }) {
+		t.Fatalf("got %v, want error containing %q", errs, want)
+	}
+}
+
+func TestBindingPresence(t *testing.T) {
+	const src = `package demo
+var opts = []swiftgo.Option{swiftgo.WithMinimumMacOS("14.0")}
+var plan = swiftcall.Plan{Symbol: "$sCall"}
+func (t DemoType) SwiftType() (Type, error) { return t.lib.TypeByAccessor("$sDemoMa") }
+func (l Library) Call() error { return l.call(plan) }
+`
+	for _, tc := range []struct{ name, introduced, old, new, want string }{
+		{"at floor", "14.0", "", "", ""},
+		{"below floor", "10.15", "", "", ""},
+		{"no version", "", "", "", ""},
+		{"missing at floor", "14.0", "$sCall", "$sOther", "$sCall/Call"},
+		{"missing below floor", "10.15", "l.call(plan)", "nil", "$sCall/Call"},
+		{"missing without version", "", "Call()", "Other()", "$sCall/Call"},
+		{"unused plan", "14.0", "return l.call(plan)", "_ = plan; return nil", "$sCall/Call"},
+		{"wrong metadata", "14.0", "$sDemoMa", "$sOtherMa", "$sDemoMa"},
+		{"wrong receiver", "10.0", "t DemoType", "t OtherType", "$sDemoMa"},
+		{"missing metadata without version", "", "$sDemoMa", "$sOtherMa", "$sDemoMa"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			decl := declaration{IntroducedMacOS: tc.introduced}
+			rows := map[string]ledgerRow{
+				"call": {declaration: decl, Operations: []operation{{Name: "Call", Symbol: "$sDeclaration", BindingSymbols: []string{"$sCall"}}}},
+				"meta": {declaration: decl, GoType: "Demo", MetadataSymbol: "$sDemoMa"},
+			}
+			checkSource(t, strings.Replace(src, tc.old, tc.new, 1), rows, tc.want)
+		})
+	}
+}
+
+func TestBindingHelpers(t *testing.T) {
+	const src = `package demo
+var opts = []swiftgo.Option{swiftgo.WithMinimumMacOS("14.0")}
+var plan = swiftcall.Plan{Symbol: "$sCall"}
+func (t CanonicalType) SwiftType() (Type, error) { return t.lib.TypeByAccessor("$sDemoMa") }
+func (t DemoType) SwiftType() (Type, error) { return t.lib.Canonical().SwiftType() }
+func (t DemoType) Call() { t.lib.recordError(t.swiftgenCallCall()) }
+func (t DemoType) swiftgenCallCall() error { return t.lib.bind(plan) }
+func (l *Library) enumTagSortOrder(e SortOrder) (uint32, error) { return 0, nil }
+`
+	rows := map[string]ledgerRow{
+		"call":  {Operations: []operation{{Name: "Call", Symbol: "$sCall"}}},
+		"alias": {GoType: "Demo", MetadataSymbol: "$sDemoMa"},
+		"tag":   {declaration: declaration{Kind: "enum"}, Module: "Foundation", GoType: "SortOrder", MetadataSymbol: "$s10Foundation9SortOrderOMa"},
+	}
+	for _, tc := range []struct{ name, old, new, want string }{
+		{"intact", "", "", ""},
+		{"disconnected", "t.swiftgenCallCall()", "nil", "$sCall/Call"},
+		{"other receiver", "t DemoType) Call", "t OtherType) Call", "$sCall/Call"},
+		{"wrong alias", "lib.Canonical()", "lib.Other()", "missing accessor"},
+		{"missing enum", "enumTagSortOrder", "enumTagOther", "$s10Foundation9SortOrderOMa"},
+		{"unrecorded", "var plan", "var extra = swiftcall.Plan{Symbol: \"$sOther\"}\nvar plan", "outside the ledger"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			checkSource(t, strings.Replace(src, tc.old, tc.new, 1), rows, tc.want)
 		})
 	}
 }
