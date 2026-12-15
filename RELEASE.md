@@ -1,5 +1,59 @@
 # Release notes
 
+## v0.7.2
+
+### WindowServer, Hotkeys, TCC, Accessibility, and HID (`private/*`, `carbon`, `x/*`)
+
+- **`private/skylight`, `x/skylight`:** Binds 31+ WindowServer SPIs including
+  atomic key-focus steal/release (`SLPSStealKeyFocusReturningID` /
+  `SLPSReleaseKeyFocusWithID`), connection/global notify procs and 21
+  `SLSNotifyEvent` constants, window/Space/bounds/level/tag/symbolic-hotkey
+  queries, `MainConnectionID`, `FrontProcessPID`, and `RestoreFrontProcess`.
+- **`carbon`, `x/hotkey`:** Adds zero-cgo `Carbon.framework` (`HIToolbox`)
+  bindings for global hotkeys (`RegisterEventHotKey`, `InstallEventHandler`,
+  `GetEventParameter`), Text Input Sources (`TIS*`), `LMGetKbdType`,
+  `CopySymbolicHotKeys`, and `IsSecureEventInputEnabled`, plus `x/hotkey`
+  (`Manager` + `TranslateKey` via `coreservices.UCKeyTranslate`).
+- **`private/tcc`:** Adds zero-cgo `TCC.framework` preflight, request, reset,
+  audit-token, and restriction bindings plus 7 borrowed `kTCCService*`
+  `CFStringRef` constants.
+- **`x/axuiautomation`, `x/eventtap`, `x/iokit`:** Adds `AXTextMarker*`/Range,
+  `CopyParameterizedAttribute`, `AttributeNames`, `SetAttribute`,
+  `RemoveNotification`, `AXObserverCreateWithInfoCallback`, `AXValueGetType`,
+  `AXUIElementCreateWithRemoteToken`, and `IsTrustedForTarget`; adds `x/eventtap`
+  (OS-locked `CFRunLoop` `CGEventTap` with timeout auto-reenable) and `x/iokit`
+  (`HIDMouse` over `IOHIDSystem` + `IOHIDPostEvent`).
+- **`private/security`, `private/viewbridge`, `private/quartzcore`,
+  `private/virtualization`, `x/vzkit/usbpassthrough`:** Adds `private/security`
+  companion for 14 headerless ML-DSA/ML-KEM/Curve25519 SPIs, `private/viewbridge`
+  (`NSRemoteView`, `NSServiceViewController`), `private/quartzcore` (`CAFilter`
+  + 16 filter keys), and refreshed `private/virtualization` +
+  `x/vzkit/usbpassthrough` bindings.
+
+### Framework & Runtime Hardening (`dispatch`, `xpc`, `foundation`, `appkit`, `coregraphics`, `applicationservices`, `accelerate`, `coreimage`, `avfoundation`, `objc`)
+
+- **`dispatch`, `xpc`, `x/xpctensor`, `foundation`:** Fixes P0/P1/P2 Dispatch,
+  XPC, and `NSXPCConnection` bugs (block borrow leaks, constructor bounds,
+  timer flakes, reply ownership, codec, canary race, and cancellation), plus
+  callback ownership fixes and invalid sync-wrapper removals.
+- **`appkit`, `coregraphics`, `applicationservices`:** Adds
+  `NSApplicationDidChangeSafeVisibleFrameNotification`, 6 `CGSession*` keys,
+  and `KAXTrustedCheckOptionPrompt` / `KAXTrustedCheckOptionTargetBundleIdentifier`
+  (with borrowed `*Ref` globals).
+- **`accelerate`, `coreimage`, `avfoundation`, `objc`:** Restores `VImage_Flags`
+  and `objectivec.IObject` signatures, adds typed
+  `AVAssetWriterInput.AppendSampleBufferRef(coremedia.CMSampleBufferRef)`, and
+  adds `objc` runtime protocol allocation/registration/encoding bindings.
+
+### Swift bindings release candidate (`swift/v0.8.0-rc.1`)
+
+- Lands the standalone `github.com/tmc/apple/swift` submodule (Go 1.27,
+  `swiftgo v0.2.3`, zero `replace` directives) with 5 promoted zero-cgo
+  workflows: `foundation` `Data` (including 1,095× faster bulk `CopyBytes`),
+  `cryptokit` AES-GCM, `foundationmodels` (5-line API, native `iter.Seq2`
+  streaming, `SchemaFor[T]`/`RespondJSON[T]` guided output, and direct zero-cgo
+  `WithGoTools`), `network` TCP loopback, and `metal` blit/compiler.
+
 ## v0.7.1
 
 ### Security borrowed `CFStringRef` globals (`security`, `corefoundation`)
