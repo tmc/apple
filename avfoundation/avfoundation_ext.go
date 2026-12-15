@@ -8,6 +8,7 @@
 package avfoundation
 
 import (
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -45,6 +46,13 @@ func (a AVAssetWriter) StartWriting() bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/append(_:)
 func (a AVAssetWriterInput) AppendSampleBuffer(sampleBuffer objc.ID) bool {
+	return objc.Send[bool](a.ID, objc.Sel("appendSampleBuffer:"), sampleBuffer)
+}
+
+// AppendSampleBufferRef appends a typed [coremedia.CMSampleBufferRef] to the receiver.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/append(_:)
+func (a AVAssetWriterInput) AppendSampleBufferRef(sampleBuffer coremedia.CMSampleBufferRef) bool {
 	return objc.Send[bool](a.ID, objc.Sel("appendSampleBuffer:"), sampleBuffer)
 }
 
