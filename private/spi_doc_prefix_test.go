@@ -15,7 +15,7 @@ import (
 const spiDocPrefix = "// SPI: undocumented; may change or disappear between OS releases."
 
 // companions are the packages generated with applegen --private-companion.
-var companions = []string{"avfaudio", "coreml", "network", "security", "virtualization"}
+var companions = []string{"avfaudio", "coreml", "network", "quartzcore", "security", "virtualization"}
 
 func TestCompanionSPIDocPrefix(t *testing.T) {
 	for _, pkg := range companions {
