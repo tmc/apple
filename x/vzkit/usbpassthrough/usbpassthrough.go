@@ -92,12 +92,16 @@ func (d HostDevice) Configuration() pvz.IVZIOUSBHostPassthroughDeviceConfigurati
 	return d.raw.Configuration()
 }
 
-// Release asks the device to release the host USB device.
+// Release asks the device to release the host USB device if supported.
+// Use [HostDevice.ReleaseDevice] to check for an unavailable operation.
 func (d HostDevice) Release() {
-	if d.raw.ID == 0 {
-		return
-	}
-	objc.SendIfResponds[objc.ID](d.raw.ID, objc.Sel("_releaseDevice"))
+	_ = d.ReleaseDevice()
+}
+
+// ReleaseDevice asks the device to release its host USB device. It reports
+// [objc.ErrUnrecognizedSelector] when this operation is unavailable.
+func (d HostDevice) ReleaseDevice() error {
+	return d.raw.ReleaseDevice()
 }
 
 // DeviceSignature returns the opaque signature bytes for a host passthrough configuration.
@@ -116,6 +120,18 @@ func DeviceSignature(cfg pvz.VZIOUSBHostPassthroughDeviceConfiguration) []byte {
 func NewUSBPassthroughConfigurationFromDevice(device objectivec.IObject) (pvz.VZUSBPassthroughDeviceConfiguration, error) {
 	if device == nil || device.GetID() == 0 {
 		return pvz.VZUSBPassthroughDeviceConfiguration{}, fmt.Errorf("device is nil")
+	}
+	class := pvz.GetVZUSBPassthroughDeviceConfigurationClass().Class()
+	if !objc.SendIfResponds[bool](objc.ID(class), objc.Sel("instancesRespondToSelector:"), objc.Sel("initWithDevice:")) {
+		return pvz.VZUSBPassthroughDeviceConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "initWithDevice:"}
+	}
+	// The public macOS 27 initializer requires an AAUSBAccessory. Keep
+	// the older private initializer's device contract on earlier hosts.
+	if class == objc.GetClass("VZUSBPassthroughDeviceConfiguration") {
+		accessory := objc.GetClass("AAUSBAccessory")
+		if accessory == 0 || !objc.Send[bool](device.GetID(), objc.Sel("isKindOfClass:"), accessory) {
+			return pvz.VZUSBPassthroughDeviceConfiguration{}, fmt.Errorf("expected an AAUSBAccessory")
+		}
 	}
 	cfg := pvz.NewVZUSBPassthroughDeviceConfigurationWithDevice(device)
 	if cfg.ID == 0 {

@@ -3,9 +3,13 @@
 package usbpassthrough
 
 import (
+	"errors"
+	"fmt"
 	"testing"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/objc"
+	pvz "github.com/tmc/apple/private/virtualization"
 	vz "github.com/tmc/apple/virtualization"
 )
 
@@ -43,4 +47,37 @@ func TestMassStorageDetailsAndInspectDevice(t *testing.T) {
 	if info.UUID != "" || info.Path != "" || info.ReadOnly {
 		t.Fatalf("InspectDevice(NSURL) = %+v, want empty UUID/Path and ReadOnly=false", info)
 	}
+}
+
+func TestReleaseUnavailable(t *testing.T) {
+	var d HostDevice
+	d.Release()
+	if err := d.ReleaseDevice(); !errors.Is(err, objc.ErrUnrecognizedSelector) {
+		t.Errorf("ReleaseDevice = %v, want unavailable", err)
+	}
+}
+
+func TestConfigurationFromDevice(t *testing.T) {
+	if _, err := NewUSBPassthroughConfigurationFromDevice(nil); err == nil {
+		t.Fatal("nil device accepted")
+	}
+	c := pvz.GetVZUSBPassthroughDeviceConfigurationClass().Class()
+	if c == 0 || c != objc.GetClass("VZUSBPassthroughDeviceConfiguration") {
+		t.Skip("public accessory initializer unavailable")
+	}
+	objc.AutoreleasePool(func() {
+		url := foundation.NewNSURLFileURLWithPath(t.TempDir())
+		defer url.Release()
+		if _, err := NewUSBPassthroughConfigurationFromDevice(url); err == nil {
+			t.Fatal("NSURL accepted as an accessory")
+		}
+	})
+}
+
+func ExampleHostDevice_ReleaseDevice() {
+	var device HostDevice
+	if err := device.ReleaseDevice(); errors.Is(err, objc.ErrUnrecognizedSelector) {
+		fmt.Println("release unavailable")
+	}
+	// Output: release unavailable
 }
