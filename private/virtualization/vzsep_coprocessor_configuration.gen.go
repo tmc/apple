@@ -54,13 +54,13 @@ func (vc VZSEPCoprocessorConfigurationClass) Alloc() VZSEPCoprocessorConfigurati
 //
 // # Methods
 //
-//   - [VZSEPCoprocessorConfiguration.DebugStub]
-//   - [VZSEPCoprocessorConfiguration.SetDebugStub]
 //   - [VZSEPCoprocessorConfiguration.RomBinaryURL]
 //   - [VZSEPCoprocessorConfiguration.SetRomBinaryURL]
 //   - [VZSEPCoprocessorConfiguration.Storage]
 //   - [VZSEPCoprocessorConfiguration.InitWithStorage]
 //   - [VZSEPCoprocessorConfiguration.InitWithStorageURL]
+//   - [VZSEPCoprocessorConfiguration.DebugStub]
+//   - [VZSEPCoprocessorConfiguration.SetDebugStub]
 type VZSEPCoprocessorConfiguration struct {
 	VZCoprocessorConfiguration
 }
@@ -81,25 +81,25 @@ var _ IVZSEPCoprocessorConfiguration = VZSEPCoprocessorConfiguration{}
 //
 // # Methods
 //
-//   - [IVZSEPCoprocessorConfiguration.DebugStub]
-//   - [IVZSEPCoprocessorConfiguration.SetDebugStub]
 //   - [IVZSEPCoprocessorConfiguration.RomBinaryURL]
 //   - [IVZSEPCoprocessorConfiguration.SetRomBinaryURL]
 //   - [IVZSEPCoprocessorConfiguration.Storage]
 //   - [IVZSEPCoprocessorConfiguration.InitWithStorage]
 //   - [IVZSEPCoprocessorConfiguration.InitWithStorageURL]
+//   - [IVZSEPCoprocessorConfiguration.DebugStub]
+//   - [IVZSEPCoprocessorConfiguration.SetDebugStub]
 type IVZSEPCoprocessorConfiguration interface {
 	IVZCoprocessorConfiguration
 
 	// Topic: Methods
 
-	DebugStub() IVZDebugStubConfiguration
-	SetDebugStub(value IVZDebugStubConfiguration)
 	RomBinaryURL() foundation.NSURL
 	SetRomBinaryURL(value foundation.NSURL)
 	Storage() IVZSEPStorage
 	InitWithStorage(storage objectivec.IObject) VZSEPCoprocessorConfiguration
 	InitWithStorageURL(url foundation.NSURL) VZSEPCoprocessorConfiguration
+	DebugStub() IVZDebugStubConfiguration
+	SetDebugStub(value IVZDebugStubConfiguration)
 }
 
 // SPI: undocumented; may change or disappear between OS releases.

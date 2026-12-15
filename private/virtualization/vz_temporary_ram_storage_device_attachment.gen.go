@@ -127,7 +127,6 @@ func NewVZTemporaryRAMStorageDeviceAttachmentWithURLReadOnlyError(url foundation
 	instance := getVZTemporaryRAMStorageDeviceAttachmentClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZTemporaryRAMStorageDeviceAttachment{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -166,7 +165,6 @@ func (v VZTemporaryRAMStorageDeviceAttachment) InitWithURLReadOnlyError(url foun
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZTemporaryRAMStorageDeviceAttachment), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZTemporaryRAMStorageDeviceAttachmentFromID(rv), nil

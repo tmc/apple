@@ -55,9 +55,9 @@ func (vc VZSEPStorageClass) Alloc() VZSEPStorage {
 //
 // # Methods
 //
-//   - [VZSEPStorage.URL]
 //   - [VZSEPStorage.InitCreatingStorageAtURLError]
 //   - [VZSEPStorage.InitWithURL]
+//   - [VZSEPStorage.URL]
 type VZSEPStorage struct {
 	objectivec.Object
 }
@@ -78,17 +78,17 @@ var _ IVZSEPStorage = VZSEPStorage{}
 //
 // # Methods
 //
-//   - [IVZSEPStorage.URL]
 //   - [IVZSEPStorage.InitCreatingStorageAtURLError]
 //   - [IVZSEPStorage.InitWithURL]
+//   - [IVZSEPStorage.URL]
 type IVZSEPStorage interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	URL() foundation.NSURL
 	InitCreatingStorageAtURLError(url foundation.NSURL) (VZSEPStorage, error)
 	InitWithURL(url foundation.NSURL) VZSEPStorage
+	URL() foundation.NSURL
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -122,7 +122,6 @@ func NewVZSEPStorageCreatingStorageAtURLError(url foundation.NSURL) (VZSEPStorag
 	instance := getVZSEPStorageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initCreatingStorageAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZSEPStorage{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -143,7 +142,6 @@ func (v VZSEPStorage) InitCreatingStorageAtURLError(url foundation.NSURL) (VZSEP
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initCreatingStorageAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZSEPStorage), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZSEPStorageFromID(rv), nil

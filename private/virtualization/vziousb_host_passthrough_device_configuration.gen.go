@@ -143,7 +143,6 @@ func NewVZIOUSBHostPassthroughDeviceConfigurationWithServiceError(service uint32
 	instance := getVZIOUSBHostPassthroughDeviceConfigurationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZIOUSBHostPassthroughDeviceConfiguration{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -169,7 +168,6 @@ func (v VZIOUSBHostPassthroughDeviceConfiguration) InitWithServiceError(service 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZIOUSBHostPassthroughDeviceConfiguration), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZIOUSBHostPassthroughDeviceConfigurationFromID(rv), nil
@@ -181,7 +179,6 @@ func (_VZIOUSBHostPassthroughDeviceConfigurationClass VZIOUSBHostPassthroughDevi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VZIOUSBHostPassthroughDeviceConfigurationClass.class), objc.Sel("fromLocationID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

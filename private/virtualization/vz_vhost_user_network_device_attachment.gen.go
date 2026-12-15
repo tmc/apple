@@ -144,7 +144,6 @@ func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceError(interface_ objectiv
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterface:error:"), interface_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZVhostUserNetworkDeviceAttachment{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -159,7 +158,6 @@ func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceMaximumTransmissionUnitHo
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterface:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"), interface_, unit, offload, offload2, offload3, offload4, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZVhostUserNetworkDeviceAttachment{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -174,7 +172,6 @@ func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceXpcServiceMaximumTransmis
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterface:xpcService:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"), interface_, service, unit, offload, offload2, offload3, offload4, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZVhostUserNetworkDeviceAttachment{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -188,7 +185,6 @@ func (v VZVhostUserNetworkDeviceAttachment) InitWithInterfaceError(interface_ ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithInterface:error:"), interface_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZVhostUserNetworkDeviceAttachment), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZVhostUserNetworkDeviceAttachmentFromID(rv), nil
@@ -200,7 +196,6 @@ func (v VZVhostUserNetworkDeviceAttachment) InitWithInterfaceMaximumTransmission
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithInterface:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"), interface_, unit, offload, offload2, offload3, offload4, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZVhostUserNetworkDeviceAttachment), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZVhostUserNetworkDeviceAttachmentFromID(rv), nil
@@ -212,7 +207,6 @@ func (v VZVhostUserNetworkDeviceAttachment) InitWithInterfaceXpcServiceMaximumTr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithInterface:xpcService:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"), interface_, service, unit, offload, offload2, offload3, offload4, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZVhostUserNetworkDeviceAttachment), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZVhostUserNetworkDeviceAttachmentFromID(rv), nil

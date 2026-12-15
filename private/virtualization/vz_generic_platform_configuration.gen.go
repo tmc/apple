@@ -19,6 +19,12 @@ import (
 //
 // # Methods
 //
+//   - [VZGenericPlatformConfiguration._setVirtualizationHostExtensionEnabled]
+//   - [VZGenericPlatformConfiguration.SetVirtualizationHostExtensionEnabled]
+//   - [VZGenericPlatformConfiguration.CanSetVirtualizationHostExtensionEnabled]
+//   - [VZGenericPlatformConfiguration._virtualizationHostExtensionEnabled]
+//   - [VZGenericPlatformConfiguration.VirtualizationHostExtensionEnabled]
+//   - [VZGenericPlatformConfiguration.CanVirtualizationHostExtensionEnabled]
 //   - [VZGenericPlatformConfiguration._setFineGrainedTrapsEmulationEnabled]
 //   - [VZGenericPlatformConfiguration.SetFineGrainedTrapsEmulationEnabled]
 //   - [VZGenericPlatformConfiguration.CanSetFineGrainedTrapsEmulationEnabled]
@@ -48,6 +54,50 @@ type VZGenericPlatformConfiguration struct {
 
 var _ publicapi.IVZGenericPlatformConfiguration = VZGenericPlatformConfiguration{}
 
+func (v VZGenericPlatformConfiguration) _setVirtualizationHostExtensionEnabled(enabled bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setVirtualizationHostExtensionEnabled:"), enabled)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// SetVirtualizationHostExtensionEnabled is an exported wrapper for the private method _setVirtualizationHostExtensionEnabled.
+func (v VZGenericPlatformConfiguration) SetVirtualizationHostExtensionEnabled(enabled bool) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setVirtualizationHostExtensionEnabled:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_setVirtualizationHostExtensionEnabled:"}
+		return err
+	}
+	v._setVirtualizationHostExtensionEnabled(enabled)
+	return nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanSetVirtualizationHostExtensionEnabled reports whether the receiver responds to the private selector _setVirtualizationHostExtensionEnabled:.
+func (v VZGenericPlatformConfiguration) CanSetVirtualizationHostExtensionEnabled() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setVirtualizationHostExtensionEnabled:"))
+}
+func (v VZGenericPlatformConfiguration) _virtualizationHostExtensionEnabled() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_virtualizationHostExtensionEnabled"))
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VirtualizationHostExtensionEnabled is an exported wrapper for the private method _virtualizationHostExtensionEnabled.
+func (v VZGenericPlatformConfiguration) VirtualizationHostExtensionEnabled() (bool, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_virtualizationHostExtensionEnabled")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_virtualizationHostExtensionEnabled"}
+		return false, err
+	}
+	return v._virtualizationHostExtensionEnabled(), nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanVirtualizationHostExtensionEnabled reports whether the receiver responds to the private selector _virtualizationHostExtensionEnabled.
+func (v VZGenericPlatformConfiguration) CanVirtualizationHostExtensionEnabled() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_virtualizationHostExtensionEnabled"))
+}
 func (v VZGenericPlatformConfiguration) _setFineGrainedTrapsEmulationEnabled(enabled bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"), enabled)
 }

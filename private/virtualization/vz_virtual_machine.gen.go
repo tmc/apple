@@ -23,6 +23,15 @@ import (
 //
 // # Methods
 //
+//   - [VZVirtualMachine._createViewEndpointWithOptions]
+//   - [VZVirtualMachine.CreateViewEndpointWithOptions]
+//   - [VZVirtualMachine.CanCreateViewEndpointWithOptions]
+//   - [VZVirtualMachine._overrideConnectionForTesting]
+//   - [VZVirtualMachine.OverrideConnectionForTesting]
+//   - [VZVirtualMachine.CanOverrideConnectionForTesting]
+//   - [VZVirtualMachine._bootIdentifier]
+//   - [VZVirtualMachine.BootIdentifier]
+//   - [VZVirtualMachine.CanBootIdentifier]
 //   - [VZVirtualMachine._createCoreWithCompletionHandler]
 //   - [VZVirtualMachine.CreateCoreWithCompletionHandler]
 //   - [VZVirtualMachine.CanCreateCoreWithCompletionHandler]
@@ -32,18 +41,12 @@ import (
 //   - [VZVirtualMachine._createSharedMemoryCoresWithOptionsCompletionHandler]
 //   - [VZVirtualMachine.CreateSharedMemoryCoresWithOptionsCompletionHandler]
 //   - [VZVirtualMachine.CanCreateSharedMemoryCoresWithOptionsCompletionHandler]
-//   - [VZVirtualMachine._createViewEndpointWithOptions]
-//   - [VZVirtualMachine.CreateViewEndpointWithOptions]
-//   - [VZVirtualMachine.CanCreateViewEndpointWithOptions]
 //   - [VZVirtualMachine._enterRestrictedModeWithCompletionHandler]
 //   - [VZVirtualMachine.EnterRestrictedModeWithCompletionHandler]
 //   - [VZVirtualMachine.CanEnterRestrictedModeWithCompletionHandler]
 //   - [VZVirtualMachine._getUSBControllerLocationIDWithCompletionHandler]
 //   - [VZVirtualMachine.GetUSBControllerLocationIDWithCompletionHandler]
 //   - [VZVirtualMachine.CanGetUSBControllerLocationIDWithCompletionHandler]
-//   - [VZVirtualMachine._overrideConnectionForTesting]
-//   - [VZVirtualMachine.OverrideConnectionForTesting]
-//   - [VZVirtualMachine.CanOverrideConnectionForTesting]
 //   - [VZVirtualMachine._processHIDReportsForDeviceDeviceType]
 //   - [VZVirtualMachine.ProcessHIDReportsForDeviceDeviceType]
 //   - [VZVirtualMachine.CanProcessHIDReportsForDeviceDeviceType]
@@ -143,6 +146,72 @@ type VZVirtualMachine struct {
 
 var _ publicapi.IVZVirtualMachine = VZVirtualMachine{}
 
+func (v VZVirtualMachine) _createViewEndpointWithOptions(options uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createViewEndpointWithOptions:"), options)
+	return objectivec.Object{ID: rv}
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CreateViewEndpointWithOptions is an exported wrapper for the private method _createViewEndpointWithOptions.
+func (v VZVirtualMachine) CreateViewEndpointWithOptions(options uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_createViewEndpointWithOptions:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_createViewEndpointWithOptions:"}
+		return nil, err
+	}
+	return v._createViewEndpointWithOptions(options), nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanCreateViewEndpointWithOptions reports whether the receiver responds to the private selector _createViewEndpointWithOptions:.
+func (v VZVirtualMachine) CanCreateViewEndpointWithOptions() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_createViewEndpointWithOptions:"))
+}
+func (v VZVirtualMachine) _overrideConnectionForTesting(testing objectivec.IObject) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_overrideConnectionForTesting:"), testing)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// OverrideConnectionForTesting is an exported wrapper for the private method _overrideConnectionForTesting.
+func (v VZVirtualMachine) OverrideConnectionForTesting(testing objectivec.IObject) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_overrideConnectionForTesting:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_overrideConnectionForTesting:"}
+		return err
+	}
+	v._overrideConnectionForTesting(testing)
+	return nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanOverrideConnectionForTesting reports whether the receiver responds to the private selector _overrideConnectionForTesting:.
+func (v VZVirtualMachine) CanOverrideConnectionForTesting() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_overrideConnectionForTesting:"))
+}
+func (v VZVirtualMachine) _bootIdentifier() foundation.NSUUID {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_bootIdentifier"))
+	return foundation.NSUUIDFromID(rv)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// BootIdentifier is an exported wrapper for the private method _bootIdentifier.
+func (v VZVirtualMachine) BootIdentifier() (foundation.NSUUID, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_bootIdentifier")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_bootIdentifier"}
+		return foundation.NSUUID{}, err
+	}
+	return v._bootIdentifier(), nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanBootIdentifier reports whether the receiver responds to the private selector _bootIdentifier.
+func (v VZVirtualMachine) CanBootIdentifier() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_bootIdentifier"))
+}
 func (v VZVirtualMachine) _createCoreWithCompletionHandler(handler ErrorHandler) {
 	_block0, _cleanup0 := NewErrorBlock(handler)
 	defer _cleanup0()
@@ -215,28 +284,6 @@ func (v VZVirtualMachine) CreateSharedMemoryCoresWithOptionsCompletionHandler(op
 func (v VZVirtualMachine) CanCreateSharedMemoryCoresWithOptionsCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_createSharedMemoryCoresWithOptions:completionHandler:"))
 }
-func (v VZVirtualMachine) _createViewEndpointWithOptions(options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createViewEndpointWithOptions:"), options)
-	return objectivec.Object{ID: rv}
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-//
-// CreateViewEndpointWithOptions is an exported wrapper for the private method _createViewEndpointWithOptions.
-func (v VZVirtualMachine) CreateViewEndpointWithOptions(options uint64) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_createViewEndpointWithOptions:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_createViewEndpointWithOptions:"}
-		return nil, err
-	}
-	return v._createViewEndpointWithOptions(options), nil
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-//
-// CanCreateViewEndpointWithOptions reports whether the receiver responds to the private selector _createViewEndpointWithOptions:.
-func (v VZVirtualMachine) CanCreateViewEndpointWithOptions() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_createViewEndpointWithOptions:"))
-}
 func (v VZVirtualMachine) _enterRestrictedModeWithCompletionHandler(handler ErrorHandler) {
 	_block0, _cleanup0 := NewErrorBlock(handler)
 	defer _cleanup0()
@@ -284,28 +331,6 @@ func (v VZVirtualMachine) GetUSBControllerLocationIDWithCompletionHandler(handle
 // CanGetUSBControllerLocationIDWithCompletionHandler reports whether the receiver responds to the private selector _getUSBControllerLocationIDWithCompletionHandler:.
 func (v VZVirtualMachine) CanGetUSBControllerLocationIDWithCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_getUSBControllerLocationIDWithCompletionHandler:"))
-}
-func (v VZVirtualMachine) _overrideConnectionForTesting(testing objectivec.IObject) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_overrideConnectionForTesting:"), testing)
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-//
-// OverrideConnectionForTesting is an exported wrapper for the private method _overrideConnectionForTesting.
-func (v VZVirtualMachine) OverrideConnectionForTesting(testing objectivec.IObject) error {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_overrideConnectionForTesting:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_overrideConnectionForTesting:"}
-		return err
-	}
-	v._overrideConnectionForTesting(testing)
-	return nil
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-//
-// CanOverrideConnectionForTesting reports whether the receiver responds to the private selector _overrideConnectionForTesting:.
-func (v VZVirtualMachine) CanOverrideConnectionForTesting() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_overrideConnectionForTesting:"))
 }
 func (v VZVirtualMachine) _processHIDReportsForDeviceDeviceType(hIDReports VZOpaqueHIDReports, device uint32, type_ int32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_processHIDReports:forDevice:deviceType:"), hIDReports.UnsafePointer(), device, type_)
@@ -447,7 +472,6 @@ func (v VZVirtualMachine) _validateRestrictedModeSupportWithError() (bool, error
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_validateRestrictedModeSupportWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

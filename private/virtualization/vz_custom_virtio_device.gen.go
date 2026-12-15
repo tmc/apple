@@ -137,7 +137,6 @@ func (v VZCustomVirtioDevice) DriverFeaturesAtError(at uint32) (uint32, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("driverFeaturesAt:error:"), at, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

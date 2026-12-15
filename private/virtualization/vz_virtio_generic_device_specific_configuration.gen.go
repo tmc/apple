@@ -54,8 +54,8 @@ func (vc VZVirtioGenericDeviceSpecificConfigurationClass) Alloc() VZVirtioGeneri
 //
 // # Methods
 //
-//   - [VZVirtioGenericDeviceSpecificConfiguration.ConfigurationData]
 //   - [VZVirtioGenericDeviceSpecificConfiguration.InitWithConfigurationData]
+//   - [VZVirtioGenericDeviceSpecificConfiguration.ConfigurationData]
 type VZVirtioGenericDeviceSpecificConfiguration struct {
 	VZVirtioDeviceSpecificConfiguration
 }
@@ -76,15 +76,15 @@ var _ IVZVirtioGenericDeviceSpecificConfiguration = VZVirtioGenericDeviceSpecifi
 //
 // # Methods
 //
-//   - [IVZVirtioGenericDeviceSpecificConfiguration.ConfigurationData]
 //   - [IVZVirtioGenericDeviceSpecificConfiguration.InitWithConfigurationData]
+//   - [IVZVirtioGenericDeviceSpecificConfiguration.ConfigurationData]
 type IVZVirtioGenericDeviceSpecificConfiguration interface {
 	IVZVirtioDeviceSpecificConfiguration
 
 	// Topic: Methods
 
-	ConfigurationData() foundation.NSData
 	InitWithConfigurationData(data objectivec.IObject) VZVirtioGenericDeviceSpecificConfiguration
+	ConfigurationData() foundation.NSData
 }
 
 // SPI: undocumented; may change or disappear between OS releases.

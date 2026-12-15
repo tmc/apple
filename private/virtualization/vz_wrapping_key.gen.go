@@ -123,7 +123,6 @@ func NewVZWrappingKeyWithAESKeyError(aESKey objectivec.IObject) (VZWrappingKey, 
 	instance := getVZWrappingKeyClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAESKey:error:"), aESKey, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZWrappingKey{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -138,7 +137,6 @@ func NewVZWrappingKeyWithAsymmetricKeyError(key security.SecKeyRef) (VZWrappingK
 	instance := getVZWrappingKeyClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAsymmetricKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZWrappingKey{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -153,7 +151,6 @@ func NewVZWrappingKeyWithPasswordError(password objectivec.IObject) (VZWrappingK
 	instance := getVZWrappingKeyClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPassword:error:"), password, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZWrappingKey{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -167,7 +164,6 @@ func (v VZWrappingKey) InitWithAESKeyError(aESKey objectivec.IObject) (VZWrappin
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithAESKey:error:"), aESKey, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZWrappingKey), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZWrappingKeyFromID(rv), nil
@@ -179,7 +175,6 @@ func (v VZWrappingKey) InitWithAsymmetricKeyError(key security.SecKeyRef) (VZWra
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithAsymmetricKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZWrappingKey), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZWrappingKeyFromID(rv), nil
@@ -191,7 +186,6 @@ func (v VZWrappingKey) InitWithPasswordError(password objectivec.IObject) (VZWra
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithPassword:error:"), password, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZWrappingKey), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZWrappingKeyFromID(rv), nil

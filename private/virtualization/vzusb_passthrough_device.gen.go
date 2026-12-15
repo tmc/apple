@@ -21,6 +21,10 @@ var (
 func getVZUSBPassthroughDeviceClass() VZUSBPassthroughDeviceClass {
 	_VZUSBPassthroughDeviceClassOnce.Do(func() {
 		_VZUSBPassthroughDeviceClass = VZUSBPassthroughDeviceClass{class: objc.GetClass("_VZUSBPassthroughDevice")}
+		// macOS 27 promotes this USB class to the public framework.
+		if _VZUSBPassthroughDeviceClass.class == 0 {
+			_VZUSBPassthroughDeviceClass.class = objc.GetClass("VZUSBPassthroughDevice")
+		}
 	})
 	return _VZUSBPassthroughDeviceClass
 }
@@ -28,6 +32,8 @@ func getVZUSBPassthroughDeviceClass() VZUSBPassthroughDeviceClass {
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // GetVZUSBPassthroughDeviceClass returns the class object for _VZUSBPassthroughDevice.
+// If the private class is absent, it returns the public macOS 27 class.
+// The public class requires a designated initializer.
 func GetVZUSBPassthroughDeviceClass() VZUSBPassthroughDeviceClass {
 	return getVZUSBPassthroughDeviceClass()
 }
@@ -56,20 +62,20 @@ func (vc VZUSBPassthroughDeviceClass) Alloc() VZUSBPassthroughDevice {
 //
 // # Methods
 //
+//   - [VZUSBPassthroughDevice.Signature]
+//   - [VZUSBPassthroughDevice.InitWithConfigurationError]
 //   - [VZUSBPassthroughDevice.Configuration]
 //   - [VZUSBPassthroughDevice.SetConfiguration]
+//   - [VZUSBPassthroughDevice.DebugDescription]
+//   - [VZUSBPassthroughDevice.Description]
+//   - [VZUSBPassthroughDevice.Hash]
 //   - [VZUSBPassthroughDevice.IsPointingDevice]
-//   - [VZUSBPassthroughDevice.Signature]
+//   - [VZUSBPassthroughDevice.Superclass]
 //   - [VZUSBPassthroughDevice.UsbController]
 //   - [VZUSBPassthroughDevice.SetUsbController]
 //   - [VZUSBPassthroughDevice.Uuid]
 //   - [VZUSBPassthroughDevice.VirtualMachine]
 //   - [VZUSBPassthroughDevice.SetVirtualMachine]
-//   - [VZUSBPassthroughDevice.InitWithConfigurationError]
-//   - [VZUSBPassthroughDevice.DebugDescription]
-//   - [VZUSBPassthroughDevice.Description]
-//   - [VZUSBPassthroughDevice.Hash]
-//   - [VZUSBPassthroughDevice.Superclass]
 type VZUSBPassthroughDevice struct {
 	objectivec.Object
 }
@@ -90,45 +96,50 @@ var _ IVZUSBPassthroughDevice = VZUSBPassthroughDevice{}
 //
 // # Methods
 //
+//   - [IVZUSBPassthroughDevice.Signature]
+//   - [IVZUSBPassthroughDevice.InitWithConfigurationError]
 //   - [IVZUSBPassthroughDevice.Configuration]
 //   - [IVZUSBPassthroughDevice.SetConfiguration]
+//   - [IVZUSBPassthroughDevice.DebugDescription]
+//   - [IVZUSBPassthroughDevice.Description]
+//   - [IVZUSBPassthroughDevice.Hash]
 //   - [IVZUSBPassthroughDevice.IsPointingDevice]
-//   - [IVZUSBPassthroughDevice.Signature]
+//   - [IVZUSBPassthroughDevice.Superclass]
 //   - [IVZUSBPassthroughDevice.UsbController]
 //   - [IVZUSBPassthroughDevice.SetUsbController]
 //   - [IVZUSBPassthroughDevice.Uuid]
 //   - [IVZUSBPassthroughDevice.VirtualMachine]
 //   - [IVZUSBPassthroughDevice.SetVirtualMachine]
-//   - [IVZUSBPassthroughDevice.InitWithConfigurationError]
-//   - [IVZUSBPassthroughDevice.DebugDescription]
-//   - [IVZUSBPassthroughDevice.Description]
-//   - [IVZUSBPassthroughDevice.Hash]
-//   - [IVZUSBPassthroughDevice.Superclass]
 type IVZUSBPassthroughDevice interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	Signature() objectivec.IObject
+	InitWithConfigurationError(configuration objectivec.IObject) (VZUSBPassthroughDevice, error)
 	Configuration() IVZUSBPassthroughDeviceConfiguration
 	SetConfiguration(value IVZUSBPassthroughDeviceConfiguration)
+	DebugDescription() string
+	Description() string
+	Hash() uint64
 	IsPointingDevice() bool
-	Signature() objectivec.IObject
+	Superclass() objc.Class
 	UsbController() publicapi.IVZUSBController
 	SetUsbController(value publicapi.IVZUSBController)
 	Uuid() foundation.NSUUID
 	VirtualMachine() publicapi.IVZVirtualMachine
 	SetVirtualMachine(value publicapi.IVZVirtualMachine)
-	InitWithConfigurationError(configuration objectivec.IObject) (VZUSBPassthroughDevice, error)
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // Init initializes the instance.
+// It returns a zero value when the private class is absent.
 func (v VZUSBPassthroughDevice) Init() VZUSBPassthroughDevice {
+	// The public class declares -init unavailable.
+	if objc.GetClass("_VZUSBPassthroughDevice") == 0 {
+		return VZUSBPassthroughDevice{}
+	}
 	rv := objc.SendIfResponds[VZUSBPassthroughDevice](v.ID, objc.Sel("init"))
 	return rv
 }
@@ -144,7 +155,12 @@ func (v VZUSBPassthroughDevice) Autorelease() VZUSBPassthroughDevice {
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // NewVZUSBPassthroughDevice creates a new VZUSBPassthroughDevice instance.
+// It returns a zero value when the private class is absent.
 func NewVZUSBPassthroughDevice() VZUSBPassthroughDevice {
+	// The public class declares +new unavailable.
+	if objc.GetClass("_VZUSBPassthroughDevice") == 0 {
+		return VZUSBPassthroughDevice{}
+	}
 	class := getVZUSBPassthroughDeviceClass()
 	rv := objc.SendIfResponds[VZUSBPassthroughDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
@@ -156,7 +172,6 @@ func NewVZUSBPassthroughDeviceWithConfigurationError(configuration objectivec.IO
 	instance := getVZUSBPassthroughDeviceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZUSBPassthroughDevice{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -176,7 +191,6 @@ func (v VZUSBPassthroughDevice) InitWithConfigurationError(configuration objecti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZUSBPassthroughDevice), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZUSBPassthroughDeviceFromID(rv), nil

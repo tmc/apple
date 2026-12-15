@@ -4,8 +4,8 @@
 //
 // # Key Types
 //
-//   - [VZVirtualMachineConfiguration]
 //   - [VZVirtualMachineView]
+//   - [VZVirtualMachineConfiguration]
 //   - [VZVirtualMachine]
 //   - [VZCustomVirtioDeviceConfiguration]
 //   - [VZVNCServer]

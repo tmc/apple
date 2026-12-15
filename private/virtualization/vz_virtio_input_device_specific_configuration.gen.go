@@ -54,8 +54,8 @@ func (vc VZVirtioInputDeviceSpecificConfigurationClass) Alloc() VZVirtioInputDev
 //
 // # Methods
 //
-//   - [VZVirtioInputDeviceSpecificConfiguration.Configurations]
 //   - [VZVirtioInputDeviceSpecificConfiguration.InitWithConfigurations]
+//   - [VZVirtioInputDeviceSpecificConfiguration.Configurations]
 type VZVirtioInputDeviceSpecificConfiguration struct {
 	VZVirtioDeviceSpecificConfiguration
 }
@@ -76,15 +76,15 @@ var _ IVZVirtioInputDeviceSpecificConfiguration = VZVirtioInputDeviceSpecificCon
 //
 // # Methods
 //
-//   - [IVZVirtioInputDeviceSpecificConfiguration.Configurations]
 //   - [IVZVirtioInputDeviceSpecificConfiguration.InitWithConfigurations]
+//   - [IVZVirtioInputDeviceSpecificConfiguration.Configurations]
 type IVZVirtioInputDeviceSpecificConfiguration interface {
 	IVZVirtioDeviceSpecificConfiguration
 
 	// Topic: Methods
 
-	Configurations() foundation.INSArray
 	InitWithConfigurations(configurations objectivec.IObject) VZVirtioInputDeviceSpecificConfiguration
+	Configurations() foundation.INSArray
 }
 
 // SPI: undocumented; may change or disappear between OS releases.

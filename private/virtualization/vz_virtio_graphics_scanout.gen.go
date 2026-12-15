@@ -33,7 +33,6 @@ func (v VZVirtioGraphicsScanout) InitWithConfigurationError(configuration object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.VZVirtioGraphicsScanout{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return publicapi.VZVirtioGraphicsScanoutFromID(rv), nil

@@ -20,6 +20,9 @@ import (
 //
 // # Methods
 //
+//   - [VZGraphicsDisplay._supportsSinglePassHDR]
+//   - [VZGraphicsDisplay.SupportsSinglePassHDR]
+//   - [VZGraphicsDisplay.CanSupportsSinglePassHDR]
 //   - [VZGraphicsDisplay._configuration]
 //   - [VZGraphicsDisplay.Configuration]
 //   - [VZGraphicsDisplay.CanConfiguration]
@@ -52,6 +55,28 @@ type VZGraphicsDisplay struct {
 
 var _ publicapi.IVZGraphicsDisplay = VZGraphicsDisplay{}
 
+func (v VZGraphicsDisplay) _supportsSinglePassHDR() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_supportsSinglePassHDR"))
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// SupportsSinglePassHDR is an exported wrapper for the private method _supportsSinglePassHDR.
+func (v VZGraphicsDisplay) SupportsSinglePassHDR() (bool, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_supportsSinglePassHDR")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_supportsSinglePassHDR"}
+		return false, err
+	}
+	return v._supportsSinglePassHDR(), nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanSupportsSinglePassHDR reports whether the receiver responds to the private selector _supportsSinglePassHDR.
+func (v VZGraphicsDisplay) CanSupportsSinglePassHDR() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_supportsSinglePassHDR"))
+}
 func (v VZGraphicsDisplay) _configuration() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_configuration"))
 	return objectivec.Object{ID: rv}

@@ -125,7 +125,6 @@ func (v VZVirtualMachineConfigurationEncoder) DataWithConfigurationFormatError(c
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dataWithConfiguration:format:error:"), configuration, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

@@ -19,6 +19,10 @@ var (
 func getVZUSBPassthroughDeviceConfigurationClass() VZUSBPassthroughDeviceConfigurationClass {
 	_VZUSBPassthroughDeviceConfigurationClassOnce.Do(func() {
 		_VZUSBPassthroughDeviceConfigurationClass = VZUSBPassthroughDeviceConfigurationClass{class: objc.GetClass("_VZUSBPassthroughDeviceConfiguration")}
+		// macOS 27 promotes this USB class to the public framework.
+		if _VZUSBPassthroughDeviceConfigurationClass.class == 0 {
+			_VZUSBPassthroughDeviceConfigurationClass.class = objc.GetClass("VZUSBPassthroughDeviceConfiguration")
+		}
 	})
 	return _VZUSBPassthroughDeviceConfigurationClass
 }
@@ -26,6 +30,8 @@ func getVZUSBPassthroughDeviceConfigurationClass() VZUSBPassthroughDeviceConfigu
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // GetVZUSBPassthroughDeviceConfigurationClass returns the class object for _VZUSBPassthroughDeviceConfiguration.
+// If the private class is absent, it returns the public macOS 27 class.
+// The public class requires a designated initializer.
 func GetVZUSBPassthroughDeviceConfigurationClass() VZUSBPassthroughDeviceConfigurationClass {
 	return getVZUSBPassthroughDeviceConfigurationClass()
 }
@@ -57,14 +63,14 @@ func (vc VZUSBPassthroughDeviceConfigurationClass) Alloc() VZUSBPassthroughDevic
 //   - [VZUSBPassthroughDeviceConfiguration.Accessory]
 //   - [VZUSBPassthroughDeviceConfiguration.IsDuplicateConfiguration]
 //   - [VZUSBPassthroughDeviceConfiguration.MakeUSBDeviceWithVirtualMachine]
-//   - [VZUSBPassthroughDeviceConfiguration.Signature]
-//   - [VZUSBPassthroughDeviceConfiguration.Uuid]
-//   - [VZUSBPassthroughDeviceConfiguration.SetUuid]
 //   - [VZUSBPassthroughDeviceConfiguration.InitWithDevice]
 //   - [VZUSBPassthroughDeviceConfiguration.DebugDescription]
 //   - [VZUSBPassthroughDeviceConfiguration.Description]
 //   - [VZUSBPassthroughDeviceConfiguration.Hash]
+//   - [VZUSBPassthroughDeviceConfiguration.Signature]
 //   - [VZUSBPassthroughDeviceConfiguration.Superclass]
+//   - [VZUSBPassthroughDeviceConfiguration.Uuid]
+//   - [VZUSBPassthroughDeviceConfiguration.SetUuid]
 type VZUSBPassthroughDeviceConfiguration struct {
 	objectivec.Object
 }
@@ -88,14 +94,14 @@ var _ IVZUSBPassthroughDeviceConfiguration = VZUSBPassthroughDeviceConfiguration
 //   - [IVZUSBPassthroughDeviceConfiguration.Accessory]
 //   - [IVZUSBPassthroughDeviceConfiguration.IsDuplicateConfiguration]
 //   - [IVZUSBPassthroughDeviceConfiguration.MakeUSBDeviceWithVirtualMachine]
-//   - [IVZUSBPassthroughDeviceConfiguration.Signature]
-//   - [IVZUSBPassthroughDeviceConfiguration.Uuid]
-//   - [IVZUSBPassthroughDeviceConfiguration.SetUuid]
 //   - [IVZUSBPassthroughDeviceConfiguration.InitWithDevice]
 //   - [IVZUSBPassthroughDeviceConfiguration.DebugDescription]
 //   - [IVZUSBPassthroughDeviceConfiguration.Description]
 //   - [IVZUSBPassthroughDeviceConfiguration.Hash]
+//   - [IVZUSBPassthroughDeviceConfiguration.Signature]
 //   - [IVZUSBPassthroughDeviceConfiguration.Superclass]
+//   - [IVZUSBPassthroughDeviceConfiguration.Uuid]
+//   - [IVZUSBPassthroughDeviceConfiguration.SetUuid]
 type IVZUSBPassthroughDeviceConfiguration interface {
 	objectivec.IObject
 
@@ -104,20 +110,25 @@ type IVZUSBPassthroughDeviceConfiguration interface {
 	Accessory() objectivec.IObject
 	IsDuplicateConfiguration(configuration objectivec.IObject) bool
 	MakeUSBDeviceWithVirtualMachine(machine objectivec.IObject) objectivec.IObject
-	Signature() foundation.NSData
-	Uuid() foundation.NSUUID
-	SetUuid(value foundation.NSUUID)
 	InitWithDevice(device objectivec.IObject) VZUSBPassthroughDeviceConfiguration
 	DebugDescription() string
 	Description() string
 	Hash() uint64
+	Signature() foundation.NSData
 	Superclass() objc.Class
+	Uuid() foundation.NSUUID
+	SetUuid(value foundation.NSUUID)
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // Init initializes the instance.
+// It returns a zero value when the private class is absent.
 func (v VZUSBPassthroughDeviceConfiguration) Init() VZUSBPassthroughDeviceConfiguration {
+	// The public class declares -init unavailable.
+	if objc.GetClass("_VZUSBPassthroughDeviceConfiguration") == 0 {
+		return VZUSBPassthroughDeviceConfiguration{}
+	}
 	rv := objc.SendIfResponds[VZUSBPassthroughDeviceConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
@@ -133,7 +144,12 @@ func (v VZUSBPassthroughDeviceConfiguration) Autorelease() VZUSBPassthroughDevic
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // NewVZUSBPassthroughDeviceConfiguration creates a new VZUSBPassthroughDeviceConfiguration instance.
+// It returns a zero value when the private class is absent.
 func NewVZUSBPassthroughDeviceConfiguration() VZUSBPassthroughDeviceConfiguration {
+	// The public class declares +new unavailable.
+	if objc.GetClass("_VZUSBPassthroughDeviceConfiguration") == 0 {
+		return VZUSBPassthroughDeviceConfiguration{}
+	}
 	class := getVZUSBPassthroughDeviceConfigurationClass()
 	rv := objc.SendIfResponds[VZUSBPassthroughDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv

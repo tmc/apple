@@ -58,11 +58,11 @@ func (vc VZIOUSBHostPassthroughDeviceClass) Alloc() VZIOUSBHostPassthroughDevice
 //
 //   - [VZIOUSBHostPassthroughDevice._processIOUSBHostDeviceMessageMessageArgumentVirtualMachine]
 //   - [VZIOUSBHostPassthroughDevice._releaseDevice]
+//   - [VZIOUSBHostPassthroughDevice.Signature]
+//   - [VZIOUSBHostPassthroughDevice.IoUSBHostDeviceConfiguration]
 //   - [VZIOUSBHostPassthroughDevice.Configuration]
 //   - [VZIOUSBHostPassthroughDevice.SetConfiguration]
-//   - [VZIOUSBHostPassthroughDevice.IoUSBHostDeviceConfiguration]
 //   - [VZIOUSBHostPassthroughDevice.IsPointingDevice]
-//   - [VZIOUSBHostPassthroughDevice.Signature]
 //   - [VZIOUSBHostPassthroughDevice.UsbController]
 //   - [VZIOUSBHostPassthroughDevice.SetUsbController]
 //   - [VZIOUSBHostPassthroughDevice.Uuid]
@@ -95,11 +95,11 @@ var _ IVZIOUSBHostPassthroughDevice = VZIOUSBHostPassthroughDevice{}
 //
 //   - [IVZIOUSBHostPassthroughDevice._processIOUSBHostDeviceMessageMessageArgumentVirtualMachine]
 //   - [IVZIOUSBHostPassthroughDevice._releaseDevice]
+//   - [IVZIOUSBHostPassthroughDevice.Signature]
+//   - [IVZIOUSBHostPassthroughDevice.IoUSBHostDeviceConfiguration]
 //   - [IVZIOUSBHostPassthroughDevice.Configuration]
 //   - [IVZIOUSBHostPassthroughDevice.SetConfiguration]
-//   - [IVZIOUSBHostPassthroughDevice.IoUSBHostDeviceConfiguration]
 //   - [IVZIOUSBHostPassthroughDevice.IsPointingDevice]
-//   - [IVZIOUSBHostPassthroughDevice.Signature]
 //   - [IVZIOUSBHostPassthroughDevice.UsbController]
 //   - [IVZIOUSBHostPassthroughDevice.SetUsbController]
 //   - [IVZIOUSBHostPassthroughDevice.Uuid]
@@ -117,11 +117,11 @@ type IVZIOUSBHostPassthroughDevice interface {
 
 	_processIOUSBHostDeviceMessageMessageArgumentVirtualMachine(message uint32, argument unsafe.Pointer, machine objectivec.IObject)
 	_releaseDevice()
+	Signature() objectivec.IObject
+	IoUSBHostDeviceConfiguration() IVZIOUSBHostPassthroughDeviceConfiguration
 	Configuration() IVZIOUSBHostPassthroughDeviceConfiguration
 	SetConfiguration(value IVZIOUSBHostPassthroughDeviceConfiguration)
-	IoUSBHostDeviceConfiguration() IVZIOUSBHostPassthroughDeviceConfiguration
 	IsPointingDevice() bool
-	Signature() objectivec.IObject
 	UsbController() publicapi.IVZUSBController
 	SetUsbController(value publicapi.IVZUSBController)
 	Uuid() foundation.NSUUID
@@ -165,7 +165,6 @@ func NewVZIOUSBHostPassthroughDeviceWithConfigurationError(configuration objecti
 	instance := getVZIOUSBHostPassthroughDeviceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZIOUSBHostPassthroughDevice{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -226,11 +225,16 @@ func (v VZIOUSBHostPassthroughDevice) Signature() objectivec.IObject {
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
+func (v VZIOUSBHostPassthroughDevice) IoUSBHostDeviceConfiguration() IVZIOUSBHostPassthroughDeviceConfiguration {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("ioUSBHostDeviceConfiguration"))
+	return VZIOUSBHostPassthroughDeviceConfigurationFromID(rv)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDevice) InitWithConfigurationError(configuration objectivec.IObject) (VZIOUSBHostPassthroughDevice, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZIOUSBHostPassthroughDevice), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZIOUSBHostPassthroughDeviceFromID(rv), nil
@@ -264,12 +268,6 @@ func (v VZIOUSBHostPassthroughDevice) Description() string {
 func (v VZIOUSBHostPassthroughDevice) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-func (v VZIOUSBHostPassthroughDevice) IoUSBHostDeviceConfiguration() IVZIOUSBHostPassthroughDeviceConfiguration {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("ioUSBHostDeviceConfiguration"))
-	return VZIOUSBHostPassthroughDeviceConfigurationFromID(objc.ID(rv))
 }
 
 // SPI: undocumented; may change or disappear between OS releases.

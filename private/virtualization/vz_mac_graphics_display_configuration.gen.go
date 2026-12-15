@@ -19,6 +19,12 @@ import (
 //
 // # Methods
 //
+//   - [VZMacGraphicsDisplayConfiguration._enableHDR]
+//   - [VZMacGraphicsDisplayConfiguration.EnableHDR]
+//   - [VZMacGraphicsDisplayConfiguration.CanEnableHDR]
+//   - [VZMacGraphicsDisplayConfiguration._setEnableHDR]
+//   - [VZMacGraphicsDisplayConfiguration.SetEnableHDR]
+//   - [VZMacGraphicsDisplayConfiguration.CanSetEnableHDR]
 //   - [VZMacGraphicsDisplayConfiguration._setConnectionType]
 //   - [VZMacGraphicsDisplayConfiguration.SetConnectionType]
 //   - [VZMacGraphicsDisplayConfiguration.CanSetConnectionType]
@@ -46,6 +52,50 @@ type VZMacGraphicsDisplayConfiguration struct {
 
 var _ publicapi.IVZMacGraphicsDisplayConfiguration = VZMacGraphicsDisplayConfiguration{}
 
+func (v VZMacGraphicsDisplayConfiguration) _enableHDR() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_enableHDR"))
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// EnableHDR is an exported wrapper for the private method _enableHDR.
+func (v VZMacGraphicsDisplayConfiguration) EnableHDR() (bool, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_enableHDR")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_enableHDR"}
+		return false, err
+	}
+	return v._enableHDR(), nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanEnableHDR reports whether the receiver responds to the private selector _enableHDR.
+func (v VZMacGraphicsDisplayConfiguration) CanEnableHDR() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_enableHDR"))
+}
+func (v VZMacGraphicsDisplayConfiguration) _setEnableHDR(hdr bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setEnableHDR:"), hdr)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// SetEnableHDR is an exported wrapper for the private method _setEnableHDR.
+func (v VZMacGraphicsDisplayConfiguration) SetEnableHDR(hdr bool) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setEnableHDR:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_setEnableHDR:"}
+		return err
+	}
+	v._setEnableHDR(hdr)
+	return nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanSetEnableHDR reports whether the receiver responds to the private selector _setEnableHDR:.
+func (v VZMacGraphicsDisplayConfiguration) CanSetEnableHDR() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setEnableHDR:"))
+}
 func (v VZMacGraphicsDisplayConfiguration) _setConnectionType(type_ int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setConnectionType:"), type_)
 }

@@ -65,7 +65,8 @@ func (o VZPluginConnectionDelegateObject) InvalidateConnection() {
 type VZPluginConnectionDelegateConfig struct {
 
 	// Other Methods
-	InvalidateConnection func()
+	HandleConnectionError func(error_ objectivec.IObject)
+	InvalidateConnection  func()
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -83,6 +84,7 @@ type VZPluginConnectionDelegateConfig struct {
 // and can be passed directly to SetDelegate and similar methods.
 func NewVZPluginConnectionDelegate(config VZPluginConnectionDelegateConfig) VZPluginConnectionDelegateObject {
 	instance, err := delegateClassVZPluginConnectionDelegate.New(&config, []bool{
+		config.HandleConnectionError != nil,
 		config.InvalidateConnection != nil,
 	})
 	if err != nil {
@@ -95,6 +97,30 @@ func NewVZPluginConnectionDelegate(config VZPluginConnectionDelegateConfig) VZPl
 // [NewVZPluginConnectionDelegate]. Its methods are shared by every object and find the
 // object's [VZPluginConnectionDelegateConfig] with [objc.DelegateConfig].
 var delegateClassVZPluginConnectionDelegate = objc.NewDelegateClass("_VZPluginConnectionDelegate",
+	objc.DelegateMethod{
+		Selector: "handleConnectionError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*VZPluginConnectionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandleConnectionError == nil {
+				return
+			}
+			fn := _delegateConfig.HandleConnectionError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("_VZPluginConnectionDelegate", "handleConnectionError:")
+				}
+			}()
+			error_ := objectivec.ObjectFromID(error_ID)
+			fn(error_)
+			_delegateDone = true
+		},
+	},
 	objc.DelegateMethod{
 		Selector: "invalidateConnection",
 		Fn: func(self objc.ID, _cmd objc.SEL) {

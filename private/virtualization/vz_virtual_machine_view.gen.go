@@ -20,6 +20,12 @@ import (
 //
 // # Methods
 //
+//   - [VZVirtualMachineView._automaticallyRotatesContent]
+//   - [VZVirtualMachineView.AutomaticallyRotatesContent]
+//   - [VZVirtualMachineView.CanAutomaticallyRotatesContent]
+//   - [VZVirtualMachineView._setAutomaticallyRotatesContent]
+//   - [VZVirtualMachineView.SetAutomaticallyRotatesContent]
+//   - [VZVirtualMachineView.CanSetAutomaticallyRotatesContent]
 //   - [VZVirtualMachineView._grabMouseInput]
 //   - [VZVirtualMachineView.GrabMouseInput]
 //   - [VZVirtualMachineView.CanGrabMouseInput]
@@ -59,6 +65,50 @@ type VZVirtualMachineView struct {
 
 var _ publicapi.IVZVirtualMachineView = VZVirtualMachineView{}
 
+func (v VZVirtualMachineView) _automaticallyRotatesContent() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_automaticallyRotatesContent"))
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AutomaticallyRotatesContent is an exported wrapper for the private method _automaticallyRotatesContent.
+func (v VZVirtualMachineView) AutomaticallyRotatesContent() (bool, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_automaticallyRotatesContent")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_automaticallyRotatesContent"}
+		return false, err
+	}
+	return v._automaticallyRotatesContent(), nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanAutomaticallyRotatesContent reports whether the receiver responds to the private selector _automaticallyRotatesContent.
+func (v VZVirtualMachineView) CanAutomaticallyRotatesContent() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_automaticallyRotatesContent"))
+}
+func (v VZVirtualMachineView) _setAutomaticallyRotatesContent(content bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setAutomaticallyRotatesContent:"), content)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// SetAutomaticallyRotatesContent is an exported wrapper for the private method _setAutomaticallyRotatesContent.
+func (v VZVirtualMachineView) SetAutomaticallyRotatesContent(content bool) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setAutomaticallyRotatesContent:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_setAutomaticallyRotatesContent:"}
+		return err
+	}
+	v._setAutomaticallyRotatesContent(content)
+	return nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanSetAutomaticallyRotatesContent reports whether the receiver responds to the private selector _setAutomaticallyRotatesContent:.
+func (v VZVirtualMachineView) CanSetAutomaticallyRotatesContent() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setAutomaticallyRotatesContent:"))
+}
 func (v VZVirtualMachineView) _grabMouseInput() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_grabMouseInput"))
 	return rv

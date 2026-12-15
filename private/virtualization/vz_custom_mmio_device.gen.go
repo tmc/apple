@@ -54,6 +54,7 @@ func (vc VZCustomMMIODeviceClass) Alloc() VZCustomMMIODevice {
 //
 // # Methods
 //
+//   - [VZCustomMMIODevice.SharedInitializationWithDeviceQueueFromConfiguration]
 //   - [VZCustomMMIODevice.Delegate]
 //   - [VZCustomMMIODevice.SetDelegate]
 //   - [VZCustomMMIODevice.DeviceQueue]
@@ -61,7 +62,6 @@ func (vc VZCustomMMIODeviceClass) Alloc() VZCustomMMIODevice {
 //   - [VZCustomMMIODevice.GuestRAMRegions]
 //   - [VZCustomMMIODevice.PulseIRQ]
 //   - [VZCustomMMIODevice.SetIRQValue]
-//   - [VZCustomMMIODevice.SharedInitializationWithDeviceQueueFromConfiguration]
 type VZCustomMMIODevice struct {
 	objectivec.Object
 }
@@ -82,6 +82,7 @@ var _ IVZCustomMMIODevice = VZCustomMMIODevice{}
 //
 // # Methods
 //
+//   - [IVZCustomMMIODevice.SharedInitializationWithDeviceQueueFromConfiguration]
 //   - [IVZCustomMMIODevice.Delegate]
 //   - [IVZCustomMMIODevice.SetDelegate]
 //   - [IVZCustomMMIODevice.DeviceQueue]
@@ -89,12 +90,12 @@ var _ IVZCustomMMIODevice = VZCustomMMIODevice{}
 //   - [IVZCustomMMIODevice.GuestRAMRegions]
 //   - [IVZCustomMMIODevice.PulseIRQ]
 //   - [IVZCustomMMIODevice.SetIRQValue]
-//   - [IVZCustomMMIODevice.SharedInitializationWithDeviceQueueFromConfiguration]
 type IVZCustomMMIODevice interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	SharedInitializationWithDeviceQueueFromConfiguration(queue objectivec.IObject, configuration objectivec.IObject)
 	Delegate() unsafe.Pointer
 	SetDelegate(value unsafe.Pointer)
 	DeviceQueue() objectivec.Object
@@ -102,7 +103,6 @@ type IVZCustomMMIODevice interface {
 	GuestRAMRegions() objectivec.IObject
 	PulseIRQ(irq uint64)
 	SetIRQValue(irq uint64, value bool)
-	SharedInitializationWithDeviceQueueFromConfiguration(queue objectivec.IObject, configuration objectivec.IObject)
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -131,6 +131,11 @@ func NewVZCustomMMIODevice() VZCustomMMIODevice {
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
+func (v VZCustomMMIODevice) SharedInitializationWithDeviceQueueFromConfiguration(queue objectivec.IObject, configuration objectivec.IObject) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sharedInitializationWithDeviceQueue:fromConfiguration:"), queue, configuration)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODevice) GuestMemoryAtPhysicalAddressLength(address uint64, length uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("guestMemoryAtPhysicalAddress:length:"), address, length)
 	return objectivec.Object{ID: rv}
@@ -150,11 +155,6 @@ func (v VZCustomMMIODevice) PulseIRQ(irq uint64) {
 // SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODevice) SetIRQValue(irq uint64, value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setIRQ:value:"), irq, value)
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-func (v VZCustomMMIODevice) SharedInitializationWithDeviceQueueFromConfiguration(queue objectivec.IObject, configuration objectivec.IObject) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sharedInitializationWithDeviceQueue:fromConfiguration:"), queue, configuration)
 }
 
 // SPI: undocumented; may change or disappear between OS releases.

@@ -140,7 +140,6 @@ func NewVZDiskImageWithDescriptorError(descriptor objectivec.IObject) (VZDiskIma
 	instance := getVZDiskImageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZDiskImage{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -155,7 +154,6 @@ func NewVZDiskImageWithURLReadOnlyError(url foundation.NSURL, only bool) (VZDisk
 	instance := getVZDiskImageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZDiskImage{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -169,7 +167,6 @@ func (v VZDiskImage) InitWithDescriptorError(descriptor objectivec.IObject) (VZD
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZDiskImage), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZDiskImageFromID(rv), nil
@@ -181,7 +178,6 @@ func (v VZDiskImage) InitWithURLReadOnlyError(url foundation.NSURL, only bool) (
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZDiskImage), foundation.NSErrorFrom(errorPtr)
 	}
 	return VZDiskImageFromID(rv), nil

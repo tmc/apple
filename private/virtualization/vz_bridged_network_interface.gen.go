@@ -47,7 +47,6 @@ func (_VZBridgedNetworkInterfaceClass VZBridgedNetworkInterfaceClass) _interface
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VZBridgedNetworkInterfaceClass.class), objc.Sel("_interfaceWithIdentifier:error:"), identifier, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

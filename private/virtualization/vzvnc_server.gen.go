@@ -56,10 +56,10 @@ func (vc VZVNCServerClass) Alloc() VZVNCServer {
 //
 // # Methods
 //
-//   - [VZVNCServer.Delegate]
-//   - [VZVNCServer.SetDelegate]
 //   - [VZVNCServer.FramebufferDidUpdateGraphicsOrientation]
 //   - [VZVNCServer.FramebufferDidUpdateColorSpace]
+//   - [VZVNCServer.Delegate]
+//   - [VZVNCServer.SetDelegate]
 //   - [VZVNCServer.GraphicsDisplay]
 //   - [VZVNCServer.SetGraphicsDisplay]
 //   - [VZVNCServer.Port]
@@ -101,10 +101,10 @@ var _ IVZVNCServer = VZVNCServer{}
 //
 // # Methods
 //
-//   - [IVZVNCServer.Delegate]
-//   - [IVZVNCServer.SetDelegate]
 //   - [IVZVNCServer.FramebufferDidUpdateGraphicsOrientation]
 //   - [IVZVNCServer.FramebufferDidUpdateColorSpace]
+//   - [IVZVNCServer.Delegate]
+//   - [IVZVNCServer.SetDelegate]
 //   - [IVZVNCServer.GraphicsDisplay]
 //   - [IVZVNCServer.SetGraphicsDisplay]
 //   - [IVZVNCServer.Port]
@@ -131,10 +131,10 @@ type IVZVNCServer interface {
 
 	// Topic: Methods
 
-	Delegate() unsafe.Pointer
-	SetDelegate(value unsafe.Pointer)
 	FramebufferDidUpdateGraphicsOrientation(framebuffer objectivec.IObject, orientation int64)
 	FramebufferDidUpdateColorSpace(space objectivec.IObject)
+	Delegate() unsafe.Pointer
+	SetDelegate(value unsafe.Pointer)
 	GraphicsDisplay() publicapi.IVZGraphicsDisplay
 	SetGraphicsDisplay(value publicapi.IVZGraphicsDisplay)
 	Port() uint16

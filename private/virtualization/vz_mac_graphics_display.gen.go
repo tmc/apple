@@ -21,6 +21,9 @@ import (
 //
 // # Methods
 //
+//   - [VZMacGraphicsDisplay._isHDREnabled]
+//   - [VZMacGraphicsDisplay.IsHDREnabled]
+//   - [VZMacGraphicsDisplay.CanIsHDREnabled]
 //   - [VZMacGraphicsDisplay._connectionType]
 //   - [VZMacGraphicsDisplay.ConnectionType]
 //   - [VZMacGraphicsDisplay.CanConnectionType]
@@ -37,6 +40,28 @@ type VZMacGraphicsDisplay struct {
 
 var _ publicapi.IVZMacGraphicsDisplay = VZMacGraphicsDisplay{}
 
+func (v VZMacGraphicsDisplay) _isHDREnabled() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isHDREnabled"))
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// IsHDREnabled is an exported wrapper for the private method _isHDREnabled.
+func (v VZMacGraphicsDisplay) IsHDREnabled() (bool, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_isHDREnabled")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_isHDREnabled"}
+		return false, err
+	}
+	return v._isHDREnabled(), nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanIsHDREnabled reports whether the receiver responds to the private selector _isHDREnabled.
+func (v VZMacGraphicsDisplay) CanIsHDREnabled() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_isHDREnabled"))
+}
 func (v VZMacGraphicsDisplay) _connectionType() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("_connectionType"))
 	return rv
@@ -109,7 +134,6 @@ func (v VZMacGraphicsDisplay) InitWithConfigurationError(configuration objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.VZMacGraphicsDisplay{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return publicapi.VZMacGraphicsDisplayFromID(rv), nil
