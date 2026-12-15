@@ -32778,7 +32778,7 @@ var _vImageConvert_ARGB8888toARGB1555_ditheredErr error
 
 // TryVImageConvert_ARGB8888toARGB1555_dithered is like [VImageConvert_ARGB8888toARGB1555_dithered] but returns an error
 // instead of panicking if vImageConvert_ARGB8888toARGB1555_dithered is unavailable at run time.
-func TryVImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888toARGB1555_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888toARGB1555_dithered", "10.9", _vImageConvert_ARGB8888toARGB1555_ditheredErr)
 	}
@@ -32794,7 +32794,7 @@ func TryVImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VIma
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888toARGB1555_dithered(_:_:_:_:_:)
-func VImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888toARGB1555_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32922,7 +32922,7 @@ var _vImageConvert_ARGB8888toRGB565_ditheredErr error
 
 // TryVImageConvert_ARGB8888toRGB565_dithered is like [VImageConvert_ARGB8888toRGB565_dithered] but returns an error
 // instead of panicking if vImageConvert_ARGB8888toRGB565_dithered is unavailable at run time.
-func TryVImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888toRGB565_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888toRGB565_dithered", "10.9", _vImageConvert_ARGB8888toRGB565_ditheredErr)
 	}
@@ -32938,7 +32938,7 @@ func TryVImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888toRGB565_dithered(_:_:_:_:_:)
-func VImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888toRGB565_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33266,7 +33266,7 @@ var _vImageConvert_BGRA8888toRGB565_ditheredErr error
 
 // TryVImageConvert_BGRA8888toRGB565_dithered is like [VImageConvert_BGRA8888toRGB565_dithered] but returns an error
 // instead of panicking if vImageConvert_BGRA8888toRGB565_dithered is unavailable at run time.
-func TryVImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_BGRA8888toRGB565_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_BGRA8888toRGB565_dithered", "10.9", _vImageConvert_BGRA8888toRGB565_ditheredErr)
 	}
@@ -33282,7 +33282,7 @@ func TryVImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_BGRA8888toRGB565_dithered(_:_:_:_:_:)
-func VImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_BGRA8888toRGB565_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33579,12 +33579,12 @@ func VImageConvert_Fto16Q12(src *VImage_Buffer, dest *VImage_Buffer, flags VImag
 	return result
 }
 
-var _vImageConvert_Indexed1toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags uint) VImage_Error
+var _vImageConvert_Indexed1toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags VImage_Flags) VImage_Error
 var _vImageConvert_Indexed1toPlanar8Err error
 
 // TryVImageConvert_Indexed1toPlanar8 is like [VImageConvert_Indexed1toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Indexed1toPlanar8 is unavailable at run time.
-func TryVImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Indexed1toPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Indexed1toPlanar8", "10.9", _vImageConvert_Indexed1toPlanar8Err)
 	}
@@ -33599,7 +33599,7 @@ func TryVImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Indexed1toPlanar8(_:_:_:_:)
-func VImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags uint) VImage_Error {
+func VImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Indexed1toPlanar8(src, dest, colors, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33607,12 +33607,12 @@ func VImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, co
 	return result
 }
 
-var _vImageConvert_Indexed2toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags uint) VImage_Error
+var _vImageConvert_Indexed2toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags VImage_Flags) VImage_Error
 var _vImageConvert_Indexed2toPlanar8Err error
 
 // TryVImageConvert_Indexed2toPlanar8 is like [VImageConvert_Indexed2toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Indexed2toPlanar8 is unavailable at run time.
-func TryVImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Indexed2toPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Indexed2toPlanar8", "10.9", _vImageConvert_Indexed2toPlanar8Err)
 	}
@@ -33627,7 +33627,7 @@ func TryVImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Indexed2toPlanar8(_:_:_:_:)
-func VImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags uint) VImage_Error {
+func VImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Indexed2toPlanar8(src, dest, colors, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33635,12 +33635,12 @@ func VImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, co
 	return result
 }
 
-var _vImageConvert_Indexed4toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags uint) VImage_Error
+var _vImageConvert_Indexed4toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags VImage_Flags) VImage_Error
 var _vImageConvert_Indexed4toPlanar8Err error
 
 // TryVImageConvert_Indexed4toPlanar8 is like [VImageConvert_Indexed4toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Indexed4toPlanar8 is unavailable at run time.
-func TryVImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Indexed4toPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Indexed4toPlanar8", "10.9", _vImageConvert_Indexed4toPlanar8Err)
 	}
@@ -33655,7 +33655,7 @@ func TryVImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Indexed4toPlanar8(_:_:_:_:)
-func VImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags uint) VImage_Error {
+func VImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Indexed4toPlanar8(src, dest, colors, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33929,7 +33929,7 @@ var _vImageConvert_Planar1toPlanar8Err error
 
 // TryVImageConvert_Planar1toPlanar8 is like [VImageConvert_Planar1toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Planar1toPlanar8 is unavailable at run time.
-func TryVImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar1toPlanar8Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar1toPlanar8", "10.9", _vImageConvert_Planar1toPlanar8Err)
 	}
@@ -33945,7 +33945,7 @@ func TryVImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar1toPlanar8(_:_:_:)
-func VImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) VImage_Error {
+func VImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar1toPlanar8(src, dest, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33958,7 +33958,7 @@ var _vImageConvert_Planar2toPlanar8Err error
 
 // TryVImageConvert_Planar2toPlanar8 is like [VImageConvert_Planar2toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Planar2toPlanar8 is unavailable at run time.
-func TryVImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar2toPlanar8Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar2toPlanar8", "10.9", _vImageConvert_Planar2toPlanar8Err)
 	}
@@ -33974,7 +33974,7 @@ func TryVImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar2toPlanar8(_:_:_:)
-func VImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) VImage_Error {
+func VImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar2toPlanar8(src, dest, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33987,7 +33987,7 @@ var _vImageConvert_Planar4toPlanar8Err error
 
 // TryVImageConvert_Planar4toPlanar8 is like [VImageConvert_Planar4toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Planar4toPlanar8 is unavailable at run time.
-func TryVImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar4toPlanar8Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar4toPlanar8", "10.9", _vImageConvert_Planar4toPlanar8Err)
 	}
@@ -34003,7 +34003,7 @@ func TryVImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar4toPlanar8(_:_:_:)
-func VImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) VImage_Error {
+func VImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar4toPlanar8(src, dest, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34240,12 +34240,12 @@ func VImageConvert_Planar8toARGB8888(srcA *VImage_Buffer, srcR *VImage_Buffer, s
 	return result
 }
 
-var _vImageConvert_Planar8toIndexed1 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags uint) VImage_Error
+var _vImageConvert_Planar8toIndexed1 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags VImage_Flags) VImage_Error
 var _vImageConvert_Planar8toIndexed1Err error
 
 // TryVImageConvert_Planar8toIndexed1 is like [VImageConvert_Planar8toIndexed1] but returns an error
 // instead of panicking if vImageConvert_Planar8toIndexed1 is unavailable at run time.
-func TryVImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar8toIndexed1 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toIndexed1", "10.9", _vImageConvert_Planar8toIndexed1Err)
 	}
@@ -34260,7 +34260,7 @@ func TryVImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toIndexed1(_:_:_:_:_:_:)
-func VImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags uint) VImage_Error {
+func VImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toIndexed1(src, dest, tempBuffer, colors, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34268,12 +34268,12 @@ func VImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, te
 	return result
 }
 
-var _vImageConvert_Planar8toIndexed2 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags uint) VImage_Error
+var _vImageConvert_Planar8toIndexed2 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags VImage_Flags) VImage_Error
 var _vImageConvert_Planar8toIndexed2Err error
 
 // TryVImageConvert_Planar8toIndexed2 is like [VImageConvert_Planar8toIndexed2] but returns an error
 // instead of panicking if vImageConvert_Planar8toIndexed2 is unavailable at run time.
-func TryVImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar8toIndexed2 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toIndexed2", "10.9", _vImageConvert_Planar8toIndexed2Err)
 	}
@@ -34288,7 +34288,7 @@ func TryVImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toIndexed2(_:_:_:_:_:_:)
-func VImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags uint) VImage_Error {
+func VImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toIndexed2(src, dest, tempBuffer, colors, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34296,12 +34296,12 @@ func VImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, te
 	return result
 }
 
-var _vImageConvert_Planar8toIndexed4 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags uint) VImage_Error
+var _vImageConvert_Planar8toIndexed4 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags VImage_Flags) VImage_Error
 var _vImageConvert_Planar8toIndexed4Err error
 
 // TryVImageConvert_Planar8toIndexed4 is like [VImageConvert_Planar8toIndexed4] but returns an error
 // instead of panicking if vImageConvert_Planar8toIndexed4 is unavailable at run time.
-func TryVImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar8toIndexed4 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toIndexed4", "10.9", _vImageConvert_Planar8toIndexed4Err)
 	}
@@ -34316,7 +34316,7 @@ func TryVImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toIndexed4(_:_:_:_:_:_:)
-func VImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags uint) VImage_Error {
+func VImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toIndexed4(src, dest, tempBuffer, colors, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34329,7 +34329,7 @@ var _vImageConvert_Planar8toPlanar1Err error
 
 // TryVImageConvert_Planar8toPlanar1 is like [VImageConvert_Planar8toPlanar1] but returns an error
 // instead of panicking if vImageConvert_Planar8toPlanar1 is unavailable at run time.
-func TryVImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar8toPlanar1Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toPlanar1", "10.9", _vImageConvert_Planar8toPlanar1Err)
 	}
@@ -34345,7 +34345,7 @@ func TryVImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toPlanar1(_:_:_:_:_:)
-func VImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toPlanar1(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34387,7 +34387,7 @@ var _vImageConvert_Planar8toPlanar2Err error
 
 // TryVImageConvert_Planar8toPlanar2 is like [VImageConvert_Planar8toPlanar2] but returns an error
 // instead of panicking if vImageConvert_Planar8toPlanar2 is unavailable at run time.
-func TryVImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar8toPlanar2Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toPlanar2", "10.9", _vImageConvert_Planar8toPlanar2Err)
 	}
@@ -34403,7 +34403,7 @@ func TryVImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toPlanar2(_:_:_:_:_:)
-func VImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toPlanar2(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34416,7 +34416,7 @@ var _vImageConvert_Planar8toPlanar4Err error
 
 // TryVImageConvert_Planar8toPlanar4 is like [VImageConvert_Planar8toPlanar4] but returns an error
 // instead of panicking if vImageConvert_Planar8toPlanar4 is unavailable at run time.
-func TryVImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_Planar8toPlanar4Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toPlanar4", "10.9", _vImageConvert_Planar8toPlanar4Err)
 	}
@@ -34432,7 +34432,7 @@ func TryVImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toPlanar4(_:_:_:_:_:)
-func VImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toPlanar4(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35454,7 +35454,7 @@ var _vImageConvert_RGB888toRGB565_ditheredErr error
 
 // TryVImageConvert_RGB888toRGB565_dithered is like [VImageConvert_RGB888toRGB565_dithered] but returns an error
 // instead of panicking if vImageConvert_RGB888toRGB565_dithered is unavailable at run time.
-func TryVImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_RGB888toRGB565_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGB888toRGB565_dithered", "10.9", _vImageConvert_RGB888toRGB565_ditheredErr)
 	}
@@ -35470,7 +35470,7 @@ func TryVImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_B
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGB888toRGB565_dithered(_:_:_:_:_:)
-func VImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_RGB888toRGB565_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35712,7 +35712,7 @@ var _vImageConvert_RGBA8888toRGB565_ditheredErr error
 
 // TryVImageConvert_RGBA8888toRGB565_dithered is like [VImageConvert_RGBA8888toRGB565_dithered] but returns an error
 // instead of panicking if vImageConvert_RGBA8888toRGB565_dithered is unavailable at run time.
-func TryVImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_RGBA8888toRGB565_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGBA8888toRGB565_dithered", "10.9", _vImageConvert_RGBA8888toRGB565_ditheredErr)
 	}
@@ -35728,7 +35728,7 @@ func TryVImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGBA8888toRGB565_dithered(_:_:_:_:_:)
-func VImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_RGBA8888toRGB565_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35799,7 +35799,7 @@ var _vImageConvert_RGBA8888toRGBA5551_ditheredErr error
 
 // TryVImageConvert_RGBA8888toRGBA5551_dithered is like [VImageConvert_RGBA8888toRGBA5551_dithered] but returns an error
 // instead of panicking if vImageConvert_RGBA8888toRGBA5551_dithered is unavailable at run time.
-func TryVImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
+func TryVImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_RGBA8888toRGBA5551_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGBA8888toRGBA5551_dithered", "10.9", _vImageConvert_RGBA8888toRGBA5551_ditheredErr)
 	}
@@ -35815,7 +35815,7 @@ func TryVImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VIma
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGBA8888toRGBA5551_dithered(_:_:_:_:_:)
-func VImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
+func VImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_RGBA8888toRGBA5551_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)

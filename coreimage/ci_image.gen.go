@@ -4,7 +4,6 @@ package coreimage
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
@@ -351,7 +350,7 @@ type ICIImage interface {
 	// Initializes an image object with bitmap data.
 	InitWithBitmapDataBytesPerRowSizeFormatColorSpace(data foundation.NSData, bytesPerRow uintptr, size corefoundation.CGSize, format CIFormat, colorSpace coregraphics.CGColorSpaceRef) CIImage
 	// Initializes an image object with the specified bitmap image representation.
-	InitWithBitmapImageRep(bitmapImageRep unsafe.Pointer) CIImage
+	InitWithBitmapImageRep(bitmapImageRep objectivec.IObject) CIImage
 	// Initializes an image object based on pixels from an image provider object.
 	InitWithImageProviderSizeFormatColorSpaceOptions(provider objectivec.IObject, width uintptr, height uintptr, format CIFormat, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) CIImage
 	InitWithDepthData(data objectivec.IObject) CIImage
@@ -526,8 +525,12 @@ func NewCIImage() CIImage {
 	return rv
 }
 
-// Deprecated: use NewCIImage instead.
-var NewImage = NewCIImage
+// Deprecated: Use [NewCIImage] instead.
+//
+//go:fix inline
+func NewImage() CIImage {
+	return NewCIImage()
+}
 
 // Initializes an image object with bitmap data.
 //
@@ -558,8 +561,12 @@ func NewCIImageWithBitmapDataBytesPerRowSizeFormatColorSpace(data foundation.NSD
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithBitmapDataBytesPerRowSizeFormatColorSpace instead.
-var NewImageWithBitmapDataBytesPerRowSizeFormatColorSpace = NewCIImageWithBitmapDataBytesPerRowSizeFormatColorSpace
+// Deprecated: Use [NewCIImageWithBitmapDataBytesPerRowSizeFormatColorSpace] instead.
+//
+//go:fix inline
+func NewImageWithBitmapDataBytesPerRowSizeFormatColorSpace(data foundation.NSData, bytesPerRow uintptr, size corefoundation.CGSize, format CIFormat, colorSpace coregraphics.CGColorSpaceRef) CIImage {
+	return NewCIImageWithBitmapDataBytesPerRowSizeFormatColorSpace(data, bytesPerRow, size, format, colorSpace)
+}
 
 // Initializes an image object with the specified bitmap image representation.
 //
@@ -571,14 +578,18 @@ var NewImageWithBitmapDataBytesPerRowSizeFormatColorSpace = NewCIImageWithBitmap
 // initialized.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(bitmapImageRep:)
-func NewCIImageWithBitmapImageRep(bitmapImageRep unsafe.Pointer) CIImage {
+func NewCIImageWithBitmapImageRep(bitmapImageRep objectivec.IObject) CIImage {
 	instance := getCIImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBitmapImageRep:"), bitmapImageRep)
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithBitmapImageRep instead.
-var NewImageWithBitmapImageRep = NewCIImageWithBitmapImageRep
+// Deprecated: Use [NewCIImageWithBitmapImageRep] instead.
+//
+//go:fix inline
+func NewImageWithBitmapImageRep(bitmapImageRep objectivec.IObject) CIImage {
+	return NewCIImageWithBitmapImageRep(bitmapImageRep)
+}
 
 // Initializes an image object with a Quartz 2D image.
 //
@@ -599,8 +610,12 @@ func NewCIImageWithCGImage(image coregraphics.CGImageRef) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCGImage instead.
-var NewImageWithCGImage = NewCIImageWithCGImage
+// Deprecated: Use [NewCIImageWithCGImage] instead.
+//
+//go:fix inline
+func NewImageWithCGImage(image coregraphics.CGImageRef) CIImage {
+	return NewCIImageWithCGImage(image)
+}
 
 // Initializes an image object with a Quartz 2D image, using the specified
 // options.
@@ -624,8 +639,12 @@ func NewCIImageWithCGImageOptions(image coregraphics.CGImageRef, options foundat
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCGImageOptions instead.
-var NewImageWithCGImageOptions = NewCIImageWithCGImageOptions
+// Deprecated: Use [NewCIImageWithCGImageOptions] instead.
+//
+//go:fix inline
+func NewImageWithCGImageOptions(image coregraphics.CGImageRef, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithCGImageOptions(image, options)
+}
 
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(CGImageSource:index:options:)-2dium
 func NewCIImageWithCGImageSourceIndexOptions(source imageio.CGImageSourceRef, index int, dict foundation.INSDictionary) CIImage {
@@ -634,8 +653,12 @@ func NewCIImageWithCGImageSourceIndexOptions(source imageio.CGImageSourceRef, in
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCGImageSourceIndexOptions instead.
-var NewImageWithCGImageSourceIndexOptions = NewCIImageWithCGImageSourceIndexOptions
+// Deprecated: Use [NewCIImageWithCGImageSourceIndexOptions] instead.
+//
+//go:fix inline
+func NewImageWithCGImageSourceIndexOptions(source imageio.CGImageSourceRef, index int, dict foundation.INSDictionary) CIImage {
+	return NewCIImageWithCGImageSourceIndexOptions(source, index, dict)
+}
 
 // Initializes an image object from the contents supplied by a CGLayer object.
 //
@@ -656,8 +679,12 @@ func NewCIImageWithCGLayer(layer coregraphics.CGLayerRef) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCGLayer instead.
-var NewImageWithCGLayer = NewCIImageWithCGLayer
+// Deprecated: Use [NewCIImageWithCGLayer] instead.
+//
+//go:fix inline
+func NewImageWithCGLayer(layer coregraphics.CGLayerRef) CIImage {
+	return NewCIImageWithCGLayer(layer)
+}
 
 // Initializes an image object from the contents supplied by a CGLayer object,
 // using the specified options.
@@ -681,8 +708,12 @@ func NewCIImageWithCGLayerOptions(layer coregraphics.CGLayerRef, options foundat
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCGLayerOptions instead.
-var NewImageWithCGLayerOptions = NewCIImageWithCGLayerOptions
+// Deprecated: Use [NewCIImageWithCGLayerOptions] instead.
+//
+//go:fix inline
+func NewImageWithCGLayerOptions(layer coregraphics.CGLayerRef, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithCGLayerOptions(layer, options)
+}
 
 // Initializes an image object from the contents of a Core Video image buffer.
 //
@@ -712,8 +743,12 @@ func NewCIImageWithCVImageBuffer(imageBuffer corevideo.CVImageBufferRef) CIImage
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCVImageBuffer instead.
-var NewImageWithCVImageBuffer = NewCIImageWithCVImageBuffer
+// Deprecated: Use [NewCIImageWithCVImageBuffer] instead.
+//
+//go:fix inline
+func NewImageWithCVImageBuffer(imageBuffer corevideo.CVImageBufferRef) CIImage {
+	return NewCIImageWithCVImageBuffer(imageBuffer)
+}
 
 // Initializes an image object from the contents of a Core Video image buffer,
 // using the specified options.
@@ -748,8 +783,12 @@ func NewCIImageWithCVImageBufferOptions(imageBuffer corevideo.CVImageBufferRef, 
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCVImageBufferOptions instead.
-var NewImageWithCVImageBufferOptions = NewCIImageWithCVImageBufferOptions
+// Deprecated: Use [NewCIImageWithCVImageBufferOptions] instead.
+//
+//go:fix inline
+func NewImageWithCVImageBufferOptions(imageBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithCVImageBufferOptions(imageBuffer, options)
+}
 
 // Initializes an image object from the contents of a Core Video pixel buffer.
 //
@@ -766,8 +805,12 @@ func NewCIImageWithCVPixelBuffer(pixelBuffer corevideo.CVImageBufferRef) CIImage
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCVPixelBuffer instead.
-var NewImageWithCVPixelBuffer = NewCIImageWithCVPixelBuffer
+// Deprecated: Use [NewCIImageWithCVPixelBuffer] instead.
+//
+//go:fix inline
+func NewImageWithCVPixelBuffer(pixelBuffer corevideo.CVImageBufferRef) CIImage {
+	return NewCIImageWithCVPixelBuffer(pixelBuffer)
+}
 
 // Initializes an image object from the contents of a Core Video pixel buffer
 // using the specified options.
@@ -789,8 +832,12 @@ func NewCIImageWithCVPixelBufferOptions(pixelBuffer corevideo.CVImageBufferRef, 
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCVPixelBufferOptions instead.
-var NewImageWithCVPixelBufferOptions = NewCIImageWithCVPixelBufferOptions
+// Deprecated: Use [NewCIImageWithCVPixelBufferOptions] instead.
+//
+//go:fix inline
+func NewImageWithCVPixelBufferOptions(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithCVPixelBufferOptions(pixelBuffer, options)
+}
 
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(coder:)
 func NewCIImageWithCoder(coder foundation.INSCoder) CIImage {
@@ -799,8 +846,12 @@ func NewCIImageWithCoder(coder foundation.INSCoder) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithCoder instead.
-var NewImageWithCoder = NewCIImageWithCoder
+// Deprecated: Use [NewCIImageWithCoder] instead.
+//
+//go:fix inline
+func NewImageWithCoder(coder foundation.INSCoder) CIImage {
+	return NewCIImageWithCoder(coder)
+}
 
 // Initializes an image of infinite extent whose entire content is the
 // specified color.
@@ -818,8 +869,12 @@ func NewCIImageWithColor(color ICIColor) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithColor instead.
-var NewImageWithColor = NewCIImageWithColor
+// Deprecated: Use [NewCIImageWithColor] instead.
+//
+//go:fix inline
+func NewImageWithColor(color ICIColor) CIImage {
+	return NewCIImageWithColor(color)
+}
 
 // Initializes an image object by reading an image from a URL.
 //
@@ -837,8 +892,12 @@ func NewCIImageWithContentsOfURL(url foundation.NSURL) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithContentsOfURL instead.
-var NewImageWithContentsOfURL = NewCIImageWithContentsOfURL
+// Deprecated: Use [NewCIImageWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewImageWithContentsOfURL(url foundation.NSURL) CIImage {
+	return NewCIImageWithContentsOfURL(url)
+}
 
 // Initializes an image object by reading an image from a URL, using the
 // specified options.
@@ -859,8 +918,12 @@ func NewCIImageWithContentsOfURLOptions(url foundation.NSURL, options foundation
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithContentsOfURLOptions instead.
-var NewImageWithContentsOfURLOptions = NewCIImageWithContentsOfURLOptions
+// Deprecated: Use [NewCIImageWithContentsOfURLOptions] instead.
+//
+//go:fix inline
+func NewImageWithContentsOfURLOptions(url foundation.NSURL, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithContentsOfURLOptions(url, options)
+}
 
 // Initializes an image object with the supplied image data.
 //
@@ -878,8 +941,12 @@ func NewCIImageWithData(data foundation.NSData) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithData instead.
-var NewImageWithData = NewCIImageWithData
+// Deprecated: Use [NewCIImageWithData] instead.
+//
+//go:fix inline
+func NewImageWithData(data foundation.NSData) CIImage {
+	return NewCIImageWithData(data)
+}
 
 // Initializes an image object with the supplied image data, using the
 // specified options.
@@ -900,8 +967,12 @@ func NewCIImageWithDataOptions(data foundation.NSData, options foundation.INSDic
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithDataOptions instead.
-var NewImageWithDataOptions = NewCIImageWithDataOptions
+// Deprecated: Use [NewCIImageWithDataOptions] instead.
+//
+//go:fix inline
+func NewImageWithDataOptions(data foundation.NSData, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithDataOptions(data, options)
+}
 
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(depthData:)
 func NewCIImageWithDepthData(data objectivec.IObject) CIImage {
@@ -910,8 +981,12 @@ func NewCIImageWithDepthData(data objectivec.IObject) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithDepthData instead.
-var NewImageWithDepthData = NewCIImageWithDepthData
+// Deprecated: Use [NewCIImageWithDepthData] instead.
+//
+//go:fix inline
+func NewImageWithDepthData(data objectivec.IObject) CIImage {
+	return NewCIImageWithDepthData(data)
+}
 
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(depthData:options:)
 func NewCIImageWithDepthDataOptions(data objectivec.IObject, options foundation.INSDictionary) CIImage {
@@ -920,8 +995,12 @@ func NewCIImageWithDepthDataOptions(data objectivec.IObject, options foundation.
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithDepthDataOptions instead.
-var NewImageWithDepthDataOptions = NewCIImageWithDepthDataOptions
+// Deprecated: Use [NewCIImageWithDepthDataOptions] instead.
+//
+//go:fix inline
+func NewImageWithDepthDataOptions(data objectivec.IObject, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithDepthDataOptions(data, options)
+}
 
 // Initializes an image with the contents of an IOSurface.
 //
@@ -945,8 +1024,12 @@ func NewCIImageWithIOSurface(surface iosurface.IOSurfaceRef) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithIOSurface instead.
-var NewImageWithIOSurface = NewCIImageWithIOSurface
+// Deprecated: Use [NewCIImageWithIOSurface] instead.
+//
+//go:fix inline
+func NewImageWithIOSurface(surface iosurface.IOSurfaceRef) CIImage {
+	return NewCIImageWithIOSurface(surface)
+}
 
 // Initializes, using the specified options, an image with the contents of an
 // IOSurface.
@@ -966,8 +1049,12 @@ func NewCIImageWithIOSurfaceOptions(surface iosurface.IOSurfaceRef, options foun
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithIOSurfaceOptions instead.
-var NewImageWithIOSurfaceOptions = NewCIImageWithIOSurfaceOptions
+// Deprecated: Use [NewCIImageWithIOSurfaceOptions] instead.
+//
+//go:fix inline
+func NewImageWithIOSurfaceOptions(surface iosurface.IOSurfaceRef, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithIOSurfaceOptions(surface, options)
+}
 
 // Initializes, using the specified format and options, an image with the
 // contents of a specific data plane in an IOSurface.
@@ -992,8 +1079,12 @@ func NewCIImageWithIOSurfacePlaneFormatOptions(surface iosurface.IOSurfaceRef, p
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithIOSurfacePlaneFormatOptions instead.
-var NewImageWithIOSurfacePlaneFormatOptions = NewCIImageWithIOSurfacePlaneFormatOptions
+// Deprecated: Use [NewCIImageWithIOSurfacePlaneFormatOptions] instead.
+//
+//go:fix inline
+func NewImageWithIOSurfacePlaneFormatOptions(surface iosurface.IOSurfaceRef, plane uintptr, format CIFormat, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithIOSurfacePlaneFormatOptions(surface, plane, format, options)
+}
 
 // Initializes an image object with the specified UIKit image object.
 //
@@ -1006,8 +1097,12 @@ func NewCIImageWithImage(image objectivec.IObject) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithImage instead.
-var NewImageWithImage = NewCIImageWithImage
+// Deprecated: Use [NewCIImageWithImage] instead.
+//
+//go:fix inline
+func NewImageWithImage(image objectivec.IObject) CIImage {
+	return NewCIImageWithImage(image)
+}
 
 // Initializes an image object with the specified UIKit image object, using
 // the specified options.
@@ -1025,8 +1120,12 @@ func NewCIImageWithImageOptions(image objectivec.IObject, options foundation.INS
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithImageOptions instead.
-var NewImageWithImageOptions = NewCIImageWithImageOptions
+// Deprecated: Use [NewCIImageWithImageOptions] instead.
+//
+//go:fix inline
+func NewImageWithImageOptions(image objectivec.IObject, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithImageOptions(image, options)
+}
 
 // Initializes an image object based on pixels from an image provider object.
 //
@@ -1065,8 +1164,12 @@ func NewCIImageWithImageProviderSizeFormatColorSpaceOptions(provider objectivec.
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithImageProviderSizeFormatColorSpaceOptions instead.
-var NewImageWithImageProviderSizeFormatColorSpaceOptions = NewCIImageWithImageProviderSizeFormatColorSpaceOptions
+// Deprecated: Use [NewCIImageWithImageProviderSizeFormatColorSpaceOptions] instead.
+//
+//go:fix inline
+func NewImageWithImageProviderSizeFormatColorSpaceOptions(provider objectivec.IObject, width uintptr, height uintptr, format CIFormat, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithImageProviderSizeFormatColorSpaceOptions(provider, width, height, format, colorSpace, options)
+}
 
 // Initializes an image object with data supplied by a Metal texture.
 //
@@ -1094,8 +1197,12 @@ func NewCIImageWithMTLTextureOptions(texture metal.MTLTexture, options foundatio
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithMTLTextureOptions instead.
-var NewImageWithMTLTextureOptions = NewCIImageWithMTLTextureOptions
+// Deprecated: Use [NewCIImageWithMTLTextureOptions] instead.
+//
+//go:fix inline
+func NewImageWithMTLTextureOptions(texture metal.MTLTexture, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithMTLTextureOptions(texture, options)
+}
 
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(portaitEffectsMatte:)
 func NewCIImageWithPortaitEffectsMatte(matte objectivec.IObject) CIImage {
@@ -1104,8 +1211,12 @@ func NewCIImageWithPortaitEffectsMatte(matte objectivec.IObject) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithPortaitEffectsMatte instead.
-var NewImageWithPortaitEffectsMatte = NewCIImageWithPortaitEffectsMatte
+// Deprecated: Use [NewCIImageWithPortaitEffectsMatte] instead.
+//
+//go:fix inline
+func NewImageWithPortaitEffectsMatte(matte objectivec.IObject) CIImage {
+	return NewCIImageWithPortaitEffectsMatte(matte)
+}
 
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(portaitEffectsMatte:options:)
 func NewCIImageWithPortaitEffectsMatteOptions(matte objectivec.IObject, options foundation.INSDictionary) CIImage {
@@ -1114,8 +1225,12 @@ func NewCIImageWithPortaitEffectsMatteOptions(matte objectivec.IObject, options 
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithPortaitEffectsMatteOptions instead.
-var NewImageWithPortaitEffectsMatteOptions = NewCIImageWithPortaitEffectsMatteOptions
+// Deprecated: Use [NewCIImageWithPortaitEffectsMatteOptions] instead.
+//
+//go:fix inline
+func NewImageWithPortaitEffectsMatteOptions(matte objectivec.IObject, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithPortaitEffectsMatteOptions(matte, options)
+}
 
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(semanticSegmentationMatte:)
 func NewCIImageWithSemanticSegmentationMatte(matte objectivec.IObject) CIImage {
@@ -1124,8 +1239,12 @@ func NewCIImageWithSemanticSegmentationMatte(matte objectivec.IObject) CIImage {
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithSemanticSegmentationMatte instead.
-var NewImageWithSemanticSegmentationMatte = NewCIImageWithSemanticSegmentationMatte
+// Deprecated: Use [NewCIImageWithSemanticSegmentationMatte] instead.
+//
+//go:fix inline
+func NewImageWithSemanticSegmentationMatte(matte objectivec.IObject) CIImage {
+	return NewCIImageWithSemanticSegmentationMatte(matte)
+}
 
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(semanticSegmentationMatte:options:)
 func NewCIImageWithSemanticSegmentationMatteOptions(matte objectivec.IObject, options foundation.INSDictionary) CIImage {
@@ -1134,8 +1253,12 @@ func NewCIImageWithSemanticSegmentationMatteOptions(matte objectivec.IObject, op
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithSemanticSegmentationMatteOptions instead.
-var NewImageWithSemanticSegmentationMatteOptions = NewCIImageWithSemanticSegmentationMatteOptions
+// Deprecated: Use [NewCIImageWithSemanticSegmentationMatteOptions] instead.
+//
+//go:fix inline
+func NewImageWithSemanticSegmentationMatteOptions(matte objectivec.IObject, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithSemanticSegmentationMatteOptions(matte, options)
+}
 
 // Initializes an image object with data supplied by an OpenGL texture.
 //
@@ -1186,8 +1309,12 @@ func NewCIImageWithTextureSizeFlippedColorSpace(name uint32, size corefoundation
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithTextureSizeFlippedColorSpace instead.
-var NewImageWithTextureSizeFlippedColorSpace = NewCIImageWithTextureSizeFlippedColorSpace
+// Deprecated: Use [NewCIImageWithTextureSizeFlippedColorSpace] instead.
+//
+//go:fix inline
+func NewImageWithTextureSizeFlippedColorSpace(name uint32, size corefoundation.CGSize, flipped bool, colorSpace coregraphics.CGColorSpaceRef) CIImage {
+	return NewCIImageWithTextureSizeFlippedColorSpace(name, size, flipped, colorSpace)
+}
 
 // Initializes an image object with data supplied by an OpenGL texture.
 //
@@ -1233,8 +1360,12 @@ func NewCIImageWithTextureSizeFlippedOptions(name uint32, size corefoundation.CG
 	return CIImageFromID(rv)
 }
 
-// Deprecated: use NewCIImageWithTextureSizeFlippedOptions instead.
-var NewImageWithTextureSizeFlippedOptions = NewCIImageWithTextureSizeFlippedOptions
+// Deprecated: Use [NewCIImageWithTextureSizeFlippedOptions] instead.
+//
+//go:fix inline
+func NewImageWithTextureSizeFlippedOptions(name uint32, size corefoundation.CGSize, flipped bool, options foundation.INSDictionary) CIImage {
+	return NewCIImageWithTextureSizeFlippedOptions(name, size, flipped, options)
+}
 
 // Initializes an image object by reading an image from a URL.
 //
@@ -1387,7 +1518,7 @@ func (i CIImage) InitWithBitmapDataBytesPerRowSizeFormatColorSpace(data foundati
 // initialized.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/init(bitmapImageRep:)
-func (i CIImage) InitWithBitmapImageRep(bitmapImageRep unsafe.Pointer) CIImage {
+func (i CIImage) InitWithBitmapImageRep(bitmapImageRep objectivec.IObject) CIImage {
 	rv := objc.Send[CIImage](i.ID, objc.Sel("initWithBitmapImageRep:"), bitmapImageRep)
 	return rv
 }
@@ -2829,8 +2960,8 @@ func (i CIImage) Properties() foundation.INSDictionary {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIImage/url
 func (i CIImage) Url() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](i.ID, objc.Sel("url"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](i.ID, objc.Sel("url"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // The color space of the image.
