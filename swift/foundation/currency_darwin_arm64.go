@@ -60,25 +60,46 @@ func (v *Data) CopyBytes() ([]byte, error) {
 	defer value.Close()
 
 	arg := swiftgo.ValDirect(value)
-	start, err := v.lib.lib.CallScalar(planDataStartIndex, nil, false, arg)
-	if err != nil {
-		return nil, err
-	}
 	count, err := v.lib.lib.CallScalar(planDataCount, nil, false, arg)
 	if err != nil {
 		return nil, err
 	}
-	if start.R1 > math.MaxInt || count.R1 > math.MaxInt-start.R1 {
-		return nil, errors.New("foundation: invalid Data indices")
+	if count.R1 > math.MaxInt {
+		return nil, errors.New("foundation: invalid Data count")
 	}
+	if count.R1 == 0 {
+		return []byte{}, nil
+	}
+
 	b := make([]byte, count.R1)
-	for i := range b {
-		index := swiftgo.RawArg(swiftcall.Int(start.R1 + uintptr(i)))
-		element, err := v.lib.lib.CallScalar(planDataGetAt, nil, false, index, arg)
-		if err != nil {
-			return nil, err
-		}
-		b[i] = byte(element.R1)
+	bp, err := v.lib.bind(planCopyBytes)
+	if err != nil {
+		return nil, err
+	}
+	snap := &Data{lib: v.lib, val: value}
+	genMeta, genWT, err := v.lib.typeAndWitness(snap, "$s10Foundation12DataProtocolMp")
+	if err != nil {
+		return nil, err
+	}
+
+	var pin runtime.Pinner
+	pin.Pin(&b[0])
+	defer pin.Unpin()
+	bptr := uintptr(unsafe.Pointer(&b[0]))
+	args := [1]swiftcall.Arg{
+		{Lo: bptr, Hi: bptr + uintptr(len(b)), Kind: swiftcall.KindInt},
+	}
+
+	selfPtr, err := value.PointerFor(v.lib.lib)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(uintptr(selfPtr), 0, args[:], genMeta.Pointer(), genWT)
+	if err != nil {
+		return nil, err
+	}
+	if int(res.R1) != len(b) {
+		return nil, errors.New("foundation: short Data copy")
 	}
 	return b, nil
 }

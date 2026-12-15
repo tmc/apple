@@ -5,6 +5,7 @@ package foundation_test
 import (
 	"bytes"
 	"errors"
+	"fmt"
 	"testing"
 
 	"github.com/tmc/apple/swift/foundation"
@@ -96,4 +97,32 @@ func FuzzDataCopyBytes(f *testing.F) {
 			t.Fatalf("CopyBytes after Close = (%x, %v), want nil and ErrClosed", got, err)
 		}
 	})
+}
+
+func BenchmarkDataCopyBytes(b *testing.B) {
+	for _, size := range []int{16, 1024, 4096} {
+		b.Run(fmt.Sprintf("%dB", size), func(b *testing.B) {
+			src := make([]byte, size)
+			for i := range src {
+				src[i] = byte(i)
+			}
+			d, err := foundation.NewData(src)
+			if err != nil {
+				b.Fatal(err)
+			}
+			defer d.Close()
+
+			b.ReportAllocs()
+			b.ResetTimer()
+			for b.Loop() {
+				got, err := d.CopyBytes()
+				if err != nil {
+					b.Fatal(err)
+				}
+				if len(got) != size {
+					b.Fatalf("len = %d, want %d", len(got), size)
+				}
+			}
+		})
+	}
 }
