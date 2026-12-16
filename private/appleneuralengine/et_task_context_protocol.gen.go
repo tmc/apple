@@ -42,6 +42,9 @@ func ETTaskContextObjectFromID(id objc.ID) ETTaskContextObject {
 }
 
 func (o ETTaskContextObject) DoInferenceOnDataError(data objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("doInferenceOnData:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "doInferenceOnData:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("doInferenceOnData:error:"), data)
 	if err != nil {
 		return nil, err
@@ -53,6 +56,9 @@ func (o ETTaskContextObject) GetTensorNamed(named objectivec.IObject) objectivec
 	return objectivec.Object{ID: rv}
 }
 func (o ETTaskContextObject) SaveNetworkInplaceError(network objectivec.IObject, inplace bool) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("saveNetwork:inplace:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "saveNetwork:inplace:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("saveNetwork:inplace:error:"), network, inplace)
 	if err != nil {
 		return false, err
@@ -60,6 +66,9 @@ func (o ETTaskContextObject) SaveNetworkInplaceError(network objectivec.IObject,
 	return rv, nil
 }
 func (o ETTaskContextObject) SetTensorNamedWithValueError(named objectivec.IObject, value objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setTensorNamed:withValue:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setTensorNamed:withValue:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setTensorNamed:withValue:error:"), named, value)
 	if err != nil {
 		return false, err

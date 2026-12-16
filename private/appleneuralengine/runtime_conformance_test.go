@@ -174,9 +174,9 @@ func TestRuntimeCSymbols(t *testing.T) {
 		"ANEGetValidateNetworkSupportedVersion",
 		"ANEValidateNetworkCreate",
 		"ANEValidateNetworkCreateVMHost",
-		"ANEValidateNetworkCreateGenerateFailedGlobalIdentifier",
-		"ANEValidateMILNetworkOnHost",
-		"ANEValidateMLIRNetworkOnHost",
+		"ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier",
+		"ANECreateValidationResultForMILNetworkOnHost",
+		"ANECreateValidationResultForMLIRNetworkOnHost",
 		"_ANEDaemonInterface",
 		"_ANEDaemonInterfacePrivate",
 	}
@@ -208,29 +208,153 @@ func TestRuntimeCSymbols(t *testing.T) {
 		t.Errorf("ANEDaemonInterfacePrivate() returned nil interface")
 	}
 
-	dict, err := ANEValidateNetworkCreateGenerateFailedGlobalIdentifier(objectivec.Object{ID: objc.String("conformance-test")})
+	dict, err := ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier(objectivec.Object{ID: objc.String("conformance-test")})
 	if err != nil {
-		t.Errorf("ANEValidateNetworkCreateGenerateFailedGlobalIdentifier() error: %v", err)
+		t.Errorf("ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier() error: %v", err)
 	} else if dict == 0 {
-		t.Errorf("ANEValidateNetworkCreateGenerateFailedGlobalIdentifier() returned 0")
+		t.Errorf("ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier() returned 0")
 	} else {
 		objc.Send[struct{}](objc.ID(dict), objc.Sel("release"))
 	}
 }
 
+// TestRemovedMacOS26SymbolsAndSelectors verifies that C symbols and ObjC
+// selectors removed or renamed in macOS 27.2.1 report explicit unavailable
+// errors before dispatch, are not bound in generated files, and have their
+// macOS 27.2.1 replacements bound instead.
+func TestRemovedMacOS26SymbolsAndSelectors(t *testing.T) {
+	if frameworkHandle == 0 {
+		t.Fatal("AppleNeuralEngine framework handle is 0")
+	}
+
+	removedCSymbols := []string{
+		"ANEValidateNetworkCreateGenerateFailedGlobalIdentifier",
+		"ANEValidateMILNetworkOnHost",
+		"ANEValidateMLIRNetworkOnHost",
+	}
+	for _, sym := range removedCSymbols {
+		addr, err := SymbolAddress(sym)
+		if err == nil || addr != 0 {
+			t.Errorf("SymbolAddress(%q) = (%#x, %v), want (0, unavailable error)", sym, addr, err)
+		} else if !strings.Contains(err.Error(), "unavailable on this system") {
+			t.Errorf("SymbolAddress(%q) error = %q, want unavailable-on-this-system error", sym, err.Error())
+		}
+		var fn func()
+		if err := BindFunc(&fn, sym); err == nil {
+			t.Errorf("BindFunc(%q) = nil, want unavailable error", sym)
+		} else if !strings.Contains(err.Error(), "unavailable on this system") {
+			t.Errorf("BindFunc(%q) error = %q, want unavailable-on-this-system error", sym, err.Error())
+		}
+		if fn != nil {
+			t.Errorf("BindFunc(%q) unexpectedly populated function pointer", sym)
+		}
+	}
+
+	// Verify removed/renamed macOS 26.6.2 selectors are absent from the live
+	// runtime and no longer bound in generated files.
+	removedSelectors := []struct {
+		className  string
+		isClassSel bool
+		selector   string
+	}{
+		{"_ANECloneHelper", true, "cloneIfWritable:isEncryptedModel:cloneDirectory:"},
+		{"_ANEIOSurfaceObject", true, "objectWithIOSurfaceNoRetain:startOffset:"},
+		{"_ANEStrings", true, "trimmedModelPath:trimmedPath:"},
+		{"_ANEStrings", true, "vm_tmpBaseDirectory"},
+		{"_ANEModel", false, "initWithModelAtURL:sourceURL:UUID:key:identifierSource:cacheURLIdentifier:modelAttributes:standardizeURL:string_id:generateNewStringId:mpsConstants:"},
+		{"_ANEModel", false, "updateModelAttributes:state:programHandle:intermediateBufferHandle:queueDepth:"},
+		{"_ANEVirtualClient", false, "copyToIOSurface:length:ioSID:"},
+		{"_ANEVirtualClient", false, "copyToIOSurface:size:ioSID:"},
+		{"_ANEVirtualClient", false, "validateNetworkCreateMLIR:validation_params:"},
+		{"_ANEVirtualClient", true, "freeModelFileIOSurfaces:"},
+		{"_ANEVirtualClient", true, "getCFDictionaryFromIOSurface:dataLength:"},
+	}
+
+	forbid := make(map[string]bool, len(removedSelectors))
+	for _, s := range removedSelectors {
+		forbid[s.className+":"+s.selector] = true
+		cls := objc.GetClass(s.className)
+		if cls == 0 {
+			t.Errorf("class %s not found", s.className)
+			continue
+		}
+		sel := objectivec.SEL(objc.Sel(s.selector))
+		var m objectivec.Method
+		if s.isClassSel {
+			m = objectivec.Class_getClassMethod(cls, sel)
+		} else {
+			m = objectivec.Class_getInstanceMethod(cls, sel)
+		}
+		if m != 0 {
+			t.Errorf("expected removed macOS 26 selector [%s %s] to be absent on this host", s.className, s.selector)
+		}
+	}
+
+	wantBound := map[string]bool{
+		"_ANECloneHelper:cloneIfWritable:isEncryptedModel:cloneDirectory:useClone:":                                                                                                  false,
+		"_ANEStrings:trimmedModelPath:trimmedPathOut:":                                                                                                                               false,
+		"_ANEModel:initWithModelAtURL:sourceURL:UUID:key:identifierSource:cacheURLIdentifier:modelAttributes:standardizeURL:string_id:generateNewStringId:mpsConstants:externConstants:programHandle:intermediateBufferHandle:queueDepth:perfStatsMask:state:": false,
+		"_ANEModel:updateModelAttributes:state:programHandle:intermediateBufferHandle:queueDepth:numInputs:numOutputs:":                                                              false,
+		"_ANEVirtualClient:createIOSurfaceWithData:length:ioSID:":                                                                                                                    false,
+		"_ANEVirtualClient:createIOSurfaceWithData:size:ioSID:":                                                                                                                      false,
+		"_ANEVirtualClient:createValidationResultForNetworkCreateMLIR:validation_params:":                                                                                            false,
+		"_ANEVirtualClient:createCFDictionaryFromIOSurface:dataLength:":                                                                                                              false,
+	}
+
+	files, err := filepath.Glob("*.gen.go")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("Glob(*.gen.go): %v (count=%d)", err, len(files))
+	}
+	fset := token.NewFileSet()
+	for _, fpath := range files {
+		f, err := parser.ParseFile(fset, fpath, nil, 0)
+		if err != nil {
+			t.Fatalf("ParseFile(%s): %v", fpath, err)
+		}
+		var fileClass string
+		ast.Inspect(f, func(n ast.Node) bool {
+			call, ok := n.(*ast.CallExpr)
+			if !ok {
+				return true
+			}
+			if sel, ok := call.Fun.(*ast.SelectorExpr); ok && sel.Sel.Name == "GetClass" && len(call.Args) == 1 {
+				if lit, ok := call.Args[0].(*ast.BasicLit); ok && lit.Kind == token.STRING {
+					if cls, err := strconv.Unquote(lit.Value); err == nil {
+						fileClass = cls
+					}
+				}
+			}
+			if selName, ok := extractSelLit(call); ok {
+				key := fileClass + ":" + selName
+				if forbid[key] {
+					t.Errorf("%s:%d: removed macOS 26 selector %s is still bound", fpath, fset.Position(call.Pos()).Line, key)
+				}
+				if _, tracked := wantBound[key]; tracked {
+					wantBound[key] = true
+				}
+			}
+			return true
+		})
+	}
+	for key, found := range wantBound {
+		if !found {
+			t.Errorf("expected macOS 27 replacement selector %s to be bound", key)
+		}
+	}
+}
+
 // TestRuntimeSafetyFixes exercises S0/S1 runtime safety fixes directly.
 func TestRuntimeSafetyFixes(t *testing.T) {
-	// ModelWithMILTextWeightsOptionsPlistIsMILModel must not crash with
-	// NSInvalidArgumentException when the class selector is absent on macOS 26.6.2,
-	// and with nil inputs returns a zero object.
-	desc := GetANEInMemoryModelDescriptorClass().ModelWithMILTextWeightsOptionsPlistIsMILModel(
+	// NewANEInMemoryModelDescriptorWithNetworkTextWeightsOptionsPlistIsMILModel
+	// with nil inputs must return a zero object without crashing.
+	desc := NewANEInMemoryModelDescriptorWithNetworkTextWeightsOptionsPlistIsMILModel(
 		objectivec.Object{},
 		objectivec.Object{},
 		objectivec.Object{},
 		true,
 	)
 	if desc.GetID() != 0 {
-		t.Errorf("ModelWithMILTextWeightsOptionsPlistIsMILModel(nil, ...) = %#x, want 0", desc.GetID())
+		t.Errorf("NewANEInMemoryModelDescriptorWithNetworkTextWeightsOptionsPlistIsMILModel(nil, ...) = %#x, want 0", desc.GetID())
 	}
 
 	// ANEModelToken audit_token_t methods pass the 32-byte ANEAuditToken struct
@@ -244,21 +368,21 @@ func TestRuntimeSafetyFixes(t *testing.T) {
 	_ = tokClass.TokenWithAuditTokenModelIdentifierProcessIdentifier(zeroTok, objectivec.Object{}, 0)
 	_ = NewANEModelTokenWithAuditTokenModelIdentifierProcessIdentifier(zeroTok, objectivec.Object{}, 0)
 
-	// TrimmedModelPathTrimmedPath takes an NSURL* and an NSString** (^@) out-parameter.
+	// TrimmedModelPathTrimmedPathOut takes an NSURL* and an NSString** (^@) out-parameter.
 	// Passing nil must be rejected safely without crashing.
 	testURL := foundation.NewURLFileURLWithPath("/tmp/test/model.mil")
-	if ok := GetANEStringsClass().TrimmedModelPathTrimmedPath(testURL, nil); ok {
-		t.Errorf("TrimmedModelPathTrimmedPath(url, nil) = true, want false")
+	if ok := GetANEStringsClass().TrimmedModelPathTrimmedPathOut(testURL, nil); ok {
+		t.Errorf("TrimmedModelPathTrimmedPathOut(url, nil) = true, want false")
 	}
 	var trimmed objc.ID
-	ok := GetANEStringsClass().TrimmedModelPathTrimmedPath(testURL, &trimmed)
+	ok := GetANEStringsClass().TrimmedModelPathTrimmedPathOut(testURL, &trimmed)
 	if ok && trimmed == 0 {
-		t.Errorf("TrimmedModelPathTrimmedPath returned true with trimmed == 0")
+		t.Errorf("TrimmedModelPathTrimmedPathOut returned true with trimmed == 0")
 	}
 	if trimmed != 0 {
 		gotStr := foundation.NSStringFromID(trimmed).String()
 		if gotStr == "" {
-			t.Errorf("TrimmedModelPathTrimmedPath populated empty NSString")
+			t.Errorf("TrimmedModelPathTrimmedPathOut populated empty NSString")
 		}
 	}
 }

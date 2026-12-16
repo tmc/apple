@@ -123,7 +123,6 @@ func (a ANEProgramIOSurfacesMapper) MapIOSurfacesWithModelRequestCacheInferenceE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("mapIOSurfacesWithModel:request:cacheInference:error:"), model, request, inference, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -139,7 +138,6 @@ func (a ANEProgramIOSurfacesMapper) UnmapIOSurfacesWithModelRequestError(model o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unmapIOSurfacesWithModel:request:error:"), model, request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

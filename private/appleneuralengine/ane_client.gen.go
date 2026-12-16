@@ -89,6 +89,14 @@ func (ac ANEClientClass) Alloc() ANEClient {
 //   - [ANEClient.UnloadRealTimeModelOptionsQosError]
 //   - [ANEClient.UnmapIOSurfacesWithModelRequest]
 //   - [ANEClient.VirtualClient]
+//   - [ANEClient.CompiledModelExistsInCacheFor]
+//   - [ANEClient.CompiledModelExistsInCacheForLimitToCurrentProcess]
+//   - [ANEClient.MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
+//   - [ANEClient.SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
+//   - [ANEClient.UnmapMutableWeightsForModelAndProcedure]
+//   - [ANEClient.UpdateCachedModelLocationForModelTrackedByHashToAppGroupError]
+//   - [ANEClient.UpdatePurgeabilityLevelForModelTrackedByHashTo]
+//   - [ANEClient.UpdateSourcePathForModelTrackedByHashToError]
 //   - [ANEClient.InitWithRestrictedAccessAllowed]
 type ANEClient struct {
 	objectivec.Object
@@ -148,6 +156,14 @@ var _ IANEClient = ANEClient{}
 //   - [IANEClient.UnloadRealTimeModelOptionsQosError]
 //   - [IANEClient.UnmapIOSurfacesWithModelRequest]
 //   - [IANEClient.VirtualClient]
+//   - [IANEClient.CompiledModelExistsInCacheFor]
+//   - [IANEClient.CompiledModelExistsInCacheForLimitToCurrentProcess]
+//   - [IANEClient.MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
+//   - [IANEClient.SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
+//   - [IANEClient.UnmapMutableWeightsForModelAndProcedure]
+//   - [IANEClient.UpdateCachedModelLocationForModelTrackedByHashToAppGroupError]
+//   - [IANEClient.UpdatePurgeabilityLevelForModelTrackedByHashTo]
+//   - [IANEClient.UpdateSourcePathForModelTrackedByHashToError]
 //   - [IANEClient.InitWithRestrictedAccessAllowed]
 type IANEClient interface {
 	objectivec.IObject
@@ -196,6 +212,14 @@ type IANEClient interface {
 	UnloadRealTimeModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error)
 	UnmapIOSurfacesWithModelRequest(model objectivec.IObject, request objectivec.IObject)
 	VirtualClient() IANEVirtualClient
+	CompiledModelExistsInCacheFor(for_ objectivec.IObject) bool
+	CompiledModelExistsInCacheForLimitToCurrentProcess(for_ objectivec.IObject, process bool) bool
+	MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error)
+	SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error)
+	UnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool
+	UpdateCachedModelLocationForModelTrackedByHashToAppGroupError(hash objectivec.IObject, group objectivec.IObject) (bool, error)
+	UpdatePurgeabilityLevelForModelTrackedByHashTo(hash objectivec.IObject, to uint64)
+	UpdateSourcePathForModelTrackedByHashToError(hash objectivec.IObject, to objectivec.IObject) (bool, error)
 	InitWithRestrictedAccessAllowed(allowed bool) ANEClient
 }
 
@@ -232,7 +256,6 @@ func (a ANEClient) BuffersReadyWithModelInputBuffersOptionsQosError(model object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("buffersReadyWithModel:inputBuffers:options:qos:error:"), model, buffers, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -245,7 +268,6 @@ func (a ANEClient) CompileModelOptionsQosError(model objectivec.IObject, options
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("compileModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -274,7 +296,6 @@ func (a ANEClient) DoBuffersReadyWithModelInputBuffersOptionsQosError(model obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doBuffersReadyWithModel:inputBuffers:options:qos:error:"), model, buffers, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -287,7 +308,6 @@ func (a ANEClient) DoEnqueueSetsWithModelOutputSetOptionsQosError(model objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doEnqueueSetsWithModel:outputSet:options:qos:error:"), model, set, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -300,7 +320,6 @@ func (a ANEClient) DoEvaluateDirectWithModelOptionsRequestQosError(model objecti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doEvaluateDirectWithModel:options:request:qos:error:"), model, options, request, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -313,7 +332,6 @@ func (a ANEClient) DoLoadModelOptionsQosError(model objectivec.IObject, options 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doLoadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -326,7 +344,6 @@ func (a ANEClient) DoLoadModelNewInstanceOptionsModelInstParamsQosError(instance
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doLoadModelNewInstance:options:modelInstParams:qos:error:"), instance, options, params, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -339,7 +356,6 @@ func (a ANEClient) DoPrepareChainingWithModelOptionsChainingReqQosError(model ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doPrepareChainingWithModel:options:chainingReq:qos:error:"), model, options, req, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -352,7 +368,6 @@ func (a ANEClient) DoUnloadModelOptionsQosError(model objectivec.IObject, option
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doUnloadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -373,7 +388,6 @@ func (a ANEClient) EnqueueSetsWithModelOutputSetOptionsQosError(model objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("enqueueSetsWithModel:outputSet:options:qos:error:"), model, set, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -386,7 +400,6 @@ func (a ANEClient) EvaluateRealTimeWithModelOptionsRequestError(model objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("evaluateRealTimeWithModel:options:request:error:"), model, options, request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -399,7 +412,6 @@ func (a ANEClient) EvaluateWithModelOptionsRequestQosError(model objectivec.IObj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("evaluateWithModel:options:request:qos:error:"), model, options, request, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -424,7 +436,6 @@ func (a ANEClient) LoadModelOptionsQosError(model objectivec.IObject, options ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -437,7 +448,6 @@ func (a ANEClient) LoadModelNewInstanceOptionsModelInstParamsQosError(instance o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadModelNewInstance:options:modelInstParams:qos:error:"), instance, options, params, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -450,7 +460,6 @@ func (a ANEClient) LoadRealTimeModelOptionsQosError(model objectivec.IObject, op
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadRealTimeModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -463,7 +472,6 @@ func (a ANEClient) MapIOSurfacesWithModelRequestCacheInferenceError(model object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("mapIOSurfacesWithModel:request:cacheInference:error:"), model, request, inference, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -476,7 +484,6 @@ func (a ANEClient) PrepareChainingWithModelOptionsChainingReqQosError(model obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("prepareChainingWithModel:options:chainingReq:qos:error:"), model, options, req, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -498,7 +505,6 @@ func (a ANEClient) SessionHintWithModelHintOptionsReportError(model objectivec.I
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("sessionHintWithModel:hint:options:report:error:"), model, hint, options, report, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -511,7 +517,6 @@ func (a ANEClient) UnloadModelOptionsQosError(model objectivec.IObject, options 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unloadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -524,7 +529,6 @@ func (a ANEClient) UnloadRealTimeModelOptionsQosError(model objectivec.IObject, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unloadRealTimeModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -535,6 +539,69 @@ func (a ANEClient) UnloadRealTimeModelOptionsQosError(model objectivec.IObject, 
 }
 func (a ANEClient) UnmapIOSurfacesWithModelRequest(model objectivec.IObject, request objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("unmapIOSurfacesWithModel:request:"), model, request)
+}
+func (a ANEClient) CompiledModelExistsInCacheFor(for_ objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("compiledModelExistsInCacheFor:"), for_)
+	return rv
+}
+func (a ANEClient) CompiledModelExistsInCacheForLimitToCurrentProcess(for_ objectivec.IObject, process bool) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("compiledModelExistsInCacheFor:limitToCurrentProcess:"), for_, process)
+	return rv
+}
+func (a ANEClient) MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error) {
+	var size uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("mapMutableWeightsForModel:andProcedure:mappedWeightsBuffer:size:error:"), model, procedure, buffer, unsafe.Pointer(&size), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, errors.New("mapMutableWeightsForModel:andProcedure:mappedWeightsBuffer:size:error: returned NO with nil NSError")
+	}
+	return size, nil
+}
+func (a ANEClient) SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("syncMutableWeightsForModel:andProcedure:fromOffset:withSize:error:"), model, procedure, offset, size, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("syncMutableWeightsForModel:andProcedure:fromOffset:withSize:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (a ANEClient) UnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unmapMutableWeightsForModel:andProcedure:"), model, procedure)
+	return rv
+}
+func (a ANEClient) UpdateCachedModelLocationForModelTrackedByHashToAppGroupError(hash objectivec.IObject, group objectivec.IObject) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("updateCachedModelLocationForModelTrackedByHash:toAppGroup:error:"), hash, group, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("updateCachedModelLocationForModelTrackedByHash:toAppGroup:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (a ANEClient) UpdatePurgeabilityLevelForModelTrackedByHashTo(hash objectivec.IObject, to uint64) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updatePurgeabilityLevelForModelTrackedByHash:to:"), hash, to)
+}
+func (a ANEClient) UpdateSourcePathForModelTrackedByHashToError(hash objectivec.IObject, to objectivec.IObject) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("updateSourcePathForModelTrackedByHash:to:error:"), hash, to, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("updateSourcePathForModelTrackedByHash:to:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
 }
 func (a ANEClient) InitWithRestrictedAccessAllowed(allowed bool) ANEClient {
 	rv := objc.SendIfResponds[ANEClient](a.ID, objc.Sel("initWithRestrictedAccessAllowed:"), allowed)

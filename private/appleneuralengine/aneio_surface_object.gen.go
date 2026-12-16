@@ -143,10 +143,6 @@ func (_ANEIOSurfaceObjectClass ANEIOSurfaceObjectClass) ObjectWithIOSurfaceStart
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEIOSurfaceObjectClass.class), objc.Sel("objectWithIOSurface:startOffset:"), iOSurface, offset)
 	return objectivec.Object{ID: rv}
 }
-func (_ANEIOSurfaceObjectClass ANEIOSurfaceObjectClass) ObjectWithIOSurfaceNoRetainStartOffset(retain iosurface.IOSurfaceRef, offset objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEIOSurfaceObjectClass.class), objc.Sel("objectWithIOSurfaceNoRetain:startOffset:"), retain, offset)
-	return objectivec.Object{ID: rv}
-}
 func (_ANEIOSurfaceObjectClass ANEIOSurfaceObjectClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_ANEIOSurfaceObjectClass.class), objc.Sel("supportsSecureCoding"))
 	return rv

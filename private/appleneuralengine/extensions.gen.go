@@ -120,7 +120,7 @@ func (a ANEVirtualClient) DoEvaluateWithModelLegacyOptionsRequestQosCompletionEv
 func (_ANEInMemoryModelDescriptorClass ANEInMemoryModelDescriptorClass) ModelWithMILTextWeightsOptionsPlistIsMILModel(mILText objectivec.IObject, weights objectivec.IObject, plist objectivec.IObject, isMILModel bool) objectivec.IObject {
 	sel := objc.Sel("modelWithMILText:weights:optionsPlist:isMILModel:")
 	if objc.RespondsToSelector(objc.ID(_ANEInMemoryModelDescriptorClass.class), sel) {
-		rv := objc.Send[objc.ID](objc.ID(_ANEInMemoryModelDescriptorClass.class), sel, mILText, weights, plist, isMILModel)
+		rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEInMemoryModelDescriptorClass.class), sel, mILText, weights, plist, isMILModel)
 		return objectivec.Object{ID: rv}
 	}
 	return NewANEInMemoryModelDescriptorWithNetworkTextWeightsOptionsPlistIsMILModel(mILText, weights, plist, isMILModel).Autorelease()

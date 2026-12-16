@@ -84,6 +84,8 @@ func (ac ANEInMemoryModelClass) Alloc() ANEInMemoryModel {
 //   - [ANEInMemoryModel.String_id]
 //   - [ANEInMemoryModel.UnloadWithQoSError]
 //   - [ANEInMemoryModel.UnmapIOSurfacesWithRequest]
+//   - [ANEInMemoryModel.PerFileHashes]
+//   - [ANEInMemoryModel.SetPerFileHashes]
 //   - [ANEInMemoryModel.InitWithDesctiptor]
 type ANEInMemoryModel struct {
 	objectivec.Object
@@ -138,6 +140,8 @@ var _ IANEInMemoryModel = ANEInMemoryModel{}
 //   - [IANEInMemoryModel.String_id]
 //   - [IANEInMemoryModel.UnloadWithQoSError]
 //   - [IANEInMemoryModel.UnmapIOSurfacesWithRequest]
+//   - [IANEInMemoryModel.PerFileHashes]
+//   - [IANEInMemoryModel.SetPerFileHashes]
 //   - [IANEInMemoryModel.InitWithDesctiptor]
 type IANEInMemoryModel interface {
 	objectivec.IObject
@@ -181,6 +185,8 @@ type IANEInMemoryModel interface {
 	String_id() uint64
 	UnloadWithQoSError(s uint32) (bool, error)
 	UnmapIOSurfacesWithRequest(request objectivec.IObject)
+	PerFileHashes() foundation.INSDictionary
+	SetPerFileHashes(value foundation.INSDictionary)
 	InitWithDesctiptor(desctiptor objectivec.IObject) ANEInMemoryModel
 }
 
@@ -213,7 +219,6 @@ func (a ANEInMemoryModel) CompileWithQoSOptionsError(s uint32, options objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("compileWithQoS:options:error:"), s, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -234,7 +239,6 @@ func (a ANEInMemoryModel) EvaluateWithQoSOptionsRequestError(s uint32, options o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("evaluateWithQoS:options:request:error:"), s, options, request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -247,7 +251,6 @@ func (a ANEInMemoryModel) LoadWithQoSOptionsError(s uint32, options objectivec.I
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadWithQoS:options:error:"), s, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -264,7 +267,6 @@ func (a ANEInMemoryModel) MapIOSurfacesWithRequestCacheInferenceError(request ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("mapIOSurfacesWithRequest:cacheInference:error:"), request, inference, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -284,7 +286,6 @@ func (a ANEInMemoryModel) UnloadWithQoSError(s uint32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unloadWithQoS:error:"), s, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -398,4 +399,11 @@ func (a ANEInMemoryModel) SetState(value uint64) {
 func (a ANEInMemoryModel) String_id() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("string_id"))
 	return rv
+}
+func (a ANEInMemoryModel) PerFileHashes() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("perFileHashes"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (a ANEInMemoryModel) SetPerFileHashes(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPerFileHashes:"), value)
 }

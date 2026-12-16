@@ -78,11 +78,19 @@ func NewANECloneHelper() ANECloneHelper {
 	return rv
 }
 
-func (_ANECloneHelperClass ANECloneHelperClass) CloneIfWritableIsEncryptedModelCloneDirectory(writable objectivec.IObject, model bool, directory objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANECloneHelperClass.class), objc.Sel("cloneIfWritable:isEncryptedModel:cloneDirectory:"), writable, model, directory)
-	return objectivec.Object{ID: rv}
-}
 func (_ANECloneHelperClass ANECloneHelperClass) ShouldSkipCloneForIsEncryptedModel(for_ objectivec.IObject, model bool) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_ANECloneHelperClass.class), objc.Sel("shouldSkipCloneFor:isEncryptedModel:"), for_, model)
+	return rv
+}
+func (_ANECloneHelperClass ANECloneHelperClass) BundleContainsSymlinkAtPath(path objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_ANECloneHelperClass.class), objc.Sel("bundleContainsSymlinkAtPath:"), path)
+	return rv
+}
+func (_ANECloneHelperClass ANECloneHelperClass) CloneIfWritableIsEncryptedModelCloneDirectoryUseClone(writable objectivec.IObject, model bool, directory objectivec.IObject, clone bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANECloneHelperClass.class), objc.Sel("cloneIfWritable:isEncryptedModel:cloneDirectory:useClone:"), writable, model, directory, clone)
+	return objectivec.Object{ID: rv}
+}
+func (_ANECloneHelperClass ANECloneHelperClass) StageInBundleFileConstantsForModelSrcDirDstDirCloneDirectory(model objectivec.IObject, dir objectivec.IObject, dir2 objectivec.IObject, directory objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_ANECloneHelperClass.class), objc.Sel("stageInBundleFileConstantsForModel:srcDir:dstDir:cloneDirectory:"), model, dir, dir2, directory)
 	return rv
 }
