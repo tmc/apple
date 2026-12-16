@@ -41,11 +41,12 @@ type Executor struct {
 	inDim  int
 	outDim int
 
-	tiles        []tile
-	prevOneHot   []int
-	touchedRows  []int
-	rowSeen      []bool
-	weightsReady bool
+	tiles         []tile
+	prevOneHot    []int
+	touchedRows   []int
+	rowSeen       []bool
+	weightsReady  bool
+	denseActDirty bool
 }
 
 type tile struct {
@@ -139,6 +140,8 @@ func (e *Executor) evalInto(dst, x, w []float32, collectMetrics bool) (EvalStats
 
 	var hwNS uint64
 	var metrics map[string]float64
+	e.denseActDirty = true
+	e.weightsReady = false
 	for i := range e.tiles {
 		tile := &e.tiles[i]
 		packInputTile(tile.inputPacked, x, w, e.batch, e.inDim, e.outDim, tile.outOffset, tile.outDim)
@@ -223,6 +226,7 @@ func (e *Executor) EvalCFHW(xCF []float32) (uint64, error) {
 func (e *Executor) evalCFLocked(xCF []float32, collectMetrics bool) (EvalStats, error) {
 	var hwNS uint64
 	var metrics map[string]float64
+	e.denseActDirty = true
 	for i := range e.tiles {
 		tile := &e.tiles[i]
 		stageChannelFirstActivations(tile.inputPacked, xCF, e.batch, e.inDim, tile.outDim)
@@ -328,6 +332,8 @@ func (e *Executor) PrimeWeightsIO(wIO []float32) error {
 			return err
 		}
 	}
+	resetPrevOneHot(e.prevOneHot)
+	e.denseActDirty = false
 	e.weightsReady = true
 	return nil
 }
@@ -414,6 +420,10 @@ func (e *Executor) evalOneHotIOInto(dst []float32, xs []int, collectMetrics bool
 		}
 	}
 
+	fullWrite := e.denseActDirty
+	if fullWrite {
+		resetPrevOneHot(e.prevOneHot)
+	}
 	rows := e.touchedOneHotRows(xs)
 	defer e.clearTouchedRows(rows)
 
@@ -421,9 +431,18 @@ func (e *Executor) evalOneHotIOInto(dst []float32, xs []int, collectMetrics bool
 	var metrics map[string]float64
 	for i := range e.tiles {
 		tile := &e.tiles[i]
+		if fullWrite {
+			clearTileActivations(tile, e.batch, e.inDim)
+		}
 		stageOneHotActivations(tile.inputPacked, e.prevOneHot, xs, e.batch, tile.outDim)
-		if err := writeTileRows(tile, rows); err != nil {
-			return EvalStats{}, fmt.Errorf("dynamic matmul: write one-hot tile %d: %w", i, err)
+		var writeErr error
+		if fullWrite {
+			writeErr = writeFullTileInput(tile)
+		} else {
+			writeErr = writeTileRows(tile, rows)
+		}
+		if writeErr != nil {
+			return EvalStats{}, fmt.Errorf("dynamic matmul: write one-hot tile %d: %w", i, writeErr)
 		}
 		evalStart := time.Now()
 		tileHW := uint64(0)
@@ -449,6 +468,7 @@ func (e *Executor) evalOneHotIOInto(dst []float32, xs []int, collectMetrics bool
 			hwNS += uint64(time.Since(evalStart).Nanoseconds())
 		}
 	}
+	e.denseActDirty = false
 	updatePrevOneHot(e.prevOneHot, xs)
 	return EvalStats{HWExecutionNS: hwNS, Metrics: metrics}, nil
 }
@@ -636,7 +656,16 @@ func primeTileWeights(tile *tile, wIO []float32, batch, inDim, fullOutDim int) {
 	rowWidth := batch + tile.outDim
 	for in := 0; in < inDim; in++ {
 		row := tile.inputPacked[in*rowWidth : (in+1)*rowWidth]
+		clear(row[:batch])
 		copy(row[batch:], wIO[in*fullOutDim+tile.outOffset:in*fullOutDim+tile.outOffset+tile.outDim])
+	}
+}
+
+func clearTileActivations(tile *tile, batch, inDim int) {
+	rowWidth := batch + tile.outDim
+	for in := 0; in < inDim; in++ {
+		row := tile.inputPacked[in*rowWidth : (in+1)*rowWidth]
+		clear(row[:batch])
 	}
 }
 
@@ -687,10 +716,14 @@ func initPrevOneHot(batch int) []int {
 	return prev
 }
 
-func updatePrevOneHot(prev []int, cur []int) {
+func resetPrevOneHot(prev []int) {
 	for i := range prev {
 		prev[i] = -1
 	}
+}
+
+func updatePrevOneHot(prev []int, cur []int) {
+	resetPrevOneHot(prev)
 	for i, x := range cur {
 		prev[i] = x
 	}
