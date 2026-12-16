@@ -121,8 +121,10 @@ func NewUpdateProgressHandlers() MLUpdateProgressHandlers {
 //
 // See: https://developer.apple.com/documentation/CoreML/MLUpdateProgressHandlers/init(forEvents:progressHandler:completionHandler:)
 func (u MLUpdateProgressHandlers) InitForEventsProgressHandlerCompletionHandler(interestedEvents MLUpdateProgressEvent, progressHandler MLUpdateContextHandler, completionHandler MLUpdateContextHandler) MLUpdateProgressHandlers {
-	_block1, _ := NewMLUpdateContextBlock(progressHandler)
-	_block2, _ := NewMLUpdateContextBlock(completionHandler)
+	_block1, _cleanup1 := NewMLUpdateContextBlock(progressHandler)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewMLUpdateContextBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[MLUpdateProgressHandlers](u.ID, objc.Sel("initForEvents:progressHandler:completionHandler:"), interestedEvents, _block1, _block2)
 	return rv
 }
