@@ -237,7 +237,8 @@ func NewModelAssetWithURLError(compiledModelURL foundation.NSURL) (MLModelAsset,
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/functionNames(completionHandler:)
 func (m MLModelAsset) FunctionNamesWithCompletionHandler(handler stringArrayErrorHandler) {
-	_block0, _ := NewstringArrayErrorBlock(handler)
+	_block0, _cleanup0 := NewstringArrayErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](m.ID, objc.Sel("functionNamesWithCompletionHandler:"), _block0)
 }
 
@@ -254,7 +255,8 @@ func (m MLModelAsset) FunctionNamesWithCompletionHandler(handler stringArrayErro
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/modelDescription(completionHandler:)
 func (m MLModelAsset) ModelDescriptionWithCompletionHandler(handler MLModelDescriptionErrorHandler) {
-	_block0, _ := NewMLModelDescriptionErrorBlock(handler)
+	_block0, _cleanup0 := NewMLModelDescriptionErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](m.ID, objc.Sel("modelDescriptionWithCompletionHandler:"), _block0)
 }
 
@@ -267,7 +269,8 @@ func (m MLModelAsset) ModelDescriptionWithCompletionHandler(handler MLModelDescr
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/modelDescription(ofFunctionNamed:completionHandler:)
 func (m MLModelAsset) ModelDescriptionOfFunctionNamedCompletionHandler(functionName string, handler MLModelDescriptionErrorHandler) {
-	_block1, _ := NewMLModelDescriptionErrorBlock(handler)
+	_block1, _cleanup1 := NewMLModelDescriptionErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](m.ID, objc.Sel("modelDescriptionOfFunctionNamed:completionHandler:"), objc.String(functionName), _block1)
 }
 

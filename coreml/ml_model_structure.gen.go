@@ -128,7 +128,8 @@ func NewModelStructure() MLModelStructure {
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructure-c.class/loadContentsOfURL:completionHandler:
 func (_MLModelStructureClass MLModelStructureClass) LoadContentsOfURLCompletionHandler(url foundation.NSURL, handler MLModelStructureErrorHandler) {
-	_block1, _ := NewMLModelStructureErrorBlock(handler)
+	_block1, _cleanup1 := NewMLModelStructureErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_MLModelStructureClass.class), objc.Sel("loadContentsOfURL:completionHandler:"), url, _block1)
 }
 
@@ -142,7 +143,8 @@ func (_MLModelStructureClass MLModelStructureClass) LoadContentsOfURLCompletionH
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructure-c.class/loadModelAsset:completionHandler:
 func (_MLModelStructureClass MLModelStructureClass) LoadModelAssetCompletionHandler(asset IMLModelAsset, handler MLModelStructureErrorHandler) {
-	_block1, _ := NewMLModelStructureErrorBlock(handler)
+	_block1, _cleanup1 := NewMLModelStructureErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_MLModelStructureClass.class), objc.Sel("loadModelAsset:completionHandler:"), asset, _block1)
 }
 
