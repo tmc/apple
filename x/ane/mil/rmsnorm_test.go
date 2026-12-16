@@ -19,17 +19,17 @@ func TestGenRMSNormValues(t *testing.T) {
 	c := openOrSkip(t)
 	defer c.Close()
 
-	const channels, spatial = 4, 2
+	const channels, spatial = 4, 4
 	const eps = 1e-6
 
 	weights := []float32{1, 2, 3, 4}
 	// Channel-first: x[c*spatial+s]. Column 0 varies by channel, column 1 is
-	// constant, so the two columns have different norms.
+	// constant. The last columns exercise epsilon and zero inputs.
 	input := []float32{
-		1, 1,
-		2, 1,
-		3, 1,
-		4, 1,
+		1, 1, 1.0 / 1024, 0,
+		2, 1, 1.0 / 1024, 0,
+		3, 1, 1.0 / 1024, 0,
+		4, 1, 1.0 / 1024, 0,
 	}
 
 	blob, err := mil.BuildWeightBlobV1(weights)
@@ -70,7 +70,7 @@ func TestGenRMSNormValues(t *testing.T) {
 
 	const tol = 0.01
 	for i := range want {
-		if d := math.Abs(float64(got[i] - want[i])); d > tol {
+		if d := math.Abs(float64(got[i] - want[i])); math.IsNaN(d) || d > tol {
 			t.Errorf("out[%d] = %v, want %v (diff %v)", i, got[i], want[i], d)
 		}
 	}

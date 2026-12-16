@@ -203,12 +203,10 @@ func float32ToFP16(f float32) uint16 {
 	}
 }
 
-// GenRMSNorm generates a MIL text for the overflow-safe 11-op RMSNorm decomposition.
+// GenRMSNorm generates an overflow-safe fp16 RMSNorm program.
 //
-// The 11-op sequence prevents fp16 overflow (values >256 cause CPU fallback):
-//
-//	abs → reduce_max → maximum(1e-6) → real_div → square → reduce_mean →
-//	add(eps) → sqrt → mul(safe_max) → real_div → mul(weight)
+// Divide x and sqrt(eps) by the same per-column scale before squaring.
+// This preserves the ratio x/sqrt(mean(x²)+eps) for small inputs too.
 //
 // The program takes a single fp16 tensor input [1, channels, 1, spatial] and produces
 // the same shape output. The weight vector is loaded from a BLOBFILE.
@@ -233,16 +231,16 @@ func GenRMSNorm(channels, spatial int, eps float64) string {
         bool kd = const()[name = string("kd"), val = bool(true)];
         tensor<fp16, [1, %d, 1, %d]> abs_x = abs(x = x)[name = string("abs")];
         tensor<fp16, [1, 1, 1, %d]> max_abs = reduce_max(axes = tensor<int32, [1]>([1]), keep_dims = kd, x = abs_x)[name = string("reduce_max")];
-        fp16 c_eps_floor = const()[name = string("c_eps_floor"), val = fp16(1e-6)];
+        fp16 c_eps_floor = const()[name = string("c_eps_floor"), val = fp16(%e)];
         tensor<fp16, [1, 1, 1, %d]> safe_max = maximum(x = max_abs, y = c_eps_floor)[name = string("safe_max")];
         tensor<fp16, [1, %d, 1, %d]> x_normed = real_div(x = x, y = safe_max)[name = string("norm_div")];
         tensor<fp16, [1, %d, 1, %d]> x_sq = square(x = x_normed)[name = string("square")];
         tensor<fp16, [1, 1, 1, %d]> mean_sq = reduce_mean(axes = tensor<int32, [1]>([1]), keep_dims = kd, x = x_sq)[name = string("reduce_mean")];
-        fp16 c_eps = const()[name = string("c_eps"), val = fp16(%e)];
+        tensor<fp16, [1, 1, 1, %d]> ratio = real_div(x = c_eps_floor, y = safe_max)[name = string("ratio")];
+        tensor<fp16, [1, 1, 1, %d]> c_eps = square(x = ratio)[name = string("scaled_eps")];
         tensor<fp16, [1, 1, 1, %d]> mean_sq_eps = add(x = mean_sq, y = c_eps)[name = string("add_eps")];
         tensor<fp16, [1, 1, 1, %d]> rms_normed = sqrt(x = mean_sq_eps)[name = string("sqrt")];
-        tensor<fp16, [1, 1, 1, %d]> rms = mul(x = rms_normed, y = safe_max)[name = string("mul_rescale")];
-        tensor<fp16, [1, %d, 1, %d]> x_div_rms = real_div(x = x, y = rms)[name = string("rms_div")];
+        tensor<fp16, [1, %d, 1, %d]> x_div_rms = real_div(x = x_normed, y = rms_normed)[name = string("rms_div")];
         tensor<fp16, [1, %d, 1, 1]> W = const()[name = string("W"), val = tensor<fp16, [1, %d, 1, 1]>(BLOBFILE(path = string("@model_path/weights/weight.bin"), offset = uint64(64)))];
         tensor<fp16, [1, %d, 1, %d]> y = mul(x = x_div_rms, y = W)[name = string("mul_weight")];
     } -> (y);
@@ -251,14 +249,14 @@ func GenRMSNorm(channels, spatial int, eps float64) string {
 		channels, spatial, // input shape
 		channels, spatial, // abs shape
 		spatial,           // reduce_max output
+		math.Sqrt(eps),    // epsilon in input units
 		spatial,           // safe_max
 		channels, spatial, // x_normed
 		channels, spatial, // x_sq
-		spatial,           // mean_sq
-		eps,               // eps value
+		spatial,          // mean_sq
+		spatial, spatial, // ratio, c_eps
 		spatial,           // mean_sq_eps
 		spatial,           // rms_normed (sqrt output)
-		spatial,           // rms (rescaled by safe_max)
 		channels, spatial, // x_div_rms
 		channels,          // weight shape
 		channels,          // weight shape (BLOBFILE)
