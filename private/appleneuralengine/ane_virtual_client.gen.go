@@ -319,6 +319,9 @@ type IANEVirtualClient interface {
 	TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithWithExistingIOSurface(path objectivec.IObject, uuid objectivec.IObject, path2 objectivec.IObject, with objectivec.IObject, iOSurface iosurface.IOSurfaceRef) bool
 	UnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool
 	InitWithSingletonAccess() ANEVirtualClient
+	CopyToIOSurfaceLengthIoSID(iOSurface objectivec.IObject, length uint64, sid *uint32) iosurface.IOSurfaceRef
+	CopyToIOSurfaceSizeIoSID(iOSurface string, size uint64, sid *uint32) iosurface.IOSurfaceRef
+	ValidateNetworkCreateMLIRValidation_params(mlir uint64, validation_params corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
 }
 
 // Init initializes the instance.

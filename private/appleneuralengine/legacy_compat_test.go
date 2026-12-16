@@ -79,4 +79,19 @@ func TestLegacyMacOS26CompatUnavailableBehavior(t *testing.T) {
 
 	// Ensure Location type remains exported.
 	var _ Location
+
+	// Ensure all 5 legacy v0.7.2 methods remain on IANEModel and IANEVirtualClient.
+	_ = IANEModel.InitWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURLString_idGenerateNewStringIdMpsConstants
+	_ = IANEModel.UpdateModelAttributesStateProgramHandleIntermediateBufferHandleQueueDepth
+	_ = IANEVirtualClient.CopyToIOSurfaceLengthIoSID
+	_ = IANEVirtualClient.CopyToIOSurfaceSizeIoSID
+	_ = IANEVirtualClient.ValidateNetworkCreateMLIRValidation_params
+
+	// Ensure CreateIOSurfaceWithWidth* preserves v0.7.2 int32 parameter types.
+	var _ func(ANEIOSurfaceObjectClass, int32, int32, int32) = func(c ANEIOSurfaceObjectClass, w, p, h int32) {
+		_ = c.CreateIOSurfaceWithWidthPixel_sizeHeight(w, p, h)
+	}
+	var _ func(ANEIOSurfaceObjectClass, int32, int32, int32, int32) = func(c ANEIOSurfaceObjectClass, w, p, h, b int32) {
+		_ = c.CreateIOSurfaceWithWidthPixel_sizeHeightBytesPerElement(w, p, h, b)
+	}
 }
