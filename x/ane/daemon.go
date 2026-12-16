@@ -177,6 +177,14 @@ func waitDaemonBool(op string, timeout time.Duration, done <-chan daemonBoolResu
 	}
 }
 
+func checkDaemonSelector(connID objc.ID, op, selName string) (objc.SEL, error) {
+	sel := objc.Sel(selName)
+	if !objc.RespondsToSelector(connID, sel) {
+		return 0, &ANEError{Op: op, Err: fmt.Errorf("selector %q not supported on this macOS version", selName)}
+	}
+	return sel, nil
+}
+
 // CompileModel requests the daemon to compile a model descriptor.
 func (d *DaemonClient) CompileModel(model objectivec.IObject, opts *DaemonOptions) error {
 	connID, releaseConn, err := d.acquireConn()
@@ -184,12 +192,16 @@ func (d *DaemonClient) CompileModel(model objectivec.IObject, opts *DaemonOption
 		return err
 	}
 	defer releaseConn()
+	sel, err := checkDaemonSelector(connID, "daemon-compile", "compileModel:sandboxExtension:options:qos:withReply:")
+	if err != nil {
+		return err
+	}
 	done := make(chan error, 1)
 	block := objc.NewBlock(func(_ objc.Block, ok bool, _ objc.ID, _ objc.ID, errID objc.ID) {
 		done <- daemonNSError("daemon-compile", ok, errID)
 	})
 	defer block.Release()
-	objc.Send[struct{}](connID, objc.Sel("compileModel:sandboxExtension:options:qos:withReply:"),
+	objc.Send[struct{}](connID, sel,
 		objcID(model), objc.ID(0), objc.ID(0), opts.qos(), objc.ID(block))
 	runtime.KeepAlive(d)
 	return waitDaemonError("daemon-compile", d.rpcTimeout(opts), done)
@@ -202,12 +214,16 @@ func (d *DaemonClient) LoadModel(model objectivec.IObject, opts *DaemonOptions) 
 		return err
 	}
 	defer releaseConn()
+	sel, err := checkDaemonSelector(connID, "daemon-load", "loadModel:sandboxExtension:options:qos:withReply:")
+	if err != nil {
+		return err
+	}
 	done := make(chan error, 1)
 	block := objc.NewBlock(func(_ objc.Block, ok bool, _ objc.ID, _ uint64, _ uint64, _ int8, _ objc.ID, errID objc.ID) {
 		done <- daemonNSError("daemon-load", ok, errID)
 	})
 	defer block.Release()
-	objc.Send[struct{}](connID, objc.Sel("loadModel:sandboxExtension:options:qos:withReply:"),
+	objc.Send[struct{}](connID, sel,
 		objcID(model), objc.ID(0), objc.ID(0), opts.qos(), objc.ID(block))
 	runtime.KeepAlive(d)
 	return waitDaemonError("daemon-load", d.rpcTimeout(opts), done)
@@ -222,12 +238,16 @@ func (d *DaemonClient) CompiledModelExists(identifier objectivec.IObject) (bool,
 		return false, err
 	}
 	defer releaseConn()
+	sel, err := checkDaemonSelector(connID, "daemon-exists", "compiledModelExistsFor:withReply:")
+	if err != nil {
+		return false, err
+	}
 	done := make(chan daemonBoolResult, 1)
 	block := objc.NewBlock(func(_ objc.Block, exists bool, _ objc.ID, errID objc.ID) {
 		done <- daemonBoolReply("daemon-exists", exists, errID)
 	})
 	defer block.Release()
-	objc.Send[struct{}](connID, objc.Sel("compiledModelExistsFor:withReply:"),
+	objc.Send[struct{}](connID, sel,
 		objcID(identifier), objc.ID(block))
 	runtime.KeepAlive(d)
 	return waitDaemonBool("daemon-exists", d.rpcTimeout(nil), done)
@@ -242,13 +262,17 @@ func (d *DaemonClient) CompiledModelExistsHash(hash string) (bool, error) {
 		return false, err
 	}
 	defer releaseConn()
+	sel, err := checkDaemonSelector(connID, "daemon-exists-hash", "compiledModelExistsMatchingHash:withReply:")
+	if err != nil {
+		return false, err
+	}
 	nsHash := objc.String(hash)
 	done := make(chan daemonBoolResult, 1)
 	block := objc.NewBlock(func(_ objc.Block, exists bool, errID objc.ID) {
 		done <- daemonBoolReply("daemon-exists-hash", exists, errID)
 	})
 	defer block.Release()
-	objc.Send[struct{}](connID, objc.Sel("compiledModelExistsMatchingHash:withReply:"),
+	objc.Send[struct{}](connID, sel,
 		nsHash, objc.ID(block))
 	runtime.KeepAlive(d)
 	return waitDaemonBool("daemon-exists-hash", d.rpcTimeout(nil), done)
@@ -263,12 +287,16 @@ func (d *DaemonClient) PurgeModel(model objectivec.IObject) (bool, error) {
 		return false, err
 	}
 	defer releaseConn()
+	sel, err := checkDaemonSelector(connID, "daemon-purge", "purgeCompiledModel:withReply:")
+	if err != nil {
+		return false, err
+	}
 	done := make(chan daemonBoolResult, 1)
 	block := objc.NewBlock(func(_ objc.Block, ok bool, errID objc.ID) {
 		done <- daemonBoolReply("daemon-purge", ok, errID)
 	})
 	defer block.Release()
-	objc.Send[struct{}](connID, objc.Sel("purgeCompiledModel:withReply:"),
+	objc.Send[struct{}](connID, sel,
 		objcID(model), objc.ID(block))
 	runtime.KeepAlive(d)
 	return waitDaemonBool("daemon-purge", d.rpcTimeout(nil), done)
@@ -283,13 +311,17 @@ func (d *DaemonClient) PurgeModelHash(hash string) (bool, error) {
 		return false, err
 	}
 	defer releaseConn()
+	sel, err := checkDaemonSelector(connID, "daemon-purge-hash", "purgeCompiledModelMatchingHash:withReply:")
+	if err != nil {
+		return false, err
+	}
 	nsHash := objc.String(hash)
 	done := make(chan daemonBoolResult, 1)
 	block := objc.NewBlock(func(_ objc.Block, ok bool, errID objc.ID) {
 		done <- daemonBoolReply("daemon-purge-hash", ok, errID)
 	})
 	defer block.Release()
-	objc.Send[struct{}](connID, objc.Sel("purgeCompiledModelMatchingHash:withReply:"),
+	objc.Send[struct{}](connID, sel,
 		nsHash, objc.ID(block))
 	runtime.KeepAlive(d)
 	return waitDaemonBool("daemon-purge-hash", d.rpcTimeout(nil), done)
@@ -302,12 +334,16 @@ func (d *DaemonClient) UnloadModel(model objectivec.IObject, opts *DaemonOptions
 		return err
 	}
 	defer releaseConn()
+	sel, err := checkDaemonSelector(connID, "daemon-unload", "unloadModel:options:qos:withReply:")
+	if err != nil {
+		return err
+	}
 	done := make(chan error, 1)
 	block := objc.NewBlock(func(_ objc.Block, ok bool, errID objc.ID) {
 		done <- daemonNSError("daemon-unload", ok, errID)
 	})
 	defer block.Release()
-	objc.Send[struct{}](connID, objc.Sel("unloadModel:options:qos:withReply:"),
+	objc.Send[struct{}](connID, sel,
 		objcID(model), objc.ID(0), opts.qos(), objc.ID(block))
 	runtime.KeepAlive(d)
 	return waitDaemonError("daemon-unload", d.rpcTimeout(opts), done)
@@ -321,12 +357,16 @@ func (d *DaemonClient) PrepareChainingReq(model, chainingReq objectivec.IObject,
 		return err
 	}
 	defer releaseConn()
+	sel, err := checkDaemonSelector(connID, "daemon-prepare-chaining", "prepareChainingWithModel:options:chainingReq:qos:withReply:")
+	if err != nil {
+		return err
+	}
 	done := make(chan error, 1)
 	block := objc.NewBlock(func(_ objc.Block, ok bool, errID objc.ID) {
 		done <- daemonNSError("daemon-prepare-chaining", ok, errID)
 	})
 	defer block.Release()
-	objc.Send[struct{}](connID, objc.Sel("prepareChainingWithModel:options:chainingReq:qos:withReply:"),
+	objc.Send[struct{}](connID, sel,
 		objcID(model), objc.ID(0), objcID(chainingReq), opts.qos(), objc.ID(block))
 	runtime.KeepAlive(d)
 	return waitDaemonError("daemon-prepare-chaining", d.rpcTimeout(opts), done)

@@ -48,47 +48,55 @@ func probeModelDiags(id objc.ID, d *Diagnostics) {
 }
 
 func probeQueueDepth(id objc.ID) (depth int, ok bool) {
-	defer func() { recover() }()
-	rv := objc.Send[int8](id, objc.Sel("queueDepth"))
+	sel := objc.Sel("queueDepth")
+	if id == 0 || !objc.RespondsToSelector(id, sel) {
+		return 0, false
+	}
+	rv := objc.Send[int8](id, sel)
 	return int(rv), true
 }
 
 func probeProgramForEval(id objc.ID) objc.ID {
-	defer func() { recover() }()
-	return objc.Send[objc.ID](id, objc.Sel("program"))
+	sel := objc.Sel("program")
+	if id == 0 || !objc.RespondsToSelector(id, sel) {
+		return 0
+	}
+	return objc.Send[objc.ID](id, sel)
 }
 
 func probeProgramDiags(prog objc.ID, d *Diagnostics) {
-	func() {
-		defer func() { recover() }()
-		rv := objc.Send[int64](prog, objc.Sel("currentAsyncRequestsInFlight"))
-		d.AsyncRequestsInFlight = rv
+	if prog == 0 {
+		return
+	}
+	if sel := objc.Sel("currentAsyncRequestsInFlight"); objc.RespondsToSelector(prog, sel) {
+		d.AsyncRequestsInFlight = objc.Send[int64](prog, sel)
 		d.AsyncRequestsInFlightKnown = true
-	}()
-	func() {
-		defer func() { recover() }()
-		rv := objc.Send[int8](prog, objc.Sel("queueDepth"))
-		d.ProgramQueueDepth = int(rv)
+	}
+	if sel := objc.Sel("queueDepth"); objc.RespondsToSelector(prog, sel) {
+		d.ProgramQueueDepth = int(objc.Send[int8](prog, sel))
 		d.ProgramQueueDepthKnown = true
-	}()
-	func() {
-		defer func() { recover() }()
-		rv := objc.Send[uint64](prog, objc.Sel("programHandle"))
+	}
+	if sel := objc.Sel("programHandle"); objc.RespondsToSelector(prog, sel) {
+		rv := objc.Send[uint64](prog, sel)
 		if !d.ProgramHandleKnown {
 			d.ProgramHandle = rv
 			d.ProgramHandleKnown = true
 		}
-	}()
+	}
 }
 
 func probeProgramHandle(id objc.ID) (uint64, bool) {
-	defer func() { recover() }()
-	rv := objc.Send[uint64](id, objc.Sel("programHandle"))
-	return rv, true
+	sel := objc.Sel("programHandle")
+	if id == 0 || !objc.RespondsToSelector(id, sel) {
+		return 0, false
+	}
+	return objc.Send[uint64](id, sel), true
 }
 
 func probeModelState(id objc.ID) (uint64, bool) {
-	defer func() { recover() }()
-	rv := objc.Send[uint64](id, objc.Sel("state"))
-	return rv, true
+	sel := objc.Sel("state")
+	if id == 0 || !objc.RespondsToSelector(id, sel) {
+		return 0, false
+	}
+	return objc.Send[uint64](id, sel), true
 }

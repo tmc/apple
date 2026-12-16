@@ -3,6 +3,7 @@
 package e5rt
 
 import (
+	"errors"
 	"fmt"
 	"runtime"
 	"sync"
@@ -15,6 +16,9 @@ import (
 
 // FrameworkPath is the Espresso framework the e5rt_* symbols are exported from.
 const FrameworkPath = "/System/Library/PrivateFrameworks/Espresso.framework/Espresso"
+
+// ErrUnsupported is returned on platforms that do not have Espresso.
+var ErrUnsupported = errors.New("e5rt: unsupported platform")
 
 // Symbols lists the e5rt_* entry points this package resolves, in the order of
 // the five steps: compile, load, bind, dispatch. Each name has been observed to
