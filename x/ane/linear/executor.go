@@ -94,18 +94,17 @@ func (e *Executor) Close() {
 //
 // x and w use row-major layout.
 func (e *Executor) Linear(ctx context.Context, x, w []float32, batch, inDim, outDim int) ([]float32, error) {
-	out := make([]float32, batch*outDim)
-	_, err := e.LinearIntoWithStats(ctx, out, x, w, batch, inDim, outDim)
-	if err != nil {
-		return nil, err
-	}
+	out, _, err := e.LinearWithStats(ctx, x, w, batch, inDim, outDim)
 	return out, err
 }
 
 // LinearWithStats computes x*w^T and returns per-call execution stats.
 func (e *Executor) LinearWithStats(ctx context.Context, x, w []float32, batch, inDim, outDim int) ([]float32, CallStats, error) {
+	if err := e.checkInputs(ctx, x, w, batch, inDim, outDim); err != nil {
+		return nil, CallStats{}, err
+	}
 	out := make([]float32, batch*outDim)
-	st, err := e.LinearIntoWithStats(ctx, out, x, w, batch, inDim, outDim)
+	st, err := e.linearIntoWithStats(ctx, out, x, w, batch, inDim, outDim)
 	if err != nil {
 		return nil, st, err
 	}
@@ -116,26 +115,18 @@ func (e *Executor) LinearWithStats(ctx context.Context, x, w []float32, batch, i
 //
 // dst must have length batch*outDim and uses row-major layout.
 func (e *Executor) LinearIntoWithStats(ctx context.Context, dst, x, w []float32, batch, inDim, outDim int) (CallStats, error) {
-	var st CallStats
-	if e == nil {
-		return st, fmt.Errorf("linear executor is nil")
-	}
-	if err := ctxErr(ctx); err != nil {
-		return st, err
-	}
-	if batch <= 0 || inDim <= 0 || outDim <= 0 {
-		return st, fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
-	}
-	if len(x) != batch*inDim {
-		return st, fmt.Errorf("input length=%d want=%d", len(x), batch*inDim)
-	}
-	if len(w) != outDim*inDim {
-		return st, fmt.Errorf("weight length=%d want=%d", len(w), outDim*inDim)
+	if err := e.checkInputs(ctx, x, w, batch, inDim, outDim); err != nil {
+		return CallStats{}, err
 	}
 	if len(dst) != batch*outDim {
-		return st, fmt.Errorf("output length=%d want=%d", len(dst), batch*outDim)
+		return CallStats{}, fmt.Errorf("output length=%d want=%d", len(dst), batch*outDim)
 	}
 
+	return e.linearIntoWithStats(ctx, dst, x, w, batch, inDim, outDim)
+}
+
+func (e *Executor) linearIntoWithStats(ctx context.Context, dst, x, w []float32, batch, inDim, outDim int) (CallStats, error) {
+	var st CallStats
 	ck, compiled, err := e.kernelFor(w, batch, inDim, outDim)
 	if err != nil {
 		return st, err
@@ -160,8 +151,8 @@ func (e *Executor) Prepare(w []float32, batch, inDim, outDim int) error {
 	if e == nil {
 		return fmt.Errorf("linear executor is nil")
 	}
-	if batch <= 0 || inDim <= 0 || outDim <= 0 {
-		return fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
+	if err := checkShape(batch, inDim, outDim); err != nil {
+		return err
 	}
 	if len(w) != outDim*inDim {
 		return fmt.Errorf("weight length=%d want=%d", len(w), outDim*inDim)
@@ -296,4 +287,37 @@ func ctxErr(ctx context.Context) error {
 	default:
 		return nil
 	}
+}
+
+// checkShape checks the byte counts before computing any float32 slice length.
+func checkShape(batch, inDim, outDim int) error {
+	const limit = math.MaxInt / 4
+	if batch <= 0 || inDim <= 0 || outDim <= 0 ||
+		batch > limit/inDim || batch > limit/outDim || outDim > limit/inDim {
+		return fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
+	}
+	return nil
+}
+
+func (e *Executor) checkInputs(ctx context.Context, x, w []float32, batch, inDim, outDim int) error {
+	if e == nil {
+		return fmt.Errorf("linear executor is nil")
+	}
+	if err := ctxErr(ctx); err != nil {
+		return err
+	}
+	if err := checkShape(batch, inDim, outDim); err != nil {
+		return err
+	}
+	return checkLengths(x, w, batch, inDim, outDim, "weight")
+}
+
+func checkLengths(x, w []float32, batch, inDim, outDim int, weightName string) error {
+	if len(x) != batch*inDim {
+		return fmt.Errorf("input length=%d want=%d", len(x), batch*inDim)
+	}
+	if len(w) != outDim*inDim {
+		return fmt.Errorf("%s length=%d want=%d", weightName, len(w), outDim*inDim)
+	}
+	return nil
 }

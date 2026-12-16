@@ -3,6 +3,7 @@ package linear
 import (
 	"context"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"sync"
@@ -74,18 +75,17 @@ func (e *DynamicExecutor) Close() {
 
 // Linear computes x*w^T where x is [batch,inDim] and w is [outDim,inDim].
 func (e *DynamicExecutor) Linear(ctx context.Context, x, w []float32, batch, inDim, outDim int) ([]float32, error) {
-	out := make([]float32, batch*outDim)
-	_, err := e.LinearIntoWithStats(ctx, out, x, w, batch, inDim, outDim)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
+	out, _, err := e.LinearWithStats(ctx, x, w, batch, inDim, outDim)
+	return out, err
 }
 
 // LinearWithStats computes x*w^T and returns per-call execution stats.
 func (e *DynamicExecutor) LinearWithStats(ctx context.Context, x, w []float32, batch, inDim, outDim int) ([]float32, CallStats, error) {
+	if err := e.checkInputs(ctx, x, w, batch, inDim, outDim, "weight"); err != nil {
+		return nil, CallStats{}, err
+	}
 	out := make([]float32, batch*outDim)
-	st, err := e.LinearIntoWithStats(ctx, out, x, w, batch, inDim, outDim)
+	st, err := e.linearIOIntoWithStats(ctx, out, x, w, batch, inDim, outDim, true)
 	if err != nil {
 		return nil, st, err
 	}
@@ -94,24 +94,11 @@ func (e *DynamicExecutor) LinearWithStats(ctx context.Context, x, w []float32, b
 
 // LinearIntoWithStats computes x*w^T into dst and returns per-call execution stats.
 func (e *DynamicExecutor) LinearIntoWithStats(ctx context.Context, dst, x, w []float32, batch, inDim, outDim int) (CallStats, error) {
-	var st CallStats
-	if e == nil {
-		return st, fmt.Errorf("linear dynamic executor is nil")
-	}
-	if err := ctxErr(ctx); err != nil {
-		return st, err
-	}
-	if batch <= 0 || inDim <= 0 || outDim <= 0 {
-		return st, fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
-	}
-	if len(x) != batch*inDim {
-		return st, fmt.Errorf("input length=%d want=%d", len(x), batch*inDim)
-	}
-	if len(w) != outDim*inDim {
-		return st, fmt.Errorf("weight length=%d want=%d", len(w), outDim*inDim)
+	if err := e.checkInputs(ctx, x, w, batch, inDim, outDim, "weight"); err != nil {
+		return CallStats{}, err
 	}
 	if len(dst) != batch*outDim {
-		return st, fmt.Errorf("output length=%d want=%d", len(dst), batch*outDim)
+		return CallStats{}, fmt.Errorf("output length=%d want=%d", len(dst), batch*outDim)
 	}
 
 	return e.linearIOIntoWithStats(ctx, dst, x, w, batch, inDim, outDim, true)
@@ -122,20 +109,8 @@ func (e *DynamicExecutor) LinearIntoWithStats(ctx context.Context, dst, x, w []f
 // This is a fast path for callers that maintain the dynamic kernel's native
 // weight layout and want to avoid transposing [outDim,inDim] on every call.
 func (e *DynamicExecutor) LinearIOIntoWithStats(ctx context.Context, dst, x, wIO []float32, batch, inDim, outDim int) (CallStats, error) {
-	if e == nil {
-		return CallStats{}, fmt.Errorf("linear dynamic executor is nil")
-	}
-	if err := ctxErr(ctx); err != nil {
+	if err := e.checkInputs(ctx, x, wIO, batch, inDim, outDim, "io weight"); err != nil {
 		return CallStats{}, err
-	}
-	if batch <= 0 || inDim <= 0 || outDim <= 0 {
-		return CallStats{}, fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
-	}
-	if len(x) != batch*inDim {
-		return CallStats{}, fmt.Errorf("input length=%d want=%d", len(x), batch*inDim)
-	}
-	if len(wIO) != inDim*outDim {
-		return CallStats{}, fmt.Errorf("io weight length=%d want=%d", len(wIO), inDim*outDim)
 	}
 	if len(dst) != batch*outDim {
 		return CallStats{}, fmt.Errorf("output length=%d want=%d", len(dst), batch*outDim)
@@ -153,8 +128,8 @@ func (e *DynamicExecutor) LinearOneHotIOIntoWithStats(ctx context.Context, dst [
 	if err := ctxErr(ctx); err != nil {
 		return st, err
 	}
-	if batch <= 0 || inDim <= 0 || outDim <= 0 {
-		return st, fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
+	if err := checkDynamicShape(batch, inDim, outDim); err != nil {
+		return st, err
 	}
 	if len(xs) > batch {
 		return st, fmt.Errorf("one-hot batch len=%d want <= %d", len(xs), batch)
@@ -187,6 +162,9 @@ func (e *DynamicExecutor) PrimeWeightsIO(batch, inDim, outDim int, wIO []float32
 	if e == nil {
 		return fmt.Errorf("linear dynamic executor is nil")
 	}
+	if err := checkDynamicShape(batch, inDim, outDim); err != nil {
+		return err
+	}
 	if len(wIO) != inDim*outDim {
 		return fmt.Errorf("io weight length=%d want=%d", len(wIO), inDim*outDim)
 	}
@@ -208,6 +186,9 @@ func (e *DynamicExecutor) UpdateWeightsIORows(batch, inDim, outDim int, wIO []fl
 	if e == nil {
 		return fmt.Errorf("linear dynamic executor is nil")
 	}
+	if err := checkDynamicShape(batch, inDim, outDim); err != nil {
+		return err
+	}
 	if len(wIO) != inDim*outDim {
 		return fmt.Errorf("io weight length=%d want=%d", len(wIO), inDim*outDim)
 	}
@@ -226,22 +207,6 @@ func (e *DynamicExecutor) UpdateWeightsIORows(batch, inDim, outDim int, wIO []fl
 
 func (e *DynamicExecutor) linearIOIntoWithStats(ctx context.Context, dst, x, w []float32, batch, inDim, outDim int, transpose bool) (CallStats, error) {
 	var st CallStats
-	if e == nil {
-		return st, fmt.Errorf("linear dynamic executor is nil")
-	}
-	if err := ctxErr(ctx); err != nil {
-		return st, err
-	}
-	if batch <= 0 || inDim <= 0 || outDim <= 0 {
-		return st, fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
-	}
-	if len(x) != batch*inDim {
-		return st, fmt.Errorf("input length=%d want=%d", len(x), batch*inDim)
-	}
-	if len(dst) != batch*outDim {
-		return st, fmt.Errorf("output length=%d want=%d", len(dst), batch*outDim)
-	}
-
 	ck, compiled, err := e.kernelFor(batch, inDim, outDim)
 	if err != nil {
 		return st, err
@@ -272,8 +237,8 @@ func (e *DynamicExecutor) Prepare(batch, inDim, outDim int) error {
 	if e == nil {
 		return fmt.Errorf("linear dynamic executor is nil")
 	}
-	if batch <= 0 || inDim <= 0 || outDim <= 0 {
-		return fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
+	if err := checkDynamicShape(batch, inDim, outDim); err != nil {
+		return err
 	}
 	_, _, err := e.kernelFor(batch, inDim, outDim)
 	if err != nil {
@@ -339,4 +304,28 @@ func dynamicKernelKey(batch, inDim, outDim int) string {
 	b.WriteByte(':')
 	b.WriteString(strconv.Itoa(outDim))
 	return b.String()
+}
+
+func checkDynamicShape(batch, inDim, outDim int) error {
+	if err := checkShape(batch, inDim, outDim); err != nil {
+		return err
+	}
+	// Dynamic kernels pack the activations and weights into a single input.
+	if batch+outDim > (math.MaxInt/4)/inDim {
+		return fmt.Errorf("invalid shape: batch=%d inDim=%d outDim=%d", batch, inDim, outDim)
+	}
+	return nil
+}
+
+func (e *DynamicExecutor) checkInputs(ctx context.Context, x, w []float32, batch, inDim, outDim int, weightName string) error {
+	if e == nil {
+		return fmt.Errorf("linear dynamic executor is nil")
+	}
+	if err := ctxErr(ctx); err != nil {
+		return err
+	}
+	if err := checkDynamicShape(batch, inDim, outDim); err != nil {
+		return err
+	}
+	return checkLengths(x, w, batch, inDim, outDim, weightName)
 }
