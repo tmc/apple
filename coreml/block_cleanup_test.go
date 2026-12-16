@@ -41,6 +41,14 @@ func TestCoreMLNoDiscardedBlockCleanup(t *testing.T) {
 	}
 }
 
+// Use a separate allocation for each sentinel. The runtime may batch tiny
+// objects and delay all their cleanups while any one of them is still live.
+func newBlockSentinel(collected *atomic.Int64) *[32]byte {
+	s := new([32]byte)
+	runtime.AddCleanup(s, func(c *atomic.Int64) { c.Add(1) }, collected)
+	return s
+}
+
 func waitForCollected(count *atomic.Int64, want int64, timeout time.Duration) bool {
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
@@ -62,10 +70,9 @@ func TestBlockOwnershipFailingBeforeControl(t *testing.T) {
 
 	var cleanup func()
 	func() {
-		sentinel := new(int)
-		runtime.AddCleanup(sentinel, func(c *atomic.Int64) { c.Add(1) }, &collected)
+		sentinel := newBlockSentinel(&collected)
 		_, cleanup = coreml.NewMLModelErrorBlock(func(_ *coreml.MLModel, _ error) {
-			_ = *sentinel
+			runtime.KeepAlive(sentinel)
 		})
 	}()
 
@@ -108,14 +115,12 @@ func TestAsyncBlockOwnershipLifecycle(t *testing.T) {
 
 				loadCh := make(chan *coreml.MLModel, 1)
 				func() {
-					sentinel := new(int)
-					*sentinel = i
-					runtime.AddCleanup(sentinel, func(c *atomic.Int64) { c.Add(1) }, &collected)
+					sentinel := newBlockSentinel(&collected)
 					coreml.GetMLModelClass().LoadContentsOfURLConfigurationCompletionHandler(
 						*compiledURL,
 						cfg,
 						func(m *coreml.MLModel, err error) {
-							_ = *sentinel
+							runtime.KeepAlive(sentinel)
 							loadDoneCount.Add(1)
 							if err != nil {
 								loadCh <- nil
@@ -146,14 +151,12 @@ func TestAsyncBlockOwnershipLifecycle(t *testing.T) {
 
 				predCh := make(chan error, 1)
 				func() {
-					sentinel := new(int)
-					*sentinel = i + 100
-					runtime.AddCleanup(sentinel, func(c *atomic.Int64) { c.Add(1) }, &collected)
+					sentinel := newBlockSentinel(&collected)
 					model.PredictionFromFeaturesOptionsCompletionHandler(
 						inFP,
 						opts,
 						func(out coreml.MLFeatureProvider, err error) {
-							_ = *sentinel
+							runtime.KeepAlive(sentinel)
 							predictDoneCount.Add(1)
 							if out != nil && out.GetID() != 0 {
 								objc.Send[struct{}](out.GetID(), objc.Sel("release"))
@@ -200,13 +203,12 @@ func TestAsyncBlockOwnershipLifecycle(t *testing.T) {
 
 			done := make(chan error, 1)
 			func() {
-				sentinel := new(int)
-				runtime.AddCleanup(sentinel, func(c *atomic.Int64) { c.Add(1) }, &collected)
+				sentinel := newBlockSentinel(&collected)
 				coreml.GetMLModelClass().LoadContentsOfURLConfigurationCompletionHandler(
 					missingURL,
 					cfg,
 					func(m *coreml.MLModel, err error) {
-						_ = *sentinel
+						runtime.KeepAlive(sentinel)
 						if m != nil && m.ID != 0 {
 							m.Release()
 						}
@@ -233,14 +235,13 @@ func TestAsyncBlockOwnershipLifecycle(t *testing.T) {
 			batch, releaseBatch := makeTrainingBatch(t, 1)
 			defer releaseBatch()
 			func() {
-				sentinel := new(int)
-				runtime.AddCleanup(sentinel, func(c *atomic.Int64) { c.Add(1) }, &collected)
+				sentinel := newBlockSentinel(&collected)
 				_, err := coreml.GetMLUpdateTaskClass().UpdateTaskForModelAtURLTrainingDataConfigurationCompletionHandlerError(
 					missingURL,
 					batch,
 					cfg,
 					func(_ *coreml.MLUpdateContext) {
-						_ = *sentinel
+						runtime.KeepAlive(sentinel)
 					},
 				)
 				if err == nil {
@@ -297,8 +298,7 @@ func TestAsyncBlockOwnershipLifecycle(t *testing.T) {
 			var task coreml.MLUpdateTask
 			var err error
 			func() {
-				sentinel := new(int)
-				runtime.AddCleanup(sentinel, func(c *atomic.Int64) { c.Add(1) }, &collected)
+				sentinel := newBlockSentinel(&collected)
 				task, err = coreml.GetMLUpdateTaskClass().UpdateTaskForModelAtURLTrainingDataConfigurationCompletionHandlerError(
 					*compiledURL,
 					batch,
@@ -310,7 +310,7 @@ func TestAsyncBlockOwnershipLifecycle(t *testing.T) {
 						if ctx != nil && ctx.ID != 0 {
 							ctx.Release()
 						}
-						_ = *sentinel
+						runtime.KeepAlive(sentinel)
 						completions.Add(1)
 						once.Do(func() { close(done) })
 					},
