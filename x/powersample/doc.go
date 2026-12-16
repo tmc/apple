@@ -11,7 +11,11 @@
 //	r, err := m.Stop()
 //	fmt.Printf("GPU: %.2f J over %s\n", r.Energy.GPU, r.Duration)
 //
-// Start needs no privileges: it reads the SoC's cumulative energy
+// Use [OpenCounters] to require specific IOReport channels and avoid
+// privileged fallbacks. Start and Stop aggregate available channels, so
+// a zero in Report.Energy can also mean that a rail was unavailable.
+//
+// Start usually needs no privileges: it reads the SoC's cumulative energy
 // counters (the "Energy Model" group in the private libIOReport.dylib —
 // the same source powermetrics aggregates) directly. Where IOReport is
 // unavailable it falls back to running powermetrics, which requires

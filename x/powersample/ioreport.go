@@ -93,22 +93,31 @@ type iorMeter struct {
 	seenChannels int
 }
 
-func startIOReport(interval time.Duration) (*iorMeter, error) {
+func subscribeEnergy() (uintptr, cf.CFMutableDictionaryRef, error) {
 	if err := iorInit(); err != nil {
-		return nil, err
+		return 0, 0, err
 	}
 	group := cfstr("Energy Model")
 	defer cfRelease(uintptr(group))
 	channels := iorCopyChannelsInGroup(group, 0, 0, 0, 0)
 	if channels == 0 {
-		return nil, fmt.Errorf("no Energy Model channels (not Apple silicon?)")
+		return 0, 0, fmt.Errorf("no Energy Model channels (not Apple silicon?)")
 	}
 	defer cfRelease(uintptr(channels))
 	var subbed cf.CFMutableDictionaryRef
 	sub := iorCreateSubscription(0, channels, &subbed, 0, 0)
-	if sub == 0 {
+	if sub == 0 || subbed == 0 {
+		cfRelease(sub)
 		cfRelease(uintptr(subbed))
-		return nil, fmt.Errorf("IOReport subscription failed")
+		return 0, 0, fmt.Errorf("IOReport subscription failed")
+	}
+	return sub, subbed, nil
+}
+
+func startIOReport(interval time.Duration) (*iorMeter, error) {
+	sub, subbed, err := subscribeEnergy()
+	if err != nil {
+		return nil, err
 	}
 	first := iorCreateSamples(sub, subbed, 0)
 	if first == 0 {
@@ -222,15 +231,23 @@ func (m *iorMeter) stop() (*Report, error) {
 
 // toJoules converts a counter value with an IOReport unit label to joules.
 func toJoules(v int64, unit string) (float64, bool) {
+	scale := nanojoulesPerUnit(unit)
+	if scale == 0 {
+		return 0, false
+	}
+	return float64(v) / (1e9 / float64(scale)), true
+}
+
+func nanojoulesPerUnit(unit string) int64 {
 	switch unit {
 	case "mJ":
-		return float64(v) / 1e3, true
+		return 1e6
 	case "uJ", "µJ":
-		return float64(v) / 1e6, true
+		return 1e3
 	case "nJ":
-		return float64(v) / 1e9, true
+		return 1
 	}
-	return 0, false
+	return 0
 }
 
 func cfstr(s string) cf.CFStringRef {
