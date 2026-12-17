@@ -1,8 +1,10 @@
 package network
 
 import (
+	"sync"
 	"testing"
 	"time"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/dispatch"
@@ -28,6 +30,7 @@ func TestConnectionStateChangedHandlerExposesTypedError(t *testing.T) {
 	t.Cleanup(connection.Release)
 	t.Cleanup(func() { NWConnectionCancel(connection) })
 
+	var first sync.Once
 	errc := make(chan NWError, 1)
 	NWConnectionSetQueue(connection, dispatch.GetGlobalQueue(dispatch.QOSDefault))
 	NWConnectionSetStateChangedHandler(connection, func(state NWConnectionState, nwErr NWError) {
@@ -36,10 +39,11 @@ func TestConnectionStateChangedHandlerExposesTypedError(t *testing.T) {
 		}
 		switch state {
 		case NWConnectionStateWaiting, NWConnectionStateFailed:
-			select {
-			case errc <- nwErr:
-			default:
-			}
+			first.Do(func() {
+				// The error is borrowed for the duration of this callback.
+				nwErr.Retain()
+				errc <- nwErr
+			})
 		}
 	})
 
@@ -47,6 +51,7 @@ func TestConnectionStateChangedHandlerExposesTypedError(t *testing.T) {
 
 	select {
 	case nwErr := <-errc:
+		defer nwErr.Release()
 		if got := nwErr.Error(); got == "" {
 			t.Fatal("NWError.Error() returned empty string")
 		}
@@ -63,7 +68,7 @@ func TestConnectionStateChangedHandlerExposesTypedError(t *testing.T) {
 		if cfErr == 0 {
 			t.Fatal("NWError.CopyCFError() returned nil")
 		}
-		corefoundation.CFRelease(corefoundation.CFTypeRef(cfErr))
+		corefoundation.CFRelease(*(*corefoundation.CFTypeRef)(unsafe.Pointer(&cfErr)))
 	case <-time.After(5 * time.Second):
 		t.Fatal("timed out waiting for a real network error")
 	}
