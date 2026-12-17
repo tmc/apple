@@ -167,7 +167,6 @@ const (
 // context ID. Entries remain until the source's cancel handler runs.
 var sourceWorkMap sync.Map // id (uintptr) → *sourceHandlers
 var sourceWorkCounter atomic.Uint64
-var sourceContextMu sync.Mutex
 
 type sourceHandlers struct {
 	mu           sync.RWMutex
@@ -1183,7 +1182,8 @@ type Source struct {
 }
 
 // SourceFromHandle wraps a borrowed source handle. The caller retains
-// ownership; do not call Release on the borrowed wrapper.
+// ownership. Do not call Release on the borrowed wrapper.
+// Setting a handler replaces only that handler, preserving the owner's context.
 func SourceFromHandle(handle uintptr) Source {
 	return Source{source: dispatch_source_t(handle)}
 }
@@ -1208,49 +1208,39 @@ func SourceCreate(typ SourceType, handle, mask uintptr, queue Queue) Source {
 	return Source{source: dispatch_source_t(source), context: context}
 }
 
+// sourceHandlersFor returns the handlers of a source created by this
+// package, including when reached through a borrowed handle. A foreign
+// context can have the same value as one of our tokens.
 func sourceHandlersFor(s Source) *sourceHandlers {
-	handle := uintptr(s.source)
-	if handle == 0 {
+	if s.source == 0 {
 		return nil
 	}
-	if s.context != 0 {
-		if value, ok := sourceWorkMap.Load(s.context); ok {
-			h := value.(*sourceHandlers)
-			h.mu.RLock()
-			valid := h.handle == handle && !h.cancelled
-			h.mu.RUnlock()
-			if valid {
-				return h
-			}
-		}
-		// Managed source whose cancel handler already drained: do not recreate.
-		if _dispatch_source_testcancel(handle) != 0 {
-			return nil
+	ctx := s.context
+	if ctx == 0 {
+		ctx = _dispatch_get_context(uintptr(s.source))
+	}
+	if value, ok := sourceWorkMap.Load(ctx); ok {
+		h := value.(*sourceHandlers)
+		if h.handle == uintptr(s.source) {
+			return h
 		}
 	}
-	sourceContextMu.Lock()
-	defer sourceContextMu.Unlock()
-	if _dispatch_source_testcancel(handle) != 0 {
-		return nil
+	return nil
+}
+
+// The _f setters share the source's single context. For a foreign source,
+// let dispatch copy a block that carries just this handler instead.
+func (s Source) setBorrowedHandler(set func(uintptr, unsafe.Pointer), handler func()) {
+	if s.source == 0 || s.context != 0 || s.IsCancelled() {
+		return
 	}
-	context := _dispatch_get_context(handle)
-	if context != 0 {
-		if value, ok := sourceWorkMap.Load(context); ok {
-			h := value.(*sourceHandlers)
-			h.mu.RLock()
-			valid := h.handle == handle && !h.cancelled
-			h.mu.RUnlock()
-			if valid {
-				return h
-			}
-		}
+	if handler == nil {
+		set(s.Handle(), nil)
+		return
 	}
-	context = uintptr(sourceWorkCounter.Add(1))
-	h := &sourceHandlers{handle: handle}
-	sourceWorkMap.Store(context, h)
-	_dispatch_set_context(handle, context)
-	_dispatch_source_set_cancel_handler_f(handle, dispatchPtr(sharedCancelTrampoline))
-	return h
+	block := objc.NewBlock(func(_ objc.Block) { handler() })
+	defer block.Release()
+	set(s.Handle(), dispatchPtr(uintptr(block)))
 }
 
 // Activate marks the source as ready to receive events (macOS 10.12+).
@@ -1312,9 +1302,14 @@ func (s Source) MergeData(value uintptr) {
 func (s Source) SetEventHandler(handler func()) {
 	handlers := sourceHandlersFor(s)
 	if handlers == nil {
+		s.setBorrowedHandler(_dispatch_source_set_event_handler, handler)
 		return
 	}
 	handlers.mu.Lock()
+	if handlers.cancelled {
+		handlers.mu.Unlock()
+		return
+	}
 	handlers.event = handler
 	handlers.mu.Unlock()
 	_dispatch_source_set_event_handler_f(uintptr(s.source), dispatchPtr(sharedPersistentTrampoline))
@@ -1324,9 +1319,14 @@ func (s Source) SetEventHandler(handler func()) {
 func (s Source) SetCancelHandler(handler func()) {
 	handlers := sourceHandlersFor(s)
 	if handlers == nil {
+		s.setBorrowedHandler(_dispatch_source_set_cancel_handler, handler)
 		return
 	}
 	handlers.mu.Lock()
+	if handlers.cancelled {
+		handlers.mu.Unlock()
+		return
+	}
 	handlers.cancel = handler
 	handlers.mu.Unlock()
 }
@@ -1336,9 +1336,14 @@ func (s Source) SetCancelHandler(handler func()) {
 func (s Source) SetRegistrationHandler(handler func()) {
 	handlers := sourceHandlersFor(s)
 	if handlers == nil {
+		s.setBorrowedHandler(_dispatch_source_set_registration_handler, handler)
 		return
 	}
 	handlers.mu.Lock()
+	if handlers.cancelled {
+		handlers.mu.Unlock()
+		return
+	}
 	handlers.registration = handler
 	handlers.mu.Unlock()
 	_dispatch_source_set_registration_handler_f(uintptr(s.source), dispatchPtr(sharedRegistrationTrampoline))

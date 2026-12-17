@@ -11,6 +11,8 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/tmc/apple/objc"
 )
 
 func waitForSourceContextDeleted(t *testing.T, ctx uintptr) {
@@ -134,6 +136,88 @@ func TestSourceEventCancelAndRegistrationHandlers(t *testing.T) {
 	case <-cancel:
 	case <-time.After(5 * time.Second):
 		t.Fatal("timeout waiting for cancel handler")
+	}
+}
+
+func TestSourceBorrowedForeignPreservesOwner(t *testing.T) {
+	q := QueueCreate("com.appledocs.dispatch.test.foreign")
+	defer q.Release()
+
+	// Keep a Go token live to exercise the case where a foreign context
+	// happens to have the same value.
+	owner := SourceCreate(SourceTypeDataAdd, 0, 0, q)
+	owner.Activate()
+	defer func() {
+		owner.Cancel()
+		waitForSourceContextDeleted(t, owner.context)
+		owner.Release()
+	}()
+
+	for _, ctx := range []uintptr{0, 1 << 20, owner.context} {
+		raw := _dispatch_source_create(uintptr(SourceTypeDataAdd), 0, 0, q.Handle())
+		if raw == 0 {
+			t.Fatal("dispatch_source_create failed")
+		}
+		_dispatch_set_context(raw, ctx)
+		cancelled := make(chan struct{})
+		cancel := objc.NewBlock(func(_ objc.Block) { close(cancelled) })
+		_dispatch_source_set_cancel_handler(raw, dispatchPtr(uintptr(cancel)))
+		cancel.Release()
+
+		wait := func(ch <-chan struct{}, what string) {
+			t.Helper()
+			select {
+			case <-ch:
+			case <-time.After(5 * time.Second):
+				t.Errorf("context %#x: missing %s", ctx, what)
+			}
+		}
+		s := SourceFromHandle(raw)
+		registered := make(chan struct{})
+		event := make(chan struct{}, 1)
+		s.SetRegistrationHandler(func() { close(registered) })
+		s.SetEventHandler(func() { event <- struct{}{} })
+		s.Activate()
+		wait(registered, "registration")
+		s.MergeData(1)
+		wait(event, "event")
+		if got := _dispatch_get_context(raw); got != ctx {
+			t.Errorf("context changed from %#x to %#x", ctx, got)
+		}
+		s.Cancel()
+		wait(cancelled, "owner cancellation")
+		_dispatch_release(raw)
+	}
+}
+
+func TestSourceBorrowedCancel(t *testing.T) {
+	q := QueueCreate("com.appledocs.dispatch.test.borrowed-cancel")
+	defer q.Release()
+	for _, managed := range []bool{false, true} {
+		var owner Source
+		if managed {
+			owner = SourceCreate(SourceTypeDataAdd, 0, 0, q)
+		} else {
+			raw := _dispatch_source_create(uintptr(SourceTypeDataAdd), 0, 0, q.Handle())
+			owner = Source{source: dispatch_source_t(raw)}
+		}
+		if owner.Handle() == 0 {
+			t.Fatal("dispatch_source_create failed")
+		}
+		alias := SourceFromHandle(owner.Handle())
+		cancelled := make(chan struct{})
+		alias.SetCancelHandler(func() { close(cancelled) })
+		owner.Activate()
+		owner.Cancel()
+		select {
+		case <-cancelled:
+		case <-time.After(5 * time.Second):
+			t.Errorf("managed=%t: missing cancellation", managed)
+		}
+		if managed {
+			waitForSourceContextDeleted(t, owner.context)
+		}
+		owner.Release()
 	}
 }
 
