@@ -1,5 +1,43 @@
 # Release notes
 
+## v0.7.3
+
+### Dispatch, XPC, Network, and `x/xpctensor` Lifecycle Hardening
+
+- **`dispatch`:** Preserves foreign source context and cancellation via copied
+  blocks (D4) and waits for IO channel cleanup before closing descriptors in
+  tests (`IOStop` 20/20, `-short -race` PASS).
+- **`xpc`:** Accepts classic listener peers (X8), fixes inactive disposal, and
+  serializes activation and cancellation across `Session`, `Listener`, and
+  `Connection` (X5).
+- **`network`:** Borrows callback payload objects in `blocks.gen.go` (D9) and
+  retains borrowed callback errors across return in tests.
+- **`x/xpctensor`:** Tracks per-grant IDs, cleans up abandoned fetches, hardens
+  `Close`, and releases queues cleanly (I12–I14).
+
+### Core ML, Apple Neural Engine, and Power Sampling (`coreml`, `private/appleneuralengine`, `x/ane/*`, `x/coremlcompiler`, `x/powersample`)
+
+- **`coreml`:** Balances update handler blocks, releases caller block refs in
+  non-init async methods, and adds lifecycle, async, and block-cleanup tests.
+- **`private/appleneuralengine`:** Updates bindings for macOS 27.2.1 while
+  preserving `v0.7.2` legacy compatibility (including all 5 legacy methods on
+  `IANEModel` and `IANEVirtualClient`).
+- **`x/ane/*`, `x/coremlcompiler`, `examples/ane`:** Fixes mixed dense/one-hot
+  state in `x/ane/dynamicmatmul` and `x/ane/linear`, validates linear
+  dimensions before buffer allocation, preserves `RMSNorm` epsilon when
+  rescaling inputs in `x/ane/mil`, restores `!darwin` API parity and selector
+  guards, and adds layout, hybrid ANE–Metal decode, and reload probes.
+- **`x/powersample`:** Reads named IOReport counters directly without silent
+  fallback.
+
+### Notes for maintainers
+
+Verified with `GOWORK=off`: full `-race` replay across `dispatch`, `xpc`,
+`network`, and `x/xpctensor` (189/189 PASS, `CGO_ENABLED=0` PASS, `IOStop`
+20/20), `-short -race` across `coreml`, `private/appleneuralengine`,
+`x/ane/mil`, `x/coremlcompiler`, and `x/powersample`, and `linux/arm64`
+cross-builds for portable `x/ane/...` and `x/coremlcompiler` packages.
+
 ## v0.7.2
 
 ### WindowServer, Hotkeys, TCC, Accessibility, and HID (`private/*`, `carbon`, `x/*`)
