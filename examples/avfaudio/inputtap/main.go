@@ -33,6 +33,22 @@ import (
 	"github.com/tmc/apple/corefoundation"
 )
 
+// recordPeak keeps the largest magnitude since the last meter update.
+func recordPeak(bits *atomic.Uint32, samples []int16) {
+	var peak int
+	for _, sample := range samples {
+		// Widen before negating the most negative sample.
+		peak = max(peak, int(sample), -int(sample))
+	}
+	// Nonnegative float32 values have the same order as their bit patterns.
+	value := math.Float32bits(float32(peak) / 32768)
+	for old := bits.Load(); old < value; old = bits.Load() {
+		if bits.CompareAndSwap(old, value) {
+			return
+		}
+	}
+}
+
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
@@ -64,6 +80,11 @@ func main() {
 			outFmt, avfaudio.AVAudioFrameCount(float64(inFrames)*ratio)+1024,
 		)
 
+		if out.ID == 0 {
+			return
+		}
+		defer out.Release()
+
 		consumed := false
 		inputBlock := func(_ uint32, status *avfaudio.AVAudioConverterInputStatus) avfaudio.AVAudioBuffer {
 			if consumed {
@@ -74,26 +95,20 @@ func main() {
 			*status = avfaudio.AVAudioConverterInputStatus_HaveData
 			return in.AVAudioBuffer
 		}
-		conv.ConvertToBufferErrorWithInputFromBlock(out, nil, inputBlock)
+		if conv.ConvertToBufferErrorWithInputFromBlock(out, nil, inputBlock) == avfaudio.AVAudioConverterOutputStatus_Error {
+			return
+		}
 
 		nFrames := int(out.FrameLength())
 		if nFrames == 0 {
 			return
 		}
 		channels := (**int16)(out.Int16ChannelData())
-		src := unsafe.Slice(*channels, nFrames)
-
-		var peak int16
-		for _, s := range src {
-			if s < 0 {
-				s = -s
-			}
-			if s > peak {
-				peak = s
-			}
+		if channels == nil || *channels == nil {
+			return
 		}
+		recordPeak(&peakBits, unsafe.Slice(*channels, nFrames))
 		totalFrames.Add(int64(nFrames))
-		peakBits.Store(math.Float32bits(float32(peak) / 32768.0))
 	}
 
 	const tapFrames avfaudio.AVAudioFrameCount = 4096
