@@ -57,6 +57,8 @@ var (
 	fnXPCDictionaryGetString             func(uintptr, string) *byte
 	fnXPCDictionarySetInt64              func(uintptr, string, int64)
 	fnXPCDictionaryGetInt64              func(uintptr, string) int64
+	fnXPCDictionarySetUint64             func(uintptr, string, uint64)
+	fnXPCDictionaryGetUint64             func(uintptr, string) uint64
 	fnXPCDictionarySetValue              func(uintptr, string, uintptr)
 	fnXPCDictionaryGetValue              func(uintptr, string) uintptr
 	fnXPCArrayCreateEmpty                func() uintptr
@@ -158,6 +160,8 @@ func initRaw() error {
 		purego.RegisterLibFunc(&fnXPCDictionaryGetString, xpcLib, "xpc_dictionary_get_string")
 		purego.RegisterLibFunc(&fnXPCDictionarySetInt64, xpcLib, "xpc_dictionary_set_int64")
 		purego.RegisterLibFunc(&fnXPCDictionaryGetInt64, xpcLib, "xpc_dictionary_get_int64")
+		purego.RegisterLibFunc(&fnXPCDictionarySetUint64, xpcLib, "xpc_dictionary_set_uint64")
+		purego.RegisterLibFunc(&fnXPCDictionaryGetUint64, xpcLib, "xpc_dictionary_get_uint64")
 		purego.RegisterLibFunc(&fnXPCDictionarySetValue, xpcLib, "xpc_dictionary_set_value")
 		purego.RegisterLibFunc(&fnXPCDictionaryGetValue, xpcLib, "xpc_dictionary_get_value")
 		purego.RegisterLibFunc(&fnXPCArrayCreateEmpty, xpcLib, "xpc_array_create_empty")

@@ -328,6 +328,199 @@ func TestAnonymousCallRespectsContextCancellation(t *testing.T) {
 	}
 }
 
+func TestGrantLifecycle(t *testing.T) {
+	for _, mode := range []string{"inOrder", "reverse", "stale", "wrapError", "expired", "abandonedLate"} {
+		t.Run(mode, func(t *testing.T) {
+			ctx := context.Background()
+			const size = 64 << 10
+			desc := xpctensor.TensorDesc{
+				Name:       "weights",
+				ByteLength: size,
+				DType:      xpctensor.DTypeFloat16,
+				Shape:      []int64{size / 2},
+			}
+			pool, err := zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
+			if err != nil {
+				t.Skipf("Metal unavailable: %v", err)
+			}
+			defer pool.Close()
+
+			a, err := pool.Acquire(size)
+			if err != nil {
+				t.Fatalf("Acquire A: %v", err)
+			}
+			defer a.Release()
+			b, err := pool.Acquire(size)
+			if err != nil {
+				t.Fatalf("Acquire B: %v", err)
+			}
+			defer b.Release()
+			if a.Surface() == b.Surface() {
+				t.Fatal("expected distinct surfaces")
+			}
+
+			q := dispatch.QueueCreate("xpctensor.grants.test")
+			defer q.Release()
+
+			done := make(chan []string, 1)
+			broker, err := xpctensor.NewBroker(xpctensor.BrokerOptions{
+				TargetQueue: q,
+				OnPeerDisconnect: func(_ uint64, names []string) {
+					done <- names
+				},
+			})
+			if err != nil {
+				t.Fatalf("NewBroker: %v", err)
+			}
+			defer broker.Close()
+
+			if err := broker.Register(desc, a.Surface()); err != nil {
+				t.Fatalf("Register A: %v", err)
+			}
+			ep, err := broker.Endpoint()
+			if err != nil {
+				t.Fatalf("Endpoint: %v", err)
+			}
+
+			clientPool := pool
+			if mode == "wrapError" {
+				clientPool, err = zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
+				if err != nil {
+					t.Fatalf("NewSurfacePool: %v", err)
+				}
+				defer clientPool.Close()
+			}
+			client, err := xpctensor.ConnectEndpoint(ep, xpctensor.ClientOptions{Pool: clientPool})
+			if err != nil {
+				t.Fatalf("ConnectEndpoint: %v", err)
+			}
+			defer client.Close()
+
+			fence := func() {
+				t.Helper()
+				list, err := client.List(ctx)
+				if err != nil || len(list) != 1 {
+					t.Fatalf("List() = %v, %v", list, err)
+				}
+			}
+			fence()
+
+			check := func(phase string, wantA, wantB int) {
+				t.Helper()
+				gotA := int(iosurface.IOSurfaceGetUseCount(a.Surface()))
+				gotB := int(iosurface.IOSurfaceGetUseCount(b.Surface()))
+				gotLeases := broker.LeaseCount(desc.Name)
+				if gotA != wantA || gotB != wantB || gotLeases != wantA+wantB {
+					t.Errorf("%s: got leases=%d A=%d B=%d, want leases=%d A=%d B=%d",
+						phase, gotLeases, gotA, gotB, wantA+wantB, wantA, wantB)
+				}
+			}
+			check("baseline", 0, 0)
+
+			switch mode {
+			case "inOrder", "reverse", "stale":
+				first, err := client.Fetch(ctx, desc.Name)
+				if err != nil {
+					t.Fatalf("Fetch A: %v", err)
+				}
+				defer first.Close()
+				check("after fetch A", 1, 0)
+
+				if mode == "stale" {
+					if !broker.Unregister(desc.Name) {
+						t.Fatal("Unregister returned false")
+					}
+					check("after unregister", 0, 0)
+				}
+				if err := broker.Register(desc, b.Surface()); err != nil {
+					t.Fatalf("Register B: %v", err)
+				}
+				second, err := client.Fetch(ctx, desc.Name)
+				if err != nil {
+					t.Fatalf("Fetch B: %v", err)
+				}
+				defer second.Close()
+
+				if mode == "stale" {
+					check("after re-register fetch B", 0, 1)
+				} else {
+					check("both live", 1, 1)
+				}
+
+				if mode == "reverse" {
+					if err := second.Close(); err != nil {
+						t.Fatalf("Close B: %v", err)
+					}
+					check("after closing B first", 1, 0)
+					if err := first.Close(); err != nil {
+						t.Fatalf("Close A: %v", err)
+					}
+				} else {
+					if err := first.Close(); err != nil {
+						t.Fatalf("Close A: %v", err)
+					}
+					check("after closing A first", 0, 1)
+					if err := second.Close(); err != nil {
+						t.Fatalf("Close B: %v", err)
+					}
+				}
+				check("after closing both", 0, 0)
+
+			case "wrapError":
+				if err := clientPool.Close(); err != nil {
+					t.Fatalf("clientPool.Close: %v", err)
+				}
+				got, err := client.Fetch(ctx, desc.Name)
+				if got != nil || err == nil {
+					t.Fatalf("Fetch on closed pool = (%v, %v), want error", got, err)
+				}
+				fence()
+				check("after wrap failure", 0, 0)
+
+			case "expired", "abandonedLate":
+				entered, release := make(chan struct{}), make(chan struct{})
+				q.Async(func() {
+					close(entered)
+					<-release
+				})
+				<-entered
+
+				timeout := 150 * time.Millisecond
+				if mode == "expired" {
+					timeout = 0
+				}
+				reqCtx, cancel := context.WithTimeout(ctx, timeout)
+				got, err := client.Fetch(reqCtx, desc.Name)
+				cancel()
+				close(release)
+				if got != nil || !errors.Is(err, context.DeadlineExceeded) {
+					t.Fatalf("Fetch() = (%v, %v), want DeadlineExceeded", got, err)
+				}
+
+				deadline := time.Now().Add(3 * time.Second)
+				for time.Now().Before(deadline) {
+					fence()
+					if broker.LeaseCount(desc.Name) == 0 && iosurface.IOSurfaceGetUseCount(a.Surface()) == 0 {
+						break
+					}
+					time.Sleep(25 * time.Millisecond)
+				}
+				check("after abandoned fetch cleanup", 0, 0)
+			}
+
+			if err := client.Close(); err != nil {
+				t.Fatalf("client.Close: %v", err)
+			}
+			select {
+			case <-done:
+				check("after disconnect", 0, 0)
+			case <-time.After(3 * time.Second):
+				t.Fatal("timed out waiting for disconnect callback")
+			}
+		})
+	}
+}
+
 func BenchmarkFetch64MiB(b *testing.B) {
 	pool, err := zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
 	if err != nil {

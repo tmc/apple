@@ -52,6 +52,7 @@ type registeredTensor struct {
 }
 
 type peerGrant struct {
+	id      uint64
 	lease   Lease
 	surface iosurface.IOSurfaceRef
 }
@@ -62,7 +63,7 @@ type peerState struct {
 	conn   uintptr // classic xpc_connection_t (0 for xpc.Session peers)
 	blk    *eventBlock
 	token  uint64
-	leases map[string][]peerGrant
+	leases map[uint64]peerGrant
 }
 
 // Broker registers named IOSurface-backed tensors and serves zero-copy XPC
@@ -76,11 +77,12 @@ type peerState struct {
 type Broker struct {
 	opts BrokerOptions
 
-	mu       sync.Mutex
-	tensors  map[string]*registeredTensor
-	peers    map[uint64]*peerState
-	nextPeer atomic.Uint64
-	closed   bool
+	mu        sync.Mutex
+	tensors   map[string]*registeredTensor
+	peers     map[uint64]*peerState
+	nextPeer  atomic.Uint64
+	nextGrant atomic.Uint64
+	closed    bool
 
 	// Anonymous XPC listener state (when opts.ServiceName == "").
 	anonConn     uintptr
@@ -123,6 +125,9 @@ func (b *Broker) startAnonymous() error {
 	q := b.opts.TargetQueue
 	if q.Handle() == 0 {
 		q = dispatch.QueueCreate("xpctensor.broker")
+		if q.Handle() != 0 {
+			defer q.Release()
+		}
 	}
 	conn := fnXPCConnectionCreate(0, queuePtr(q))
 	if conn == 0 {
@@ -177,11 +182,18 @@ func (b *Broker) startMachService() error {
 }
 
 func (b *Broker) acceptSession(req xpc.IncomingSessionRequest) xpc.IncomingDecision {
-	peerID := b.nextPeer.Add(1)
 	b.mu.Lock()
+	if b.closed {
+		b.mu.Unlock()
+		return req.Reject("xpctensor: broker closed")
+	}
+	peerID := b.nextPeer.Add(1)
+	if b.peers == nil {
+		b.peers = make(map[uint64]*peerState)
+	}
 	b.peers[peerID] = &peerState{
 		id:     peerID,
-		leases: make(map[string][]peerGrant),
+		leases: make(map[uint64]peerGrant),
 	}
 	b.mu.Unlock()
 
@@ -234,7 +246,7 @@ func (b *Broker) handleListenerEvent(event uintptr) {
 		id:     peerID,
 		pid:    pid,
 		conn:   event,
-		leases: make(map[string][]peerGrant),
+		leases: make(map[uint64]peerGrant),
 	}
 	blk, token, err := newEventBlock(func(peerEvent uintptr) {
 		b.handlePeerEvent(peerID, peerEvent)
@@ -247,17 +259,6 @@ func (b *Broker) handleListenerEvent(event uintptr) {
 	ps.blk = blk
 	ps.token = token
 
-	b.mu.Lock()
-	if b.closed {
-		b.mu.Unlock()
-		releaseEventBlock(token)
-		fnXPCConnectionCancel(event)
-		fnXPCRelease(event)
-		return
-	}
-	b.peers[peerID] = ps
-	b.mu.Unlock()
-
 	if b.opts.TargetQueue.Handle() != 0 && fnXPCConnectionSetTargetQueue != nil {
 		fnXPCConnectionSetTargetQueue(event, queuePtr(b.opts.TargetQueue))
 	}
@@ -267,7 +268,21 @@ func (b *Broker) handleListenerEvent(event uintptr) {
 		}
 	}
 	fnXPCConnectionSetEventHandler(event, unsafe.Pointer(blk))
+
+	b.mu.Lock()
+	if b.closed {
+		b.mu.Unlock()
+		releaseEventBlock(token)
+		fnXPCConnectionCancel(event)
+		fnXPCRelease(event)
+		return
+	}
+	if b.peers == nil {
+		b.peers = make(map[uint64]*peerState)
+	}
+	b.peers[peerID] = ps
 	fnXPCConnectionActivate(event)
+	b.mu.Unlock()
 }
 
 func (b *Broker) handlePeerEvent(peerID uint64, event uintptr) {
@@ -305,35 +320,41 @@ func (b *Broker) handlePeerEvent(peerID uint64, event uintptr) {
 }
 
 func (b *Broker) buildReply(peerID uint64, peerPID int32, rawReq uintptr) uintptr {
+	op := dictGetString(rawReq, "op")
+	if op == "release" {
+		grantID := fnXPCDictionaryGetUint64(rawReq, "grant_id")
+		if grantID != 0 {
+			b.releaseLease(peerID, grantID)
+		}
+		reply := fnXPCDictionaryCreateReply(rawReq)
+		if reply != 0 {
+			fnXPCDictionarySetString(reply, "status", "ok")
+		}
+		return reply
+	}
 	reply := fnXPCDictionaryCreateReply(rawReq)
 	if reply == 0 {
 		return 0
 	}
-	op := dictGetString(rawReq, "op")
 	switch op {
 	case "fetch":
 		name := dictGetString(rawReq, "name")
-		desc, surf, err := b.acquireLease(peerID, peerPID, name)
+		grantID, desc, surf, err := b.acquireLease(peerID, peerPID, name)
 		if err != nil {
 			fnXPCDictionarySetString(reply, "error", err.Error())
 			return reply
 		}
 		xpcObj, err := EncodeSurface(surf)
 		if err != nil {
-			b.releaseLease(peerID, name)
+			b.releaseLease(peerID, grantID)
 			fnXPCDictionarySetString(reply, "error", err.Error())
 			return reply
 		}
 		dictEncodeDesc(reply, desc)
+		fnXPCDictionarySetUint64(reply, "grant_id", grantID)
 		fnXPCDictionarySetValue(reply, "surface", uintptr(xpcObj.ID))
 		// xpc_dictionary_set_value retains xpcObj, so release our reference.
 		ReleaseXPCObject(xpcObj)
-		return reply
-
-	case "release":
-		name := dictGetString(rawReq, "name")
-		b.releaseLease(peerID, name)
-		fnXPCDictionarySetString(reply, "status", "ok")
 		return reply
 
 	case "list":
@@ -359,51 +380,53 @@ func (b *Broker) buildReply(peerID uint64, peerPID int32, rawReq uintptr) uintpt
 	}
 }
 
-func (b *Broker) acquireLease(peerID uint64, peerPID int32, name string) (TensorDesc, iosurface.IOSurfaceRef, error) {
+func (b *Broker) acquireLease(peerID uint64, peerPID int32, name string) (uint64, TensorDesc, iosurface.IOSurfaceRef, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	if b.closed {
-		return TensorDesc{}, 0, ErrClosed
+		return 0, TensorDesc{}, 0, ErrClosed
 	}
 	rt, ok := b.tensors[name]
 	if !ok {
-		return TensorDesc{}, 0, ErrNotFound
+		return 0, TensorDesc{}, 0, ErrNotFound
 	}
 	ps := b.peers[peerID]
-	if ps != nil {
-		iosurface.IOSurfaceIncrementUseCount(rt.surface)
-		ps.leases[name] = append(ps.leases[name], peerGrant{
-			lease: Lease{
-				PeerID:     peerID,
-				PeerPID:    peerPID,
-				TensorName: name,
-				AcquiredAt: time.Now(),
-			},
-			surface: rt.surface,
-		})
+	if ps == nil {
+		return 0, TensorDesc{}, 0, ErrClosed
 	}
-	return cloneDesc(rt.desc), rt.surface, nil
+	grantID := b.nextGrant.Add(1)
+	if ps.leases == nil {
+		ps.leases = make(map[uint64]peerGrant)
+	}
+	iosurface.IOSurfaceIncrementUseCount(rt.surface)
+	ps.leases[grantID] = peerGrant{
+		id: grantID,
+		lease: Lease{
+			PeerID:     peerID,
+			PeerPID:    peerPID,
+			TensorName: name,
+			AcquiredAt: time.Now(),
+		},
+		surface: rt.surface,
+	}
+	return grantID, cloneDesc(rt.desc), rt.surface, nil
 }
 
-func (b *Broker) releaseLease(peerID uint64, name string) {
+func (b *Broker) releaseLease(peerID uint64, grantID uint64) {
+	if grantID == 0 {
+		return
+	}
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	ps := b.peers[peerID]
 	if ps == nil {
 		return
 	}
-	grants := ps.leases[name]
-	if len(grants) == 0 {
+	grant, ok := ps.leases[grantID]
+	if !ok {
 		return
 	}
-	// Release the oldest grant for this name and decrement its original surface
-	// (never a replacement surface registered later under the same name).
-	grant := grants[0]
-	if len(grants) == 1 {
-		delete(ps.leases, name)
-	} else {
-		ps.leases[name] = grants[1:]
-	}
+	delete(ps.leases, grantID)
 	if grant.surface != 0 {
 		iosurface.IOSurfaceDecrementUseCount(grant.surface)
 	}
@@ -417,15 +440,15 @@ func (b *Broker) reclaimPeer(peerID uint64) {
 		return
 	}
 	delete(b.peers, peerID)
+	seen := make(map[string]struct{}, len(ps.leases))
 	var released []string
-	for name, grants := range ps.leases {
-		if len(grants) > 0 {
-			released = append(released, name)
+	for _, g := range ps.leases {
+		if _, dup := seen[g.lease.TensorName]; !dup {
+			seen[g.lease.TensorName] = struct{}{}
+			released = append(released, g.lease.TensorName)
 		}
-		for _, g := range grants {
-			if g.surface != 0 {
-				iosurface.IOSurfaceDecrementUseCount(g.surface)
-			}
+		if g.surface != 0 {
+			iosurface.IOSurfaceDecrementUseCount(g.surface)
 		}
 	}
 	conn := ps.conn
@@ -505,12 +528,13 @@ func (b *Broker) Unregister(name string) bool {
 		return false
 	}
 	for _, ps := range b.peers {
-		if grants := ps.leases[name]; len(grants) > 0 {
-			delete(ps.leases, name)
-			for _, g := range grants {
-				if g.surface != 0 {
-					iosurface.IOSurfaceDecrementUseCount(g.surface)
-				}
+		for grantID, g := range ps.leases {
+			if g.lease.TensorName != name {
+				continue
+			}
+			delete(ps.leases, grantID)
+			if g.surface != 0 {
+				iosurface.IOSurfaceDecrementUseCount(g.surface)
 			}
 		}
 	}
@@ -544,17 +568,18 @@ func (b *Broker) ActiveLeases() []Lease {
 	defer b.mu.Unlock()
 	var out []Lease
 	for _, ps := range b.peers {
-		for _, grants := range ps.leases {
-			for _, g := range grants {
-				out = append(out, g.lease)
-			}
+		for _, g := range ps.leases {
+			out = append(out, g.lease)
 		}
 	}
 	sort.Slice(out, func(i, j int) bool {
 		if out[i].PeerID != out[j].PeerID {
 			return out[i].PeerID < out[j].PeerID
 		}
-		return out[i].TensorName < out[j].TensorName
+		if out[i].TensorName != out[j].TensorName {
+			return out[i].TensorName < out[j].TensorName
+		}
+		return out[i].AcquiredAt.Before(out[j].AcquiredAt)
 	})
 	return out
 }
@@ -568,7 +593,11 @@ func (b *Broker) LeaseCount(name string) int {
 	defer b.mu.Unlock()
 	var n int
 	for _, ps := range b.peers {
-		n += len(ps.leases[name])
+		for _, g := range ps.leases {
+			if g.lease.TensorName == name {
+				n++
+			}
+		}
 	}
 	return n
 }
@@ -599,11 +628,9 @@ func (b *Broker) Close() error {
 	b.mu.Unlock()
 
 	for _, ps := range peers {
-		for _, grants := range ps.leases {
-			for _, g := range grants {
-				if g.surface != 0 {
-					iosurface.IOSurfaceDecrementUseCount(g.surface)
-				}
+		for _, g := range ps.leases {
+			if g.surface != 0 {
+				iosurface.IOSurfaceDecrementUseCount(g.surface)
 			}
 		}
 		if ps.conn != 0 {

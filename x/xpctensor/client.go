@@ -43,6 +43,7 @@ type ClientOptions struct {
 type Client struct {
 	mu        sync.Mutex
 	conn      uintptr      // classic xpc_connection_t (when connected via Endpoint)
+	inFlight  int          // active operations using conn; Close defers release until 0
 	blk       *eventBlock
 	token     uint64
 	session   *xpc.Session // modern xpc.Session (when connected via Mach service)
@@ -142,7 +143,37 @@ func resolvePool(opts ClientOptions) (*zerocopy.SurfacePool, bool, error) {
 	return pool, true, nil
 }
 
-func (c *Client) callAnonymous(ctx context.Context, conn uintptr, req uintptr) (uintptr, error) {
+func (c *Client) acquireTransport() (uintptr, *xpc.Session, *zerocopy.SurfacePool, error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.closed || (c.conn == 0 && c.session == nil) {
+		return 0, nil, nil, ErrClosed
+	}
+	conn := c.conn
+	if conn != 0 {
+		c.inFlight++
+	}
+	return conn, c.session, c.pool, nil
+}
+
+func (c *Client) releaseConn(conn uintptr) {
+	if conn == 0 {
+		return
+	}
+	c.mu.Lock()
+	c.inFlight--
+	var toRelease uintptr
+	if c.inFlight == 0 && c.closed && c.conn == conn {
+		toRelease = c.conn
+		c.conn = 0
+	}
+	c.mu.Unlock()
+	if toRelease != 0 {
+		fnXPCRelease(toRelease)
+	}
+}
+
+func (c *Client) callAnonymous(ctx context.Context, conn uintptr, req uintptr, onAbandoned func(reply uintptr)) (uintptr, error) {
 	if err := ctx.Err(); err != nil {
 		return 0, err
 	}
@@ -167,6 +198,9 @@ func (c *Client) callAnonymous(ctx context.Context, conn uintptr, req uintptr) (
 		mu.Lock()
 		if abandoned {
 			mu.Unlock()
+			if onAbandoned != nil && reply != 0 && fnXPCGetType(reply) == xpcTypeDictionary {
+				onAbandoned(reply)
+			}
 			return
 		}
 		if reply != 0 {
@@ -197,6 +231,9 @@ func (c *Client) callAnonymous(ctx context.Context, conn uintptr, req uintptr) (
 			mu.Unlock()
 			reply := <-done
 			if reply != 0 {
+				if onAbandoned != nil && fnXPCGetType(reply) == xpcTypeDictionary {
+					onAbandoned(reply)
+				}
 				fnXPCRelease(reply)
 			}
 			return 0, ctx.Err()
@@ -220,15 +257,11 @@ func (c *Client) Fetch(ctx context.Context, name string) (*Tensor, error) {
 		return nil, err
 	}
 
-	c.mu.Lock()
-	if c.closed {
-		c.mu.Unlock()
-		return nil, ErrClosed
+	conn, sess, pool, err := c.acquireTransport()
+	if err != nil {
+		return nil, err
 	}
-	conn := c.conn
-	sess := c.session
-	pool := c.pool
-	c.mu.Unlock()
+	defer c.releaseConn(conn)
 
 	var (
 		replyRaw  uintptr
@@ -243,7 +276,12 @@ func (c *Client) Fetch(ctx context.Context, name string) (*Tensor, error) {
 		}
 		fnXPCDictionarySetString(req, "op", "fetch")
 		fnXPCDictionarySetString(req, "name", name)
-		reply, err := c.callAnonymous(ctx, conn, req)
+		onAbandoned := func(reply uintptr) {
+			if grantID := fnXPCDictionaryGetUint64(reply, "grant_id"); grantID != 0 {
+				go c.notifyRelease(name, grantID)
+			}
+		}
+		reply, err := c.callAnonymous(ctx, conn, req, onAbandoned)
 		fnXPCRelease(req)
 		if err != nil {
 			return nil, err
@@ -272,17 +310,26 @@ func (c *Client) Fetch(ctx context.Context, name string) (*Tensor, error) {
 	if err := dictGetError(replyRaw); err != nil {
 		return nil, err
 	}
+	grantID := fnXPCDictionaryGetUint64(replyRaw, "grant_id")
+	releaseGrant := func() {
+		if grantID != 0 {
+			c.notifyRelease(name, grantID)
+		}
+	}
 	surfObjRaw := fnXPCDictionaryGetValue(replyRaw, "surface")
 	if surfObjRaw == 0 {
+		releaseGrant()
 		return nil, fmt.Errorf("xpctensor: reply for %q missing surface object", name)
 	}
 	surf, err := DecodeSurface(objectivec.ObjectFromID(objc.ID(surfObjRaw)))
 	if err != nil {
+		releaseGrant()
 		return nil, fmt.Errorf("xpctensor: decode surface %q: %w", name, err)
 	}
 	slab, err := pool.Wrap(surf)
 	if err != nil {
 		ReleaseSurface(surf)
+		releaseGrant()
 		return nil, fmt.Errorf("xpctensor: wrap surface %q as Metal buffer: %w", name, err)
 	}
 	desc := dictDecodeDesc(replyRaw)
@@ -296,7 +343,9 @@ func (c *Client) Fetch(ctx context.Context, name string) (*Tensor, error) {
 		MetalBuffer: slab.Buffer(),
 		slab:        slab,
 		onClose: func() {
-			c.notifyRelease(name)
+			if grantID != 0 {
+				c.notifyRelease(name, grantID)
+			}
 		},
 	}, nil
 }
@@ -310,14 +359,11 @@ func (c *Client) List(ctx context.Context) ([]TensorDesc, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	c.mu.Lock()
-	if c.closed {
-		c.mu.Unlock()
-		return nil, ErrClosed
+	conn, sess, _, err := c.acquireTransport()
+	if err != nil {
+		return nil, err
 	}
-	conn := c.conn
-	sess := c.session
-	c.mu.Unlock()
+	defer c.releaseConn(conn)
 
 	var (
 		replyRaw uintptr
@@ -329,7 +375,7 @@ func (c *Client) List(ctx context.Context) ([]TensorDesc, error) {
 			return nil, errors.New("xpctensor: failed to create list request")
 		}
 		fnXPCDictionarySetString(req, "op", "list")
-		reply, err := c.callAnonymous(ctx, conn, req)
+		reply, err := c.callAnonymous(ctx, conn, req, nil)
 		fnXPCRelease(req)
 		if err != nil {
 			return nil, err
@@ -368,15 +414,15 @@ func (c *Client) List(ctx context.Context) ([]TensorDesc, error) {
 	return out, nil
 }
 
-func (c *Client) notifyRelease(name string) {
-	c.mu.Lock()
-	if c.closed {
-		c.mu.Unlock()
+func (c *Client) notifyRelease(name string, grantID uint64) {
+	if grantID == 0 {
 		return
 	}
-	conn := c.conn
-	sess := c.session
-	c.mu.Unlock()
+	conn, sess, _, err := c.acquireTransport()
+	if err != nil {
+		return
+	}
+	defer c.releaseConn(conn)
 
 	if conn != 0 {
 		req := fnXPCDictionaryCreateEmpty()
@@ -385,6 +431,7 @@ func (c *Client) notifyRelease(name string) {
 		}
 		fnXPCDictionarySetString(req, "op", "release")
 		fnXPCDictionarySetString(req, "name", name)
+		fnXPCDictionarySetUint64(req, "grant_id", grantID)
 		reply := fnXPCConnectionSendMessageReplySync(conn, req)
 		fnXPCRelease(req)
 		if reply != 0 {
@@ -392,8 +439,9 @@ func (c *Client) notifyRelease(name string) {
 		}
 	} else if sess != nil {
 		_, _ = sess.CallDictionary(context.Background(), xpc.Dictionary{
-			"op":   "release",
-			"name": name,
+			"op":       "release",
+			"name":     name,
+			"grant_id": grantID,
 		})
 	}
 }
@@ -412,7 +460,11 @@ func (c *Client) Close() error {
 	}
 	c.closed = true
 	conn := c.conn
-	c.conn = 0
+	var releaseConn uintptr
+	if c.inFlight == 0 {
+		releaseConn = conn
+		c.conn = 0
+	}
 	token := c.token
 	c.token = 0
 	sess := c.session
@@ -424,7 +476,9 @@ func (c *Client) Close() error {
 
 	if conn != 0 {
 		fnXPCConnectionCancel(conn)
-		fnXPCRelease(conn)
+	}
+	if releaseConn != 0 {
+		fnXPCRelease(releaseConn)
 	}
 	if token != 0 {
 		releaseEventBlock(token)
