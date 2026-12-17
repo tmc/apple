@@ -340,6 +340,7 @@ type Listener struct {
 	incomingBlk    unsafe.Pointer
 	incomingToken  uint64
 	active         bool
+	activateFailed bool
 	canceled       bool
 	fromHandle     bool
 	requirementSet bool
@@ -362,6 +363,7 @@ type Session struct {
 	cancelToken    uint64
 	// Lifecycle state for the inactive-only setters and deterministic teardown.
 	active         bool
+	activateFailed bool
 	canceled       bool
 	owned          bool
 	fromHandle     bool
@@ -387,6 +389,8 @@ type Connection struct {
 	active     bool
 	canceled   bool
 	owned      bool
+	parent     *Connection
+	peers      map[*Connection]struct{}
 }
 
 // Activity is a scheduled XPC activity. Values delivered to a handler retain
@@ -738,6 +742,10 @@ func newConnection(raw unsafe.Pointer, handler ConnectionHandler) (*Connection, 
 // Activate activates c. A connection is created suspended and must have an
 // event handler before activation.
 func (c *Connection) Activate() error {
+	return activateConnection(c)
+}
+
+func activateConnection(c *Connection) error {
 	if c == nil {
 		return errors.New("xpc: connection is not initialized")
 	}
@@ -764,6 +772,10 @@ func (c *Connection) Activate() error {
 // Cancel terminates c and releases its creator reference. It is safe to call
 // more than once.
 func (c *Connection) Cancel() error {
+	return cancelConnection(c)
+}
+
+func cancelConnection(c *Connection) error {
 	if c == nil {
 		return nil
 	}
@@ -786,10 +798,20 @@ func (c *Connection) Cancel() error {
 	active := c.active
 	owned := c.owned
 	token := c.eventToken
+	parent := c.parent
+	peers := c.peers
 	c.canceled = true
 	c.raw = nil
 	c.eventToken = 0
+	c.parent = nil
+	c.peers = nil
 	c.mu.Unlock()
+	if parent != nil {
+		removeConnectionPeer(parent, c)
+	}
+	for peer := range peers {
+		_ = cancelConnection(peer)
+	}
 	if token != 0 {
 		xpcConnectionRelease(token)
 	}
@@ -804,6 +826,55 @@ func (c *Connection) Cancel() error {
 		releaseRaw(raw)
 	}
 	return nil
+}
+
+func removeConnectionPeer(parent, peer *Connection) {
+	if parent == nil || peer == nil {
+		return
+	}
+	parent.mu.Lock()
+	delete(parent.peers, peer)
+	parent.mu.Unlock()
+}
+
+func acceptConnectionPeer(c *Connection, raw unsafe.Pointer) {
+	if c == nil || raw == nil {
+		return
+	}
+	c.mu.Lock()
+	canceled := c.canceled
+	handler := c.handler
+	c.mu.Unlock()
+	if canceled || handler == nil {
+		raw_xpc_connection_cancel(raw)
+		return
+	}
+	retained := raw_xpc_retain(raw)
+	if retained == nil {
+		raw_xpc_connection_cancel(raw)
+		return
+	}
+	peer, err := newConnection(retained, handler)
+	if err != nil {
+		return
+	}
+	c.mu.Lock()
+	if c.canceled {
+		c.mu.Unlock()
+		_ = cancelConnection(peer)
+		return
+	}
+	if c.peers == nil {
+		c.peers = make(map[*Connection]struct{})
+	}
+	c.peers[peer] = struct{}{}
+	c.mu.Unlock()
+	peer.mu.Lock()
+	peer.parent = c
+	peer.mu.Unlock()
+	if err := activateConnection(peer); err != nil {
+		_ = cancelConnection(peer)
+	}
 }
 
 // Endpoint returns an endpoint that can create peer connections to c.
@@ -1958,6 +2029,17 @@ func newListener(service string, opts ListenerOptions, incoming func(IncomingSes
 		return nil, err
 	}
 
+	if opts.Requirement != nil {
+		if err := requireRawSymbols("xpc_listener_set_peer_requirement"); err != nil {
+			return nil, err
+		}
+		if !opts.Inactive {
+			if err := requireRawSymbols("xpc_listener_activate", "xpc_release", "xpc_rich_error_can_retry", "xpc_rich_error_copy_description"); err != nil {
+				return nil, err
+			}
+		}
+	}
+
 	l := &Listener{
 		incoming: incoming,
 	}
@@ -1975,12 +2057,6 @@ func newListener(service string, opts ListenerOptions, incoming func(IncomingSes
 	flags := opts.flags()
 	if opts.Requirement != nil && !opts.Inactive {
 		flags |= xpcListenerCreateInactive
-	}
-	if opts.Requirement != nil {
-		if err := requireRawSymbols("xpc_listener_set_peer_requirement"); err != nil {
-			xpcListenerRelease(token)
-			return nil, err
-		}
 	}
 
 	var richErr unsafe.Pointer
@@ -2000,10 +2076,7 @@ func newListener(service string, opts ListenerOptions, incoming func(IncomingSes
 		l.requirementSet = true
 		if !opts.Inactive {
 			if err := l.Activate(); err != nil {
-				xpcListenerRelease(token)
-				l.incomingToken = 0
-				l.raw = nil
-				releaseRaw(raw)
+				l.Cancel()
 				return nil, err
 			}
 		}
@@ -2021,6 +2094,7 @@ func (l *Listener) Activate() error {
 	l.mu.Lock()
 	raw := l.raw
 	active := l.active
+	activateFailed := l.activateFailed
 	canceled := l.canceled
 	l.mu.Unlock()
 	if raw == nil {
@@ -2032,11 +2106,17 @@ func (l *Listener) Activate() error {
 	if active {
 		return errors.New("xpc: listener is already active")
 	}
+	if activateFailed {
+		return errors.New("xpc: listener activation already failed")
+	}
 	if err := requireRawSymbols(rawSyms_Listener_Activate...); err != nil {
 		return err
 	}
 	var richErr unsafe.Pointer
 	if !raw_xpc_listener_activate(raw, &richErr) {
+		l.mu.Lock()
+		l.activateFailed = true
+		l.mu.Unlock()
 		if richErr != nil {
 			return richErrorFromOwnedRaw(richErr)
 		}
@@ -2059,6 +2139,7 @@ func (l *Listener) Cancel() {
 		return
 	}
 	active := l.active
+	activateFailed := l.activateFailed
 	fromHandle := l.fromHandle
 	token := l.incomingToken
 	l.canceled = true
@@ -2068,12 +2149,24 @@ func (l *Listener) Cancel() {
 	if token != 0 {
 		xpcListenerRelease(token)
 	}
-	if active || fromHandle {
+	if fromHandle {
+		raw_xpc_listener_cancel(raw)
+		return
+	}
+	if !active && !activateFailed {
+		// Releasing an inactive listener is undefined per <xpc/listener.h>;
+		// activate before canceling and releasing.
+		var richErr unsafe.Pointer
+		if raw_xpc_listener_activate(raw, &richErr) {
+			active = true
+		} else if richErr != nil {
+			releaseRaw(richErr)
+		}
+	}
+	if active {
 		raw_xpc_listener_cancel(raw)
 	}
-	if !fromHandle {
-		releaseRaw(raw)
-	}
+	releaseRaw(raw)
 }
 
 // String returns XPC's description of the listener. It is intended for
@@ -2208,6 +2301,16 @@ func dialSession(kind, name string, opts SessionOptions) (*Session, error) {
 	if err := requireRawSymbols("xpc_session_create_xpc_service", "xpc_session_create_mach_service"); err != nil {
 		return nil, err
 	}
+	if opts.Requirement != nil {
+		if err := requireRawSymbols("xpc_session_set_peer_requirement"); err != nil {
+			return nil, err
+		}
+		if !opts.Inactive {
+			if err := requireRawSymbols("xpc_session_activate", "xpc_release", "xpc_rich_error_can_retry", "xpc_rich_error_copy_description"); err != nil {
+				return nil, err
+			}
+		}
+	}
 
 	// Installing a peer requirement needs an inactive session: the setter
 	// traps on an active one. When options carry a requirement and the caller
@@ -2240,14 +2343,12 @@ func dialSession(kind, name string, opts SessionOptions) (*Session, error) {
 	}
 	if opts.Requirement != nil {
 		if err := s.SetPeerRequirement(opts.Requirement); err != nil {
-			s.raw = nil
-			releaseRaw(raw)
+			s.Cancel()
 			return nil, err
 		}
 		if !opts.Inactive {
 			if err := s.Activate(); err != nil {
-				s.raw = nil
-				releaseRaw(raw)
+				s.Cancel()
 				return nil, err
 			}
 		}
@@ -2265,6 +2366,7 @@ func (s *Session) Activate() error {
 	s.handlerMu.Lock()
 	raw := s.raw
 	active := s.active
+	activateFailed := s.activateFailed
 	canceled := s.canceled
 	s.handlerMu.Unlock()
 	if raw == nil {
@@ -2276,8 +2378,14 @@ func (s *Session) Activate() error {
 	if active {
 		return errors.New("xpc: session is already active")
 	}
+	if activateFailed {
+		return errors.New("xpc: session activation already failed")
+	}
 	var richErr unsafe.Pointer
 	if !raw_xpc_session_activate(raw, &richErr) {
+		s.handlerMu.Lock()
+		s.activateFailed = true
+		s.handlerMu.Unlock()
 		if richErr != nil {
 			return richErrorFromOwnedRaw(richErr)
 		}
@@ -2326,6 +2434,7 @@ func (s *Session) Cancel() {
 		return
 	}
 	active := s.active
+	activateFailed := s.activateFailed
 	fromHandle := s.fromHandle
 	owned := s.owned
 	inTok := s.incomingToken
@@ -2334,7 +2443,7 @@ func (s *Session) Cancel() {
 	s.canceled = true
 	s.raw = nil
 	s.incomingToken = 0
-	if !hasCancelHandler || (!active && !fromHandle) {
+	if !hasCancelHandler || (!active && !activateFailed && !fromHandle) {
 		s.cancelToken = 0
 	}
 	s.handlerMu.Unlock()
@@ -2342,8 +2451,19 @@ func (s *Session) Cancel() {
 	if inTok != 0 {
 		xpcSessionRelease(inTok)
 	}
-	if (!hasCancelHandler || (!active && !fromHandle)) && canTok != 0 {
+	if (!hasCancelHandler || (!active && !activateFailed && !fromHandle)) && canTok != 0 {
 		xpcSessionRelease(canTok)
+	}
+	if owned && !active && !activateFailed && !fromHandle {
+		// Releasing an inactive session triggers an API misuse crash per
+		// <xpc/session.h>; activate first, and cancel only if activation
+		// succeeded (a failed activation automatically cancels the session).
+		var richErr unsafe.Pointer
+		if raw_xpc_session_activate(raw, &richErr) {
+			active = true
+		} else if richErr != nil {
+			releaseRaw(richErr)
+		}
 	}
 	if active || fromHandle {
 		raw_xpc_session_cancel(raw)
@@ -4231,14 +4351,30 @@ func xpcConnectionTrampoline() uintptr {
 			if e == nil || e.c == nil {
 				return
 			}
-			if raw_xpc_get_type(message) != xpcTypeSymbol("xpc_type_dictionary") {
+			kind := raw_xpc_get_type(message)
+			if kind == xpcTypeSymbol("xpc_type_connection") {
+				acceptConnectionPeer(e.c, message)
+				return
+			}
+			if kind == xpcTypeSymbol("xpc_type_error") {
+				e.c.mu.Lock()
+				isPeer := e.c.parent != nil
+				e.c.mu.Unlock()
+				if isPeer {
+					_ = cancelConnection(e.c)
+				}
+				return
+			}
+			if kind != xpcTypeSymbol("xpc_type_dictionary") {
 				return
 			}
 			d, err := rawObjectToDictionary(message)
 			if err != nil {
 				return
 			}
+			e.c.mu.Lock()
 			handler := e.c.handler
+			e.c.mu.Unlock()
 			if handler != nil {
 				handler(d)
 			}

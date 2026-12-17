@@ -1621,3 +1621,325 @@ func TestConnectionChurnSharesTrampoline(t *testing.T) {
 		t.Errorf("16 connection cycles registered %d newXPCBlock entries, want 0", spent)
 	}
 }
+
+func TestAnonymousConnectionDeliversMessages(t *testing.T) {
+	if frameworkHandle == 0 {
+		t.Skip("XPC framework unavailable")
+	}
+	q := dispatch.QueueCreate("xpc.test.anonymous.delivery")
+	defer q.Release()
+	delivery := make(chan Dictionary, 4)
+	listener, err := NewAnonymousConnection(q, func(d Dictionary) {
+		delivery <- d
+	})
+	if err != nil {
+		t.Fatalf("NewAnonymousConnection: %v", err)
+	}
+	defer listener.Cancel()
+	if err := listener.Activate(); err != nil {
+		t.Fatalf("listener.Activate: %v", err)
+	}
+	ep, err := listener.Endpoint()
+	if err != nil {
+		t.Fatalf("listener.Endpoint: %v", err)
+	}
+	defer ep.Close()
+	client, err := NewConnectionFromEndpoint(ep, func(Dictionary) {})
+	if err != nil {
+		t.Fatalf("NewConnectionFromEndpoint: %v", err)
+	}
+	defer client.Cancel()
+	if err := client.Activate(); err != nil {
+		t.Fatalf("client.Activate: %v", err)
+	}
+	for i := int64(0); i < 3; i++ {
+		if err := client.SendDictionary(Dictionary{"op": "hello", "seq": i}); err != nil {
+			t.Fatalf("SendDictionary %d: %v", i, err)
+		}
+		select {
+		case msg := <-delivery:
+			if msg["op"] != "hello" {
+				t.Fatalf("delivery %d: unexpected payload %#v", i, msg)
+			}
+		case <-time.After(2 * time.Second):
+			t.Fatalf("delivery %d: timed out waiting for listener message", i)
+		}
+	}
+}
+
+func TestAnonymousConnectionCallDictionaryTransportError(t *testing.T) {
+	if frameworkHandle == 0 {
+		t.Skip("XPC framework unavailable")
+	}
+	for _, async := range []bool{false, true} {
+		name := "sync"
+		if async {
+			name = "async"
+		}
+		t.Run(name, func(t *testing.T) {
+			q := dispatch.QueueCreate("xpc.test.anonymous.refusal." + name)
+			defer q.Release()
+			listener, err := NewAnonymousConnection(q, func(Dictionary) {})
+			if err != nil {
+				t.Fatalf("NewAnonymousConnection: %v", err)
+			}
+			defer listener.Cancel()
+			if err := listener.Activate(); err != nil {
+				t.Fatalf("listener.Activate: %v", err)
+			}
+			ep, err := listener.Endpoint()
+			if err != nil {
+				t.Fatalf("listener.Endpoint: %v", err)
+			}
+			defer ep.Close()
+			client, err := NewConnectionFromEndpoint(ep, func(Dictionary) {})
+			if err != nil {
+				t.Fatalf("NewConnectionFromEndpoint: %v", err)
+			}
+			defer client.Cancel()
+			if err := client.Activate(); err != nil {
+				t.Fatalf("client.Activate: %v", err)
+			}
+			ctx := context.Background()
+			if async {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithTimeout(ctx, 3*time.Second)
+				defer cancel()
+			}
+			reply, err := client.CallDictionary(ctx, Dictionary{"op": "hello"})
+			if reply != nil || err == nil || errors.Is(err, context.DeadlineExceeded) {
+				t.Fatalf("CallDictionary(%s) = (%#v, %v), want transport error", name, reply, err)
+			}
+		})
+	}
+}
+
+func TestInactiveSessionDisposal(t *testing.T) {
+	if frameworkHandle == 0 {
+		t.Skip("XPC framework unavailable")
+	}
+	fakeObj := pointerFromHandle(0xfeed1)
+	fakeErr := pointerFromHandle(0xfeed2)
+
+	setupDoubles := func(t *testing.T, activateOK bool) *[]string {
+		t.Helper()
+		var seq []string
+		origCreate := rawfn_xpc_session_create_xpc_service
+		origActivate := rawfn_xpc_session_activate
+		origCancel := rawfn_xpc_session_cancel
+		origRelease := rawfn_xpc_release
+		origDesc := rawfn_xpc_rich_error_copy_description
+		origRetry := rawfn_xpc_rich_error_can_retry
+		t.Cleanup(func() {
+			rawfn_xpc_session_create_xpc_service = origCreate
+			rawfn_xpc_session_activate = origActivate
+			rawfn_xpc_session_cancel = origCancel
+			rawfn_xpc_release = origRelease
+			rawfn_xpc_rich_error_copy_description = origDesc
+			rawfn_xpc_rich_error_can_retry = origRetry
+		})
+		rawfn_xpc_session_create_xpc_service = func(_ string, _ unsafe.Pointer, flags uint64, _ *unsafe.Pointer) unsafe.Pointer {
+			if flags&xpcSessionCreateInactive != 0 {
+				seq = append(seq, "create-inactive")
+			} else {
+				seq = append(seq, "create-active")
+			}
+			return fakeObj
+		}
+		rawfn_xpc_session_activate = func(_ unsafe.Pointer, errOut *unsafe.Pointer) bool {
+			if activateOK {
+				seq = append(seq, "activate-ok")
+				return true
+			}
+			seq = append(seq, "activate-fail")
+			if errOut != nil {
+				*errOut = fakeErr
+			}
+			return false
+		}
+		rawfn_xpc_session_cancel = func(_ unsafe.Pointer) {
+			seq = append(seq, "cancel")
+		}
+		rawfn_xpc_release = func(p unsafe.Pointer) {
+			if p == fakeObj {
+				seq = append(seq, "release")
+			} else if p == fakeErr {
+				seq = append(seq, "release-err")
+			}
+		}
+		rawfn_xpc_rich_error_copy_description = func(_ unsafe.Pointer) *byte { return nil }
+		rawfn_xpc_rich_error_can_retry = func(_ unsafe.Pointer) bool { return false }
+		return &seq
+	}
+
+	t.Run("inactive cancel activates then cancels then releases", func(t *testing.T) {
+		seq := setupDoubles(t, true)
+		s, err := DialXPCService("com.example.inactive", SessionOptions{Inactive: true})
+		if err != nil {
+			t.Fatalf("DialXPCService: %v", err)
+		}
+		s.Cancel()
+		want := []string{"create-inactive", "activate-ok", "cancel", "release"}
+		if !reflect.DeepEqual(*seq, want) {
+			t.Fatalf("sequence = %v, want %v", *seq, want)
+		}
+	})
+
+	t.Run("inactive cancel with failed activation releases without cancel", func(t *testing.T) {
+		seq := setupDoubles(t, false)
+		s, err := DialXPCService("com.example.inactive.fail", SessionOptions{Inactive: true})
+		if err != nil {
+			t.Fatalf("DialXPCService: %v", err)
+		}
+		s.Cancel()
+		want := []string{"create-inactive", "activate-fail", "release-err", "release"}
+		if !reflect.DeepEqual(*seq, want) {
+			t.Fatalf("sequence = %v, want %v", *seq, want)
+		}
+	})
+
+	t.Run("explicit failed activation then cancel does not reactivate or cancel", func(t *testing.T) {
+		seq := setupDoubles(t, false)
+		s, err := DialXPCService("com.example.explicit.fail", SessionOptions{Inactive: true})
+		if err != nil {
+			t.Fatalf("DialXPCService: %v", err)
+		}
+		if err := s.Activate(); err == nil {
+			t.Fatal("Activate() = nil, want error")
+		}
+		s.Cancel()
+		want := []string{"create-inactive", "activate-fail", "release-err", "release"}
+		if !reflect.DeepEqual(*seq, want) {
+			t.Fatalf("sequence = %v, want %v", *seq, want)
+		}
+	})
+
+	t.Run("missing optional requirement setter preflights before create", func(t *testing.T) {
+		seq := setupDoubles(t, true)
+		restore := requireSymbol("xpc_session_set_peer_requirement")
+		defer restore()
+		req := &PeerRequirement{raw: pointerFromHandle(0xbeef)}
+		if _, err := DialXPCService("com.example.preflight", SessionOptions{Requirement: req}); err == nil {
+			t.Fatal("DialXPCService with missing setter = nil, want error")
+		}
+		if len(*seq) != 0 {
+			t.Fatalf("preflight failure invoked native calls %v, want none", *seq)
+		}
+	})
+}
+
+func TestInactiveListenerDisposal(t *testing.T) {
+	if frameworkHandle == 0 {
+		t.Skip("XPC framework unavailable")
+	}
+	fakeObj := pointerFromHandle(0xface1)
+	fakeErr := pointerFromHandle(0xface2)
+
+	setupDoubles := func(t *testing.T, activateOK bool) *[]string {
+		t.Helper()
+		var seq []string
+		origCreate := rawfn_xpc_listener_create
+		origActivate := rawfn_xpc_listener_activate
+		origCancel := rawfn_xpc_listener_cancel
+		origRelease := rawfn_xpc_release
+		origDesc := rawfn_xpc_rich_error_copy_description
+		origRetry := rawfn_xpc_rich_error_can_retry
+		t.Cleanup(func() {
+			rawfn_xpc_listener_create = origCreate
+			rawfn_xpc_listener_activate = origActivate
+			rawfn_xpc_listener_cancel = origCancel
+			rawfn_xpc_release = origRelease
+			rawfn_xpc_rich_error_copy_description = origDesc
+			rawfn_xpc_rich_error_can_retry = origRetry
+		})
+		rawfn_xpc_listener_create = func(_ string, _ unsafe.Pointer, flags uint64, _ unsafe.Pointer, _ *unsafe.Pointer) unsafe.Pointer {
+			if flags&xpcListenerCreateInactive != 0 {
+				seq = append(seq, "create-inactive")
+			} else {
+				seq = append(seq, "create-active")
+			}
+			return fakeObj
+		}
+		rawfn_xpc_listener_activate = func(_ unsafe.Pointer, errOut *unsafe.Pointer) bool {
+			if activateOK {
+				seq = append(seq, "activate-ok")
+				return true
+			}
+			seq = append(seq, "activate-fail")
+			if errOut != nil {
+				*errOut = fakeErr
+			}
+			return false
+		}
+		rawfn_xpc_listener_cancel = func(_ unsafe.Pointer) {
+			seq = append(seq, "cancel")
+		}
+		rawfn_xpc_release = func(p unsafe.Pointer) {
+			if p == fakeObj {
+				seq = append(seq, "release")
+			} else if p == fakeErr {
+				seq = append(seq, "release-err")
+			}
+		}
+		rawfn_xpc_rich_error_copy_description = func(_ unsafe.Pointer) *byte { return nil }
+		rawfn_xpc_rich_error_can_retry = func(_ unsafe.Pointer) bool { return false }
+		return &seq
+	}
+
+	incoming := func(req IncomingSessionRequest) IncomingDecision { return req.Reject("test") }
+
+	t.Run("inactive cancel activates then cancels then releases", func(t *testing.T) {
+		seq := setupDoubles(t, true)
+		l, err := NewServiceListener("com.example.listener.inactive", ListenerOptions{Inactive: true}, incoming)
+		if err != nil {
+			t.Fatalf("NewServiceListener: %v", err)
+		}
+		l.Cancel()
+		want := []string{"create-inactive", "activate-ok", "cancel", "release"}
+		if !reflect.DeepEqual(*seq, want) {
+			t.Fatalf("sequence = %v, want %v", *seq, want)
+		}
+	})
+
+	t.Run("inactive cancel with failed activation releases without cancel", func(t *testing.T) {
+		seq := setupDoubles(t, false)
+		l, err := NewServiceListener("com.example.listener.inactive.fail", ListenerOptions{Inactive: true}, incoming)
+		if err != nil {
+			t.Fatalf("NewServiceListener: %v", err)
+		}
+		l.Cancel()
+		want := []string{"create-inactive", "activate-fail", "release-err", "release"}
+		if !reflect.DeepEqual(*seq, want) {
+			t.Fatalf("sequence = %v, want %v", *seq, want)
+		}
+	})
+
+	t.Run("explicit failed activation then cancel does not reactivate or cancel", func(t *testing.T) {
+		seq := setupDoubles(t, false)
+		l, err := NewServiceListener("com.example.listener.explicit.fail", ListenerOptions{Inactive: true}, incoming)
+		if err != nil {
+			t.Fatalf("NewServiceListener: %v", err)
+		}
+		if err := l.Activate(); err == nil {
+			t.Fatal("Activate() = nil, want error")
+		}
+		l.Cancel()
+		want := []string{"create-inactive", "activate-fail", "release-err", "release"}
+		if !reflect.DeepEqual(*seq, want) {
+			t.Fatalf("sequence = %v, want %v", *seq, want)
+		}
+	})
+
+	t.Run("missing optional requirement setter preflights before create", func(t *testing.T) {
+		seq := setupDoubles(t, true)
+		restore := requireSymbol("xpc_listener_set_peer_requirement")
+		defer restore()
+		req := &PeerRequirement{raw: pointerFromHandle(0xbeef)}
+		if _, err := NewServiceListener("com.example.listener.preflight", ListenerOptions{Requirement: req}, incoming); err == nil {
+			t.Fatal("NewServiceListener with missing setter = nil, want error")
+		}
+		if len(*seq) != 0 {
+			t.Fatalf("preflight failure invoked native calls %v, want none", *seq)
+		}
+	})
+}
