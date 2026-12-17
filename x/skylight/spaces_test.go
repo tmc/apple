@@ -3,6 +3,7 @@
 package skylight_test
 
 import (
+	"errors"
 	"testing"
 	"unsafe"
 
@@ -121,29 +122,59 @@ func TestActiveSpaceAgreesWithWindowSpaces(t *testing.T) {
 // window's spaces". A disagreement here is IsWindowOffSpace inventing an
 // answer, which is what would make it unsafe as a routing precondition.
 func TestIsWindowOffSpaceMatchesSpaces(t *testing.T) {
-	w := onScreenWindow(t)
-
 	active, err := skylight.ActiveSpace()
 	if err != nil {
 		t.Fatalf("ActiveSpace: %v", err)
 	}
-	spaces, err := skylight.SpacesForWindow(w)
-	if err != nil {
-		t.Fatalf("SpacesForWindow(%d): %v", w, err)
-	}
-	want := true
-	for _, s := range spaces {
-		if s == active {
-			want = false
+
+	for _, w := range onScreenWindows(t) {
+		spaces, err := skylight.SpacesForWindow(w)
+		if err != nil || len(spaces) == 0 {
+			continue
 		}
+		want := true
+		for _, s := range spaces {
+			if s == active {
+				want = false
+			}
+		}
+
+		got, err := skylight.IsWindowOffSpace(w)
+		if err != nil {
+			t.Fatalf("IsWindowOffSpace(%d): %v", w, err)
+		}
+		if got != want {
+			t.Errorf("IsWindowOffSpace(%d) = %v, want %v (active=%d spaces=%v)", w, got, want, active, spaces)
+		}
+		return
+	}
+	t.Skip("no on-screen window reported any spaces")
+}
+
+// TestIsWindowOffSpaceUnknownWindow checks that windows with no space
+// membership (such as 0 or an unknown window ID) return ErrUnknownWindowSpaces
+// with offSpace=false rather than silently reporting offSpace=true.
+func TestIsWindowOffSpaceUnknownWindow(t *testing.T) {
+	if _, err := skylight.ActiveSpace(); err != nil {
+		t.Skipf("ActiveSpace unavailable: %v", err)
 	}
 
-	got, err := skylight.IsWindowOffSpace(w)
-	if err != nil {
-		t.Fatalf("IsWindowOffSpace(%d): %v", w, err)
-	}
-	if got != want {
-		t.Errorf("IsWindowOffSpace(%d) = %v, want %v (active=%d spaces=%v)", w, got, want, active, spaces)
+	for _, tc := range []struct {
+		name string
+		wid  skylight.Window
+	}{
+		{name: "zero", wid: 0},
+		{name: "unknown", wid: 0x7FFFFFF0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			offSpace, err := skylight.IsWindowOffSpace(tc.wid)
+			if offSpace {
+				t.Errorf("IsWindowOffSpace(%d) offSpace = true, want false", tc.wid)
+			}
+			if !errors.Is(err, skylight.ErrUnknownWindowSpaces) {
+				t.Errorf("IsWindowOffSpace(%d) err = %v, want errors.Is(_, ErrUnknownWindowSpaces)", tc.wid, err)
+			}
+		})
 	}
 }
 

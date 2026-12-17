@@ -3,6 +3,7 @@
 package skylight
 
 import (
+	"errors"
 	"fmt"
 	"sync"
 	"unsafe"
@@ -118,7 +119,17 @@ func SpacesForWindow(w Window) ([]Space, error) {
 	return spaces, nil
 }
 
-// IsWindowOffSpace reports whether the window is present on the current active space.
+// ErrUnknownWindowSpaces is returned by [IsWindowOffSpace] when the window
+// server reports no space membership for a window (for example, window ID 0
+// or a stale window ID).
+var ErrUnknownWindowSpaces = errors.New("skylight: window has no space membership")
+
+// IsWindowOffSpace reports whether the window is on a space other than the
+// current active space.
+//
+// When [SpacesForWindow] returns no spaces for w (for example, w == 0 or a
+// stale window ID), IsWindowOffSpace returns (false, [ErrUnknownWindowSpaces])
+// rather than reporting the window as off-space.
 func IsWindowOffSpace(w Window) (bool, error) {
 	active, err := ActiveSpace()
 	if err != nil {
@@ -128,6 +139,9 @@ func IsWindowOffSpace(w Window) (bool, error) {
 	spaces, err := SpacesForWindow(w)
 	if err != nil {
 		return false, err
+	}
+	if len(spaces) == 0 {
+		return false, ErrUnknownWindowSpaces
 	}
 
 	for _, s := range spaces {
