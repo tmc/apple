@@ -750,22 +750,18 @@ func activateConnection(c *Connection) error {
 		return errors.New("xpc: connection is not initialized")
 	}
 	c.mu.Lock()
-	raw := c.raw
-	blk := c.eventBlk
-	c.mu.Unlock()
-	if raw == nil {
+	defer c.mu.Unlock()
+	if c.raw == nil {
 		return errors.New("xpc: connection is not initialized")
 	}
-	if blk == nil {
+	if c.eventBlk == nil {
 		return errors.New("xpc: connection has no event handler")
 	}
 	if err := requireRawSymbols(rawSyms_Connection_Activate...); err != nil {
 		return err
 	}
-	raw_xpc_connection_activate(raw)
-	c.mu.Lock()
+	raw_xpc_connection_activate(c.raw)
 	c.active = true
-	c.mu.Unlock()
 	return nil
 }
 
@@ -2091,40 +2087,34 @@ func (l *Listener) Activate() error {
 	if l.createErr != nil {
 		return l.createErr
 	}
+	// Cancel also activates an inactive listener. Keep the check, the
+	// native call and the state change together to avoid double activation.
 	l.mu.Lock()
-	raw := l.raw
-	active := l.active
-	activateFailed := l.activateFailed
-	canceled := l.canceled
-	l.mu.Unlock()
-	if raw == nil {
+	defer l.mu.Unlock()
+	if l.raw == nil {
 		return errors.New("xpc: listener is not initialized")
 	}
-	if canceled {
+	if l.canceled {
 		return errors.New("xpc: listener is canceled")
 	}
-	if active {
+	if l.active {
 		return errors.New("xpc: listener is already active")
 	}
-	if activateFailed {
+	if l.activateFailed {
 		return errors.New("xpc: listener activation already failed")
 	}
 	if err := requireRawSymbols(rawSyms_Listener_Activate...); err != nil {
 		return err
 	}
 	var richErr unsafe.Pointer
-	if !raw_xpc_listener_activate(raw, &richErr) {
-		l.mu.Lock()
+	if !raw_xpc_listener_activate(l.raw, &richErr) {
 		l.activateFailed = true
-		l.mu.Unlock()
 		if richErr != nil {
 			return richErrorFromOwnedRaw(richErr)
 		}
 		return errors.New("xpc: listener activation failed")
 	}
-	l.mu.Lock()
 	l.active = true
-	l.mu.Unlock()
 	return nil
 }
 
@@ -2363,37 +2353,31 @@ func (s *Session) Activate() error {
 	if err := requireRawSymbols(rawSyms_Session_Activate...); err != nil {
 		return err
 	}
+	// Cancel also activates an inactive session. Keep the check, the
+	// native call and the state change together to avoid double activation.
 	s.handlerMu.Lock()
-	raw := s.raw
-	active := s.active
-	activateFailed := s.activateFailed
-	canceled := s.canceled
-	s.handlerMu.Unlock()
-	if raw == nil {
+	defer s.handlerMu.Unlock()
+	if s.raw == nil {
 		return errors.New("xpc: session is not initialized")
 	}
-	if canceled {
+	if s.canceled {
 		return errors.New("xpc: session is canceled")
 	}
-	if active {
+	if s.active {
 		return errors.New("xpc: session is already active")
 	}
-	if activateFailed {
+	if s.activateFailed {
 		return errors.New("xpc: session activation already failed")
 	}
 	var richErr unsafe.Pointer
-	if !raw_xpc_session_activate(raw, &richErr) {
-		s.handlerMu.Lock()
+	if !raw_xpc_session_activate(s.raw, &richErr) {
 		s.activateFailed = true
-		s.handlerMu.Unlock()
 		if richErr != nil {
 			return richErrorFromOwnedRaw(richErr)
 		}
 		return errors.New("xpc: session activation failed")
 	}
-	s.handlerMu.Lock()
 	s.active = true
-	s.handlerMu.Unlock()
 	return nil
 }
 

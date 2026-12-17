@@ -15,6 +15,7 @@ import (
 	"reflect"
 	"sort"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 	"unsafe"
@@ -1711,6 +1712,43 @@ func TestAnonymousConnectionCallDictionaryTransportError(t *testing.T) {
 				t.Fatalf("CallDictionary(%s) = (%#v, %v), want transport error", name, reply, err)
 			}
 		})
+	}
+}
+
+// Both Activate and Cancel can activate an inactive object. Check that
+// the native call stays inside the same critical section as the state change.
+func TestActivationSerializedWithCancel(t *testing.T) {
+	raw := unsafe.Pointer(new(byte))
+	s := &Session{raw: raw, owned: true}
+	l := &Listener{raw: raw}
+	c := &Connection{raw: raw, eventBlk: raw, owned: true}
+
+	session, listener, connection := rawfn_xpc_session_activate, rawfn_xpc_listener_activate, rawfn_xpc_connection_activate
+	defer func() {
+		rawfn_xpc_session_activate = session
+		rawfn_xpc_listener_activate = listener
+		rawfn_xpc_connection_activate = connection
+	}()
+	check := func(kind string, mu *sync.Mutex) {
+		t.Helper()
+		if mu.TryLock() {
+			mu.Unlock()
+			t.Errorf("%s activation permits concurrent cancellation", kind)
+		}
+	}
+	rawfn_xpc_session_activate = func(unsafe.Pointer, *unsafe.Pointer) bool {
+		check("session", &s.handlerMu)
+		return true
+	}
+	rawfn_xpc_listener_activate = func(unsafe.Pointer, *unsafe.Pointer) bool {
+		check("listener", &l.mu)
+		return true
+	}
+	rawfn_xpc_connection_activate = func(unsafe.Pointer) { check("connection", &c.mu) }
+	for _, activate := range []func() error{s.Activate, l.Activate, c.Activate} {
+		if err := activate(); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
 
