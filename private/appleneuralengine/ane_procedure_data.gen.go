@@ -73,10 +73,6 @@ var _ IANEProcedureData = ANEProcedureData{}
 //   - [IANEProcedureData.EncodeWithCoder]
 //   - [IANEProcedureData.ProcedureSymbol]
 //   - [IANEProcedureData.WeightArray]
-//   - [IANEProcedureData.MutableWeightsBufferID]
-//   - [IANEProcedureData.SetMutableWeightsBufferID]
-//   - [IANEProcedureData.MutableWeightsBufferSize]
-//   - [IANEProcedureData.SetMutableWeightsBufferSize]
 //   - [IANEProcedureData.InitWithCoder]
 //   - [IANEProcedureData.InitWithProcedureWeightArray]
 type IANEProcedureData interface {
@@ -87,10 +83,6 @@ type IANEProcedureData interface {
 	EncodeWithCoder(coder foundation.INSCoder)
 	ProcedureSymbol() string
 	WeightArray() foundation.INSArray
-	MutableWeightsBufferID() uint64
-	SetMutableWeightsBufferID(value uint64)
-	MutableWeightsBufferSize() uint64
-	SetMutableWeightsBufferSize(value uint64)
 	InitWithCoder(coder foundation.INSCoder) ANEProcedureData
 	InitWithProcedureWeightArray(procedure objectivec.IObject, array objectivec.IObject) ANEProcedureData
 }

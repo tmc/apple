@@ -208,28 +208,6 @@ var _ IANEVirtualClient = ANEVirtualClient{}
 //   - [IANEVirtualClient.UpdatePerformanceStats]
 //   - [IANEVirtualClient.ValidateEnvironmentForPrecompiledBinarySupport]
 //   - [IANEVirtualClient.ValidateNetworkCreateUuidFunctionDirectoryPathScratchPadPathMilTextData]
-//   - [IANEVirtualClient.AssetExistsOnHost]
-//   - [IANEVirtualClient.CompileModelLegacyOptionsQosError]
-//   - [IANEVirtualClient.CompiledModelExistsForLegacy]
-//   - [IANEVirtualClient.CopyModelAttributesToDictionaryDictionaryVmData]
-//   - [IANEVirtualClient.CopyModelMetaDataOptionsDictionaryVmDataShouldEncodeKey]
-//   - [IANEVirtualClient.CreateIOSurfaceWithDataLengthIoSID]
-//   - [IANEVirtualClient.CreateIOSurfaceWithDataSizeIoSID]
-//   - [IANEVirtualClient.CreateValidationResultForNetworkCreateMLIRValidation_params]
-//   - [IANEVirtualClient.DoMapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
-//   - [IANEVirtualClient.DoSyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
-//   - [IANEVirtualClient.DoUnmapMutableWeightsForModelAndProcedure]
-//   - [IANEVirtualClient.LoadModelLegacyOptionsQosError]
-//   - [IANEVirtualClient.MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
-//   - [IANEVirtualClient.PurgeCompiledModelLegacy]
-//   - [IANEVirtualClient.SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
-//   - [IANEVirtualClient.TransferAssetsToHostAtPathWithUUIDModelType]
-//   - [IANEVirtualClient.TransferAssetsToHostAtPathUnlockedWithUUIDModelType]
-//   - [IANEVirtualClient.TransferDirectoryMetaDataToHostWithUUID]
-//   - [IANEVirtualClient.TransferFileToHostWithPathWithChunkSizeWithUUIDOverWriteFileNameWith]
-//   - [IANEVirtualClient.TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithChunkSizeBytesWithExistingIOSurface]
-//   - [IANEVirtualClient.TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithWithExistingIOSurface]
-//   - [IANEVirtualClient.UnmapMutableWeightsForModelAndProcedure]
 //   - [IANEVirtualClient.InitWithSingletonAccess]
 type IANEVirtualClient interface {
 	objectivec.IObject
@@ -296,28 +274,6 @@ type IANEVirtualClient interface {
 	UpdatePerformanceStats(stats *VMData) objectivec.IObject
 	ValidateEnvironmentForPrecompiledBinarySupport() bool
 	ValidateNetworkCreateUuidFunctionDirectoryPathScratchPadPathMilTextData(create uint64, uuid objectivec.IObject, function objectivec.IObject, path objectivec.IObject, path2 objectivec.IObject, data objectivec.IObject) corefoundation.CFDictionaryRef
-	AssetExistsOnHost(host objectivec.IObject) bool
-	CompileModelLegacyOptionsQosError(legacy objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error)
-	CompiledModelExistsForLegacy(legacy objectivec.IObject) bool
-	CopyModelAttributesToDictionaryDictionaryVmData(dictionary objectivec.IObject, dictionary2 corefoundation.CFDictionaryRef, data *VMData)
-	CopyModelMetaDataOptionsDictionaryVmDataShouldEncodeKey(data objectivec.IObject, options objectivec.IObject, dictionary corefoundation.CFDictionaryRef, data2 *VMData, key bool)
-	CreateIOSurfaceWithDataLengthIoSID(data objectivec.IObject, length uint64, sid *uint32) iosurface.IOSurfaceRef
-	CreateIOSurfaceWithDataSizeIoSID(data string, size uint64, sid *uint32) iosurface.IOSurfaceRef
-	CreateValidationResultForNetworkCreateMLIRValidation_params(mlir uint64, validation_params corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
-	DoMapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error)
-	DoSyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error)
-	DoUnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool
-	LoadModelLegacyOptionsQosError(legacy objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error)
-	MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error)
-	PurgeCompiledModelLegacy(legacy objectivec.IObject)
-	SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error)
-	TransferAssetsToHostAtPathWithUUIDModelType(path objectivec.IObject, uuid objectivec.IObject, type_ objectivec.IObject) bool
-	TransferAssetsToHostAtPathUnlockedWithUUIDModelType(unlocked objectivec.IObject, uuid objectivec.IObject, type_ objectivec.IObject) bool
-	TransferDirectoryMetaDataToHostWithUUID(host objectivec.IObject, uuid objectivec.IObject) bool
-	TransferFileToHostWithPathWithChunkSizeWithUUIDOverWriteFileNameWith(path objectivec.IObject, size uint32, uuid objectivec.IObject, with objectivec.IObject) bool
-	TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithChunkSizeBytesWithExistingIOSurface(path objectivec.IObject, uuid objectivec.IObject, path2 objectivec.IObject, with objectivec.IObject, bytes uint32, iOSurface iosurface.IOSurfaceRef) bool
-	TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithWithExistingIOSurface(path objectivec.IObject, uuid objectivec.IObject, path2 objectivec.IObject, with objectivec.IObject, iOSurface iosurface.IOSurfaceRef) bool
-	UnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool
 	InitWithSingletonAccess() ANEVirtualClient
 	CopyToIOSurfaceLengthIoSID(iOSurface objectivec.IObject, length uint64, sid *uint32) iosurface.IOSurfaceRef
 	CopyToIOSurfaceSizeIoSID(iOSurface string, size uint64, sid *uint32) iosurface.IOSurfaceRef

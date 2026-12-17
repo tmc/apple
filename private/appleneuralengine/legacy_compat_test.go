@@ -95,3 +95,25 @@ func TestLegacyMacOS26CompatUnavailableBehavior(t *testing.T) {
 		_ = c.CreateIOSurfaceWithWidthPixel_sizeHeightBytesPerElement(w, p, h, b)
 	}
 }
+
+// A descriptor implemented against v0.7.2 must still satisfy the interface.
+// The concrete wrapper also exposes the newer selector.
+type descriptorV072 interface {
+	objectivec.IObject
+	HexStringIdentifier() objectivec.IObject
+	IsEqualToInMemoryModelDescriptor(objectivec.IObject) bool
+	IsMILModel() bool
+	NetworkText() foundation.NSData
+	NetworkTextHash() string
+	OptionsPlist() foundation.NSData
+	OptionsPlistHash() string
+	Weights() foundation.INSDictionary
+	WeightsHash() string
+	InitWithNetworkTextWeightsOptionsPlistIsMILModel(objectivec.IObject, objectivec.IObject, objectivec.IObject, bool) ANEInMemoryModelDescriptor
+}
+
+var (
+	_ IANEInMemoryModelDescriptor = descriptorV072(nil)
+	_ descriptorV072              = IANEInMemoryModelDescriptor(nil)
+	_                             = ANEInMemoryModelDescriptor.PerFileHashes
+)

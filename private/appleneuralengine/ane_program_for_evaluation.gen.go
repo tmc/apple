@@ -95,9 +95,6 @@ var _ IANEProgramForEvaluation = ANEProgramForEvaluation{}
 //   - [IANEProgramForEvaluation.ProgramInferenceOtherErrorForMessageModelMethodName]
 //   - [IANEProgramForEvaluation.QueueDepth]
 //   - [IANEProgramForEvaluation.RequestsInFlight]
-//   - [IANEProgramForEvaluation.DeviceController]
-//   - [IANEProgramForEvaluation.MapMutableWeightsBufferDirectForProcedureBufferIDBufferSizeError]
-//   - [IANEProgramForEvaluation.UnmapMutableWeightsBufferDirectForProcedureBufferID]
 //   - [IANEProgramForEvaluation.InitWithControllerIntermediateBufferHandleQueueDepth]
 type IANEProgramForEvaluation interface {
 	objectivec.IObject
@@ -118,9 +115,6 @@ type IANEProgramForEvaluation interface {
 	ProgramInferenceOtherErrorForMessageModelMethodName(message *ANENotificationMessageStruct, model objectivec.IObject, name objectivec.IObject) objectivec.IObject
 	QueueDepth() int8
 	RequestsInFlight() objectivec.Object
-	DeviceController() objectivec.IObject
-	MapMutableWeightsBufferDirectForProcedureBufferIDBufferSizeError(procedure objectivec.IObject, id uint64, buffer unsafe.Pointer) (uint64, error)
-	UnmapMutableWeightsBufferDirectForProcedureBufferID(procedure objectivec.IObject, id uint64) bool
 	InitWithControllerIntermediateBufferHandleQueueDepth(controller objectivec.IObject, handle uint64, depth int8) ANEProgramForEvaluation
 }
 
