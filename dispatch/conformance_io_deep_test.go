@@ -12,11 +12,26 @@ import (
 	"crypto/sha256"
 	"os"
 	"os/signal"
+	"sync"
 	"sync/atomic"
 	"syscall"
 	"testing"
 	"time"
 )
+
+// The file descriptor belongs to dispatch until the cleanup handler runs.
+// Wait before another channel or the next test can reuse it.
+func openTestIO(t *testing.T, typ IOType, f *os.File, q Queue) (IO, func()) {
+	t.Helper()
+	cleanup := make(chan error, 1)
+	ch := IOCreate(typ, int(f.Fd()), q, func(err error) { cleanup <- err })
+	return ch, sync.OnceFunc(func() {
+		t.Helper()
+		ch.Close(0)
+		defer ch.Release()
+		waitForIOCleanup(t, cleanup)
+	})
+}
 
 func TestIOBarrierRunsAfterWrites(t *testing.T) {
 	// dispatch_io_barrier takes a block; the barrier closure must actually
@@ -28,8 +43,9 @@ func TestIOBarrierRunsAfterWrites(t *testing.T) {
 	defer f.Close()
 
 	q := QueueCreate("com.appledocs.dispatch.deep.io-barrier")
-	ch := IOCreate(IORandom, int(f.Fd()), q, func(error) {})
-	defer ch.Close(0)
+	defer q.Release()
+	ch, closeIO := openTestIO(t, IORandom, f, q)
+	defer closeIO()
 
 	payload := patternBytes(1<<16, 7)
 	d := DataCreate(payload)
@@ -70,10 +86,12 @@ func TestIOLargeTransferRoundTrip(t *testing.T) {
 	defer f.Close()
 
 	q := QueueCreate("com.appledocs.dispatch.deep.io-large")
+	defer q.Release()
 	payload := patternBytes(size, 11)
 	wantSum := sha256.Sum256(payload)
 
-	wch := IOCreate(IORandom, int(f.Fd()), q, func(error) {})
+	wch, closeWriter := openTestIO(t, IORandom, f, q)
+	defer closeWriter()
 	d := DataCreate(payload)
 	defer d.Release()
 	wdone := make(chan error, 1)
@@ -90,10 +108,10 @@ func TestIOLargeTransferRoundTrip(t *testing.T) {
 	case <-time.After(30 * time.Second):
 		t.Fatal("timeout writing 4MB")
 	}
-	wch.Close(0)
+	closeWriter()
 
-	rch := IOCreate(IORandom, int(f.Fd()), q, func(error) {})
-	defer rch.Close(0)
+	rch, closeReader := openTestIO(t, IORandom, f, q)
+	defer closeReader()
 	rch.SetHighWater(256 << 10) // force multiple delivery callbacks
 	var got []byte
 	var deliveries atomic.Int64
@@ -135,6 +153,7 @@ func TestIOStopCancelsPendingRead(t *testing.T) {
 	}
 
 	q := QueueCreate("com.appledocs.dispatch.deep.io-stop")
+	defer q.Release()
 	cleanup := make(chan error, 1)
 	ch := IOCreate(IOStream, int(r.Fd()), q, func(err error) {
 		cleanup <- err
@@ -178,7 +197,7 @@ func TestIOStopCancelsPendingRead(t *testing.T) {
 	case <-time.After(10 * time.Second):
 		t.Fatal("timeout waiting for IO cleanup")
 	}
-	_dispatch_release(uintptr(ch.io))
+	ch.Release()
 	if err := r.Close(); err != nil {
 		t.Fatal(err)
 	}
@@ -195,24 +214,22 @@ func TestIOPipeStreaming(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer r.Close()
-	defer w.Close()
 
 	q := QueueCreateConcurrent("com.appledocs.dispatch.deep.io-pipe")
+	defer q.Release()
 	payload := patternBytes(size, 13)
 
-	wch := IOCreate(IOStream, int(w.Fd()), q, func(error) {})
-	rch := IOCreate(IOStream, int(r.Fd()), q, func(error) {})
-	defer rch.Close(0)
+	wch, closeWriter := openTestIO(t, IOStream, w, q)
+	defer closeWriter()
+	rch, closeReader := openTestIO(t, IOStream, r, q)
+	defer closeReader()
 
 	d := DataCreate(payload)
 	defer d.Release()
+	wdone := make(chan error, 1)
 	wch.Write(0, d, q, func(done bool, _ Data, err error) {
 		if done {
-			if err != nil {
-				t.Errorf("pipe write failed: %v", err)
-			}
-			wch.Close(0)
-			w.Close() // EOF for the reader
+			wdone <- err
 		}
 	})
 
@@ -226,6 +243,18 @@ func TestIOPipeStreaming(t *testing.T) {
 			rdone <- err
 		}
 	})
+	select {
+	case err := <-wdone:
+		if err != nil {
+			t.Fatalf("pipe write failed: %v", err)
+		}
+	case <-time.After(30 * time.Second):
+		t.Fatal("timeout writing to pipe")
+	}
+	closeWriter()
+	if err := w.Close(); err != nil { // EOF for the reader
+		t.Fatal(err)
+	}
 	select {
 	case err := <-rdone:
 		if err != nil {
