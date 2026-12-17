@@ -315,7 +315,7 @@ func TryAXObserverCreate(application int32, callback AXObserverCallback, outObse
 		callback(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _aXObserverCreate(application, _block0, outObserver), nil
 }
 
@@ -348,7 +348,7 @@ func TryAXObserverCreateWithInfoCallback(application int32, callback AXObserverC
 		callback(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _aXObserverCreateWithInfoCallback(application, _block0, outObserver), nil
 }
 
@@ -453,16 +453,16 @@ func AXObserverRemoveNotification(observer AXObserverRef, element AXUIElementRef
 	return result
 }
 
-var _aXTextMarkerCreate func(allocator corefoundation.CFAllocatorRef, bytes *uint8, length int) AXTextMarkerRef
+var _aXTextMarkerCreate func(allocator corefoundation.CFAllocatorRef, bytes *byte, length int) AXTextMarkerRef
 var _aXTextMarkerCreateErr error
 
 // TryAXTextMarkerCreate is like [AXTextMarkerCreate] but returns an error
 // instead of panicking if AXTextMarkerCreate is unavailable at run time.
-func TryAXTextMarkerCreate(allocator corefoundation.CFAllocatorRef, bytes *uint8, length int) (AXTextMarkerRef, error) {
+func TryAXTextMarkerCreate(allocator corefoundation.CFAllocatorRef, bytes []byte, length int) (AXTextMarkerRef, error) {
 	if _aXTextMarkerCreate == nil {
 		return *new(AXTextMarkerRef), symbolCallError("AXTextMarkerCreate", "12.0", _aXTextMarkerCreateErr)
 	}
-	return _aXTextMarkerCreate(allocator, bytes, length), nil
+	return _aXTextMarkerCreate(allocator, unsafe.SliceData(bytes), length), nil
 }
 
 // AXTextMarkerCreate.
@@ -473,7 +473,7 @@ func TryAXTextMarkerCreate(allocator corefoundation.CFAllocatorRef, bytes *uint8
 // Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/3882823-axtextmarkercreate
-func AXTextMarkerCreate(allocator corefoundation.CFAllocatorRef, bytes *uint8, length int) AXTextMarkerRef {
+func AXTextMarkerCreate(allocator corefoundation.CFAllocatorRef, bytes []byte, length int) AXTextMarkerRef {
 	result, callErr := TryAXTextMarkerCreate(allocator, bytes, length)
 	if callErr != nil {
 		panic(callErr)
@@ -650,16 +650,16 @@ func AXTextMarkerRangeCreate(allocator corefoundation.CFAllocatorRef, startMarke
 	return result
 }
 
-var _aXTextMarkerRangeCreateWithBytes func(allocator corefoundation.CFAllocatorRef, startMarkerBytes *uint8, startMarkerLength int, endMarkerBytes *uint8, endMarkerLength int) AXTextMarkerRangeRef
+var _aXTextMarkerRangeCreateWithBytes func(allocator corefoundation.CFAllocatorRef, startMarkerBytes *byte, startMarkerLength int, endMarkerBytes *byte, endMarkerLength int) AXTextMarkerRangeRef
 var _aXTextMarkerRangeCreateWithBytesErr error
 
 // TryAXTextMarkerRangeCreateWithBytes is like [AXTextMarkerRangeCreateWithBytes] but returns an error
 // instead of panicking if AXTextMarkerRangeCreateWithBytes is unavailable at run time.
-func TryAXTextMarkerRangeCreateWithBytes(allocator corefoundation.CFAllocatorRef, startMarkerBytes *uint8, startMarkerLength int, endMarkerBytes *uint8, endMarkerLength int) (AXTextMarkerRangeRef, error) {
+func TryAXTextMarkerRangeCreateWithBytes(allocator corefoundation.CFAllocatorRef, startMarkerBytes []byte, startMarkerLength int, endMarkerBytes []byte, endMarkerLength int) (AXTextMarkerRangeRef, error) {
 	if _aXTextMarkerRangeCreateWithBytes == nil {
 		return *new(AXTextMarkerRangeRef), symbolCallError("AXTextMarkerRangeCreateWithBytes", "12.0", _aXTextMarkerRangeCreateWithBytesErr)
 	}
-	return _aXTextMarkerRangeCreateWithBytes(allocator, startMarkerBytes, startMarkerLength, endMarkerBytes, endMarkerLength), nil
+	return _aXTextMarkerRangeCreateWithBytes(allocator, unsafe.SliceData(startMarkerBytes), startMarkerLength, unsafe.SliceData(endMarkerBytes), endMarkerLength), nil
 }
 
 // AXTextMarkerRangeCreateWithBytes.
@@ -670,7 +670,7 @@ func TryAXTextMarkerRangeCreateWithBytes(allocator corefoundation.CFAllocatorRef
 // Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/3882830-axtextmarkerrangecreatewithbytes
-func AXTextMarkerRangeCreateWithBytes(allocator corefoundation.CFAllocatorRef, startMarkerBytes *uint8, startMarkerLength int, endMarkerBytes *uint8, endMarkerLength int) AXTextMarkerRangeRef {
+func AXTextMarkerRangeCreateWithBytes(allocator corefoundation.CFAllocatorRef, startMarkerBytes []byte, startMarkerLength int, endMarkerBytes []byte, endMarkerLength int) AXTextMarkerRangeRef {
 	result, callErr := TryAXTextMarkerRangeCreateWithBytes(allocator, startMarkerBytes, startMarkerLength, endMarkerBytes, endMarkerLength)
 	if callErr != nil {
 		panic(callErr)
@@ -2648,7 +2648,7 @@ func TryHIShapeEnumerate(inShape HIShapeRef, inOptions uint32, inProc HIShapeEnu
 		return inProc(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _hIShapeEnumerate(inShape, inOptions, _block0, inRefcon), nil
 }
 
@@ -4823,7 +4823,7 @@ func TryNewIconActionUPP(userRoutine IconActionProcPtr) (IconActionUPP, error) {
 		return userRoutine(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newIconActionUPP(_block0), nil
 }
 
@@ -4856,7 +4856,7 @@ func TryNewIconGetterUPP(userRoutine IconGetterProcPtr) (IconGetterUPP, error) {
 		return userRoutine(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newIconGetterUPP(_block0), nil
 }
 
@@ -4920,7 +4920,7 @@ func TryNewSpeechDoneUPP(userRoutine SpeechDoneProcPtr) (SpeechDoneUPP, error) {
 		userRoutine(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newSpeechDoneUPP(_block0), nil
 }
 
@@ -4955,7 +4955,7 @@ func TryNewSpeechErrorUPP(userRoutine SpeechErrorProcPtr) (SpeechErrorUPP, error
 		userRoutine(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newSpeechErrorUPP(_block0), nil
 }
 
@@ -4990,7 +4990,7 @@ func TryNewSpeechPhonemeUPP(userRoutine SpeechPhonemeProcPtr) (SpeechPhonemeUPP,
 		userRoutine(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newSpeechPhonemeUPP(_block0), nil
 }
 
@@ -5025,7 +5025,7 @@ func TryNewSpeechSyncUPP(userRoutine SpeechSyncProcPtr) (SpeechSyncUPP, error) {
 		userRoutine(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newSpeechSyncUPP(_block0), nil
 }
 
@@ -5060,7 +5060,7 @@ func TryNewSpeechTextDoneUPP(userRoutine SpeechTextDoneProcPtr) (SpeechTextDoneU
 		userRoutine(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newSpeechTextDoneUPP(_block0), nil
 }
 
@@ -5095,7 +5095,7 @@ func TryNewSpeechWordUPP(userRoutine SpeechWordProcPtr) (SpeechWordUPP, error) {
 		userRoutine(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newSpeechWordUPP(_block0), nil
 }
 
@@ -8936,7 +8936,7 @@ func TryPasteboardSetPromiseKeeper(inPasteboard PasteboardRef, inPromiseKeeper P
 		return inPromiseKeeper(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _pasteboardSetPromiseKeeper(inPasteboard, _block0, inContext), nil
 }
 

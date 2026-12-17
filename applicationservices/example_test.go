@@ -4,6 +4,7 @@ package applicationservices_test
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/tmc/apple/applicationservices"
 	"github.com/tmc/apple/corefoundation"
@@ -12,7 +13,7 @@ import (
 func ExampleAXUIElementCreateSystemWide() {
 	elem := applicationservices.AXUIElementCreateSystemWide()
 	typeID := applicationservices.AXUIElementGetTypeID()
-	matches := corefoundation.CFGetTypeID(corefoundation.CFTypeRef(elem)) == typeID
+	matches := corefoundation.CFGetTypeID(*(*corefoundation.CFTypeRef)(unsafe.Pointer(&elem))) == typeID
 	fmt.Printf("System-wide element matches AXUIElement type ID: %t\n", matches)
 
 	// Output:

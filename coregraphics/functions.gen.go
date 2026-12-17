@@ -8255,7 +8255,7 @@ func TryCGDisplayStreamCreate(display CGDirectDisplayID, outputWidth uintptr, ou
 			handler(blockArg0, blockArg1, objectivec.ObjectFromID(blockArg2), blockArg3)
 		})
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	return _cGDisplayStreamCreate(display, outputWidth, outputHeight, pixelFormat, properties, _block0), nil
 }
@@ -8293,7 +8293,7 @@ func TryCGDisplayStreamCreateWithDispatchQueue(display CGDirectDisplayID, output
 			handler(blockArg0, blockArg1, objectivec.ObjectFromID(blockArg2), blockArg3)
 		})
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	return _cGDisplayStreamCreateWithDispatchQueue(display, outputWidth, outputHeight, pixelFormat, properties, uintptr(queue.Handle()), _block0), nil
 }
@@ -13062,7 +13062,7 @@ func TryCGPDFArrayApplyBlock(array CGPDFArrayRef, block CGPDFArrayApplierBlock, 
 			return block(blockArg0, blockArg1, blockArg2)
 		})
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	_cGPDFArrayApplyBlock(array, _block0, info)
 	return nil
@@ -13942,7 +13942,7 @@ func TryCGPDFDictionaryApplyBlock(dict CGPDFDictionaryRef, block CGPDFDictionary
 			return block(objc.GoString(blockArg0), blockArg1, blockArg2)
 		})
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	_cGPDFDictionaryApplyBlock(dict, _block0, info)
 	return nil
@@ -16351,7 +16351,7 @@ func TryCGPathApplyWithBlock(path CGPathRef, block CGPathApplyBlock) error {
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *CGPathElement) { block(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_cGPathApplyWithBlock(path, _block0)
 	return nil
 }
