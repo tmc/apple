@@ -1,5 +1,30 @@
 # Release notes
 
+## v0.7.4
+
+### Objective-C KVO-safe superclass dispatch (`objc`)
+
+- **`objc.SendSuper2`:** Fixes [tmc/apple#5](https://github.com/tmc/apple/issues/5)
+  by adding `objc.SendSuper2[T any](id ID, class Class, sel SEL, args ...any) T`
+  (matching upstream `ebitengine/purego` `main`), passing the defining class in
+  `objc_super` to `objc_msgSendSuper2` so superclass dispatch does not recurse
+  infinitely on KVO-swizzled (`NSKVONotifying_*`) or further-subclassed
+  instances. Covered by live `-race` and `CGO_ENABLED=0` tests.
+
+### Accessibility, SkyLight, ANE compatibility, and examples
+
+- **`x/axuiautomation`:** Adds `AXUIElementCopyHierarchy` and `HierarchyKeys`
+  bindings.
+- **`x/skylight`:** Returns `ErrUnknownWindowSpaces` when a window has no
+  associated spaces.
+- **`private/appleneuralengine`:** Preserves `v0.7.2` interface method sets for
+  backwards compatibility.
+- **`coregraphics`, `applicationservices`, `internal/signaturegate`,
+  `examples/avfaudio/inputtap`:** Clears `unsafe.Pointer` vet warnings in
+  generated functions and examples, re-baselines the type degradation gate to
+  `v0.7.3`, and fixes int16 negation overflow, atomic peak metering, and nil
+  guards in `examples/avfaudio/inputtap`.
+
 ## v0.7.3
 
 ### Dispatch, XPC, Network, and `x/xpctensor` Lifecycle Hardening
