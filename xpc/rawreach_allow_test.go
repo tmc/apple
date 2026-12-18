@@ -133,9 +133,17 @@ var canaries = []canaryRow{
 		defer c.Cancel()
 		r, err := NewSameTeamRequirement()
 		if err != nil {
-			return err
+			if rawSymbolError("xpc_connection_set_peer_requirement") == nil {
+				return err
+			}
+			// On macOS < 26 both xpc_peer_requirement_create_team_identity
+			// and xpc_connection_set_peer_requirement are absent; pass a
+			// non-nil synthetic requirement so SetPeerRequirement reaches
+			// its requireRawSymbols guard instead of failing earlier.
+			r = &PeerRequirement{raw: pointerFromHandle(0x1)}
+		} else {
+			defer r.Close()
 		}
-		defer r.Close()
 		return c.SetPeerRequirement(r)
 	}},
 	{"(*Connection).SetPeerCodeSigningRequirement", "xpc_connection_set_peer_code_signing_requirement", func(t *testing.T) error {
