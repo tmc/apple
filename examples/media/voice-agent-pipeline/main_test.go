@@ -111,6 +111,14 @@ func verifyPipelineReport(t *testing.T, rep pipelineReport, minOpusSNRDB, minAAC
 		if r.Stats.PlaybackOverruns != 0 {
 			t.Errorf("%s: PlaybackOverruns = %d, want 0", r.Label, r.Stats.PlaybackOverruns)
 		}
+		// Both test inputs use 24 kHz audio.
+		want := uint64(24000 * 100 / 1000)
+		if r.Event.Reason == "energy" {
+			want = 24000 * 120 / 1000
+		}
+		if r.CapturedSamples < want {
+			t.Errorf("%s: captured %d samples before interruption, want at least %d", r.Label, r.CapturedSamples, want)
+		}
 		if r.PreBargeInRMS <= 0.005 {
 			t.Errorf("%s: PreBargeInRMS = %.4f, want > 0.005", r.Label, r.PreBargeInRMS)
 		}

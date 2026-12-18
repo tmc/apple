@@ -446,6 +446,31 @@ func runCodecRoundTrip(codec audiocodec.Codec, sampleRate, bitRate int, pcm []fl
 	return decoded, m, nil
 }
 
+// capturePlayback measures loopback audio before interrupting the assistant.
+// Count rendered samples because scheduling delays can consume the entire
+// warmup interval before the first callback runs.
+func capturePlayback(ctx context.Context, eng *duplexaudio.Engine, cfg pipelineConfig, warmup time.Duration) (uint64, float32, error) {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+	want := uint64(warmup) * uint64(cfg.SampleRate) / uint64(time.Second)
+	buf := make([]float32, cfg.FrameSize)
+	var samples uint64
+	var peak float32
+	for samples < want || peak <= 0.005 {
+		if err := ctx.Err(); err != nil {
+			return samples, peak, fmt.Errorf("wait for playback (%d samples, peak RMS %.4f): %w", samples, peak, err)
+		}
+		n := eng.ReadCapture(buf)
+		if n == 0 {
+			time.Sleep(time.Millisecond)
+			continue
+		}
+		samples += uint64(n)
+		peak = max(peak, ondeviceasr.RMS(buf[:n]))
+	}
+	return samples, peak, nil
+}
+
 // runEnergyBargeIn streams decoded assistant audio into a workgroup-pinned
 // duplexaudio.Engine and injects an overlapping user speech chunk mid-playback
 // to trigger an energy-based VAD barge-in flush-to-silence.
@@ -497,10 +522,8 @@ func runEnergyBargeIn(ctx context.Context, cfg pipelineConfig, assistantPCM, use
 	}
 
 	var (
-		bargedIn        atomic.Bool
-		capturedSamples atomic.Uint64
-		preRMSBits      atomic.Uint32
-		wg              sync.WaitGroup
+		bargedIn atomic.Bool
+		wg       sync.WaitGroup
 	)
 
 	// Producer: keeps playback ring topped up with assistant TTS audio until
@@ -537,28 +560,12 @@ func runEnergyBargeIn(ctx context.Context, cfg pipelineConfig, assistantPCM, use
 		}
 	}()
 
-	// Capture consumer: drains loopback echo and measures active pre-barge-in RMS.
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-		buf := make([]float32, cfg.FrameSize)
-		for runCtx.Err() == nil {
-			n := eng.ReadCapture(buf)
-			if n > 0 {
-				capturedSamples.Add(uint64(n))
-				if !bargedIn.Load() {
-					if r := ondeviceasr.RMS(buf[:n]); r > math.Float32frombits(preRMSBits.Load()) {
-						preRMSBits.Store(math.Float32bits(r))
-					}
-				}
-			} else {
-				time.Sleep(time.Millisecond)
-			}
-		}
-	}()
-
-	// Let assistant audio stream actively for ~120 ms before injecting user barge-in.
-	time.Sleep(120 * time.Millisecond)
+	captured, preRMS, err := capturePlayback(runCtx, eng, cfg, 120*time.Millisecond)
+	if err != nil {
+		cancel()
+		wg.Wait()
+		return bargeInRun{}, err
+	}
 
 	// Snapshot active-playback counters before flushing the ring so intentional
 	// post-flush empty-ring renders are not miscounted as playback underruns.
@@ -594,10 +601,10 @@ func runEnergyBargeIn(ctx context.Context, cfg pipelineConfig, assistantPCM, use
 		Label:             "energy-vad",
 		Event:             ev,
 		Stats:             stats,
-		PreBargeInRMS:     math.Float32frombits(preRMSBits.Load()),
+		PreBargeInRMS:     preRMS,
 		PostFlushRMS:      ondeviceasr.RMS(postSlice),
 		AssistantStreamed: streamed,
-		CapturedSamples:   capturedSamples.Load(),
+		CapturedSamples:   captured,
 		QueuedBeforeFlush: queuedBefore,
 		QueuedAfterFlush:  queuedAfter,
 	}, nil
@@ -640,10 +647,8 @@ func runKeywordBargeIn(ctx context.Context, cfg pipelineConfig, assistantPCM []f
 	}
 
 	var (
-		bargedIn        atomic.Bool
-		capturedSamples atomic.Uint64
-		preRMSBits      atomic.Uint32
-		wg              sync.WaitGroup
+		bargedIn atomic.Bool
+		wg       sync.WaitGroup
 	)
 
 	wg.Add(1)
@@ -675,26 +680,12 @@ func runKeywordBargeIn(ctx context.Context, cfg pipelineConfig, assistantPCM []f
 		}
 	}()
 
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-		buf := make([]float32, cfg.FrameSize)
-		for runCtx.Err() == nil {
-			n := eng.ReadCapture(buf)
-			if n > 0 {
-				capturedSamples.Add(uint64(n))
-				if !bargedIn.Load() {
-					if r := ondeviceasr.RMS(buf[:n]); r > math.Float32frombits(preRMSBits.Load()) {
-						preRMSBits.Store(math.Float32bits(r))
-					}
-				}
-			} else {
-				time.Sleep(time.Millisecond)
-			}
-		}
-	}()
-
-	time.Sleep(100 * time.Millisecond)
+	captured, preRMS, err := capturePlayback(runCtx, eng, cfg, 100*time.Millisecond)
+	if err != nil {
+		cancel()
+		wg.Wait()
+		return bargeInRun{}, err
+	}
 
 	preStats := eng.Stats()
 	queuedBefore := eng.PlaybackRing().Available()
@@ -727,10 +718,10 @@ func runKeywordBargeIn(ctx context.Context, cfg pipelineConfig, assistantPCM []f
 		Label:             "keyword-partial",
 		Event:             ev,
 		Stats:             stats,
-		PreBargeInRMS:     math.Float32frombits(preRMSBits.Load()),
+		PreBargeInRMS:     preRMS,
 		PostFlushRMS:      ondeviceasr.RMS(postSlice),
 		AssistantStreamed: streamed,
-		CapturedSamples:   capturedSamples.Load(),
+		CapturedSamples:   captured,
 		QueuedBeforeFlush: queuedBefore,
 		QueuedAfterFlush:  queuedAfter,
 	}, nil
