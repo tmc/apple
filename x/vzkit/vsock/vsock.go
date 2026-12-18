@@ -274,13 +274,18 @@ func (m *Manager) Connect(port uint32) (net.Conn, error) {
 	defer m.mu.Unlock()
 
 	type result struct {
-		conn net.Conn
+		conn *Conn
 		err  error
 	}
 	ch := make(chan result, 1)
 
 	connectFn := func() {
 		m.device.ConnectToPortCompletionHandler(port, func(conn *vz.VZVirtioSocketConnection, err error) {
+			// The completion block passes a retained result. NewConn
+			// takes its own reference if it succeeds.
+			if conn != nil {
+				defer releaseConn(*conn)
+			}
 			if err != nil {
 				ch <- result{err: fmt.Errorf("connect vsock port %d: %w", port, err)}
 				return
@@ -300,7 +305,10 @@ func (m *Manager) Connect(port uint32) (net.Conn, error) {
 		connectFn()
 	}
 	r := <-ch
-	return r.conn, r.err
+	if r.err != nil {
+		return nil, r.err
+	}
+	return r.conn, nil
 }
 
 // Listen installs a listener on the managed socket device.
