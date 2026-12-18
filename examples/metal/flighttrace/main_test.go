@@ -39,6 +39,7 @@ func TestFlightTraceLiveBundle(t *testing.T) {
 	cfg.OutDir = t.TempDir()
 	cfg.Steps = 12
 	cfg.SpikeStep = 7
+	cfg.Cooldown = time.Minute // Only the first crossing should capture a snapshot.
 	cfg.Threshold = 20 * time.Millisecond
 	cfg.SpikeLockHold = 25 * time.Millisecond
 	cfg.SpikeAllocMB = 12
@@ -52,8 +53,24 @@ func TestFlightTraceLiveBundle(t *testing.T) {
 	if res.TriggerCount != 1 {
 		t.Errorf("TriggerCount = %d, want 1", res.TriggerCount)
 	}
-	if res.TriggerStep != cfg.SpikeStep {
-		t.Errorf("TriggerStep = %d, want %d", res.TriggerStep, cfg.SpikeStep)
+	// A real scheduling stall can trigger a snapshot before the injected
+	// spike. In that case the gate must debounce the spike during cooldown.
+	if len(res.Steps) != cfg.Steps {
+		t.Fatalf("got %d steps, want %d", len(res.Steps), cfg.Steps)
+	}
+	first := -1
+	for i, step := range res.Steps {
+		if step.Duration > cfg.Threshold {
+			first = i
+			break
+		}
+	}
+	if first < 0 || res.TriggerStep != first || !res.Steps[first].Triggered {
+		t.Errorf("TriggerStep = %d, first threshold crossing = %d", res.TriggerStep, first)
+	}
+	spike := res.Steps[cfg.SpikeStep]
+	if !spike.Spiked || spike.Duration <= cfg.Threshold || (!spike.Triggered && !spike.Debounced) {
+		t.Errorf("injected spike was not detected: %+v", spike)
 	}
 	if res.TriggerDuration <= cfg.Threshold {
 		t.Errorf("TriggerDuration = %v, want > %v", res.TriggerDuration, cfg.Threshold)
