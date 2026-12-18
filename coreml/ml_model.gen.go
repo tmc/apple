@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -218,7 +219,6 @@ func NewMLModelWithContentsOfURLConfigurationError(url foundation.NSURL, configu
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelClass().class), objc.Sel("modelWithContentsOfURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -262,7 +262,6 @@ func NewMLModelWithContentsOfURLError(url foundation.NSURL) (MLModel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelClass().class), objc.Sel("modelWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -297,7 +296,6 @@ func (m MLModel) PredictionFromFeaturesError(input MLFeatureProvider) (MLFeature
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:error:"), input, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLFeatureProviderObjectFromID(rv), nil
@@ -325,7 +323,6 @@ func (m MLModel) PredictionFromFeaturesOptionsError(input MLFeatureProvider, opt
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:error:"), input, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLFeatureProviderObjectFromID(rv), nil
@@ -352,7 +349,6 @@ func (m MLModel) PredictionsFromBatchError(inputBatch MLBatchProvider) (MLBatchP
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionsFromBatch:error:"), inputBatch, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLBatchProviderObjectFromID(rv), nil
@@ -381,7 +377,6 @@ func (m MLModel) PredictionsFromBatchOptionsError(inputBatch MLBatchProvider, op
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionsFromBatch:options:error:"), inputBatch, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLBatchProviderObjectFromID(rv), nil
@@ -403,7 +398,6 @@ func (m MLModel) PredictionFromFeaturesUsingStateError(inputFeatures MLFeaturePr
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:usingState:error:"), inputFeatures, state, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLFeatureProviderObjectFromID(rv), nil
@@ -426,7 +420,6 @@ func (m MLModel) PredictionFromFeaturesUsingStateOptionsError(inputFeatures MLFe
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:usingState:options:error:"), inputFeatures, state, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLFeatureProviderObjectFromID(rv), nil
@@ -442,7 +435,6 @@ func (m MLModel) ParameterValueForKeyError(key IMLParameterKey) (objectivec.IObj
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("parameterValueForKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -631,16 +623,26 @@ func (mc MLModelClass) LoadModelAssetConfiguration(ctx context.Context, asset IM
 		val *MLModel
 		err error
 	}
-	done := make(chan result, 1)
-	mc.LoadModelAssetConfigurationCompletionHandler(asset, configuration, func(val *MLModel, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	mc.LoadModelAssetConfigurationCompletionHandler(asset, configuration, func(val *MLModel, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // CompileModelAtURL is a synchronous wrapper around [MLModel.CompileModelAtURLCompletionHandler].
@@ -650,16 +652,26 @@ func (mc MLModelClass) CompileModelAtURL(ctx context.Context, modelURL foundatio
 		val *foundation.NSURL
 		err error
 	}
-	done := make(chan result, 1)
-	mc.CompileModelAtURLCompletionHandler(modelURL, func(val *foundation.NSURL, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	mc.CompileModelAtURLCompletionHandler(modelURL, func(val *foundation.NSURL, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadContentsOfURLConfiguration is a synchronous wrapper around [MLModel.LoadContentsOfURLConfigurationCompletionHandler].
@@ -669,16 +681,26 @@ func (mc MLModelClass) LoadContentsOfURLConfiguration(ctx context.Context, url f
 		val *MLModel
 		err error
 	}
-	done := make(chan result, 1)
-	mc.LoadContentsOfURLConfigurationCompletionHandler(url, configuration, func(val *MLModel, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	mc.LoadContentsOfURLConfigurationCompletionHandler(url, configuration, func(val *MLModel, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // PredictionFromFeatures is a synchronous wrapper around [MLModel.PredictionFromFeaturesCompletionHandler].
@@ -688,16 +710,26 @@ func (m MLModel) PredictionFromFeatures(ctx context.Context, input MLFeatureProv
 		val MLFeatureProvider
 		err error
 	}
-	done := make(chan result, 1)
-	m.PredictionFromFeaturesCompletionHandler(input, func(val MLFeatureProvider, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	m.PredictionFromFeaturesCompletionHandler(input, func(val MLFeatureProvider, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // PredictionFromFeaturesOptions is a synchronous wrapper around [MLModel.PredictionFromFeaturesOptionsCompletionHandler].
@@ -707,16 +739,26 @@ func (m MLModel) PredictionFromFeaturesOptions(ctx context.Context, input MLFeat
 		val MLFeatureProvider
 		err error
 	}
-	done := make(chan result, 1)
-	m.PredictionFromFeaturesOptionsCompletionHandler(input, options, func(val MLFeatureProvider, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	m.PredictionFromFeaturesOptionsCompletionHandler(input, options, func(val MLFeatureProvider, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // PredictionFromFeaturesUsingStateOptions is a synchronous wrapper around [MLModel.PredictionFromFeaturesUsingStateOptionsCompletionHandler].
@@ -726,14 +768,24 @@ func (m MLModel) PredictionFromFeaturesUsingStateOptions(ctx context.Context, in
 		val MLFeatureProvider
 		err error
 	}
-	done := make(chan result, 1)
-	m.PredictionFromFeaturesUsingStateOptionsCompletionHandler(inputFeatures, state, options, func(val MLFeatureProvider, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	m.PredictionFromFeaturesUsingStateOptionsCompletionHandler(inputFeatures, state, options, func(val MLFeatureProvider, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

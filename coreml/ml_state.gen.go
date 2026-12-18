@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -130,14 +131,13 @@ func (s MLState) GetMultiArrayForStateNamedHandler(stateName string, handler MLM
 // GetMultiArrayForStateNamedHandlerSync is a synchronous wrapper around [MLState.GetMultiArrayForStateNamedHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s MLState) GetMultiArrayForStateNamedHandlerSync(ctx context.Context, stateName string) (*MLMultiArray, error) {
-	done := make(chan *MLMultiArray, 1)
-	s.GetMultiArrayForStateNamedHandler(stateName, func(val *MLMultiArray) {
-		done <- val
+	done := objcresult.New(func(val *MLMultiArray) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	s.GetMultiArrayForStateNamedHandler(stateName, func(val *MLMultiArray) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }
