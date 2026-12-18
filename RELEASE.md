@@ -1,5 +1,51 @@
 # Release notes
 
+## v0.7.6
+
+### 77-Framework Regeneration, `go vet` Zero-Warning Cleanup, and `appleinputs` Pilot
+
+- **Zero `go vet` warnings across all packages (`710f50c15`, `519af3e58`):**
+  Eliminates all generated `unsafeptr` warnings across 18 frameworks and fixes
+  hand-written `unsafe.Pointer(uintptr)` conversions in `rdma`, `kernel`, and
+  `examples`, so `go vet ./...` reports zero warnings across the repository.
+- **Pre-1.0 breaking API cleanups (`519af3e58`, `970f4edfe`):**
+  - Drops broken Objective-C initializer `*Sync` wrappers across `coreml` and
+    private frameworks, and migrates remaining generated sync wrappers to
+    `internal/objcresult`.
+  - Adopts live runtime `uint32` parameter types on
+    `ANEIOSurfaceObjectClass.CreateIOSurfaceWithWidth*` and exposes 59 new
+    methods on `private/appleneuralengine` `I*` interfaces (including
+    `PerFileHashes`).
+  - Applies the 3-package `appleinputs` pilot to `glkit`, `localauthentication`,
+    and `naturallanguage`, decoupling them from heavy cross-framework imports
+    (`appkit`, `coreml`) via minimal input marker interfaces.
+- **API & ABI regression gates (`cc6b098dc`, `237101ebe`, `79352905d`, `f8e1e3eeb`):**
+  Re-baselines `internal/signaturegate` to `v0.7.6`, adds a struct-field ABI
+  compatibility gate across all 7,998 generated files, and adds external
+  compatibility tests for Core ML, ANE, and `appleinputs`.
+
+### ANE Runtime Hardening (`x/ane`, `x/ane/model`)
+
+- **`x/ane/model` (`45bed625c`):** Bounds shared MIL cache growth with idle
+  LRU eviction.
+- **`x/ane` (`45edcc5b3`, `88b6bc404`):** Synchronizes and unloads
+  package-model shared-event teardown cleanly, preserves post-load
+  `perfStatsMask`, and guards telemetry availability.
+
+### Examples & Toolchain Fixes (`examples/*`, `x/metal4`)
+
+- **`examples/naturallanguage/nlp` (`462965b10`):** Decodes `NSRange` tag
+  offsets as UTF-16 code units.
+- **`examples/appstoreconnect` (`19feed82e`):** Matches the root Go 1.26
+  requirement.
+- **`x/metal4` (`89a8465b4`):** Locates `coremlc` for mounted Metal
+  toolchains.
+- **`examples/media`, `examples/metal`, `examples/metal/flighttrace` (`222a1025a`, `bf42ea9da`, `75f5781a2`):**
+  Waits for audible loopback before barge-in, checks the first observed latency
+  spike in `flighttrace`, and reserves prefetch speed comparisons for full
+  non-short runs. All `./examples/...` pass `go build`, `go vet`, and
+  `go test -short`.
+
 ## v0.7.5
 
 ### Cross-OS and macOS 15 Compatibility (`x/appletest`, `xpc`, `network`, `x/axuiautomation`)
