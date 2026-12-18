@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -259,239 +260,175 @@ func (a ANEDaemonConnection) Restricted() bool {
 // BeginRealTimeTaskWithReplySync is a synchronous wrapper around [ANEDaemonConnection.BeginRealTimeTaskWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) BeginRealTimeTaskWithReplySync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.BeginRealTimeTaskWithReply(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // CompileModelSandboxExtensionOptionsQosWithReplySync is a synchronous wrapper around [ANEDaemonConnection.CompileModelSandboxExtensionOptionsQosWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) CompileModelSandboxExtensionOptionsQosWithReplySync(ctx context.Context, model objectivec.IObject, extension objectivec.IObject, options objectivec.IObject, qos uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.CompileModelSandboxExtensionOptionsQosWithReply(model, extension, options, qos, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // CompiledModelExistsForWithReplySync is a synchronous wrapper around [ANEDaemonConnection.CompiledModelExistsForWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) CompiledModelExistsForWithReplySync(ctx context.Context, for_ objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.CompiledModelExistsForWithReply(for_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // CompiledModelExistsMatchingHashWithReplySync is a synchronous wrapper around [ANEDaemonConnection.CompiledModelExistsMatchingHashWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) CompiledModelExistsMatchingHashWithReplySync(ctx context.Context, hash objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.CompiledModelExistsMatchingHashWithReply(hash, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EchoWithReplySync is a synchronous wrapper around [ANEDaemonConnection.EchoWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) EchoWithReplySync(ctx context.Context, echo objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.EchoWithReply(echo, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EndRealTimeTaskWithReplySync is a synchronous wrapper around [ANEDaemonConnection.EndRealTimeTaskWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) EndRealTimeTaskWithReplySync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.EndRealTimeTaskWithReply(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // LoadModelSandboxExtensionOptionsQosWithReplySync is a synchronous wrapper around [ANEDaemonConnection.LoadModelSandboxExtensionOptionsQosWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) LoadModelSandboxExtensionOptionsQosWithReplySync(ctx context.Context, model objectivec.IObject, extension objectivec.IObject, options objectivec.IObject, qos uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.LoadModelSandboxExtensionOptionsQosWithReply(model, extension, options, qos, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // LoadModelNewInstanceOptionsModelInstParamsQosWithReplySync is a synchronous wrapper around [ANEDaemonConnection.LoadModelNewInstanceOptionsModelInstParamsQosWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) LoadModelNewInstanceOptionsModelInstParamsQosWithReplySync(ctx context.Context, instance objectivec.IObject, options objectivec.IObject, params objectivec.IObject, qos uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.LoadModelNewInstanceOptionsModelInstParamsQosWithReply(instance, options, params, qos, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // PrepareChainingWithModelOptionsChainingReqQosWithReplySync is a synchronous wrapper around [ANEDaemonConnection.PrepareChainingWithModelOptionsChainingReqQosWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) PrepareChainingWithModelOptionsChainingReqQosWithReplySync(ctx context.Context, model objectivec.IObject, options objectivec.IObject, req objectivec.IObject, qos uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.PrepareChainingWithModelOptionsChainingReqQosWithReply(model, options, req, qos, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // PurgeCompiledModelWithReplySync is a synchronous wrapper around [ANEDaemonConnection.PurgeCompiledModelWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) PurgeCompiledModelWithReplySync(ctx context.Context, model objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.PurgeCompiledModelWithReply(model, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // PurgeCompiledModelMatchingHashWithReplySync is a synchronous wrapper around [ANEDaemonConnection.PurgeCompiledModelMatchingHashWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) PurgeCompiledModelMatchingHashWithReplySync(ctx context.Context, hash objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.PurgeCompiledModelMatchingHashWithReply(hash, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // UnloadModelOptionsQosWithReplySync is a synchronous wrapper around [ANEDaemonConnection.UnloadModelOptionsQosWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) UnloadModelOptionsQosWithReplySync(ctx context.Context, model objectivec.IObject, options objectivec.IObject, qos uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.UnloadModelOptionsQosWithReply(model, options, qos, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // CompiledModelExistsInCacheForLimitToCurrentProcessWithReplySync is a synchronous wrapper around [ANEDaemonConnection.CompiledModelExistsInCacheForLimitToCurrentProcessWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) CompiledModelExistsInCacheForLimitToCurrentProcessWithReplySync(ctx context.Context, for_ objectivec.IObject, process bool) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.CompiledModelExistsInCacheForLimitToCurrentProcessWithReply(for_, process, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReplySync is a synchronous wrapper around [ANEDaemonConnection.UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReplySync(ctx context.Context, hash objectivec.IObject, group objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply(hash, group, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // UpdatePurgeabilityLevelForModelTrackedByHashToWithReplySync is a synchronous wrapper around [ANEDaemonConnection.UpdatePurgeabilityLevelForModelTrackedByHashToWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) UpdatePurgeabilityLevelForModelTrackedByHashToWithReplySync(ctx context.Context, hash objectivec.IObject, to objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.UpdatePurgeabilityLevelForModelTrackedByHashToWithReply(hash, to, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // UpdateSourcePathForModelTrackedByHashToWithReplySync is a synchronous wrapper around [ANEDaemonConnection.UpdateSourcePathForModelTrackedByHashToWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANEDaemonConnection) UpdateSourcePathForModelTrackedByHashToWithReplySync(ctx context.Context, hash objectivec.IObject, to objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.UpdateSourcePathForModelTrackedByHashToWithReply(hash, to, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -191,7 +192,6 @@ func (m MLE5ExecutionStream) _executeStreamError(stream E5rtExecutionStreamRef) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_executeStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -222,7 +222,6 @@ func (m MLE5ExecutionStream) _prepareForInputFeaturesOptionsError(features objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_prepareForInputFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -326,7 +325,6 @@ func (m MLE5ExecutionStream) ExecuteForInputFeaturesOptionsError(features object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("executeForInputFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -341,7 +339,6 @@ func (m MLE5ExecutionStream) PrepareAsyncSubmissionForInputFeaturesOptionsError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("prepareAsyncSubmissionForInputFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -373,7 +370,6 @@ func (m MLE5ExecutionStream) SerializeInferenceFrameDataForOptionsError(options 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("serializeInferenceFrameDataForOptions:error:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -388,7 +384,6 @@ func (m MLE5ExecutionStream) SetupOperationForInputFeaturesOperationPoolError(fe
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setupOperationForInputFeatures:operationPool:error:"), features, pool, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -457,7 +452,7 @@ func (m MLE5ExecutionStream) SetState(value int64) {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) StreamHandle() E5rtExecutionStreamRef {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("streamHandle"))
+	rv := objc.SendIfResponds[E5rtExecutionStreamRef](m.ID, objc.Sel("streamHandle"))
 	return E5rtExecutionStreamRef(rv)
 }
 
@@ -477,14 +472,19 @@ func (m MLE5ExecutionStream) StreamId() uint64 {
 // Submit is a synchronous wrapper around [MLE5ExecutionStream.SubmitWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLE5ExecutionStream) Submit(ctx context.Context) error {
-	done := make(chan error, 1)
-	m.SubmitWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.SubmitWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

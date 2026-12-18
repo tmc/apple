@@ -236,7 +236,6 @@ func NewMLNeuralNetworkMLComputeGraphWithCompiledArchiveModelDescriptionBatchSiz
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCompiledArchive:modelDescription:batchSize:numberOfClasses:computeUnits:error:"), archive, description, size, classes, units, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNeuralNetworkMLComputeGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -250,7 +249,6 @@ func (m MLNeuralNetworkMLComputeGraph) BuildGraphsForBatchSizeNumberOfClassesErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("buildGraphsFor:batchSize:numberOfClasses:error:"), for_, size, classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -265,7 +263,6 @@ func (m MLNeuralNetworkMLComputeGraph) BuildInferenceGraphUpdateParamsLayersMlcT
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("buildInferenceGraph:updateParams:layers:mlcTensorByName:outputNameToLayerMap:error:"), graph, params, layers, name, map_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -277,7 +274,6 @@ func (m MLNeuralNetworkMLComputeGraph) BuildMLComputeTensorDescriptorWithFeature
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("buildMLComputeTensorDescriptorWith:featureName:batchSize:numberOfClasses:error:"), with, name, size, classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -289,7 +285,6 @@ func (m MLNeuralNetworkMLComputeGraph) BuildTrainingGraphFromUpdateParamsNumberO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("buildTrainingGraphFrom:updateParams:numberOfClasses:mlcTensorByName:error:"), from, params, classes, name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -301,7 +296,6 @@ func (m MLNeuralNetworkMLComputeGraph) CopyWeightsFromToError(from objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("copyWeightsFrom:to:error:"), from, to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -316,7 +310,6 @@ func (m MLNeuralNetworkMLComputeGraph) CreateMultiArrayFromTensorError(tensor ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("createMultiArrayFromTensor:error:"), tensor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -328,7 +321,6 @@ func (m MLNeuralNetworkMLComputeGraph) GetBiasesForLayerNamedError(named objecti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBiasesForLayerNamed:error:"), named, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -340,7 +332,6 @@ func (m MLNeuralNetworkMLComputeGraph) GetWeightsForLayerNamedError(named object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getWeightsForLayerNamed:error:"), named, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -352,7 +343,6 @@ func (m MLNeuralNetworkMLComputeGraph) InputTensorMapWithBatchSizeNumberOfClasse
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputTensorMapWithBatchSize:numberOfClasses:error:"), size, classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -364,7 +354,6 @@ func (m MLNeuralNetworkMLComputeGraph) LabelTensorMapWithBatchSizeNumberOfClasse
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("labelTensorMapWithBatchSize:numberOfClasses:error:"), size, classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -388,7 +377,6 @@ func (m MLNeuralNetworkMLComputeGraph) SaveUpdatedWeightsToError(to unsafe.Point
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("saveUpdatedWeightsTo:error:"), to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -403,7 +391,6 @@ func (m MLNeuralNetworkMLComputeGraph) InitWithCompiledArchiveModelDescriptionBa
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithCompiledArchive:modelDescription:batchSize:numberOfClasses:computeUnits:error:"), archive, description, size, classes, units, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNeuralNetworkMLComputeGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLNeuralNetworkMLComputeGraphFromID(rv), nil
@@ -415,7 +402,6 @@ func (_MLNeuralNetworkMLComputeGraphClass MLNeuralNetworkMLComputeGraphClass) Gr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkMLComputeGraphClass.class), objc.Sel("graphFromCompiledArchive:modelDescription:batchSize:numberOfClasses:computeUnits:error:"), archive, description, size, classes, units, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

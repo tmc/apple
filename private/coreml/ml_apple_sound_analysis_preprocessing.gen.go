@@ -121,7 +121,6 @@ func NewMLAppleSoundAnalysisPreprocessingDescriptionOnlyWithSpecificationConfigu
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleSoundAnalysisPreprocessing{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -140,7 +139,6 @@ func NewMLAppleSoundAnalysisPreprocessingInterfaceAndMetadataWithCompiledArchive
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleSoundAnalysisPreprocessing{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -192,7 +190,6 @@ func NewMLAppleSoundAnalysisPreprocessingWithDescriptionConfigurationError(descr
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:error:"), description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleSoundAnalysisPreprocessing{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -217,7 +214,6 @@ func (m MLAppleSoundAnalysisPreprocessing) InitWithDescriptionConfigurationError
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithDescription:configuration:error:"), description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleSoundAnalysisPreprocessing{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleSoundAnalysisPreprocessingFromID(rv), nil
@@ -229,7 +225,6 @@ func (_MLAppleSoundAnalysisPreprocessingClass MLAppleSoundAnalysisPreprocessingC
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLAppleSoundAnalysisPreprocessingClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

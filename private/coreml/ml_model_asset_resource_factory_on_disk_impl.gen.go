@@ -147,7 +147,6 @@ func NewMLModelAssetResourceFactoryOnDiskImplWithModelURLError(url foundation.NS
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelAssetResourceFactoryOnDiskImpl{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -161,7 +160,6 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) ModelAssetDescriptionWithError() 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelAssetDescriptionWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -173,7 +171,6 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) ModelStructureWithError() (object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelStructureWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -185,7 +182,6 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) ModelWithConfigurationError(confi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -197,7 +193,6 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) InitWithModelURLError(url foundat
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelAssetResourceFactoryOnDiskImpl{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLModelAssetResourceFactoryOnDiskImplFromID(rv), nil

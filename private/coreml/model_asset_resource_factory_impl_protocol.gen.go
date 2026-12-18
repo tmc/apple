@@ -56,6 +56,9 @@ func (o MLModelAssetResourceFactoryImplObject) CompiledModelURL() objectivec.IOb
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelAssetResourceFactoryImplObject) ModelAssetDescriptionWithError() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("modelAssetDescriptionWithError:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "modelAssetDescriptionWithError:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("modelAssetDescriptionWithError:"))
 	if err != nil {
 		return nil, err
@@ -65,6 +68,9 @@ func (o MLModelAssetResourceFactoryImplObject) ModelAssetDescriptionWithError() 
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelAssetResourceFactoryImplObject) ModelStructureWithError() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("modelStructureWithError:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "modelStructureWithError:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("modelStructureWithError:"))
 	if err != nil {
 		return nil, err
@@ -74,6 +80,9 @@ func (o MLModelAssetResourceFactoryImplObject) ModelStructureWithError() (object
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelAssetResourceFactoryImplObject) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("modelWithConfiguration:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "modelWithConfiguration:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("modelWithConfiguration:error:"), configuration)
 	if err != nil {
 		return nil, err

@@ -41,6 +41,9 @@ func MLPreparableObjectFromID(id objc.ID) MLPreparableObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLPreparableObject) PrepareWithConcurrencyHintError(hint int64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("prepareWithConcurrencyHint:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "prepareWithConcurrencyHint:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("prepareWithConcurrencyHint:error:"), hint)
 	if err != nil {
 		return false, err

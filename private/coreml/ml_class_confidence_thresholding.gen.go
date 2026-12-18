@@ -131,7 +131,6 @@ func NewMLClassConfidenceThresholdingDescriptionOnlyWithSpecificationConfigurati
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLClassConfidenceThresholding{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -150,7 +149,6 @@ func NewMLClassConfidenceThresholdingInterfaceAndMetadataWithCompiledArchiveErro
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLClassConfidenceThresholding{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -202,7 +200,6 @@ func NewMLClassConfidenceThresholdingWithDescriptionConfigurationPrecisionRecall
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:precisionRecallCurves:error:"), description, configuration, curves, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLClassConfidenceThresholding{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -227,7 +224,6 @@ func (m MLClassConfidenceThresholding) InitWithDescriptionConfigurationPrecision
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithDescription:configuration:precisionRecallCurves:error:"), description, configuration, curves, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLClassConfidenceThresholding{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLClassConfidenceThresholdingFromID(rv), nil
@@ -239,7 +235,6 @@ func (_MLClassConfidenceThresholdingClass MLClassConfidenceThresholdingClass) Lo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLClassConfidenceThresholdingClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

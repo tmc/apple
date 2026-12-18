@@ -130,7 +130,6 @@ func NewMLSupportVectorClassifierWithEngineDescriptionConfigurationError(engine 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEngine:description:configuration:error:"), engine, description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLSupportVectorClassifier{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -144,7 +143,6 @@ func (m MLSupportVectorClassifier) ClassifyOptionsError(classify objectivec.IObj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classify:options:error:"), classify, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -156,7 +154,6 @@ func (m MLSupportVectorClassifier) InitWithEngineDescriptionConfigurationError(e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithEngine:description:configuration:error:"), engine, description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLSupportVectorClassifier{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLSupportVectorClassifierFromID(rv), nil

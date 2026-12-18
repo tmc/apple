@@ -104,7 +104,6 @@ func (_MLModelDescriptionUtilsClass MLModelDescriptionUtilsClass) CopyFeatureDes
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](objc.ID(_MLModelDescriptionUtilsClass.class), objc.Sel("copyFeatureDescriptionFrom:to:error:"), from, to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
@@ -116,7 +115,6 @@ func (_MLModelDescriptionUtilsClass MLModelDescriptionUtilsClass) CreateFeatureT
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](objc.ID(_MLModelDescriptionUtilsClass.class), objc.Sel("createFeatureTypeFromFeatureDescription:error:"), description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -134,7 +132,6 @@ func (_MLModelDescriptionUtilsClass MLModelDescriptionUtilsClass) CreateModelDes
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](objc.ID(_MLModelDescriptionUtilsClass.class), objc.Sel("createModelDescription:error:"), description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -152,7 +149,6 @@ func (_MLModelDescriptionUtilsClass MLModelDescriptionUtilsClass) GetDictionaryF
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](objc.ID(_MLModelDescriptionUtilsClass.class), objc.Sel("getDictionaryFeatureTypeFromConstraint:error:"), constraint, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -170,7 +166,6 @@ func (_MLModelDescriptionUtilsClass MLModelDescriptionUtilsClass) GetSequenceFea
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](objc.ID(_MLModelDescriptionUtilsClass.class), objc.Sel("getSequenceFeatureTypeFromConstraint:error:"), constraint, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -188,7 +183,6 @@ func (_MLModelDescriptionUtilsClass MLModelDescriptionUtilsClass) SaveModelDescr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLModelDescriptionUtilsClass.class), objc.Sel("saveModelDescription:toSpecification:error:"), description, specification, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -203,7 +197,6 @@ func (_MLModelDescriptionUtilsClass MLModelDescriptionUtilsClass) ValidateAllFea
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLModelDescriptionUtilsClass.class), objc.Sel("validateAllFeatureDescriptions:hasAnyFeatureTypeIn:minimalCount:maximumCount:debugLabel:error:"), descriptions, in, count, count2, label, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

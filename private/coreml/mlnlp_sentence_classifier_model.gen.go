@@ -130,7 +130,6 @@ func NewMLNLPSentenceClassifierModelWithModelDescriptionParameterDictionaryError
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNLPSentenceClassifierModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -144,7 +143,6 @@ func (m MLNLPSentenceClassifierModel) PredictionFromFeaturesOptionsError(feature
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -156,7 +154,6 @@ func (m MLNLPSentenceClassifierModel) InitWithModelDescriptionParameterDictionar
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(MLNLPSentenceClassifierModel), foundation.NSErrorFrom(errorPtr)
 	}
 	return MLNLPSentenceClassifierModelFromID(rv), nil

@@ -148,7 +148,6 @@ func (m MLVNFrameworkHandle) CreatePixelBufferFromCGImageConstraintCropRectCropA
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromCGImage:constraint:cropRect:cropAndScaleOption:options:error:"), cGImage, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -160,7 +159,6 @@ func (m MLVNFrameworkHandle) CreatePixelBufferFromImageAtURLConstraintCropRectCr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromImageAtURL:constraint:cropRect:cropAndScaleOption:options:error:"), url, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -172,7 +170,6 @@ func (m MLVNFrameworkHandle) CreatePixelBufferFromVNImageBufferConstraintCropRec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromVNImageBuffer:constraint:cropRect:cropAndScaleOption:options:error:"), buffer, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -196,7 +193,6 @@ func (m MLVNFrameworkHandle) DetectionPrintsFromPixelBuffersVersionAugmentationO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintsFromPixelBuffers:version:augmentationOptions:useCPUOnly:error:"), buffers, version, options, cPUOnly, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -220,7 +216,6 @@ func (m MLVNFrameworkHandle) ScenePrintsFromPixelBuffersVersionAugmentationOptio
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scenePrintsFromPixelBuffers:version:augmentationOptions:useCPUOnly:error:"), buffers, version, options, cPUOnly, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

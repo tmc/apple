@@ -77,7 +77,6 @@ func (_MLComputePlanClass MLComputePlanClass) ComputePlanOfModelStructureModelAs
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLComputePlanClass.class), objc.Sel("computePlanOfModelStructure:modelAsset:configuration:error:"), structure, asset, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

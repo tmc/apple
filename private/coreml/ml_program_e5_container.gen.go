@@ -148,7 +148,6 @@ func NewMLProgramE5ContainerWithCompiledArchiveModelVersionInfoCompilerVersionIn
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCompiledArchive:modelVersionInfo:compilerVersionInfo:error:"), archive, info, info2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLProgramE5Container{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -168,7 +167,6 @@ func (m MLProgramE5Container) FindPrecompiledE5BundleAndReturnError() (objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("findPrecompiledE5BundleAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -186,7 +184,6 @@ func (m MLProgramE5Container) InitWithCompiledArchiveModelVersionInfoCompilerVer
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithCompiledArchive:modelVersionInfo:compilerVersionInfo:error:"), archive, info, info2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLProgramE5Container{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLProgramE5ContainerFromID(rv), nil
@@ -221,7 +218,6 @@ func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) DeduceFunctionNameTo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("deduceFunctionNameToCompute:modelDescription:fromConfiguration:modelAssetDescription:error:"), unsafe.Pointer(compute), unsafe.Pointer(description), configuration, description2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

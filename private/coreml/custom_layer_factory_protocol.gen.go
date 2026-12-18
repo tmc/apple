@@ -41,6 +41,9 @@ func MLCustomLayerFactoryObjectFromID(id objc.ID) MLCustomLayerFactoryObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerFactoryObject) CreateCustomLayerWithParametersError(layer objectivec.IObject, parameters objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("createCustomLayer:withParameters:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "createCustomLayer:withParameters:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("createCustomLayer:withParameters:error:"), layer, parameters)
 	if err != nil {
 		return nil, err

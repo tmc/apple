@@ -115,7 +115,6 @@ func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) FeatureDescriptionWithNa
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureDescriptionWithName:consistentWithFeatureValues:error:"), name, values, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -133,7 +132,6 @@ func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) FeatureTypeForValuesInAr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int64](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureTypeForValuesInArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -145,7 +143,6 @@ func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) FeatureValuesWithConsist
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureValuesWithConsistentTypeFromArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

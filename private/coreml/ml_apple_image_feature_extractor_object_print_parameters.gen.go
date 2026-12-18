@@ -129,7 +129,6 @@ func NewMLAppleImageFeatureExtractorObjectPrintParametersObjectPrintParametersEx
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initObjectPrintParameters:expectedShapes:expectedKeys:error:"), parameters, shapes, keys, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractorObjectPrintParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -143,7 +142,6 @@ func (m MLAppleImageFeatureExtractorObjectPrintParameters) InitObjectPrintParame
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initObjectPrintParameters:expectedShapes:expectedKeys:error:"), parameters, shapes, keys, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractorObjectPrintParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleImageFeatureExtractorObjectPrintParametersFromID(rv), nil

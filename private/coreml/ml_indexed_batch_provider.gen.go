@@ -138,7 +138,6 @@ func NewMLIndexedBatchProviderWithBatchIndicesError(batch objectivec.IObject, in
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBatch:indices:error:"), batch, indices, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLIndexedBatchProvider{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -158,7 +157,6 @@ func (m MLIndexedBatchProvider) InitWithBatchIndicesError(batch objectivec.IObje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithBatch:indices:error:"), batch, indices, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLIndexedBatchProvider{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLIndexedBatchProviderFromID(rv), nil

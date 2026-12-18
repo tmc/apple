@@ -126,7 +126,6 @@ func NewMLAppleImageFeatureExtractorScenePrintParametersScenePrintParametersRequ
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initScenePrintParameters:requestClass:error:"), parameters, class, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractorScenePrintParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -140,7 +139,6 @@ func (m MLAppleImageFeatureExtractorScenePrintParameters) InitScenePrintParamete
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initScenePrintParameters:requestClass:error:"), parameters, class, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractorScenePrintParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleImageFeatureExtractorScenePrintParametersFromID(rv), nil

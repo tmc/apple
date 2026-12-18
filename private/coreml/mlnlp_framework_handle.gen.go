@@ -139,7 +139,6 @@ func (m MLNLPFrameworkHandle) InitializeEmbeddingModelWithDataError(data objecti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("initializeEmbeddingModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -151,7 +150,6 @@ func (m MLNLPFrameworkHandle) InitializeGazetteerModelWithDataError(data objecti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("initializeGazetteerModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -163,7 +161,6 @@ func (m MLNLPFrameworkHandle) InitializeSentenceClassifierModelWithDataError(dat
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("initializeSentenceClassifierModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -175,7 +172,6 @@ func (m MLNLPFrameworkHandle) InitializeWordTaggingModelWithDataError(data objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("initializeWordTaggingModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -187,7 +183,6 @@ func (m MLNLPFrameworkHandle) PredictLabelForWordStringInputStringError(string_ 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictLabelForWordString:inputString:error:"), string_, string_2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -199,7 +194,6 @@ func (m MLNLPFrameworkHandle) PredictLabelsForSentenceStringInputStringError(str
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictLabelsForSentenceString:inputString:error:"), string_, string_2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -211,7 +205,6 @@ func (m MLNLPFrameworkHandle) PredictTokensLabelsLocationsLengthsForStringInputS
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictTokensLabelsLocationsLengthsForString:inputString:error:"), string_, string_2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -223,7 +216,6 @@ func (m MLNLPFrameworkHandle) PredictVectorForStringInputStringError(string_ uns
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictVectorForString:inputString:error:"), string_, string_2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

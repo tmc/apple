@@ -146,7 +146,6 @@ func NewMLGLMClassificationWithSpecificationConfigurationError(specification uns
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLGLMClassification{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -161,7 +160,6 @@ func (m MLGLMClassification) CalculateClassProbabilityInputError(input objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("calculateClassProbability:input:error:"), unsafe.Pointer(&probability), input, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -175,7 +173,6 @@ func (m MLGLMClassification) ClassifyError(classify objectivec.IObject) (objecti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classify:error:"), classify, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -187,7 +184,6 @@ func (m MLGLMClassification) ClassifyOptionsError(classify objectivec.IObject, o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classify:options:error:"), classify, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -199,7 +195,6 @@ func (m MLGLMClassification) ClassifyTopKError(classify objectivec.IObject, k ui
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classify:topK:error:"), classify, k, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -211,7 +206,6 @@ func (m MLGLMClassification) InitWithSpecificationConfigurationError(specificati
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLGLMClassification{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLGLMClassificationFromID(rv), nil
@@ -223,7 +217,6 @@ func (_MLGLMClassificationClass MLGLMClassificationClass) LoadModelFromSpecifica
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLGLMClassificationClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

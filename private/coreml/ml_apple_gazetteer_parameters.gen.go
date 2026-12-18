@@ -162,7 +162,6 @@ func NewMLAppleGazetteerParametersWithDataLanguageInputFeatureNameOutputFeatureN
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:labelNames:metadata:error:"), data, language, name, name2, data2, names, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleGazetteerParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -176,7 +175,6 @@ func (m MLAppleGazetteerParameters) InitWithDataLanguageInputFeatureNameOutputFe
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:labelNames:metadata:error:"), data, language, name, name2, data2, names, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleGazetteerParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleGazetteerParametersFromID(rv), nil

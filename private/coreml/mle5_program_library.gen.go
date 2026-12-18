@@ -164,7 +164,6 @@ func NewMLE5ProgramLibraryWithContainerConfigurationError(container objectivec.I
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLE5ProgramLibrary{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -188,7 +187,6 @@ func (m MLE5ProgramLibrary) _allocateStateBufferForFeatureNamedEntryFunctionName
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_allocateStateBufferForFeatureNamed:entryFunctionName:programFunctionNames:error:"), named, name, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -214,12 +212,11 @@ func (m MLE5ProgramLibrary) CanAllocateStateBufferForFeatureNamedEntryFunctionNa
 }
 func (m MLE5ProgramLibrary) _programLibraryHandleWithForceRespecializationError(respecialization bool) (E5rtProgramLibraryRef, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_programLibraryHandleWithForceRespecialization:error:"), respecialization, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[E5rtProgramLibraryRef](m.ID, objc.Sel("_programLibraryHandleWithForceRespecialization:error:"), respecialization, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(E5rtProgramLibraryRef), foundation.NSErrorFrom(errorPtr)
 	}
-	return E5rtProgramLibraryRef(rv), nil
+	return rv, nil
 
 }
 
@@ -244,12 +241,11 @@ func (m MLE5ProgramLibrary) CanProgramLibraryHandleWithForceRespecializationErro
 // SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) CreateOperationForFunctionNameForceRespecializationHasRangeShapeInputsError(name objectivec.IObject, respecialization bool, inputs bool) (E5rtExecutionStreamOperationRef, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("createOperationForFunctionName:forceRespecialization:hasRangeShapeInputs:error:"), name, respecialization, inputs, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[E5rtExecutionStreamOperationRef](m.ID, objc.Sel("createOperationForFunctionName:forceRespecialization:hasRangeShapeInputs:error:"), name, respecialization, inputs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(E5rtExecutionStreamOperationRef), foundation.NSErrorFrom(errorPtr)
 	}
-	return E5rtExecutionStreamOperationRef(rv), nil
+	return rv, nil
 
 }
 
@@ -258,7 +254,6 @@ func (m MLE5ProgramLibrary) NewStateForFunctionNamedStateNamesClientBuffersError
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newStateForFunctionNamed:stateNames:clientBuffers:error:"), named, names, buffers, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -270,7 +265,6 @@ func (m MLE5ProgramLibrary) PrepareAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("prepareAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -285,7 +279,6 @@ func (m MLE5ProgramLibrary) SegmentationAnalyticsAndReturnError() (objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("segmentationAnalyticsAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -297,7 +290,6 @@ func (m MLE5ProgramLibrary) InitWithContainerConfigurationError(container object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLE5ProgramLibrary{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLE5ProgramLibraryFromID(rv), nil

@@ -110,7 +110,6 @@ func NewMLNeuralNetworkCompilerDescriptionOnlyWithSpecificationConfigurationErro
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNeuralNetworkCompiler{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -129,7 +128,6 @@ func NewMLNeuralNetworkCompilerInterfaceAndMetadataWithCompiledArchiveError(arch
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNeuralNetworkCompiler{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -186,7 +184,6 @@ func (_MLNeuralNetworkCompilerClass MLNeuralNetworkCompilerClass) _compileSpecif
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkCompilerClass.class), objc.Sel("_compileSpecification:blobMapping:toArchive:options:error:"), specification, mapping, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -203,7 +200,6 @@ func (_MLNeuralNetworkCompilerClass MLNeuralNetworkCompilerClass) CollectNNModel
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLNeuralNetworkCompilerClass.class), objc.Sel("collectNNModelDetailsFromArchive:spec:error:"), archive, spec, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -218,7 +214,6 @@ func (_MLNeuralNetworkCompilerClass MLNeuralNetworkCompilerClass) CompileSpecifi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkCompilerClass.class), objc.Sel("compileSpecification:blobMapping:toArchive:options:error:"), specification, mapping, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -230,7 +225,6 @@ func (_MLNeuralNetworkCompilerClass MLNeuralNetworkCompilerClass) CompileSpecifi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkCompilerClass.class), objc.Sel("compileSpecification:toArchive:options:error:"), specification, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -242,7 +236,6 @@ func (_MLNeuralNetworkCompilerClass MLNeuralNetworkCompilerClass) CompiledVersio
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkCompilerClass.class), objc.Sel("compiledVersionForSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

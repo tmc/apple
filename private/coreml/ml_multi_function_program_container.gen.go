@@ -135,7 +135,6 @@ func NewMLMultiFunctionProgramContainerWithContainerProgramError(container objec
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:program:error:"), container, program, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiFunctionProgramContainer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -182,7 +181,6 @@ func (m MLMultiFunctionProgramContainer) InitWithContainerProgramError(container
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithContainer:program:error:"), container, program, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiFunctionProgramContainer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLMultiFunctionProgramContainerFromID(rv), nil

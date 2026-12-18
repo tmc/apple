@@ -179,7 +179,6 @@ func (m MLE5OutputPort) PrepareWithOptionsError(options objectivec.IObject) (boo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("prepareWithOptions:error:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -279,7 +278,7 @@ func (m MLE5OutputPort) SetPixelBufferPool(value IMLPixelBufferPool) {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) PortHandle() E5rtIOPortRef {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("portHandle"))
+	rv := objc.SendIfResponds[E5rtIOPortRef](m.ID, objc.Sel("portHandle"))
 	return E5rtIOPortRef(rv)
 }
 

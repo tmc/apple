@@ -130,7 +130,6 @@ func NewInternalCustomGatherTreeWithParameterDictionaryError(dictionary objectiv
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameterDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return InternalCustomGatherTree{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -144,7 +143,6 @@ func (i InternalCustomGatherTree) EvaluateOnCPUWithInputsOutputsError(inputs obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("evaluateOnCPUWithInputs:outputs:error:"), inputs, outputs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -159,7 +157,6 @@ func (i InternalCustomGatherTree) OutputShapesForInputShapesError(shapes objecti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("outputShapesForInputShapes:error:"), shapes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -171,7 +168,6 @@ func (i InternalCustomGatherTree) SetWeightDataError(data objectivec.IObject) (b
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("setWeightData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -186,7 +182,6 @@ func (i InternalCustomGatherTree) InitWithParameterDictionaryError(dictionary ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("initWithParameterDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return InternalCustomGatherTree{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return InternalCustomGatherTreeFromID(rv), nil

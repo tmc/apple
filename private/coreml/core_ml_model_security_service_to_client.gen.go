@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -183,16 +184,12 @@ func (c CoreMLModelSecurityServiceToClient) SetServiceToClientQueue(value object
 // ClientFeatureNamesWithReplySync is a synchronous wrapper around [CoreMLModelSecurityServiceToClient.ClientFeatureNamesWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CoreMLModelSecurityServiceToClient) ClientFeatureNamesWithReplySync(ctx context.Context, names objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.ClientFeatureNamesWithReply(names, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -200,14 +197,10 @@ func (c CoreMLModelSecurityServiceToClient) ClientFeatureNamesWithReplySync(ctx 
 // ClientFeatureValueForNameUniqueKeyForProviderWithReplySync is a synchronous wrapper around [CoreMLModelSecurityServiceToClient.ClientFeatureValueForNameUniqueKeyForProviderWithReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CoreMLModelSecurityServiceToClient) ClientFeatureValueForNameUniqueKeyForProviderWithReplySync(ctx context.Context, name objectivec.IObject, provider objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.ClientFeatureValueForNameUniqueKeyForProviderWithReply(name, provider, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

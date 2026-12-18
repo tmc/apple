@@ -178,7 +178,6 @@ func NewMLSVREngineWithSpecificationError(specification unsafe.Pointer) (MLSVREn
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLSVREngine{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -226,7 +225,6 @@ func (m MLSVREngine) InitWithSpecificationError(specification unsafe.Pointer) (M
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLSVREngine{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLSVREngineFromID(rv), nil

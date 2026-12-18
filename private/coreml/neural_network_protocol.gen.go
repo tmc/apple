@@ -41,6 +41,9 @@ func MLNeuralNetworkObjectFromID(id objc.ID) MLNeuralNetworkObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLNeuralNetworkObject) EvaluateError(evaluate objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("evaluate:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "evaluate:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("evaluate:error:"), evaluate)
 	if err != nil {
 		return nil, err

@@ -9,6 +9,7 @@ import (
 
 	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -224,14 +225,19 @@ func (m MLGenericPredictionRequest) Superclass() objc.Class {
 // Submit is a synchronous wrapper around [MLGenericPredictionRequest.SubmitWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLGenericPredictionRequest) Submit(ctx context.Context) error {
-	done := make(chan error, 1)
-	m.SubmitWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.SubmitWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

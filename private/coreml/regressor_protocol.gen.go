@@ -41,6 +41,9 @@ func MLRegressorProtocolObjectFromID(id objc.ID) MLRegressorProtocolObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLRegressorProtocolObject) RegressOptionsError(regress objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("regress:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "regress:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("regress:options:error:"), regress, options)
 	if err != nil {
 		return nil, err

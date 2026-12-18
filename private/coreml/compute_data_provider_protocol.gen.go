@@ -47,6 +47,9 @@ func MLComputeDataProviderObjectFromID(id objc.ID) MLComputeDataProviderObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLComputeDataProviderObject) BatchAtIndexError(index uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("batchAtIndex:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "batchAtIndex:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("batchAtIndex:error:"), index)
 	if err != nil {
 		return nil, err

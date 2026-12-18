@@ -124,7 +124,6 @@ func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) CustomModelWithNameMod
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("customModelWithName:modelDescription:modelConfiguration:parameterDictionary:error:"), name, description, configuration, dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -136,7 +135,6 @@ func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) LoadModelFromSpecifica
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -148,7 +146,6 @@ func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) ParametersFromCustomMo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("parametersFromCustomModelSpec:error:"), spec, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

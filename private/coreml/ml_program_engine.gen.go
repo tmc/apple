@@ -108,7 +108,6 @@ func NewMLProgramEngineWithContainerConfigurationError(container objectivec.IObj
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLProgramEngine{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -127,7 +126,6 @@ func NewMLProgramEngineWithContainerError(container objectivec.IObject) (MLProgr
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:error:"), container, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLProgramEngine{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

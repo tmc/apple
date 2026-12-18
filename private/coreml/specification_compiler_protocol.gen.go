@@ -46,6 +46,9 @@ func MLSpecificationCompilerObjectFromID(id objc.ID) MLSpecificationCompilerObje
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLSpecificationCompilerObject) CompileSpecificationToArchiveOptionsError(specification unsafe.Pointer, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("compileSpecification:toArchive:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "compileSpecification:toArchive:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("compileSpecification:toArchive:options:error:"), specification, archive, options)
 	if err != nil {
 		return nil, err
@@ -55,6 +58,9 @@ func (o MLSpecificationCompilerObject) CompileSpecificationToArchiveOptionsError
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLSpecificationCompilerObject) CompiledVersionForSpecificationOptionsError(specification unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("compiledVersionForSpecification:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "compiledVersionForSpecification:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("compiledVersionForSpecification:options:error:"), specification, options)
 	if err != nil {
 		return nil, err

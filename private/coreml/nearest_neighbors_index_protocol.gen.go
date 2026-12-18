@@ -52,6 +52,9 @@ func (o MLNearestNeighborsIndexObject) DataPointCount() uint64 {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLNearestNeighborsIndexObject) UpdateWithDataError(data unsafe.Pointer) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("updateWithData:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "updateWithData:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("updateWithData:error:"), data)
 	if err != nil {
 		return false, err

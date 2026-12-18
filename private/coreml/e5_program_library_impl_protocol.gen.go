@@ -47,11 +47,14 @@ func MLE5ProgramLibraryImplObjectFromID(id objc.ID) MLE5ProgramLibraryImplObject
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLE5ProgramLibraryImplObject) CreateProgramLibraryHandleWithRespecializationError(respecialization bool) (E5rtProgramLibraryRef, error) {
-	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("createProgramLibraryHandleWithRespecialization:error:"), respecialization)
+	if !objc.RespondsToSelector(o.ID, objc.Sel("createProgramLibraryHandleWithRespecialization:error:")) {
+		return *new(E5rtProgramLibraryRef), &objc.UnrecognizedSelectorError{Selector: "createProgramLibraryHandleWithRespecialization:error:"}
+	}
+	rv, err := objc.SendWithError[E5rtProgramLibraryRef](o.ID, objc.Sel("createProgramLibraryHandleWithRespecialization:error:"), respecialization)
 	if err != nil {
 		return *new(E5rtProgramLibraryRef), err
 	}
-	return E5rtProgramLibraryRef(rv), nil
+	return rv, nil
 }
 
 // SPI: undocumented; may change or disappear between OS releases.

@@ -139,7 +139,6 @@ func NewMLGLMRegressionWithLRSpecConfigurationError(lRSpec unsafe.Pointer, confi
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLRSpec:configuration:error:"), lRSpec, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLGLMRegression{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -158,7 +157,6 @@ func NewMLGLMRegressionWithSpecificationConfigurationError(specification unsafe.
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLGLMRegression{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -172,7 +170,6 @@ func (m MLGLMRegression) RegressOptionsError(regress objectivec.IObject, options
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("regress:options:error:"), regress, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -184,7 +181,6 @@ func (m MLGLMRegression) InitWithLRSpecConfigurationError(lRSpec unsafe.Pointer,
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithLRSpec:configuration:error:"), lRSpec, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLGLMRegression{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLGLMRegressionFromID(rv), nil
@@ -196,7 +192,6 @@ func (m MLGLMRegression) InitWithSpecificationConfigurationError(specification u
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLGLMRegression{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLGLMRegressionFromID(rv), nil
@@ -208,7 +203,6 @@ func (_MLGLMRegressionClass MLGLMRegressionClass) LoadModelFromSpecificationConf
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLGLMRegressionClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

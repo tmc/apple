@@ -47,6 +47,9 @@ func MLE5ExecutionStreamOperationPoolObjectFromID(id objc.ID) MLE5ExecutionStrea
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLE5ExecutionStreamOperationPoolObject) PrepareWithInitialPoolSizeError(size int64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("prepareWithInitialPoolSize:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "prepareWithInitialPoolSize:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("prepareWithInitialPoolSize:error:"), size)
 	if err != nil {
 		return false, err
@@ -61,6 +64,9 @@ func (o MLE5ExecutionStreamOperationPoolObject) PutBack(back objectivec.IObject)
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLE5ExecutionStreamOperationPoolObject) TakeOutOperationForFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("takeOutOperationForFeatures:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "takeOutOperationForFeatures:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("takeOutOperationForFeatures:error:"), features)
 	if err != nil {
 		return nil, err

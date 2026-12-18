@@ -50,6 +50,9 @@ func (o MLNeuralNetworkTensorDataStoringObject) TensorDataForOffsetExpectedLengt
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLNeuralNetworkTensorDataStoringObject) WriteToFileError(file objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("writeToFile:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "writeToFile:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("writeToFile:error:"), file)
 	if err != nil {
 		return false, err

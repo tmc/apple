@@ -108,7 +108,6 @@ func NewMLNeuralNetworkV1EngineWithContainerConfigurationError(container objecti
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNeuralNetworkV1Engine{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -127,7 +126,6 @@ func NewMLNeuralNetworkV1EngineWithContainerError(container objectivec.IObject) 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:error:"), container, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNeuralNetworkV1Engine{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

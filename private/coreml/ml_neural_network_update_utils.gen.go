@@ -116,7 +116,6 @@ func (_MLNeuralNetworkUpdateUtilsClass MLNeuralNetworkUpdateUtilsClass) LoadUpda
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLNeuralNetworkUpdateUtilsClass.class), objc.Sel("loadUpdateParameters:fromCompiledArchive:error:"), parameters, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

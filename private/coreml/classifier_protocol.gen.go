@@ -50,6 +50,9 @@ func (o MLClassifierProtocolObject) ClassLabels() objectivec.IObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLClassifierProtocolObject) ClassifyOptionsError(classify objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("classify:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "classify:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("classify:options:error:"), classify, options)
 	if err != nil {
 		return nil, err

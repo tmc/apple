@@ -103,7 +103,6 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) _featureValuesFo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_featureValuesForNames:providedBy:error:"), names, by, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -132,7 +131,6 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) _vectorizeWithou
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_vectorizeWithoutSizeCheckFeatureValues:intoDoubleVector:stride:error:"), values, unsafe.Pointer(&vector), stride, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -162,7 +160,6 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) _vectorizedSizeO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int64](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_vectorizedSizeOfFeatureValues:error:"), values, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -216,7 +213,6 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizeFeature
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("vectorizeFeaturesProvidedBy:featureNames:error:"), by, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -229,7 +225,6 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizeFeature
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("vectorizeFeaturesProvidedBy:featureNames:intoDoubleVector:length:stride:error:"), by, names, unsafe.Pointer(&vector), length, stride, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

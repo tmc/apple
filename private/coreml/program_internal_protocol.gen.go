@@ -44,6 +44,9 @@ func MLProgramInternalObjectFromID(id objc.ID) MLProgramInternalObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLProgramInternalObject) EvaluateFunctionArgumentsError(function objectivec.IObject, arguments objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("evaluateFunction:arguments:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "evaluateFunction:arguments:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("evaluateFunction:arguments:error:"), function, arguments)
 	if err != nil {
 		return nil, err
@@ -53,6 +56,9 @@ func (o MLProgramInternalObject) EvaluateFunctionArgumentsError(function objecti
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLProgramInternalObject) NewContextAndReturnError() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newContextAndReturnError:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newContextAndReturnError:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newContextAndReturnError:"))
 	if err != nil {
 		return nil, err

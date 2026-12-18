@@ -128,7 +128,6 @@ func NewMLCustomModelWrapperDescriptionOnlyWithSpecificationConfigurationError(s
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLCustomModelWrapper{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -147,7 +146,6 @@ func NewMLCustomModelWrapperInterfaceAndMetadataWithCompiledArchiveError(archive
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLCustomModelWrapper{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

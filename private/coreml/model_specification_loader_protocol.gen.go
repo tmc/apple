@@ -43,6 +43,9 @@ func MLModelSpecificationLoaderObjectFromID(id objc.ID) MLModelSpecificationLoad
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelSpecificationLoaderObject) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("loadModelFromSpecification:configuration:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "loadModelFromSpecification:configuration:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration)
 	if err != nil {
 		return nil, err

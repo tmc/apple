@@ -9,6 +9,7 @@ import (
 
 	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -177,7 +178,6 @@ func NewMLPipelineClassifierWithEngineDescriptionConfigurationError(engine objec
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEngine:description:configuration:error:"), engine, description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLPipelineClassifier{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -198,7 +198,6 @@ func (m MLPipelineClassifier) ClassifyOptionsError(classify objectivec.IObject, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classify:options:error:"), classify, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -221,7 +220,6 @@ func (m MLPipelineClassifier) InitWithEngineDescriptionConfigurationError(engine
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithEngine:description:configuration:error:"), engine, description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLPipelineClassifier{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLPipelineClassifierFromID(rv), nil
@@ -316,14 +314,19 @@ func (m MLPipelineClassifier) SupportsConcurrentSubmissions() bool {
 // ClassifyOptions is a synchronous wrapper around [MLPipelineClassifier.ClassifyOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLPipelineClassifier) ClassifyOptions(ctx context.Context, classify objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	m.ClassifyOptionsCompletionHandler(classify, options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.ClassifyOptionsCompletionHandler(classify, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

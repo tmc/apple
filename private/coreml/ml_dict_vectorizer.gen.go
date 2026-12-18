@@ -126,7 +126,6 @@ func NewMLDictVectorizerWithDataTransformerNameInputDescriptionOutputDescription
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWith:dataTransformerName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:error:"), with, name, description, description2, names, names2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDictVectorizer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -162,7 +161,6 @@ func (m MLDictVectorizer) ConstructDictionaryError(dictionary objectivec.IObject
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("constructDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -174,7 +172,6 @@ func (m MLDictVectorizer) InitWithDataTransformerNameInputDescriptionOutputDescr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWith:dataTransformerName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:error:"), with, name, description, description2, names, names2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDictVectorizer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLDictVectorizerFromID(rv), nil
@@ -186,7 +183,6 @@ func (_MLDictVectorizerClass MLDictVectorizerClass) CategoryNameDataTransformerN
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDictVectorizerClass.class), objc.Sel("categoryName:dataTransformerName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:error:"), name, name2, description, description2, names, names2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -198,7 +194,6 @@ func (_MLDictVectorizerClass MLDictVectorizerClass) CategoryNameInputDescription
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDictVectorizerClass.class), objc.Sel("categoryName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:error:"), name, description, description2, names, names2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -210,7 +205,6 @@ func (_MLDictVectorizerClass MLDictVectorizerClass) LoadModelFromSpecificationCo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDictVectorizerClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

@@ -185,7 +185,6 @@ func NewMLModelAssetDescriptionWithCompiledModelArchiveError(archive MLModelInpu
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCompiledModelArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelAssetDescription{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -262,7 +261,6 @@ func (m MLModelAssetDescription) InitWithCompiledModelArchiveError(archive MLMod
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithCompiledModelArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelAssetDescription{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLModelAssetDescriptionFromID(rv), nil

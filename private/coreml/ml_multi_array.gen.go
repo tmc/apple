@@ -11,6 +11,7 @@ import (
 	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -108,7 +109,6 @@ func (m MLMultiArray) CopyIntoMultiArrayError(array objectivec.IObject) (bool, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("copyIntoMultiArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -196,7 +196,6 @@ func (m MLMultiArray) RenderTo32BGRAPixelBufferChannelOrderIsBGRError(buffer cor
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("renderTo32BGRAPixelBuffer:channelOrderIsBGR:error:"), buffer, bgr, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -211,7 +210,6 @@ func (m MLMultiArray) RenderToCVPixelBufferChannelOrderIsBGRError(buffer corevid
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("renderToCVPixelBuffer:channelOrderIsBGR:error:"), buffer, bgr, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -226,7 +224,6 @@ func (m MLMultiArray) RenderToOneComponent16HalfPixelBufferError(buffer corevide
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("renderToOneComponent16HalfPixelBuffer:error:"), buffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -241,7 +238,6 @@ func (m MLMultiArray) RenderToOneComponent8PixelBufferError(buffer corevideo.CVI
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("renderToOneComponent8PixelBuffer:error:"), buffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -261,7 +257,6 @@ func (m MLMultiArray) SetRangeWithRawDataDestIndexError(data objectivec.IObject,
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setRangeWithRawData:destIndex:error:"), data, index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -276,7 +271,6 @@ func (m MLMultiArray) SliceAtOriginShapeSqueezeError(origin objectivec.IObject, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("sliceAtOrigin:shape:squeeze:error:"), origin, shape, squeeze, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -294,7 +288,6 @@ func (m MLMultiArray) SqueezeDimensionsError(dimensions objectivec.IObject) (obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("squeezeDimensions:error:"), dimensions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -306,7 +299,6 @@ func (m MLMultiArray) VectorizeIntoMultiArrayStorageOrderError(array objectivec.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("vectorizeIntoMultiArray:storageOrder:error:"), array, order, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -334,7 +326,6 @@ func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesDeallocatorMutableS
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithBytesNoCopy:shape:dataType:strides:deallocator:mutableShapedBufferProvider:error:"), copy_, shape, type_, strides, objc.ID(_block4), objc.ID(_block5), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
 	}
 	objc.AssociateBlockWithReceiver(rv, &_mlmultiarray_initwithbytesnocopy_shape_datatype_strides_deallocator_mutableshapedbufferprovider_error_p4_key, objc.Block(_block4))
@@ -382,7 +373,6 @@ func (m MLMultiArray) InitWithShapeDataTypeStorageOrderError(shape objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithShape:dataType:storageOrder:error:"), shape, type_, order, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return publicapi.MLMultiArrayFromID(rv), nil
@@ -397,7 +387,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) _shapeOfNestedArrayError(array objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("_shapeOfNestedArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -433,7 +422,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) DoubleMatrixWithValuesError(values o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("doubleMatrixWithValues:error:"), values, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -451,7 +439,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) DoubleMultiArrayWithShapeValueArrayE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("doubleMultiArrayWithShape:valueArray:error:"), shape, array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -469,7 +456,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) Float32MatrixWithValuesError(values 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("float32MatrixWithValues:error:"), values, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -483,7 +469,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) GetShapeOfArrayOfSameLengthArraysNum
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLMultiArrayClass.class), objc.Sel("getShapeOfArrayOfSameLengthArrays:numberOfRows:numberOfColumns:error:"), arrays, unsafe.Pointer(&rows), unsafe.Pointer(&columns), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -503,7 +488,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) MultiArrayOwningBufferObjectOfPortEr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("multiArrayOwningBufferObjectOfPort:error:"), port, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -515,7 +499,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) NewMultiArrayForStateStridesDtypeErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("newMultiArrayForState:strides:dtype:error:"), state, strides, dtype, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -527,7 +510,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferBGRA8FromMultiArrayCHWCha
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](objc.ID(_MLMultiArrayClass.class), objc.Sel("pixelBufferBGRA8FromMultiArrayCHW:channelOrderIsBGR:error:"), chw, bgr, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -539,7 +521,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferGray16HalfFromMultiArrayH
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](objc.ID(_MLMultiArrayClass.class), objc.Sel("pixelBufferGray16HalfFromMultiArrayHW:error:"), hw, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -551,7 +532,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferGray8FromMultiArrayHWErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](objc.ID(_MLMultiArrayClass.class), objc.Sel("pixelBufferGray8FromMultiArrayHW:error:"), hw, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -582,7 +562,6 @@ func (_MLMultiArrayClass MLMultiArrayClass) ValidateNestedArrayError(array objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLMultiArrayClass.class), objc.Sel("validateNestedArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -633,48 +612,40 @@ func (m MLMultiArray) NumberOfBytesPerElement() uint64 {
 // GetContiguousFirstMajorFloat32BufferWithHandlerSync is a synchronous wrapper around [MLMultiArray.GetContiguousFirstMajorFloat32BufferWithHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLMultiArray) GetContiguousFirstMajorFloat32BufferWithHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.GetContiguousFirstMajorFloat32BufferWithHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProviderSync is a synchronous wrapper around [MLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider].
-// It blocks until the completion handler fires or the context is cancelled.
+//
+// Deprecated: Use [MLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider] to keep the initialized object.
+// This wrapper discards it and may wait until the context is canceled.
 func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProviderSync(ctx context.Context, copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider(copy_, shape, type_, strides, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // InitWithPixelBufferShapeStridesMutableShapedBufferProviderSync is a synchronous wrapper around [MLMultiArray.InitWithPixelBufferShapeStridesMutableShapedBufferProvider].
-// It blocks until the completion handler fires or the context is cancelled.
+//
+// Deprecated: Use [MLMultiArray.InitWithPixelBufferShapeStridesMutableShapedBufferProvider] to keep the initialized object.
+// This wrapper discards it and may wait until the context is canceled.
 func (m MLMultiArray) InitWithPixelBufferShapeStridesMutableShapedBufferProviderSync(ctx context.Context, buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.InitWithPixelBufferShapeStridesMutableShapedBufferProvider(buffer, shape, strides, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

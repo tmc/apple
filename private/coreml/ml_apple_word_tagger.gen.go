@@ -126,7 +126,6 @@ func NewMLAppleWordTaggerDescriptionOnlyWithSpecificationConfigurationError(spec
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordTagger{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -145,7 +144,6 @@ func NewMLAppleWordTaggerInterfaceAndMetadataWithCompiledArchiveError(archive un
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordTagger{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -208,7 +206,6 @@ func NewMLAppleWordTaggerWithParametersModelDescriptionNlpHandleConfigurationErr
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:modelDescription:nlpHandle:configuration:error:"), parameters, description, handle, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordTagger{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -222,7 +219,6 @@ func (m MLAppleWordTagger) InitWithParametersModelDescriptionNlpHandleConfigurat
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithParameters:modelDescription:nlpHandle:configuration:error:"), parameters, description, handle, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordTagger{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleWordTaggerFromID(rv), nil
@@ -234,7 +230,6 @@ func (_MLAppleWordTaggerClass MLAppleWordTaggerClass) LoadModelFromSpecification
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLAppleWordTaggerClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -246,7 +241,6 @@ func (_MLAppleWordTaggerClass MLAppleWordTaggerClass) SaveAppleWordTaggingModelT
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLAppleWordTaggerClass.class), objc.Sel("saveAppleWordTaggingModelToURL:wordTaggerParameters:error:"), url, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

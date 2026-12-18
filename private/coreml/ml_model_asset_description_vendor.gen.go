@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -213,16 +214,21 @@ func (m MLModelAssetDescriptionVendor) ResourceFactory() IMLModelAssetResourceFa
 // _modelAssetDescription is a synchronous wrapper around [MLModelAssetDescriptionVendor._modelAssetDescriptionWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetDescriptionVendor) _modelAssetDescription(ctx context.Context) error {
-	done := make(chan error, 1)
-	m._modelAssetDescriptionWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m._modelAssetDescriptionWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -230,16 +236,21 @@ func (m MLModelAssetDescriptionVendor) _modelAssetDescription(ctx context.Contex
 // FunctionNames is a synchronous wrapper around [MLModelAssetDescriptionVendor.FunctionNamesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetDescriptionVendor) FunctionNames(ctx context.Context) error {
-	done := make(chan error, 1)
-	m.FunctionNamesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.FunctionNamesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -247,16 +258,21 @@ func (m MLModelAssetDescriptionVendor) FunctionNames(ctx context.Context) error 
 // ModelDescriptionOfFunctionNamed is a synchronous wrapper around [MLModelAssetDescriptionVendor.ModelDescriptionOfFunctionNamedCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetDescriptionVendor) ModelDescriptionOfFunctionNamed(ctx context.Context, named objectivec.IObject) error {
-	done := make(chan error, 1)
-	m.ModelDescriptionOfFunctionNamedCompletionHandler(named, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.ModelDescriptionOfFunctionNamedCompletionHandler(named, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -264,14 +280,19 @@ func (m MLModelAssetDescriptionVendor) ModelDescriptionOfFunctionNamed(ctx conte
 // ModelDescription is a synchronous wrapper around [MLModelAssetDescriptionVendor.ModelDescriptionWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetDescriptionVendor) ModelDescription(ctx context.Context) error {
-	done := make(chan error, 1)
-	m.ModelDescriptionWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.ModelDescriptionWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

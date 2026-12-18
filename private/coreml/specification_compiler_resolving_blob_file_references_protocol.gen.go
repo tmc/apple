@@ -43,6 +43,9 @@ func MLSpecificationCompilerResolvingBlobFileReferencesObjectFromID(id objc.ID) 
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLSpecificationCompilerResolvingBlobFileReferencesObject) CompileSpecificationBlobMappingToArchiveOptionsError(specification unsafe.Pointer, mapping objectivec.IObject, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("compileSpecification:blobMapping:toArchive:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "compileSpecification:blobMapping:toArchive:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("compileSpecification:blobMapping:toArchive:options:error:"), specification, mapping, archive, options)
 	if err != nil {
 		return nil, err

@@ -10,6 +10,7 @@ import (
 
 	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -157,7 +158,6 @@ func (m MLModel) NewRequestForModelInputFeaturesOptionsError(model objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newRequestForModel:inputFeatures:options:error:"), model, features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -169,7 +169,6 @@ func (m MLModel) NewRequestWithInputFeaturesOptionsError(features objectivec.IOb
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newRequestWithInputFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -181,7 +180,6 @@ func (m MLModel) NewRequestWithInputFeaturesUsingStateOptionsError(features obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newRequestWithInputFeatures:usingState:options:error:"), features, state, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -255,7 +253,6 @@ func (m MLModel) VectorizeInputError(input objectivec.IObject) (objectivec.IObje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("vectorizeInput:error:"), input, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -273,7 +270,6 @@ func (m MLModel) InitDescriptionOnlyWithSpecificationConfigurationError(specific
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.MLModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return publicapi.MLModelFromID(rv), nil
@@ -285,7 +281,6 @@ func (m MLModel) InitInterfaceAndMetadataWithCompiledArchiveError(archive unsafe
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.MLModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return publicapi.MLModelFromID(rv), nil
@@ -320,7 +315,6 @@ func (_MLModelClass MLModelClass) _compileModelAtURLOptionsError(url foundation.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("_compileModelAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -350,7 +344,6 @@ func (_MLModelClass MLModelClass) CompileModelAtURLError(url foundation.NSURL) (
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("compileModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -362,7 +355,6 @@ func (_MLModelClass MLModelClass) CompileModelWithoutAutoreleaseAtURLOptionsErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("compileModelWithoutAutoreleaseAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -386,7 +378,6 @@ func (_MLModelClass MLModelClass) ModelWithContentsOfURLConfigurationError(url f
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("modelWithContentsOfURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -398,7 +389,6 @@ func (_MLModelClass MLModelClass) ModelWithContentsOfURLError(url foundation.NSU
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("modelWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -410,7 +400,6 @@ func (_MLModelClass MLModelClass) PredictionsFromLoopingOverBatchModelOptionsErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("predictionsFromLoopingOverBatch:model:options:error:"), batch, model, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -424,7 +413,6 @@ func (_MLModelClass MLModelClass) PredictionsFromSubbatchingBatchMaxSubbatchLeng
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("predictionsFromSubbatchingBatch:maxSubbatchLength:predictionBlock:options:error:"), batch, length, objc.ID(_block2), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -436,7 +424,6 @@ func (_MLModelClass MLModelClass) SerializeInterfaceAndMetadataToArchiveError(me
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLModelClass.class), objc.Sel("serializeInterfaceAndMetadata:toArchive:error:"), metadata, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -566,16 +553,12 @@ func (m MLModel) Writable() unsafe.Pointer {
 // NewStateForFeatureNamedInitializerBlockSync is a synchronous wrapper around [MLModel.NewStateForFeatureNamedInitializerBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModel) NewStateForFeatureNamedInitializerBlockSync(ctx context.Context, named objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.NewStateForFeatureNamedInitializerBlock(named, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -583,16 +566,21 @@ func (m MLModel) NewStateForFeatureNamedInitializerBlockSync(ctx context.Context
 // Prepare is a synchronous wrapper around [MLModel.PrepareWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModel) Prepare(ctx context.Context) error {
-	done := make(chan error, 1)
-	m.PrepareWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.PrepareWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -600,14 +588,19 @@ func (m MLModel) Prepare(ctx context.Context) error {
 // SubmitPredictionRequest is a synchronous wrapper around [MLModel.SubmitPredictionRequestCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModel) SubmitPredictionRequest(ctx context.Context, request objectivec.IObject) error {
-	done := make(chan error, 1)
-	m.SubmitPredictionRequestCompletionHandler(request, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.SubmitPredictionRequestCompletionHandler(request, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

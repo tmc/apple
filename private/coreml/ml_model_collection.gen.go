@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -456,16 +457,12 @@ func (m MLModelCollection) TrialClient() unsafe.Pointer {
 // _downloadWithProgressSync is a synchronous wrapper around [MLModelCollection._downloadWithProgress].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelCollection) _downloadWithProgressSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m._downloadWithProgress(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -473,16 +470,21 @@ func (m MLModelCollection) _downloadWithProgressSync(ctx context.Context) error 
 // BeginAccessingModelCollectionWithIdentifier is a synchronous wrapper around [MLModelCollection.BeginAccessingModelCollectionWithIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (mc MLModelCollectionClass) BeginAccessingModelCollectionWithIdentifier(ctx context.Context, identifier objectivec.IObject) (objectivec.IObject, error) {
-	done := make(chan error, 1)
-	rv := mc.BeginAccessingModelCollectionWithIdentifierCompletionHandler(identifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return rv, err
-	case <-ctx.Done():
-		return rv, ctx.Err()
+	rv := mc.BeginAccessingModelCollectionWithIdentifierCompletionHandler(identifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -490,14 +492,19 @@ func (mc MLModelCollectionClass) BeginAccessingModelCollectionWithIdentifier(ctx
 // EndAccessingModelCollectionWithIdentifier is a synchronous wrapper around [MLModelCollection.EndAccessingModelCollectionWithIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (mc MLModelCollectionClass) EndAccessingModelCollectionWithIdentifier(ctx context.Context, identifier objectivec.IObject) error {
-	done := make(chan error, 1)
-	mc.EndAccessingModelCollectionWithIdentifierCompletionHandler(identifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	mc.EndAccessingModelCollectionWithIdentifierCompletionHandler(identifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

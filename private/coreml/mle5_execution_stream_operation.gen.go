@@ -348,7 +348,6 @@ func (m MLE5ExecutionStreamOperation) _bindInputFeaturesAndWaitEventsOptionsErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_bindInputFeaturesAndWaitEvents:options:error:"), events, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -423,7 +422,6 @@ func (m MLE5ExecutionStreamOperation) _bindOutputPortsWithOptionsError(options o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_bindOutputPortsWithOptions:error:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -476,7 +474,6 @@ func (m MLE5ExecutionStreamOperation) _copyInputFeaturesError(features objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_copyInputFeatures:error:"), features, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -505,12 +502,11 @@ func (m MLE5ExecutionStreamOperation) CanCopyInputFeaturesError() bool {
 }
 func (m MLE5ExecutionStreamOperation) _createOperationAndReturnError() (E5rtExecutionStreamOperationRef, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_createOperationAndReturnError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[E5rtExecutionStreamOperationRef](m.ID, objc.Sel("_createOperationAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(E5rtExecutionStreamOperationRef), foundation.NSErrorFrom(errorPtr)
 	}
-	return E5rtExecutionStreamOperationRef(rv), nil
+	return rv, nil
 
 }
 
@@ -533,12 +529,11 @@ func (m MLE5ExecutionStreamOperation) CanCreateOperationAndReturnError() bool {
 }
 func (m MLE5ExecutionStreamOperation) _createOperationWithRetryCountError(count int64) (E5rtExecutionStreamOperationRef, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_createOperationWithRetryCount:error:"), count, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[E5rtExecutionStreamOperationRef](m.ID, objc.Sel("_createOperationWithRetryCount:error:"), count, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(E5rtExecutionStreamOperationRef), foundation.NSErrorFrom(errorPtr)
 	}
-	return E5rtExecutionStreamOperationRef(rv), nil
+	return rv, nil
 
 }
 
@@ -651,7 +646,6 @@ func (m MLE5ExecutionStreamOperation) _newArrayOfInoutPortsFeatureDescriptionsBy
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_newArrayOfInoutPorts:featureDescriptionsByName:error:"), ports, name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -679,7 +673,6 @@ func (m MLE5ExecutionStreamOperation) _newArrayOfInputPortsFeatureDescriptionsBy
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_newArrayOfInputPorts:featureDescriptionsByName:error:"), ports, name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -707,7 +700,6 @@ func (m MLE5ExecutionStreamOperation) _newArrayOfOutputPortsFeatureDescriptionsB
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_newArrayOfOutputPorts:featureDescriptionsByName:error:"), ports, name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -757,7 +749,6 @@ func (m MLE5ExecutionStreamOperation) _prepareInputPortsForFeaturesError(feature
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_prepareInputPortsForFeatures:error:"), features, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -878,7 +869,6 @@ func (m MLE5ExecutionStreamOperation) PreloadAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("preloadAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -893,7 +883,6 @@ func (m MLE5ExecutionStreamOperation) PrepareAsyncSubmissionForInputFeaturesOpti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("prepareAsyncSubmissionForInputFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -908,7 +897,6 @@ func (m MLE5ExecutionStreamOperation) PrepareForInputFeaturesOptionsError(featur
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("prepareForInputFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -934,7 +922,6 @@ func (m MLE5ExecutionStreamOperation) SerializeInferenceFrameDataForOptionsError
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("serializeInferenceFrameDataForOptions:error:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1027,7 +1014,7 @@ func (m MLE5ExecutionStreamOperation) ModelSignpostId() uint64 {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStreamOperation) OperationHandle() E5rtExecutionStreamOperationRef {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("operationHandle"))
+	rv := objc.SendIfResponds[E5rtExecutionStreamOperationRef](m.ID, objc.Sel("operationHandle"))
 	return E5rtExecutionStreamOperationRef(rv)
 }
 

@@ -116,7 +116,6 @@ func (_MLPersistentKeyStorageClass MLPersistentKeyStorageClass) StoreKeyBlobForK
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLPersistentKeyStorageClass.class), objc.Sel("storeKeyBlob:forKeyIdentifier:error:"), blob, identifier, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

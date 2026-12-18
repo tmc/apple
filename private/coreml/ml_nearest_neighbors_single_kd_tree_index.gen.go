@@ -171,7 +171,6 @@ func NewMLNearestNeighborsSingleKdTreeIndexWithDatasetNumberOfDimensionsLeafSize
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDataset:numberOfDimensions:leafSize:error:"), dataset, dimensions, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNearestNeighborsSingleKdTreeIndex{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -213,7 +212,6 @@ func (m MLNearestNeighborsSingleKdTreeIndex) UpdateWithDataError(data unsafe.Poi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("updateWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -234,7 +232,6 @@ func (m MLNearestNeighborsSingleKdTreeIndex) InitWithDatasetNumberOfDimensionsLe
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithDataset:numberOfDimensions:leafSize:error:"), dataset, dimensions, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNearestNeighborsSingleKdTreeIndex{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLNearestNeighborsSingleKdTreeIndexFromID(rv), nil

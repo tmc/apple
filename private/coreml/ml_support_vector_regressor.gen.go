@@ -130,7 +130,6 @@ func NewMLSupportVectorRegressorWithEngineDescriptionConfigurationError(engine o
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEngine:description:configuration:error:"), engine, description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLSupportVectorRegressor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -144,7 +143,6 @@ func (m MLSupportVectorRegressor) RegressOptionsError(regress objectivec.IObject
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("regress:options:error:"), regress, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -156,7 +154,6 @@ func (m MLSupportVectorRegressor) InitWithEngineDescriptionConfigurationError(en
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithEngine:description:configuration:error:"), engine, description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLSupportVectorRegressor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLSupportVectorRegressorFromID(rv), nil

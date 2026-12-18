@@ -142,7 +142,6 @@ func NewMLMultiArrayViewSlicingMultiArrayOriginShapeSqueezeError(array objective
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSlicingMultiArray:origin:shape:squeeze:error:"), array, origin, shape, squeeze, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiArrayView{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -161,7 +160,6 @@ func NewMLMultiArrayViewSqueezingMultiArrayDimensionsError(array objectivec.IObj
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSqueezingMultiArray:dimensions:error:"), array, dimensions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiArrayView{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -224,7 +222,6 @@ func NewMLMultiArrayViewWithShapeDataTypeStorageOrderError(shape objectivec.IObj
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:storageOrder:error:"), shape, type_, order, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiArrayView{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -244,7 +241,6 @@ func (m MLMultiArrayView) InitSlicingMultiArrayOriginShapeSqueezeError(array obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initSlicingMultiArray:origin:shape:squeeze:error:"), array, origin, shape, squeeze, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiArrayView{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLMultiArrayViewFromID(rv), nil
@@ -256,7 +252,6 @@ func (m MLMultiArrayView) InitSqueezingMultiArrayDimensionsError(array objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initSqueezingMultiArray:dimensions:error:"), array, dimensions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiArrayView{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLMultiArrayViewFromID(rv), nil

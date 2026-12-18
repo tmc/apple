@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -130,16 +131,23 @@ func (m MLPendingPrediction) PredictionRequest() unsafe.Pointer {
 // SPI: undocumented; may change or disappear between OS releases.
 //
 // InitWithPredictionRequest is a synchronous wrapper around [MLPendingPrediction.InitWithPredictionRequestCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
+//
+// Deprecated: Use [MLPendingPrediction.InitWithPredictionRequestCompletionHandler] to keep the initialized object.
+// This wrapper discards it and may wait until the context is canceled.
 func (m MLPendingPrediction) InitWithPredictionRequest(ctx context.Context, request objectivec.IObject) error {
-	done := make(chan error, 1)
-	m.InitWithPredictionRequestCompletionHandler(request, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.InitWithPredictionRequestCompletionHandler(request, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

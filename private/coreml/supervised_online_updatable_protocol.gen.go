@@ -41,6 +41,9 @@ func MLSupervisedOnlineUpdatableObjectFromID(id objc.ID) MLSupervisedOnlineUpdat
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLSupervisedOnlineUpdatableObject) UpdateModelFromFeaturesToTargetOptionsError(features objectivec.IObject, target objectivec.IObject, options objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("updateModelFromFeatures:toTarget:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "updateModelFromFeatures:toTarget:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("updateModelFromFeatures:toTarget:options:error:"), features, target, options)
 	if err != nil {
 		return false, err

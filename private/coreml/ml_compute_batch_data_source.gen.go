@@ -147,7 +147,6 @@ func NewMLComputeBatchDataSourceWithBatchProviderBatchSizeForPredictionNeuralNet
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBatchProvider:batchSize:forPrediction:neuralNetworkEngine:error:"), provider, size, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLComputeBatchDataSource{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -161,7 +160,6 @@ func (m MLComputeBatchDataSource) BatchAtIndexError(index uint64) (objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("batchAtIndex:error:"), index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -173,7 +171,6 @@ func (m MLComputeBatchDataSource) MlcDataSourceAtIndexError(index int64) (object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("mlcDataSourceAtIndex:error:"), index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -197,7 +194,6 @@ func (m MLComputeBatchDataSource) InitWithBatchProviderBatchSizeForPredictionNeu
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithBatchProvider:batchSize:forPrediction:neuralNetworkEngine:error:"), provider, size, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLComputeBatchDataSource{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLComputeBatchDataSourceFromID(rv), nil

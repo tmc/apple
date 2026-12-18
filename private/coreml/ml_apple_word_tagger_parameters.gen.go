@@ -183,7 +183,6 @@ func NewMLAppleWordTaggerParametersWithDataLanguageInputFeatureNameTokensFeature
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:language:inputFeatureName:tokensFeatureName:tokenTagsFeatureName:tokenLocationsFeatureName:tokenLengthsFeatureName:modelData:tagNames:error:"), data, language, name, name2, name3, name4, name5, data2, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordTaggerParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -202,7 +201,6 @@ func NewMLAppleWordTaggerParametersWithDataLanguageInputFeatureNameTokensFeature
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:language:inputFeatureName:tokensFeatureName:tokenTagsFeatureName:tokenLocationsFeatureName:tokenLengthsFeatureName:modelData:tagNames:metadata:error:"), data, language, name, name2, name3, name4, name5, data2, names, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordTaggerParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -216,7 +214,6 @@ func (m MLAppleWordTaggerParameters) InitWithDataLanguageInputFeatureNameTokensF
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:tokensFeatureName:tokenTagsFeatureName:tokenLocationsFeatureName:tokenLengthsFeatureName:modelData:tagNames:error:"), data, language, name, name2, name3, name4, name5, data2, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordTaggerParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleWordTaggerParametersFromID(rv), nil
@@ -228,7 +225,6 @@ func (m MLAppleWordTaggerParameters) InitWithDataLanguageInputFeatureNameTokensF
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:tokensFeatureName:tokenTagsFeatureName:tokenLocationsFeatureName:tokenLengthsFeatureName:modelData:tagNames:metadata:error:"), data, language, name, name2, name3, name4, name5, data2, names, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordTaggerParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleWordTaggerParametersFromID(rv), nil

@@ -139,7 +139,6 @@ func NewMLDelegateUpdatableModelDescriptionOnlyWithSpecificationConfigurationErr
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDelegateUpdatableModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -158,7 +157,6 @@ func NewMLDelegateUpdatableModelInterfaceAndMetadataWithCompiledArchiveError(arc
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDelegateUpdatableModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -210,7 +208,6 @@ func NewMLDelegateUpdatableModelWithEngineError(engine objectivec.IObject) (MLDe
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEngine:error:"), engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDelegateUpdatableModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -260,7 +257,6 @@ func (m MLDelegateUpdatableModel) WriteToURLError(url foundation.NSURL) (bool, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -275,7 +271,6 @@ func (_MLDelegateUpdatableModelClass MLDelegateUpdatableModelClass) LoadModelFro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDelegateUpdatableModelClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

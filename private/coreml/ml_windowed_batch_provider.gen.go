@@ -144,7 +144,6 @@ func NewMLWindowedBatchProviderWithBatchStartIndexWindowLengthError(batch object
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBatch:startIndex:windowLength:error:"), batch, index, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLWindowedBatchProvider{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -164,7 +163,6 @@ func (m MLWindowedBatchProvider) InitWithBatchStartIndexWindowLengthError(batch 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithBatch:startIndex:windowLength:error:"), batch, index, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLWindowedBatchProvider{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLWindowedBatchProviderFromID(rv), nil

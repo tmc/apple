@@ -122,7 +122,6 @@ func (m MLPixelBufferPool) _pixelBufferPoolWithSizePixelFormatTypeError(size cor
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("_pixelBufferPoolWithSize:pixelFormatType:error:"), size, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -152,7 +151,6 @@ func (m MLPixelBufferPool) CreatePixelBufferWithSizePixelFormatTypeError(size co
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferWithSize:pixelFormatType:error:"), size, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

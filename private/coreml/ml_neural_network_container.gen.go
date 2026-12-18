@@ -335,7 +335,6 @@ func (_MLNeuralNetworkContainerClass MLNeuralNetworkContainerClass) ContainerFro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkContainerClass.class), objc.Sel("containerFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -347,7 +346,6 @@ func (_MLNeuralNetworkContainerClass MLNeuralNetworkContainerClass) ContainerFro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkContainerClass.class), objc.Sel("containerFromCompiledArchiveCommon:filename:modelVersionInfo:compilerVersionInfo:configuration:error:"), common, filename, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

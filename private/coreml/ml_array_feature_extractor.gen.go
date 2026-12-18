@@ -131,7 +131,6 @@ func NewMLArrayFeatureExtractorDescriptionOnlyWithSpecificationConfigurationErro
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLArrayFeatureExtractor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -150,7 +149,6 @@ func NewMLArrayFeatureExtractorInterfaceAndMetadataWithCompiledArchiveError(arch
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLArrayFeatureExtractor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -237,7 +235,6 @@ func (_MLArrayFeatureExtractorClass MLArrayFeatureExtractorClass) LoadModelFromS
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLArrayFeatureExtractorClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

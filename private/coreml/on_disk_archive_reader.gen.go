@@ -200,7 +200,6 @@ func (_OnDiskArchiveReaderClass OnDiskArchiveReaderClass) ParseCompiledNetworkBl
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_OnDiskArchiveReaderClass.class), objc.Sel("parseCompiledNetworkBlobWithName:archive:error:"), name, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -212,7 +211,6 @@ func (_OnDiskArchiveReaderClass OnDiskArchiveReaderClass) ReaderFromArchiverErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_OnDiskArchiveReaderClass.class), objc.Sel("readerFromArchiver:error:"), archiver, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

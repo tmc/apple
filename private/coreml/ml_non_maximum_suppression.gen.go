@@ -145,7 +145,6 @@ func NewMLNonMaximumSuppressionWithParametersModelDescriptionConfigurationError(
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:modelDescription:configuration:error:"), parameters, description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNonMaximumSuppression{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -159,7 +158,6 @@ func (m MLNonMaximumSuppression) InitWithParametersModelDescriptionConfiguration
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithParameters:modelDescription:configuration:error:"), parameters, description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNonMaximumSuppression{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLNonMaximumSuppressionFromID(rv), nil
@@ -171,7 +169,6 @@ func (_MLNonMaximumSuppressionClass MLNonMaximumSuppressionClass) LoadModelFromS
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNonMaximumSuppressionClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

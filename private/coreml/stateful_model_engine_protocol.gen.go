@@ -47,6 +47,9 @@ func MLStatefulModelEngineObjectFromID(id objc.ID) MLStatefulModelEngineObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLStatefulModelEngineObject) NewRequestForModelInputFeaturesUsingStateOptionsError(model objectivec.IObject, features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRequestForModel:inputFeatures:usingState:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRequestForModel:inputFeatures:usingState:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRequestForModel:inputFeatures:usingState:options:error:"), model, features, state, options)
 	if err != nil {
 		return nil, err
@@ -62,6 +65,9 @@ func (o MLStatefulModelEngineObject) NewStateWithClientBuffers(buffers objective
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLStatefulModelEngineObject) PredictionFromFeaturesUsingStateOptionsError(features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("predictionFromFeatures:usingState:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "predictionFromFeatures:usingState:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionFromFeatures:usingState:options:error:"), features, state, options)
 	if err != nil {
 		return nil, err

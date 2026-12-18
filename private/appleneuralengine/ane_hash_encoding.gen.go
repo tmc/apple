@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -149,14 +150,10 @@ func (_ANEHashEncodingClass ANEHashEncodingClass) VerifyBundleAtPathExpectedHash
 // _hexStringByFeedingSync is a synchronous wrapper around [ANEHashEncoding._hexStringByFeeding].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac ANEHashEncodingClass) _hexStringByFeedingSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	ac._hexStringByFeeding(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -135,7 +135,6 @@ func NewMLAppleImageFeatureExtractorDescriptionOnlyWithSpecificationConfiguratio
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -154,7 +153,6 @@ func NewMLAppleImageFeatureExtractorInterfaceAndMetadataWithCompiledArchiveError
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -217,7 +215,6 @@ func NewMLAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtract
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:modelDescription:featureExtractorType:configuration:error:"), parameters, description, type_, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -231,7 +228,6 @@ func (m MLAppleImageFeatureExtractor) ComputeScenePrintFeaturesHandleUseCPUOnlyE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("computeScenePrintFeatures:handle:useCPUOnly:error:"), features, handle, cPUOnly, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -255,7 +251,6 @@ func (m MLAppleImageFeatureExtractor) InitWithParametersModelDescriptionFeatureE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithParameters:modelDescription:featureExtractorType:configuration:error:"), parameters, description, type_, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleImageFeatureExtractorFromID(rv), nil
@@ -267,7 +262,6 @@ func (_MLAppleImageFeatureExtractorClass MLAppleImageFeatureExtractorClass) Load
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLAppleImageFeatureExtractorClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

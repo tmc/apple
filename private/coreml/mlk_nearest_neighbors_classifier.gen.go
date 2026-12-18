@@ -240,7 +240,6 @@ func NewMLKNearestNeighborsClassifierDescriptionOnlyWithSpecificationConfigurati
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLKNearestNeighborsClassifier{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -259,7 +258,6 @@ func NewMLKNearestNeighborsClassifierInterfaceAndMetadataWithCompiledArchiveErro
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLKNearestNeighborsClassifier{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -322,7 +320,6 @@ func NewMLKNearestNeighborsClassifierWithDescriptionConfigurationParametersDataP
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:parameters:dataPoints:labels:error:"), description, configuration, parameters, points, labels, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLKNearestNeighborsClassifier{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -357,7 +354,6 @@ func (m MLKNearestNeighborsClassifier) InputMultiArrayError(array objectivec.IOb
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputMultiArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -395,7 +391,6 @@ func (m MLKNearestNeighborsClassifier) WriteToURLError(url foundation.NSURL) (bo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -410,7 +405,6 @@ func (m MLKNearestNeighborsClassifier) InitWithDescriptionConfigurationParameter
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithDescription:configuration:parameters:dataPoints:labels:error:"), description, configuration, parameters, points, labels, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLKNearestNeighborsClassifier{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLKNearestNeighborsClassifierFromID(rv), nil
@@ -422,7 +416,6 @@ func (_MLKNearestNeighborsClassifierClass MLKNearestNeighborsClassifierClass) Co
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLKNearestNeighborsClassifierClass.class), objc.Sel("compileSpecification:toArchive:options:error:"), specification, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -434,7 +427,6 @@ func (_MLKNearestNeighborsClassifierClass MLKNearestNeighborsClassifierClass) Co
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLKNearestNeighborsClassifierClass.class), objc.Sel("compiledVersionForSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -446,7 +438,6 @@ func (_MLKNearestNeighborsClassifierClass MLKNearestNeighborsClassifierClass) Lo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLKNearestNeighborsClassifierClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

@@ -140,12 +140,11 @@ func NewMLE5ProgramLibraryE5BundleImplWithE5BundleAtURLConfiguration(url foundat
 // SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibraryE5BundleImpl) CreateProgramLibraryHandleWithRespecializationError(respecialization bool) (E5rtProgramLibraryRef, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("createProgramLibraryHandleWithRespecialization:error:"), respecialization, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[E5rtProgramLibraryRef](m.ID, objc.Sel("createProgramLibraryHandleWithRespecialization:error:"), respecialization, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(E5rtProgramLibraryRef), foundation.NSErrorFrom(errorPtr)
 	}
-	return E5rtProgramLibraryRef(rv), nil
+	return rv, nil
 
 }
 

@@ -159,7 +159,6 @@ func NewMLAppleWordEmbeddingParametersWithDataLanguageInputFeatureNameOutputFeat
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:error:"), data, language, name, name2, data2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordEmbeddingParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -178,7 +177,6 @@ func NewMLAppleWordEmbeddingParametersWithDataLanguageInputFeatureNameOutputFeat
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:metadata:error:"), data, language, name, name2, data2, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordEmbeddingParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -192,7 +190,6 @@ func (m MLAppleWordEmbeddingParameters) InitWithDataLanguageInputFeatureNameOutp
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:error:"), data, language, name, name2, data2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordEmbeddingParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleWordEmbeddingParametersFromID(rv), nil
@@ -204,7 +201,6 @@ func (m MLAppleWordEmbeddingParameters) InitWithDataLanguageInputFeatureNameOutp
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:metadata:error:"), data, language, name, name2, data2, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleWordEmbeddingParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleWordEmbeddingParametersFromID(rv), nil

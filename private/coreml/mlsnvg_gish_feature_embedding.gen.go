@@ -127,7 +127,6 @@ func NewMLSNVGGishFeatureEmbeddingWithModelDescriptionParameterDictionaryError(d
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLSNVGGishFeatureEmbedding{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -141,7 +140,6 @@ func (m MLSNVGGishFeatureEmbedding) PredictionFromFeaturesOptionsError(features 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -153,7 +151,6 @@ func (m MLSNVGGishFeatureEmbedding) InitWithModelDescriptionParameterDictionaryE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(MLSNVGGishFeatureEmbedding), foundation.NSErrorFrom(errorPtr)
 	}
 	return MLSNVGGishFeatureEmbeddingFromID(rv), nil

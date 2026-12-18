@@ -128,7 +128,6 @@ func (_MLBatchProviderUtilsClass MLBatchProviderUtilsClass) FeatureDescriptionsB
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLBatchProviderUtilsClass.class), objc.Sel("featureDescriptionsByNameForBatch:error:"), batch, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -152,7 +151,6 @@ func (_MLBatchProviderUtilsClass MLBatchProviderUtilsClass) FeatureValueArrayFor
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLBatchProviderUtilsClass.class), objc.Sel("featureValueArrayForName:batch:error:"), name, batch, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -164,7 +162,6 @@ func (_MLBatchProviderUtilsClass MLBatchProviderUtilsClass) LazyBatchIndexIntoBa
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLBatchProviderUtilsClass.class), objc.Sel("lazyBatchIndexIntoBatch:indices:error:"), batch, indices, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -176,7 +173,6 @@ func (_MLBatchProviderUtilsClass MLBatchProviderUtilsClass) LazyBatchWindowIntoB
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLBatchProviderUtilsClass.class), objc.Sel("lazyBatchWindowIntoBatch:startIndex:windowLength:error:"), batch, index, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -188,7 +184,6 @@ func (_MLBatchProviderUtilsClass MLBatchProviderUtilsClass) LazyBatchWithFeature
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLBatchProviderUtilsClass.class), objc.Sel("lazyBatchWithFeaturesInBatch:addedToBatch:error:"), batch, batch2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -200,7 +195,6 @@ func (_MLBatchProviderUtilsClass MLBatchProviderUtilsClass) VectorizeFeaturesNam
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLBatchProviderUtilsClass.class), objc.Sel("vectorizeFeaturesNamed:fromBatch:intoRowsOfDoubleMatrix:error:"), named, batch, matrix, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

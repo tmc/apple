@@ -189,7 +189,6 @@ func NewMLPipelineUpdateEngineFromCompiledArchiveModelVersionInfoCompilerVersion
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLPipelineUpdateEngine{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -208,7 +207,6 @@ func (m MLPipelineUpdateEngine) ParameterValueForKeyError(key objectivec.IObject
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("parameterValueForKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -240,7 +238,6 @@ func (m MLPipelineUpdateEngine) WriteToURLError(url foundation.NSURL) (bool, err
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -255,7 +252,6 @@ func (m MLPipelineUpdateEngine) InitFromCompiledArchiveModelVersionInfoCompilerV
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLPipelineUpdateEngine{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLPipelineUpdateEngineFromID(rv), nil
@@ -267,7 +263,6 @@ func (_MLPipelineUpdateEngineClass MLPipelineUpdateEngineClass) LoadModelFromCom
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLPipelineUpdateEngineClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

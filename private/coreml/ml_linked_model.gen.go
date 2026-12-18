@@ -144,7 +144,6 @@ func NewMLLinkedModelDescriptionOnlyWithSpecificationConfigurationError(specific
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLLinkedModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -163,7 +162,6 @@ func NewMLLinkedModelInterfaceAndMetadataWithCompiledArchiveError(archive unsafe
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLLinkedModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -243,7 +241,6 @@ func (_MLLinkedModelClass MLLinkedModelClass) AreFeaturesInModelNamedASubsetOfEr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLLinkedModelClass.class), objc.Sel("areFeaturesIn:modelNamed:aSubsetOf:error:"), in, named, of, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -264,7 +261,6 @@ func (_MLLinkedModelClass MLLinkedModelClass) LoadModelFromSpecificationConfigur
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLinkedModelClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

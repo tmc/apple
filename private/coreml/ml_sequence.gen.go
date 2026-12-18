@@ -80,7 +80,6 @@ func (_MLSequenceClass MLSequenceClass) SequenceFromArrayError(array objectivec.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLSequenceClass.class), objc.Sel("sequenceFromArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

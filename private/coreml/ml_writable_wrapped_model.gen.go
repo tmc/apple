@@ -121,7 +121,6 @@ func NewMLWritableWrappedModelDescriptionOnlyWithSpecificationConfigurationError
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLWritableWrappedModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -140,7 +139,6 @@ func NewMLWritableWrappedModelInterfaceAndMetadataWithCompiledArchiveError(archi
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLWritableWrappedModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -209,7 +207,6 @@ func (m MLWritableWrappedModel) WriteToURLError(url foundation.NSURL) (bool, err
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

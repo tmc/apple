@@ -132,7 +132,6 @@ func NewMLModelStructurePathWithMLProgramOperationPathComponentsScopedModelNames
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMLProgramOperationPathComponents:scopedModelNames:error:"), components, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelStructurePath{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -157,7 +156,6 @@ func (m MLModelStructurePath) InitWithMLProgramOperationPathComponentsScopedMode
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithMLProgramOperationPathComponents:scopedModelNames:error:"), components, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelStructurePath{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLModelStructurePathFromID(rv), nil

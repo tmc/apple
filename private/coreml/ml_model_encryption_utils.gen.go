@@ -104,7 +104,6 @@ func (_MLModelEncryptionUtilsClass MLModelEncryptionUtilsClass) AddEncryptionHea
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLModelEncryptionUtilsClass.class), objc.Sel("addEncryptionHeaderToUnencryptedFile:saveToFile:error:"), file, file2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -119,7 +118,6 @@ func (_MLModelEncryptionUtilsClass MLModelEncryptionUtilsClass) EncryptFileWithK
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLModelEncryptionUtilsClass.class), objc.Sel("encryptFile:withKey:iv:saveToFile:error:"), file, key, iv, file2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -270,14 +271,17 @@ func (a ANERequest) WeightsBuffer() IANEIOSurfaceObject {
 // Set is a synchronous wrapper around [ANERequest.SetCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a ANERequest) Set(ctx context.Context) (bool, error) {
-	done := make(chan bool, 1)
-	a.SetCompletionHandler(func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	a.SetCompletionHandler(func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

@@ -41,6 +41,9 @@ func MLFeatureValueConstraintObjectFromID(id objc.ID) MLFeatureValueConstraintOb
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLFeatureValueConstraintObject) IsAllowedValueError(value objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("isAllowedValue:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isAllowedValue:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("isAllowedValue:error:"), value)
 	if err != nil {
 		return false, err

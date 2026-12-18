@@ -6,6 +6,7 @@ import (
 	"context"
 
 	publicapi "github.com/tmc/apple/coreml"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -118,16 +119,21 @@ func (m MLUpdateProgressHandlers) SetInterestedEvents(value int64) {
 // Set is a synchronous wrapper around [MLUpdateProgressHandlers.SetCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLUpdateProgressHandlers) Set(ctx context.Context) error {
-	done := make(chan error, 1)
-	m.SetCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.SetCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -135,14 +141,10 @@ func (m MLUpdateProgressHandlers) Set(ctx context.Context) error {
 // SetProgressHandlerSync is a synchronous wrapper around [MLUpdateProgressHandlers.SetProgressHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLUpdateProgressHandlers) SetProgressHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetProgressHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

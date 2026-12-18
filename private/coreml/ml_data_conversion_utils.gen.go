@@ -104,7 +104,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) BatchProviderFromE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("batchProviderFromEspressoDataProvider:neuralNetworkEngine:options:error:"), provider, engine, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -116,7 +115,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) BatchProviderFromM
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("batchProviderFromMLComputeDataProvider:neuralNetworkEngine:options:error:"), provider, engine, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -128,7 +126,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) EspressoDataProvid
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("espressoDataProviderFromBatchProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -140,7 +137,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) EspressoDataProvid
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("espressoDataProviderFromFeatureProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -152,7 +148,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) FeatureProviderFom
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("featureProviderFomMLComputeDataProvider:neuralNetworkEngine:options:error:"), provider, engine, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -164,7 +159,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) FeatureProviderFro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("featureProviderFromEspressoDataProvider:neuralNetworkEngine:options:error:"), provider, engine, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -176,7 +170,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) MlComputeDataProvi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("mlComputeDataProviderFromBatchProvider:batchSize:forPrediction:neuralNetworkEngine:error:"), provider, size, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -194,7 +187,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) PopulateEspressoSh
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("populateEspressoShapeAndStridesFromInputShape:ndRepresentation:espressoShape:espressoStrides:error:"), shape, representation, unsafe.Pointer(shape2), unsafe.Pointer(strides), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -209,7 +201,6 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) PopulateShapeAndSt
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("populateShapeAndStrideFor:inputShape:outputShape:outputStrides:error:"), for_, shape, unsafe.Pointer(shape2), unsafe.Pointer(strides), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -147,7 +147,6 @@ func NewMLBatchDataSourceWithMLBatchProviderForPredictionNeuralNetworkEngineErro
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMLBatchProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLBatchDataSource{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -161,7 +160,6 @@ func (m MLBatchDataSource) DataPointAtIndexError(index uint64) (objectivec.IObje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dataPointAtIndex:error:"), index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -179,7 +177,6 @@ func (m MLBatchDataSource) InitWithMLBatchProviderForPredictionNeuralNetworkEngi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithMLBatchProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(MLBatchDataSource), foundation.NSErrorFrom(errorPtr)
 	}
 	return MLBatchDataSourceFromID(rv), nil

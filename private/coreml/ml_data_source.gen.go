@@ -144,7 +144,6 @@ func NewMLDataSourceWithMLFeatureProviderForPredictionNeuralNetworkEngineError(p
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMLFeatureProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDataSource{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -158,7 +157,6 @@ func (m MLDataSource) DataPointAtIndexError(index uint64) (objectivec.IObject, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dataPointAtIndex:error:"), index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -176,7 +174,6 @@ func (m MLDataSource) InitWithMLFeatureProviderForPredictionNeuralNetworkEngineE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithMLFeatureProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(MLDataSource), foundation.NSErrorFrom(errorPtr)
 	}
 	return MLDataSourceFromID(rv), nil

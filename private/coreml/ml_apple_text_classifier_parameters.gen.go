@@ -165,7 +165,6 @@ func NewMLAppleTextClassifierParametersWithDataLanguageInputFeatureNameOutputFea
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:labelNames:error:"), data, language, name, name2, data2, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleTextClassifierParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -184,7 +183,6 @@ func NewMLAppleTextClassifierParametersWithDataLanguageInputFeatureNameOutputFea
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:labelNames:metadata:error:"), data, language, name, name2, data2, names, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleTextClassifierParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -198,7 +196,6 @@ func (m MLAppleTextClassifierParameters) InitWithDataLanguageInputFeatureNameOut
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:labelNames:error:"), data, language, name, name2, data2, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleTextClassifierParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleTextClassifierParametersFromID(rv), nil
@@ -210,7 +207,6 @@ func (m MLAppleTextClassifierParameters) InitWithDataLanguageInputFeatureNameOut
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:labelNames:metadata:error:"), data, language, name, name2, data2, names, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleTextClassifierParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleTextClassifierParametersFromID(rv), nil

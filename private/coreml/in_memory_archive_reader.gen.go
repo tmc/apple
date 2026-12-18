@@ -162,7 +162,6 @@ func (_InMemoryArchiveReaderClass InMemoryArchiveReaderClass) ReaderFromArchiver
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_InMemoryArchiveReaderClass.class), objc.Sel("readerFromArchiver:error:"), archiver, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

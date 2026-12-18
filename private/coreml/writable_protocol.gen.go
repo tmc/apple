@@ -42,6 +42,9 @@ func MLWritableObjectFromID(id objc.ID) MLWritableObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLWritableObject) WriteToURLError(url foundation.NSURL) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("writeToURL:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "writeToURL:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("writeToURL:error:"), url)
 	if err != nil {
 		return false, err

@@ -143,7 +143,6 @@ func NewMLLocalOutlierFactorDescriptionOnlyWithSpecificationConfigurationError(s
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLLocalOutlierFactor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -162,7 +161,6 @@ func NewMLLocalOutlierFactorInterfaceAndMetadataWithCompiledArchiveError(archive
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLLocalOutlierFactor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -214,7 +212,6 @@ func NewMLLocalOutlierFactorWithKNearestNeighborsModelAtURLConfigurationError(ur
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKNearestNeighborsModelAtURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLLocalOutlierFactor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -245,7 +242,6 @@ func (m MLLocalOutlierFactor) InputMultiArrayError(array objectivec.IObject) (ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputMultiArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -286,7 +282,6 @@ func (m MLLocalOutlierFactor) InitWithKNearestNeighborsModelAtURLConfigurationEr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithKNearestNeighborsModelAtURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLLocalOutlierFactor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLLocalOutlierFactorFromID(rv), nil

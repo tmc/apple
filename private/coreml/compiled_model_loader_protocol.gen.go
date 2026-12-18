@@ -41,6 +41,9 @@ func MLCompiledModelLoaderObjectFromID(id objc.ID) MLCompiledModelLoaderObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLCompiledModelLoaderObject) LoadModelFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive MLModelInputArchiverRef, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration)
 	if err != nil {
 		return nil, err

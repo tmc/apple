@@ -138,7 +138,6 @@ func NewMLImputerWithImputeValueReplaceValueInputDescriptionOutputDescriptionOrd
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWith:imputeValue:replaceValue:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:error:"), with, value, value2, description, description2, names, names2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLImputer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -163,7 +162,6 @@ func (m MLImputer) InitWithImputeValueReplaceValueInputDescriptionOutputDescript
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWith:imputeValue:replaceValue:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:error:"), with, value, value2, description, description2, names, names2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLImputer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLImputerFromID(rv), nil
@@ -175,7 +173,6 @@ func (_MLImputerClass MLImputerClass) ImputeValueFromReplaceValueDataTransformer
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLImputerClass.class), objc.Sel("imputeValueFrom:replaceValue:dataTransformerName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:error:"), from, value, name, description, description2, names, names2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -187,7 +184,6 @@ func (_MLImputerClass MLImputerClass) ImputeValueFromReplaceValueInputDescriptio
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLImputerClass.class), objc.Sel("imputeValueFrom:replaceValue:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:error:"), from, value, description, description2, names, names2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -199,7 +195,6 @@ func (_MLImputerClass MLImputerClass) LoadModelFromSpecificationConfigurationErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLImputerClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

@@ -9,6 +9,7 @@ import (
 
 	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -154,7 +155,6 @@ func NewMLDelegateModelDescriptionOnlyWithSpecificationConfigurationError(specif
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDelegateModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -173,7 +173,6 @@ func NewMLDelegateModelInterfaceAndMetadataWithCompiledArchiveError(archive unsa
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDelegateModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -225,7 +224,6 @@ func NewMLDelegateModelWithEngineError(engine objectivec.IObject) (MLDelegateMod
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEngine:error:"), engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDelegateModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -276,7 +274,6 @@ func (m MLDelegateModel) _predictionFromFeaturesUsingStateOptionsError(features 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_predictionFromFeatures:usingState:options:error:"), features, state, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -286,7 +283,6 @@ func (m MLDelegateModel) _predictionsFromBatchOptionsError(batch objectivec.IObj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_predictionsFromBatch:options:error:"), batch, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -349,7 +345,6 @@ func (m MLDelegateModel) InitWithEngineError(engine objectivec.IObject) (MLDeleg
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithEngine:error:"), engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDelegateModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLDelegateModelFromID(rv), nil
@@ -377,44 +372,59 @@ func (m MLDelegateModel) PendingPredictionQueue() foundation.INSArray {
 // _predictionFromFeaturesUsingStateOptions is a synchronous wrapper around [MLDelegateModel._predictionFromFeaturesUsingStateOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLDelegateModel) _predictionFromFeaturesUsingStateOptions(ctx context.Context, features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	m._predictionFromFeaturesUsingStateOptionsCompletionHandler(features, state, options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m._predictionFromFeaturesUsingStateOptionsCompletionHandler(features, state, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _schedulePredictionRequest is a synchronous wrapper around [MLDelegateModel._schedulePredictionRequestCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLDelegateModel) _schedulePredictionRequest(ctx context.Context, request objectivec.IObject) error {
-	done := make(chan error, 1)
-	m._schedulePredictionRequestCompletionHandler(request, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m._schedulePredictionRequestCompletionHandler(request, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _submitPredictionRequest is a synchronous wrapper around [MLDelegateModel._submitPredictionRequestCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLDelegateModel) _submitPredictionRequest(ctx context.Context, request objectivec.IObject) error {
-	done := make(chan error, 1)
-	m._submitPredictionRequestCompletionHandler(request, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m._submitPredictionRequestCompletionHandler(request, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

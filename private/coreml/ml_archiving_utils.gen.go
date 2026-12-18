@@ -123,7 +123,6 @@ func (_MLArchivingUtilsClass MLArchivingUtilsClass) ParseModelArchiveModelTypeCo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLArchivingUtilsClass.class), objc.Sel("parseModelArchive:modelType:compilerVersion:modelVersion:error:"), archive, unsafe.Pointer(&type_), unsafe.Pointer(version), unsafe.Pointer(version2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

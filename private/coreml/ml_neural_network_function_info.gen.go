@@ -132,7 +132,6 @@ func NewMLNeuralNetworkFunctionInfoWithCompiledModelArchiveCompilerVersionInfoEr
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCompiledModelArchive:compilerVersionInfo:error:"), archive, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNeuralNetworkFunctionInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -146,7 +145,6 @@ func (m MLNeuralNetworkFunctionInfo) InitWithCompiledModelArchiveCompilerVersion
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithCompiledModelArchive:compilerVersionInfo:error:"), archive, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLNeuralNetworkFunctionInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLNeuralNetworkFunctionInfoFromID(rv), nil

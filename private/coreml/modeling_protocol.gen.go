@@ -124,6 +124,9 @@ func (o MLModelingObject) ModelPath() objectivec.IObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) NewRequestForModelInputFeaturesOptionsError(model objectivec.IObject, features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRequestForModel:inputFeatures:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRequestForModel:inputFeatures:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRequestForModel:inputFeatures:options:error:"), model, features, options)
 	if err != nil {
 		return nil, err
@@ -133,6 +136,9 @@ func (o MLModelingObject) NewRequestForModelInputFeaturesOptionsError(model obje
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) ParameterValueForKeyError(key objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("parameterValueForKey:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "parameterValueForKey:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("parameterValueForKey:error:"), key)
 	if err != nil {
 		return nil, err
@@ -142,6 +148,9 @@ func (o MLModelingObject) ParameterValueForKeyError(key objectivec.IObject) (obj
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionFromFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("predictionFromFeatures:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "predictionFromFeatures:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionFromFeatures:error:"), features)
 	if err != nil {
 		return nil, err
@@ -151,6 +160,9 @@ func (o MLModelingObject) PredictionFromFeaturesError(features objectivec.IObjec
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("predictionFromFeatures:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "predictionFromFeatures:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options)
 	if err != nil {
 		return nil, err
@@ -166,6 +178,9 @@ func (o MLModelingObject) PredictionTypeForKTrace() uint64 {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionsFromBatchError(batch objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("predictionsFromBatch:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "predictionsFromBatch:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionsFromBatch:error:"), batch)
 	if err != nil {
 		return nil, err
@@ -175,6 +190,9 @@ func (o MLModelingObject) PredictionsFromBatchError(batch objectivec.IObject) (o
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionsFromBatchOptionsError(batch objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("predictionsFromBatch:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "predictionsFromBatch:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionsFromBatch:options:error:"), batch, options)
 	if err != nil {
 		return nil, err

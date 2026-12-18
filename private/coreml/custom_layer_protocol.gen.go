@@ -50,6 +50,9 @@ func MLCustomLayerObjectFromID(id objc.ID) MLCustomLayerObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) EncodeToCommandBufferInputsOutputsError(buffer objectivec.IObject, inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("encodeToCommandBuffer:inputs:outputs:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "encodeToCommandBuffer:inputs:outputs:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("encodeToCommandBuffer:inputs:outputs:error:"), buffer, inputs, outputs)
 	if err != nil {
 		return false, err
@@ -59,6 +62,9 @@ func (o MLCustomLayerObject) EncodeToCommandBufferInputsOutputsError(buffer obje
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) EvaluateOnCPUWithInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("evaluateOnCPUWithInputs:outputs:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "evaluateOnCPUWithInputs:outputs:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("evaluateOnCPUWithInputs:outputs:error:"), inputs, outputs)
 	if err != nil {
 		return false, err
@@ -68,6 +74,9 @@ func (o MLCustomLayerObject) EvaluateOnCPUWithInputsOutputsError(inputs objectiv
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) OutputShapesForInputShapesError(shapes objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("outputShapesForInputShapes:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "outputShapesForInputShapes:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("outputShapesForInputShapes:error:"), shapes)
 	if err != nil {
 		return nil, err
@@ -77,6 +86,9 @@ func (o MLCustomLayerObject) OutputShapesForInputShapesError(shapes objectivec.I
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) SetWeightDataError(data objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setWeightData:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setWeightData:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setWeightData:error:"), data)
 	if err != nil {
 		return false, err

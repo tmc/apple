@@ -44,6 +44,9 @@ func MLCustomModelObjectFromID(id objc.ID) MLCustomModelObject {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomModelObject) PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("predictionFromFeatures:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "predictionFromFeatures:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options)
 	if err != nil {
 		return nil, err
@@ -53,6 +56,9 @@ func (o MLCustomModelObject) PredictionFromFeaturesOptionsError(features objecti
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomModelObject) PredictionsFromBatchOptionsError(batch objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("predictionsFromBatch:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "predictionsFromBatch:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionsFromBatch:options:error:"), batch, options)
 	if err != nil {
 		return nil, err

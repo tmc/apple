@@ -136,7 +136,6 @@ func NewMLVNScenePrintCustomModelWithModelDescriptionParameterDictionaryError(de
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLVNScenePrintCustomModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -156,7 +155,6 @@ func (m MLVNScenePrintCustomModel) PredictionFromFeaturesOptionsError(features o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -168,7 +166,6 @@ func (m MLVNScenePrintCustomModel) InitWithModelDescriptionParameterDictionaryEr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(MLVNScenePrintCustomModel), foundation.NSErrorFrom(errorPtr)
 	}
 	return MLVNScenePrintCustomModelFromID(rv), nil

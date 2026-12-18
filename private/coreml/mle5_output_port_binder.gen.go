@@ -211,7 +211,6 @@ func (m MLE5OutputPortBinder) _copyOutputFromPortToOutputBackingFeatureDescripti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_copyOutputFromPort:toOutputBacking:featureDescription:error:"), port, backing, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -242,7 +241,6 @@ func (m MLE5OutputPortBinder) _directModeForOutputBackingError(backing objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[byte](m.ID, objc.Sel("_directModeForOutputBacking:error:"), backing, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -270,7 +268,6 @@ func (m MLE5OutputPortBinder) _directlyBindOutputBackingError(backing objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_directlyBindOutputBacking:error:"), backing, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -301,7 +298,6 @@ func (m MLE5OutputPortBinder) _makeFeatureValueAndReturnError() (objectivec.IObj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_makeFeatureValueAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -329,7 +325,6 @@ func (m MLE5OutputPortBinder) _makeFeatureValueFromOutputBackingError(backing ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_makeFeatureValueFromOutputBacking:error:"), backing, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -357,7 +352,6 @@ func (m MLE5OutputPortBinder) _makeFeatureValueFromPortFeatureDescriptionError(p
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_makeFeatureValueFromPort:featureDescription:error:"), port, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -385,7 +379,6 @@ func (m MLE5OutputPortBinder) _outputModeForOutputBackingError(backing objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("_outputModeForOutputBacking:error:"), backing, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -459,7 +452,6 @@ func (m MLE5OutputPortBinder) BindAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bindAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -563,7 +555,7 @@ func (m MLE5OutputPortBinder) SetPixelBufferPool(value IMLPixelBufferPool) {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) PortHandle() E5rtIOPortRef {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("portHandle"))
+	rv := objc.SendIfResponds[E5rtIOPortRef](m.ID, objc.Sel("portHandle"))
 	return E5rtIOPortRef(rv)
 }
 

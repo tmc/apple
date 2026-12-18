@@ -126,7 +126,6 @@ func NewMLAppleImageFeatureExtractorParametersWithObjectPrintParametersError(par
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjectPrintParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractorParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -145,7 +144,6 @@ func NewMLAppleImageFeatureExtractorParametersWithScenePrintParametersError(para
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScenePrintParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractorParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -159,7 +157,6 @@ func (m MLAppleImageFeatureExtractorParameters) InitWithObjectPrintParametersErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithObjectPrintParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractorParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleImageFeatureExtractorParametersFromID(rv), nil
@@ -171,7 +168,6 @@ func (m MLAppleImageFeatureExtractorParameters) InitWithScenePrintParametersErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithScenePrintParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLAppleImageFeatureExtractorParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLAppleImageFeatureExtractorParametersFromID(rv), nil

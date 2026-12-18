@@ -144,7 +144,6 @@ func NewMLProgramEvaluatorWithProgramError(program objectivec.IObject) (MLProgra
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProgram:error:"), program, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLProgramEvaluator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -158,7 +157,6 @@ func (m MLProgramEvaluator) EvaluateFunctionArgumentsContextError(function objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluateFunction:arguments:context:error:"), function, arguments, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -170,7 +168,6 @@ func (m MLProgramEvaluator) EvaluateFunctionArgumentsContextUpdateContextError(f
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluateFunction:arguments:context:updateContext:error:"), function, arguments, context, context2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -182,7 +179,6 @@ func (m MLProgramEvaluator) NewContextAndReturnError() (objectivec.IObject, erro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newContextAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -205,7 +201,6 @@ func (m MLProgramEvaluator) InitWithProgramError(program objectivec.IObject) (ML
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithProgram:error:"), program, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLProgramEvaluator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLProgramEvaluatorFromID(rv), nil
