@@ -52,8 +52,8 @@ func NewIOSurfaceTensor(shape []int) (*IOSurfaceTensor, error) {
 	}
 
 	// Create IOSurface-backed CVPixelBuffer.
-	attrs := iosurfacePixelBufferAttrs()
-	defer cfRelease(uintptr(attrs))
+	attrs, releaseAttrs := iosurfacePixelBufferAttrs()
+	defer releaseAttrs()
 
 	var pixelBuf corevideo.CVPixelBufferRef
 	status := corevideo.CVPixelBufferCreate(
@@ -150,9 +150,25 @@ func (t *IOSurfaceTensor) WriteFloat32(data []float32) error {
 		return fmt.Errorf("ane: pixel buffer base address is nil")
 	}
 
-	dst := unsafe.Slice((*uint16)(base), n)
-	for i, v := range data {
-		dst[i] = float32ToFP16(v)
+	bytesPerRow := int(corevideo.CVPixelBufferGetBytesPerRow(t.pixelBuf))
+	rowBytes := t.width * 2
+	if bytesPerRow < rowBytes {
+		corevideo.CVPixelBufferUnlockBaseAddress(t.pixelBuf, 0)
+		return fmt.Errorf("ane: pixel buffer bytesPerRow %d < row bytes %d", bytesPerRow, rowBytes)
+	}
+	if t.height == 1 || bytesPerRow == rowBytes {
+		dst := unsafe.Slice((*uint16)(base), n)
+		for i, v := range data {
+			dst[i] = float32ToFP16(v)
+		}
+	} else {
+		for h := range t.height {
+			row := unsafe.Slice((*uint16)(unsafe.Add(base, h*bytesPerRow)), t.width)
+			srcRow := data[h*t.width : (h+1)*t.width]
+			for w, v := range srcRow {
+				row[w] = float32ToFP16(v)
+			}
+		}
 	}
 
 	corevideo.CVPixelBufferUnlockBaseAddress(t.pixelBuf, 0)
@@ -182,9 +198,25 @@ func (t *IOSurfaceTensor) ReadFloat32(dst []float32) error {
 		return fmt.Errorf("ane: pixel buffer base address is nil")
 	}
 
-	src := unsafe.Slice((*uint16)(base), n)
-	for i, bits := range src {
-		dst[i] = fp16ToFloat32(bits)
+	bytesPerRow := int(corevideo.CVPixelBufferGetBytesPerRow(t.pixelBuf))
+	rowBytes := t.width * 2
+	if bytesPerRow < rowBytes {
+		corevideo.CVPixelBufferUnlockBaseAddress(t.pixelBuf, corevideo.KCVPixelBufferLock_ReadOnly)
+		return fmt.Errorf("ane: pixel buffer bytesPerRow %d < row bytes %d", bytesPerRow, rowBytes)
+	}
+	if t.height == 1 || bytesPerRow == rowBytes {
+		src := unsafe.Slice((*uint16)(base), n)
+		for i, bits := range src {
+			dst[i] = fp16ToFloat32(bits)
+		}
+	} else {
+		for h := range t.height {
+			row := unsafe.Slice((*uint16)(unsafe.Add(base, h*bytesPerRow)), t.width)
+			dstRow := dst[h*t.width : (h+1)*t.width]
+			for w, bits := range row {
+				dstRow[w] = fp16ToFloat32(bits)
+			}
+		}
 	}
 
 	corevideo.CVPixelBufferUnlockBaseAddress(t.pixelBuf, corevideo.KCVPixelBufferLock_ReadOnly)
@@ -275,20 +307,19 @@ func (t *IOSurfaceTensor) Retain() func() {
 // iosurfacePixelBufferAttrs returns a CFDictionary with
 // kCVPixelBufferIOSurfacePropertiesKey set to an empty dictionary,
 // which tells CVPixelBufferCreate to back the buffer with an IOSurface.
-func iosurfacePixelBufferAttrs() corefoundation.CFDictionaryRef {
-	key := cfString("IOSurfacePropertiesKey")
-	emptyDict := corefoundation.CFDictionaryCreate(0, nil, nil, 0, nil, nil)
-
-	dict := corefoundation.CFDictionaryCreate(
-		0,
-		unsafe.Pointer(&key),
-		unsafe.Pointer(&emptyDict),
-		1,
-		nil,
-		nil,
-	)
-
-	cfRelease(uintptr(key))
-	cfRelease(uintptr(emptyDict))
-	return dict
+// The caller must call the returned release function after CVPixelBufferCreate.
+func iosurfacePixelBufferAttrs() (corefoundation.CFDictionaryRef, func()) {
+	keyName := corevideo.KCVPixelBufferIOSurfacePropertiesKey
+	if keyName == "" {
+		keyName = "IOSurfaceProperties"
+	}
+	dict := foundation.NewNSMutableDictionary()
+	emptyDict := foundation.NewNSMutableDictionary()
+	key := foundation.NewStringWithString(keyName)
+	dict.SetObjectForKey(emptyDict, key)
+	emptyDict.Release()
+	key.Release()
+	return corefoundation.CFDictionaryRef(dict.ID), func() {
+		dict.Release()
+	}
 }

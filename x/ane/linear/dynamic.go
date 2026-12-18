@@ -23,7 +23,14 @@ type DynamicExecutor struct {
 
 	mu      sync.Mutex
 	kernels map[string]*dynamicCompiledKernel
+	pending map[string]*pendingDynamicKernel
 	stats   Stats
+}
+
+type pendingDynamicKernel struct {
+	done chan struct{}
+	ck   *dynamicCompiledKernel
+	err  error
 }
 
 type dynamicCompiledKernel struct {
@@ -42,6 +49,7 @@ func NewDynamic(opts Options) *DynamicExecutor {
 	return &DynamicExecutor{
 		qos:     qos,
 		kernels: make(map[string]*dynamicCompiledKernel),
+		pending: make(map[string]*pendingDynamicKernel),
 	}
 }
 
@@ -256,17 +264,42 @@ func (e *DynamicExecutor) kernelFor(batch, inDim, outDim int) (*dynamicCompiledK
 		e.mu.Unlock()
 		return ck, false, nil
 	}
+	if p := e.pending[key]; p != nil {
+		e.mu.Unlock()
+		<-p.done
+		if p.err != nil {
+			return nil, false, p.err
+		}
+		e.mu.Lock()
+		e.stats.CacheHits++
+		e.mu.Unlock()
+		return p.ck, false, nil
+	}
+	if e.pending == nil {
+		e.pending = make(map[string]*pendingDynamicKernel)
+	}
+	p := &pendingDynamicKernel{done: make(chan struct{})}
+	e.pending[key] = p
 	e.mu.Unlock()
 
 	k, err := dynamicmatmul.New(batch, inDim, outDim, dynamicmatmul.Options{QoS: e.qos})
 	if err != nil {
-		return nil, false, fmt.Errorf("compile dynamic kernel: %w", err)
+		err = fmt.Errorf("compile dynamic kernel: %w", err)
+		e.mu.Lock()
+		delete(e.pending, key)
+		p.err = err
+		close(p.done)
+		e.mu.Unlock()
+		return nil, false, err
 	}
 	candidate := &dynamicCompiledKernel{k: k}
 
 	e.mu.Lock()
+	delete(e.pending, key)
 	if ck := e.kernels[key]; ck != nil {
 		e.stats.CacheHits++
+		p.ck = ck
+		close(p.done)
 		e.mu.Unlock()
 		k.Close()
 		return ck, false, nil
@@ -274,6 +307,8 @@ func (e *DynamicExecutor) kernelFor(batch, inDim, outDim int) (*dynamicCompiledK
 	e.kernels[key] = candidate
 	e.stats.Compiles++
 	e.stats.Kernels = len(e.kernels)
+	p.ck = candidate
+	close(p.done)
 	e.mu.Unlock()
 	return candidate, true, nil
 }

@@ -39,7 +39,14 @@ type Executor struct {
 
 	mu      sync.Mutex
 	kernels map[string]*compiledKernel
+	pending map[string]*pendingKernel
 	stats   Stats
+}
+
+type pendingKernel struct {
+	done chan struct{}
+	ck   *compiledKernel
+	err  error
 }
 
 type compiledKernel struct {
@@ -59,6 +66,7 @@ func New(opts Options) *Executor {
 	return &Executor{
 		qos:     qos,
 		kernels: make(map[string]*compiledKernel),
+		pending: make(map[string]*pendingKernel),
 	}
 }
 
@@ -173,17 +181,41 @@ func (e *Executor) kernelFor(w []float32, batch, inDim, outDim int) (*compiledKe
 		e.mu.Unlock()
 		return ck, false, nil
 	}
+	if p := e.pending[key]; p != nil {
+		e.mu.Unlock()
+		<-p.done
+		if p.err != nil {
+			return nil, false, p.err
+		}
+		e.mu.Lock()
+		e.stats.CacheHits++
+		e.mu.Unlock()
+		return p.ck, false, nil
+	}
+	if e.pending == nil {
+		e.pending = make(map[string]*pendingKernel)
+	}
+	p := &pendingKernel{done: make(chan struct{})}
+	e.pending[key] = p
 	e.mu.Unlock()
 
 	k, err := compileKernel(w, batch, inDim, outDim, e.qos)
 	if err != nil {
+		e.mu.Lock()
+		delete(e.pending, key)
+		p.err = err
+		close(p.done)
+		e.mu.Unlock()
 		return nil, false, err
 	}
 	candidate := &compiledKernel{k: k}
 
 	e.mu.Lock()
+	delete(e.pending, key)
 	if ck := e.kernels[key]; ck != nil {
 		e.stats.CacheHits++
+		p.ck = ck
+		close(p.done)
 		e.mu.Unlock()
 		k.Close()
 		return ck, false, nil
@@ -191,6 +223,8 @@ func (e *Executor) kernelFor(w []float32, batch, inDim, outDim int) (*compiledKe
 	e.kernels[key] = candidate
 	e.stats.Compiles++
 	e.stats.Kernels = len(e.kernels)
+	p.ck = candidate
+	close(p.done)
 	e.mu.Unlock()
 	return candidate, true, nil
 }

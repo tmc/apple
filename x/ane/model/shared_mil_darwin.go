@@ -13,11 +13,13 @@ import (
 	"time"
 	"unsafe"
 
+	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
 	appleiosurface "github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/private/appleneuralengine"
 	xane "github.com/tmc/apple/x/ane"
 )
@@ -48,10 +50,11 @@ type sharedMILProgram struct {
 }
 
 type sharedMILHandle struct {
-	program *sharedMILProgram
-	request appleneuralengine.ANERequest
-	inputs  []coregraphics.IOSurfaceRef
-	outputs []coregraphics.IOSurfaceRef
+	program   *sharedMILProgram
+	request   appleneuralengine.ANERequest
+	inputs    []coregraphics.IOSurfaceRef
+	outputs   []coregraphics.IOSurfaceRef
+	keepAlive []objectivec.IObject
 }
 
 func (h *sharedMILHandle) inputSurface(i int) coregraphics.IOSurfaceRef {
@@ -157,21 +160,25 @@ func compileSharedMILWithStats(opts CompileOptions) (*Kernel, CompileStats, erro
 }
 
 func (p *sharedMILProgram) newCloneKernel() (*Kernel, CompileStats, error) {
-	request, inputs, outputs, err := createRequestAndSurfaces(p.inputLayouts, p.outputLayouts)
+	request, inputs, outputs, keepAlive, err := createRequestAndSurfaces(p.inputLayouts, p.outputLayouts)
 	if err != nil {
 		p.release()
 		return nil, CompileStats{}, err
 	}
 	if err := p.mapRequest(request); err != nil {
+		releaseSurfaces(inputs)
+		releaseSurfaces(outputs)
+		releaseObjects(keepAlive)
 		p.release()
 		return nil, CompileStats{}, err
 	}
 	k := &Kernel{
 		shared: &sharedMILHandle{
-			program: p,
-			request: request,
-			inputs:  inputs,
-			outputs: outputs,
+			program:   p,
+			request:   request,
+			inputs:    inputs,
+			outputs:   outputs,
+			keepAlive: keepAlive,
 		},
 		inputLayout:  append([]xane.TensorLayout(nil), p.inputLayouts...),
 		outputLayout: append([]xane.TensorLayout(nil), p.outputLayouts...),
@@ -249,10 +256,14 @@ func (h *sharedMILHandle) close() {
 	prog.mapMu.Lock()
 	prog.inMemModel.UnmapIOSurfacesWithRequest(h.request)
 	prog.mapMu.Unlock()
+	releaseSurfaces(h.inputs)
+	releaseSurfaces(h.outputs)
+	releaseObjects(h.keepAlive)
 	h.program = nil
 	h.request = appleneuralengine.ANERequest{}
 	h.inputs = nil
 	h.outputs = nil
+	h.keepAlive = nil
 	prog.release()
 }
 
@@ -344,34 +355,46 @@ func (k *Kernel) sharedEvalWithStats() (EvalStats, error) {
 	return EvalStats{HWExecutionNS: uint64(runtimeNanoNow() - start)}, nil
 }
 
-func createRequestAndSurfaces(inputLayouts, outputLayouts []xane.TensorLayout) (appleneuralengine.ANERequest, []coregraphics.IOSurfaceRef, []coregraphics.IOSurfaceRef, error) {
+func createRequestAndSurfaces(inputLayouts, outputLayouts []xane.TensorLayout) (appleneuralengine.ANERequest, []coregraphics.IOSurfaceRef, []coregraphics.IOSurfaceRef, []objectivec.IObject, error) {
 	if len(inputLayouts) == 0 || len(outputLayouts) == 0 {
-		return appleneuralengine.ANERequest{}, nil, nil, fmt.Errorf("input and output layouts must be specified")
+		return appleneuralengine.ANERequest{}, nil, nil, nil, fmt.Errorf("input and output layouts must be specified")
 	}
 
 	ioClass := appleneuralengine.GetANEIOSurfaceObjectClass()
-	inputs := make([]coregraphics.IOSurfaceRef, len(inputLayouts))
+	inputs := make([]coregraphics.IOSurfaceRef, 0, len(inputLayouts))
+	outputs := make([]coregraphics.IOSurfaceRef, 0, len(outputLayouts))
 	inputArr := foundation.NewNSMutableArray()
 	inputIdxArr := foundation.NewNSMutableArray()
+	outputArr := foundation.NewNSMutableArray()
+	outputIdxArr := foundation.NewNSMutableArray()
+	keepAlive := []objectivec.IObject{inputArr, inputIdxArr, outputArr, outputIdxArr}
+
+	succeeded := false
+	defer func() {
+		if succeeded {
+			return
+		}
+		releaseSurfaces(inputs)
+		releaseSurfaces(outputs)
+		releaseObjects(keepAlive)
+	}()
+
 	for i, layout := range inputLayouts {
 		ref, err := createSurfaceForLayout(layout)
 		if err != nil {
-			return appleneuralengine.ANERequest{}, nil, nil, err
+			return appleneuralengine.ANERequest{}, nil, nil, nil, err
 		}
-		inputs[i] = ref
+		inputs = append(inputs, ref)
 		inputArr.AddObject(ioClass.ObjectWithIOSurface(appleiosurface.IOSurfaceRef(ref)))
 		inputIdxArr.AddObject(foundation.GetNSNumberClass().NumberWithInt(int32(symbolIndexAt(inputLayouts, i))))
 	}
 
-	outputs := make([]coregraphics.IOSurfaceRef, len(outputLayouts))
-	outputArr := foundation.NewNSMutableArray()
-	outputIdxArr := foundation.NewNSMutableArray()
 	for i, layout := range outputLayouts {
 		ref, err := createSurfaceForLayout(layout)
 		if err != nil {
-			return appleneuralengine.ANERequest{}, nil, nil, err
+			return appleneuralengine.ANERequest{}, nil, nil, nil, err
 		}
-		outputs[i] = ref
+		outputs = append(outputs, ref)
 		outputArr.AddObject(ioClass.ObjectWithIOSurface(appleiosurface.IOSurfaceRef(ref)))
 		outputIdxArr.AddObject(foundation.GetNSNumberClass().NumberWithInt(int32(symbolIndexAt(outputLayouts, i))))
 	}
@@ -388,13 +411,16 @@ func createRequestAndSurfaces(inputLayouts, outputLayouts []xane.TensorLayout) (
 		)
 	}
 	if reqObj == nil || reqObj.GetID() == 0 {
-		return appleneuralengine.ANERequest{}, nil, nil, fmt.Errorf("failed to create request")
+		return appleneuralengine.ANERequest{}, nil, nil, nil, fmt.Errorf("failed to create request")
 	}
 	request := appleneuralengine.ANERequestFromID(reqObj.GetID())
 	if request.TransactionHandle().GetID() == 0 {
 		request.SetTransactionHandle(txnHandle)
 	}
-	return request, inputs, outputs, nil
+	objectivec.ObjectFromID(request.ID).Retain()
+	keepAlive = append(keepAlive, request)
+	succeeded = true
+	return request, inputs, outputs, keepAlive, nil
 }
 
 func createSurfaceForLayout(layout xane.TensorLayout) (coregraphics.IOSurfaceRef, error) {
@@ -407,7 +433,7 @@ func createSurfaceForLayout(layout xane.TensorLayout) (coregraphics.IOSurfaceRef
 	}
 	alloc := layout.AllocSize()
 	surfHeight := layout.Channels * layout.Height
-	keys := [6]unsafe.Pointer{
+	keys := [6]corefoundation.CFStringRef{
 		cfString("IOSurfaceWidth"),
 		cfString("IOSurfaceHeight"),
 		cfString("IOSurfaceBytesPerElement"),
@@ -415,7 +441,7 @@ func createSurfaceForLayout(layout xane.TensorLayout) (coregraphics.IOSurfaceRef
 		cfString("IOSurfaceAllocSize"),
 		cfString("IOSurfacePixelFormat"),
 	}
-	values := [6]unsafe.Pointer{
+	values := [6]corefoundation.CFNumberRef{
 		cfInt(layout.Width),
 		cfInt(surfHeight),
 		cfInt(layout.ElemSize),
@@ -425,6 +451,11 @@ func createSurfaceForLayout(layout xane.TensorLayout) (coregraphics.IOSurfaceRef
 	}
 	dict := corefoundation.CFDictionaryCreate(0, unsafe.Pointer(&keys[0]), unsafe.Pointer(&values[0]), 6, nil, nil)
 	ref := appleiosurface.IOSurfaceCreate(corefoundation.CFDictionaryRef(dict))
+	cfRelease(uintptr(dict))
+	for i := range keys {
+		cfRelease(uintptr(keys[i]))
+		cfRelease(uintptr(values[i]))
+	}
 	if ref == 0 {
 		return 0, fmt.Errorf("failed to create IOSurface")
 	}
@@ -773,15 +804,46 @@ func fp16ToFloat32(h uint16) float32 {
 	}
 }
 
-func cfString(s string) unsafe.Pointer {
-	ref := corefoundation.CFStringCreateWithCString(0, s, 0x08000100)
-	p := uintptr(ref)
-	return *(*unsafe.Pointer)(unsafe.Pointer(&p))
+var (
+	cfOnce      sync.Once
+	cfReleaseFn func(uintptr)
+)
+
+func cfRelease(ref uintptr) {
+	if ref == 0 {
+		return
+	}
+	cfOnce.Do(func() {
+		lib, err := purego.Dlopen("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation", purego.RTLD_LAZY|purego.RTLD_GLOBAL)
+		if err != nil {
+			return
+		}
+		purego.RegisterLibFunc(&cfReleaseFn, lib, "CFRelease")
+	})
+	if cfReleaseFn != nil {
+		cfReleaseFn(ref)
+	}
 }
 
-func cfInt(v int) unsafe.Pointer {
+func releaseSurfaces(refs []coregraphics.IOSurfaceRef) {
+	for _, ref := range refs {
+		cfRelease(uintptr(ref))
+	}
+}
+
+func releaseObjects(objs []objectivec.IObject) {
+	for _, obj := range objs {
+		if obj != nil && obj.GetID() != 0 {
+			objectivec.ObjectFromID(obj.GetID()).Release()
+		}
+	}
+}
+
+func cfString(s string) corefoundation.CFStringRef {
+	return corefoundation.CFStringCreateWithCString(0, s, 0x08000100)
+}
+
+func cfInt(v int) corefoundation.CFNumberRef {
 	val := int64(v)
-	ref := corefoundation.CFNumberCreate(0, corefoundation.KCFNumberSInt64Type, unsafe.Pointer(&val))
-	p := uintptr(ref)
-	return *(*unsafe.Pointer)(unsafe.Pointer(&p))
+	return corefoundation.CFNumberCreate(0, corefoundation.KCFNumberSInt64Type, unsafe.Pointer(&val))
 }
